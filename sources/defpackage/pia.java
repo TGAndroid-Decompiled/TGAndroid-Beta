@@ -1,75 +1,75 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.text.Editable;
 import android.text.TextUtils;
-import j$.util.Objects;
-public final class pia {
-    public static final li9 d;
-    public static final li9 e;
-    public static final li9 f;
-    public static final li9 g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+import android.text.TextWatcher;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class pia implements TextWatcher {
+    public final w0a a = new w0a(this, (byte) 26);
+    public final wia b;
 
-    static {
-        zu5 zu5Var = bv5.b;
-        li9 li9Var = li9.e;
-        d = li9Var;
-        e = bv5.u(40010);
-        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
-        f6f.a(7, objArr);
-        f = bv5.o(7, objArr);
-        g = li9Var;
-        String str = smc.a;
-        h = "0";
-        i = "1";
-        j = "2";
+    public pia(wia wiaVar) {
+        this.b = wiaVar;
     }
 
-    public pia(int i2) {
+    public final void a() {
         boolean z;
-        if (i2 != 0) {
-            z = true;
+        boolean z2;
+        TLRPC.TL_channelParticipantsSearch tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsSearch();
+        wia wiaVar = this.b;
+        String obj = wiaVar.W1.getText().toString();
+        tL_channelParticipantsSearch.q = obj;
+        via viaVar = wiaVar.a2;
+        TLRPC.ChannelParticipantsFilter channelParticipantsFilter = viaVar.c;
+        if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) {
+            z = !TextUtils.equals(channelParticipantsFilter.q, obj);
+            z2 = false;
         } else {
-            z = false;
+            z = true;
+            z2 = true;
         }
-        o7f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", z);
-        this.a = i2;
-        this.b = "";
-        this.c = Bundle.EMPTY;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(h, this.a);
-        bundle.putString(i, this.b);
-        bundle.putBundle(j, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof pia) {
-            pia piaVar = (pia) obj;
-            if (this.a == piaVar.a && TextUtils.equals(this.b, piaVar.b)) {
-                return true;
+        viaVar.c = tL_channelParticipantsSearch;
+        if (z) {
+            if (z2) {
+                viaVar.r = false;
+                if (viaVar.n >= 0) {
+                    ConnectionsManager.getInstance(viaVar.a).cancelRequest(viaVar.n, true);
+                    viaVar.n = -1;
+                }
+                viaVar.f = false;
+                viaVar.d.clear();
+                viaVar.h = false;
+            } else {
+                viaVar.r = true;
+                viaVar.h = false;
             }
-            return false;
+            viaVar.b();
         }
-        return false;
+        ksc kscVar = wiaVar.c2;
+        if (kscVar != null) {
+            kscVar.O(true);
+        }
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.b, Integer.valueOf(this.a));
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        int length = editable.length();
+        w0a w0aVar = this.a;
+        if (length <= 0) {
+            cm.r(w0aVar);
+            a();
+            return;
+        }
+        cm.r(w0aVar);
+        cm.g3(w0aVar, 300L);
     }
 
-    public pia(String str, Bundle bundle) {
-        this.a = 0;
-        this.b = str;
-        bundle.getClass();
-        this.c = new Bundle(bundle);
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

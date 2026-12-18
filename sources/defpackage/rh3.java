@@ -1,35 +1,45 @@
 package defpackage;
-public final class rh3 {
-    public static final rh3 c = new rh3(new kn7((byte) 18));
-    public static final String d;
-    public static final String e;
-    public final int a = 0;
-    public final int b = 0;
 
-    static {
-        String str = smc.a;
-        d = "1";
-        e = "2";
+import android.content.Context;
+import android.content.Intent;
+import android.view.View;
+public final class rh3 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public rh3(dgc dgcVar) {
+        this.a = (byte) 2;
+        this.c = dgcVar;
+        Context context = dgcVar.a.getContext();
+        CharSequence charSequence = dgcVar.h;
+        ?? obj = new Object();
+        obj.e = 4096;
+        obj.g = 4096;
+        obj.l = null;
+        obj.m = null;
+        obj.n = false;
+        obj.o = false;
+        obj.p = 16;
+        obj.i = context;
+        obj.a = charSequence;
+        this.b = obj;
     }
 
-    public rh3(kn7 kn7Var) {
+    @Override
+    public final void onClick(android.view.View r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rh3.onClick(android.view.View):void");
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof rh3) {
-                rh3 rh3Var = (rh3) obj;
-                if (this.a == rh3Var.a && this.b == rh3Var.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    public rh3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    public final int hashCode() {
-        return (((16337 + this.a) * 31) + this.b) * 31;
+    public rh3(Context context, Intent intent) {
+        this.a = (byte) 3;
+        this.b = context;
+        this.c = intent;
     }
 }

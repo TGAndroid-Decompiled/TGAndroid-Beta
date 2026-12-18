@@ -1,57 +1,109 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
-import sun.misc.Unsafe;
+import java.io.File;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 public abstract class cy {
-    public static final Unsafe a;
-
-    static {
-        Field field;
-        try {
-            field = Unsafe.class.getDeclaredField("theUnsafe");
-        } catch (NoSuchFieldException e) {
-            Field[] declaredFields = Unsafe.class.getDeclaredFields();
-            int length = declaredFields.length;
-            int i = 0;
-            while (true) {
-                if (i < length) {
-                    Field field2 = declaredFields[i];
-                    if (Modifier.isStatic(field2.getModifiers()) && Unsafe.class.isAssignableFrom(field2.getType())) {
-                        field = field2;
-                        break;
-                    }
-                    i++;
-                } else {
-                    field = null;
-                    break;
+    public static TLRPC.Document a(TLRPC.WebPage webPage, long j) {
+        if (webPage != null && webPage.cached_page != null) {
+            TLRPC.Document document = webPage.document;
+            if (document != null && document.id == j) {
+                return document;
+            }
+            for (int i = 0; i < webPage.cached_page.documents.size(); i++) {
+                TLRPC.Document document2 = webPage.cached_page.documents.get(i);
+                if (document2.id == j) {
+                    return document2;
                 }
             }
-            if (field != null) {
-                throw new UnsupportedOperationException("Couldn't find the Unsafe", e);
+        }
+        return null;
+    }
+
+    public static TLRPC.Document b(TL_iv.RichMessage richMessage, long j) {
+        if (richMessage == null) {
+            return null;
+        }
+        for (int i = 0; i < richMessage.documents.size(); i++) {
+            TLRPC.Document document = richMessage.documents.get(i);
+            if (document.id == j) {
+                return document;
             }
         }
-        field.setAccessible(true);
-        try {
-            a = (Unsafe) field.get(null);
-        } catch (IllegalAccessException e2) {
-            vrb.c(e2);
+        return null;
+    }
+
+    public static File c(TLObject tLObject) {
+        kj4.H(ztc.w0);
+        File L = kj4.L(tLObject, null, false, true);
+        if (L != null && L.exists()) {
+            return L;
+        }
+        File L2 = kj4.L(tLObject, null, true, true);
+        if (L2 != null && L2.exists()) {
+            return L2;
+        }
+        if (L != null) {
+            return L;
+        }
+        return L2;
+    }
+
+    public static TLRPC.Photo d(long j, TLObject tLObject) {
+        if (tLObject instanceof TL_iv.RichMessage) {
+            return f((TL_iv.RichMessage) tLObject, j);
+        }
+        if (tLObject instanceof TL_iv.Page) {
+            TL_iv.Page page = (TL_iv.Page) tLObject;
+            for (int i = 0; i < page.photos.size(); i++) {
+                TLRPC.Photo photo = page.photos.get(i);
+                if (photo.id == j) {
+                    return photo;
+                }
+            }
+            return null;
+        } else if (!(tLObject instanceof TLRPC.WebPage)) {
+            return null;
+        } else {
+            return e((TLRPC.WebPage) tLObject, j);
         }
     }
 
-    public static Object a(long j, Object obj, Object obj2) {
-        while (true) {
-            Unsafe unsafe = a;
-            Object objectVolatile = unsafe.getObjectVolatile(obj, j);
-            long j2 = j;
-            Object obj3 = obj;
-            Object obj4 = obj2;
-            if (unsafe.compareAndSwapObject(obj3, j2, objectVolatile, obj4)) {
-                return objectVolatile;
+    public static TLRPC.Photo e(TLRPC.WebPage webPage, long j) {
+        if (webPage != null && webPage.cached_page != null) {
+            TLRPC.Photo photo = webPage.photo;
+            if (photo != null && photo.id == j) {
+                return photo;
             }
-            obj = obj3;
-            j = j2;
-            obj2 = obj4;
+            for (int i = 0; i < webPage.cached_page.photos.size(); i++) {
+                TLRPC.Photo photo2 = webPage.cached_page.photos.get(i);
+                if (photo2.id == j) {
+                    return photo2;
+                }
+            }
         }
+        return null;
+    }
+
+    public static TLRPC.Photo f(TL_iv.RichMessage richMessage, long j) {
+        if (richMessage == null) {
+            return null;
+        }
+        for (int i = 0; i < richMessage.photos.size(); i++) {
+            TLRPC.Photo photo = richMessage.photos.get(i);
+            if (photo.id == j) {
+                return photo;
+            }
+        }
+        return null;
+    }
+
+    public static boolean g(TLRPC.WebPage webPage, TL_iv.PageBlock pageBlock) {
+        TLRPC.Document a;
+        if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
+            return ug7.P4(a);
+        }
+        return false;
     }
 }

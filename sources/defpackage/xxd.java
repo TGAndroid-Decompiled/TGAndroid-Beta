@@ -1,20 +1,50 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xxd extends c4 {
-    public static final Parcelable.Creator<xxd> CREATOR = new dwd((byte) 10);
-    public final int a;
+import j$.util.Objects;
+public final class xxd extends hxd {
+    public static final xxd w = new xxd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public xxd(int i) {
-        this.a = i;
+    public xxd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.s(parcel, r);
+    public final Object get(int i) {
+        jwf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final Object[] r() {
+        return this.r;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final int t() {
+        return this.s;
+    }
+
+    @Override
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

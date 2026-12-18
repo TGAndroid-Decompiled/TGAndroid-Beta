@@ -1,30 +1,17 @@
 package defpackage;
 
-import android.media.MediaDataSource;
-public final class i11 extends MediaDataSource {
-    public final byte[] a;
+import java.util.Comparator;
+public final class i11 implements Comparator {
+    public final byte a;
+    public final Object b;
 
-    public i11(byte[] bArr) {
-        this.a = bArr;
+    public i11(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final long getSize() {
-        return this.a.length;
-    }
-
-    @Override
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        byte[] bArr2 = this.a;
-        if (j >= bArr2.length) {
-            return -1;
-        }
-        int min = (int) Math.min(i2, bArr2.length - j);
-        System.arraycopy(bArr2, (int) j, bArr, i, min);
-        return min;
-    }
-
-    @Override
-    public final void close() {
+    public final int compare(java.lang.Object r13, java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i11.compare(java.lang.Object, java.lang.Object):int");
     }
 }

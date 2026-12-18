@@ -1,19 +1,20 @@
 package defpackage;
-public final class jh3 {
-    public final yub a;
-    public final char b;
-    public final boolean c;
-    public final boolean d;
-    public jh3 e;
-    public jh3 f;
-    public int g = 1;
-    public int h = 1;
 
-    public jh3(yub yubVar, char c, boolean z, boolean z2, jh3 jh3Var) {
-        this.a = yubVar;
-        this.b = c;
-        this.c = z;
-        this.d = z2;
-        this.e = jh3Var;
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
+public final class jh3 {
+    public static final Logger f = Logger.getLogger(ioc.class.getName());
+    public final re3 a;
+    public final Executor b;
+    public final fs7 c;
+    public final p8a d;
+    public final p8a e;
+
+    public jh3(Executor executor, fs7 fs7Var, re3 re3Var, p8a p8aVar, p8a p8aVar2) {
+        this.b = executor;
+        this.c = fs7Var;
+        this.a = re3Var;
+        this.d = p8aVar;
+        this.e = p8aVar2;
     }
 }

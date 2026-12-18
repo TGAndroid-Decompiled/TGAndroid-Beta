@@ -1,55 +1,45 @@
 package defpackage;
+public final class jw8 {
+    public final double a;
+    public final double b;
+    public final double c;
+    public boolean d;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class jw8 implements cnc {
-    public final byte a;
-    public final lw8 b;
-
-    public jw8(lw8 lw8Var, byte b) {
-        this.a = b;
-        this.b = lw8Var;
+    public jw8(double d, double d2, double d3, int i) {
+        this.a = d;
+        this.b = d2;
+        this.c = d3;
+        this.d = true;
     }
 
-    @Override
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        int i;
-        int i2;
-        byte b = this.a;
-        lw8 lw8Var = this.b;
-        switch (b) {
-            case 0:
-                PrivacyControlActivity privacyControlActivity = lw8Var.d;
-                privacyControlActivity.N = ((Integer) obj).intValue();
-                bm.X3(privacyControlActivity.l0, privacyControlActivity.c);
-                privacyControlActivity.P0();
-                return;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                PrivacyControlActivity privacyControlActivity2 = lw8Var.d;
-                TLRPC.UserFull Y1 = privacyControlActivity2.getMessagesController().Y1(privacyControlActivity2.getUserConfig().e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                    privacyControlActivity2.getMessagesStorage().p2(Y1, false);
-                } else {
-                    tL_birthday = null;
-                }
-                privacyControlActivity2.getMessagesController().j2();
-                privacyControlActivity2.getConnectionsManager().sendRequest(updatebirthday, new kw8(lw8Var, Y1, tL_birthday, (byte) 0), 1024);
-                i = ((e) privacyControlActivity2).currentAccount;
-                oj7.s1(i).w4(0L, "BIRTHDAY_SETUP");
-                i2 = ((e) privacyControlActivity2).currentAccount;
-                uv7.f(i2).k(315, new Object[0]);
-                privacyControlActivity2.R0(true);
-                return;
+    public final float a(jw8 jw8Var) {
+        return (float) Math.sqrt(Math.pow(this.c - jw8Var.c, 2.0d) + Math.pow(this.b - jw8Var.b, 2.0d) + Math.pow(this.a - jw8Var.a, 2.0d));
+    }
+
+    public final jw8 b(jw8 jw8Var) {
+        return new jw8((this.a + jw8Var.a) * 0.5d, (this.b + jw8Var.b) * 0.5d, (this.c + jw8Var.c) * 0.5d);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof jw8)) {
+            return false;
+        }
+        jw8 jw8Var = (jw8) obj;
+        if (this.a != jw8Var.a || this.b != jw8Var.b || this.c != jw8Var.c) {
+            return false;
+        }
+        return true;
+    }
+
+    public jw8(double d, double d2, double d3) {
+        this.a = d;
+        this.b = d2;
+        this.c = d3;
     }
 }

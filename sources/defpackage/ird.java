@@ -1,77 +1,88 @@
 package defpackage;
 
-import android.os.Parcel;
 import android.os.Parcelable;
-public final class ird extends c4 {
-    public static final Parcelable.Creator<ird> CREATOR = new rvf((byte) 13);
-    public int a;
-    public final boolean b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
-    public final boolean f;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.SignInAccount;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.common.data.DataHolder;
+import com.google.android.gms.fido.common.Transport;
+import com.google.android.gms.maps.model.CameraPosition;
+public final class ird implements Parcelable.Creator {
+    public final byte a;
 
-    public ird() {
-        this.a = 0;
-        this.b = true;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = false;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
-        sb.append(this.a);
-        sb.append("' } { uploadable: '");
-        sb.append(this.b);
-        sb.append("' } ");
-        String str = this.c;
-        if (str != null) {
-            ft8.A("{ completionToken: '", str, "' } ", sb);
-        }
-        String str2 = this.d;
-        if (str2 != null) {
-            ft8.A("{ accountName: '", str2, "' } ", sb);
-        }
-        byte[] bArr = this.e;
-        if (bArr != null) {
-            sb.append("{ ssbContext: [ ");
-            for (byte b : bArr) {
-                sb.append("0x");
-                sb.append(Integer.toHexString(b));
-                sb.append(" ");
-            }
-            sb.append("] } ");
-        }
-        sb.append("{ contextOnly: '");
-        sb.append(this.f);
-        sb.append("' } }");
-        return sb.toString();
+    public ird(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        int i2 = this.a;
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        q9f.l(parcel, 3, this.c);
-        q9f.l(parcel, 4, this.d);
-        q9f.c(parcel, 5, this.e);
-        q9f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        q9f.s(parcel, r);
+    public final java.lang.Object createFromParcel(android.os.Parcel r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ird.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
-    public ird(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
-        this.e = bArr;
-        this.f = z2;
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new p2c[i];
+            case 1:
+                return new ft7[i];
+            case 2:
+                return new hrd[i];
+            case 3:
+                return new GoogleSignInAccount[i];
+            case 4:
+                return new urd[i];
+            case 5:
+                return new gt7[i];
+            case 6:
+                return new gp[i];
+            case 7:
+                return new DataHolder[i];
+            case 8:
+                return new GoogleSignInOptions[i];
+            case 9:
+                return new wid[i];
+            case 10:
+                return new btd[i];
+            case 11:
+                return new dtd[i];
+            case 12:
+                return new jtd[i];
+            case 13:
+                return new ls7[i];
+            case 14:
+                return new std[i];
+            case 15:
+                return new utd[i];
+            case 16:
+                return new SignInAccount[i];
+            case 17:
+                return new dj0[i];
+            case 18:
+                return new ej0[i];
+            case 19:
+                return new zi0[i];
+            case 20:
+                return new aj0[i];
+            case 21:
+                return new bj0[i];
+            case 22:
+                return new cj0[i];
+            case 23:
+                return new SignInConfiguration[i];
+            case 24:
+                return new g2b[i];
+            case 25:
+                return new Transport[i];
+            case 26:
+                return new qz[i];
+            case 27:
+                return new ca[i];
+            case 28:
+                return new of1[i];
+            default:
+                return new CameraPosition[i];
+        }
     }
 }

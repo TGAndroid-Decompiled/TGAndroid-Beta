@@ -1,132 +1,94 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.ArrayList;
-public final class jb6 extends xg0 {
-    @Override
-    public final hb6 h(zl1 zl1Var) {
-        return new hb6(zl1Var, false, null);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class jb6 extends c4 {
+    public static final Parcelable.Creator<jb6> CREATOR = new x5g((byte) 2);
+    public final long a;
+    public final int b;
+    public final boolean c;
+    public final String d;
+    public final cde e;
+
+    public jb6(long j, int i, boolean z, String str, cde cdeVar) {
+        this.a = j;
+        this.b = i;
+        this.c = z;
+        this.d = str;
+        this.e = cdeVar;
     }
 
-    @Override
-    public final void k(android.graphics.Canvas r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jb6.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        float f;
-        ArrayList arrayList2;
-        int i2;
-        float f2;
-        float f3;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        if (this.i0 != null) {
-            int i3 = 0;
-            while (i3 < size) {
-                hb6 hb6Var = (hb6) arrayList3.get(i3);
-                boolean z2 = hb6Var.n;
-                float[] fArr = hb6Var.l;
-                Paint paint = hb6Var.b;
-                float f4 = 0.0f;
-                if (!z2 && hb6Var.o == 0.0f) {
-                    arrayList = arrayList3;
-                    i = size;
-                } else {
-                    hb6Var.e.reset();
-                    int length = this.i0.b.length;
-                    long[] jArr = hb6Var.a.a;
-                    hb6Var.f.reset();
-                    int i4 = 0;
-                    int i5 = 0;
-                    while (true) {
-                        z = xg0.B1;
-                        if (i4 >= length) {
-                            break;
-                        }
-                        float f5 = f4;
-                        long[] jArr2 = jArr;
-                        long j = jArr2[i4];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i2 = size;
-                            f = f5;
-                        } else {
-                            f = f5;
-                            am1 am1Var = this.i0;
-                            arrayList2 = arrayList3;
-                            float f6 = am1Var.b[i4] * this.D0;
-                            if (xg0.C1) {
-                                f3 = this.k0;
-                                f2 = this.l0;
-                                i2 = size;
-                            } else {
-                                i2 = size;
-                                float f7 = (float) am1Var.e;
-                                f2 = (float) am1Var.f;
-                                f3 = f7;
-                            }
-                            float f8 = (1.0f - ((((float) j) - f2) / (f3 - f2))) * this.C0;
-                            if (z) {
-                                int i6 = i5 + 1;
-                                if (i5 == 0) {
-                                    fArr[i5] = f6;
-                                    i5 += 2;
-                                    fArr[i6] = f8;
-                                } else {
-                                    fArr[i5] = f6;
-                                    fArr[i6] = f8;
-                                    int i7 = i5 + 3;
-                                    fArr[i5 + 2] = f6;
-                                    i5 += 4;
-                                    fArr[i7] = f8;
-                                }
-                            } else {
-                                Path path = hb6Var.e;
-                                if (i4 == 0) {
-                                    path.moveTo(f6, f8);
-                                } else {
-                                    path.lineTo(f6, f8);
-                                }
-                            }
-                        }
-                        i4++;
-                        jArr = jArr2;
-                        f4 = f;
-                        arrayList3 = arrayList2;
-                        size = i2;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    float f9 = f4;
-                    hb6Var.j = i5;
-                    if (hb6Var.n || hb6Var.o != f9) {
-                        paint.setAlpha((int) (hb6Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr, 0, hb6Var.j, paint);
-                        } else {
-                            canvas.drawPath(hb6Var.e, paint);
-                        }
-                    }
-                }
-                i3++;
-                arrayList3 = arrayList;
-                size = i;
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof jb6)) {
+            return false;
         }
+        jb6 jb6Var = (jb6) obj;
+        if (this.a != jb6Var.a || this.b != jb6Var.b || this.c != jb6Var.c || !ghf.a(this.d, jb6Var.d) || !ghf.a(this.e, jb6Var.e)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Integer.valueOf(this.b), Boolean.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder s = nk4.s("LastLocationRequest[");
+        long j = this.a;
+        if (j != Long.MAX_VALUE) {
+            s.append("maxAge=");
+            sfe.a(j, s);
+        }
+        int i = this.b;
+        if (i != 0) {
+            s.append(", ");
+            if (i != 0) {
+                if (i != 1) {
+                    if (i == 2) {
+                        str = "GRANULARITY_FINE";
+                    } else {
+                        ce8.d();
+                        return null;
+                    }
+                } else {
+                    str = "GRANULARITY_COARSE";
+                }
+            } else {
+                str = "GRANULARITY_PERMISSION_LEVEL";
+            }
+            s.append(str);
+        }
+        if (this.c) {
+            s.append(", bypass");
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            s.append(", moduleId=");
+            s.append(str2);
+        }
+        cde cdeVar = this.e;
+        if (cdeVar != null) {
+            s.append(", impersonation=");
+            s.append(cdeVar);
+        }
+        s.append(']');
+        return s.toString();
     }
 
     @Override
-    public final void t() {
-        this.Q0 = true;
-        super.t();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        hkf.l(parcel, 4, this.d);
+        hkf.k(parcel, 5, this.e, i);
+        hkf.s(parcel, r);
     }
 }

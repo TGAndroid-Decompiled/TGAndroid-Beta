@@ -1,83 +1,58 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class cu8 implements uf9 {
-    public final byte a;
-    public final int b;
-    public final e c;
-    public final Object d;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
+public final class cu8 {
+    public byte a;
+    public Object b;
+    public Object c;
 
-    public cu8(Object obj, int i, e eVar, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = eVar;
+    public cu8() {
+        this.b = DesugarCollections.synchronizedMap(new j3b(0));
+        this.a = (byte) 0;
     }
 
-    @Override
-    public final void c(int i, View view) {
-        ae9 ae9Var;
-        byte b = this.a;
-        e eVar = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                hu8 hu8Var = (hu8) obj;
-                if (view instanceof vt8) {
-                    vt8 vt8Var = (vt8) view;
-                    PremiumPreviewFragment.w0(i2, vt8Var.f.a);
-                    hu8Var.t(new ut8(eVar, (int) vt8Var.f.a, false));
-                    return;
-                }
+    public final void a(String str, ye6 ye6Var) {
+        Map map = (Map) this.b;
+        if (!map.containsKey(str)) {
+            map.put(str, ye6Var);
+            if (this.a > 0) {
+                new yo9(Looper.getMainLooper(), (byte) 4).post(new z02(this, ye6Var, str, (byte) 4));
                 return;
-            default:
-                o5a o5aVar = (o5a) obj;
-                ArrayList arrayList = o5aVar.r;
-                zc9 zc9Var = o5aVar.d;
-                if (i >= 0 && i < arrayList.size()) {
-                    if (!ilc.h(i2).p()) {
-                        new ut8(eVar, 24, true).show();
-                        return;
-                    }
-                    long j = ((l5a) arrayList.get(i)).a.h;
-                    if (o5aVar.h == j) {
-                        ae9Var = null;
-                    } else {
-                        ae9Var = ((l5a) arrayList.get(i)).a;
-                    }
-                    if (o5aVar.f(ae9Var)) {
-                        for (int i3 = 0; i3 < zc9Var.getChildCount(); i3++) {
-                            if (zc9Var.getChildAt(i3) == view) {
-                                float f = 50.0f;
-                                if (i3 <= 1) {
-                                    if (i3 == 0) {
-                                        f = 90.0f;
-                                    }
-                                    zc9Var.B0(-bm.M(f), 0, null);
-                                } else if (i3 >= zc9Var.getChildCount() - 2) {
-                                    if (i3 == zc9Var.getChildCount() - 1) {
-                                        f = 80.0f;
-                                    }
-                                    zc9Var.B0(bm.M(f), 0, null);
-                                }
-                            }
-                        }
-                        zc9Var.O(new j62((byte) 3));
-                        if (o5aVar.h == j) {
-                            o5aVar.h = 0L;
-                            return;
-                        }
-                        o5aVar.h = j;
-                        ((n5a) view).a(true, true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
+            return;
         }
+        nn6.k(ny6.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+    }
+
+    public final void b(Bundle bundle) {
+        Bundle bundle2;
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            ye6 ye6Var = (ye6) entry.getValue();
+            if (bundle != null) {
+                bundle2 = bundle.getBundle((String) entry.getKey());
+            } else {
+                bundle2 = null;
+            }
+            ye6Var.onCreate(bundle2);
+        }
+    }
+
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((ye6) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
+            }
+        }
+    }
+
+    public cu8(int i) {
+        this.a = i;
     }
 }

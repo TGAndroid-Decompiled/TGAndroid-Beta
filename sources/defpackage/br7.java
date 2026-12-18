@@ -1,28 +1,19 @@
 package defpackage;
+public final class br7 implements Runnable {
+    public final byte a;
+    public final sr7 b;
 
-import java.io.FilterOutputStream;
-public final class br7 extends FilterOutputStream {
-    public final void a() {
-        ((FilterOutputStream) this).out.write("0\r\n\r\n".getBytes());
+    public br7(sr7 sr7Var, byte b) {
+        this.a = b;
+        this.b = sr7Var;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.br7.a():void");
     }
 
     @Override
-    public final void write(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return;
-        }
-        ((FilterOutputStream) this).out.write(String.format("%x\r\n", Integer.valueOf(i2)).getBytes());
-        ((FilterOutputStream) this).out.write(bArr, i, i2);
-        ((FilterOutputStream) this).out.write("\r\n".getBytes());
-    }
-
-    @Override
-    public final void write(byte[] bArr) {
-        write(bArr, 0, bArr.length);
-    }
-
-    @Override
-    public final void write(int i) {
-        write(new byte[]{(byte) i}, 0, 1);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.br7.run():void");
     }
 }

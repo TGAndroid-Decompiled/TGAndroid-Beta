@@ -1,17 +1,40 @@
 package defpackage;
-public final class dr6 {
-    public static cr6 a(Object obj, Object obj2) {
-        cr6 cr6Var = (cr6) obj;
-        cr6 cr6Var2 = (cr6) obj2;
-        if (!cr6Var2.isEmpty()) {
-            if (!cr6Var.a) {
-                cr6Var = cr6Var.c();
-            }
-            cr6Var.b();
-            if (!cr6Var2.isEmpty()) {
-                cr6Var.putAll(cr6Var2);
-            }
+
+import android.content.Context;
+import org.telegram.ui.PasscodeActivity;
+public final class dr6 extends on2 {
+    public final byte h;
+    public final Object n;
+
+    public dr6(byte b, Context context, Object obj) {
+        super(context);
+        this.h = b;
+        this.n = obj;
+    }
+
+    @Override
+    public final void a() {
+        byte b = this.h;
+        Object obj = this.n;
+        switch (b) {
+            case 0:
+                ((fr6) obj).h(null);
+                return;
+            case 1:
+                ((yr6) obj).h(null);
+                return;
+            case 2:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                if (!passcodeActivity.I) {
+                    postDelayed(new p88(this, (byte) 5), 260L);
+                    return;
+                } else {
+                    passcodeActivity.C0();
+                    return;
+                }
+            default:
+                ((mqc) obj).K0();
+                return;
         }
-        return cr6Var;
     }
 }

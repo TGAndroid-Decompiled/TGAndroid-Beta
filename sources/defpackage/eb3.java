@@ -1,26 +1,47 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class eb3 extends rz2 {
-    public Object a;
-    public Object b;
-    public Serializable c;
-    public rh9 d;
-    public boolean e;
-    public int f;
-    public Object h;
-    public final jb3 n;
-    public int r;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.DataSettingsActivity;
+public final class eb3 implements DialogInterface.OnClickListener {
+    public final DataSettingsActivity a;
+    public final SharedPreferences b;
+    public final int c;
 
-    public eb3(jb3 jb3Var, rz2 rz2Var) {
-        super(rz2Var);
-        this.n = jb3Var;
+    public eb3(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
+        this.a = dataSettingsActivity;
+        this.b = sharedPreferences;
+        this.c = i;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.h = obj;
-        this.r |= Integer.MIN_VALUE;
-        return this.n.h(false, this);
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
+        DataSettingsActivity dataSettingsActivity = this.a;
+        dataSettingsActivity.getClass();
+        if (i != 0) {
+            i2 = 3;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        i2 = -1;
+                    } else {
+                        i2 = 2;
+                    }
+                } else {
+                    i2 = 1;
+                }
+            }
+        } else {
+            i2 = 0;
+        }
+        if (i2 != -1) {
+            this.b.edit().putInt("VoipDataSaving", i2).commit();
+            dataSettingsActivity.Y = true;
+        }
+        w92 w92Var = dataSettingsActivity.a;
+        if (w92Var != null) {
+            w92Var.g(this.c);
+        }
     }
 }

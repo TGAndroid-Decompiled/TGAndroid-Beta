@@ -1,115 +1,195 @@
 package defpackage;
 
-import java.util.Arrays;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class za5 implements vmc {
-    public final byte a = 0;
-    public final boolean b;
-    public final byte[] c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Handler;
+import android.os.Looper;
+import com.google.android.gms.common.api.GoogleApiActivity;
+import com.google.android.gms.common.api.Status;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class za5 implements Handler.Callback {
+    public static final Status I = new Status(4, "Sign-out occurred while this API call was in progress.", null, null);
+    public static final Status J = new Status(4, "The user must be signed in to make this API call.", null, null);
+    public static final Object K = new Object();
+    public static za5 L;
+    public volatile boolean H;
+    public int a;
+    public boolean b;
+    public p2c c;
+    public di4 d;
+    public final Context e;
+    public final ua5 f;
+    public final iga h;
+    public final AtomicInteger n;
+    public final AtomicInteger r;
+    public final ConcurrentHashMap s;
+    public final tt w;
+    public final tt x;
+    public final yo9 y;
 
-    public za5(ib5 ib5Var, byte[] bArr, eb5 eb5Var, o85 o85Var, boolean z, b95 b95Var) {
-        this.d = ib5Var;
-        this.c = bArr;
-        this.e = eb5Var;
-        this.f = o85Var;
-        this.b = z;
-        this.g = b95Var;
+    public za5(Context context, Looper looper) {
+        ua5 ua5Var = ua5.e;
+        this.a = 10000;
+        this.b = false;
+        boolean z = true;
+        this.n = new AtomicInteger(1);
+        this.r = new AtomicInteger(0);
+        this.s = new ConcurrentHashMap(5, 0.75f, 1);
+        this.w = new tt(0);
+        this.x = new tt(0);
+        this.H = true;
+        this.e = context;
+        yo9 yo9Var = new yo9(looper, this);
+        this.y = yo9Var;
+        this.f = ua5Var;
+        this.h = new iga(ua5Var);
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = l4f.d;
+        if (bool == null) {
+            bool = Boolean.valueOf((iif.a() && packageManager.hasSystemFeature("android.hardware.type.automotive")) ? z : false);
+            l4f.d = bool;
+        }
+        if (bool.booleanValue()) {
+            this.H = false;
+        }
+        yo9Var.sendMessage(yo9Var.obtainMessage(6));
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        int i;
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                ib5 ib5Var = (ib5) this.d;
-                byte[] bArr = this.c;
-                eb5 eb5Var = (eb5) this.e;
-                o85 o85Var = (o85) this.f;
-                boolean z = this.b;
-                b95 b95Var = (b95) this.g;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (bArr != null) {
-                    Arrays.fill(bArr, (byte) 0);
-                }
-                if (tL_error == null) {
-                    if (bool instanceof TLRPC.TL_boolTrue) {
-                        eb5Var.o = true;
-                        if (!z && eb5Var.l < 0) {
-                            if ("disconnect".equals(eb5Var.e)) {
-                                ib5Var.y(eb5Var, b95Var, new JSONObject(), -1, null, o85Var);
-                                return;
-                            } else if ("signData".equals(eb5Var.e)) {
-                                if (ib5Var.A(eb5Var) && !ib5Var.i(eb5Var)) {
-                                    Utilities.e.b(new kp1(ib5Var, b95Var, eb5Var, o85Var, (byte) 27));
-                                    return;
-                                } else {
-                                    ib5Var.y(eb5Var, b95Var, null, 0, "Request expired or wallet changed", o85Var);
-                                    return;
-                                }
-                            } else if ("signMessage".equals(eb5Var.e)) {
-                                WalletEngine2 walletEngine2 = ib5Var.b.b;
-                                if (walletEngine2 != null && ib5Var.A(eb5Var) && !ib5Var.i(eb5Var)) {
-                                    hb5 hb5Var = eb5Var.f;
-                                    walletEngine2.signMessage(b95Var, hb5Var, "ton-connect:" + eb5Var.a.id + ":" + eb5Var.b, new wv0(ib5Var, eb5Var, b95Var, o85Var, (byte) 8));
-                                    return;
-                                }
-                                ib5Var.y(eb5Var, b95Var, null, 0, "Wallet unavailable or request expired", o85Var);
-                                return;
-                            } else {
-                                ib5Var.B(eb5Var, b95Var, o85Var);
-                                return;
-                            }
-                        }
-                        if (z) {
-                            i = 300;
-                            str = "User declined the request";
-                        } else {
-                            i = eb5Var.l;
-                            str = eb5Var.j;
-                        }
-                        ib5Var.y(eb5Var, b95Var, null, i, str, o85Var);
-                        return;
-                    }
-                } else if ("TONCONNECT_REQUEST_ALREADY_CLAIMED".equals(tL_error.text) || "TONCONNECT_REQUEST_EXPIRED".equals(tL_error.text) || "TONCONNECT_REQUEST_NOT_FOUND".equals(tL_error.text)) {
-                    eb5Var.n = true;
-                }
-                o85Var.a(ib5.z(tL_error, "claimRequest"));
-                return;
-            default:
-                boolean z2 = this.b;
-                obd obdVar = (obd) this.d;
-                TLRPC.WidgetQueryType widgetQueryType = (TLRPC.WidgetQueryType) this.e;
-                byte[] bArr2 = this.c;
-                int[] iArr = (int[]) this.f;
-                so3 so3Var = (so3) this.g;
-                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (!z2 && tL_error2 != null && (str2 = tL_error2.text) != null && (str2.startsWith("INPUT_METHOD_INVALID") || tL_error2.text.startsWith("INPUT_CONSTRUCTOR_INVALID"))) {
-                    rbd.k[obdVar.b] = true;
-                    rbd.z(obdVar, widgetQueryType, bArr2, iArr, so3Var);
-                    return;
-                }
-                so3Var.a(tL_messages_botWidgetQueryAnswer, tL_error2);
-                return;
+    public static void a() {
+        synchronized (K) {
+            za5 za5Var = L;
+            if (za5Var != null) {
+                za5Var.r.incrementAndGet();
+                yo9 yo9Var = za5Var.y;
+                yo9Var.sendMessageAtFrontOfQueue(yo9Var.obtainMessage(10));
+            }
         }
     }
 
-    public za5(boolean z, obd obdVar, TLRPC.WidgetQueryType widgetQueryType, byte[] bArr, int[] iArr, so3 so3Var) {
-        this.b = z;
-        this.d = obdVar;
-        this.e = widgetQueryType;
-        this.c = bArr;
-        this.f = iArr;
-        this.g = so3Var;
+    public static Status d(ip ipVar, sw2 sw2Var) {
+        String str = ipVar.b.c;
+        String valueOf = String.valueOf(sw2Var);
+        StringBuilder sb = new StringBuilder(str.length() + 63 + valueOf.length());
+        sb.append("API: ");
+        sb.append(str);
+        sb.append(" is not available on this device. Connection failed with: ");
+        sb.append(valueOf);
+        return new Status(17, sb.toString(), sw2Var.c, sw2Var);
+    }
+
+    public static za5 e(Context context) {
+        za5 za5Var;
+        synchronized (K) {
+            za5Var = L;
+            if (za5Var == null) {
+                Looper looper = kzf.a().getLooper();
+                Context applicationContext = context.getApplicationContext();
+                Object obj = ua5.d;
+                za5 za5Var2 = new za5(applicationContext, looper);
+                L = za5Var2;
+                za5Var = za5Var2;
+            }
+        }
+        return za5Var;
+    }
+
+    public final bsd b(ta5 ta5Var) {
+        ip ipVar = ta5Var.f;
+        ConcurrentHashMap concurrentHashMap = this.s;
+        bsd bsdVar = (bsd) concurrentHashMap.get(ipVar);
+        if (bsdVar == null) {
+            bsdVar = new bsd(this, ta5Var);
+            concurrentHashMap.put(ipVar, bsdVar);
+        }
+        if (bsdVar.b.w()) {
+            this.x.add(ipVar);
+        }
+        bsdVar.o();
+        return bsdVar;
+    }
+
+    public final void c(com.google.android.gms.tasks.TaskCompletionSource r9, int r10, defpackage.ta5 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.za5.c(com.google.android.gms.tasks.TaskCompletionSource, int, ta5):void");
+    }
+
+    public final boolean f() {
+        if (!this.b) {
+            z2a z2aVar = (z2a) y2a.V().b;
+            if (z2aVar == null || z2aVar.b) {
+                int O = this.h.O(203400000);
+                if (O != -1 && O != 0) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final boolean g(sw2 sw2Var, int i) {
+        PendingIntent pendingIntent;
+        int intValue;
+        ua5 ua5Var = this.f;
+        ua5Var.getClass();
+        Context context = this.e;
+        if (!y16.f(context)) {
+            boolean b = sw2Var.b();
+            int i2 = sw2Var.b;
+            if (b) {
+                pendingIntent = sw2Var.c;
+            } else {
+                pendingIntent = null;
+                Intent a = ua5Var.a(i2, context, null);
+                if (a != null) {
+                    pendingIntent = PendingIntent.getActivity(context, 0, a, 201326592);
+                }
+            }
+            if (pendingIntent != null) {
+                int i3 = GoogleApiActivity.b;
+                Intent intent = new Intent(context, GoogleApiActivity.class);
+                intent.putExtra("pending_intent", pendingIntent);
+                intent.putExtra("failing_client_id", i);
+                intent.putExtra("notify_manager", true);
+                ua5Var.g(context, i2, PendingIntent.getActivity(context, 0, intent, itd.a | 134217728));
+                Integer num = sw2Var.e;
+                if (num == null) {
+                    intValue = -1;
+                } else {
+                    intValue = num.intValue();
+                }
+                int i4 = intValue;
+                urd urdVar = new urd(i4, sw2Var.b, System.currentTimeMillis(), context.getPackageName(), false);
+                di4 di4Var = ua5Var.c;
+                di4 di4Var2 = di4Var;
+                if (di4Var == null) {
+                    ?? ta5Var = new ta5(context, di4.n, yo.g, sa5.c);
+                    ua5Var.c = ta5Var;
+                    di4Var2 = ta5Var;
+                }
+                e2c b2 = f2c.b();
+                b2.c = new lf4[]{d4e.b};
+                b2.b = false;
+                b2.a = new d99(urdVar, (byte) 23);
+                di4Var2.e(2, b2.a());
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void h(sw2 sw2Var, int i) {
+        if (!g(sw2Var, i)) {
+            yo9 yo9Var = this.y;
+            yo9Var.sendMessage(yo9Var.obtainMessage(5, i, 0, sw2Var));
+        }
+    }
+
+    @Override
+    public final boolean handleMessage(android.os.Message r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.za5.handleMessage(android.os.Message):boolean");
     }
 }

@@ -1,45 +1,37 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.ColorFilter;
 import android.graphics.drawable.Drawable;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class nk8 extends wna {
-    public final FrameLayout Q2;
-    public final boolean R2;
-    public final PhotoViewer S2;
+public final class nk8 extends pq2 {
+    public final byte H;
 
-    public nk8(PhotoViewer photoViewer, Context context, gw1 gw1Var, ArrayList arrayList, String str, Integer num, FrameLayout frameLayout, boolean z) {
-        super(context, gw1Var, arrayList, null, null, false, str, null, false, true, false, num, null);
-        this.S2 = photoViewer;
-        this.Q2 = frameLayout;
-        this.R2 = z;
+    public nk8(Drawable drawable, Drawable drawable2, int i, int i2) {
+        super(drawable, drawable2, i, i2);
+        this.H = (byte) 3;
     }
 
     @Override
-    public final void F() {
-        super.F();
-        if (this.R2) {
-            bm.g3(new j28(this, (byte) 27), 50L);
-        }
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.S2;
-        photoViewer.e0.softInputMode = 272;
-        try {
-            ((WindowManager) photoViewer.E.getSystemService("window")).updateViewLayout(photoViewer.h0, photoViewer.e0);
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.H;
     }
 
-    @Override
-    public final void G0(wo6 wo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        bm.g3(new qa6(this, this.Q2, wo6Var, i, (byte) 22), 250L);
+    public nk8(Drawable drawable, Drawable drawable2, byte b) {
+        super(drawable, drawable2);
+        this.H = b;
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    private final void e(ColorFilter colorFilter) {
     }
 }

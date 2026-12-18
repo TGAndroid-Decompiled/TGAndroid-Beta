@@ -1,28 +1,25 @@
 package defpackage;
+public final class sd1 extends jo {
+    public final byte e0;
+    public final td1 f0;
 
-import android.widget.FrameLayout;
-public interface sd1 {
-    long D();
+    public sd1(td1 td1Var, byte b) {
+        super(true, false, false);
+        this.e0 = b;
+        this.f0 = td1Var;
+    }
 
-    FrameLayout J();
-
-    long K();
-
-    long T();
-
-    void W(yd1 yd1Var);
-
-    void d0(long j);
-
-    void g0(h74 h74Var);
-
-    void l(boolean z);
-
-    FrameLayout o();
-
-    cyb q();
-
-    yd1 r();
-
-    yd1 x();
+    @Override
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        td1 td1Var = this.f0;
+        switch (b) {
+            case 0:
+                td1Var.invalidateSelf();
+                return;
+            default:
+                td1Var.invalidateSelf();
+                return;
+        }
+    }
 }

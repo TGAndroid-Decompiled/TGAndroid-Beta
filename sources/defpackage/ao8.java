@@ -1,69 +1,221 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.os.Build;
-import android.view.Surface;
-public final class ao8 extends Surface {
-    public static int d;
-    public static boolean e;
-    public final boolean a;
-    public final zn8 b;
-    public boolean c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class ao8 extends FrameLayout {
+    public static final float R = cm.M(20.0f);
+    public static final float S = cm.M(30.0f);
+    public static final float T = cm.M(30.0f);
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public boolean K;
+    public int L;
+    public Paint M;
+    public Paint N;
+    public boolean O;
+    public zn8 P;
+    public int Q;
+    public PointF a;
+    public float b;
+    public float c;
+    public g4b d;
+    public PointF e;
+    public float f;
+    public float h;
+    public float n;
+    public RectF r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public ao8(zn8 zn8Var, SurfaceTexture surfaceTexture, boolean z) {
-        super(surfaceTexture);
-        this.b = zn8Var;
-        this.a = z;
+    public static float a(float f) {
+        return (f * 3.1415927f) / 180.0f;
     }
 
-    public static int a(Context context) {
-        boolean z;
-        try {
-            int i = Build.VERSION.SDK_INT;
-            if (i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) {
-                z = false;
-            } else {
-                z = eze.b("EGL_EXT_protected_content");
-            }
-            if (!z) {
-                return 0;
-            }
-            if (eze.b("EGL_KHR_surfaceless_context")) {
-                return 1;
-            }
-            return 2;
-        } catch (a45 e2) {
-            nqd.c("PlaceholderSurface", "Failed to determine secure mode due to GL error: " + e2.getMessage());
-            return 0;
+    public static float b(MotionEvent motionEvent) {
+        if (motionEvent.getPointerCount() != 2) {
+            return 0.0f;
         }
+        float x = motionEvent.getX(0);
+        float y = motionEvent.getY(0);
+        float x2 = x - motionEvent.getX(1);
+        float y2 = y - motionEvent.getY(1);
+        return (float) Math.sqrt((y2 * y2) + (x2 * x2));
     }
 
-    public static synchronized boolean b(Context context) {
-        boolean z;
-        synchronized (ao8.class) {
-            z = true;
-            if (!e) {
-                d = a(context);
-                e = true;
+    private PointF getActualCenterPoint() {
+        int i;
+        g4b g4bVar = this.d;
+        float f = g4bVar.a;
+        float width = (this.e.x * f) + ((getWidth() - f) / 2.0f);
+        if (!this.O) {
+            i = cm.m;
+        } else {
+            i = 0;
+        }
+        float height = getHeight();
+        float f2 = g4bVar.b;
+        float x = fr1.x(height, f2, 2.0f, i);
+        float f3 = g4bVar.a;
+        return new PointF(width, (this.e.y * f3) + nk4.y(f3, f2, 2.0f, x));
+    }
+
+    private float getActualInnerRadius() {
+        g4b g4bVar = this.d;
+        return Math.min(g4bVar.a, g4bVar.b) * this.f;
+    }
+
+    private float getActualOuterRadius() {
+        g4b g4bVar = this.d;
+        return Math.min(g4bVar.a, g4bVar.b) * this.h;
+    }
+
+    public final void c(int r22, android.view.MotionEvent r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ao8.c(int, android.view.MotionEvent):void");
+    }
+
+    public final void d(int i, MotionEvent motionEvent) {
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3 || i == 4 || i == 5) {
+                    this.Q = 1;
+                    return;
+                }
+                return;
             }
-            if (d == 0) {
-                z = false;
+        } else {
+            this.x = b(motionEvent);
+            this.y = 1.0f;
+            this.Q = 5;
+        }
+        float b = b(motionEvent);
+        float B = y40.B(b - this.x, cm.p, 0.01f, this.y);
+        this.y = B;
+        float max = Math.max(0.1f, this.f * B);
+        this.f = max;
+        this.h = Math.max(max + 0.02f, this.h * this.y);
+        this.y = 1.0f;
+        this.x = b;
+        invalidate();
+        zn8 zn8Var = this.P;
+        if (zn8Var != null) {
+            PointF pointF = this.e;
+            float f = this.f;
+            float f2 = this.h;
+            ko8 ko8Var = ((do8) zn8Var).a;
+            ko8Var.e0 = f2;
+            ko8Var.f0 = pointF;
+            ko8Var.g0 = f;
+            ko8Var.h0 = a(this.n) + 1.5707964f;
+            gn4 gn4Var = ko8Var.p0;
+            if (gn4Var != null) {
+                gn4Var.b(false, false, false);
             }
         }
-        return z;
     }
 
     @Override
-    public final void release() {
-        super.release();
-        synchronized (this.b) {
-            if (!this.c) {
-                zn8 zn8Var = this.b;
-                zn8Var.b.getClass();
-                zn8Var.b.sendEmptyMessage(2);
-                this.c = true;
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        Canvas canvas2 = canvas;
+        Paint paint2 = this.N;
+        RectF rectF = this.r;
+        Paint paint3 = paint2;
+        Paint paint4 = this.M;
+        super.onDraw(canvas);
+        PointF actualCenterPoint = getActualCenterPoint();
+        float actualInnerRadius = getActualInnerRadius();
+        float actualOuterRadius = getActualOuterRadius();
+        canvas2.translate(actualCenterPoint.x, actualCenterPoint.y);
+        int i = this.L;
+        int i2 = 0;
+        if (i == 0) {
+            canvas2.rotate(this.n);
+            float M = cm.M(6.0f);
+            float M2 = cm.M(12.0f);
+            float M3 = cm.M(1.5f);
+            int i3 = 0;
+            while (i3 < 30) {
+                float f = M2 + M;
+                float f2 = i3 * f;
+                float f3 = -actualInnerRadius;
+                float f4 = f2 + M2;
+                float f5 = M3 - actualInnerRadius;
+                canvas2.drawRect(f2, f3, f4, f5, paint4);
+                float f6 = ((-i3) * f) - M;
+                float f7 = f6 - M2;
+                canvas.drawRect(f7, f3, f6, f5, paint4);
+                float f8 = M3 + actualInnerRadius;
+                float f9 = actualInnerRadius;
+                canvas.drawRect(f2, f9, f4, f8, paint4);
+                canvas.drawRect(f7, f9, f6, f8, paint4);
+                i3++;
+                canvas2 = canvas;
+                actualInnerRadius = f9;
+            }
+            float M4 = cm.M(6.0f);
+            while (i2 < 64) {
+                float f10 = M4 + M;
+                float f11 = i2 * f10;
+                float f12 = -actualOuterRadius;
+                float f13 = M4 + f11;
+                float f14 = M3 - actualOuterRadius;
+                canvas.drawRect(f11, f12, f13, f14, paint4);
+                float f15 = ((-i2) * f10) - M;
+                float f16 = f15 - M4;
+                canvas.drawRect(f16, f12, f15, f14, paint4);
+                float f17 = M3 + actualOuterRadius;
+                float f18 = actualOuterRadius;
+                canvas.drawRect(f11, f18, f13, f17, paint4);
+                canvas.drawRect(f16, f18, f15, f17, paint4);
+                i2++;
+                actualOuterRadius = f18;
+            }
+            paint = paint4;
+        } else {
+            paint = paint4;
+            if (i == 1) {
+                float f19 = -actualInnerRadius;
+                rectF.set(f19, f19, actualInnerRadius, actualInnerRadius);
+                int i4 = 0;
+                while (i4 < 22) {
+                    Paint paint5 = paint3;
+                    RectF rectF2 = rectF;
+                    canvas.drawArc(rectF2, i4 * 16.35f, 10.2f, false, paint5);
+                    i4++;
+                    rectF = rectF2;
+                    paint3 = paint5;
+                }
+                RectF rectF3 = rectF;
+                Paint paint6 = paint3;
+                float f20 = -actualOuterRadius;
+                rectF3.set(f20, f20, actualOuterRadius, actualOuterRadius);
+                while (i2 < 64) {
+                    canvas.drawArc(rectF3, 5.62f * i2, 3.6f, false, paint6);
+                    i2++;
+                }
             }
         }
+        canvas.drawCircle(0.0f, 0.0f, cm.M(8.0f), paint);
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ao8.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setDelegate(zn8 zn8Var) {
+        this.P = zn8Var;
+    }
+
+    public void setType(int i) {
+        this.L = i;
+        invalidate();
     }
 }

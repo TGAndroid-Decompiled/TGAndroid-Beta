@@ -1,101 +1,46 @@
 package defpackage;
+public final class df5 implements yvc {
+    public final sf5 a;
+    public final boolean[] b;
+    public final f71 c;
+    public final f71 d;
+    public final wf5 e;
+    public final mx7 f;
+    public final boolean[] g;
+    public final f6c h;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class df5 implements ld9 {
-    private final Path a = new Path();
-    public final Paint b;
-    public final xf5 c;
-
-    public df5(xf5 xf5Var) {
-        this.c = xf5Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-14603467);
+    public df5(sf5 sf5Var, boolean[] zArr, f71 f71Var, f71 f71Var2, wf5 wf5Var, mx7 mx7Var, boolean[] zArr2, f6c f6cVar) {
+        this.a = sf5Var;
+        this.b = zArr;
+        this.c = f71Var;
+        this.d = f71Var2;
+        this.e = wf5Var;
+        this.f = mx7Var;
+        this.g = zArr2;
+        this.h = f6cVar;
     }
 
     @Override
-    public final void m(View view, ae9 ae9Var, boolean z, boolean z2) {
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = ae9Var.f;
-        if (str == null) {
-            str = "👍";
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        long j = ae9Var.g;
-        if (j != 0) {
-            tL_messageEntityCustomEmoji.document_id = j;
-            tL_messageEntityCustomEmoji.offset = 0;
-            tL_messageEntityCustomEmoji.length = str.length();
-            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
-        }
-        xf5 xf5Var = this.c;
-        xf5Var.o1(tL_textWithEntities);
-        de5 de5Var = xf5Var.w1;
-        if (de5Var.o()) {
-            de5Var.k();
-        } else {
-            de5Var.l();
-        }
-        z73 reactionsWindow = xf5Var.z1.getReactionsWindow();
-        if (reactionsWindow != null && !reactionsWindow.r) {
-            xf5Var.z1.getReactionsWindow().e();
-            xf5Var.z1.k();
-        }
-    }
-
-    @Override
-    public final boolean n() {
-        return false;
-    }
-
-    @Override
-    public final boolean o() {
-        return false;
-    }
-
-    @Override
-    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        int i2 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        Paint paint = this.b;
-        if (i2 > 0) {
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, paint);
-        }
-        if (Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated()) {
-            xf5 xf5Var = this.c;
-            if (xf5Var.C4 != null) {
-                canvas.save();
-                if (i2 > 0) {
-                    this.a.rewind();
-                    this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
-                    this.a.close();
-                    canvas.clipPath(this.a);
+    public final void a(Object obj) {
+        f71 f71Var;
+        Boolean bool = (Boolean) obj;
+        sf5 sf5Var = this.a;
+        if (!sf5Var.m && !sf5Var.n) {
+            boolean booleanValue = bool.booleanValue();
+            boolean[] zArr = this.b;
+            if (booleanValue || zArr[0]) {
+                f71 f71Var2 = this.c;
+                f71Var2.setEnabled(false);
+                f71 f71Var3 = this.d;
+                f71Var3.setEnabled(false);
+                if (bool.booleanValue()) {
+                    f71Var = f71Var3;
                 } else {
-                    canvas.clipRect(rectF);
+                    f71Var = f71Var2;
                 }
-                canvas.translate(-xf5Var.z1.getX(), -xf5Var.z1.getY());
-                float f4 = xf5Var.D4;
-                canvas.scale(f4, f4);
-                canvas.drawRenderNode(xf5Var.C4);
-                canvas.restore();
+                f71Var.setLoading(true);
+                this.e.e(sf5Var, bool.booleanValue(), new if5(f71Var2, f71Var3, this.f, this.g, this.h, sf5Var, zArr));
             }
         }
-    }
-
-    @Override
-    public final boolean y() {
-        return true;
-    }
-
-    @Override
-    public final void u() {
     }
 }

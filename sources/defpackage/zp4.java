@@ -1,77 +1,26 @@
 package defpackage;
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-import android.widget.RelativeLayout;
-public final class zp4 extends Animation {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final float d;
-    public final hq4 e;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
+public final class zp4 extends BroadcastReceiver {
+    public static final AtomicReference b = new AtomicReference();
+    public final Context a;
 
-    public zp4(hq4 hq4Var, int i, int i2, float f, byte b) {
-        this.a = b;
-        this.e = hq4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f;
+    public zp4(Context context) {
+        this.a = context;
     }
 
     @Override
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        float f2 = this.d;
-        hq4 hq4Var = this.e;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                int i3 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout = hq4Var.f;
-                hq4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
-                if (hq4Var.M) {
-                    RelativeLayout relativeLayout2 = hq4Var.f;
-                    relativeLayout2.setY(f2 - relativeLayout2.getHeight());
-                    hq4Var.g();
-                    return;
-                }
-                return;
-            case 1:
-                RelativeLayout relativeLayout3 = hq4Var.f;
-                hq4.l(relativeLayout3, ((int) (f * (i2 - i))) + i, relativeLayout3.getLayoutParams().height);
-                RelativeLayout relativeLayout4 = hq4Var.f;
-                relativeLayout4.setX(f2 - relativeLayout4.getWidth());
-                hq4Var.g.setX(relativeLayout4.getWidth() - i);
-                hq4Var.h.setX(relativeLayout4.getWidth() - i2);
-                return;
-            case 2:
-                int i4 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout5 = hq4Var.f;
-                hq4.l(relativeLayout5, relativeLayout5.getLayoutParams().width, i4 + i);
-                if (hq4Var.M) {
-                    RelativeLayout relativeLayout6 = hq4Var.f;
-                    relativeLayout6.setY(f2 - (relativeLayout6.getHeight() - i));
-                    hq4Var.g();
-                    return;
-                }
-                return;
-            default:
-                RelativeLayout relativeLayout7 = hq4Var.f;
-                hq4.l(relativeLayout7, ((int) (f * (i2 - i))) + i, relativeLayout7.getLayoutParams().height);
-                RelativeLayout relativeLayout8 = hq4Var.f;
-                relativeLayout8.setX(f2 - relativeLayout8.getWidth());
-                hq4Var.g.setX(relativeLayout8.getWidth() - i2);
-                hq4Var.h.setX(relativeLayout8.getWidth() - i);
-                return;
+    public final void onReceive(Context context, Intent intent) {
+        synchronized (aq4.k) {
+            Iterator it = ((kt) aq4.l.values()).iterator();
+            while (it.hasNext()) {
+                ((aq4) it.next()).e();
+            }
         }
-    }
-
-    public zp4(hq4 hq4Var, int i, int i2, float f, float f2, byte b) {
-        this.a = b;
-        this.e = hq4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f2;
+        this.a.unregisterReceiver(this);
     }
 }

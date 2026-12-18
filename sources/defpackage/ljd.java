@@ -1,16 +1,12 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class ljd extends sr5 {
-    public final TaskCompletionSource b;
+import java.util.HashMap;
+public final class ljd {
+    public final int a;
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
 
-    public ljd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override
-    public final void T(Status status) {
-        hbf.a(status, null, this.b);
+    public ljd(int i) {
+        this.a = i;
     }
 }

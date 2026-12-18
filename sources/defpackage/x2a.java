@@ -1,43 +1,27 @@
 package defpackage;
 
-import android.app.Application;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
-import java.util.List;
+import org.json.JSONObject;
 public abstract class x2a {
-    public static final List a = fo2.b(Application.class, o2a.class);
-    public static final List b = fo2.a(o2a.class);
+    public static final ah3 a;
 
-    public static final Constructor a(Class cls, List list) {
-        list.getClass();
-        Constructor<?>[] constructors = cls.getConstructors();
-        constructors.getClass();
-        for (Constructor<?> constructor : constructors) {
-            Class<?>[] parameterTypes = constructor.getParameterTypes();
-            parameterTypes.getClass();
-            List h = st.h(parameterTypes);
-            if (list.equals(h)) {
-                return constructor;
-            }
-            if (list.size() == h.size() && h.containsAll(list)) {
-                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
-            }
-        }
-        return null;
+    static {
+        o86 o86Var = new o86();
+        i90 i90Var = i90.a;
+        o86Var.a(x2a.class, i90Var);
+        o86Var.a(ec0.class, i90Var);
+        a = new ah3(o86Var);
     }
 
-    public static final asc b(Class cls, Constructor constructor, Object... objArr) {
-        try {
-            return (asc) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
-        } catch (IllegalAccessException e) {
-            jy9.d("Failed to access ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
-        } catch (InvocationTargetException e3) {
-            rfc.h("An exception happened in constructor of " + cls, e3.getCause());
-            return null;
+    public static ec0 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String string = jSONObject.getString("rolloutId");
+        String string2 = jSONObject.getString("parameterKey");
+        String string3 = jSONObject.getString("parameterValue");
+        String string4 = jSONObject.getString("variantId");
+        long j = jSONObject.getLong("templateVersion");
+        if (string3.length() > 256) {
+            string3 = string3.substring(0, 256);
         }
+        return new ec0(string, string2, string3, string4, j);
     }
 }

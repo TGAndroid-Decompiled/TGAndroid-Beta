@@ -1,124 +1,67 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class yf1 implements Runnable {
-    public final byte a = 1;
-    public final boolean b;
-    public final boolean c;
-    public final int d;
-    public final Object e;
-    public final Serializable f;
-    public final TLObject h;
-    public final Object n;
-    public final Object r;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import java.net.MalformedURLException;
+import java.net.URL;
+public final class yf1 implements eoc {
+    public final ah3 a;
+    public final ConnectivityManager b;
+    public final Context c;
+    public final URL d;
+    public final cn2 e;
+    public final cn2 f;
 
-    public yf1(zf1 zf1Var, String str, TLObject tLObject, int i, boolean z, TLRPC.TL_error tL_error, TLRPC.TL_username tL_username, boolean z2) {
-        this.e = zf1Var;
-        this.f = str;
-        this.h = tLObject;
-        this.d = i;
-        this.b = z;
-        this.n = tL_error;
-        this.r = tL_username;
-        this.c = z2;
+    public yf1(Context context, cn2 cn2Var, cn2 cn2Var2) {
+        o86 o86Var = new o86();
+        b70 b70Var = b70.a;
+        o86Var.a(wi0.class, b70Var);
+        o86Var.a(s90.class, b70Var);
+        i70 i70Var = i70.a;
+        o86Var.a(fq6.class, i70Var);
+        o86Var.a(xb0.class, i70Var);
+        c70 c70Var = c70.a;
+        o86Var.a(um2.class, c70Var);
+        o86Var.a(t90.class, c70Var);
+        a70 a70Var = a70.a;
+        o86Var.a(xk.class, a70Var);
+        o86Var.a(q90.class, a70Var);
+        h70 h70Var = h70.a;
+        o86Var.a(cq6.class, h70Var);
+        o86Var.a(wb0.class, h70Var);
+        d70 d70Var = d70.a;
+        o86Var.a(rt2.class, d70Var);
+        o86Var.a(u90.class, d70Var);
+        g70 g70Var = g70.a;
+        o86Var.a(le4.class, g70Var);
+        o86Var.a(pb0.class, g70Var);
+        f70 f70Var = f70.a;
+        o86Var.a(ke4.class, f70Var);
+        o86Var.a(ob0.class, f70Var);
+        j70 j70Var = j70.a;
+        o86Var.a(ay7.class, j70Var);
+        o86Var.a(zb0.class, j70Var);
+        e70 e70Var = e70.a;
+        o86Var.a(jd4.class, e70Var);
+        o86Var.a(nb0.class, e70Var);
+        o86Var.d = true;
+        this.a = new ah3(o86Var);
+        this.c = context;
+        this.b = (ConnectivityManager) context.getSystemService("connectivity");
+        this.d = b(t71.c);
+        this.e = cn2Var2;
+        this.f = cn2Var;
     }
 
-    @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        TLObject tLObject = this.h;
-        Serializable serializable = this.f;
-        Object obj3 = this.e;
-        switch (b) {
-            case 0:
-                zf1 zf1Var = (zf1) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TLRPC.TL_username tL_username = (TLRPC.TL_username) obj;
-                ig1 ig1Var = zf1Var.a;
-                ArrayList arrayList = ig1Var.x;
-                ArrayList arrayList2 = ig1Var.w;
-                arrayList.remove((String) serializable);
-                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
-                int i2 = this.d;
-                boolean z2 = this.b;
-                TLRPC.TL_username tL_username2 = null;
-                if (z) {
-                    ig1Var.o0(i2, z2, false);
-                } else {
-                    boolean z3 = this.c;
-                    if (tL_error != null && "USERNAMES_ACTIVE_TOO_MUCH".equals(tL_error.text)) {
-                        tL_username.active = z2;
-                        ig1Var.o0(i2, z2, false);
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ig1Var.getResourceProvider(), ig1Var.getParentActivity());
-                        String M0 = ki6.M0(2131743230, null);
-                        de deVar = alertDialog$Builder.a;
-                        deVar.S = M0;
-                        deVar.U = ki6.M0(2131743231, null);
-                        alertDialog$Builder.j(ki6.M0(2131747473, null), new vh(zf1Var, tL_username, z3, (byte) 4));
-                        alertDialog$Builder.o();
-                    } else {
-                        ig1Var.p0(tL_username, z3, true);
-                    }
-                }
-                i = ((e) ig1Var).currentAccount;
-                TLRPC.User X1 = oj7.s1(i).X1(Long.valueOf(ig1Var.g0()));
-                ig1Var.getMessagesController().J5(tL_username.username, X1, tL_username.active);
-                if (ig1Var.y != 0 && arrayList2 != null) {
-                    int size = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        Object obj4 = arrayList2.get(i3);
-                        i3++;
-                        if (((TLRPC.TL_username) obj4).active) {
-                            return;
-                        }
-                    }
-                    int size2 = arrayList2.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < size2) {
-                            Object obj5 = arrayList2.get(i4);
-                            i4++;
-                            TLRPC.TL_username tL_username3 = (TLRPC.TL_username) obj5;
-                            if (tL_username3.editable) {
-                                tL_username2 = tL_username3;
-                            }
-                        }
-                    }
-                    if (tL_username2 != null) {
-                        ig1Var.p0(tL_username2, true, false);
-                        ig1Var.getMessagesController().J5(tL_username2.username, X1, tL_username2.active);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                tga tgaVar = (tga) obj3;
-                cm7 messagesStorage = tgaVar.getMessagesStorage();
-                boolean z4 = this.b;
-                messagesStorage.n1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
-                bm.f3(new ux9(tgaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
-                return;
+    public static URL b(String str) {
+        try {
+            return new URL(str);
+        } catch (MalformedURLException e) {
+            throw new IllegalArgumentException(y40.i("Invalid url: ", str), e);
         }
     }
 
-    public yf1(tga tgaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
-        this.e = tgaVar;
-        this.f = arrayList;
-        this.b = z;
-        this.c = z2;
-        this.h = message;
-        this.n = arrayList2;
-        this.r = arrayList3;
-        this.d = i;
+    public final defpackage.lb0 a(defpackage.lb0 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yf1.a(lb0):lb0");
     }
 }

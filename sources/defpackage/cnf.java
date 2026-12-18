@@ -1,17 +1,17 @@
 package defpackage;
+public final class cnf implements j58 {
+    public static final cnf a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class cnf implements gn9 {
-    public final Status a;
-    public final pkd b;
-
-    public cnf(Status status, pkd pkdVar) {
-        this.a = status;
-        this.b = pkdVar;
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

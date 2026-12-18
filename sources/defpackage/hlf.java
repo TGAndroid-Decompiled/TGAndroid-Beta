@@ -1,34 +1,17 @@
 package defpackage;
-public final class hlf extends puf {
-    private static final hlf zzb;
-    private int zzd;
-    private String zze = "";
-    private long zzf;
+public final class hlf implements j58 {
+    public static final hlf a = new Object();
 
     static {
-        hlf hlfVar = new hlf();
-        zzb = hlfVar;
-        puf.e(hlf.class, hlfVar);
+        cyb.w(cyb.n(i8e.class, new d6e(1)));
     }
 
     @Override
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ouf(zzb);
-                }
-                return new hlf();
-            }
-            return new mwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

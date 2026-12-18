@@ -1,17 +1,20 @@
 package defpackage;
-public final class rbf implements iz7 {
-    public static final rbf a = new Object();
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+public abstract class rbf {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, n16 n16Var) {
+        if (editorInfo != null) {
+            if (Build.VERSION.SDK_INT >= 25) {
+                return new l16(inputConnection, n16Var);
+            }
+            if (o04.a(editorInfo).length == 0) {
+                return inputConnection;
+            }
+            return new m16(inputConnection, n16Var);
         }
-        throw new ClassCastException();
+        ild.c("editorInfo must be non-null");
+        return null;
     }
 }

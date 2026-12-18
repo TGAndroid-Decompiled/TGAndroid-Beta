@@ -1,196 +1,81 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.GradientDrawable;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import org.json.JSONArray;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ue5 extends uh5 {
-    public final ze5 n1;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class ue5 implements rvc {
+    public final byte a = 1;
+    public final wf5 b;
+    public final TL_wallet.tonConnectSession c;
+    public final String d;
+    public final byte[] e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public ue5(ze5 ze5Var, Context context, TLRPC.Chat chat, boolean z) {
-        super(context, false);
-        int i;
-        int i2;
-        int i3;
-        this.n1 = ze5Var;
-        int i4 = gyb.Og;
-        int v0 = gyb.v0(null, i4, false);
-        izb.x(this.b, this.q0, i4, null, PorterDuff.Mode.MULTIPLY);
-        qh5 qh5Var = new qh5(this, context);
-        this.b = qh5Var;
-        qh5Var.setWillNotDraw(false);
-        this.b.setClipChildren(false);
-        this.b.setBackgroundDrawable(this.q0);
-        ViewGroup viewGroup = this.b;
-        int i5 = this.s0;
-        viewGroup.setPadding(i5, 0, i5, 0);
-        TextView textView = new TextView(getContext());
-        if (bf2.W(chat)) {
-            textView.setText(ki6.M0(2131743020, null));
-        } else {
-            textView.setText(ki6.M0(2131742802, null));
-        }
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(bm.o());
-        if (ki6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 48);
-        ViewGroup viewGroup2 = this.b;
-        if (ki6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        viewGroup2.addView(textView, l3f.d(-2, -2.0f, i2 | 48, 24.0f, 29.0f, 24.0f, 0.0f));
-        TextView textView2 = new TextView(getContext());
-        textView2.setText(ki6.M0(2131742801, null));
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 14.0f);
-        if (ki6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView2.setGravity(i3 | 48);
-        this.b.addView(textView2, l3f.d(-2, -2.0f, (ki6.a0 ? 5 : 3) | 48, 24.0f, 62.0f, 24.0f, 0.0f));
-        this.k1 = new TextView[3];
-        rsc rscVar = new rsc(context);
-        this.h1 = rscVar;
-        rscVar.setClipChildren(false);
-        rscVar.setOffscreenPageLimit(4);
-        rscVar.setClipToPadding(false);
-        bm.z3(rscVar, 2130706432);
-        rscVar.setAdapter(new th5(this, (byte) 0));
-        rscVar.setPageMargin(0);
-        this.b.addView(rscVar, l3f.d(-1, -1.0f, 1, 0.0f, 100.0f, 0.0f, 130.0f));
-        rscVar.b(new rh5(this));
-        View view = new View(getContext());
-        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.LEFT_RIGHT;
-        view.setBackground(new GradientDrawable(orientation, new int[]{v0, 0}));
-        this.b.addView(view, l3f.d(120, -1.0f, 51, 0.0f, 100.0f, 0.0f, 130.0f));
-        View view2 = new View(getContext());
-        view2.setBackground(new GradientDrawable(orientation, new int[]{0, v0}));
-        this.b.addView(view2, l3f.d(120, -1.0f, 53, 0.0f, 100.0f, 0.0f, 130.0f));
-        sh5 sh5Var = new sh5(this, getContext());
-        this.i1 = sh5Var;
-        sh5Var.setMinWidth(bm.M(64.0f));
-        sh5Var.setTag(-1);
-        sh5Var.setTextSize(1, 14.0f);
-        int i6 = gyb.Wg;
-        izb.X(sh5Var, i6, null);
-        sh5Var.setGravity(17);
-        sh5Var.setTypeface(bm.o());
-        sh5Var.setText(ki6.M0(2131742803, null));
-        int M = bm.M(6.0f);
-        int o = hp2.o(gyb.v0(null, i6, false), 76);
-        sh5Var.setForeground(gyb.g0(M, M, M, M, 0, o, o));
-        sh5Var.setPadding(0, bm.M(12.0f), 0, bm.M(12.0f));
-        sh5Var.setOnClickListener(new tg5(this, (byte) 3));
-        this.b.addView(sh5Var, l3f.d(-1, 48.0f, 80, 0.0f, 0.0f, 0.0f, 64.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.j1 = linearLayout;
-        this.b.addView(linearLayout, l3f.e(-2, 64, 80));
-        int i7 = 0;
-        while (true) {
-            TextView[] textViewArr = this.k1;
-            if (i7 >= textViewArr.length) {
-                break;
-            }
-            textViewArr[i7] = new TextView(context);
-            this.k1[i7].setTextSize(1, 12.0f);
-            this.k1[i7].setTextColor(-1);
-            this.k1[i7].setTypeface(bm.o());
-            this.k1[i7].setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
-            this.k1[i7].setGravity(16);
-            this.k1[i7].setSingleLine(true);
-            this.j1.addView(this.k1[i7], l3f.o(-2, -1));
-            TextView[] textViewArr2 = this.k1;
-            if (i7 == 0) {
-                textViewArr2[i7].setText(ki6.M0(2131742806, null));
-            } else if (i7 == 1) {
-                textViewArr2[i7].setText(ki6.M0(2131742804, null));
-            } else {
-                textViewArr2[i7].setText(ki6.M0(2131742805, null));
-            }
-            this.k1[i7].setOnClickListener(new w0(this, i7, (byte) 9));
-            i7++;
-        }
-        if (z) {
-            this.h1.setCurrentItem(1);
+    public ue5(wf5 wf5Var, ai2 ai2Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest) {
+        this.b = wf5Var;
+        this.f = ai2Var;
+        this.c = tonconnectsession;
+        this.d = str;
+        this.e = bArr;
+        this.g = jSONArray;
+        this.h = tL_urlAuthResultRequest;
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        wf5 wf5Var = this.b;
+        switch (b) {
+            case 0:
+                cd5 cd5Var = (cd5) this.f;
+                pd5 pd5Var = (pd5) this.g;
+                TL_wallet.tonConnectSession tonconnectsession = this.c;
+                String str = this.d;
+                byte[] bArr = this.e;
+                rf5 rf5Var = (rf5) this.h;
+                TL_wallet.tonConnectChallenge tonconnectchallenge = (TL_wallet.tonConnectChallenge) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                wf5Var.getClass();
+                if (tL_error == null && tonconnectchallenge != null) {
+                    Utilities.e.b(new mp0(wf5Var, pd5Var, tonconnectsession, str, bArr, rf5Var, tonconnectchallenge, cd5Var, (byte) 4));
+                    return;
+                } else {
+                    cd5Var.a(wf5.z(tL_error, "registerKey"));
+                    return;
+                }
+            default:
+                ai2 ai2Var = (ai2) this.f;
+                TL_wallet.tonConnectSession tonconnectsession2 = this.c;
+                String str2 = this.d;
+                byte[] bArr2 = this.e;
+                JSONArray jSONArray = (JSONArray) this.g;
+                TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = (TLRPC.TL_urlAuthResultRequest) this.h;
+                pd5 pd5Var2 = (pd5) obj;
+                String str3 = (String) obj2;
+                wf5Var.getClass();
+                if (str3 == null && pd5Var2 != null) {
+                    pd5 b2 = pd5Var2.b();
+                    Utilities.e.b(new mp0(wf5Var, b2, tonconnectsession2, str2, bArr2, jSONArray, tL_urlAuthResultRequest, new ai2(b2, ai2Var, (byte) 22), (byte) 5));
+                    return;
+                }
+                if (str3 == null) {
+                    str3 = "Recovery phrase is unavailable";
+                }
+                ai2Var.a(null, str3);
+                return;
         }
     }
 
-    public final void z0(int i) {
-        int i2;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-        int i3 = gyb.Yg;
-        de deVar = alertDialog$Builder.a;
-        deVar.J = i3;
-        xf5 xf5Var = this.n1.b;
-        xf5Var.m2 = false;
-        deVar.S = ki6.M0(2131742880, null);
-        if (i == 0) {
-            if (xf5Var.P2.b.rtmp_stream) {
-                i2 = 2131742883;
-            } else {
-                i2 = 2131742881;
-            }
-            deVar.U = ki6.M0(i2, null);
-        } else {
-            int i4 = 2131742882;
-            if (bf2.W(xf5Var.O2)) {
-                if (!xf5Var.P2.b.rtmp_stream) {
-                    i4 = 2131743011;
-                }
-                deVar.U = ki6.M0(i4, null);
-            } else {
-                if (!xf5Var.P2.b.rtmp_stream) {
-                    i4 = 2131742879;
-                }
-                deVar.U = ki6.M0(i4, null);
-            }
-        }
-        deVar.y0 = false;
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
-        editTextBoldCursor.setBackgroundDrawable(gyb.R(getContext(), gyb.v0(null, gyb.Wh, false), gyb.v0(null, gyb.Xh, false)));
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(1);
-        alertDialog$Builder.n(linearLayout);
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        int i5 = gyb.Wg;
-        izb.X(editTextBoldCursor, i5, null);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setLines(1);
-        editTextBoldCursor.setInputType(16385);
-        editTextBoldCursor.setGravity(51);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setHint(ki6.M0(2131742897, null));
-        editTextBoldCursor.setImeOptions(6);
-        izb.D(editTextBoldCursor, gyb.Xg, null);
-        izb.l(editTextBoldCursor, 30, i5, null);
-        editTextBoldCursor.setCursorSize(bm.M(20.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, 0);
-        linearLayout.addView(editTextBoldCursor, l3f.t(-1, 36, 51, 24, 0, 24, 12));
-        editTextBoldCursor.setOnEditorActionListener(new ei4(alertDialog$Builder, (byte) 2));
-        deVar.k(gyb.v0(null, gyb.Og, false));
-        deVar.setOnShowListener(new te5(this, deVar, editTextBoldCursor, (byte) 1));
-        deVar.setOnDismissListener(new gi4(editTextBoldCursor, (byte) 2));
-        alertDialog$Builder.j(ki6.M0(2131744475, null), new wf(this, editTextBoldCursor, i, (byte) 6));
-        alertDialog$Builder.g(ki6.M0(2131752564, null), new di4(editTextBoldCursor, (byte) 2));
-        deVar.k(gyb.v0(null, gyb.dh, false));
-        deVar.show();
-        deVar.p(gyb.v0(null, i5, false));
-        editTextBoldCursor.requestFocus();
+    public ue5(wf5 wf5Var, cd5 cd5Var, pd5 pd5Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, rf5 rf5Var) {
+        this.b = wf5Var;
+        this.f = cd5Var;
+        this.g = pd5Var;
+        this.c = tonconnectsession;
+        this.d = str;
+        this.e = bArr;
+        this.h = rf5Var;
     }
 }

@@ -1,3 +1,6 @@
 package defpackage;
-public final class x33 extends w33 {
+
+import java.nio.charset.Charset;
+public abstract class x33 {
+    public static final Charset a = Charset.forName("UTF-8");
 }

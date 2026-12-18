@@ -1,14 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
 public final class ot7 {
-    public final db7 a;
-    public final TLRPC.PhotoSize b;
-    public final int c;
+    public float a;
+    public float[] b;
+    public int[] c;
+    public boolean d;
+    public int[] e;
+    public float f;
 
-    public ot7(db7 db7Var, TLRPC.PhotoSize photoSize, int i) {
-        this.a = db7Var;
-        this.b = photoSize;
-        this.c = i;
+    public final String toString() {
+        String str;
+        if (this.d) {
+            str = "columns ";
+        } else {
+            str = "rows ";
+        }
+        return str + Arrays.toString(this.e) + " aspect=" + this.a + " cost=" + this.f + " order=" + Arrays.toString(this.c);
     }
 }

@@ -1,131 +1,133 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class vr0 extends FrameLayout {
-    public final nza a;
-    public final ImageView b;
-    public final TL_keyboard.KeyboardButton c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public final xr0 n;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
+import org.telegram.messenger.a;
+public final class vr0 extends kh0 {
+    public static volatile vr0[] f = new vr0[4];
+    public final y2a a;
+    public final y2a b;
+    public final Set c;
+    public final LongSparseArray d;
+    public final SharedPreferences e;
 
-    public vr0(xr0 xr0Var, Context context, TL_keyboard.KeyboardButton keyboardButton) {
-        super(context);
-        this.n = xr0Var;
-        this.c = keyboardButton;
-        nza nzaVar = new nza(context);
-        this.a = nzaVar;
-        nzaVar.r = false;
-        nzaVar.setTextSize(1, 14.0f);
-        nzaVar.setTypeface(bm.o());
-        uv7.i(nzaVar);
-        addView(nzaVar, l3f.e(-2, -2, 17));
-        uv7.i(nzaVar);
-        setTag(keyboardButton);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = keyboardButton.style;
-        if (keyboardButtonStyle != null && keyboardButtonStyle.icon != 0) {
-            spannableStringBuilder.append((CharSequence) "* ");
-            spannableStringBuilder.setSpan(new bn(keyboardButton.style.icon, nzaVar.getPaint().getFontMetricsInt()), 0, 1, 33);
-        }
-        spannableStringBuilder.append(ry3.m(keyboardButton.text, nzaVar.getPaint().getFontMetricsInt(), false, null, 0));
-        ImageView imageView = new ImageView(getContext());
-        this.b = imageView;
-        izb.s(imageView, gyb.Jf, xr0Var.a, PorterDuff.Mode.SRC_ATOP);
-        if (lrb.b(keyboardButton)) {
-            imageView.setImageResource(2131230902);
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
-        }
-        addView(imageView, l3f.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
-        nzaVar.setText(spannableStringBuilder);
+    public vr0(int i) {
+        super(i);
+        this.a = new y2a((byte) 12);
+        this.b = new y2a((byte) 12);
+        this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
+        this.d = new LongSparseArray();
+        Context context = a.b;
+        this.e = context.getSharedPreferences("bot_drafts" + i, 0);
     }
 
-    public final void a() {
-        int i;
-        int i2;
-        boolean z;
-        int i3;
-        boolean z2;
-        int i4;
-        int i5;
-        int i6;
-        int p1;
-        int k;
-        int M = bm.M(21.0f);
-        int M2 = bm.M(11.0f);
-        int i7 = gyb.Kf;
-        cyb cybVar = this.n.a;
-        int u0 = gyb.u0(i7, cybVar);
-        int u02 = gyb.u0(gyb.Lf, cybVar);
-        int u03 = gyb.u0(gyb.Jf, cybVar);
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.c.style;
-        if (keyboardButtonStyle != null) {
-            if (keyboardButtonStyle.bg_primary) {
-                p1 = gyb.p1(0.8f, gyb.u0(gyb.Ml, cybVar));
-                k = hp2.k(gyb.u0(gyb.c6, cybVar), p1);
-            } else if (keyboardButtonStyle.bg_danger) {
-                p1 = gyb.p1(0.8f, gyb.u0(gyb.Nl, cybVar));
-                k = hp2.k(gyb.u0(gyb.c6, cybVar), p1);
-            } else if (keyboardButtonStyle.bg_success) {
-                p1 = gyb.p1(0.8f, gyb.u0(gyb.Ol, cybVar));
-                k = hp2.k(gyb.u0(gyb.c6, cybVar), p1);
+    public static vr0 b(int i) {
+        vr0 vr0Var;
+        vr0 vr0Var2 = f[i];
+        if (vr0Var2 == null) {
+            synchronized (vr0.class) {
+                vr0Var = f[i];
+                if (vr0Var == null) {
+                    vr0[] vr0VarArr = f;
+                    vr0 vr0Var3 = new vr0(i);
+                    vr0VarArr[i] = vr0Var3;
+                    vr0Var = vr0Var3;
+                }
             }
-            i = p1;
-            i2 = k;
-            u03 = -1;
-            this.b.setColorFilter(u03);
-            this.a.setTextColor(u03);
-            z = this.d;
-            if (!z && this.e) {
-                i3 = M;
-            } else {
-                i3 = M2;
+            return vr0Var;
+        }
+        return vr0Var2;
+    }
+
+    public static boolean d(int i, long j) {
+        if (j > 0) {
+            return muc.w(ep7.s1(i).X1(Long.valueOf(j)));
+        }
+        ep7.s1(i).M0(Long.valueOf(-j));
+        return false;
+    }
+
+    public final boolean a(final org.telegram.tgnet.TLObject r21, java.util.List r22, final java.lang.Runnable r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vr0.a(org.telegram.tgnet.TLObject, java.util.List, java.lang.Runnable):boolean");
+    }
+
+    public final boolean c(int i, long j) {
+        LongSparseArray U = this.a.U(j, i);
+        if (U != null && U.size() > 0) {
+            int size = U.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                if (!((qr0) U.valueAt(i2)).e) {
+                    return true;
+                }
             }
-            z2 = this.f;
-            if (!z2 && this.e) {
-                i4 = M;
-            } else {
-                i4 = M2;
+        }
+        return false;
+    }
+
+    public final boolean e(long j, long j2) {
+        return this.e.getBoolean(j + "_" + j2, false);
+    }
+
+    public final void f(long j, int i, long j2) {
+        long j3 = i;
+        qr0 qr0Var = (qr0) this.a.d0(j, j3, j2);
+        if (qr0Var == null) {
+            return;
+        }
+        getNotificationCenter().k(v18.Q5, new rr0(j, qr0Var.b, j3));
+    }
+
+    public final void g(int i, long j) {
+        LongSparseArray longSparseArray = this.d;
+        List<lr7> list = (List) longSparseArray.get(j);
+        if (list != null) {
+            longSparseArray.remove(j);
+            for (lr7 lr7Var : list) {
+                lr7Var.a(i);
             }
-            if (!z2 && this.h) {
-                i5 = M;
-            } else {
-                i5 = M2;
+        }
+    }
+
+    public final void h(int i, long j) {
+        long j2;
+        y2a y2aVar;
+        long j3 = i;
+        y2a y2aVar2 = this.a;
+        long j4 = j;
+        LongSparseArray U = y2aVar2.U(j4, j3);
+        if (U != null) {
+            int size = U.size();
+            int i2 = 0;
+            while (i2 < size) {
+                qr0 qr0Var = (qr0) U.valueAt(i2);
+                if (qr0Var.e) {
+                    long j5 = j3;
+                    getNotificationCenter().k(v18.Q5, new rr0(j4, qr0Var.b, j5));
+                    y2aVar = y2aVar2;
+                    y2aVar.d0(j, j5, qr0Var.a);
+                    j2 = j5;
+                    i2--;
+                    size--;
+                } else {
+                    j2 = j3;
+                    y2aVar = y2aVar2;
+                }
+                i2++;
+                j4 = j;
+                y2aVar2 = y2aVar;
+                j3 = j2;
             }
-            if (!z && this.h) {
-                i6 = M;
-            } else {
-                i6 = M2;
-            }
-            setBackground(gyb.g0(i3, i4, i5, i6, i, i2, i2));
         }
-        i = u0;
-        i2 = u02;
-        this.b.setColorFilter(u03);
-        this.a.setTextColor(u03);
-        z = this.d;
-        if (!z) {
-        }
-        i3 = M2;
-        z2 = this.f;
-        if (!z2) {
-        }
-        i4 = M2;
-        if (!z2) {
-        }
-        i5 = M2;
-        if (!z) {
-        }
-        i6 = M2;
-        setBackground(gyb.g0(i3, i4, i5, i6, i, i2, i2));
+    }
+
+    public final void i(long j, long j2, boolean z) {
+        SharedPreferences.Editor edit = this.e.edit();
+        edit.putBoolean(j + "_" + j2, z).apply();
     }
 }

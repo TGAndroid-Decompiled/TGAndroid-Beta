@@ -1,29 +1,16 @@
 package defpackage;
-
-import android.view.View;
-public final class n15 implements View.OnClickListener {
+public final class n15 {
     public final byte a;
-    public final r15 b;
-    public final Runnable c;
+    public final int b;
+    public final String c;
+    public final q15 d;
+    public final q15[] e;
 
-    public n15(r15 r15Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = r15Var;
-        this.c = runnable;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        r15 r15Var = this.b;
-        switch (b) {
-            case 0:
-                r15Var.c(runnable);
-                return;
-            default:
-                r15Var.c(runnable);
-                return;
-        }
+    public n15(int i, int i2, String str, q15 q15Var, q15[] q15VarArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = q15Var;
+        this.e = q15VarArr;
     }
 }

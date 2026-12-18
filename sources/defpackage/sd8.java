@@ -1,31 +1,23 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class sd8 implements ValueAnimator.AnimatorUpdateListener {
+public final class sd8 implements Runnable {
     public final byte a;
-    public final hf8 b;
+    public final co2 b;
 
-    public sd8(hf8 hf8Var, byte b) {
+    public sd8(co2 co2Var, byte b) {
         this.a = b;
-        this.b = hf8Var;
+        this.b = co2Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        hf8 hf8Var = this.b;
+        co2 co2Var = this.b;
         switch (b) {
             case 0:
-                hf8Var.i2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hf8Var.invalidate();
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hf8Var.U2 = floatValue;
-                hf8Var.S2.setTransitionProgress(floatValue);
+                co2Var.E(1.0f);
                 return;
             default:
-                hf8Var.x0(valueAnimator);
+                co2Var.E(1.0f);
                 return;
         }
     }

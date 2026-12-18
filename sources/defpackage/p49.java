@@ -1,31 +1,32 @@
 package defpackage;
+public enum p49 {
+    d(2131231159, 2131232524, "MESSAGE"),
+    e(2131231160, 2131232525, "NOTIFICATION_MUTE"),
+    f(2131231166, 2131232530, "NOTIFICATION_UNMUTE"),
+    h(2131231159, 2131232524, "DISCUSS"),
+    n(2131231224, 2131231512, "GIFT"),
+    r(2131230863, 2131232377, "SHARE"),
+    s(2131231156, 2131232521, "CALL"),
+    w(2131231167, 2131232531, "VIDEO"),
+    x(2131231158, 2131232523, "JOIN"),
+    y(2131232705, 2131232347, "REPORT"),
+    H(2131231629, 2131231629, "LEAVE"),
+    I(2131231642, 2131231642, "VOICE_CHAT"),
+    J(2131231642, 2131231642, "STREAM"),
+    K(2131231165, 2131232529, "STORY"),
+    L(2131231164, 2131232528, "STOP"),
+    M(2131231161, 2131232526, "SET_PHOTO"),
+    EF16(2131231157, 2131232522, "EDIT_USERNAME"),
+    N(2131231157, 2131232522, "EDIT_INFO"),
+    O(2131231163, 2131232527, "SETTINGS");
+    
+    public final int a;
+    public final int b;
+    public final int c;
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class p49 implements Runnable {
-    public final byte a;
-    public final nz8 b;
-
-    public p49(nz8 nz8Var, byte b) {
-        this.a = b;
-        this.b = nz8Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        nz8 nz8Var = this.b;
-        switch (b) {
-            case 0:
-                int i = ProfileStoriesView.t0;
-                ProfileActivity profileActivity = nz8Var.v0;
-                RectF rectF = ProfileActivity.s7;
-                profileActivity.l3(false);
-                return;
-            default:
-                nz8Var.invalidate();
-                return;
-        }
+    p49(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

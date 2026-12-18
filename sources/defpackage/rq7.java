@@ -1,16 +1,19 @@
 package defpackage;
-public final class rq7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+public final class rq7 implements Runnable {
+    public final byte a;
+    public final sr7 b;
+    public final long c;
+    public final boolean d;
 
-    public rq7(int i, int i2, int i3, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
+    public rq7(sr7 sr7Var, long j, boolean z, byte b) {
+        this.a = b;
+        this.b = sr7Var;
+        this.c = j;
+        this.d = z;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rq7.run():void");
     }
 }

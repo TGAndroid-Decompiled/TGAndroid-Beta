@@ -1,25 +1,26 @@
 package defpackage;
 
-import org.telegram.messenger.voip.Instance;
-public final class cz9 implements Instance.OnStateUpdatedListener {
-    public final ez9 a;
+import android.content.Context;
+import android.view.View;
+public final class cz9 extends yqc {
+    public static final int b = 0;
 
-    public cz9(ez9 ez9Var) {
-        this.a = ez9Var;
+    static {
+        yqc.h(new yqc());
     }
 
     @Override
-    public final void onStateUpdated(int i, boolean z) {
-        cg4.b("[LivePlayer] connectionState = " + i);
-        ez9 ez9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
-        }
-        if (ez9Var.G == z2) {
-            return;
-        }
-        ez9Var.G = z2;
-        bm.f3(new qg6(ez9Var, (byte) 3));
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ((dz9) view).g((mm0) zqcVar.H, (px9) zqcVar.I);
+    }
+
+    @Override
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new dz9(context, f6cVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

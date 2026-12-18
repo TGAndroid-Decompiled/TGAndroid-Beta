@@ -1,5 +1,16 @@
 package defpackage;
 
-import java.util.RandomAccess;
-public abstract class a3f extends iue implements sbf, RandomAccess {
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class a3f {
+    public static final byte[] a;
+
+    static {
+        Charset.forName("US-ASCII");
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        a = bArr;
+        ByteBuffer.wrap(bArr);
+    }
 }

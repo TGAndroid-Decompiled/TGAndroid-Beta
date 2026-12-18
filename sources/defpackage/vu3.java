@@ -1,240 +1,187 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import java.lang.reflect.InvocationTargetException;
-public class vu3 extends ListView {
-    public final Rect a;
-    public int b;
+import javax.security.auth.x500.X500Principal;
+public final class vu3 {
+    public final String a;
+    public final int b;
     public int c;
     public int d;
     public int e;
     public int f;
-    public tu3 h;
-    public boolean n;
-    public final boolean r;
-    public boolean s;
-    public pe6 w;
-    public p1 x;
+    public char[] g;
 
-    public vu3(Context context, boolean z) {
-        super(context, null, 2130968772);
-        this.a = new Rect();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = 0;
-        this.r = z;
-        setCacheColorHint(0);
+    public vu3(X500Principal x500Principal) {
+        String name = x500Principal.getName("RFC2253");
+        this.a = name;
+        this.b = name.length();
     }
 
-    public final int a(int i, int i2) {
+    public final int a(int i) {
+        int i2;
         int i3;
-        int listPaddingTop = getListPaddingTop();
-        int listPaddingBottom = getListPaddingBottom();
-        int dividerHeight = getDividerHeight();
-        Drawable divider = getDivider();
-        ListAdapter adapter = getAdapter();
-        int i4 = listPaddingTop + listPaddingBottom;
-        if (adapter == null) {
-            return i4;
-        }
-        dividerHeight = (dividerHeight <= 0 || divider == null) ? 0 : 0;
-        int count = adapter.getCount();
-        int i5 = 0;
-        View view = null;
-        for (int i6 = 0; i6 < count; i6++) {
-            int itemViewType = adapter.getItemViewType(i6);
-            if (itemViewType != i5) {
-                view = null;
-                i5 = itemViewType;
-            }
-            view = adapter.getView(i6, view, this);
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            if (layoutParams == null) {
-                layoutParams = generateDefaultLayoutParams();
-                view.setLayoutParams(layoutParams);
-            }
-            int i7 = layoutParams.height;
-            if (i7 > 0) {
-                i3 = View.MeasureSpec.makeMeasureSpec(i7, 1073741824);
+        int i4 = i + 1;
+        int i5 = this.b;
+        String str = this.a;
+        if (i4 < i5) {
+            char[] cArr = this.g;
+            char c = cArr[i];
+            if (c >= '0' && c <= '9') {
+                i2 = c - '0';
+            } else if (c >= 'a' && c <= 'f') {
+                i2 = c - 'W';
+            } else if (c >= 'A' && c <= 'F') {
+                i2 = c - '7';
             } else {
-                i3 = 0;
+                wzb.b(y40.i("Malformed DN: ", str));
+                return 0;
             }
-            view.measure(i, i3);
-            view.forceLayout();
-            if (i6 > 0) {
-                i4 += dividerHeight;
+            char c2 = cArr[i4];
+            if (c2 >= '0' && c2 <= '9') {
+                i3 = c2 - '0';
+            } else if (c2 >= 'a' && c2 <= 'f') {
+                i3 = c2 - 'W';
+            } else if (c2 >= 'A' && c2 <= 'F') {
+                i3 = c2 - '7';
+            } else {
+                wzb.b(y40.i("Malformed DN: ", str));
+                return 0;
             }
-            i4 += view.getMeasuredHeight();
-            if (i4 >= i2) {
-                return i2;
-            }
+            return (i2 << 4) + i3;
         }
-        return i4;
+        wzb.b(y40.i("Malformed DN: ", str));
+        return 0;
     }
 
-    public final boolean b(int r18, android.view.MotionEvent r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vu3.b(int, android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Drawable selector;
-        Rect rect = this.a;
-        if (!rect.isEmpty() && (selector = getSelector()) != null) {
-            selector.setBounds(rect);
-            selector.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void drawableStateChanged() {
-        if (this.x == null) {
-            super.drawableStateChanged();
-            tu3 tu3Var = this.h;
-            if (tu3Var != null) {
-                tu3Var.b = true;
-            }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
-            }
-        }
-    }
-
-    @Override
-    public final boolean hasFocus() {
-        if (!this.r && !super.hasFocus()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean hasWindowFocus() {
-        if (!this.r && !super.hasWindowFocus()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean isFocused() {
-        if (!this.r && !super.isFocused()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean isInTouchMode() {
-        if ((this.r && this.n) || super.isInTouchMode()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        this.x = null;
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public boolean onHoverEvent(MotionEvent motionEvent) {
-        int i = Build.VERSION.SDK_INT;
-        if (i < 26) {
-            return super.onHoverEvent(motionEvent);
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 10 && this.x == null) {
-            p1 p1Var = new p1(this, (byte) 29);
-            this.x = p1Var;
-            post(p1Var);
-        }
-        boolean onHoverEvent = super.onHoverEvent(motionEvent);
-        if (actionMasked != 9 && actionMasked != 7) {
-            setSelection(-1);
-            return onHoverEvent;
-        }
-        int pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        if (pointToPosition != -1 && pointToPosition != getSelectedItemPosition()) {
-            View childAt = getChildAt(pointToPosition - getFirstVisiblePosition());
-            if (childAt.isEnabled()) {
-                requestFocus();
-                if (i >= 30 && ru3.d) {
-                    try {
-                        ru3.a.invoke(this, Integer.valueOf(pointToPosition), childAt, Boolean.FALSE, -1, -1);
-                        ru3.b.invoke(this, Integer.valueOf(pointToPosition));
-                        ru3.c.invoke(this, Integer.valueOf(pointToPosition));
-                    } catch (IllegalAccessException e) {
-                        e.printStackTrace();
-                    } catch (InvocationTargetException e2) {
-                        e2.printStackTrace();
-                    }
-                } else {
-                    setSelectionFromTop(pointToPosition, childAt.getTop() - getTop());
+    public final char b() {
+        int i;
+        int i2 = this.c + 1;
+        this.c = i2;
+        int i3 = this.b;
+        if (i2 != i3) {
+            char c = this.g[i2];
+            if (c != ' ' && c != '%' && c != '\\' && c != '_' && c != '\"' && c != '#') {
+                switch (c) {
+                    case '*':
+                    case '+':
+                    case ',':
+                        break;
+                    default:
+                        switch (c) {
+                            case ';':
+                            case '<':
+                            case '=':
+                            case '>':
+                                break;
+                            default:
+                                int a = a(i2);
+                                this.c++;
+                                if (a >= 128) {
+                                    if (a >= 192 && a <= 247) {
+                                        if (a <= 223) {
+                                            a &= 31;
+                                            i = 1;
+                                        } else if (a <= 239) {
+                                            a &= 15;
+                                            i = 2;
+                                        } else {
+                                            a &= 7;
+                                            i = 3;
+                                        }
+                                        for (int i4 = 0; i4 < i; i4++) {
+                                            int i5 = this.c;
+                                            int i6 = i5 + 1;
+                                            this.c = i6;
+                                            if (i6 != i3 && this.g[i6] == '\\') {
+                                                int i7 = i5 + 2;
+                                                this.c = i7;
+                                                int a2 = a(i7);
+                                                this.c++;
+                                                if ((a2 & 192) == 128) {
+                                                    a = (a << 6) + (a2 & 63);
+                                                } else {
+                                                    return '?';
+                                                }
+                                            } else {
+                                                return '?';
+                                            }
+                                        }
+                                    } else {
+                                        return '?';
+                                    }
+                                }
+                                return (char) a;
+                        }
                 }
             }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
+            return c;
+        }
+        wd5.q(this.a, "Unexpected end of DN: ");
+        return (char) 0;
+    }
+
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        char c;
+        char c2;
+        char c3;
+        while (true) {
+            i = this.c;
+            i2 = this.b;
+            if (i >= i2 || this.g[i] != ' ') {
+                break;
             }
+            this.c = i + 1;
         }
-        return onHoverEvent;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.f = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        }
-        p1 p1Var = this.x;
-        if (p1Var != null) {
-            vu3 vu3Var = (vu3) p1Var.b;
-            vu3Var.x = null;
-            vu3Var.removeCallbacks(p1Var);
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setListSelectionHidden(boolean z) {
-        this.n = z;
-    }
-
-    @Override
-    public void setSelector(Drawable drawable) {
-        tu3 tu3Var = null;
-        if (drawable != 0) {
-            ?? drawable2 = new Drawable();
-            Drawable drawable3 = drawable2.a;
-            if (drawable3 != null) {
-                drawable3.setCallback(null);
+        if (i != i2) {
+            this.d = i;
+            this.c = i + 1;
+            while (true) {
+                i3 = this.c;
+                if (i3 >= i2 || (c3 = this.g[i3]) == '=' || c3 == ' ') {
+                    break;
+                }
+                this.c = i3 + 1;
             }
-            drawable2.a = drawable;
-            drawable.setCallback(drawable2);
-            drawable2.b = true;
-            tu3Var = drawable2;
+            String str = this.a;
+            if (i3 < i2) {
+                this.e = i3;
+                if (this.g[i3] == ' ') {
+                    while (true) {
+                        i3 = this.c;
+                        if (i3 >= i2 || (c2 = this.g[i3]) == '=' || c2 != ' ') {
+                            break;
+                        }
+                        this.c = i3 + 1;
+                    }
+                    if (this.g[i3] != '=' || i3 == i2) {
+                        wzb.b(y40.i("Unexpected end of DN: ", str));
+                        return null;
+                    }
+                }
+                this.c = i3 + 1;
+                while (true) {
+                    int i4 = this.c;
+                    if (i4 >= i2 || this.g[i4] != ' ') {
+                        break;
+                    }
+                    this.c = i4 + 1;
+                }
+                int i5 = this.e;
+                int i6 = this.d;
+                if (i5 - i6 > 4) {
+                    char[] cArr = this.g;
+                    if (cArr[i6 + 3] == '.' && (((c = cArr[i6]) == 'O' || c == 'o') && ((cArr[i6 + 1] == 'I' || cArr[i6 + 1] == 'i') && (cArr[i6 + 2] == 'D' || cArr[i6 + 2] == 'd')))) {
+                        i6 += 4;
+                        this.d = i6;
+                    }
+                }
+                return new String(this.g, i6, i5 - i6);
+            }
+            wzb.b(y40.i("Unexpected end of DN: ", str));
+            return null;
         }
-        this.h = tu3Var;
-        super.setSelector(tu3Var);
-        Rect rect = new Rect();
-        if (drawable != 0) {
-            drawable.getPadding(rect);
-        }
-        this.b = rect.left;
-        this.c = rect.top;
-        this.d = rect.right;
-        this.e = rect.bottom;
+        return null;
     }
 }

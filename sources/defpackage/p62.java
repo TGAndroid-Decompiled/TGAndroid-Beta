@@ -1,60 +1,47 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class p62 implements fw2 {
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class p62 implements rvc {
     public final byte a;
-    public final Object b;
-    public final boolean c;
+    public final w62 b;
 
-    public p62(byte b, Object obj, boolean z) {
+    public p62(w62 w62Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = z;
+        this.b = w62Var;
     }
 
     @Override
-    public final void accept(Object obj) {
-        e41 e41Var;
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        boolean z = false;
-        boolean z2 = this.c;
-        Object obj2 = this.b;
+        w62 w62Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj2;
-                View view = (View) obj;
-                boolean z3 = ChatAttachAlertPhotoLayout.W1;
-                if (view instanceof wg8) {
-                    wg8 wg8Var = (wg8) view;
-                    wu6 photoEntry = wg8Var.getPhotoEntry();
-                    if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
-                        z = true;
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                String str = (String) obj2;
+                TLRPC.User user = w62Var.N;
+                if (!w62Var.c0) {
+                    w62Var.a0 = false;
+                    if (TextUtils.equals(str, "WALLET_USER_UNAVAILABLE")) {
+                        w62Var.b0 = true;
                     }
-                    wg8Var.setHasSpoiler(z);
-                    return;
-                }
-                return;
-            case 1:
-                ArrayList arrayList2 = (ArrayList) obj2;
-                View view2 = (View) obj;
-                boolean z4 = ChatAttachAlertPhotoLayout.W1;
-                if (view2 instanceof wg8) {
-                    wg8 wg8Var2 = (wg8) view2;
-                    wu6 photoEntry2 = wg8Var2.getPhotoEntry();
-                    if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
-                        z = true;
+                    if (walletuseraddress != null && walletuseraddress.user_id == user.id) {
+                        w62Var.V = walletuseraddress.address;
+                        w62Var.W = walletuseraddress.public_key;
                     }
-                    wg8Var2.setHighQuality(z);
+                    w62Var.P.a(w62Var.V, user);
+                    w62Var.w0();
+                    w62Var.m0();
                     return;
                 }
                 return;
             default:
-                Float f = (Float) obj;
-                a31 a31Var = ((v21) obj2).b.q;
-                if (a31Var != null && !z2) {
-                    a31Var.b(e41Var.e.getHeight() - f.floatValue());
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str2 = (String) obj2;
+                if (!w62Var.c0 && wallettransaction != null) {
+                    w62Var.v0 = wallettransaction.fee;
+                    w62Var.x0();
                     return;
                 }
                 return;

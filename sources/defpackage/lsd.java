@@ -1,156 +1,46 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public abstract class lsd extends vod implements List, RandomAccess {
-    public static final asd f = new asd(dvd.r, 0);
-
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class lsd {
+    static {
+        lsd.class.getClassLoader();
     }
 
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return false;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (ikf.a(get(i), list.get(i))) {
-                            }
-                        }
-                        return true;
-                    }
-                    asd listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (it.hasNext()) {
-                                if (!ikf.a(listIterator.next(), it.next())) {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
         }
-        return true;
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 
-    @Override
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+    public static void c(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
         }
-        return size;
     }
 
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+    public static void d(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public lsd subList(int i, int i2) {
-        qlf.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return dvd.r;
-        }
-        return new isd(this, i, i3);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final asd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return f;
-            }
-            return new asd(this, i);
-        }
-        wu3.g(qlf.c(i, size, "index"));
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
+        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
+        sb.append("Parcel data not fully consumed, unread size: ");
+        sb.append(dataAvail);
+        throw new BadParcelableException(sb.toString());
     }
 }

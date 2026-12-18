@@ -1,204 +1,125 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.os.Environment;
-import android.os.Looper;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import org.telegram.messenger.CallReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class nn6 implements Runnable {
+import android.media.MediaCodecInfo;
+import android.media.MediaRoute2Info;
+import android.media.metrics.MediaMetricsManager;
+import android.os.Build;
+import java.io.IOException;
+import org.telegram.tgnet.TLRPC;
+public final class nn6 implements lz6, h35, v97, mb7, kx2 {
     public final byte a;
 
+    public static MediaCodecInfo.VideoCapabilities.PerformancePoint d(Object obj) {
+        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
+    }
+
+    public static MediaRoute2Info e(Object obj) {
+        return (MediaRoute2Info) obj;
+    }
+
+    public static MediaMetricsManager g(Object obj) {
+        return (MediaMetricsManager) obj;
+    }
+
+    public static void h(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IndexOutOfBoundsException(sb.toString());
+    }
+
+    public static void j(Object obj, String str) {
+        throw new IllegalArgumentException(str + obj);
+    }
+
+    public static void k(String str) {
+        throw new IllegalArgumentException(str);
+    }
+
+    public static void o(String str) {
+        throw new IOException(str);
+    }
+
     @Override
-    public final void run() {
-        m41 b0;
-        e Q;
+    public final int a(Object obj) {
+        String str = ((dz6) obj).a;
+        if (!str.startsWith("OMX.google") && !str.startsWith("c2.android")) {
+            if (Build.VERSION.SDK_INT < 26 && str.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
+                return -1;
+            }
+            return 0;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        cw8 cw8Var = (cw8) obj;
         switch (this.a) {
-            case 0:
-                CallReceiver.a();
-                return;
-            case 1:
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            case 2:
-                ConcurrentHashMap concurrentHashMap = MediaController.K1;
-                sy4.a().b(0);
-                return;
-            case 3:
-                try {
-                    zta.o(a.b);
-                    return;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            case 4:
-                gyb.B(false);
-                return;
-            case 5:
-                uv7.e().k(318, new Object[0]);
-                return;
-            case 6:
-                m41.Y().N(ki6.M0(2131745501, null), ki6.M0(2131751064, null)).j();
-                return;
-            case 7:
-                m41.Y().N(ki6.M0(2131745501, null), ki6.M0(2131751064, null)).j();
-                return;
-            case 8:
-                uv7.e().k(260, new Object[0]);
-                return;
-            case 9:
-                e41 t = g18.h().t(ki6.M0(2131749489, null), null);
-                t.u = true;
-                t.j();
-                return;
-            case 10:
-                OpusDred.downloadEnded();
-                return;
-            case 11:
-                m48.c();
-                return;
-            case 12:
-                Looper myLooper2 = Looper.myLooper();
-                if (myLooper2 != null) {
-                    myLooper2.quit();
-                    return;
-                }
-                return;
-            case 13:
-                return;
-            case 14:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                return;
-            case 15:
-                throw null;
-            case 16:
-                throw null;
-            case 17:
-                m41.Y().N(ki6.M0(2131745501, null), ki6.M0(2131751064, null)).j();
-                return;
-            case 18:
-                w25.a1(false, null);
-                return;
-            case 19:
-                e S = LaunchActivity.S();
-                if (S != null && (b0 = m41.b0(S)) != null) {
-                    e41 I = b0.I(2131624093, ki6.M0(2131745862, null), ki6.M0(2131745825, null));
-                    I.j = 5000;
-                    I.j();
-                    return;
-                }
-                return;
-            case 20:
-                return;
-            case 21:
-                j0a.i();
-                return;
-            case 22:
-                uv7.e().k(177, new Object[0]);
-                return;
-            case 23:
-                return;
             case 24:
-                e Q2 = LaunchActivity.Q();
-                if (Q2 != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    Q2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), obj);
-                    return;
-                }
+                cw8Var.C0();
                 return;
             case 25:
-                joa.x();
+                cw8Var.d0();
                 return;
             case 26:
-                try {
-                    File file = new File(Environment.getExternalStorageDirectory(), "Telegram");
-                    File file2 = new File(file, "Telegram Images");
-                    file2.mkdir();
-                    File file3 = new File(file, "Telegram Video");
-                    file3.mkdir();
-                    if (!o21.b) {
-                        if (file2.isDirectory()) {
-                            new File(file2, ".nomedia").delete();
-                        }
-                        if (file3.isDirectory()) {
-                            new File(file3, ".nomedia").delete();
-                            return;
-                        }
-                        return;
-                    }
-                    if (file2.isDirectory()) {
-                        bm.H(new File(file2, ".nomedia"));
-                    }
-                    if (file3.isDirectory()) {
-                        bm.H(new File(file3, ".nomedia"));
-                        return;
-                    }
-                    return;
-                } catch (Throwable th) {
-                    cg4.g(th, true);
-                    return;
-                }
-            case 27:
-                if (!joa.a && (Q = LaunchActivity.Q()) != null && Q.getParentActivity() != null) {
-                    joa.d0 = null;
-                    joa.x();
-                    ut5.z().e(new vc((byte) 10));
-                    joa.a = true;
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(Q.getParentActivity());
-                    alertDialog$Builder.a.S = ki6.M0(2131745478, null);
-                    alertDialog$Builder.a.T = ki6.M0(2131745477, null);
-                    alertDialog$Builder.j(ki6.M0(2131751314, null), new mja((byte) 3));
-                    de deVar = alertDialog$Builder.a;
-                    deVar.setCanceledOnTouchOutside(false);
-                    deVar.show();
-                    return;
-                }
+            default:
+                cw8Var.C();
                 return;
-            case 28:
-                vua.c();
+            case 27:
+                cw8Var.E0();
                 return;
         }
-        for (int i = 0; i < 4; i++) {
-            vua vuaVar = vua.e[i];
-            if (vuaVar != null && vuaVar.getUserConfig().o() && vuaVar.a.e()) {
-                if (vuaVar.d != null) {
-                    Utilities.d.a(vuaVar.d);
-                }
-                vuaVar.d = new tua(vuaVar, (byte) 2);
-                Utilities.d.c(vuaVar.d, 5000L);
-            }
+    }
+
+    @Override
+    public final void f(u87 u87Var, int i) {
+        switch (this.a) {
+            case 19:
+                u87Var.getClass();
+                return;
+            case 20:
+                u87Var.b(i);
+                return;
+            default:
+                u87Var.getClass();
+                return;
+        }
+    }
+
+    @Override
+    public final Object i(w97 w97Var, v87 v87Var, int i) {
+        switch (this.a) {
+            case 22:
+                w97Var.getClass();
+                throw new ClassCastException();
+            case 23:
+                w97Var.getClass();
+                throw new ClassCastException();
+            case 24:
+            case 25:
+            default:
+                w97Var.getClass();
+                throw new ClassCastException();
+            case 26:
+                return w97Var.m(v87Var);
+        }
+    }
+
+    @Override
+    public final Object m(Object obj) {
+        Void r1 = (Void) obj;
+        switch (this.a) {
+            case 13:
+                return new TLRPC.TL_messageEntityBold();
+            case 14:
+                return new TLRPC.TL_messageEntityItalic();
+            case 15:
+                return new TLRPC.TL_messageEntitySpoiler();
+            default:
+                return new TLRPC.TL_messageEntityStrike();
         }
     }
 
     public nn6(byte b) {
         this.a = b;
-    }
-
-    public nn6(Object obj, byte b) {
-        this.a = b;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
     }
 }

@@ -1,18 +1,15 @@
 package defpackage;
+public final class gj8 extends zha {
+    public final jj8 e;
 
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class gj8 implements View.OnClickListener {
-    public final byte a;
-    public final PhotoViewer b;
-
-    public gj8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public gj8(jj8 jj8Var, fj8 fj8Var) {
+        super(fj8Var);
+        this.e = jj8Var;
     }
 
     @Override
-    public final void onClick(android.view.View r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gj8.onClick(android.view.View):void");
+    public final void dismiss() {
+        super.dismiss();
+        this.e.s0 = null;
     }
 }

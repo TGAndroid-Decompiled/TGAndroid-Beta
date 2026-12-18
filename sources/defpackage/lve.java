@@ -1,17 +1,12 @@
 package defpackage;
-public final class lve implements iz7 {
-    public static final lve a = new Object();
+
+import java.nio.charset.Charset;
+public abstract class lve {
+    public static final Object a;
 
     static {
-        n4c.y(n4c.p(byd.class, new wvd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        a = new Object();
     }
 }

@@ -1,36 +1,35 @@
 package defpackage;
+
+import android.util.SparseArray;
 public final class vo9 implements Runnable {
     public final byte a;
-    public final bp9 b;
+    public final wo9 b;
 
-    public vo9(bp9 bp9Var, byte b) {
+    public vo9(wo9 wo9Var, byte b) {
         this.a = b;
-        this.b = bp9Var;
+        this.b = wo9Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        bp9 bp9Var = this.b;
+        wo9 wo9Var = this.b;
         switch (b) {
             case 0:
-                as9 as9Var = bp9Var.M2;
-                if (as9Var != null && bp9Var.g2 != null) {
-                    bp9Var.N2 = true;
-                    as9Var.b().a.n(false);
-                    try {
-                        bp9Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    ((nq9) bp9Var.g2).a(bp9Var, bp9Var.M2, true);
-                    return;
+                SparseArray sparseArray = wo9Var.n;
+                int size = sparseArray.size();
+                for (int i = 0; i < size; i++) {
+                    ((zo9) sparseArray.valueAt(i)).getClass();
+                    zo9.a(null, null);
                 }
-                return;
-            case 1:
-                bp9Var.L();
+                sparseArray.clear();
                 return;
             default:
-                bp9Var.Q();
+                cp9 cp9Var = wo9Var.r;
+                if (cp9Var.H == wo9Var) {
+                    cp9Var.p();
+                    return;
+                }
                 return;
         }
     }

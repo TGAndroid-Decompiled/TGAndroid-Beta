@@ -1,13 +1,17 @@
 package defpackage;
-public final class ule {
-    public final Throwable a;
+public final class ule implements j58 {
+    public static final ule a = new Object();
 
     static {
-        new ule(new j2("Failure occurred while trying to finish a future.", (byte) 3));
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
     }
 
-    public ule(Throwable th) {
-        boolean z = skf.d;
-        this.a = th;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

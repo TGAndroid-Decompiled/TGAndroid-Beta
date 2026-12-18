@@ -1,180 +1,57 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-public abstract class puf extends dtf {
-    private static final Map zzb = new ConcurrentHashMap();
-    protected wwf zzc;
-    private int zzd;
-
-    public puf() {
-        this.zza = 0;
-        this.zzd = -1;
-        this.zzc = wwf.e;
-    }
-
-    public static xuf b(xuf xufVar) {
-        int i;
-        int size = xufVar.size();
-        if (size == 0) {
-            i = 10;
-        } else {
-            i = size << 1;
-        }
-        return xufVar.zzg(i);
-    }
-
-    public static Object c(Method method, puf pufVar, Object... objArr) {
-        try {
-            return method.invoke(pufVar, objArr);
-        } catch (IllegalAccessException e) {
-            rfc.h("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (!(cause instanceof RuntimeException)) {
-                if (!(cause instanceof Error)) {
-                    rfc.h("Unexpected exception thrown by generated accessor method.", cause);
-                    return null;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class puf {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String j;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                j = "null";
+            } else {
+                try {
+                    j = obj.toString();
+                } catch (Exception e) {
+                    String m = ny6.m(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(m), (Throwable) e);
+                    j = y40.j("<", m, " threw ", e.getClass().getName(), ">");
                 }
-                throw ((Error) cause);
             }
-            throw ((RuntimeException) cause);
+            objArr[i2] = j;
+            i2++;
         }
-    }
-
-    public static void e(Class cls, puf pufVar) {
-        pufVar.d();
-        zzb.put(cls, pufVar);
-    }
-
-    public static puf k(Class cls) {
-        Map map = zzb;
-        puf pufVar = (puf) map.get(cls);
-        if (pufVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                pufVar = (puf) map.get(cls);
-            } catch (ClassNotFoundException e) {
-                wu3.f("Class initialization cannot fail.", e);
-                return null;
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
             }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
-        if (pufVar == null) {
-            try {
-                puf pufVar2 = (puf) ((puf) axf.a.allocateInstance(cls)).h(6, null);
-                if (pufVar2 != null) {
-                    map.put(cls, pufVar2);
-                    return pufVar2;
-                }
-                vrb.a();
-                return null;
-            } catch (InstantiationException e2) {
-                mja.l(e2);
-                return null;
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
             }
+            sb.append(']');
         }
-        return pufVar;
-    }
-
-    @Override
-    public final int a(nwf nwfVar) {
-        if (g()) {
-            int d = nwfVar.d(this);
-            if (d >= 0) {
-                return d;
-            }
-            vrb.b(ss9.j(d, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.zzd & Integer.MAX_VALUE;
-        if (i == Integer.MAX_VALUE) {
-            int d2 = nwfVar.d(this);
-            if (d2 >= 0) {
-                this.zzd = (this.zzd & Integer.MIN_VALUE) | d2;
-                return d2;
-            }
-            vrb.b(ss9.j(d2, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        return i;
-    }
-
-    public final void d() {
-        this.zzd &= Integer.MAX_VALUE;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        return kwf.c.a(getClass()).b(this, (puf) obj);
-    }
-
-    public final void f() {
-        this.zzd = (this.zzd & Integer.MIN_VALUE) | Integer.MAX_VALUE;
-    }
-
-    public final boolean g() {
-        if ((this.zzd & Integer.MIN_VALUE) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public abstract Object h(int i, puf pufVar);
-
-    public final int hashCode() {
-        if (!g()) {
-            int i = this.zza;
-            if (i == 0) {
-                int e = kwf.c.a(getClass()).e(this);
-                this.zza = e;
-                return e;
-            }
-            return i;
-        }
-        return kwf.c.a(getClass()).e(this);
-    }
-
-    public final int i() {
-        if (g()) {
-            int d = kwf.c.a(getClass()).d(this);
-            if (d >= 0) {
-                return d;
-            }
-            vrb.b(ss9.j(d, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.zzd & Integer.MAX_VALUE;
-        if (i != Integer.MAX_VALUE) {
-            return i;
-        }
-        int d2 = kwf.c.a(getClass()).d(this);
-        if (d2 >= 0) {
-            this.zzd = (this.zzd & Integer.MIN_VALUE) | d2;
-            return d2;
-        }
-        vrb.b(ss9.j(d2, "serialized size must be non-negative, was "));
-        return 0;
-    }
-
-    public final ouf j() {
-        return (ouf) h(5, null);
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        char[] cArr = yvf.a;
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        yvf.c(this, sb, 0);
         return sb.toString();
     }
 }

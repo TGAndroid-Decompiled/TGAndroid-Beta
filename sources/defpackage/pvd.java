@@ -1,17 +1,33 @@
 package defpackage;
-public final class pvd implements iz7 {
-    public static final pvd a = new Object();
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)), 5)));
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class pvd implements IInterface {
+    public final IBinder a;
+
+    public pvd(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(ode odeVar, a45 a45Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(odeVar);
+            obtain.writeInt(1);
+            cqf.a(a45Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

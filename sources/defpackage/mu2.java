@@ -1,34 +1,64 @@
 package defpackage;
-public final class mu2 extends lu2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
 
-    public final nu2 u(yu2 yu2Var) {
-        boolean z;
-        double d = this.d;
-        if (d >= this.e && d <= this.f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        r(z, Double.valueOf(d));
-        nu2 nu2Var = new nu2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(yu2Var, nu2Var);
-        return nu2Var;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+public final class mu2 implements vc9 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public mu2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-            return;
+    @Override
+    public final Object get() {
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                vt2 vt2Var = (vt2) obj;
+                return vt2Var.f.x(new pp2(vt2Var, (nu2) obj2));
+            case 1:
+                return new yq5((Context) obj2, (String) obj);
+            default:
+                aq4 aq4Var = (aq4) obj2;
+                Context context = (Context) obj;
+                String d = aq4Var.d();
+                ce9 ce9Var = (ce9) aq4Var.d.b(ce9.class);
+                ?? obj3 = new Object();
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 24) {
+                    if (i >= 24) {
+                        context = gj0.d(context);
+                    } else {
+                        context = null;
+                    }
+                }
+                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
+                boolean z = true;
+                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
+                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
+                } else {
+                    try {
+                        PackageManager packageManager = context.getPackageManager();
+                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
+                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
+                    }
+                }
+                obj3.a = z;
+                return obj3;
         }
-        throw new IllegalArgumentException("precision " + d);
-    }
-
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
     }
 }

@@ -1,47 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class pg2 implements s0c {
-    public final vg2 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.messenger.ImageReceiver;
+public final class pg2 extends xf0 {
+    Path K;
+    public final b7b L;
+    public final qg2 M;
 
-    public pg2(vg2 vg2Var) {
-        this.a = vg2Var;
+    public pg2(qg2 qg2Var, Context context, b7b b7bVar) {
+        super(context);
+        this.M = qg2Var;
+        this.L = b7bVar;
+        this.K = new Path();
     }
 
     @Override
-    public final void N(boolean z) {
-        TLRPC.WallPaper wallPaper;
-        vg2 vg2Var = this.a;
-        gw1 gw1Var = vg2Var.q1;
-        vg2Var.C1 = !vg2Var.C1;
-        if (vg2Var.B1 != null) {
-            vg2Var.E1 = true;
-            gw1Var.w7 = true;
-            if (vg2Var.E0()) {
-                wallPaper = null;
-            } else {
-                wallPaper = vg2Var.n1.g;
-            }
-            TLRPC.WallPaper wallPaper2 = wallPaper;
-            f24 f24Var = vg2Var.B1.a;
-            boolean z2 = f24Var.a;
-            ew1 ew1Var = vg2Var.n1;
-            if (z2) {
-                ew1Var.r(null, wallPaper2, z, Boolean.valueOf(vg2Var.C1), false);
-            } else {
-                ew1Var.r(f24Var, wallPaper2, z, Boolean.valueOf(vg2Var.C1), false);
-            }
-            gw1Var.w7 = false;
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.M.h) {
+            this.K.rewind();
+            RectF rectF = cm.P;
+            ImageReceiver imageReceiver = this.a;
+            rectF.set(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), this.a.w());
+            this.K.addRoundRect(rectF, cm.M(2.0f), cm.M(2.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.K);
+            int o = lq2.o(-1, 82);
+            b7b b7bVar = this.L;
+            b7bVar.h(o);
+            ImageReceiver imageReceiver2 = this.a;
+            b7bVar.setBounds((int) imageReceiver2.O0, (int) imageReceiver2.P0, (int) imageReceiver2.v(), (int) this.a.w());
+            b7bVar.draw(canvas);
+            invalidate();
+            canvas.restore();
         }
-    }
-
-    @Override
-    public final boolean a() {
-        return this.a.C1;
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
     }
 }

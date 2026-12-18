@@ -1,3 +1,3 @@
 package defpackage;
-public interface tuf {
+public final class tuf extends u4g {
 }

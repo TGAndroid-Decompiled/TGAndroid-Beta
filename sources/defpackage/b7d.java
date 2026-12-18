@@ -1,52 +1,137 @@
 package defpackage;
 
-import android.util.LongSparseArray;
+import android.animation.ValueAnimator;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
-public final class b7d extends d6 {
-    public final WallpapersListActivity a;
+public final class b7d extends FrameLayout {
+    public TextView[] a;
+    public TextView b;
+    public FrameLayout c;
+    public f7d d;
+    public CharSequence e;
+    public boolean f;
+    public ValueAnimator h;
+    public boolean n;
 
-    public b7d(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    public final void a(View view, View view2, Runnable runnable) {
+        view.setVisibility(0);
+        view2.setVisibility(0);
+        view2.setTranslationY(cm.M(15.0f));
+        view2.setAlpha(0.0f);
+        this.f = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new umb(view2, view, (byte) 3));
+        this.h.addListener(new i32(this, view, view2, runnable, (byte) 6));
+        this.h.setDuration(250L).setInterpolator(i83.f);
+        this.h.start();
     }
 
-    @Override
-    public final void b(int i) {
-        eva evaVar;
-        eva evaVar2;
-        WallpapersListActivity wallpapersListActivity = this.a;
-        LongSparseArray longSparseArray = wallpapersListActivity.f0;
-        if (i == -1) {
-            evaVar = ((e) wallpapersListActivity).simpleActionBar;
-            if (evaVar.M()) {
-                longSparseArray.clear();
-                evaVar2 = ((e) wallpapersListActivity).simpleActionBar;
-                evaVar2.L();
-                wallpapersListActivity.J0();
-                return;
-            }
-            wallpapersListActivity.finishFragment();
-        } else if (i == 4) {
-            if (wallpapersListActivity.getParentActivity() != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
-                String G = ki6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = G;
-                deVar.U = ki6.a0("DeleteChatBackgroundsAlert", null, 2131751513, new Object[0]);
-                alertDialog$Builder.j(ki6.M0(2131751557, null), new a7d(this));
-                alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-                wallpapersListActivity.showDialog(deVar);
-                TextView textView = (TextView) deVar.d(-1);
-                if (textView != null) {
-                    izb.X(textView, gyb.k7, null);
-                }
-            }
-        } else if (i == 3) {
-            om3 om3Var = new om3(jo4.j(3, "onlySelect", "dialogsType", true));
-            om3Var.E2 = new a7d(this);
-            wallpapersListActivity.presentFragment(om3Var);
+    public final void b(String str, boolean z, boolean z2) {
+        View view = this.d;
+        View[] viewArr = this.a;
+        if (z) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+            SpannableString spannableString = new SpannableString(".");
+            spannableString.setSpan(new n4d(viewArr), 0, 1, 33);
+            spannableStringBuilder.append((CharSequence) spannableString);
+            str = spannableStringBuilder;
         }
+        if (TextUtils.isEmpty(viewArr[0].getText())) {
+            z2 = false;
+        }
+        if (!z2) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.f = false;
+            viewArr[0].setText(str);
+            viewArr[0].setVisibility(0);
+            viewArr[1].setVisibility(8);
+            view.setVisibility(8);
+        } else if (this.f) {
+            this.e = str;
+        } else if (this.n) {
+            viewArr[0].setText(str);
+            a(view, viewArr[0], null);
+        } else if (!viewArr[0].getText().equals(str)) {
+            viewArr[1].setText(str);
+            a(viewArr[0], viewArr[1], new m6d(this, (byte) 2));
+        }
+    }
+
+    public final void c(boolean z) {
+        FrameLayout frameLayout = this.c;
+        if (z) {
+            if (frameLayout.getVisibility() != 0) {
+                frameLayout.setVisibility(0);
+                frameLayout.setAlpha(0.0f);
+                frameLayout.setScaleY(0.6f);
+                frameLayout.setScaleX(0.6f);
+                frameLayout.animate().setListener(null).cancel();
+                wz8.u(frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f), i83.k, 300L);
+            }
+        } else if (frameLayout.getVisibility() == 8) {
+        } else {
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setInterpolator(i83.f).setListener(new a7d(this, (byte) 1)).setDuration(300L).start();
+        }
+    }
+
+    public final void d(boolean z, boolean z2) {
+        TextView textView = this.b;
+        int i = 0;
+        if (!z2) {
+            textView.animate().setListener(null).cancel();
+            if (!z) {
+                i = 8;
+            }
+            textView.setVisibility(i);
+        } else if (z) {
+            if (textView.getVisibility() != 0) {
+                textView.setVisibility(0);
+                textView.setAlpha(0.0f);
+            }
+            textView.animate().setListener(null).cancel();
+            textView.animate().alpha(1.0f).setDuration(150L).start();
+        } else {
+            textView.animate().alpha(0.0f).setListener(new a7d(this, (byte) 0)).setDuration(150L).start();
+        }
+    }
+
+    public final void e(boolean z) {
+        f7d f7dVar = this.d;
+        View[] viewArr = this.a;
+        if (TextUtils.isEmpty(viewArr[0].getText())) {
+            z = false;
+        }
+        if (this.n) {
+            return;
+        }
+        f7dVar.a();
+        if (!z) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.n = true;
+            this.f = false;
+            viewArr[0].setVisibility(8);
+            viewArr[1].setVisibility(8);
+            f7dVar.setVisibility(0);
+        } else if (this.f) {
+            this.e = "timer";
+        } else {
+            this.n = true;
+            a(viewArr[0], f7dVar, null);
+        }
+    }
+
+    public void setSignalBarCount(int i) {
+        this.d.setSignalBarCount(i);
     }
 }

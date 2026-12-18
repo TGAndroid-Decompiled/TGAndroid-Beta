@@ -1,52 +1,80 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ux9 implements Runnable {
-    public final byte a = 2;
-    public final boolean b;
-    public final boolean c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+import org.telegram.tgnet.tl.TL_iv;
+public final class ux9 implements mz9 {
+    public final nc7 a;
+    public final mm0 b;
+    public final String c;
+    public final ky9 d;
 
-    public ux9(int i, o61 o61Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, vy0[] vy0VarArr) {
-        this.e = o61Var;
-        this.f = vy0VarArr;
-        this.d = i;
-        this.b = z;
-        this.h = starsSubscription;
-        this.c = z2;
-        this.n = tLObject;
+    public ux9(ky9 ky9Var, nc7 nc7Var, mm0 mm0Var, String str) {
+        this.d = ky9Var;
+        this.a = nc7Var;
+        this.b = mm0Var;
+        this.c = str;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ux9.run():void");
+    public final void a() {
+        nc7 nc7Var = this.a;
+        nc7Var.a = (byte) 3;
+        ky9 ky9Var = this.d;
+        ky9Var.l4.remove(nc7Var);
+        ky9Var.x3.remove(this.b);
+        ky9Var.k3.O(true);
+        ky9Var.t3.onContentChanged();
     }
 
-    public ux9(iy9 iy9Var, cx9 cx9Var, boolean z, File file, boolean z2, int i, ey9 ey9Var) {
-        this.e = iy9Var;
-        this.f = cx9Var;
-        this.b = z;
-        this.h = file;
-        this.c = z2;
-        this.d = i;
-        this.n = ey9Var;
+    @Override
+    public final void e(TLRPC.Document document) {
+        String str = this.c;
+        document.localPath = str;
+        ky9 ky9Var = this.d;
+        kj4.H(ky9Var.r3).g0(str, document);
+        nc7 nc7Var = this.a;
+        nc7Var.h = document;
+        nc7Var.a = (byte) 2;
+        TL_iv.PageBlock pageBlock = this.b.b;
+        if (pageBlock instanceof TL_iv.pageBlockDocument) {
+            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
+        }
+        ky9Var.l4.remove(nc7Var);
+        ky9Var.k3.O(false);
+        ky9Var.t3.onContentChanged();
     }
 
-    public ux9(tga tgaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
-        this.e = tgaVar;
-        this.b = z;
-        this.f = message;
-        this.h = arrayList;
-        this.c = z2;
-        this.n = arrayList2;
-        this.d = i;
+    @Override
+    public final void g(float f) {
+        this.a.f = f;
+        mm0 mm0Var = this.b;
+        ky9 ky9Var = this.d;
+        View J1 = ky9Var.J1(mm0Var);
+        if (J1 instanceof rv9) {
+            rv9 rv9Var = (rv9) J1;
+            rv9Var.g(rv9Var.h());
+            rv9Var.l();
+            rv9Var.m(false);
+            rv9Var.requestLayout();
+            rv9Var.invalidate();
+        }
+        ky9Var.t3.onContentChanged();
+    }
+
+    @Override
+    public final void c(TLRPC.Photo photo) {
+    }
+
+    @Override
+    public final void d(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void f(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void b(int i, int i2) {
     }
 }

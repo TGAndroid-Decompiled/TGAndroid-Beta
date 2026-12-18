@@ -1,163 +1,128 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.WindowManager;
+import java.util.Arrays;
+import java.util.Locale;
+import org.telegram.ui.SecretMediaViewer;
 public final class mea implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final Serializable h;
+    public final byte a;
+    public final SecretMediaViewer b;
 
-    public mea(pj0 pj0Var, Bitmap bitmap, int i, int i2, String str, boolean z) {
-        this.e = pj0Var;
-        this.f = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.h = str;
-        this.d = z;
+    public mea(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 
     @Override
     public final void run() {
-        tga tgaVar;
-        int i;
-        int i2;
-        int i3;
+        Locale locale;
+        String format;
+        String format2;
         byte b = this.a;
-        int i4 = 5;
-        int i5 = this.c;
-        int i6 = this.b;
-        Object obj = this.f;
-        Serializable serializable = this.h;
-        Object obj2 = this.e;
+        SecretMediaViewer secretMediaViewer = this.b;
         switch (b) {
             case 0:
-                tga tgaVar2 = (tga) obj2;
-                TLRPC.Message message = (TLRPC.Message) obj;
-                ArrayList arrayList = (ArrayList) serializable;
-                boolean f5 = db7.f5(message);
-                boolean z = this.d;
-                if (f5) {
-                    i4 = 9;
-                } else if (message.quick_reply_shortcut_id == 0 && message.quick_reply_shortcut == null) {
-                    i4 = z ? 1 : 0;
-                }
-                cm7 messagesStorage = tgaVar2.getMessagesStorage();
-                long j = message.random_id;
-                long C1 = db7.C1(message.peer_id);
-                int i7 = this.b;
-                messagesStorage.f2(j, C1, Integer.valueOf(i7), message.id, 0, z ? 1 : 0, message.quick_reply_shortcut_id);
-                int i8 = i4;
-                tgaVar2.getMessagesStorage().n1(arrayList, true, false, false, 0, false, i8, message.quick_reply_shortcut_id);
-                if (db7.g3(message)) {
-                    long C12 = db7.C1(message.peer_id);
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(Integer.valueOf(message.id));
-                    tgaVar2.getMessagesStorage().S0(C12, arrayList2, false, false, i8, (int) db7.a2(tgaVar2.currentAccount, message, 0));
-                    tgaVar2.getMessagesStorage().W1(C12, -C12, arrayList2, null);
-                    tgaVar = tgaVar2;
-                    bm.f3(new qea(tgaVar, C12, arrayList2, (byte) 0));
-                } else {
-                    tgaVar = tgaVar2;
-                }
-                bm.f3(new n31(tgaVar, message, i7, this.c, z));
+                secretMediaViewer.M0 = null;
+                secretMediaViewer.o0 = (byte) 0;
+                secretMediaViewer.e.setLayerType(0, null);
+                secretMediaViewer.e.setVisibility(4);
+                secretMediaViewer.s = false;
+                secretMediaViewer.P = null;
+                secretMediaViewer.O = false;
+                secretMediaViewer.j();
+                cm.g3(new mea(secretMediaViewer, (byte) 4), 50L);
                 return;
             case 1:
-                pj0 pj0Var = (pj0) obj2;
-                Bitmap bitmap = (Bitmap) obj;
-                String str = (String) serializable;
-                Paint paint = (Paint) pj0Var.d;
-                ?? r1 = pj0Var.b;
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    float width = bitmap.getWidth() / bitmap.getHeight();
-                    int round = (int) Math.round(Math.sqrt(width * 324.0f));
-                    int round2 = (int) Math.round(Math.sqrt(324.0f / width));
-                    if (i6 != 90 && i6 != 270) {
-                        i2 = round2;
-                        i = round;
-                    } else {
-                        i = round2;
-                        i2 = round;
-                    }
-                    int i9 = (r1 == true ? 1 : 0) << 1;
-                    Bitmap createBitmap = Bitmap.createBitmap(i9 + i, i9 + i2, Bitmap.Config.ARGB_8888);
-                    Canvas canvas = new Canvas(createBitmap);
-                    Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
-                    int i10 = (r1 == true ? 1 : 0) + round;
-                    int i11 = (r1 == true ? 1 : 0) + round2;
-                    Rect rect2 = new Rect(r1 == true ? 1 : 0, r1 == true ? 1 : 0, i10, i11);
-                    float f = r1 == true ? 1.0f : 0.0f;
-                    canvas.translate((i / 2.0f) + f, (i2 / 2.0f) + f);
-                    if (i5 == 1) {
-                        canvas.scale(-1.0f, 1.0f);
-                    } else if (i5 == 2) {
-                        canvas.scale(1.0f, -1.0f);
-                    }
-                    canvas.rotate(i6);
-                    float f2 = -(r1 == true ? 1 : 0);
-                    ss9.m(round2, 2.0f, f2, f2 - (round / 2.0f), canvas);
-                    try {
-                        canvas.drawBitmap(bitmap, rect, rect2, (Paint) null);
-                    } catch (Exception unused) {
-                    }
-                    Utilities.stackBlurBitmap(createBitmap, 6);
-                    if (r1 > 0) {
-                        float f3 = i10;
-                        canvas.drawRect(0.0f, 0.0f, f3, f, paint);
-                        float f4 = i11;
-                        canvas.drawRect(0.0f, f, f, f4, paint);
-                        float f6 = i10 + (r1 == true ? 1 : 0);
-                        canvas.drawRect(f3, f, f6, f4, paint);
-                        canvas.drawRect(0.0f, f4, f6, i11 + (r1 == true ? 1 : 0), paint);
-                    }
-                    bm.f3(new lh7(pj0Var, str, createBitmap, this.d, bitmap, (byte) 2));
+                gfa gfaVar = secretMediaViewer.e;
+                if (gfaVar != null) {
+                    gfaVar.setLayerType(0, null);
+                    secretMediaViewer.e.setVisibility(4);
+                    secretMediaViewer.o0 = (byte) 0;
+                    secretMediaViewer.s = false;
+                    secretMediaViewer.P = null;
+                    secretMediaViewer.O = false;
+                    secretMediaViewer.j();
+                    cm.g3(new mea(secretMediaViewer, (byte) 4), 50L);
+                    secretMediaViewer.e.setScaleX(1.0f);
+                    secretMediaViewer.e.setScaleY(1.0f);
                     return;
                 }
                 return;
-            default:
-                ArrayList arrayList3 = (ArrayList) serializable;
-                ArrayList arrayList4 = (ArrayList) obj;
-                gw1 gw1Var = ((xt1) obj2).b;
-                if (this.d) {
-                    i3 = ((e) gw1Var).currentAccount;
-                    oj7.s1(i3).Z3.edit().remove("pin_" + gw1Var.l6).commit();
-                    gw1Var.hd(0, true);
-                } else {
-                    gw1Var.getNotificationCenter().k(59, Long.valueOf(gw1Var.l6), arrayList3, Boolean.TRUE, arrayList4, null, 0, Integer.valueOf(i6), Boolean.valueOf(gw1Var.g5));
-                }
-                if (i5 == gw1Var.R3) {
-                    gw1Var.P3 = null;
+            case 2:
+                kr8 kr8Var = secretMediaViewer.H;
+                if (kr8Var != null) {
+                    long S = kr8Var.S();
+                    long U = secretMediaViewer.H.U();
+                    if (U == -9223372036854775807L) {
+                        S = 0;
+                        U = 0;
+                    }
+                    if (U > 0) {
+                        k0d k0dVar = secretMediaViewer.S;
+                        if (!k0dVar.f) {
+                            k0dVar.h(false, ((float) S) / ((float) U));
+                            secretMediaViewer.T.invalidate();
+                        }
+                    }
+                    int[] iArr = secretMediaViewer.l1;
+                    Arrays.fill(iArr, 0);
+                    int[] iArr2 = secretMediaViewer.m1;
+                    Arrays.fill(iArr2, 0);
+                    kr8 kr8Var2 = secretMediaViewer.H;
+                    if (kr8Var2 != null) {
+                        long max = Math.max(0L, kr8Var2.S()) / 1000;
+                        long max2 = Math.max(0L, secretMediaViewer.H.U()) / 1000;
+                        iArr[0] = (int) (max / 60);
+                        iArr[1] = (int) (max % 60);
+                        iArr2[0] = (int) (max2 / 60);
+                        iArr2[1] = (int) (max2 % 60);
+                    }
+                    int i = iArr[0];
+                    if (i >= 60) {
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i / 60), Integer.valueOf(iArr[0] % 60), Integer.valueOf(iArr[1]));
+                    } else {
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d", Integer.valueOf(i), Integer.valueOf(iArr[1]));
+                    }
+                    int i2 = iArr2[0];
+                    if (i2 >= 60) {
+                        format2 = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i2 / 60), Integer.valueOf(iArr2[0] % 60), Integer.valueOf(iArr2[1]));
+                    } else {
+                        format2 = String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(iArr2[1]));
+                    }
+                    secretMediaViewer.U.l(format + " / " + format2, false);
+                    if (secretMediaViewer.H.c0()) {
+                        cm.g3(secretMediaViewer.k1, 17L);
+                        return;
+                    }
                     return;
                 }
+                return;
+            case 3:
+                secretMediaViewer.n(false, true);
+                return;
+            default:
+                sy5 sy5Var = secretMediaViewer.k0;
+                if (sy5Var != null) {
+                    sy5Var.a();
+                    secretMediaViewer.k0 = null;
+                }
+                secretMediaViewer.h.f0(null);
+                try {
+                    if (secretMediaViewer.d.getParent() != null) {
+                        ((WindowManager) secretMediaViewer.b.getSystemService("window")).removeView(secretMediaViewer.d);
+                    }
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                }
+                secretMediaViewer.l0 = false;
                 return;
         }
     }
 
-    public mea(xt1 xt1Var, boolean z, ArrayList arrayList, ArrayList arrayList2, int i, int i2) {
-        this.e = xt1Var;
-        this.d = z;
-        this.h = arrayList;
-        this.f = arrayList2;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public mea(tga tgaVar, boolean z, TLRPC.Message message, int i, ArrayList arrayList, int i2) {
-        this.e = tgaVar;
-        this.d = z;
-        this.f = message;
-        this.b = i;
-        this.h = arrayList;
-        this.c = i2;
+    public mea(SecretMediaViewer secretMediaViewer, qs8 qs8Var, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 }

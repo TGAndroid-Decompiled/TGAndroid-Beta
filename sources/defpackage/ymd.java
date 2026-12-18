@@ -1,48 +1,29 @@
 package defpackage;
-public final class ymd implements fod {
-    public final byte a;
 
-    public ymd(int i) {
-        this.a = i;
+import android.content.Context;
+public final class ymd implements ju2, iy3 {
+    public ymd(Context context) {
     }
 
     @Override
-    public final Class annotationType() {
-        return fod.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof fod) {
-                fod fodVar = (fod) obj;
-                if (this.a == fodVar.zza() && znd.a.equals(fodVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final le0 a(Context context, String str, hy3 hy3Var) {
+        le0 le0Var = new le0();
+        int a = hy3Var.a(context, str, true);
+        le0Var.b = a;
+        if (a != 0) {
+            le0Var.c = 1;
+            return le0Var;
         }
-        return true;
+        int b = hy3Var.b(context, str);
+        le0Var.a = b;
+        if (b != 0) {
+            le0Var.c = -1;
+        }
+        return le0Var;
     }
 
     @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (znd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + znd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final znd zzb() {
-        return znd.a;
+    public final Object x(pp2 pp2Var) {
+        return new mb4(pp2Var.e(vs7.class));
     }
 }

@@ -1,22 +1,20 @@
 package defpackage;
+public interface u87 {
+    void a(int i, mqa mqaVar);
 
-import android.view.MenuItem;
-public final class u87 implements MenuItem.OnActionExpandListener {
-    public final MenuItem.OnActionExpandListener a;
-    public final v87 b;
+    void b(int i);
 
-    public u87(v87 v87Var, MenuItem.OnActionExpandListener onActionExpandListener) {
-        this.b = v87Var;
-        this.a = onActionExpandListener;
-    }
+    void c(int i, int i2, int i3);
 
-    @Override
-    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
-        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
-    }
+    void d(int i, qe6 qe6Var);
 
-    @Override
-    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
-        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
-    }
+    void e();
+
+    void f(int i, nv8 nv8Var);
+
+    void h(int i, lra lraVar);
+
+    void i(int i, yv8 yv8Var, nv8 nv8Var, boolean z, boolean z2);
+
+    void j(int i, ira iraVar, boolean z, boolean z2, int i2);
 }

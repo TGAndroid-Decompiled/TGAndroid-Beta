@@ -1,25 +1,28 @@
 package defpackage;
 
-import java.io.FileInputStream;
-import java.nio.channels.FileLock;
-public final class op7 extends rz2 {
-    public mq7 a;
-    public FileInputStream b;
-    public FileLock c;
-    public boolean d;
-    public Object e;
-    public final pp7 f;
-    public int h;
+import java.util.ArrayList;
+public final class op7 implements Runnable {
+    public final byte a;
+    public final sr7 b;
+    public final ArrayList c;
+    public final boolean d;
 
-    public op7(pp7 pp7Var, qz2 qz2Var) {
-        super(qz2Var);
-        this.f = pp7Var;
+    public op7(sr7 sr7Var, boolean z, ArrayList arrayList) {
+        this.a = (byte) 2;
+        this.b = sr7Var;
+        this.d = z;
+        this.c = arrayList;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= Integer.MIN_VALUE;
-        return this.f.e(null, this);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.op7.run():void");
+    }
+
+    public op7(sr7 sr7Var, ArrayList arrayList, boolean z, byte b) {
+        this.a = b;
+        this.b = sr7Var;
+        this.c = arrayList;
+        this.d = z;
     }
 }

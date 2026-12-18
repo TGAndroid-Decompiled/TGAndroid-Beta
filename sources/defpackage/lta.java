@@ -1,91 +1,240 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Map;
-public final class lta {
-    public final kka a;
-    public final hja b;
-    public final gja c;
-    public final d2c d;
-    public final ja3 e;
-    public final ix8 f;
-    public final d03 g;
-    public wia h;
-    public boolean i;
-    public boolean j;
-    public String k;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class lta extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public boolean d;
+    public byte e;
 
-    public lta(kka kkaVar, hja hjaVar, gja gjaVar, d2c d2cVar, ja3 ja3Var, ix8 ix8Var, d03 d03Var) {
-        kkaVar.getClass();
-        hjaVar.getClass();
-        gjaVar.getClass();
-        d2cVar.getClass();
-        ja3Var.getClass();
-        ix8Var.getClass();
-        d03Var.getClass();
-        this.a = kkaVar;
-        this.b = hjaVar;
-        this.c = gjaVar;
-        this.d = d2cVar;
-        this.e = ja3Var;
-        this.f = ix8Var;
-        this.g = d03Var;
-        this.k = "";
-        w5e.b(zpe.a(d03Var), new hta(this, null, (byte) 0));
-    }
-
-    public final void a() {
-        this.i = false;
-        if (this.h == null) {
-            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
-            return;
-        }
-        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
-        w5e.b(zpe.a(this.g), new hta(this, null, (byte) 1));
-    }
-
-    public final void b() {
-        this.i = true;
-        wia wiaVar = this.h;
-        if (wiaVar == null) {
-            this.j = true;
-            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
-        } else if (wiaVar != null) {
-            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
-            if (!d(wiaVar) && !c(wiaVar)) {
-                return;
-            }
-            w5e.b(zpe.a(this.g), new fn4(this, wiaVar, null, (byte) 1));
+    public lta(Context context) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        int i5;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        m7c.X(textView, j6c.A6, null);
+        textView.setTextSize(1, 16.0f);
+        if (on6.a0) {
+            i = 5;
         } else {
-            gy5.e("localSessionData");
-            throw null;
+            i = 3;
+        }
+        textView.setGravity(i);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = on6.a0;
+        if (z) {
+            f = 16.0f;
+            i2 = 5;
+        } else {
+            i2 = 3;
+            f = 71.0f;
+        }
+        if (z) {
+            f2 = 71.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        addView(textView, zdf.d(-2, -2.0f, i2, f, 10.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        m7c.X(textView2, j6c.t6, null);
+        wz8.x(textView2, 1, 13.0f, 1, 1);
+        textView2.setSingleLine(true);
+        if (on6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView2.setGravity(i3);
+        boolean z2 = on6.a0;
+        if (z2) {
+            f3 = 16.0f;
+            i4 = 5;
+        } else {
+            i4 = 3;
+            f3 = 71.0f;
+        }
+        if (z2) {
+            f4 = 71.0f;
+        } else {
+            f4 = 16.0f;
+        }
+        addView(textView2, zdf.d(-2, -2.0f, i4, f3, 33.0f, f4, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        m7c.s(imageView, j6c.g6, null, PorterDuff.Mode.MULTIPLY);
+        if (on6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        addView(imageView, zdf.d(48, 48.0f, i5, 10.0f, 8.0f, 10.0f, 0.0f));
+    }
+
+    public final void a(CharSequence charSequence, String[] strArr, boolean z, boolean z2) {
+        TextView textView = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        TextView textView2 = this.b;
+        if (z) {
+            textView2.setText(charSequence);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            for (int i = 0; i < strArr.length; i++) {
+                if (i != 0) {
+                    spannableStringBuilder.append((CharSequence) " > ");
+                    Drawable mutate = getContext().getResources().getDrawable(2131232727).mutate();
+                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                    m7c.x(this, mutate, j6c.A6, null, PorterDuff.Mode.MULTIPLY);
+                    spannableStringBuilder.setSpan(new kta(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
+                }
+                spannableStringBuilder.append((CharSequence) strArr[i]);
+            }
+            textView.setText(spannableStringBuilder);
+            textView2.setVisibility(0);
+            layoutParams.topMargin = cm.M(10.0f);
+        } else {
+            textView.setText(charSequence);
+            if (strArr != null) {
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                for (int i2 = 0; i2 < strArr.length; i2++) {
+                    if (i2 != 0) {
+                        spannableStringBuilder2.append((CharSequence) " > ");
+                        Drawable mutate2 = getContext().getResources().getDrawable(2131232727).mutate();
+                        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+                        m7c.x(this, mutate2, j6c.t6, null, PorterDuff.Mode.MULTIPLY);
+                        spannableStringBuilder2.setSpan(new kta(mutate2), spannableStringBuilder2.length() - 2, spannableStringBuilder2.length() - 1, 33);
+                    }
+                    spannableStringBuilder2.append((CharSequence) strArr[i2]);
+                }
+                textView2.setText(spannableStringBuilder2);
+                textView2.setVisibility(0);
+                layoutParams.topMargin = cm.M(10.0f);
+            } else {
+                layoutParams.topMargin = cm.M(21.0f);
+                textView2.setVisibility(8);
+            }
+        }
+        int M = cm.M(16.0f);
+        layoutParams.rightMargin = M;
+        layoutParams.leftMargin = M;
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M2 = cm.M(16.0f);
+        layoutParams2.rightMargin = M2;
+        layoutParams2.leftMargin = M2;
+        this.c.setVisibility(8);
+        this.d = z2;
+        setWillNotDraw(!z2);
+        this.e = (byte) 16;
+    }
+
+    public final void b(CharSequence charSequence, String[] strArr, int i, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        TextView textView = this.a;
+        textView.setText(charSequence);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        float f4 = 71.0f;
+        if (on6.a0) {
+            f = 16.0f;
+        } else {
+            f = 71.0f;
+        }
+        layoutParams.leftMargin = cm.M(f);
+        if (on6.a0) {
+            f2 = 71.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        layoutParams.rightMargin = cm.M(f2);
+        TextView textView2 = this.b;
+        if (strArr != null) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            for (int i2 = 0; i2 < strArr.length; i2++) {
+                if (i2 != 0) {
+                    spannableStringBuilder.append((CharSequence) " > ");
+                    Drawable mutate = getContext().getResources().getDrawable(2131232727).mutate();
+                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                    m7c.x(this, mutate, j6c.t6, null, PorterDuff.Mode.MULTIPLY);
+                    spannableStringBuilder.setSpan(new kta(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
+                }
+                spannableStringBuilder.append((CharSequence) strArr[i2]);
+            }
+            textView2.setText(spannableStringBuilder);
+            textView2.setVisibility(0);
+            layoutParams.topMargin = cm.M(10.0f);
+            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+            if (on6.a0) {
+                f3 = 16.0f;
+            } else {
+                f3 = 71.0f;
+            }
+            layoutParams2.leftMargin = cm.M(f3);
+            if (!on6.a0) {
+                f4 = 16.0f;
+            }
+            layoutParams2.rightMargin = cm.M(f4);
+        } else {
+            layoutParams.topMargin = cm.M(21.0f);
+            textView2.setVisibility(8);
+        }
+        ImageView imageView = this.c;
+        if (i != 0) {
+            imageView.setImageResource(i);
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
+        }
+        this.e = (byte) 69;
+        this.d = z;
+        setWillNotDraw(!z);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (on6.a0) {
+                M = 0.0f;
+            } else {
+                M = cm.M(this.e);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (on6.a0) {
+                i = cm.M(this.e);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, j6c.h0);
         }
     }
 
-    public final boolean c(wia wiaVar) {
-        Map map = wiaVar.c;
-        boolean z = true;
-        ix8 ix8Var = this.f;
-        if (map != null) {
-            ix8Var.getClass();
-            gx8 gx8Var = (gx8) map.get(ix8Var.a());
-            if (gx8Var != null && gx8Var.a == ix8Var.c && gy5.a(gx8Var.b, (String) ix8Var.d.getValue())) {
-                z = false;
-            }
-            if (z) {
-                Log.d("FirebaseSessions", "Process " + ix8Var.a() + " is stale");
-            }
-            return z;
-        }
-        Log.d("FirebaseSessions", "No process data for " + ix8Var.a());
-        return true;
-    }
-
-    public final boolean d(defpackage.wia r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lta.d(wia):boolean");
-    }
-
-    public final java.lang.Object e(java.lang.String r6, defpackage.ita r7, defpackage.qz2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lta.e(java.lang.String, ita, qz2):java.lang.Object");
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(64.0f) + (this.d ? 1 : 0), 1073741824));
     }
 }

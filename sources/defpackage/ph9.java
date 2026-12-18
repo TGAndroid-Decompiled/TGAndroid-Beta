@@ -1,10 +1,9 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ph9 implements Serializable {
-    public int a;
-
-    public final String toString() {
-        return String.valueOf(this.a);
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class ph9 extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

@@ -1,133 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class cm8 extends View {
-    public final Paint a;
-    public final TextPaint b;
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
+public final class cm8 extends gkd {
+    public static final byte[] e = {0, 0, -1, -1};
     public int c;
-    public int d;
-    public int e;
-    public int f;
-    public final String h;
-    public final String n;
-    public int r;
-    public final PhotoViewer s;
+    public rd d;
 
-    public cm8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(bm.M(14.0f));
-        textPaint.setColor(-3289651);
-        this.h = ki6.M0(2131754732, "AccDescrVideoCompressLow");
-        this.n = ki6.M0(2131754733, "AccDescrVideoCompressHigh");
-        setImportantForAccessibility(1);
-        setFocusable(true);
-        setAccessibilityDelegate(new ff6(this, (byte) 1));
+    public static byte[] a(byte[] r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cm8.a(byte[]):byte[]");
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        if (this.s.g8 != 1) {
-            this.f = (((getMeasuredWidth() - (this.c * this.s.g8)) - (((this.s.g8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.g8 - 1);
-        } else {
-            this.f = ((getMeasuredWidth() - (this.c * this.s.g8)) - (this.d << 1)) - (this.e << 1);
-        }
-        int M = bm.M(6.0f) + (getMeasuredHeight() / 2);
-        for (int i2 = 0; i2 < this.s.g8; i2++) {
-            int i3 = this.e;
-            int i4 = this.f + (this.d << 1);
-            int i5 = this.c;
-            int i6 = (i5 / 2) + ((i4 + i5) * i2) + i3;
-            int i7 = this.s.f8;
-            Paint paint = this.a;
-            if (i2 <= i7) {
-                paint.setColor(-11292945);
-            } else {
-                paint.setColor(1728053247);
-            }
-            float f2 = i6;
-            float f3 = M;
-            if (i2 == this.s.f8) {
-                i = bm.M(6.0f);
-            } else {
-                i = this.c / 2;
-            }
-            canvas.drawCircle(f2, f3, i, this.a);
-            if (i2 != 0) {
-                int i8 = ((i6 - (this.c / 2)) - this.d) - this.f;
-                float f4 = 0.0f;
-                if (i2 == this.s.f8 + 1) {
-                    f = bm.O(2.0f);
-                } else {
-                    f = 0.0f;
-                }
-                if (i2 == this.s.f8) {
-                    f4 = bm.O(2.0f);
-                }
-                canvas.drawRect(f + i8, M - bm.M(1.0f), (i8 + this.f) - f4, bm.M(2.0f) + M, this.a);
+    public final byte[] b(byte[] bArr) {
+        int i = this.c;
+        if (i == 32768 || bArr.length < i) {
+            try {
+                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                Deflater deflater = new Deflater(-1, true);
+                DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+                deflaterOutputStream.write(bArr, 0, bArr.length);
+                deflaterOutputStream.close();
+                deflater.end();
+                return a(byteArrayOutputStream.toByteArray());
+            } catch (Exception e2) {
+                throw new fkd(42, y40.i("Failed to compress the message: ", e2.getMessage()), e2);
             }
         }
-        canvas.drawText(this.h, this.e, M - bm.M(16.0f), this.b);
-        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - bm.M(16.0f), this.b);
+        return bArr;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = bm.M(8.0f);
-        this.d = bm.M(2.0f);
-        this.e = bm.M(18.0f);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.r = this.s.f8;
-            getParent().requestDisallowInterceptTouchEvent(true);
+    public final byte[] c(byte[] bArr) {
+        rd rdVar = new rd(bArr.length + 4, (byte) 3);
+        rdVar.t0(bArr);
+        rdVar.t0(e);
+        rd rdVar2 = this.d;
+        if (rdVar2 == null) {
+            rdVar2 = new rd(0, (byte) 3);
+            this.d = rdVar2;
         }
-        int i = 0;
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            while (true) {
-                if (i >= this.s.g8) {
-                    break;
-                }
-                int i2 = this.e;
-                int i3 = this.f;
-                int i4 = this.d;
-                int i5 = this.c;
-                int i6 = i5 / 2;
-                int i7 = (((i4 << 1) + i3 + i5) * i) + i2 + i6;
-                int i8 = (i3 / 2) + i6 + i4;
-                if (x > i7 - i8 && x < i7 + i8) {
-                    if (this.s.f8 != i) {
-                        this.s.f8 = i;
-                        this.s.O();
-                        invalidate();
-                        return true;
-                    }
-                } else {
-                    i++;
-                }
+        int i = rdVar2.b;
+        try {
+            dj3.a(rdVar, rdVar2);
+            rd rdVar3 = this.d;
+            byte[] x0 = rdVar3.x0(i, rdVar3.b);
+            rd rdVar4 = this.d;
+            if (((ByteBuffer) rdVar4.c).capacity() > 0) {
+                int i2 = rdVar4.b;
+                byte[] x02 = rdVar4.x0(i2, i2);
+                ByteBuffer wrap = ByteBuffer.wrap(x02);
+                rdVar4.c = wrap;
+                wrap.position(x02.length);
+                rdVar4.b = x02.length;
             }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.s.f8 != this.r) {
-                this.s.x1(1);
-            }
-            this.s.K6 = false;
-            return true;
+            return x0;
+        } catch (Exception e2) {
+            throw new fkd(43, y40.i("Failed to decompress the message: ", e2.getMessage()), e2);
         }
-        return true;
     }
 }

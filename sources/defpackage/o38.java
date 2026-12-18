@@ -1,35 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class o38 implements Runnable {
-    public final byte a;
-    public final q38 b;
-
-    public o38(q38 q38Var, byte b) {
-        this.a = b;
-        this.b = q38Var;
-    }
-
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.PostProcessor;
+public final class o38 implements PostProcessor {
     @Override
-    public final void run() {
-        byte b = this.a;
-        q38 q38Var = this.b;
-        switch (b) {
-            case 0:
-                q38Var.invalidate();
-                q38Var.b();
-                return;
-            default:
-                ArrayList arrayList = q38Var.e;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((gb9) obj).y(true);
-                }
-                arrayList.clear();
-                return;
-        }
+    public final int onPostProcess(Canvas canvas) {
+        Path path = new Path();
+        path.setFillType(Path.FillType.INVERSE_EVEN_ODD);
+        int width = canvas.getWidth();
+        float f = width / 2;
+        path.addRoundRect(0.0f, 0.0f, width, canvas.getHeight(), f, f, Path.Direction.CW);
+        Paint paint = new Paint();
+        paint.setAntiAlias(true);
+        paint.setColor(0);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
+        canvas.drawPath(path, paint);
+        return -3;
     }
 }

@@ -1,17 +1,16 @@
 package defpackage;
-public final class aqe implements iz7 {
-    public static final aqe a = new Object();
-
-    static {
-        n4c.y(n4c.n(dnd.class, new amd(1)));
-    }
+public final class aqe extends psf {
+    public final byte a;
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final void a(Exception exc) {
+        switch (this.a) {
+            case 0:
+                exc.printStackTrace();
+                return;
+            default:
+                exc.printStackTrace();
+                return;
         }
-        throw new ClassCastException();
     }
 }

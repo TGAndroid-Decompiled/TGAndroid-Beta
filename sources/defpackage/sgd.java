@@ -1,6 +1,13 @@
 package defpackage;
 
-import android.os.IBinder;
-public interface sgd {
-    Object a(IBinder iBinder);
+import android.graphics.Matrix;
+import android.graphics.RectF;
+public final class sgd {
+    public final RectF a;
+    public final Matrix b;
+
+    public sgd(RectF rectF, Matrix matrix) {
+        this.a = rectF;
+        this.b = matrix;
+    }
 }

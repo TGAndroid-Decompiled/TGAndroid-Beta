@@ -1,6 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface c25 {
-    void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z);
+import android.content.Context;
+import android.view.View;
+public final class c25 extends xf0 {
+    public final byte K;
+
+    public c25(Context context, byte b) {
+        super(context);
+        this.K = b;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.K) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                setMeasuredDimension(size, size);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        int i;
+        switch (this.K) {
+            case 1:
+                super.setAlpha(f);
+                if (f > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 4;
+                }
+                setVisibility(i);
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
 }

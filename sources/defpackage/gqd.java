@@ -1,11 +1,21 @@
 package defpackage;
 
-import java.util.LinkedHashSet;
+import android.util.Log;
 public final class gqd {
-    public final LinkedHashSet a = new LinkedHashSet();
-    public final j27 b;
-
-    public gqd(j27 j27Var) {
-        this.b = j27Var;
+    static {
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
+                }
+                sb.append(str);
+            }
+            sb.append("] ");
+        }
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        }
     }
 }

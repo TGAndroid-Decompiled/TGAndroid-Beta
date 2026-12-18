@@ -1,14 +1,10 @@
 package defpackage;
-public final class o80 implements iz7 {
-    public static final o80 a = new Object();
-    public static final se4 b = new se4("eventsDroppedCount", o40.o(o40.n(v59.class, new ty(1))));
-    public static final se4 c = new se4("reason", o40.o(o40.n(v59.class, new ty(3))));
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class o80 implements RequestDelegate {
     @Override
-    public final void a(Object obj, Object obj2) {
-        zk6 zk6Var = (zk6) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.g(b, zk6Var.a);
-        jz7Var.a(c, zk6Var.b);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

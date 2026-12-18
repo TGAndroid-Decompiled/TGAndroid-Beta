@@ -1,32 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
-public final class zw2 extends l4a {
-    public final ContactsActivity L;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.ConnectionsManager;
+public final class zw2 implements Runnable {
+    public final byte a;
+    public final Runnable b;
 
-    public zw2(ContactsActivity contactsActivity, Context context, wo6 wo6Var, boolean z, boolean z2, boolean z3) {
-        this.L = contactsActivity;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.I = new ArrayList();
-        this.c = context;
-        this.h = wo6Var;
-        this.r = z;
-        this.s = z2;
-        this.y = 0L;
-        this.w = z3;
-        this.x = true;
-        s4a s4aVar = new s4a(true);
-        this.f = s4aVar;
-        s4aVar.a = new j4a(this);
+    public zw2(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override
-    public final void F() {
-        if (!this.E && !this.f.e() && b() == 0) {
-            this.L.c.e(false, true);
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$cancelRequest$9(runnable);
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
+                return;
+            case 4:
+                cm.r(runnable);
+                cm.f3(runnable);
+                return;
+            case 5:
+                cm.r(runnable);
+                cm.f3(runnable);
+                return;
+            default:
+                cm.r(runnable);
+                cm.f3(runnable);
+                return;
         }
     }
 }

@@ -1,39 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.ui.LaunchActivity;
-public final class tlb extends ulb {
-    public final kj3 g;
-    public final float h;
-
-    public tlb(kj3 kj3Var, float f) {
-        this.g = kj3Var;
-        this.h = f;
-    }
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
+public final class tlb implements wvc, xvc {
+    public final StickersActivity a;
 
     @Override
-    public final void a(Canvas canvas, float f) {
-        float pow = (float) Math.pow(f, 16.0d);
-        kj3 kj3Var = this.g;
-        float f2 = this.h;
-        kj3Var.c(canvas, f2, f2, pow);
-    }
-
-    @Override
-    public final void e() {
-        kj3 kj3Var = this.g;
-        kj3Var.post(new jj3(kj3Var, (byte) 1));
-    }
-
-    @Override
-    public final void f(boolean z) {
-        kj3 kj3Var = this.g;
-        kj3Var.x = true;
-        kj3Var.invalidate();
-        if (z) {
-            int[] iArr = new int[2];
-            kj3Var.getLocationInWindow(iArr);
-            LaunchActivity.a0((kj3Var.getWidth() / 2.0f) + iArr[0], (kj3Var.getHeight() / 2.0f) + iArr[1], 1.0f);
+    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (zqcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.y0((ilb) view);
+            z = true;
         }
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.s0((zqc) obj, (View) obj2);
     }
 }

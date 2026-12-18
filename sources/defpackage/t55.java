@@ -1,36 +1,8 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public abstract class t55 extends FrameLayout {
-    public final LinearLayout a;
-    public float b;
-    public final Rect c;
-    public final Rect d;
-    public final Paint e;
-
-    public t55(Context context) {
-        super(context);
-        this.c = new Rect();
-        this.d = new Rect();
-        this.e = new Paint(1);
-        setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setOrientation(0);
-        addView(linearLayout, l3f.c(-1.0f, -1));
-    }
-
-    public void setLensVisibility(float f) {
-        this.b = f;
-        int M = bm.M(f * 7.0f);
-        Rect rect = this.c;
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
-    }
+import org.telegram.tgnet.TLRPC;
+public final class t55 {
+    public long a;
+    public String b;
+    public TLRPC.Document c;
 }

@@ -1,39 +1,41 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class fn9 implements Serializable {
-    public final Object a;
+import androidx.recyclerview.widget.RecyclerView;
+public final class fn9 implements Runnable {
+    public final byte a;
+    public final RecyclerView b;
 
-    public static final Throwable a(Object obj) {
-        if (obj instanceof dn9) {
-            return ((dn9) obj).a;
-        }
-        return null;
+    public fn9(RecyclerView recyclerView, byte b) {
+        this.a = b;
+        this.b = recyclerView;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof fn9) {
-            if (!gy5.a(this.a, ((fn9) obj).a)) {
-                return false;
-            }
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        RecyclerView recyclerView = this.b;
+        switch (b) {
+            case 0:
+                if (recyclerView.M && !recyclerView.isLayoutRequested()) {
+                    if (!recyclerView.K) {
+                        recyclerView.requestLayout();
+                        return;
+                    } else if (recyclerView.P) {
+                        recyclerView.O = true;
+                        return;
+                    } else {
+                        recyclerView.s();
+                        return;
+                    }
+                }
+                return;
+            default:
+                ln9 ln9Var = recyclerView.g0;
+                if (ln9Var != null) {
+                    ln9Var.m();
+                }
+                recyclerView.E0 = false;
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        if (obj == null) {
-            return 0;
-        }
-        return obj.hashCode();
-    }
-
-    public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof dn9) {
-            return ((dn9) obj).toString();
-        }
-        return "Success(" + obj + ')';
     }
 }

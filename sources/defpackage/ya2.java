@@ -1,84 +1,48 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ya2 implements vd, wl7, mj6, tl7 {
-    public final byte a;
-    public final fb2 b;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class ya2 extends job {
+    public final byte S = 1;
+    public final View T;
 
-    public ya2(fb2 fb2Var, byte b) {
-        this.a = b;
-        this.b = fb2Var;
+    public ya2(wtc wtcVar) {
+        super(null, false);
+        this.T = wtcVar;
     }
 
     @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
-        tL_channelLocation.address = messageMedia.address;
-        tL_channelLocation.geo_point = messageMedia.geo;
-        fb2 fb2Var = this.b;
-        TLRPC.ChatFull chatFull = fb2Var.y0;
-        chatFull.location = tL_channelLocation;
-        chatFull.flags |= 32768;
-        fb2Var.v0(false, true);
-        fb2Var.getMessagesController().e3(0, fb2Var.w0, true);
-    }
-
-    @Override
-    public final void n(boolean z) {
-        boolean R1 = bm.R1();
-        int i = uv7.s;
-        fb2 fb2Var = this.b;
-        if (R1) {
-            fb2Var.getNotificationCenter().k(i, Long.valueOf(-fb2Var.w0));
-        } else {
-            fb2Var.getNotificationCenter().k(i, new Object[0]);
-        }
-        fb2Var.finishFragment();
-        fb2Var.getNotificationCenter().k(uv7.L2, Long.valueOf(-fb2Var.x0.id), null, fb2Var.x0, Boolean.valueOf(z));
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        fb2 fb2Var = this.b;
+    public final void f(long j) {
+        byte b = this.S;
+        View view = this.T;
         switch (b) {
             case 0:
-                fb2Var.p0();
+                za2 za2Var = (za2) view;
+                za2Var.L.getOrCreateStoryViewer().H(za2Var.getContext(), j, new wf1(this, (byte) 20));
                 return;
             case 1:
-                fb2Var.finishFragment();
-                return;
-            case 2:
-                fb2Var.p0();
+                ((ej9) view).b(j);
                 return;
             default:
-                fb2Var.finishFragment();
+                wtc wtcVar = (wtc) view;
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    Q.getOrCreateStoryViewer().getClass();
+                    Q.getOrCreateStoryViewer().H(wtcVar.getContext(), j, dob.a((bn9) wtcVar.getParent()));
+                    return;
+                }
                 return;
         }
     }
 
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        fb2 fb2Var = this.b;
-        switch (b) {
-            case 4:
-                fb2Var.z0(Long.valueOf(j));
-                return;
-            default:
-                if (j == 0) {
-                    fb2Var.O0 = false;
-                    return;
-                }
-                fb2Var.w0 = j;
-                fb2Var.x0 = fb2Var.getMessagesController().M0(Long.valueOf(j));
-                fb2Var.O0 = false;
-                TLRPC.ChatFull chatFull = fb2Var.y0;
-                if (chatFull != null) {
-                    chatFull.hidden_prehistory = true;
-                }
-                fb2Var.p0();
-                return;
-        }
+    public ya2(ej9 ej9Var, f6c f6cVar) {
+        super(f6cVar, false);
+        this.T = ej9Var;
+    }
+
+    public ya2(za2 za2Var) {
+        super(null, true);
+        this.T = za2Var;
     }
 }

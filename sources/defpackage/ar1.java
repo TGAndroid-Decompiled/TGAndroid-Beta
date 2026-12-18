@@ -1,19 +1,17 @@
 package defpackage;
+public final class ar1 implements qvc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class ar1 extends m14 {
-    public final gw1 M1;
-
-    public ar1(gw1 gw1Var, e eVar, Activity activity, cyb cybVar, ArrayList arrayList) {
-        super(eVar, activity, cybVar, arrayList);
-        this.M1 = gw1Var;
+    public ar1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.M1.x6(false, true, 0.0f);
+    public final java.lang.Object run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ar1.run():java.lang.Object");
     }
 }

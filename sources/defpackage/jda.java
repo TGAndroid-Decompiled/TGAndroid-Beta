@@ -1,10 +1,30 @@
 package defpackage;
-public final class jda extends vw4 implements jw4 {
-    public static final jda a = new vw4(2, mda.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+
+import androidx.appcompat.widget.SearchView;
+public final class jda implements Runnable {
+    public final byte a;
+    public final SearchView b;
+
+    public jda(SearchView searchView, byte b) {
+        this.a = b;
+        this.b = searchView;
+    }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        int i = mda.a;
-        return new nda(((Number) obj).longValue(), (nda) obj2, 0);
+    public final void run() {
+        byte b = this.a;
+        SearchView searchView = this.b;
+        switch (b) {
+            case 0:
+                searchView.r();
+                return;
+            default:
+                t83 t83Var = searchView.l0;
+                if (t83Var instanceof mxb) {
+                    t83Var.b(null);
+                    return;
+                }
+                return;
+        }
     }
 }

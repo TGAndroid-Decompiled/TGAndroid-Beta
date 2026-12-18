@@ -1,54 +1,33 @@
 package defpackage;
 
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
-public final class br implements PopupWindow.OnDismissListener {
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
+public final class br implements AdapterView.OnItemClickListener {
     public final byte a;
     public final Object b;
-    public final Object c;
 
-    public br(Object obj, Object obj2, byte b) {
+    public br(Object obj, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = obj2;
+        this.b = obj;
     }
 
     @Override
-    public final void onDismiss() {
-        View view;
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
         byte b = this.a;
         Object obj = this.b;
-        Object obj2 = this.c;
         switch (b) {
             case 0:
-                ViewTreeObserver viewTreeObserver = ((cr) obj2).X.getViewTreeObserver();
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.removeGlobalOnLayoutListener((uq) obj);
-                    return;
+                dr drVar = (dr) obj;
+                gr grVar = drVar.a0;
+                grVar.setSelection(i);
+                if (grVar.getOnItemClickListener() != null) {
+                    grVar.performItemClick(view, i, drVar.X.getItemId(i));
                 }
+                drVar.dismiss();
                 return;
             default:
-                v06 v06Var = (v06) obj2;
-                v06Var.m = null;
-                v06Var.w((ViewGroup) obj);
-                View view2 = v06Var.I0;
-                if (view2 != null) {
-                    view2.setPressed(false);
-                    v06Var.I0 = null;
-                }
-                if (v06Var.H0 != null && (view = v06Var.f) != null) {
-                    view.setOnTouchListener(null);
-                }
-                v06Var.H0 = null;
-                v06Var.Q();
-                Runnable runnable = v06Var.p;
-                if (runnable != null) {
-                    runnable.run();
-                    v06Var.p = null;
-                    return;
-                }
+                ((SearchView) obj).m(i);
                 return;
         }
     }

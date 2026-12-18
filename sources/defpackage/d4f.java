@@ -1,30 +1,55 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.Log;
-public abstract class d4f {
-    public static void a(Object obj, String str, String str2) {
-        String c = c(str);
-        if (Log.isLoggable(c, 3)) {
-            Log.d(c, String.format(str2, obj));
-        }
+import java.util.Arrays;
+public final class d4f extends t5f {
+    public final boolean a;
+
+    public d4f(boolean z) {
+        this.a = z;
     }
 
-    public static void b(String str, String str2, Exception exc) {
-        String c = c(str);
-        if (Log.isLoggable(c, 6)) {
-            Log.e(c, str2, exc);
+    @Override
+    public final int compareTo(Object obj) {
+        int i;
+        t5f t5fVar = (t5f) obj;
+        int zza = t5fVar.zza();
+        int c = t5f.c((byte) -32);
+        if (c != zza) {
+            return c - t5fVar.zza();
         }
+        d4f d4fVar = (d4f) t5fVar;
+        int i2 = 21;
+        if (true != this.a) {
+            i = 20;
+        } else {
+            i = 21;
+        }
+        if (true != d4fVar.a) {
+            i2 = 20;
+        }
+        return i - i2;
     }
 
-    public static String c(String str) {
-        if (Build.VERSION.SDK_INT < 26) {
-            String concat = "TRuntime.".concat(str);
-            if (concat.length() > 23) {
-                return concat.substring(0, 23);
-            }
-            return concat;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return "TRuntime.".concat(str);
+        if (obj != null && d4f.class == obj.getClass() && this.a == ((d4f) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(t5f.c((byte) -32)), Boolean.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Boolean.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        return t5f.c((byte) -32);
     }
 }

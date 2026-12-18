@@ -1,17 +1,19 @@
 package defpackage;
-public final class aaf implements iz7 {
-    public static final aaf a = new Object();
 
-    static {
-        n4c.y(n4c.p(byd.class, new wvd(1)));
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public abstract class aaf {
+    public abstract void b();
+
+    public abstract void c(Canvas canvas);
+
+    public boolean d() {
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract void e(float f);
+
+    public void a(Rect rect, RectF rectF) {
     }
 }

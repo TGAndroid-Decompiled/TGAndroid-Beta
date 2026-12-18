@@ -1,33 +1,47 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class sb1 implements ValueAnimator.AnimatorUpdateListener {
+import android.os.SystemClock;
+import android.view.ViewGroup;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class sb1 implements VideoSink {
     public final byte a;
-    public final zb1 b;
+    public final ViewGroup b;
 
-    public sb1(zb1 zb1Var, byte b) {
+    public sb1(ViewGroup viewGroup, byte b) {
         this.a = b;
-        this.b = zb1Var;
+        this.b = viewGroup;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        zb1 zb1Var = this.b;
-        switch (b) {
+    public final void onFrame(VideoFrame videoFrame) {
+        boolean z;
+        switch (this.a) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zb1Var.a0 = floatValue;
-                zb1Var.b.setAlpha(1.0f - floatValue);
-                if (zb1Var.Y == 3) {
-                    zb1Var.c.setAlpha(1.0f - zb1Var.a0);
+                if (SystemClock.elapsedRealtime() - ((tb1) this.b).r > 1000) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                zb1Var.w.setAlpha(1.0f - zb1Var.a0);
-                zb1Var.y = (zb1Var.a0 * 0.25f) + 0.5f;
-                zb1Var.fragmentView.invalidate();
+                ((tb1) this.b).r = SystemClock.elapsedRealtime();
+                ((tb1) this.b).s = videoFrame.getRotatedWidth();
+                ((tb1) this.b).w = videoFrame.getRotatedHeight();
+                ((tb1) this.b).b.d.onFrame(videoFrame);
+                if (z && !((tb1) this.b).x) {
+                    ((tb1) this.b).x = true;
+                    cm.f3(((tb1) this.b).y);
+                    return;
+                }
                 return;
             default:
-                zb1Var.w.invalidate();
+                ((hm5) this.b).s = SystemClock.elapsedRealtime();
+                ((hm5) this.b).w = videoFrame.getRotatedWidth();
+                ((hm5) this.b).x = videoFrame.getRotatedHeight();
+                e7d e7dVar = ((hm5) this.b).c;
+                if (e7dVar != null) {
+                    e7dVar.d.onFrame(videoFrame);
+                    return;
+                }
                 return;
         }
     }

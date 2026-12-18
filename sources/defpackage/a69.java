@@ -1,99 +1,84 @@
 package defpackage;
-public final class a69 implements mnc {
-    public final byte a;
-    public boolean b = false;
-    public boolean c = false;
-    public se4 d;
-    public final jz7 e;
 
-    public a69(jz7 jz7Var, byte b) {
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ProfileActivity;
+public final class a69 extends sn9 {
+    public final byte a;
+    public final ProfileActivity b;
+
+    public a69(ProfileActivity profileActivity, byte b) {
         this.a = b;
-        this.e = jz7Var;
+        this.b = profileActivity;
     }
 
     @Override
-    public final mnc b(String str) {
+    public final void a(RecyclerView recyclerView, int i) {
+        boolean z;
+        View m;
         byte b = this.a;
-        jz7 jz7Var = this.e;
+        boolean z2 = true;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
-                if (!this.b) {
-                    this.b = true;
-                    ((y59) jz7Var).i(this.d, str, this.c);
-                    return this;
+                if (i == 1) {
+                    cm.w1(profileActivity.getParentActivity().getCurrentFocus());
+                    return;
                 }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((vnd) jz7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 2:
-                if (!this.b) {
-                    this.b = true;
-                    ((lod) jz7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 3:
-                if (!this.b) {
-                    this.b = true;
-                    ((lyd) jz7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+                return;
             default:
-                if (!this.b) {
-                    this.b = true;
-                    ((p0e) jz7Var).c(this.d, str, this.c);
-                    return this;
+                if (i == 1) {
+                    cm.w1(profileActivity.getParentActivity().getCurrentFocus());
                 }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+                if (profileActivity.J0 && i != 2) {
+                    profileActivity.J0 = false;
+                }
+                if (i == 0 && !profileActivity.J1 && (m = profileActivity.c.m(0)) != null) {
+                    profileActivity.S3(m, 0.0f);
+                }
+                g3b g3bVar = profileActivity.X0;
+                if (g3bVar != null) {
+                    if (i != 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    profileActivity.C1 = z;
+                    if (z || profileActivity.t2) {
+                        z2 = false;
+                    }
+                    g3bVar.setEnabled(z2);
+                }
+                s59 s59Var = profileActivity.R;
+                boolean z3 = profileActivity.a.M1;
+                s59Var.getClass();
+                return;
         }
     }
 
     @Override
-    public final mnc c(boolean z) {
-        byte b = this.a;
-        jz7 jz7Var = this.e;
-        switch (b) {
-            case 0:
-                if (!this.b) {
-                    this.b = true;
-                    ((y59) jz7Var).c(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
             case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((vnd) jz7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
+                ProfileActivity profileActivity = this.b;
+                pr5 pr5Var = profileActivity.a0;
+                boolean z = true;
+                if (pr5Var != null) {
+                    pr5Var.f(true);
                 }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 2:
-                if (!this.b) {
-                    this.b = true;
-                    ((lod) jz7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
+                profileActivity.T1();
+                if (profileActivity.F1 != null && !profileActivity.G1 && profileActivity.c.M0() > profileActivity.B4 - 8) {
+                    profileActivity.p2(false);
                 }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 3:
-                if (!this.b) {
-                    this.b = true;
-                    ((lyd) jz7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
+                s59 s59Var = profileActivity.R;
+                if (s59Var.getY() > 0.0f) {
+                    z = false;
                 }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+                s59Var.setPinnedToTop(z);
+                profileActivity.b4();
+                return;
             default:
-                if (!this.b) {
-                    this.b = true;
-                    ((p0e) jz7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+                return;
         }
     }
 }

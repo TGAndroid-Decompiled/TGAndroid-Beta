@@ -1,33 +1,18 @@
 package defpackage;
-public final class um8 implements Runnable {
-    public final byte a;
-    public final wm8 b;
 
-    public um8(wm8 wm8Var, byte b) {
-        this.a = b;
-        this.b = wm8Var;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
+public final class um8 extends a {
+    public final an8 L1;
+
+    public um8(an8 an8Var, Activity activity) {
+        super(activity, null);
+        this.L1 = an8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wm8 wm8Var = this.b;
-        switch (b) {
-            case 0:
-                wm8Var.d.a(false);
-                return;
-            default:
-                Runnable runnable = wm8Var.I;
-                wm8Var.I = null;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                Runnable runnable2 = wm8Var.J;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
-                }
-                return;
-        }
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        this.L1.b.invalidate();
     }
 }

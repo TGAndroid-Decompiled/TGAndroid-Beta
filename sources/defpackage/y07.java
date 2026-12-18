@@ -1,67 +1,127 @@
 package defpackage;
 
-import android.view.animation.Animation;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
-public final class y07 implements Animation.AnimationListener {
-    public final byte a;
-    public final i17 b;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.ParcelableVolumeInfo;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+public final class y07 extends Binder implements ov5 {
+    public final WeakReference a;
 
-    public y07(i17 i17Var, byte b) {
-        this.a = b;
-        this.b = i17Var;
+    public y07(x67 x67Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(x67Var);
     }
 
     @Override
-    public final void onAnimationEnd(Animation animation) {
-        switch (this.a) {
-            case 0:
-                this.b.j(true);
-                return;
-            default:
-                return;
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        x67 x67Var = (x67) this.a.get();
+        if (x67Var != null) {
+            x67Var.e(2, playbackStateCompat, null);
         }
     }
 
     @Override
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
+    public final void g(int i) {
+        x67 x67Var = (x67) this.a.get();
+        if (x67Var != null) {
+            x67Var.e(9, Integer.valueOf(i), null);
+        }
     }
 
     @Override
-    public final void onAnimationStart(Animation animation) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                i17 i17Var = this.b;
-                OverlayListView overlayListView = i17Var.V;
-                ArrayList arrayList = overlayListView.a;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    d38 d38Var = (d38) obj;
-                    if (!d38Var.j) {
-                        d38Var.i = overlayListView.getDrawingTime();
-                        d38Var.j = true;
-                    }
+    public final void i(int i) {
+        x67 x67Var = (x67) this.a.get();
+        if (x67Var != null) {
+            x67Var.e(12, Integer.valueOf(i), null);
+        }
+    }
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        }
+        if (i == 1598968902) {
+            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+            return true;
+        }
+        boolean z = false;
+        switch (i) {
+            case 1:
+                String readString = parcel.readString();
+                Bundle bundle = (Bundle) dbf.a(parcel, Bundle.CREATOR);
+                x67 x67Var = (x67) this.a.get();
+                if (x67Var != null) {
+                    x67Var.e(1, readString, bundle);
+                    break;
                 }
-                i17Var.V.postDelayed(i17Var.F0, i17Var.y0);
-                return;
+                break;
+            case 2:
+                wd5.i();
+                return false;
+            case 3:
+                N((PlaybackStateCompat) dbf.a(parcel, PlaybackStateCompat.CREATOR));
+                break;
+            case 4:
+                MediaMetadataCompat mediaMetadataCompat = (MediaMetadataCompat) dbf.a(parcel, MediaMetadataCompat.CREATOR);
+                wd5.i();
+                return false;
+            case 5:
+                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
+                wd5.i();
+                return false;
+            case 6:
+                CharSequence charSequence = (CharSequence) dbf.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR);
+                wd5.i();
+                return false;
+            case 7:
+                Bundle bundle2 = (Bundle) dbf.a(parcel, Bundle.CREATOR);
+                wd5.i();
+                return false;
+            case 8:
+                ParcelableVolumeInfo parcelableVolumeInfo = (ParcelableVolumeInfo) dbf.a(parcel, ParcelableVolumeInfo.CREATOR);
+                wd5.i();
+                return false;
+            case 9:
+                g(parcel.readInt());
+                break;
+            case 10:
+                parcel.readInt();
+                break;
+            case 11:
+                if (parcel.readInt() != 0) {
+                    z = true;
+                }
+                x67 x67Var2 = (x67) this.a.get();
+                if (x67Var2 != null) {
+                    x67Var2.e(11, Boolean.valueOf(z), null);
+                    break;
+                }
+                break;
+            case 12:
+                i(parcel.readInt());
+                break;
+            case 13:
+                x67 x67Var3 = (x67) this.a.get();
+                if (x67Var3 != null) {
+                    x67Var3.e(13, null, null);
+                    break;
+                }
+                break;
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
         }
+        return true;
     }
 
-    private final void a(Animation animation) {
-    }
-
-    private final void b(Animation animation) {
-    }
-
-    private final void c(Animation animation) {
-    }
-
-    private final void d(Animation animation) {
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

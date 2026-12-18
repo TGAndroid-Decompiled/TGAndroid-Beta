@@ -1,574 +1,549 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.StaticLayout;
+import android.animation.Animator;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 import java.util.ArrayList;
-import java.util.HashSet;
-public final class fe2 {
-    public boolean A;
-    public boolean A1;
-    public float A2;
-    public boolean B;
-    public int[] B0;
-    public int B1;
-    public float B2;
-    public boolean C;
-    public boolean C0;
-    public boolean C1;
-    public int C2;
-    public float D;
-    public boolean D0;
-    public boolean D1;
-    public int D2;
-    public float E;
-    public boolean E1;
-    public boolean E2;
-    public int F;
-    public boolean F0;
-    public boolean F1;
-    public StaticLayout F2;
-    public boolean G;
-    public boolean G0;
-    public boolean G1;
-    public boolean G2;
-    public StaticLayout H;
-    public boolean H0;
-    public int H1;
-    public int H2;
-    public StaticLayout I;
-    public ArrayList I0;
-    public int I1;
-    public int I2;
-    public float J;
-    public ArrayList J0;
-    public boolean J1;
-    public int J2;
-    public float K;
-    public int K0;
-    public boolean K1;
-    public float K2;
-    public float L;
-    public boolean L0;
-    public boolean L2;
-    public float M;
-    public gu9 M0;
-    public boolean M2;
-    public int N;
-    public gu9 N0;
-    public boolean N2;
-    public int O;
-    public float O0;
-    public boolean O1;
-    public boolean O2;
-    public int P;
-    public xm P0;
-    public int P1;
-    public boolean P2;
-    public int Q;
-    public float Q0;
-    public int Q1;
-    public boolean Q2;
-    public boolean R;
-    public float R0;
-    public boolean R2;
-    public float S;
-    public StaticLayout S0;
-    public boolean S2;
-    public boolean T;
-    public xm T0;
-    public float T1;
-    public int T2;
-    public StaticLayout U;
-    public boolean U0;
-    public float U1;
-    public int U2;
-    public boolean V;
-    public StaticLayout V0;
-    public float V1;
-    public boolean V2;
-    public StaticLayout W;
-    public StaticLayout W0;
-    public float W1;
-    public int W2;
-    public float X;
-    public int X0;
-    public boolean X1;
-    public int X2;
-    public int Y;
-    public int Y0;
-    public int Y1;
-    public boolean Y2;
-    public int Z;
-    public int Z0;
-    public int Z1;
-    public boolean Z2;
-    public final yd2 a;
-    public int a0;
-    public boolean a1;
-    public boolean a2;
-    public boolean a3;
-    public float b;
-    public boolean b0;
-    public boolean b1;
-    public boolean b3;
-    public float c;
-    public boolean c0;
-    public bb7 c1;
-    public int c2;
-    public boolean c3;
-    public float d;
-    public boolean d0;
-    public bb7 d1;
-    public StaticLayout d2;
-    public HashSet d3;
-    public float e;
-    public float e0;
-    public boolean e1;
-    public StaticLayout e2;
-    public HashSet e3;
-    public float f;
-    public String f0;
-    public boolean f1;
-    public boolean f2;
-    public boolean f3;
-    public float g;
-    public boolean g0;
-    public int g1;
-    public boolean g2;
-    public boolean g3;
-    public boolean h;
-    public float h0;
-    public int h1;
-    public boolean h2;
-    public boolean h3;
-    public boolean i;
-    public float i0;
-    public boolean i1;
-    public boolean i2;
-    public boolean i3;
-    public boolean j;
-    public float j0;
-    public int j1;
-    public StaticLayout j2;
-    public boolean j3;
-    public boolean k;
-    public float k0;
-    public int k1;
-    public boolean k2;
-    public StaticLayout k3;
-    public String l;
-    public float l0;
-    public boolean l1;
-    public boolean l2;
-    public StaticLayout l3;
-    public float m;
-    public float m0;
-    public boolean m1;
-    public boolean m2;
-    public xm m3;
-    public StaticLayout n;
-    public float n0;
-    public boolean n1;
-    public float n2;
-    public StaticLayout o;
-    public float o0;
-    public boolean o1;
-    public float o2;
-    public boolean p;
-    public float p0;
-    public float p1;
-    public float p2;
-    public boolean q;
-    public float q0;
-    public float q1;
-    public int q2;
-    public float r;
-    public float r0;
-    public float r1;
-    public int r2;
-    public float s;
-    public float s0;
-    public float s1;
-    public boolean s2;
-    public float t;
-    public boolean t0;
-    public boolean t1;
-    public int t2;
-    public float u;
-    public int u1;
-    public boolean u2;
-    public boolean v;
-    public boolean v1;
-    public int v2;
-    public int w;
-    public boolean w0;
-    public boolean w1;
-    public int w2;
-    public int x;
-    public boolean x0;
-    public boolean x1;
-    public boolean x2;
-    public int y;
-    public boolean y0;
-    public int y1;
-    public boolean z;
-    public boolean z0;
-    public boolean z1;
-    public final int[] u0 = new int[4];
-    public float v0 = 1.0f;
-    public float A0 = 1.0f;
-    public final Rect E0 = new Rect();
-    public float L1 = 1.0f;
-    public final ArrayList M1 = new ArrayList();
-    public final ArrayList N1 = new ArrayList();
-    public float R1 = 0.0f;
-    public float S1 = 1.0f;
-    public int b2 = -1;
-    public final StaticLayout[] y2 = new StaticLayout[2];
-    public final StaticLayout[] z2 = new StaticLayout[2];
+import java.util.HashMap;
+import java.util.List;
+public abstract class fe2 extends pg3 {
+    public static final i83 V = new i83(0.19919472913616398d, 0.010644531250000006d, 0.27920937042459737d, 0.91025390625d);
+    public final zw1 F;
+    public final bn9 G;
+    public boolean N;
+    public co9 O;
+    public cd2 P;
+    public boolean Q;
+    public final f6c R;
+    public dp1 T;
+    public on1 U;
+    public final HashMap H = new HashMap();
+    public final ArrayList I = new ArrayList();
+    public final HashMap J = new HashMap();
+    public final ArrayList K = new ArrayList();
+    public final ArrayList L = new ArrayList();
+    public final HashMap M = new HashMap();
+    public final ArrayList S = new ArrayList();
 
-    public fe2(yd2 yd2Var) {
-        this.a = yd2Var;
+    public fe2(zw1 zw1Var, bn9 bn9Var, f6c f6cVar) {
+        this.R = f6cVar;
+        this.F = zw1Var;
+        this.G = bn9Var;
+        this.o = V;
+        this.n = true;
+        this.m = false;
     }
 
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe2.a():boolean");
+    @Override
+    public final void B(ng3 ng3Var) {
+        View view;
+        fe2 fe2Var;
+        ng3 ng3Var2;
+        co9 co9Var = ng3Var.a;
+        View view2 = null;
+        if (co9Var == null) {
+            view = null;
+        } else {
+            view = co9Var.a;
+        }
+        co9 co9Var2 = ng3Var.b;
+        if (co9Var2 != null) {
+            view2 = co9Var2.a;
+        }
+        View view3 = view2;
+        ArrayList arrayList = this.B;
+        if (view != null) {
+            ViewPropertyAnimator duration = view.animate().setDuration(250L);
+            arrayList.add(ng3Var.a);
+            duration.translationX(ng3Var.e - ng3Var.c);
+            duration.translationY(ng3Var.f - ng3Var.d);
+            fe2Var = this;
+            ng3Var2 = ng3Var;
+            duration.alpha(0.0f).setListener(new ce2(fe2Var, ng3Var2, duration, view, (byte) 0)).start();
+        } else {
+            fe2Var = this;
+            ng3Var2 = ng3Var;
+        }
+        if (view3 != null) {
+            ViewPropertyAnimator animate = view3.animate();
+            arrayList.add(ng3Var2.b);
+            animate.translationX(0.0f).translationY(0.0f).setDuration(250L).alpha(1.0f).setListener(new ce2(fe2Var, ng3Var2, animate, view3, (byte) 1)).start();
+        }
     }
 
-    public final int b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe2.b():int");
+    @Override
+    public final void C(co9 co9Var, og3 og3Var) {
+        S(co9Var, og3Var, false);
     }
 
-    public final void c() {
-        ArrayList arrayList;
-        int i;
-        gu9 gu9Var;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        float f;
-        int i2;
-        boolean z6;
-        boolean z7;
-        yk1 yk1Var;
-        boolean z8 = true;
-        this.w0 = true;
-        yd2 yd2Var = this.a;
-        ArrayList arrayList2 = yd2Var.L5;
-        hm hmVar = yd2Var.U0;
-        this.b = hmVar.L0;
-        this.c = hmVar.M0;
-        this.d = hmVar.N0;
-        this.e = hmVar.O0;
-        System.arraycopy(hmVar.X0, 0, this.u0, 0, 4);
-        ca7 ca7Var = yd2Var.Q6;
-        if (ca7Var != null) {
-            this.E0.set(ca7Var.getBounds());
+    @Override
+    public final boolean J(ng3 ng3Var, co9 co9Var) {
+        r5c r5cVar;
+        if (g31.a) {
+            pj4.b("end change if necessary");
         }
-        this.F0 = yd2Var.d7;
-        db7 db7Var = yd2Var.T5;
-        HashSet hashSet = null;
-        if (db7Var != null) {
-            arrayList = db7Var.B2;
+        Animator animator = (Animator) this.J.remove(co9Var);
+        if (animator != null) {
+            animator.cancel();
+        }
+        View view = co9Var.a;
+        if (this.K.contains(view) && (r5cVar = (r5c) this.U.run()) != null) {
+            r5cVar.a(view);
+        }
+        if (ng3Var.b == co9Var) {
+            ng3Var.b = null;
+        } else if (ng3Var.a == co9Var) {
+            ng3Var.a = null;
         } else {
-            arrayList = null;
+            return false;
         }
-        this.J0 = arrayList;
-        if (db7Var != null) {
-            i = db7Var.v2;
-        } else {
-            i = 0;
-        }
-        this.K0 = i;
-        this.a1 = yd2Var.Bb;
-        if (db7Var != null) {
-            gu9Var = db7Var.y2;
-        } else {
-            gu9Var = null;
-        }
-        this.N0 = gu9Var;
-        this.f = yd2Var.v3;
-        this.g = yd2Var.w3;
-        this.d1 = yd2Var.p3;
-        if (db7Var != null) {
-            z = db7Var.M2;
-        } else {
-            z = false;
-        }
-        this.e1 = z;
-        ArrayList arrayList3 = this.M1;
-        arrayList3.clear();
-        if (!arrayList2.isEmpty()) {
-            arrayList3.addAll(arrayList2);
-        }
-        this.v = yd2Var.x1;
-        this.w = yd2Var.g0;
-        this.x = yd2Var.W;
-        this.y = yd2Var.e0;
-        if (yd2Var.T != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.z = z2;
-        if (yd2Var.b0 != null) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.A = z3;
-        this.H1 = yd2Var.W1;
-        this.D1 = yd2Var.v1;
-        this.F1 = yd2Var.w1;
-        db7 db7Var2 = yd2Var.T5;
-        if (db7Var2 != null && db7Var2.D == 27 && (yk1Var = yd2Var.s) != null && yk1Var.d()) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        this.L2 = z4;
-        if (yd2Var.s7 != null) {
-            this.N = yd2Var.getRepliesCount();
-            this.O = yd2Var.A7;
-            this.U = yd2Var.s7;
-            this.P = yd2Var.v7;
-            this.Q = yd2Var.w7;
-            this.R = yd2Var.x7;
-            this.S = yd2Var.z7;
-            this.T = yd2Var.u7;
-        }
-        this.F = yd2Var.getRepliesCount();
-        this.c2 = yd2Var.getMessageObject().k.views;
-        this.H = yd2Var.ya;
-        this.d2 = yd2Var.va;
-        this.B = yd2Var.t6;
-        this.f0 = yd2Var.C5;
-        this.l1 = yd2Var.L6;
-        this.n1 = yd2Var.L4;
-        this.T1 = yd2Var.N3;
-        this.U1 = yd2Var.O3;
-        this.Y1 = yd2Var.X1;
-        this.f1 = !yd2Var.Y9;
-        this.g1 = yd2Var.U9;
-        this.j2 = yd2Var.R9;
-        this.Y0 = yd2Var.S9;
-        this.f2 = yd2Var.N3();
-        this.t2 = yd2Var.getTopMediaOffset();
-        this.h2 = yd2Var.M3();
-        this.k = yd2Var.k3;
-        this.k2 = yd2Var.Rb;
-        this.n2 = yd2Var.u0;
-        this.q2 = yd2Var.q0;
-        this.Q1 = yd2Var.N5;
-        StaticLayout[] staticLayoutArr = yd2Var.I9;
-        StaticLayout staticLayout = staticLayoutArr[0];
-        StaticLayout[] staticLayoutArr2 = this.y2;
-        staticLayoutArr2[0] = staticLayout;
-        staticLayoutArr2[1] = staticLayoutArr[1];
-        db7 db7Var3 = yd2Var.T5;
-        if (db7Var3 != null && db7Var3.r5()) {
-            z5 = true;
-        } else {
-            z5 = false;
-        }
-        this.x2 = z5;
-        this.B2 = yd2Var.L9;
-        int i3 = yd2Var.mb;
-        this.w2 = i3;
-        this.I2 = i3;
-        this.D2 = yd2Var.J9;
-        this.j1 = yd2Var.getCurrentBackgroundLeft();
-        ca7 ca7Var2 = yd2Var.Q6;
-        if (ca7Var2 != null) {
-            this.k1 = ca7Var2.getBounds().right;
-        }
-        db7 db7Var4 = yd2Var.T5;
-        if (db7Var4 != null) {
-            f = db7Var4.x2;
-        } else {
-            f = 0.0f;
-        }
-        this.p2 = f;
-        this.Q0 = yd2Var.f8;
-        this.F2 = yd2Var.W7;
-        this.J2 = yd2Var.g8;
-        yd2Var.O.q();
-        if (yd2Var.V7 != null) {
-            this.t = yd2Var.a8;
-        } else {
-            this.t = 0.0f;
-        }
-        this.N2 = yd2Var.B9;
-        this.O2 = yd2Var.C9;
-        ae2 ae2Var = yd2Var.s0;
-        if (ae2Var != null) {
-            i2 = ae2Var.r;
-        } else {
-            i2 = 0;
-        }
-        this.T2 = i2;
-        if (yd2Var.getPrimaryMessageObject() != null && yd2Var.getPrimaryMessageObject().d3) {
-            z6 = true;
-        } else {
-            z6 = false;
-        }
-        this.Z2 = z6;
-        this.R2 = yd2Var.i2();
-        this.W2 = yd2Var.Q1;
-        this.b3 = yd2Var.x8;
-        if (yd2Var.getPrimaryMessageObject() != null) {
-            hashSet = yd2Var.getPrimaryMessageObject().K0;
-        }
-        this.d3 = hashSet;
-        db7 db7Var5 = yd2Var.T5;
-        if (db7Var5 != null && db7Var5.L0) {
-            z7 = true;
-        } else {
-            z7 = false;
-        }
-        this.g3 = z7;
-        if (db7Var5 == null || !db7Var5.L2) {
-            z8 = false;
-        }
-        this.j3 = z8;
-        this.k3 = yd2Var.o2;
+        W(view);
+        d(co9Var);
+        return true;
     }
 
-    public final void d() {
-        yd2 yd2Var = this.a;
-        StaticLayout[] staticLayoutArr = yd2Var.I9;
-        StaticLayout staticLayout = staticLayoutArr[0];
-        StaticLayout[] staticLayoutArr2 = this.y2;
-        staticLayoutArr2[0] = staticLayout;
-        staticLayoutArr2[1] = staticLayoutArr[1];
-        this.x2 = yd2Var.T5.r5();
-        this.B2 = yd2Var.L9;
-        int i = yd2Var.mb;
-        this.w2 = i;
-        this.I2 = i;
-        this.D2 = yd2Var.J9;
+    @Override
+    public final long L() {
+        return 0L;
     }
 
-    public final void e() {
-        yd2 yd2Var = this.a;
-        hm hmVar = yd2Var.U0;
-        this.h = false;
-        this.C = false;
-        this.x0 = false;
-        this.h0 = 0.0f;
-        this.i0 = 0.0f;
-        this.j0 = 0.0f;
-        this.k0 = 0.0f;
-        this.l0 = 0.0f;
-        this.m0 = 0.0f;
-        if (this.g0) {
-            float f = this.p0;
-            if (f != 0.0f) {
-                float f2 = this.q0;
-                if (f2 != 0.0f) {
-                    hmVar.i0(this.n0, this.o0, f, f2);
+    @Override
+    public void N() {
+        this.G.setClipChildren(true);
+        while (true) {
+            ArrayList arrayList = this.L;
+            if (!arrayList.isEmpty()) {
+                ((Runnable) arrayList.remove(0)).run();
+            } else {
+                T();
+                return;
+            }
+        }
+    }
+
+    public final void S(final defpackage.co9 r21, defpackage.og3 r22, boolean r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe2.S(co9, og3, boolean):void");
+    }
+
+    public final void T() {
+        r5c r5cVar;
+        HashMap hashMap = this.J;
+        ArrayList arrayList = new ArrayList(hashMap.values());
+        hashMap.clear();
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Animator animator = (Animator) obj;
+            if (animator != null) {
+                animator.cancel();
+            }
+        }
+        if (!this.K.isEmpty() && (r5cVar = (r5c) this.U.run()) != null) {
+            ArrayList arrayList2 = r5cVar.c;
+            if (!r5cVar.e) {
+                r5cVar.e = true;
+                int size2 = arrayList2.size();
+                while (i < size2) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    q5c q5cVar = (q5c) obj2;
+                    Runnable runnable = q5cVar.d;
+                    if (runnable != null) {
+                        r5c.b(runnable);
+                        q5cVar.d = null;
+                    }
+                }
+                arrayList2.clear();
+                p5c p5cVar = r5cVar.a;
+                if (p5cVar != null) {
+                    p5cVar.g();
+                }
+                Runnable runnable2 = r5cVar.d;
+                if (runnable2 != null) {
+                    r5cVar.d = null;
+                    r5c.b(runnable2);
                 }
             }
         }
-        if (this.C0) {
-            hmVar.s0(this.B0);
-        }
-        this.n0 = 0.0f;
-        this.o0 = 0.0f;
-        this.p0 = 0.0f;
-        this.q0 = 0.0f;
-        this.g0 = false;
-        this.A0 = 1.0f;
-        this.v0 = 1.0f;
-        this.C0 = false;
-        this.L1 = 1.0f;
-        this.R1 = 0.0f;
-        this.S1 = 1.0f;
-        this.H0 = false;
-        this.L0 = false;
-        this.G0 = false;
-        this.P2 = false;
-        this.Q2 = false;
-        this.I0 = null;
-        gu9 gu9Var = this.M0;
-        if (gu9Var != null) {
-            gu9Var.f(yd2Var);
-        }
-        this.M0 = null;
-        this.V0 = null;
-        this.W0 = null;
-        this.U0 = false;
-        this.b1 = false;
-        this.D0 = false;
-        this.c1 = null;
-        bn.release(yd2Var, this.P0);
-        this.P0 = null;
-        this.t0 = false;
-        this.K1 = false;
-        this.N1.clear();
-        this.X1 = false;
-        this.E2 = false;
-        this.O1 = false;
-        this.a2 = false;
-        this.S0 = null;
-        this.G = false;
-        this.I = null;
-        this.V = false;
-        this.W = null;
-        this.e2 = null;
-        this.g2 = false;
-        this.i2 = false;
-        this.i1 = false;
-        this.m1 = false;
-        this.d0 = false;
-        this.t1 = false;
-        this.v1 = false;
-        this.z1 = false;
-        this.x1 = false;
-        this.A1 = false;
-        this.C1 = false;
-        this.w1 = false;
-        this.E1 = false;
-        this.G1 = false;
-        this.M2 = false;
-        this.K1 = false;
-        this.j = false;
-        this.l2 = false;
-        this.m2 = false;
-        this.s2 = false;
-        this.Y2 = false;
-        this.a3 = false;
-        this.f3 = false;
-        this.i3 = false;
-        this.S2 = false;
-        this.c3 = false;
-        this.u2 = false;
-        this.G2 = false;
-        StaticLayout[] staticLayoutArr = this.z2;
-        staticLayoutArr[0] = null;
-        staticLayoutArr[1] = null;
-        this.q = false;
-        be9 be9Var = yd2Var.O;
-        ArrayList arrayList = be9Var.s;
-        ArrayList arrayList2 = be9Var.t;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((yd9) arrayList2.get(i)).b();
-        }
-        arrayList2.clear();
-        be9Var.i = false;
-        be9Var.j = false;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            ((yd9) arrayList.get(i2)).b = (byte) 0;
-        }
-        this.l3 = null;
-        bn.release(yd2Var, this.m3);
     }
 
-    public final void f() {
-        float max = Math.max(0.0f, Math.min(1.0f, this.L1));
-        this.R1 = (float) Math.pow(1.0f - max, 0.5d);
-        this.S1 = (float) Math.pow(max, 0.5d);
+    public final void U(pg7 pg7Var) {
+        if (pg7Var == null) {
+            return;
+        }
+        ArrayList arrayList = pg7Var.d;
+        og7 og7Var = pg7Var.m;
+        if (arrayList.size() == 0) {
+            og7Var.i = true;
+            return;
+        }
+        if (og7Var.b == 0 && og7Var.d == 0 && og7Var.a == 0 && og7Var.c == 0) {
+            bn9 bn9Var = this.G;
+            int childCount = bn9Var.getChildCount();
+            int i = 0;
+            while (true) {
+                if (i >= childCount) {
+                    break;
+                }
+                View childAt = bn9Var.getChildAt(i);
+                if (childAt instanceof bf2) {
+                    bf2 bf2Var = (bf2) childAt;
+                    ug7 messageObject = bf2Var.getMessageObject();
+                    if (bf2Var.getTransitionParams().w0 && arrayList.contains(messageObject)) {
+                        og7Var.b = bf2Var.getBackgroundDrawableTop() + bf2Var.getPaddingTop() + bf2Var.getTop();
+                        og7Var.d = bf2Var.getBackgroundDrawableBottom() + bf2Var.getPaddingTop() + bf2Var.getTop();
+                        og7Var.a = bf2Var.getBackgroundDrawableLeft() + bf2Var.getLeft();
+                        og7Var.c = bf2Var.getBackgroundDrawableRight() + bf2Var.getLeft();
+                        og7Var.o = bf2Var.h2();
+                        og7Var.k = bf2Var.N2();
+                        og7Var.l = bf2Var.M2();
+                        og7Var.p = true;
+                        break;
+                    }
+                }
+                i++;
+            }
+        }
+        this.I.add(pg7Var);
+    }
+
+    public abstract void V();
+
+    public final void W(View view) {
+        view.setAlpha(1.0f);
+        view.setScaleX(1.0f);
+        view.setScaleY(1.0f);
+        view.setTranslationY(0.0f);
+        boolean z = view instanceof ds0;
+        bn9 bn9Var = this.G;
+        if (z) {
+            int measuredHeight = (bn9Var.getMeasuredHeight() / 2) - (view.getMeasuredHeight() / 2);
+            ((ds0) view).setAnimating(false);
+            if (view.getTop() > measuredHeight) {
+                view.setTranslationY(measuredHeight - view.getTop());
+            } else {
+                view.setTranslationY(0.0f);
+            }
+        } else if (view instanceof huc) {
+            int measuredHeight2 = (bn9Var.getMeasuredHeight() / 2) - (view.getMeasuredHeight() / 2);
+            ((huc) view).setAnimating(false);
+            if (view.getTop() > measuredHeight2) {
+                view.setTranslationY(measuredHeight2 - view.getTop());
+            } else {
+                view.setTranslationY(0.0f);
+            }
+        } else if (view instanceof bf2) {
+            bf2 bf2Var = (bf2) view;
+            bf2Var.getTransitionParams().e();
+            bf2Var.setAnimationOffsetX(0.0f);
+        } else if (view instanceof hn1) {
+            gn1 transitionParams = ((hn1) view).getTransitionParams();
+            transitionParams.b = false;
+            transitionParams.c = 1.0f;
+        } else {
+            view.setTranslationX(0.0f);
+        }
+    }
+
+    public final void X(dp1 dp1Var, on1 on1Var) {
+        this.T = dp1Var;
+        this.U = on1Var;
+    }
+
+    public final boolean Y(View view) {
+        co9 W;
+        if (!this.N && (W = this.G.W(view)) != null) {
+            if (this.q.contains(W) || this.y.contains(W)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final boolean Z(View view) {
+        co9 W = this.G.W(view);
+        if (W != null) {
+            if (this.p.contains(W) || this.A.contains(W)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean a(co9 co9Var, mg9 mg9Var, mg9 mg9Var2) {
+        ArrayList arrayList;
+        int i;
+        boolean a = super.a(co9Var, mg9Var, mg9Var2);
+        if (a && this.N) {
+            int i2 = 0;
+            boolean z = false;
+            while (true) {
+                arrayList = this.q;
+                if (i2 >= arrayList.size()) {
+                    break;
+                }
+                if (((co9) arrayList.get(i2)).c() == 0) {
+                    z = true;
+                }
+                i2++;
+            }
+            if (z) {
+                i = 0;
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    i += ((co9) arrayList.get(i3)).a.getHeight();
+                }
+            } else {
+                i = 0;
+            }
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                ((co9) arrayList.get(i4)).a.setTranslationY(i);
+            }
+        }
+        return a;
+    }
+
+    @Override
+    public final void f(co9 co9Var) {
+        r5c r5cVar;
+        Animator animator = (Animator) this.J.remove(co9Var);
+        if (animator != null) {
+            animator.cancel();
+        }
+        View view = co9Var.a;
+        if (this.K.contains(view) && (r5cVar = (r5c) this.U.run()) != null) {
+            r5cVar.a(view);
+        }
+        if (this.A.remove(co9Var)) {
+            view.setVisibility(0);
+            d(co9Var);
+        }
+        super.f(co9Var);
+        W(view);
+    }
+
+    @Override
+    public void g() {
+        if (g31.a) {
+            pj4.b("end animations");
+        }
+        ArrayList arrayList = this.I;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((pg7) obj).m.p = false;
+        }
+        arrayList.clear();
+        T();
+        cd2 cd2Var = this.P;
+        if (cd2Var != null) {
+            cd2Var.h.setAlpha(1.0f);
+        }
+        this.O = null;
+        this.P = null;
+        ArrayList arrayList2 = this.r;
+        for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
+            og3 og3Var = (og3) arrayList2.get(size2);
+            W(og3Var.a.a);
+            v(og3Var.a);
+            arrayList2.remove(size2);
+        }
+        ArrayList arrayList3 = this.p;
+        for (int size3 = arrayList3.size() - 1; size3 >= 0; size3--) {
+            co9 co9Var = (co9) arrayList3.get(size3);
+            W(co9Var.a);
+            d(co9Var);
+            arrayList3.remove(size3);
+        }
+        ArrayList arrayList4 = this.q;
+        for (int size4 = arrayList4.size() - 1; size4 >= 0; size4--) {
+            co9 co9Var2 = (co9) arrayList4.get(size4);
+            W(co9Var2.a);
+            u(co9Var2);
+            arrayList4.remove(size4);
+        }
+        ArrayList arrayList5 = this.s;
+        for (int size5 = arrayList5.size() - 1; size5 >= 0; size5--) {
+            I((ng3) arrayList5.get(size5));
+        }
+        arrayList5.clear();
+        if (!k()) {
+            return;
+        }
+        ArrayList arrayList6 = this.u;
+        for (int size6 = arrayList6.size() - 1; size6 >= 0; size6--) {
+            ArrayList arrayList7 = (ArrayList) arrayList6.get(size6);
+            for (int size7 = arrayList7.size() - 1; size7 >= 0; size7--) {
+                og3 og3Var2 = (og3) arrayList7.get(size7);
+                W(og3Var2.a.a);
+                v(og3Var2.a);
+                arrayList7.remove(size7);
+                if (arrayList7.isEmpty()) {
+                    arrayList6.remove(arrayList7);
+                }
+            }
+        }
+        ArrayList arrayList8 = this.t;
+        for (int size8 = arrayList8.size() - 1; size8 >= 0; size8--) {
+            ArrayList arrayList9 = (ArrayList) arrayList8.get(size8);
+            for (int size9 = arrayList9.size() - 1; size9 >= 0; size9--) {
+                co9 co9Var3 = (co9) arrayList9.get(size9);
+                W(co9Var3.a);
+                u(co9Var3);
+                arrayList9.remove(size9);
+                if (arrayList9.isEmpty()) {
+                    arrayList8.remove(arrayList9);
+                }
+            }
+        }
+        ArrayList arrayList10 = this.v;
+        for (int size10 = arrayList10.size() - 1; size10 >= 0; size10--) {
+            ArrayList arrayList11 = (ArrayList) arrayList10.get(size10);
+            for (int size11 = arrayList11.size() - 1; size11 >= 0; size11--) {
+                I((ng3) arrayList11.get(size11));
+                if (arrayList11.isEmpty()) {
+                    arrayList10.remove(arrayList11);
+                }
+            }
+        }
+        ArrayList arrayList12 = this.A;
+        for (int size12 = arrayList12.size() - 1; size12 >= 0; size12--) {
+            co9 co9Var4 = (co9) arrayList12.remove(size12);
+            co9Var4.a.setVisibility(0);
+            W(co9Var4.a);
+            d(co9Var4);
+        }
+        E(arrayList12);
+        E(this.z);
+        E(this.y);
+        E(this.B);
+        e();
+    }
+
+    @Override
+    public final long i() {
+        return 250L;
+    }
+
+    @Override
+    public final long j() {
+        return 250L;
+    }
+
+    @Override
+    public final mg9 l(zn9 zn9Var, co9 co9Var, int i, List list) {
+        mg9 l = super.l(zn9Var, co9Var, i, list);
+        View view = co9Var.a;
+        if (view instanceof bf2) {
+            ?? mg9Var = new mg9((byte) 4);
+            mg9Var.b = l.b;
+            mg9Var.c = l.c;
+            if2 transitionParams = ((bf2) view).getTransitionParams();
+            mg9Var.e = transitionParams.b;
+            mg9Var.f = transitionParams.c;
+            mg9Var.g = transitionParams.d;
+            mg9Var.h = transitionParams.e;
+            return mg9Var;
+        }
+        return l;
+    }
+
+    @Override
+    public final void m() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe2.m():void");
+    }
+
+    @Override
+    public final void p(co9 co9Var) {
+        R(co9Var);
+        View view = co9Var.a;
+        view.setAlpha(0.0f);
+        if (!this.N) {
+            view.setScaleX(0.9f);
+            view.setScaleY(0.9f);
+        } else if (view instanceof bf2) {
+            ((bf2) view).getTransitionParams().i = true;
+        }
+        this.q.add(co9Var);
+    }
+
+    @Override
+    public final boolean q(co9 co9Var, co9 co9Var2, mg9 mg9Var, int i, int i2, int i3, int i4) {
+        float translationX;
+        if (co9Var == co9Var2) {
+            return r(co9Var, mg9Var, i, i2, i3, i4);
+        }
+        View view = co9Var.a;
+        if (view instanceof bf2) {
+            translationX = ((bf2) view).getAnimationOffsetX();
+        } else {
+            translationX = view.getTranslationX();
+        }
+        float translationY = view.getTranslationY();
+        float alpha = view.getAlpha();
+        R(co9Var);
+        int i5 = (int) ((i3 - i) - translationX);
+        int i6 = (int) ((i4 - i2) - translationY);
+        if (view instanceof bf2) {
+            ((bf2) view).setAnimationOffsetX(translationX);
+        } else {
+            view.setTranslationX(translationX);
+        }
+        view.setTranslationY(translationY);
+        view.setAlpha(alpha);
+        View view2 = co9Var2.a;
+        R(co9Var2);
+        if (view2 instanceof bf2) {
+            ((bf2) view2).setAnimationOffsetX(-i5);
+        } else {
+            view2.setTranslationX(-i5);
+        }
+        view2.setTranslationY(-i6);
+        view2.setAlpha(0.0f);
+        this.s.add(new ng3(co9Var, co9Var2, i, i2, i3, i4));
+        F();
+        return true;
+    }
+
+    @Override
+    public final boolean r(defpackage.co9 r23, defpackage.mg9 r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe2.r(co9, mg9, int, int, int, int):boolean");
+    }
+
+    @Override
+    public final void s(co9 co9Var, mg9 mg9Var) {
+        if (g31.a) {
+            pj4.b("animate remove");
+        }
+        super.s(co9Var, mg9Var);
+        View view = co9Var.a;
+        if (mg9Var != null) {
+            int i = mg9Var.c;
+            int top = view.getTop();
+            int left = view.getLeft() - mg9Var.b;
+            int i2 = top - i;
+            if (i2 != 0) {
+                view.setTranslationY(-i2);
+            }
+            if (view instanceof bf2) {
+                bf2 bf2Var = (bf2) view;
+                if (left != 0) {
+                    bf2Var.setAnimationOffsetX(-left);
+                }
+                if (mg9Var instanceof de2) {
+                    de2 de2Var = (de2) mg9Var;
+                    bf2Var.B3(de2Var.e, de2Var.f, de2Var.g, de2Var.h);
+                }
+            } else if (left != 0) {
+                view.setTranslationX(-left);
+            }
+        }
     }
 }

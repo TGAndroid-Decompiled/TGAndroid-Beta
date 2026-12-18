@@ -1,86 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.webkit.PermissionRequest;
-import java.util.Arrays;
-public final class kw0 implements fw2 {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Wallet.c;
+public final class kw0 implements rvc {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
+    public final Object e;
 
-    public kw0(Object obj, Object obj2, Object obj3, byte b) {
+    public kw0(nfd nfdVar, c cVar, TLRPC.User user, String str) {
+        this.a = (byte) 18;
+        this.b = nfdVar;
+        this.c = cVar;
+        this.e = user;
+        this.d = str;
+    }
+
+    @Override
+    public final void a(java.lang.Object r25, java.lang.Object r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kw0.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public kw0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
         this.b = obj;
         this.c = obj2;
         this.d = obj3;
+        this.e = obj4;
     }
 
-    @Override
-    public final void accept(Object obj) {
-        int b;
-        byte b2 = this.a;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
-        switch (b2) {
-            case 0:
-                rw0 rw0Var = (rw0) obj4;
-                PermissionRequest permissionRequest = (PermissionRequest) obj3;
-                String[] strArr = (String[]) obj2;
-                Boolean bool = (Boolean) obj;
-                if (rw0Var.a != null) {
-                    rw0Var.a = null;
-                    if (bool.booleanValue()) {
-                        kw0 kw0Var = new kw0(rw0Var, permissionRequest, strArr, (byte) 1);
-                        boolean z = zw0.R0;
-                        rw0Var.e.R.R(new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, kw0Var);
-                        return;
-                    }
-                    permissionRequest.deny();
-                    return;
-                }
-                return;
-            case 1:
-                rw0 rw0Var2 = (rw0) obj4;
-                PermissionRequest permissionRequest2 = (PermissionRequest) obj3;
-                String[] strArr2 = (String[]) obj2;
-                if (((Boolean) obj).booleanValue()) {
-                    permissionRequest2.grant(new String[]{strArr2[0], strArr2[1]});
-                    rw0Var2.e.R.U = true;
-                    return;
-                }
-                permissionRequest2.deny();
-                return;
-            default:
-                Path path = (Path) obj3;
-                float[] fArr = (float[]) obj2;
-                Canvas canvas = (Canvas) obj;
-                mu8 mu8Var = ((pu8) obj4).e;
-                View pressedChildView = mu8Var.getPressedChildView();
-                if (pressedChildView == null) {
-                    b = -1;
-                } else {
-                    b = mu8Var.V(pressedChildView).b();
-                }
-                path.rewind();
-                Rect selectorRect = mu8Var.getSelectorRect();
-                RectF rectF = bm.P;
-                rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
-                Arrays.fill(fArr, 0.0f);
-                if (b == 0) {
-                    Arrays.fill(fArr, 0, 4, bm.M(12.0f));
-                }
-                if (b == mu8Var.getAdapter().b() - 1) {
-                    Arrays.fill(fArr, 4, 8, bm.M(12.0f));
-                }
-                path.addRoundRect(rectF, fArr, Path.Direction.CW);
-                canvas.clipPath(path);
-                return;
-        }
+    public kw0(Object obj, String str, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = str;
+        this.c = obj2;
+        this.e = obj3;
     }
 }

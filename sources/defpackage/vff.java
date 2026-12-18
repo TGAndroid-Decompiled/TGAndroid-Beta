@@ -1,14 +1,17 @@
 package defpackage;
+public final class vff implements j58 {
+    public static final vff a = new Object();
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-public final class vff implements ServiceConnection {
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 4)), 5)), 6)));
     }
 
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

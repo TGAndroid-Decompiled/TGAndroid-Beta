@@ -1,122 +1,97 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class bm1 implements View.OnLayoutChangeListener {
-    public final byte a;
-    public final Object b;
+import j$.util.Objects;
+public final class bm1 implements zl1 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final sa6 d;
 
-    public bm1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public bm1(long j, long j2, boolean z, sa6 sa6Var) {
+        boolean z2;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L && j > j2) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        nif.f(z2);
+        this.a = j;
+        this.b = j2;
+        this.c = z;
+        this.d = sa6Var;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        TextView textView;
-        TextView textView2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                cm1 cm1Var = (cm1) obj;
-                cm1Var.c.setPivotX(textView.getMeasuredWidth() * 0.7f);
-                cm1Var.b.setPivotX(textView2.getMeasuredWidth() * 0.7f);
-                return;
-            case 1:
-                view.post((yg7) obj);
-                return;
-            case 2:
-                ((gw1) obj).Rc();
-                return;
-            case 3:
-                ez ezVar = ((b32) obj).b;
-                if (ezVar != null) {
-                    if (i != i5 || i2 != i6 || i3 != i7 || i4 != i8) {
-                        ezVar.requestLayout();
-                        return;
-                    }
-                    return;
+    public final ew4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && bm1.class == obj.getClass()) {
+                bm1 bm1Var = (bm1) obj;
+                if (this.a == bm1Var.a && this.b == bm1Var.b && this.c == bm1Var.c && Objects.equals(this.d, bm1Var.d)) {
+                    return true;
                 }
-                return;
-            case 4:
-                w25 w25Var = (w25) obj;
-                if (i4 - i2 != i8 - i6) {
-                    bm.f3(new l25(w25Var, (byte) 2));
-                    return;
-                }
-                return;
-            case 5:
-                d83 d83Var = (d83) obj;
-                if (i4 - i2 != i8 - i6) {
-                    d83Var.post(new ra5(d83Var, (byte) 18));
-                    return;
-                }
-                return;
-            case 6:
-                v06 v06Var = (v06) obj;
-                if (v06Var.G()) {
-                    v06Var.R();
-                    return;
-                }
-                return;
-            case 7:
-                ((g46) obj).d();
-                return;
-            case 8:
-                ((xa8) obj).run();
-                return;
-            case 9:
-                ((pw9) obj).c0();
-                return;
-            case 10:
-                ((cla) obj).q0();
-                return;
-            case 11:
-                tsa tsaVar = (tsa) obj;
-                if (i4 - i2 != i8 - i6 && tsaVar.S1 != 0) {
-                    view.post(new roa(tsaVar, (byte) 2));
-                    return;
-                }
-                return;
-            case 12:
-                vdb vdbVar = (vdb) obj;
-                ha9 ha9Var = vdbVar.h;
-                if (ha9Var != null && ha9Var.getLayout() != null) {
-                    vdbVar.G = ha9Var.getLayout().getLineWidth(0);
-                    return;
-                }
-                return;
-            case 13:
-                r3d r3dVar = (r3d) obj;
-                if (i3 - i != i7 - i5 || i4 - i2 != i8 - i6) {
-                    for (q3d q3dVar : r3dVar.f.values()) {
-                        q3dVar.K = false;
-                    }
-                    r3dVar.h0();
-                    return;
-                }
-                return;
-            default:
-                v3d v3dVar = (v3d) obj;
-                if (i4 - i2 < i8 - i6) {
-                    ArrayList arrayList = v3dVar.w;
-                    int size = arrayList.size();
-                    int i9 = 0;
-                    while (i9 < size) {
-                        Object obj2 = arrayList.get(i9);
-                        i9++;
-                        a6d a6dVar = (a6d) obj2;
-                        if (a6dVar.hasFocus()) {
-                            a6dVar.requestRectangleOnScreen(new Rect(0, 0, a6dVar.getWidth(), a6dVar.getHeight()), true);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int b = (((tef.b(this.b) + ((tef.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        sa6 sa6Var = this.d;
+        if (sa6Var != null) {
+            i = sa6Var.hashCode();
+        } else {
+            i = 0;
+        }
+        return b + i;
+    }
+
+    public final String toString() {
+        Object valueOf;
+        String l;
+        String str;
+        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
+        long j = this.a;
+        if (j == -9223372036854775807L) {
+            valueOf = "UNSET";
+        } else {
+            valueOf = Long.valueOf(j);
+        }
+        sb.append(valueOf);
+        long j2 = this.b;
+        String str2 = "";
+        if (j2 == -9223372036854775807L) {
+            l = "";
+        } else {
+            l = ny6.l(j2, ", endTimeMs=");
+        }
+        sb.append(l);
+        if (!this.c) {
+            str = "";
+        } else {
+            str = ", hidden";
+        }
+        sb.append(str);
+        sa6 sa6Var = this.d;
+        if (sa6Var != null) {
+            str2 = ", title=" + sa6Var;
+        }
+        sb.append(str2);
+        return sb.toString();
+    }
+
+    @Override
+    public final void b(m57 m57Var) {
     }
 }

@@ -1,18 +1,17 @@
 package defpackage;
+public final class tte implements j58 {
+    public static final tte a = new Object();
 
-import android.os.Build;
-public abstract class tte {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
-            return true;
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 && (i == 26 || i == 27)) {
-            return true;
-        }
-        if (i2 >= 33 && i == 30) {
-            return true;
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

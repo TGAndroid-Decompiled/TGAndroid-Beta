@@ -1,169 +1,134 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class hfd extends efd implements List, RandomAccess, j$.util.List {
-    public static final ffd n = new ffd(ifd.s, 0);
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Random;
+public final class hfd {
+    public static final int[] f = {-16106272, -16754689, -14779393, -13326081, -10235137, -6559233};
+    public final ArrayList a = new ArrayList();
+    public final Random b = new Random();
+    public final Paint c = new Paint(1);
+    private final Path d;
+    public long e;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public hfd() {
+        Path path = new Path();
+        this.d = path;
+        path.moveTo(0.0f, -1.0f);
+        path.quadTo(0.12f, -0.12f, 1.0f, 0.0f);
+        path.quadTo(0.12f, 0.12f, 0.0f, 1.0f);
+        path.quadTo(-0.12f, 0.12f, -1.0f, 0.0f);
+        path.quadTo(-0.12f, -0.12f, 0.0f, -1.0f);
+        path.close();
     }
 
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
+    public final gfd a(float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            this.e = SystemClock.uptimeMillis();
         }
-        return false;
+        ?? obj = new Object();
+        obj.l = 1.0f;
+        obj.a = f2;
+        obj.b = f3;
+        double d = f4;
+        obj.c = ((float) Math.cos(d)) * f5;
+        obj.d = ((float) Math.sin(d)) * f5;
+        obj.e = f6;
+        obj.f = f7;
+        obj.g = f8;
+        obj.k = f[this.b.nextInt(6)];
+        obj.h = e(0.0f, 90.0f);
+        obj.i = e(-180.0f, 180.0f);
+        arrayList.add(obj);
+        return obj;
     }
 
-    @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
-                        }
-                        return true;
-                    }
-                    ffd listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
+    public final void b(float f2, float f3) {
+        float f4 = cm.p;
+        for (int i = 0; i < 28; i++) {
+            a(f2, f3, e(0.0f, 6.2831855f), e(60.0f, 300.0f) * f4, e(2.5f, 6.0f) * f4, e(0.5f, 0.9f), 3.0f);
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        float min = Math.min(0.033f, ((float) (uptimeMillis - this.e)) / 1000.0f);
+        this.e = uptimeMillis;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            gfd gfdVar = (gfd) arrayList.get(size);
+            float f2 = gfdVar.j + min;
+            gfdVar.j = f2;
+            if (f2 >= 0.0f) {
+                if (f2 >= gfdVar.f) {
+                    arrayList.remove(size);
+                } else {
+                    float exp = (float) Math.exp((-gfdVar.g) * min);
+                    float f3 = gfdVar.c * exp;
+                    gfdVar.c = f3;
+                    float f4 = gfdVar.d * exp;
+                    gfdVar.d = f4;
+                    gfdVar.a = (f3 * min) + gfdVar.a;
+                    gfdVar.b = (f4 * min) + gfdVar.b;
+                    gfdVar.h = (gfdVar.i * min) + gfdVar.h;
+                    float f5 = gfdVar.j / gfdVar.f;
+                    float j = xv2.j(f5, 0.35f, 0.65f, 1.0f, 0.0f);
+                    float min2 = (1.0f - ((3.0f - (j * 2.0f)) * (j * j))) * Math.min(1.0f, 8.0f * f5) * gfdVar.l;
+                    float B = cyb.B(f5, 0.5f, 1.0f, gfdVar.e);
+                    int save = canvas.save();
+                    canvas.translate(gfdVar.a, gfdVar.b);
+                    canvas.rotate(gfdVar.h);
+                    canvas.scale(B, B);
+                    int i = gfdVar.k;
+                    Paint paint = this.c;
+                    paint.setColor(i);
+                    paint.setAlpha(Math.round(20.4f * min2));
+                    canvas.drawCircle(0.0f, 0.0f, 1.4f, paint);
+                    paint.setAlpha(Math.round(min2 * 255.0f));
+                    canvas.drawPath(this.d, paint);
+                    canvas.restoreToCount(save);
                 }
             }
-            return false;
         }
-        return true;
     }
 
-    @Override
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
+    public final boolean d() {
+        return !this.a.isEmpty();
     }
 
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+    public final float e(float f2, float f3) {
+        return nk4.z(f3, f2, this.b.nextFloat(), f2);
     }
 
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+    public final void f() {
+        float f2;
+        this.a.clear();
+        float f3 = cm.p;
+        for (int i = 0; i < 48; i++) {
+            int i2 = -1;
+            while (i2 <= 1) {
+                if (i2 < 0) {
+                    f2 = 3.1415927f;
+                } else {
+                    f2 = 0.0f;
+                }
+                hfd hfdVar = this;
+                gfd a = hfdVar.a(0.0f, (this.e(-3.0f, 3.0f) * f3) + 0.0f, this.e(-0.6f, 0.6f) + f2, this.e(150.0f, 310.0f) * f3, this.e(1.3f, 3.2f) * f3, this.e(0.65f, 1.05f), 1.8f);
+                a.k = -6562049;
+                a.l = hfdVar.e(0.3f, 1.0f);
+                a.j = (-i) * 0.006f;
+                i2 += 2;
+                this = hfdVar;
             }
         }
-        return -1;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public hfd subList(int i, int i2) {
-        yef.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return ifd.s;
-        }
-        return new gfd(this, i, i3);
-    }
-
-    @Override
-    public final ffd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return n;
-            }
-            return new ffd(this, i);
-        }
-        wu3.g(yef.c(i, size, "index"));
-        return null;
+    public final void g(float f2, float f3) {
+        float f4 = cm.p;
+        a(f2, f3, e(0.0f, 6.2831855f), e(0.0f, 28.0f) * f4, e(1.5f, 3.5f) * f4, e(0.35f, 0.6f), 2.0f);
     }
 }

@@ -1,50 +1,60 @@
 package defpackage;
 
-import android.view.View;
-public final class vk3 extends so {
-    public final byte b;
-    public final om3 c;
+import org.telegram.messenger.Utilities;
+public final class vk3 {
+    public long a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
+    public int f;
+    public Integer g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public float l;
+    public boolean m;
+    public int n;
+    public boolean o = false;
+    public long p;
+    public final yk3 q;
 
-    public vk3(om3 om3Var, byte b) {
-        super("animationValue", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = om3Var;
-                super("viewPagerTranslation", (byte) 0);
-                return;
-            default:
-                this.c = om3Var;
-                return;
-        }
+    public vk3(yk3 yk3Var) {
+        this.q = yk3Var;
     }
 
-    @Override
-    public final void c(Object obj, float f) {
-        switch (this.b) {
-            case 0:
-                ((om3) obj).X4(f);
-                return;
-            default:
-                om3 om3Var = this.c;
-                om3Var.J0 = f;
-                ((View) obj).setTranslationY(om3Var.K0 + f);
-                om3Var.b3();
-                return;
-        }
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk3.a():boolean");
     }
 
-    @Override
-    public final Object get(Object obj) {
-        byte b = this.b;
-        om3 om3Var = this.c;
-        switch (b) {
-            case 0:
-                om3 om3Var2 = (om3) obj;
-                return Float.valueOf(om3Var.O);
-            default:
-                View view = (View) obj;
-                return Float.valueOf(om3Var.J0);
+    public final void b() {
+        boolean z = this.o;
+        yk3 yk3Var = this.q;
+        if (!z) {
+            Integer num = this.g;
+            if (num != null && yk3Var.i3 != null) {
+                float f = this.l;
+                if (f != 1.0f) {
+                    this.l = f + 0.08f;
+                    yk3Var.invalidate();
+                    this.l = Utilities.i(this.l, 1.0f, 0.0f);
+                    return;
+                }
+            }
+            if (num == null) {
+                float f2 = this.l;
+                if (f2 != 0.0f) {
+                    this.l = f2 - 0.08f;
+                    yk3Var.invalidate();
+                }
+            }
+            this.l = Utilities.i(this.l, 1.0f, 0.0f);
+            return;
         }
+        if (System.currentTimeMillis() - this.p > 100) {
+            this.o = false;
+        }
+        yk3Var.invalidate();
     }
 }

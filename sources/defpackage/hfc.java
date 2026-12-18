@@ -1,13 +1,11 @@
 package defpackage;
+public enum hfc extends lfc {
+    public hfc() {
+        super("ScriptData", 5);
+    }
 
-import java.util.ArrayList;
-public final class hfc {
-    public du0 a;
-    public String e;
-    public int g;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int f = 80;
-    public int h = -1;
+    @Override
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        lfc.d(vccVar, qm1Var, this, lfc.J);
+    }
 }

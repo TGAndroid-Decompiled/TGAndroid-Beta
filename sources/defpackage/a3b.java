@@ -1,24 +1,22 @@
 package defpackage;
+public final class a3b {
+    public static final a3b a;
+    public static final a3b b;
+    public static final a3b[] c;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class a3b extends ClickableSpan {
-    public final long a;
-    public final v4b b;
-
-    public a3b(v4b v4bVar, long j) {
-        this.b = v4bVar;
-        this.a = j;
+    static {
+        ?? r0 = new Enum("ICON", 0);
+        a = r0;
+        ?? r1 = new Enum("TEXT", 1);
+        b = r1;
+        c = new a3b[]{r0, r1};
     }
 
-    @Override
-    public final void onClick(View view) {
-        this.b.V1(this.a);
+    public static a3b valueOf(String str) {
+        return (a3b) Enum.valueOf(a3b.class, str);
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    public static a3b[] values() {
+        return (a3b[]) c.clone();
     }
 }

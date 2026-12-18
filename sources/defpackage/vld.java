@@ -1,23 +1,24 @@
 package defpackage;
+public final class vld implements kg5 {
+    public final xld a;
+    public final hmd b;
+    public final long c;
+    public final byte[] d;
 
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-public final class vld implements Continuation, idc, tuf {
-    public static final vld a = new Object();
-
-    @Override
-    public final Object apply(Object obj) {
-        return ((n4f) obj).a();
+    public vld(xld xldVar, hmd hmdVar, long j, byte[] bArr) {
+        this.a = xldVar;
+        this.b = hmdVar;
+        this.c = j;
+        this.d = bArr;
     }
 
     @Override
-    public final Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new gm2(intent);
-        }
-        return null;
+    public final void a() {
+        this.b.b(5, null, this.c);
+    }
+
+    @Override
+    public final void b() {
+        this.b.b(3, null, this.c);
     }
 }

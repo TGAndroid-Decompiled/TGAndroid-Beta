@@ -1,17 +1,15 @@
 package defpackage;
-public final class ege implements iz7 {
-    public static final ege a = new Object();
+public abstract class ege {
+    public static final yfe a;
+    public static final yfe b;
 
     static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+        yfe yfeVar = null;
+        try {
+            yfeVar = (yfe) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = yfeVar;
+        b = new Object();
     }
 }

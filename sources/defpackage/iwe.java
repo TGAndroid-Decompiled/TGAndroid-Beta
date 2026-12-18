@@ -1,17 +1,35 @@
 package defpackage;
-public final class iwe implements iz7 {
-    public static final iwe a = new Object();
 
-    static {
-        n4c.y(n4c.q(g0e.class, new yyd(1)));
-    }
+import java.io.Serializable;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+public final class iwe extends ctf implements Serializable {
+    public final MessageDigest a;
+    public final int b;
+    public final boolean c;
+    public final String d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
+    public iwe() {
+        boolean z;
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            this.a = messageDigest;
+            this.b = messageDigest.getDigestLength();
+            this.d = "Hashing.sha256()";
+            try {
+                messageDigest.clone();
+                z = true;
+            } catch (CloneNotSupportedException unused) {
+                z = false;
+            }
+            this.c = z;
+        } catch (NoSuchAlgorithmException e) {
+            tr7.i(e);
             throw null;
         }
-        throw new ClassCastException();
+    }
+
+    public final String toString() {
+        return this.d;
     }
 }

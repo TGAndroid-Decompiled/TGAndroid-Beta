@@ -1,36 +1,41 @@
 package defpackage;
-public final class cy5 extends js5 {
-    public final String b;
-    public final String c;
-    public final String d;
 
-    public cy5(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-    }
+import android.net.Uri;
+import android.os.AsyncTask;
+import java.net.HttpURLConnection;
+public final class cy5 extends AsyncTask {
+    public final dy5 a;
+    public boolean b = true;
+    public HttpURLConnection c;
+    public final boolean d;
+    public final py5 e;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && cy5.class == obj.getClass()) {
-                cy5 cy5Var = (cy5) obj;
-                if (this.c.equals(cy5Var.c) && this.b.equals(cy5Var.b) && this.d.equals(cy5Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.d.hashCode() + zu2.h(zu2.h(527, 31, this.b), 31, this.c);
+    public cy5(py5 py5Var, dy5 dy5Var) {
+        this.e = py5Var;
+        this.a = dy5Var;
+        this.d = Uri.parse(dy5Var.i.g).getQueryParameter("s") != null;
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+    public final java.lang.Object doInBackground(java.lang.Object[] r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cy5.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onCancelled() {
+        this.e.s.b(new by5(this, (byte) 0));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        py5 py5Var = this.e;
+        iu3 iu3Var = py5Var.s;
+        if (str != null) {
+            iu3Var.b(new dg5(this, str, (byte) 17));
+        } else if (this.b) {
+            iu3Var.b(new tx5(py5Var, this.a.e, (byte) 1));
+        }
+        iu3Var.b(new by5(this, (byte) 1));
     }
 }

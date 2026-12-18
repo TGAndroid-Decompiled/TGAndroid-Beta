@@ -1,50 +1,31 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ynd extends omd {
-    public static final ynd w = new ynd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+import android.view.WindowInsets;
+public final class ynd extends xnd {
+    public static final cod s;
 
-    public ynd(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        s = cod.h(null, windowInsets);
+    }
+
+    public ynd(cod codVar, WindowInsets windowInsets) {
+        super(codVar, windowInsets);
     }
 
     @Override
-    public final Object get(int i) {
-        tlf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public u16 f(int i) {
+        return u16.c(this.c.getInsets(bod.a(i)));
     }
 
     @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public u16 g(int i) {
+        return u16.c(this.c.getInsetsIgnoringVisibility(bod.a(i)));
     }
 
     @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+    public boolean p(int i) {
+        return this.c.isVisible(bod.a(i));
     }
 }

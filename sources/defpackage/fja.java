@@ -1,18 +1,14 @@
 package defpackage;
-public final class fja extends rz2 {
-    public Object a;
-    public final gja b;
-    public int c;
 
-    public fja(gja gjaVar, rz2 rz2Var) {
-        super(rz2Var);
-        this.b = gjaVar;
-    }
+import android.view.View;
+public final class fja implements yvc {
+    public final boolean a;
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.a(this);
+    public final void a(Object obj) {
+        View view = (View) obj;
+        if (view instanceof yja) {
+            ((yja) view).g(this.a, true);
+        }
     }
 }

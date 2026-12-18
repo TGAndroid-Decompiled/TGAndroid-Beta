@@ -1,79 +1,113 @@
 package defpackage;
 
 import android.content.Context;
+import android.content.Intent;
+import android.content.LocusId;
+import android.content.pm.ShortcutInfo;
+import android.os.Build;
+import android.os.PersistableBundle;
 import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
-public final class m1b implements cnc {
-    public final byte a;
-    public final v4b b;
-    public final e28[] c;
-    public final TL_stars.TL_starGiftUnique d;
+import java.util.Arrays;
+public final class m1b {
+    public final n1b a;
 
-    public m1b(v4b v4bVar, e28[] e28VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = v4bVar;
-        this.c = e28VarArr;
-        this.d = tL_starGiftUnique;
+    public m1b(Context context, ShortcutInfo shortcutInfo) {
+        km8[] km8VarArr;
+        String string;
+        ?? obj = new Object();
+        this.a = obj;
+        obj.a = context;
+        obj.b = shortcutInfo.getId();
+        shortcutInfo.getPackage();
+        Intent[] intents = shortcutInfo.getIntents();
+        obj.c = (Intent[]) Arrays.copyOf(intents, intents.length);
+        obj.d = shortcutInfo.getActivity();
+        obj.e = shortcutInfo.getShortLabel();
+        obj.f = shortcutInfo.getLongLabel();
+        obj.g = shortcutInfo.getDisabledMessage();
+        if (Build.VERSION.SDK_INT >= 28) {
+            shortcutInfo.getDisabledReason();
+        } else {
+            shortcutInfo.isEnabled();
+        }
+        obj.j = shortcutInfo.getCategories();
+        PersistableBundle extras = shortcutInfo.getExtras();
+        aq6 aq6Var = null;
+        if (extras != null && extras.containsKey("extraPersonCount")) {
+            int i = extras.getInt("extraPersonCount");
+            km8VarArr = new km8[i];
+            int i2 = 0;
+            while (i2 < i) {
+                StringBuilder sb = new StringBuilder("extraPerson_");
+                int i3 = i2 + 1;
+                sb.append(i3);
+                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
+                String string2 = persistableBundle.getString("name");
+                String string3 = persistableBundle.getString("uri");
+                String string4 = persistableBundle.getString("key");
+                boolean z = persistableBundle.getBoolean("isBot");
+                boolean z2 = persistableBundle.getBoolean("isImportant");
+                ?? obj2 = new Object();
+                obj2.a = string2;
+                obj2.b = null;
+                obj2.c = string3;
+                obj2.d = string4;
+                obj2.e = z;
+                obj2.f = z2;
+                km8VarArr[i2] = obj2;
+                i2 = i3;
+            }
+        } else {
+            km8VarArr = 0;
+        }
+        obj.i = km8VarArr;
+        shortcutInfo.getUserHandle();
+        shortcutInfo.getLastChangedTimestamp();
+        int i4 = Build.VERSION.SDK_INT;
+        if (i4 >= 30) {
+            shortcutInfo.isCached();
+        }
+        shortcutInfo.isDynamic();
+        shortcutInfo.isPinned();
+        shortcutInfo.isDeclaredInManifest();
+        shortcutInfo.isImmutable();
+        shortcutInfo.isEnabled();
+        shortcutInfo.hasKeyFieldsOnly();
+        n1b n1bVar = this.a;
+        if (i4 >= 29) {
+            if (shortcutInfo.getLocusId() != null) {
+                LocusId locusId = shortcutInfo.getLocusId();
+                rif.a(locusId, "locusId cannot be null");
+                String id = locusId.getId();
+                if (!TextUtils.isEmpty(id)) {
+                    aq6Var = new aq6(id);
+                } else {
+                    nn6.k("id cannot be empty");
+                    throw null;
+                }
+            }
+        } else {
+            PersistableBundle extras2 = shortcutInfo.getExtras();
+            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
+                aq6Var = new aq6(string);
+            }
+        }
+        n1bVar.k = aq6Var;
+        this.a.m = shortcutInfo.getRank();
+        this.a.n = shortcutInfo.getExtras();
     }
 
-    @Override
-    public final void a(Object obj) {
-        Boolean bool;
-        byte b = this.a;
-        e28[] e28VarArr = this.c;
-        v4b v4bVar = this.b;
-        Long l = (Long) obj;
-        switch (b) {
-            case 0:
-                e28VarArr[0].dismiss();
-                Context context = v4bVar.getContext();
-                int i = v4bVar.a;
-                long longValue = l.longValue();
-                cyb cybVar = v4bVar.H0;
-                o61 o61Var = v4bVar.b2;
-                Objects.requireNonNull(o61Var);
-                ob7 ob7Var = new ob7(o61Var, (byte) 8);
-                m41 j = v4bVar.j();
-                d1b d1bVar = new d1b(v4bVar, (byte) 10);
-                HashMap hashMap = y18.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice = new TL_stars.updateStarGiftOnchainPrice();
-                    updatestargiftonchainprice.slug = tL_starGiftUnique.slug;
-                    updatestargiftonchainprice.amount = longValue;
-                    String j2 = y18.j(tL_starGiftUnique);
-                    if (tL_starGiftUnique.onchain_sale) {
-                        bool = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
-                    } else {
-                        bool = null;
-                    }
-                    y18.s(context, i, updatestargiftonchainprice, bool, cybVar, ob7Var, j, new n18(longValue, tL_starGiftUnique, context, i, cybVar, j2, d1bVar), null);
-                    return;
-                }
-                return;
-            default:
-                e28VarArr[0].dismiss();
-                Context context2 = v4bVar.getContext();
-                int i2 = v4bVar.a;
-                long longValue2 = l.longValue();
-                cyb cybVar2 = v4bVar.H0;
-                o61 o61Var2 = v4bVar.b2;
-                Objects.requireNonNull(o61Var2);
-                ob7 ob7Var2 = new ob7(o61Var2, (byte) 8);
-                m41 j3 = v4bVar.j();
-                d1b d1bVar2 = new d1b(v4bVar, (byte) 11);
-                HashMap hashMap2 = y18.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
-                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
-                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice2 = new TL_stars.updateStarGiftOnchainPrice();
-                    updatestargiftonchainprice2.slug = tL_starGiftUnique2.slug;
-                    updatestargiftonchainprice2.amount = longValue2;
-                    y18.s(context2, i2, updatestargiftonchainprice2, Boolean.TRUE, cybVar2, ob7Var2, j3, new n18(tL_starGiftUnique2, longValue2, context2, i2, cybVar2, y18.j(tL_starGiftUnique2), d1bVar2), null);
-                    return;
-                }
-                return;
+    public final n1b a() {
+        n1b n1bVar = this.a;
+        if (!TextUtils.isEmpty(n1bVar.e)) {
+            Intent[] intentArr = n1bVar.c;
+            if (intentArr != null && intentArr.length != 0) {
+                return n1bVar;
+            }
+            nn6.k("Shortcut must have an intent");
+            return null;
         }
+        nn6.k("Shortcut must have a non-empty label");
+        return null;
     }
 }

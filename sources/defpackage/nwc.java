@@ -1,28 +1,67 @@
 package defpackage;
+public final class nwc implements xfa {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-public final class nwc implements Runnable {
-    public final byte a;
-    public final AudioManager b;
-
-    public nwc(AudioManager audioManager, byte b) {
-        this.a = b;
-        this.b = audioManager;
+    public nwc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = dgf.a(j3 - j2, j);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        AudioManager audioManager = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$onDestroy$95(audioManager);
-                return;
-            default:
-                VoipAudioManager.a(audioManager);
-                return;
+    public final long a() {
+        return this.e;
+    }
+
+    @Override
+    public final long b() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final long d(long j) {
+        return this.a[ovc.f(this.b, j, true)];
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final rfa f(long j) {
+        long[] jArr = this.a;
+        int f = ovc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.b;
+        ufa ufaVar = new ufa(j2, jArr2[f]);
+        if (j2 < j && f != jArr.length - 1) {
+            int i = f + 1;
+            return new rfa(ufaVar, new ufa(jArr[i], jArr2[i]));
         }
+        return new rfa(ufaVar, ufaVar);
+    }
+
+    @Override
+    public final int g() {
+        return this.f;
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

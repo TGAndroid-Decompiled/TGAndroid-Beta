@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class pqf {
+public interface pqf {
+    void a(iga igaVar);
 }

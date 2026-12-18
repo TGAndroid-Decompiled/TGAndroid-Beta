@@ -1,82 +1,16 @@
 package defpackage;
+public final class n92 extends pg3 {
+    public final y92 F;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class n92 implements v22 {
-    public final b32 a;
-    public final q92 b;
-
-    public n92(q92 q92Var, b32 b32Var) {
-        this.b = q92Var;
-        this.a = b32Var;
+    public n92(y92 y92Var) {
+        this.F = y92Var;
     }
 
     @Override
-    public final void A(p1 p1Var) {
-        uv7.f(this.b.J).d(p1Var);
-    }
-
-    @Override
-    public final void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        mr9 mr9Var = this.b.K;
-        b32 b32Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            wl0 wl0Var = mr9Var.k4;
-            mr9Var.k4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof wu6) {
-                    if (wl0Var != null) {
-                        mr9Var.W1(wl0Var, (wu6) obj);
-                    } else {
-                        mr9Var.h2((wu6) obj);
-                    }
-                } else {
-                    i4++;
-                }
-            }
+    public final void P(co9 co9Var) {
+        if (co9Var.b() == 0) {
+            y92 y92Var = this.F;
+            y92Var.d.q1(y92Var, 0);
         }
-        mr9Var.k4 = null;
-        b32Var.W(true);
-    }
-
-    @Override
-    public final boolean U1() {
-        return false;
-    }
-
-    @Override
-    public final boolean V() {
-        return false;
-    }
-
-    @Override
-    public final void B0() {
-    }
-
-    @Override
-    public final void M0() {
-    }
-
-    @Override
-    public final void T0(Object obj) {
-    }
-
-    @Override
-    public final void i1(TLRPC.User user) {
-    }
-
-    @Override
-    public final void V0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

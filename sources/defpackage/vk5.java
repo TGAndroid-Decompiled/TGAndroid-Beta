@@ -1,117 +1,67 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-public final class vk5 extends h2 {
-    public static final yl4 E;
-    public static final yl4 F;
-    public static final yl4 G;
-    public static final yl4 x;
-    public static final yl4 y;
-    public String e;
-    public String f;
-    public long h;
-    public long n;
-    public long r;
-    public boolean s;
-    public long w;
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.view.View;
+public final class vk5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final View f;
 
-    static {
-        sb4 sb4Var = new sb4(vk5.class, "HandlerBox.java");
-        x = sb4Var.e(sb4Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        y = sb4Var.e(sb4Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
-        E = sb4Var.e(sb4Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
-        F = sb4Var.e(sb4Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        sb4Var.e(sb4Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        G = sb4Var.e(sb4Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        HashMap hashMap = new HashMap();
-        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
-        hashMap.put("mp7b", "MPEG-7 binary XML");
-        hashMap.put("mp7t", "MPEG-7 XML");
-        hashMap.put("vide", "Video Track");
-        hashMap.put("soun", "Sound Track");
-        hashMap.put("hint", "Hint Track");
-        hashMap.put("appl", "Apple specific");
-        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        DesugarCollections.unmodifiableMap(hashMap);
+    public vk5(View view, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.w = k1f.g(byteBuffer);
-        this.e = k1f.b(byteBuffer);
-        this.h = k1f.g(byteBuffer);
-        this.n = k1f.g(byteBuffer);
-        this.r = k1f.g(byteBuffer);
-        if (byteBuffer.remaining() > 0) {
-            byte[] bArr = new byte[byteBuffer.remaining()];
-            byteBuffer.get(bArr);
-            try {
-                String str = new String(bArr, "UTF-8");
-                this.f = str;
-                if (str.endsWith("\u0000")) {
-                    this.f = zu2.l(1, 0, this.f);
-                    this.s = true;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
+        switch (b) {
+            case 0:
+                wk5 wk5Var = (wk5) view;
+                wk5Var.P = lq2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                wk5Var.Q = lq2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                wk5Var.J.setColorFilter(new PorterDuffColorFilter(wk5Var.P, PorterDuff.Mode.MULTIPLY));
+                wk5Var.I.setColor(wk5Var.P);
+                wk5Var.r.setColor(wk5Var.Q);
+                wk5Var.N.d(lq2.o(wk5Var.Q, 38));
+                wk5Var.invalidate();
+                return;
+            case 1:
+                rl5 rl5Var = (rl5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rl5Var.E0 = lq2.f(floatValue, i4, i3);
+                int f = lq2.f(floatValue, i2, i);
+                rl5Var.G0 = f;
+                rl5Var.W.setColor(f);
+                if (rl5Var.V > 0.0f) {
+                    rl5Var.invalidate();
                     return;
                 }
-                this.s = false;
                 return;
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
-            }
+            default:
+                thb thbVar = (thb) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                thbVar.r = lq2.f(floatValue2, i4, i3);
+                thbVar.s = lq2.f(floatValue2, i2, i);
+                thbVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{thbVar.r, thbVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                thbVar.invalidate();
+                return;
         }
-        this.s = false;
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.w);
-        byteBuffer.put(e06.d(this.e));
-        byteBuffer.putInt((int) this.h);
-        byteBuffer.putInt((int) this.n);
-        byteBuffer.putInt((int) this.r);
-        String str = this.f;
-        if (str != null) {
-            byteBuffer.put(xdf.a(str));
-        }
-        if (this.s) {
-            byteBuffer.put((byte) 0);
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        int b;
-        boolean z = this.s;
-        String str = this.f;
-        if (z) {
-            b = xdf.b(str) + 25;
-        } else {
-            b = xdf.b(str) + 24;
-        }
-        return b;
-    }
-
-    public final String toString() {
-        cia b = sb4.b(G, this, this);
-        el9.a().getClass();
-        el9.b(b);
-        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
-        ds1.s(sb4.b(x, this, this));
-        sb.append(this.e);
-        sb.append(";name=");
-        ds1.s(sb4.b(F, this, this));
-        return o40.l(sb, this.f, "]");
     }
 }

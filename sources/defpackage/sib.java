@@ -1,26 +1,12 @@
 package defpackage;
 
-import android.view.View;
-public final class sib implements View.OnClickListener {
-    public final byte a;
-    public final xib b;
-
-    public sib(xib xibVar, byte b) {
-        this.a = b;
-        this.b = xibVar;
-    }
-
+import android.graphics.Canvas;
+public final class sib extends ym1 {
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        xib xibVar = this.b;
-        switch (b) {
-            case 0:
-                xibVar.U0();
-                return;
-            default:
-                xibVar.X0();
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (getTranslationY() != 0.0f) {
+            canvas.drawColor(j6c.v0(null, j6c.X5, false));
         }
+        super.onDraw(canvas);
     }
 }

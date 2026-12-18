@@ -1,97 +1,111 @@
 package defpackage;
 
-import android.app.DownloadManager;
-import android.net.Uri;
-import android.os.Environment;
-import android.text.TextUtils;
-import android.util.Pair;
-import java.io.File;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLRPC;
-public final class uq0 {
-    public Long a;
-    public final String b;
-    public final String c;
-    public File d;
-    public final String e;
-    public long f;
-    public long g;
-    public boolean h;
-    public boolean i;
-    public long j;
-    public boolean k;
-    public boolean l;
-    public final Runnable m = new uz(this, (byte) 23);
-    public final vq0 n;
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
+public final class uq0 extends e {
+    public qsc a;
+    public final ArrayList b;
+    public final HashMap c;
 
-    public uq0(vq0 vq0Var, String str, String str2) {
-        String x;
-        this.n = vq0Var;
-        this.b = str;
-        this.c = str2;
-        TLRPC.User X1 = oj7.s1(vq0Var.b).X1(Long.valueOf(vq0Var.c));
-        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(wlc.r(X1));
-        if (TextUtils.isEmpty(str2)) {
-            x = "Downloading file...";
-        } else {
-            x = jo4.x("Downloading ", str2, "...");
-        }
-        request.setDescription(x);
-        request.setNotificationVisibility(0);
-        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
-        this.a = Long.valueOf(vq0Var.d.enqueue(request));
+    public uq0() {
+        super(null);
+        this.b = new ArrayList();
+        this.c = new HashMap();
     }
 
-    public final void a() {
-        vq0 vq0Var = this.n;
-        vq0Var.getClass();
-        this.i = true;
-        Long l = this.a;
-        if (l != null) {
-            vq0Var.d.remove(l.longValue());
-            this.a = null;
-        }
-        vq0Var.e.remove(this);
-        vq0Var.e();
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231248);
+        this.simpleActionBar.setTitle(on6.M0(2131746471, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 9));
+        FrameLayout frameLayout = new FrameLayout(context);
+        m7c.h(j6c.U6, this.resourceProvider, frameLayout);
+        qsc qscVar = new qsc(this, new c(this, (byte) 15), new xh0(this, (byte) 9), new pn0(this, (byte) 5));
+        this.a = qscVar;
+        qscVar.y1();
+        frameLayout.addView(this.a, zdf.e(-1, -1, 119));
+        tq0.c(getParentActivity(), this.currentAccount, new di2(this, (byte) 6));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    public final Pair b() {
-        if (this.h) {
-            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
-        }
-        if (this.a != null && !this.i) {
-            if (System.currentTimeMillis() - this.j < 150) {
-                return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+    public final void g0(ArrayList arrayList) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.b;
+            if (i < arrayList2.size()) {
+                sq0 sq0Var = (sq0) arrayList2.get(i);
+                HashMap hashMap = this.c;
+                SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) hashMap.get(sq0Var);
+                if (spannableStringBuilder == null) {
+                    spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append((CharSequence) "a   ");
+                    ae0 ae0Var = new ae0(24.0f, this.currentAccount, null);
+                    ae0Var.e(sq0Var.a);
+                    spannableStringBuilder.setSpan(ae0Var, 0, 1, 33);
+                    spannableStringBuilder.append((CharSequence) muc.r(sq0Var.a));
+                    hashMap.put(sq0Var, spannableStringBuilder);
+                }
+                zqc i2 = zqc.i(i, spannableStringBuilder);
+                i2.N(!sq0Var.b);
+                arrayList.add(i2);
+                i++;
+            } else {
+                arrayList.add(zqc.E(on6.M0(2131746469, null)));
+                return;
             }
-            d();
-            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
         }
-        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
     }
 
-    public final boolean c() {
-        if (!this.h && this.a != null) {
-            return true;
-        }
-        return false;
+    @Override
+    public final bn9 getListViewForSimpleGlass() {
+        return this.a;
     }
 
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uq0.d():void");
+    public final void h0(zqc zqcVar) {
+        int i;
+        ksc kscVar;
+        if (zqcVar.a == 4 && (i = zqcVar.d) >= 0) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                sq0 sq0Var = (sq0) arrayList.get(zqcVar.d);
+                sq0Var.b = !sq0Var.b;
+                Activity parentActivity = getParentActivity();
+                int i2 = this.currentAccount;
+                long j = sq0Var.a.id;
+                boolean z = sq0Var.b;
+                WeakHashMap weakHashMap = tq0.k;
+                SharedPreferences sharedPreferences = parentActivity.getSharedPreferences("2botbiometry_" + i2, 0);
+                SharedPreferences.Editor edit = sharedPreferences.edit();
+                edit.putBoolean(j + "_disabled", z);
+                if (!z && sharedPreferences.getString(String.valueOf(j), null) == null) {
+                    edit.putString(String.valueOf(j), "");
+                }
+                edit.apply();
+                qsc qscVar = this.a;
+                if (qscVar != null && (kscVar = qscVar.k3) != null) {
+                    kscVar.O(true);
+                }
+            }
+        }
     }
 
-    public uq0(vq0 vq0Var, JSONObject jSONObject) {
-        this.n = vq0Var;
-        this.b = jSONObject.optString("url");
-        this.c = jSONObject.optString("file_name");
-        this.g = jSONObject.optLong("size");
-        this.h = jSONObject.optBoolean("done");
-        this.e = jSONObject.optString("mime");
-        String optString = jSONObject.optString("path");
-        if (TextUtils.isEmpty(optString)) {
-            return;
-        }
-        this.d = new File(optString);
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

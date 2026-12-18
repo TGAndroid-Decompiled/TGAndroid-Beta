@@ -1,7 +1,9 @@
 package defpackage;
-public final class i50 extends x43 {
-    public static final int[] e = {5512, 11025, 22050, 44100};
-    public boolean b;
-    public boolean c;
-    public int d;
+
+import java.nio.ShortBuffer;
+public interface i50 {
+    public static final ipf m = new ipf((byte) 19);
+    public static final ewe o = new Object();
+
+    void L(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3);
 }

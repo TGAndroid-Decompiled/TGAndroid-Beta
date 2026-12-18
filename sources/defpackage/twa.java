@@ -1,24 +1,30 @@
 package defpackage;
-public final class twa {
-    public int a;
-    public int b;
-    public int[] c = null;
-    public byte d = 1;
-    public wmc e;
+public final class twa implements Runnable {
+    public final byte a;
+    public final hza b;
+    public final int c;
 
-    public final int a() {
-        int[] iArr = this.c;
-        if (iArr != null) {
-            return iArr[iArr.length - 1];
-        }
-        return this.b;
+    public twa(hza hzaVar, int i, byte b) {
+        this.a = b;
+        this.b = hzaVar;
+        this.c = i;
     }
 
-    public final int b() {
-        int[] iArr = this.c;
-        if (iArr != null) {
-            return iArr[0];
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        hza hzaVar = this.b;
+        switch (b) {
+            case 0:
+                hzaVar.h.scrollBy(0, i);
+                return;
+            case 1:
+                hzaVar.h.scrollBy(0, i);
+                return;
+            default:
+                hzaVar.h.scrollBy(0, i);
+                return;
         }
-        return this.a;
     }
 }

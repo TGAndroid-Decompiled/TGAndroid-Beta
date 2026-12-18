@@ -1,15 +1,53 @@
 package defpackage;
-public final class qda implements vmc {
-    public final byte a;
-    public final bea b;
 
-    public qda(bea beaVar, byte b) {
-        this.a = b;
-        this.b = beaVar;
+import android.app.Activity;
+public final class qda extends rkb {
+    public final byte O;
+    public final io3 P;
+
+    public qda(io3 io3Var, Activity activity, js4 js4Var, byte b) {
+        super(activity, js4Var, 1, null);
+        this.O = b;
+        this.P = io3Var;
     }
 
     @Override
-    public final void a(java.lang.Object r21, java.lang.Object r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qda.a(java.lang.Object, java.lang.Object):void");
+    public final void setVisibility(int i) {
+        byte b = this.O;
+        io3 io3Var = this.P;
+        switch (b) {
+            case 0:
+                if (io3Var.S0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            case 1:
+                if (io3Var.S0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            case 2:
+                if (io3Var.S0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            default:
+                if (io3Var.S0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+        }
     }
 }

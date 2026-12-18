@@ -1,239 +1,47 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityManager;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-public abstract class la4 extends r4 {
-    public static final Rect n = new Rect(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
-    public final AccessibilityManager h;
-    public final View i;
-    public ka4 j;
-    public final Rect d = new Rect();
-    public final Rect e = new Rect();
-    public final Rect f = new Rect();
-    public final int[] g = new int[2];
-    public int k = Integer.MIN_VALUE;
-    public int l = Integer.MIN_VALUE;
-    public int m = Integer.MIN_VALUE;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
+public enum la4 implements Parcelable {
+    NOT_SUPPORTED_ERR(9),
+    INVALID_STATE_ERR(11),
+    SECURITY_ERR(18),
+    NETWORK_ERR(19),
+    ABORT_ERR(20),
+    TIMEOUT_ERR(23),
+    ENCODING_ERR(27),
+    UNKNOWN_ERR(28),
+    CONSTRAINT_ERR(29),
+    DATA_ERR(30),
+    NOT_ALLOWED_ERR(35),
+    ATTESTATION_NOT_PRIVATE_ERR(36);
+    
+    public static final Parcelable.Creator<la4> CREATOR = new x5g((byte) 7);
+    public final byte a;
 
-    public la4(View view) {
-        this.i = view;
-        this.h = (AccessibilityManager) view.getContext().getSystemService("accessibility");
-        view.setFocusable(true);
-        WeakHashMap weakHashMap = vrc.a;
-        if (view.getImportantForAccessibility() == 0) {
-            view.setImportantForAccessibility(1);
+    la4(int i) {
+        this.a = i;
+    }
+
+    public static la4 a(int i) {
+        la4[] values;
+        for (la4 la4Var : values()) {
+            if (i == la4Var.a) {
+                return la4Var;
+            }
         }
+        Locale locale = Locale.US;
+        throw new Exception(nk4.p(i, "Error code ", " is not supported"));
     }
 
     @Override
-    public final aj9 a(View view) {
-        ka4 ka4Var = this.j;
-        if (ka4Var == null) {
-            ka4 ka4Var2 = new ka4(this);
-            this.j = ka4Var2;
-            return ka4Var2;
-        }
-        return ka4Var;
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final void c(View view, v4 v4Var) {
-        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-    }
-
-    public final AccessibilityEvent e(int i, int i2) {
-        View view = this.i;
-        if (i != -1) {
-            AccessibilityEvent obtain = AccessibilityEvent.obtain(i2);
-            v4 j = j(i);
-            obtain.getText().add(j.g());
-            AccessibilityNodeInfo accessibilityNodeInfo = j.a;
-            obtain.setContentDescription(accessibilityNodeInfo.getContentDescription());
-            obtain.setScrollable(accessibilityNodeInfo.isScrollable());
-            obtain.setPassword(accessibilityNodeInfo.isPassword());
-            obtain.setEnabled(accessibilityNodeInfo.isEnabled());
-            obtain.setChecked(accessibilityNodeInfo.isChecked());
-            if (obtain.getText().isEmpty() && obtain.getContentDescription() == null) {
-                lm4.j("Callbacks must add text or a content description in populateEventForVirtualViewId()");
-                return null;
-            }
-            obtain.setClassName(accessibilityNodeInfo.getClassName());
-            obtain.setSource(view, i);
-            obtain.setPackageName(view.getContext().getPackageName());
-            return obtain;
-        }
-        AccessibilityEvent obtain2 = AccessibilityEvent.obtain(i2);
-        view.onInitializeAccessibilityEvent(obtain2);
-        return obtain2;
-    }
-
-    public final boolean f(MotionEvent motionEvent) {
-        int i;
-        AccessibilityManager accessibilityManager = this.h;
-        if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled()) {
-            int action = motionEvent.getAction();
-            if (action != 7 && action != 9) {
-                if (action == 10 && (i = this.m) != Integer.MIN_VALUE) {
-                    if (i != Integer.MIN_VALUE) {
-                        this.m = Integer.MIN_VALUE;
-                        m(Integer.MIN_VALUE, 128);
-                        m(i, 256);
-                        return true;
-                    }
-                } else {
-                    return false;
-                }
-            } else {
-                int g = g(motionEvent.getX(), motionEvent.getY());
-                int i2 = this.m;
-                if (i2 != g) {
-                    this.m = g;
-                    m(g, 128);
-                    m(i2, 256);
-                }
-                if (g == Integer.MIN_VALUE) {
-                    return false;
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public abstract int g(float f, float f2);
-
-    public abstract void h(ArrayList arrayList);
-
-    public final void i() {
-        View view;
-        ViewParent parent;
-        if (this.h.isEnabled() && (parent = (view = this.i).getParent()) != null) {
-            AccessibilityEvent e = e(-1, 2048);
-            e.setContentChangeTypes(1);
-            parent.requestSendAccessibilityEvent(view, e);
-        }
-    }
-
-    public final v4 j(int i) {
-        boolean z;
-        View view = this.i;
-        if (i == -1) {
-            AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain(view);
-            v4 v4Var = new v4(obtain);
-            WeakHashMap weakHashMap = vrc.a;
-            view.onInitializeAccessibilityNodeInfo(obtain);
-            ArrayList arrayList = new ArrayList();
-            h(arrayList);
-            if (obtain.getChildCount() > 0 && arrayList.size() > 0) {
-                lm4.j("Views cannot have both real and virtual children");
-                return null;
-            }
-            int size = arrayList.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                v4Var.a.addChild(view, ((Integer) arrayList.get(i2)).intValue());
-            }
-            return v4Var;
-        }
-        AccessibilityNodeInfo obtain2 = AccessibilityNodeInfo.obtain();
-        v4 v4Var2 = new v4(obtain2);
-        obtain2.setEnabled(true);
-        obtain2.setFocusable(true);
-        v4Var2.i("android.view.View");
-        Rect rect = n;
-        v4Var2.h(rect);
-        obtain2.setBoundsInScreen(rect);
-        obtain2.setParent(view);
-        l(i, v4Var2);
-        if (v4Var2.g() == null && obtain2.getContentDescription() == null) {
-            lm4.j("Callbacks must add text or a content description in populateNodeForVirtualViewId()");
-            return null;
-        }
-        Rect rect2 = this.e;
-        obtain2.getBoundsInParent(rect2);
-        if (!rect2.equals(rect)) {
-            int actions = obtain2.getActions();
-            if ((actions & 64) == 0) {
-                if ((actions & 128) == 0) {
-                    obtain2.setPackageName(view.getContext().getPackageName());
-                    v4Var2.b = i;
-                    obtain2.setSource(view, i);
-                    if (this.k == i) {
-                        obtain2.setAccessibilityFocused(true);
-                        v4Var2.a(128);
-                    } else {
-                        obtain2.setAccessibilityFocused(false);
-                        v4Var2.a(64);
-                    }
-                    if (this.l == i) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (z) {
-                        v4Var2.a(2);
-                    } else if (obtain2.isFocusable()) {
-                        v4Var2.a(1);
-                    }
-                    obtain2.setFocused(z);
-                    int[] iArr = this.g;
-                    view.getLocationOnScreen(iArr);
-                    Rect rect3 = this.d;
-                    obtain2.getBoundsInScreen(rect3);
-                    if (rect3.equals(rect)) {
-                        obtain2.getBoundsInParent(rect3);
-                        rect3.offset(iArr[0] - view.getScrollX(), iArr[1] - view.getScrollY());
-                    }
-                    Rect rect4 = this.f;
-                    if (view.getLocalVisibleRect(rect4)) {
-                        rect4.offset(iArr[0] - view.getScrollX(), iArr[1] - view.getScrollY());
-                        if (rect3.intersect(rect4)) {
-                            obtain2.setBoundsInScreen(rect3);
-                            if (!rect3.isEmpty() && view.getWindowVisibility() == 0) {
-                                ViewParent parent = view.getParent();
-                                while (true) {
-                                    if (parent instanceof View) {
-                                        View view2 = (View) parent;
-                                        if (view2.getAlpha() <= 0.0f || view2.getVisibility() != 0) {
-                                            break;
-                                        }
-                                        parent = view2.getParent();
-                                    } else if (parent != null) {
-                                        v4Var2.p(true);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    return v4Var2;
-                }
-                lm4.j("Callbacks must not add ACTION_CLEAR_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
-                return null;
-            }
-            lm4.j("Callbacks must not add ACTION_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
-            return null;
-        }
-        lm4.j("Callbacks must set parent bounds in populateNodeForVirtualViewId()");
-        return null;
-    }
-
-    public boolean k(int i, int i2) {
-        return false;
-    }
-
-    public abstract void l(int i, v4 v4Var);
-
-    public final void m(int i, int i2) {
-        View view;
-        ViewParent parent;
-        if (i != Integer.MIN_VALUE && this.h.isEnabled() && (parent = (view = this.i).getParent()) != null) {
-            parent.requestSendAccessibilityEvent(view, e(i, i2));
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
     }
 }

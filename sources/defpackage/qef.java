@@ -1,37 +1,30 @@
 package defpackage;
+
+import android.os.Build;
+import android.util.Log;
 public abstract class qef {
-    public static int a(int i) {
-        if (i != 1) {
-            if (i == 2) {
-                return 1;
-            }
-            if (i == 4) {
-                return 2;
-            }
-            if (i != 8) {
-                if (i == 16) {
-                    return 4;
-                }
-                if (i != 32) {
-                    if (i != 64) {
-                        if (i != 128) {
-                            if (i == 256) {
-                                return 8;
-                            }
-                            if (i == 512) {
-                                return 9;
-                            }
-                            ji6.j(ss9.j(i, "type needs to be >= FIRST and <= LAST, type="));
-                            return 0;
-                        }
-                        return 7;
-                    }
-                    return 6;
-                }
-                return 5;
-            }
-            return 3;
+    public static void a(Object obj, String str, String str2) {
+        String c = c(str);
+        if (Log.isLoggable(c, 3)) {
+            Log.d(c, String.format(str2, obj));
         }
-        return 0;
+    }
+
+    public static void b(String str, String str2, Exception exc) {
+        String c = c(str);
+        if (Log.isLoggable(c, 6)) {
+            Log.e(c, str2, exc);
+        }
+    }
+
+    public static String c(String str) {
+        if (Build.VERSION.SDK_INT < 26) {
+            String concat = "TRuntime.".concat(str);
+            if (concat.length() > 23) {
+                return concat.substring(0, 23);
+            }
+            return concat;
+        }
+        return "TRuntime.".concat(str);
     }
 }

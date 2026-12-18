@@ -1,16 +1,27 @@
 package defpackage;
+public final class xl1 {
+    public static final wl1 b = new Object();
+    public final Object a;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-public abstract class xl1 {
-    public static final Charset a;
+    public final boolean equals(Object obj) {
+        if (obj instanceof xl1) {
+            if (!this.a.equals(((xl1) obj).a)) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
 
-    static {
-        Charset charset = StandardCharsets.US_ASCII;
-        Charset charset2 = StandardCharsets.ISO_8859_1;
-        a = StandardCharsets.UTF_8;
-        Charset charset3 = StandardCharsets.UTF_16BE;
-        Charset charset4 = StandardCharsets.UTF_16LE;
-        Charset charset5 = StandardCharsets.UTF_16;
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof vl1) {
+            return ((vl1) obj).toString();
+        }
+        return "Value(" + obj + ')';
     }
 }

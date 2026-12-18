@@ -1,36 +1,36 @@
 package defpackage;
+public final class isf extends v4g {
+    private static final z4g zzb = new Object();
+    private static final isf zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private y4g zzh = w4g.d;
 
-import java.util.Arrays;
-public final class isf {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
-
-    public isf(mo2 mo2Var) {
-        this.a = (Boolean) mo2Var.b;
-        this.b = (Boolean) mo2Var.c;
-        this.c = (Boolean) mo2Var.d;
-        this.d = (Boolean) mo2Var.e;
-        this.e = (Boolean) mo2Var.f;
+    static {
+        isf isfVar = new isf();
+        zzd = isfVar;
+        v4g.e(isf.class, isfVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final Object h(int i, v4g v4gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzd;
+                    }
+                    return new u4g(zzd);
+                }
+                return new isf();
+            }
+            return new s6g(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", pvf.H});
         }
-        if (!(obj instanceof isf)) {
-            return false;
-        }
-        isf isfVar = (isf) obj;
-        if (l6f.a(this.a, isfVar.a) && l6f.a(this.b, isfVar.b) && l6f.a(this.c, isfVar.c) && l6f.a(this.d, isfVar.d) && l6f.a(this.e, isfVar.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
+        return (byte) 1;
     }
 }

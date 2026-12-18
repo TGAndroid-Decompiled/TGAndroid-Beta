@@ -1,60 +1,84 @@
 package defpackage;
 
-import androidx.car.app.g;
-import androidx.car.app.media.OpenMicrophoneResponse;
-public abstract class ce1 {
-    public static final int AUDIO_CONTENT_BUFFER_SIZE = 512;
-    public static final String AUDIO_CONTENT_MIME = "audio/l16";
-    public static final int AUDIO_CONTENT_SAMPLING_RATE = 16000;
-    private static final int RECORDSTATE_RECORDING = 1;
-    private static final int RECORDSTATE_REMOTE_CLOSED = 2;
-    private static final int RECORDSTATE_STOPPED = 0;
-    private final g mCarContext;
-    private OpenMicrophoneResponse mOpenMicrophoneResponse;
-    private int mRecordingState = 0;
-    private final Object mRecordingStateLock = new Object();
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class ce1 extends Drawable {
+    public final Paint a;
+    public float b;
+    public float c;
+    public long d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final bi9 h;
+    public final htb i;
+    public final htb j;
 
-    public static ce1 create(g gVar) {
-        throw null;
+    public ce1(htb htbVar, htb htbVar2) {
+        this.j = htbVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = 1.0f;
+        this.i = htbVar2;
+        bi9 bi9Var = new bi9(2131623976, cm.M(28.0f), cm.M(28.0f), false, null);
+        this.h = bi9Var;
+        bi9Var.q0 = true;
+        paint.setColor(-2406842);
+        bi9Var.d0 = true;
+        bi9Var.M(-2406842, "Cup Red");
+        bi9Var.M(-2406842, "Box");
+        bi9Var.j();
     }
 
-    public int read(byte[] bArr, int i, int i2) {
-        synchronized (this.mRecordingStateLock) {
-            int i3 = this.mRecordingState;
-            if (i3 != 0) {
-                if (i3 != 2) {
-                    return readInternal(bArr, i, i2);
-                }
-                return -1;
-            }
-            throw new IllegalStateException("Called read before calling startRecording or after calling stopRecording");
+    @Override
+    public final void draw(Canvas canvas) {
+        boolean z = this.g;
+        bi9 bi9Var = this.h;
+        if (z) {
+            bi9Var.setAlpha((int) (this.b * 255.0f * this.c));
         }
-    }
-
-    public abstract int readInternal(byte[] bArr, int i, int i2);
-
-    public void startRecording() {
-        synchronized (this.mRecordingStateLock) {
-            if (this.mRecordingState != 0) {
-                throw new IllegalStateException("Cannot start recording if it has started and not been stopped");
+        Paint paint = this.a;
+        paint.setAlpha((int) (this.b * 255.0f * this.c));
+        long currentTimeMillis = System.currentTimeMillis() - this.d;
+        if (!this.e && !this.g) {
+            float f = this.b - (((float) currentTimeMillis) / 600.0f);
+            this.b = f;
+            if (f <= 0.0f) {
+                this.b = 0.0f;
+                this.e = true;
             }
-            throw null;
-        }
-    }
-
-    public void stopRecording() {
-        synchronized (this.mRecordingStateLock) {
-            OpenMicrophoneResponse openMicrophoneResponse = this.mOpenMicrophoneResponse;
-            if (openMicrophoneResponse != null) {
-                if (this.mRecordingState != 2) {
-                    openMicrophoneResponse.getCarAudioCallback().onStopRecording();
-                }
-                this.mOpenMicrophoneResponse = null;
+        } else {
+            float f2 = (((float) currentTimeMillis) / 600.0f) + this.b;
+            this.b = f2;
+            if (f2 >= 1.0f) {
+                this.b = 1.0f;
+                this.e = false;
             }
-            stopRecordingInternal();
-            this.mRecordingState = 0;
         }
+        this.d = System.currentTimeMillis();
+        bi9Var.setBounds(getBounds());
+        if (this.g) {
+            bi9Var.draw(canvas);
+        }
+        if (!this.g || !bi9Var.q()) {
+            canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), cm.M(5.0f), paint);
+        }
+        this.j.invalidate();
     }
 
-    public abstract void stopRecordingInternal();
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.c = i / 255.0f;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
 }

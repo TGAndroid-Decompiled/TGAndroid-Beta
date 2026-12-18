@@ -1,54 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class tf6 implements Runnable {
+import android.view.View;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class tf6 implements wd, rm9 {
     public final byte a;
-    public final vd8 b;
+    public final ig6 b;
 
-    public tf6(vd8 vd8Var, byte b) {
+    public tf6(ig6 ig6Var, byte b) {
         this.a = b;
-        this.b = vd8Var;
+        this.b = ig6Var;
     }
 
     @Override
-    public final void run() {
+    public final boolean d(int i, View view) {
+        ig6 ig6Var = this.b;
+        ig6Var.m1.getOnItemClickListener().d(i, view);
+        if (ig6Var.b2 != 19) {
+            try {
+                view.performHapticFeedback(0);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void p(ee eeVar, int i) {
         byte b = this.a;
-        vd8 vd8Var = this.b;
+        ig6 ig6Var = this.b;
         switch (b) {
             case 0:
-                vd8Var.a();
-                return;
-            case 1:
-                if (vd8Var.P != null && !vd8Var.V) {
-                    bm.r(vd8Var.W);
-                    vd8Var.V = true;
-                    TL_phone.getGroupCallStars getgroupcallstars = new TL_phone.getGroupCallStars();
-                    getgroupcallstars.call = vd8Var.P;
-                    ConnectionsManager.getInstance(vd8Var.O).sendRequestTyped(getgroupcallstars, new tc((byte) 0), new xg2(vd8Var, getgroupcallstars, (byte) 26));
-                    return;
-                }
-                return;
-            case 2:
-                bm.r(vd8Var.e0);
-                e41 e41Var = vd8Var.a0;
-                if (e41Var != null) {
-                    e41Var.b();
-                    vd8Var.a0 = null;
-                }
-                long j = vd8Var.S;
-                if (j > 0) {
-                    vd8Var.S = 0L;
-                    vd8Var.T = true;
-                    vd8Var.n(new TLRPC.TL_textWithEntities(), j);
-                    return;
-                }
-                vd8Var.i();
+                ig6Var.E2.presentFragment(new PremiumPreviewFragment(0, null));
+                ig6Var.dismiss();
+                eeVar.dismiss();
                 return;
             default:
-                vd8Var.e.O(true);
-                vd8Var.n.O(true);
+                eeVar.dismiss();
+                ig6Var.U0();
                 return;
         }
     }

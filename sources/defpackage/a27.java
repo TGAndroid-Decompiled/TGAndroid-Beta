@@ -1,63 +1,32 @@
 package defpackage;
+public final class a27 implements Runnable {
+    public final byte a;
+    public final l47 b;
+    public final boolean c;
+    public final int d;
 
-import android.view.View;
-import android.widget.CheckBox;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-public final class a27 extends v17 {
-    public final ImageView A;
-    public final ProgressBar B;
-    public final TextView C;
-    public final RelativeLayout D;
-    public final CheckBox E;
-    public final float F;
-    public final int G;
-    public final h6 H;
-    public final b27 I;
-    public final View z;
-
-    public a27(defpackage.b27 r4, android.view.View r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a27.<init>(b27, android.view.View):void");
+    public a27(l47 l47Var, boolean z, int i, byte b) {
+        this.a = b;
+        this.b = l47Var;
+        this.c = z;
+        this.d = i;
     }
 
-    public final boolean v(p27 p27Var) {
-        int i;
-        if (!p27Var.g()) {
-            pd3 b = this.I.x.r.b(p27Var);
-            if (b != null) {
-                f27 f27Var = (f27) b.b;
-                if (f27Var != null) {
-                    i = f27Var.b;
-                } else {
-                    i = 1;
-                }
-                if (i != 3) {
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void w(boolean z, boolean z2) {
-        CheckBox checkBox = this.E;
-        int i = 0;
-        checkBox.setEnabled(false);
-        this.z.setEnabled(false);
-        checkBox.setChecked(z);
-        if (z) {
-            this.A.setVisibility(4);
-            this.B.setVisibility(0);
-        }
-        if (z2) {
-            if (z) {
-                i = this.G;
-            }
-            this.I.D(i, this.D);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        boolean z = this.c;
+        l47 l47Var = this.b;
+        switch (b) {
+            case 0:
+                l47Var.u0[z ? 1 : 0] = i;
+                return;
+            default:
+                l47Var.A0[z ? 1 : 0] = false;
+                l47Var.B0[z ? 1 : 0] = true;
+                l47Var.u0[z ? 1 : 0] = i;
+                return;
         }
     }
 }

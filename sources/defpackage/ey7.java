@@ -1,60 +1,24 @@
 package defpackage;
-
-import android.content.SharedPreferences;
-import org.telegram.ui.NotificationsSettingsActivity;
 public final class ey7 implements Runnable {
-    public final NotificationsSettingsActivity a;
-    public final byte b;
-    public final boolean c;
-    public final fx7 d;
-    public final int e;
+    public final byte a;
+    public final jy7 b;
 
-    public ey7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, fx7 fx7Var, int i2) {
-        this.a = notificationsSettingsActivity;
-        this.b = i;
-        this.c = z;
-        this.d = fx7Var;
-        this.e = i2;
+    public ey7(jy7 jy7Var, byte b) {
+        this.a = b;
+        this.b = jy7Var;
     }
 
     @Override
     public final void run() {
-        int i;
-        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
-        notificationsSettingsActivity.getClass();
-        byte b = this.b;
-        boolean z = this.c;
-        if (b == 3) {
-            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit.remove("EnableAllStories");
-            } else {
-                edit.putBoolean("EnableAllStories", true);
-            }
-            edit.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-        } else if (b != 4 && b != 5) {
-            sx7 notificationsController = notificationsSettingsActivity.getNotificationsController();
-            if (!z) {
-                i = 0;
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            notificationsController.U(b, i);
-        } else {
-            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit2.putBoolean("EnableReactionsMessages", false);
-                edit2.putBoolean("EnableReactionsStories", false);
-            } else {
-                edit2.putBoolean("EnableReactionsMessages", true);
-                edit2.putBoolean("EnableReactionsStories", true);
-            }
-            edit2.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-            notificationsSettingsActivity.getNotificationsController().g(b);
+        byte b = this.a;
+        jy7 jy7Var = this.b;
+        switch (b) {
+            case 0:
+                cm.w1(jy7Var.k1);
+                return;
+            default:
+                cm.H3(jy7Var.l1.getEditText());
+                return;
         }
-        this.d.e.b(0, !z, true);
-        notificationsSettingsActivity.c.g(this.e);
     }
 }

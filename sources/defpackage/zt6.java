@@ -1,70 +1,43 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-public final class zt6 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final de c;
+import java.math.RoundingMode;
+public abstract class zt6 {
+    public static final int[] a;
 
-    public zt6(de deVar, boolean[] zArr, byte b) {
-        this.a = b;
-        this.c = deVar;
-        this.b = zArr;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean[] zArr = this.b;
-        de deVar = this.c;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.K1;
-                if (!zArr[0]) {
-                    deVar.show();
-                    return;
-                }
-                return;
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.K1;
-                if (!zArr[0]) {
-                    deVar.show();
-                    return;
-                }
-                return;
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.K1;
-                try {
-                    if (deVar.isShowing()) {
-                        deVar.dismiss();
-                    } else {
-                        zArr[0] = true;
-                    }
-                    return;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            default:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.K1;
-                try {
-                    if (deVar.isShowing()) {
-                        deVar.dismiss();
-                    } else {
-                        zArr[0] = true;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    return;
-                }
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-    }
-
-    public zt6(boolean[] zArr, de deVar, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = deVar;
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

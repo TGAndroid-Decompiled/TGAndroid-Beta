@@ -1,53 +1,38 @@
 package defpackage;
-public final class pu6 implements Runnable {
-    public final byte a;
-    public final ru6 b;
-    public final int c;
 
-    public pu6(ru6 ru6Var, int i, byte b) {
-        this.a = b;
-        this.b = ru6Var;
-        this.c = i;
+import java.io.File;
+import java.io.FileInputStream;
+public final class pu6 extends FileInputStream {
+    public final long a;
+
+    public pu6(long j, long j2, File file) {
+        super(file);
+        this.a = j2;
+        if (j > 0 && skip(j) != j) {
+            cq4.i("BoundedInputStream failed to skip");
+            throw null;
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ru6 ru6Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    ru6Var.b.o(i);
-                    return;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    ru6Var.b.o(i);
-                    return;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    return;
-                }
-            case 2:
-                try {
-                    ru6Var.b.o(i);
-                    return;
-                } catch (Exception e3) {
-                    cg4.g(e3, true);
-                    return;
-                }
-            default:
-                try {
-                    ru6Var.b.o(i);
-                    return;
-                } catch (Exception e4) {
-                    cg4.g(e4, true);
-                    return;
-                }
+    public final int read(byte[] bArr, int i, int i2) {
+        long position = getChannel().position();
+        long j = this.a;
+        if (position >= j) {
+            return -1;
         }
+        long position2 = j - getChannel().position();
+        if (i2 > position2) {
+            i2 = (int) position2;
+        }
+        return super.read(bArr, i, i2);
+    }
+
+    @Override
+    public final int read() {
+        if (getChannel().position() >= this.a) {
+            return -1;
+        }
+        return super.read();
     }
 }

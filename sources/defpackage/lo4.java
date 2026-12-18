@@ -1,48 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
-public final class lo4 extends View {
-    public final byte a;
-    public final po4 b;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.TLRPC;
+public final class lo4 implements lwa {
+    public final mo4 a;
 
-    public lo4(po4 po4Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = po4Var;
+    public lo4(mo4 mo4Var) {
+        this.a = mo4Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.a;
-        po4 po4Var = this.b;
-        switch (b) {
-            case 0:
-                po4Var.q.reset();
-                po4Var.b(canvas, true);
-                return;
-            default:
-                Matrix matrix = po4Var.q;
-                matrix.reset();
-                matrix.postTranslate(-getX(), (-getY()) + bm.m);
-                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
-                po4Var.b(canvas, false);
-                return;
-        }
+    public final void a(TLRPC.WebPage webPage, ug7 ug7Var) {
+        po4 po4Var = this.a.w;
+        SpannableStringBuilder[] spannableStringBuilderArr = po4.w0;
+        f14.D0(po4Var.P, ug7Var, po4Var.k0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                this.b.g();
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public final boolean b() {
+        return !this.a.w.s0.k();
+    }
+
+    @Override
+    public final void c(String str, boolean z) {
+        po4 po4Var = this.a.w;
+        if (z) {
+            jz0 i = wz8.i(po4Var.O, false, 1, null);
+            i.R = str;
+            i.S = false;
+            ji jiVar = new ji(this, str, (byte) 5);
+            i.O = new CharSequence[]{on6.M0(2131747423, null), on6.M0(2131751726, null)};
+            i.N = jiVar;
+            po4Var.P.showDialog(i);
+            return;
         }
+        SpannableStringBuilder[] spannableStringBuilderArr = po4.w0;
+        po4Var.g(str);
     }
 }

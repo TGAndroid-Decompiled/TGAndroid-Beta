@@ -1,100 +1,65 @@
 package defpackage;
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-public final class po8 implements Parcelable {
-    public static final Parcelable.Creator<po8> CREATOR = new t37((byte) 9);
-    public final int a;
-    public final long b;
-    public final long c;
-    public final float d;
-    public final long e;
-    public final int f;
-    public final CharSequence h;
-    public final long n;
-    public final List r;
-    public final long s;
-    public final Bundle w;
-    public PlaybackState x;
+import org.telegram.tgnet.TLRPC;
+public final class po8 implements ln8 {
+    public final w92 a;
 
-    public po8(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readLong();
-        this.d = parcel.readFloat();
-        this.n = parcel.readLong();
-        this.c = parcel.readLong();
-        this.e = parcel.readLong();
-        this.h = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        List createTypedArrayList = parcel.createTypedArrayList(oo8.CREATOR);
-        if (createTypedArrayList == null) {
-            zu5 zu5Var = bv5.b;
-            createTypedArrayList = li9.e;
+    public po8(w92 w92Var) {
+        this.a = w92Var;
+    }
+
+    public final void a() {
+        zw1 zw1Var;
+        TLRPC.Chat chat;
+        so8 so8Var = (so8) this.a.e;
+        if (so8Var.M && (zw1Var = so8Var.Y) != null && (chat = zw1Var.e) != null && !dg2.N(chat) && chat.slowmode_enabled && so8Var.a0 != 2) {
+            ek.r0(so8Var, on6.M0(2131744908, null), on6.M0(2131744901, null), null);
+            if (so8Var.a0 == 1) {
+                so8Var.a0 = (byte) 2;
+            }
         }
-        this.r = createTypedArrayList;
-        this.s = parcel.readLong();
-        this.w = parcel.readBundle(x37.class.getClassLoader());
-        this.f = parcel.readInt();
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PlaybackState {state=");
-        sb.append(this.a);
-        sb.append(", position=");
-        sb.append(this.b);
-        sb.append(", buffered position=");
-        sb.append(this.c);
-        sb.append(", speed=");
-        sb.append(this.d);
-        sb.append(", updated=");
-        sb.append(this.n);
-        sb.append(", actions=");
-        sb.append(this.e);
-        sb.append(", error code=");
-        sb.append(this.f);
-        sb.append(", error message=");
-        sb.append(this.h);
-        sb.append(", custom actions=");
-        sb.append(this.r);
-        sb.append(", active item id=");
-        return g37.p(sb, this.s, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeLong(this.b);
-        parcel.writeFloat(this.d);
-        parcel.writeLong(this.n);
-        parcel.writeLong(this.c);
-        parcel.writeLong(this.e);
-        TextUtils.writeToParcel(this.h, parcel, i);
-        parcel.writeTypedList(this.r);
-        parcel.writeLong(this.s);
-        parcel.writeBundle(this.w);
-        parcel.writeInt(this.f);
-    }
-
-    public po8(int i, long j, long j2, float f, long j3, int i2, CharSequence charSequence, long j4, ArrayList arrayList, long j5, Bundle bundle) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = f;
-        this.e = j3;
-        this.f = i2;
-        this.h = charSequence;
-        this.n = j4;
-        this.r = new ArrayList(arrayList);
-        this.s = j5;
-        this.w = bundle;
+    public final void c(mn8 mn8Var) {
+        boolean z;
+        int intValue = ((Integer) mn8Var.getTag()).intValue();
+        so8 so8Var = (so8) this.a.e;
+        f07 f07Var = so8Var.N;
+        int i = -1;
+        int i2 = 1;
+        if (f07Var != null) {
+            p07 p07Var = (p07) f07Var.e.get(intValue);
+            boolean containsKey = so8Var.b.containsKey(Integer.valueOf(p07Var.C));
+            z = !containsKey;
+            if (!containsKey && so8Var.L > 0 && so8Var.b.size() >= so8Var.L) {
+                a();
+                return;
+            }
+            if (so8Var.e && !containsKey) {
+                i = so8Var.c.size();
+            }
+            mn8Var.e(i, z, true);
+            so8Var.i0(intValue, p07Var);
+        } else {
+            cm.w1(so8Var.getParentActivity().getCurrentFocus());
+            t07 t07Var = (t07) so8Var.f.get(intValue);
+            boolean containsKey2 = so8Var.b.containsKey(t07Var.B);
+            z = !containsKey2;
+            if (!containsKey2 && so8Var.L > 0 && so8Var.b.size() >= so8Var.L) {
+                a();
+                return;
+            }
+            if (so8Var.e && !containsKey2) {
+                i = so8Var.c.size();
+            }
+            mn8Var.e(i, z, true);
+            so8Var.i0(intValue, t07Var);
+        }
+        if (!z) {
+            i2 = 2;
+        }
+        so8Var.u0(i2);
+        so8Var.w0.q();
     }
 }

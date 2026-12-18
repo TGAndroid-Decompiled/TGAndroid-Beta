@@ -1,40 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class l86 implements Runnable {
+import java.util.Map;
+public final class l86 implements j58 {
     public final byte a;
-    public final m86 b;
-    public final k5 c;
-    public final long d;
-    public final e e;
-
-    public l86(m86 m86Var, k5 k5Var, long j, e eVar, byte b) {
-        this.a = b;
-        this.b = m86Var;
-        this.c = k5Var;
-        this.d = j;
-        this.e = eVar;
-    }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
         switch (this.a) {
             case 0:
-                bm.f3(new l86(this.b, this.c, this.d, this.e, (byte) 1));
+                k58 k58Var = (k58) obj2;
+                throw new RuntimeException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                k58 k58Var2 = (k58) obj2;
+                k58Var2.a(qc9.f, entry.getKey());
+                k58Var2.a(qc9.g, entry.getValue());
                 return;
             default:
-                k5 k5Var = this.c;
-                int i = k5Var.a;
-                oj7 s1 = oj7.s1(i);
-                long j = this.d;
-                long j2 = -j;
-                boolean z = false;
-                ze2 g1 = s1.g1(j2, false, null);
-                TLRPC.Chat M0 = oj7.s1(i).M0(Long.valueOf(j2));
-                oj7.s1(i).j1(j);
-                lvc.l(M0, null, false, Boolean.valueOf((g1 == null || !g1.b.rtmp_stream) ? true : true), this.b.h, this.e, k5Var);
-                return;
+                k58 k58Var3 = (k58) obj2;
+                throw new RuntimeException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
         }
     }
 }

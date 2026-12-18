@@ -1,53 +1,41 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-public final class qe implements Runnable {
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class qe implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final de b;
-    public final Context c;
+    public final Runnable b;
 
-    public qe(de deVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = deVar;
+    public qe(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        de deVar = this.b;
-        Context context = this.c;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                if (deVar != null) {
-                    deVar.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    return;
                 }
-                v11.u(context, ki6.M0(2131752870, null));
                 return;
             case 1:
-                if (deVar != null) {
-                    deVar.dismiss();
-                }
-                v11.u(context, ki6.M0(2131752870, null));
+                runnable.run();
+                return;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                runnable.run();
                 return;
             default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        deVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        cg4.g(e, true);
-                        return;
-                    }
+                if (runnable != null) {
+                    runnable.run();
+                    return;
                 }
                 return;
         }
-    }
-
-    public qe(de deVar, Context context, byte b) {
-        this.a = b;
-        this.b = deVar;
-        this.c = context;
     }
 }

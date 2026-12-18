@@ -1,17 +1,10 @@
 package defpackage;
-public final class sze implements iz7 {
-    public static final sze a = new Object();
-
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+public abstract class sze {
+    public static final xl2 a(opa opaVar) {
+        opaVar.getClass();
+        if (opaVar instanceof ppa) {
+            return a(((ppa) opaVar).a);
         }
-        throw new ClassCastException();
+        return null;
     }
 }

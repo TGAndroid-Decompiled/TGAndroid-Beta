@@ -1,67 +1,95 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import java.io.File;
-import java.util.List;
-public abstract class kdf {
-    public static es4 e(es4[] es4VarArr, int i) {
-        int i2;
-        boolean z;
-        int i3;
-        if ((i & 1) == 0) {
-            i2 = 400;
-        } else {
-            i2 = 700;
-        }
-        if ((i & 2) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        es4 es4Var = null;
-        int i4 = Integer.MAX_VALUE;
-        for (es4 es4Var2 : es4VarArr) {
-            int abs = Math.abs(es4Var2.c - i2) << 1;
-            if (es4Var2.d == z) {
-                i3 = 0;
-            } else {
-                i3 = 1;
-            }
-            int i5 = abs + i3;
-            if (es4Var == null || i4 > i5) {
-                es4Var = es4Var2;
-                i4 = i5;
-            }
-        }
-        return es4Var;
+import java.io.IOException;
+public abstract class kdf implements Cloneable {
+    public final odf a;
+    public odf b;
+    public boolean c = false;
+
+    public kdf(odf odfVar) {
+        this.a = odfVar;
+        this.b = (odf) odfVar.d(4);
     }
 
-    public abstract Typeface a(Context context, as4 as4Var, Resources resources, int i);
-
-    public abstract Typeface b(Context context, es4[] es4VarArr, int i);
-
-    public Typeface c(Context context, List list, int i) {
-        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
+    public static void b(odf odfVar, odf odfVar2) {
+        fmf fmfVar = fmf.c;
+        fmfVar.getClass();
+        fmfVar.a(odfVar.getClass()).e(odfVar, odfVar2);
     }
 
-    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        File c = ldf.c(context);
-        Typeface typeface = null;
-        if (c == null) {
-            return null;
+    public final void a(odf odfVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        b(this.b, odfVar);
+    }
+
+    public final void c(byte[] bArr, int i, saf safVar) {
+        if (this.c) {
+            d();
+            this.c = false;
         }
         try {
-            if (ldf.a(c, resources, i)) {
-                typeface = Typeface.createFromFile(c.getPath());
-            }
-        } catch (RuntimeException unused) {
-        } catch (Throwable th) {
-            c.delete();
-            throw th;
+            fmf fmfVar = fmf.c;
+            odf odfVar = this.b;
+            fmfVar.getClass();
+            xmf a = fmfVar.a(odfVar.getClass());
+            odf odfVar2 = this.b;
+            ?? obj = new Object();
+            safVar.getClass();
+            a.d(odfVar2, bArr, 0, i, obj);
+        } catch (gff e) {
+            throw e;
+        } catch (IOException e2) {
+            nhc.k("Reading from byte array should not throw IOException.", e2);
+        } catch (IndexOutOfBoundsException unused) {
+            throw gff.a();
         }
-        c.delete();
-        return typeface;
+    }
+
+    public final Object clone() {
+        kdf kdfVar = (kdf) this.a.d(5);
+        kdfVar.a(e());
+        return kdfVar;
+    }
+
+    public final void d() {
+        odf odfVar = (odf) this.b.d(4);
+        b(odfVar, this.b);
+        this.b = odfVar;
+    }
+
+    public final odf e() {
+        boolean z = this.c;
+        odf odfVar = this.b;
+        if (z) {
+            return odfVar;
+        }
+        fmf fmfVar = fmf.c;
+        fmfVar.getClass();
+        fmfVar.a(odfVar.getClass()).b(odfVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final odf f() {
+        odf e = e();
+        boolean z = true;
+        byte byteValue = ((Byte) e.d(1)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue == 0) {
+                z = false;
+            } else {
+                fmf fmfVar = fmf.c;
+                fmfVar.getClass();
+                z = fmfVar.a(e.getClass()).a(e);
+                e.d(2);
+            }
+        }
+        if (z) {
+            return e;
+        }
+        throw new RuntimeException("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

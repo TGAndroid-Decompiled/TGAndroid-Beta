@@ -1,30 +1,36 @@
 package defpackage;
 
-import android.net.Uri;
-public final class uj8 implements cnc {
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RTCStatsCollectorCallback;
+public final class uj8 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
     public final byte a;
-    public final zj8 b;
-    public final boolean c;
+    public final PeerConnection b;
+    public final RTCStatsCollectorCallback c;
 
-    public uj8(zj8 zj8Var, boolean z, byte b) {
+    public uj8(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
         this.a = b;
-        this.b = zj8Var;
-        this.c = z;
+        this.b = peerConnection;
+        this.c = rTCStatsCollectorCallback;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run(long j) {
         byte b = this.a;
-        boolean z = this.c;
-        zj8 zj8Var = this.b;
-        Uri uri = (Uri) obj;
+        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                m41.F(zj8Var.b.f0, z).j();
+                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
                 return;
             default:
-                m41.F(zj8Var.b.f0, z).j();
+                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
                 return;
         }
+    }
+
+    @Override
+    public final void run() {
+        this.b.lambda$getStats$33(this.c);
     }
 }

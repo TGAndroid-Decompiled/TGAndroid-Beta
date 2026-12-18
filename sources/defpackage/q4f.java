@@ -1,22 +1,8 @@
 package defpackage;
-public abstract class q4f {
-    public static float a(float f, float f2, float f3) {
-        if (f < f2) {
-            return f2;
-        }
-        if (f > f3) {
-            return f3;
-        }
-        return f;
-    }
 
-    public static int b(int i, int i2, int i3) {
-        if (i < i2) {
-            return i2;
-        }
-        if (i > i3) {
-            return i3;
-        }
-        return i;
+import java.io.IOException;
+public final class q4f extends IOException {
+    public q4f(Exception exc) {
+        super("Error in decoding CborValue from bytes", exc);
     }
 }

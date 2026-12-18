@@ -1,150 +1,126 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import java.util.WeakHashMap;
-import org.telegram.ui.ActionBar.e;
-public final class o51 extends b32 {
-    public final byte N4;
-    public final Object O4;
+import android.util.SparseArray;
+public final class o51 implements re4 {
+    public static final w31 s = new Object();
+    public final pe4 a;
+    public final int b;
+    public final ew4 c;
+    public final SparseArray d = new SparseArray();
+    public boolean e;
+    public yk2 f;
+    public long h;
+    public sfa n;
+    public ew4[] r;
 
-    public o51(Context context, e eVar, cyb cybVar, hp1 hp1Var) {
-        super(context, eVar, false, false, true, cybVar);
-        this.N4 = (byte) 2;
-        this.O4 = hp1Var;
+    public o51(pe4 pe4Var, int i, ew4 ew4Var) {
+        this.a = pe4Var;
+        this.b = i;
+        this.c = ew4Var;
     }
 
     @Override
-    public final void d() {
-        int i;
-        byte b = this.N4;
-        Object obj = this.O4;
-        switch (b) {
-            case 0:
-                p51 p51Var = (p51) obj;
-                o51 o51Var = p51Var.M;
-                if (o51Var != null && o51Var.isShowing()) {
-                    bm.Y2(p51Var.getParentActivity(), p51.e0(p51Var));
-                }
-                super.d();
-                return;
-            case 1:
-                gw1 gw1Var = (gw1) obj;
-                o51 o51Var2 = gw1Var.Y1;
-                if (o51Var2 != null && (o51Var2.isShowing() || this.D1)) {
-                    Activity parentActivity = gw1Var.getParentActivity();
-                    i = ((e) gw1Var).classGuid;
-                    bm.Y2(parentActivity, i);
-                }
-                super.d();
-                gw1Var.fa(false, true);
-                uu1 uu1Var = gw1Var.m1;
-                if (uu1Var != null) {
-                    WeakHashMap weakHashMap = vrc.a;
-                    lrc.c(uu1Var);
-                    return;
-                }
-                return;
-            case 2:
-                super.d();
-                hp1 hp1Var = (hp1) obj;
-                if (hp1Var != null) {
-                    hp1Var.run();
-                    return;
-                }
-                return;
-            default:
-                super.d();
-                return;
+    public final void E0() {
+        SparseArray sparseArray = this.d;
+        ew4[] ew4VarArr = new ew4[sparseArray.size()];
+        for (int i = 0; i < sparseArray.size(); i++) {
+            ew4 ew4Var = ((m51) sparseArray.valueAt(i)).d;
+            ew4Var.getClass();
+            ew4VarArr[i] = ew4Var;
         }
+        this.r = ew4VarArr;
     }
 
     @Override
-    public final void p() {
-        int i;
-        ws1 ws1Var;
-        byte b = this.N4;
-        Object obj = this.O4;
-        switch (b) {
-            case 0:
-                p51 p51Var = (p51) obj;
-                o51 o51Var = p51Var.M;
-                if (o51Var != null) {
-                    o51Var.v(false, false);
+    public final rkc I1(int i, int i2) {
+        boolean z;
+        ew4 ew4Var;
+        SparseArray sparseArray = this.d;
+        m51 m51Var = (m51) sparseArray.get(i);
+        if (m51Var == null) {
+            if (this.r == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            nif.q(z);
+            if (i2 == this.b) {
+                ew4Var = this.c;
+            } else {
+                ew4Var = null;
+            }
+            m51Var = new m51(i, i2, ew4Var);
+            yk2 yk2Var = this.f;
+            long j = this.h;
+            if (yk2Var == null) {
+                m51Var.e = m51Var.c;
+            } else {
+                m51Var.f = j;
+                rkc d0 = yk2Var.d0(i2);
+                m51Var.e = d0;
+                ew4 ew4Var2 = m51Var.d;
+                if (ew4Var2 != null) {
+                    d0.g(ew4Var2);
                 }
-                o51 o51Var2 = p51Var.M;
-                if (o51Var2 != null && o51Var2.isShowing()) {
-                    bm.Y2(p51Var.getParentActivity(), p51.f0(p51Var));
-                    return;
-                }
-                return;
-            case 1:
-                gw1 gw1Var = (gw1) obj;
-                boolean z = this.D1;
-                boolean Z = this.H1.Z();
-                if (!Z) {
-                    gw1Var.S3 = false;
-                    ws1 ws1Var2 = gw1Var.a0;
-                    if (ws1Var2 != null) {
-                        if (!z) {
-                            ws1Var2.V();
-                        }
-                        if (gw1Var.a0.getEditField() != null) {
-                            gw1Var.a0.getEditField().clearFocus();
-                        }
-                    }
-                }
-                if (!z) {
-                    o51 o51Var3 = gw1Var.Y1;
-                    if (o51Var3 != null) {
-                        o51Var3.v(false, false);
-                    }
-                    if (Z && (ws1Var = gw1Var.a0) != null && ws1Var.getEditField() != null) {
-                        gw1Var.a0.getEditField().requestFocus();
-                    }
-                    o51 o51Var4 = gw1Var.Y1;
-                    if (o51Var4 != null && o51Var4.isShowing()) {
-                        Activity parentActivity = gw1Var.getParentActivity();
-                        i = ((e) gw1Var).classGuid;
-                        bm.Y2(parentActivity, i);
-                    }
-                    gw1Var.fa(false, false);
-                    uu1 uu1Var = gw1Var.m1;
-                    if (uu1Var != null) {
-                        WeakHashMap weakHashMap = vrc.a;
-                        lrc.c(uu1Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-            default:
-                return;
-            case 3:
-                hf8 hf8Var = (hf8) obj;
-                o51 o51Var5 = hf8Var.j2;
-                if (o51Var5 != null) {
-                    o51Var5.v(false, false);
-                }
-                ae8 ae8Var = hf8Var.C1;
-                if (ae8Var != null && ae8Var.getEditField() != null) {
-                    hf8Var.C1.getEditField().requestFocus();
-                    return;
-                }
-                return;
+            }
+            sparseArray.put(i, m51Var);
         }
+        return m51Var;
     }
 
-    public o51(e eVar, Activity activity, e eVar2, cyb cybVar, byte b) {
-        super(activity, eVar2, false, false, true, cybVar);
-        this.N4 = b;
-        this.O4 = eVar;
+    @Override
+    public final void S1(sfa sfaVar) {
+        this.n = sfaVar;
     }
 
-    public o51(hf8 hf8Var, Context context, s83 s83Var) {
-        super(context, null, false, false, true, s83Var);
-        this.N4 = (byte) 3;
-        this.O4 = hf8Var;
+    public final fl2 a() {
+        sfa sfaVar = this.n;
+        if (sfaVar instanceof fl2) {
+            return (fl2) sfaVar;
+        }
+        if (sfaVar instanceof jy6) {
+            return ((jy6) sfaVar).a;
+        }
+        return null;
+    }
+
+    public final void b(yk2 yk2Var, long j, long j2) {
+        this.f = yk2Var;
+        this.h = j2;
+        boolean z = this.e;
+        pe4 pe4Var = this.a;
+        if (!z) {
+            pe4Var.f(this);
+            if (j != -9223372036854775807L) {
+                pe4Var.d(0L, j);
+            }
+            this.e = true;
+            return;
+        }
+        if (j == -9223372036854775807L) {
+            j = 0;
+        }
+        pe4Var.d(0L, j);
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.d;
+            if (i < sparseArray.size()) {
+                m51 m51Var = (m51) sparseArray.valueAt(i);
+                if (yk2Var == null) {
+                    m51Var.e = m51Var.c;
+                } else {
+                    m51Var.f = j2;
+                    rkc d0 = yk2Var.d0(m51Var.a);
+                    m51Var.e = d0;
+                    ew4 ew4Var = m51Var.d;
+                    if (ew4Var != null) {
+                        d0.g(ew4Var);
+                    }
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

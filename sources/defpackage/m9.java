@@ -6,88 +6,88 @@ import android.widget.LinearLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
-public final class m9 extends wz0 implements f05 {
-    public final kic O1;
-    public final LongSparseArray P1;
-    public ArrayList Q1;
-    public boolean R1;
-    public vjc S1;
-    public int T1;
+public final class m9 extends k01 implements g45 {
+    public final zqc R1;
+    public final LongSparseArray S1;
+    public ArrayList T1;
+    public boolean U1;
+    public ksc V1;
+    public int W1;
 
     public m9(Context context) {
         super(context, null, false, false, 2, null);
-        this.P1 = new LongSparseArray();
-        this.Q1 = new ArrayList();
+        this.S1 = new LongSparseArray();
+        this.T1 = new ArrayList();
         int i = 0;
-        int v0 = gyb.v0(null, gyb.U6, false);
-        this.T1 = v0;
-        o0(v0);
-        h05.c(this.a).f.add(this);
-        this.B1 = false;
-        this.A1 = bm.M(12.0f);
-        G();
+        int v0 = j6c.v0(null, j6c.U6, false);
+        this.W1 = v0;
+        n0(v0);
+        i45.c(this.a).f.add(this);
+        this.E1 = false;
+        this.D1 = cm.M(12.0f);
+        D();
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
         linearLayout.setClickable(true);
-        this.O1 = kic.j(-1, linearLayout);
-        this.j1.setPadding(this.s0, bm.M(9.0f), this.s0, bm.M(9.0f));
-        this.j1.setOverScrollMode(2);
-        this.S1.O(false);
-        ArrayList arrayList = h05.c(this.a).c;
+        this.R1 = zqc.j(-1, linearLayout);
+        this.m1.setPadding(this.v0, cm.M(9.0f), this.v0, cm.M(9.0f));
+        this.m1.setOverScrollMode(2);
+        this.V1.O(false);
+        ArrayList arrayList = i45.c(this.a).c;
         int size = arrayList.size();
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            d05 d05Var = (d05) obj;
-            l9 l9Var = new l9(context, d05Var);
-            l9Var.a.setOnClickListener(new c0(this, context, d05Var, (byte) 1));
-            linearLayout.addView(l9Var, l3f.o(-1, -2));
-            this.P1.put(d05Var.b, l9Var);
+            e45 e45Var = (e45) obj;
+            l9 l9Var = new l9(context, e45Var);
+            l9Var.a.setOnClickListener(new b0(this, context, e45Var, (byte) 1));
+            linearLayout.addView(l9Var, zdf.o(-1, -2));
+            this.S1.put(e45Var.b, l9Var);
         }
         c(arrayList);
     }
 
     @Override
-    public final fg9 B0(gg9 gg9Var) {
-        vjc vjcVar = new vjc(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 4), this.H0);
-        this.S1 = vjcVar;
-        vjcVar.r = false;
-        return vjcVar;
+    public final an9 B0(bn9 bn9Var) {
+        ksc kscVar = new ksc(this.m1, getContext(), this.a, 0, true, new c(this, (byte) 4), this.K0);
+        this.V1 = kscVar;
+        kscVar.r = false;
+        return kscVar;
     }
 
     @Override
     public final CharSequence E0() {
-        ArrayList arrayList = this.Q1;
+        ArrayList arrayList = this.T1;
         if (arrayList == null) {
             return null;
         }
-        return ki6.a0(null, null, 2131750369, Integer.valueOf(arrayList.size()));
+        return on6.a0(null, null, 2131750345, Integer.valueOf(arrayList.size()));
     }
 
     @Override
     public final void c(ArrayList arrayList) {
         int i;
-        this.Q1 = new ArrayList(arrayList);
-        this.k1.setTitle(E0());
+        this.T1 = new ArrayList(arrayList);
+        this.n1.setTitle(E0());
         int size = arrayList.size();
         int i2 = 0;
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            d05 d05Var = (d05) obj;
-            TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = d05Var.f;
+            e45 e45Var = (e45) obj;
+            TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = e45Var.f;
             if (tL_starGiftAuctionState != null) {
                 i = tL_starGiftAuctionState.next_round_at;
             } else {
                 i = 0;
             }
-            l9 l9Var = (l9) this.P1.get(d05Var.b);
+            l9 l9Var = (l9) this.S1.get(e45Var.b);
             if (l9Var != null) {
-                l9Var.b(this.R1);
+                l9Var.b(this.U1);
                 long max = Math.max(0, i - ConnectionsManager.getInstance(this.a).getCurrentTime());
-                l9Var.a(max, this.R1);
+                l9Var.a(max, this.U1);
                 l9Var.f.a(max);
             }
         }
@@ -95,26 +95,26 @@ public final class m9 extends wz0 implements f05 {
 
     @Override
     public final void dismiss() {
-        h05.c(this.a).f.remove(this);
+        i45.c(this.a).f.remove(this);
         super.dismiss();
     }
 
     @Override
-    public final void i0() {
-        this.R1 = true;
+    public final void h0() {
+        this.U1 = true;
     }
 
     @Override
-    public final void l0() {
+    public final void k0() {
         try {
-            super.l0();
-            int v0 = gyb.v0(null, gyb.U6, false);
-            if (v0 != this.T1) {
-                this.T1 = v0;
-                o0(v0);
+            super.k0();
+            int v0 = j6c.v0(null, j6c.U6, false);
+            if (v0 != this.W1) {
+                this.W1 = v0;
+                n0(v0);
             }
         } catch (Exception e) {
-            cg4.g(e, true);
+            pj4.g(e, true);
         }
     }
 }

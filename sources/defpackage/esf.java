@@ -1,17 +1,12 @@
 package defpackage;
-public final class esf {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof esf)) {
+public abstract class esf {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
+        }
+        if (obj != null && obj.equals(obj2)) {
             return true;
         }
         return false;
-    }
-
-    public final int hashCode() {
-        return -228219804;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
     }
 }

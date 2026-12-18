@@ -1,34 +1,24 @@
 package defpackage;
+public final class n48 extends kfa {
+    public final s48 d;
 
-import android.view.ViewGroup;
-public final class n48 extends fg9 {
-    @Override
-    public final boolean D(hh9 hh9Var) {
-        return true;
+    public n48(s48 s48Var) {
+        this.d = s48Var;
     }
 
     @Override
-    public final int b() {
-        return m48.a().size();
+    public final void c(boolean z) {
+        this.d.a(!z);
     }
 
     @Override
-    public final void t(hh9 hh9Var, int i) {
-        b48 b48Var = (b48) hh9Var.a;
-        m48 m48Var = (m48) m48.a().get(i);
-        b48Var.getClass();
-        b48Var.setTypeface(m48Var.b());
-        String str = m48Var.c;
-        if (str == null) {
-            str = ki6.N0(m48Var.b);
+    public final CharSequence d() {
+        s48 s48Var = this.d;
+        zvc zvcVar = s48Var.y0;
+        int i = s48Var.L;
+        if (zvcVar != null) {
+            return (CharSequence) zvcVar.a(Integer.valueOf(i));
         }
-        b48Var.setText(str);
-    }
-
-    @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        b48 b48Var = new b48(viewGroup.getContext());
-        b48Var.setLayoutParams(new tg9(-1, -2));
-        return new hh9(b48Var);
+        return s48Var.d(i);
     }
 }

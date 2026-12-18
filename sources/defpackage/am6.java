@@ -1,388 +1,532 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import java.util.Locale;
-import org.telegram.messenger.b;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
-public final class am6 extends vwa {
-    public Bundle E;
-    public boolean F;
-    public GoogleSignInAccount G;
-    public int H;
-    public int I;
-    public String J;
-    public String K;
-    public String L;
-    public String M;
-    public String N;
-    public boolean O;
-    public int P;
-    public final boolean Q;
-    public final zl6 R;
-    public boolean S;
-    public final ul6 T;
-    public final ul6 U;
-    public final ul6 V;
-    public boolean W;
-    public final yl6 a;
-    public final no6 a0;
-    public final TextView b;
-    public final nza c;
-    public final TextView d;
-    public final FrameLayout e;
-    public final TextView f;
-    public final FrameLayout h;
-    public final ac n;
-    public final ac r;
-    public final TextView s;
-    public final oo6 w;
-    public final jb9 x;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.VideoSink;
+public final class am6 implements wt8 {
+    public static am6 H;
+    public zt8 a;
+    public wl6 b;
+    public kub c;
+    public zl6 d;
+    public xt8 e;
+    public cm6 f;
+    public xl6 h;
+    public VideoSink n;
+    public c8a r;
+    public boolean s;
+    public final yl6 w = new yl6(this, (byte) 1);
+    public LaunchActivity x;
     public boolean y;
 
-    public am6(defpackage.no6 r30, android.content.Context r31, boolean r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.am6.<init>(no6, android.content.Context, boolean):void");
+    public static boolean b(wl6 wl6Var) {
+        zt8 zt8Var;
+        am6 am6Var = H;
+        if (wl6Var != null && am6Var != null && am6Var.b == wl6Var && (zt8Var = am6Var.a) != null && zt8Var.f() && am6Var.a.c != 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void g() {
-        if (this.I != 0) {
-            bm.r(this.V);
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final void C(Rect rect) {
+        rect.setEmpty();
+    }
+
+    @Override
+    public final View E(LaunchActivity launchActivity) {
+        int i;
+        wl6 wl6Var = this.b;
+        if (wl6Var != null) {
+            i = wl6Var.e;
+        } else {
+            i = ztc.w0;
+        }
+        return new xl6(launchActivity, i);
+    }
+
+    @Override
+    public final void G(View view) {
+        if (view == this.h) {
+            zl6 zl6Var = this.d;
+            if (zl6Var != null) {
+                zl6Var.a = null;
+            }
+            this.h = null;
+        }
+        xl6 xl6Var = (xl6) view;
+        l5c l5cVar = xl6Var.c;
+        if (l5cVar != null) {
+            l5cVar.e();
+        }
+        xl6Var.y = false;
+        xl6Var.f(false, false);
+    }
+
+    @Override
+    public final boolean I() {
+        return false;
+    }
+
+    @Override
+    public final void J(View view) {
+        xl6 xl6Var;
+        wl6 wl6Var = this.b;
+        if (wl6Var != null && view == (xl6Var = this.h)) {
+            if (wl6Var instanceof x6a) {
+                this.r = ((x6a) wl6Var).X;
+                this.s = true;
+                xl6Var.a(wl6Var);
+            } else {
+                q6a q6aVar = (q6a) wl6Var;
+                this.n = q6aVar.e0;
+                f().a = this.h.getSink();
+                q6aVar.L(f());
+            }
+            this.b.F(1.0f);
+            e(true);
         }
     }
 
     @Override
-    public String getHeaderName() {
-        return ki6.M0(2131743177, null);
+    public final View L() {
+        return null;
     }
 
     @Override
-    public final void h(String str) {
-        TLRPC.TL_auth_signIn tL_auth_signIn;
+    public final boolean M() {
+        wl6 wl6Var;
+        kub kubVar = this.c;
+        if (kubVar != null && !kubVar.K0 && (wl6Var = this.b) != null && kubVar.E0 == wl6Var) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void P(au8 au8Var) {
+        wl6 wl6Var = this.b;
+        if (wl6Var == null) {
+            return;
+        }
+        if (wl6Var instanceof x6a) {
+            x6a x6aVar = (x6a) wl6Var;
+            this.r = x6aVar.X;
+            this.s = true;
+            cm6 cm6Var = new cm6(au8Var);
+            this.f = cm6Var;
+            x6aVar.L(cm6Var);
+            return;
+        }
+        q6a q6aVar = (q6a) wl6Var;
+        this.e = new xt8(au8Var);
+        f().a = this.e;
+        this.n = q6aVar.e0;
+        q6aVar.L(f());
+    }
+
+    @Override
+    public final int Q() {
+        return 0;
+    }
+
+    @Override
+    public final int V() {
+        l5c l5cVar;
         int i;
-        if (!this.F) {
-            bm.r(this.U);
-            yl6 yl6Var = this.a;
-            yl6Var.e = true;
-            zm2[] zm2VarArr = yl6Var.f;
-            if (zm2VarArr != null) {
-                for (zm2 zm2Var : zm2VarArr) {
-                    zm2Var.C(0.0f);
-                }
+        xl6 xl6Var;
+        wl6 wl6Var = this.b;
+        if (wl6Var instanceof x6a) {
+            int i2 = ((x6a) wl6Var).Z;
+            if (i2 > 0) {
+                return i2;
             }
-            String code = yl6Var.getCode();
-            int length = code.length();
-            no6 no6Var = this.a0;
-            if (length == 0 && this.G == null) {
-                if (no6Var.getParentActivity() == null) {
+            return 9;
+        }
+        zl6 zl6Var = this.d;
+        if (zl6Var != null && zl6Var.b > 0) {
+            return this.d.b;
+        }
+        kub kubVar = this.c;
+        if (kubVar != null && (xl6Var = kubVar.H0) != null) {
+            l5cVar = xl6Var.c;
+        } else {
+            l5cVar = null;
+        }
+        if (l5cVar != null && (i = l5cVar.e) > 0) {
+            return i;
+        }
+        return 9;
+    }
+
+    @Override
+    public final boolean X() {
+        wl6 wl6Var = this.b;
+        if (wl6Var != null && !wl6Var.w) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean Y() {
+        return true;
+    }
+
+    @Override
+    public final rv8 Z() {
+        return null;
+    }
+
+    @Override
+    public final void a() {
+        if (!this.y) {
+            this.y = true;
+            wl6 wl6Var = this.b;
+            if (wl6Var != null) {
+                wl6Var.F(0.0f);
+            }
+        }
+    }
+
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    public final void d(wl6 wl6Var) {
+        wl6 wl6Var2 = this.b;
+        if (wl6Var2 != wl6Var) {
+            if (wl6Var2 instanceof x6a) {
+                ((x6a) wl6Var2).b0 = null;
+            }
+            this.b = wl6Var;
+            if (wl6Var instanceof x6a) {
+                ((x6a) wl6Var).b0 = new yl6(this, (byte) 0);
+            }
+        }
+    }
+
+    public final void e(boolean z) {
+        ytb ytbVar;
+        int i;
+        kub kubVar = this.c;
+        if (kubVar != null && (ytbVar = kubVar.s) != null) {
+            if (z) {
+                i = 8;
+            } else {
+                i = 0;
+            }
+            ytbVar.setVisibility(i);
+        }
+    }
+
+    @Override
+    public final void e0() {
+        boolean z;
+        VideoSink videoSink;
+        this.y = false;
+        wl6 wl6Var = this.b;
+        kub kubVar = this.c;
+        if (this.h == null && this.n == null && !this.s) {
+            z = false;
+        } else {
+            z = true;
+        }
+        this.a = null;
+        d(null);
+        zl6 zl6Var = this.d;
+        if (zl6Var != null) {
+            zl6Var.a = null;
+        }
+        xt8 xt8Var = this.e;
+        if (xt8Var != null) {
+            xt8Var.a();
+            this.e = null;
+        }
+        if (z && kubVar != null) {
+            e(false);
+            if ((wl6Var instanceof q6a) && (videoSink = this.n) != null) {
+                ((q6a) wl6Var).L(videoSink);
+            }
+            if ((wl6Var instanceof x6a) && this.s) {
+                ((x6a) wl6Var).L(this.r);
+            }
+            this.n = null;
+            this.r = null;
+            this.s = false;
+            cm6 cm6Var = this.f;
+            if (cm6Var != null) {
+                au8 au8Var = cm6Var.a;
+                SurfaceTexture surfaceTexture = au8Var.a;
+                au8Var.a = null;
+                this.f = null;
+                cm6Var.c(surfaceTexture);
+            }
+            this.c = null;
+            kubVar.o(false);
+            return;
+        }
+        this.c = null;
+        if (wl6Var != null && !wl6Var.w && (kubVar == null || kubVar.E0 != wl6Var)) {
+            if (!wl6Var.n && wl6Var != wl6.Q) {
+                wl6Var.h();
+            } else {
+                wl6Var.d();
+            }
+        }
+        cm6 cm6Var2 = this.f;
+        if (cm6Var2 != null) {
+            au8 au8Var2 = cm6Var2.a;
+            SurfaceTexture surfaceTexture2 = au8Var2.a;
+            au8Var2.a = null;
+            this.f = null;
+            cm6Var2.c(surfaceTexture2);
+        }
+    }
+
+    public final zl6 f() {
+        zl6 zl6Var = this.d;
+        if (zl6Var == null) {
+            zl6 zl6Var2 = new zl6(this);
+            this.d = zl6Var2;
+            return zl6Var2;
+        }
+        return zl6Var;
+    }
+
+    @Override
+    public final void f0(View view) {
+        this.h = (xl6) view;
+    }
+
+    @Override
+    public final boolean g() {
+        return !this.y;
+    }
+
+    @Override
+    public final long getDuration() {
+        return 0L;
+    }
+
+    @Override
+    public final void h0() {
+        LaunchActivity launchActivity;
+        wl6 wl6Var = this.b;
+        if (wl6Var != null) {
+            int i = wl6Var.e;
+            if (!wl6Var.w) {
+                if (i != ztc.w0 && (launchActivity = LaunchActivity.L1) != null) {
+                    launchActivity.N0(i);
+                }
+                e S = LaunchActivity.S();
+                TL_stories.StoryItem t = ep7.s1(i).O1().t(wl6Var.c, wl6Var.b);
+                if (t == null) {
+                    t = wl6Var.a;
+                }
+                if (S != null && t != null && S.getContext() != null) {
+                    S.getOrCreateStoryViewer().E(i, S.getContext(), t, null);
                     return;
                 }
-                try {
-                    yl6Var.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
+                zt8 zt8Var = this.a;
+                if (zt8Var != null) {
+                    zt8Var.b();
+                    return;
                 }
-                for (zm2 zm2Var2 : yl6Var.f) {
-                    zm2Var2.B(1.0f);
-                }
-                yl6Var.f[0].requestFocus();
-                bm.D3(10.0f, yl6Var, new ul6(this, (byte) 1));
                 return;
             }
-            this.F = true;
-            no6Var.C1(0, true);
-            if (no6Var.G == 3) {
-                TL_account.verifyEmail verifyemail = new TL_account.verifyEmail();
-                verifyemail.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
-                TLRPC.TL_emailVerificationCode tL_emailVerificationCode = new TLRPC.TL_emailVerificationCode();
-                tL_emailVerificationCode.code = code;
-                verifyemail.verification = tL_emailVerificationCode;
-                tL_auth_signIn = verifyemail;
-            } else if (this.O) {
-                TL_account.verifyEmail verifyemail2 = new TL_account.verifyEmail();
-                TLRPC.TL_emailVerifyPurposeLoginSetup tL_emailVerifyPurposeLoginSetup = new TLRPC.TL_emailVerifyPurposeLoginSetup();
-                tL_emailVerifyPurposeLoginSetup.phone_number = this.M;
-                tL_emailVerifyPurposeLoginSetup.phone_code_hash = this.N;
-                verifyemail2.purpose = tL_emailVerifyPurposeLoginSetup;
-                TLRPC.TL_emailVerificationCode tL_emailVerificationCode2 = new TLRPC.TL_emailVerificationCode();
-                tL_emailVerificationCode2.code = code;
-                verifyemail2.verification = tL_emailVerificationCode2;
-                tL_auth_signIn = verifyemail2;
-            } else {
-                TLRPC.TL_auth_signIn tL_auth_signIn2 = new TLRPC.TL_auth_signIn();
-                tL_auth_signIn2.phone_number = this.M;
-                tL_auth_signIn2.phone_code_hash = this.N;
-                if (this.G != null) {
-                    TLRPC.TL_emailVerificationGoogle tL_emailVerificationGoogle = new TLRPC.TL_emailVerificationGoogle();
-                    tL_emailVerificationGoogle.token = this.G.b;
-                    tL_auth_signIn2.email_verification = tL_emailVerificationGoogle;
-                } else {
-                    TLRPC.TL_emailVerificationCode tL_emailVerificationCode3 = new TLRPC.TL_emailVerificationCode();
-                    tL_emailVerificationCode3.code = code;
-                    tL_auth_signIn2.email_verification = tL_emailVerificationCode3;
-                }
-                tL_auth_signIn2.flags |= 2;
-                tL_auth_signIn = tL_auth_signIn2;
-            }
-            yl6Var.e = true;
-            zm2[] zm2VarArr2 = yl6Var.f;
-            if (zm2VarArr2 != null) {
-                for (zm2 zm2Var3 : zm2VarArr2) {
-                    zm2Var3.C(0.0f);
-                }
-            }
-            i = ((e) no6Var).currentAccount;
-            ConnectionsManager.getInstance(i).sendRequest(tL_auth_signIn, new rl6(this, code, (byte) 0), 10);
+        }
+        zt8 zt8Var2 = this.a;
+        if (zt8Var2 != null) {
+            zt8Var2.b();
         }
     }
 
     @Override
-    public final void j() {
+    public final void i() {
         if (this.y) {
             this.y = false;
-        } else {
-            bm.g3(new ul6(this, (byte) 8), no6.C0);
+            wl6 wl6Var = this.b;
+            if (wl6Var != null) {
+                wl6Var.F(1.0f);
+            }
         }
     }
 
     @Override
-    public final void k(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("emailcode_params");
-        this.E = bundle2;
-        if (bundle2 != null) {
-            m(bundle2, true);
-        }
-        String string = bundle.getString("emailcode_code");
-        if (string != null) {
-            this.a.setText(string);
-        }
-    }
-
-    @Override
-    public final void l(Bundle bundle) {
-        String code = this.a.getCode();
-        if (code != null && code.length() != 0) {
-            bundle.putString("emailcode_code", code);
-        }
-        Bundle bundle2 = this.E;
-        if (bundle2 != null) {
-            bundle.putBundle("emailcode_params", bundle2);
-        }
-    }
-
-    @Override
-    public final void m(Bundle bundle, boolean z) {
+    public final int i0() {
+        l5c l5cVar;
         int i;
-        int i2;
-        zm2[] zm2VarArr;
-        if (bundle != null) {
-            this.E = bundle;
-            this.M = bundle.getString("phoneFormated");
-            this.N = this.E.getString("phoneHash");
-            this.J = this.E.getString("phone");
-            this.K = this.E.getString("ephone");
-            this.O = this.E.getBoolean("setup");
-            this.P = this.E.getInt("length");
-            this.L = this.E.getString("email");
-            this.H = this.E.getInt("resetAvailablePeriod");
-            this.I = this.E.getInt("resetPendingDate");
-            no6 no6Var = this.a0;
-            byte b = no6Var.G;
-            int i3 = 8;
-            FrameLayout frameLayout = this.h;
-            nza nzaVar = this.c;
-            if (b == 3) {
-                nzaVar.setText(ki6.a0(null, null, 2131752101, this.L));
-                bm.W3(frameLayout, false, 1.0f, true, false);
-            } else if (this.Q) {
-                nzaVar.setText(ki6.a0(null, null, 2131743176, this.L));
-                bm.W3(frameLayout, false, 1.0f, true, false);
-            } else {
-                bm.W3(frameLayout, true, 1.0f, true, false);
-                if (this.I == 0) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                this.n.setVisibility(i);
-                if (this.I != 0) {
-                    i2 = 0;
-                } else {
-                    i2 = 8;
-                }
-                this.r.setVisibility(i2);
-                if (this.I != 0) {
-                    q();
-                }
+        xl6 xl6Var;
+        wl6 wl6Var = this.b;
+        if (wl6Var instanceof x6a) {
+            int i2 = ((x6a) wl6Var).a0;
+            if (i2 > 0) {
+                return i2;
             }
-            int i4 = this.P;
-            yl6 yl6Var = this.a;
-            yl6Var.b(i4, 1);
-            for (zm2 zm2Var : yl6Var.f) {
-                zm2Var.setShowSoftInputOnFocusCompat(bm.D1());
-                zm2Var.addTextChangedListener(new d7(this, (byte) 29));
-                zm2Var.setOnFocusChangeListener(new cu0(this, (byte) 6));
+            return 16;
+        }
+        zl6 zl6Var = this.d;
+        if (zl6Var != null && zl6Var.c > 0) {
+            return this.d.c;
+        }
+        kub kubVar = this.c;
+        if (kubVar != null && (xl6Var = kubVar.H0) != null) {
+            l5cVar = xl6Var.c;
+        } else {
+            l5cVar = null;
+        }
+        if (l5cVar != null && (i = l5cVar.f) > 0) {
+            return i;
+        }
+        return 16;
+    }
+
+    @Override
+    public final long k() {
+        return 0L;
+    }
+
+    @Override
+    public final void l(View view) {
+        VideoSink videoSink;
+        e(false);
+        if (view == this.h) {
+            zl6 zl6Var = this.d;
+            if (zl6Var != null) {
+                zl6Var.a = null;
             }
-            yl6Var.setText("");
-            if (!this.O && no6Var.G != 3) {
-                String string = this.E.getString("emailPattern");
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(string);
-                int indexOf = string.indexOf(42);
-                int lastIndexOf = string.lastIndexOf(42);
-                if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
-                    ?? obj = new Object();
-                    obj.a |= 256;
-                    obj.b = indexOf;
-                    int i5 = lastIndexOf + 1;
-                    obj.c = i5;
-                    spannableStringBuilder.setSpan(new axb(obj, 0), indexOf, i5, 0);
-                }
-                nzaVar.setText(bm.n0(ki6.M0(2131752103, null), spannableStringBuilder));
+            wl6 wl6Var = this.b;
+            if ((wl6Var instanceof q6a) && (videoSink = this.n) != null) {
+                ((q6a) wl6Var).L(videoSink);
             }
-            if (bundle.getBoolean("googleSignInAllowed") && b.b.hasServices()) {
-                i3 = 0;
+            wl6 wl6Var2 = this.b;
+            if ((wl6Var2 instanceof x6a) && this.s) {
+                ((x6a) wl6Var2).L(this.r);
             }
-            this.w.setVisibility(i3);
-            this.d.setVisibility(i3);
-            no6Var.O1(yl6Var.f[0]);
-            yl6Var.requestFocus();
-            if (!z && bundle.containsKey("nextType")) {
-                bm.g3(this.U, bundle.getInt("timeout"));
-            }
-            if (this.I != 0) {
-                bm.g3(this.V, 1000L);
-            }
+            this.n = null;
+            this.r = null;
+            this.s = false;
+            this.h = null;
         }
     }
 
-    public final void n(Runnable runnable) {
-        if (this.G != null) {
-            runnable.run();
-            return;
-        }
-        int i = 0;
-        while (true) {
-            yl6 yl6Var = this.a;
-            zm2[] zm2VarArr = yl6Var.f;
-            if (i < zm2VarArr.length) {
-                yl6Var.postDelayed(new f33(this, i, (byte) 21), i * 75);
-                i++;
+    @Override
+    public final a5a o0() {
+        return null;
+    }
+
+    @Override
+    public final int p() {
+        return 0;
+    }
+
+    @Override
+    public final float p0() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void q(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        VideoSink videoSink;
+        if (this.f != null) {
+            wl6 wl6Var = this.b;
+            if ((wl6Var instanceof x6a) && this.s) {
+                ((x6a) wl6Var).L(this.r);
+            }
+            this.r = null;
+            this.s = false;
+            cm6 cm6Var = this.f;
+            this.f = null;
+            if (cm6Var != null) {
+                cm6Var.c(surfaceTexture);
+                return;
             } else {
-                yl6Var.postDelayed(new d86(this, runnable, (byte) 17), (zm2VarArr.length * 75) + 400);
+                surfaceTexture.release();
                 return;
             }
         }
-    }
-
-    public final void o() {
-        if (this.W) {
-            return;
+        xt8 xt8Var = this.e;
+        this.e = null;
+        zl6 zl6Var = this.d;
+        if (zl6Var != null) {
+            zl6Var.a = null;
         }
-        this.W = true;
-        Bundle bundle = new Bundle();
-        bundle.putString("phone", this.J);
-        bundle.putString("ephone", this.K);
-        bundle.putString("phoneFormated", this.M);
-        TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail = new TLRPC.TL_auth_resetLoginEmail();
-        tL_auth_resetLoginEmail.phone_number = this.M;
-        tL_auth_resetLoginEmail.phone_code_hash = this.N;
-        this.a0.getConnectionsManager().sendRequest(tL_auth_resetLoginEmail, new sl6(this, bundle, tL_auth_resetLoginEmail, (byte) 0), 10);
+        wl6 wl6Var2 = this.b;
+        if ((wl6Var2 instanceof q6a) && (videoSink = this.n) != null) {
+            ((q6a) wl6Var2).L(videoSink);
+        }
+        this.n = null;
+        if (xt8Var != null) {
+            xt8Var.a();
+        }
+        surfaceTexture.release();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        removeCallbacks(this.T);
-        removeCallbacks(this.U);
-    }
-
-    public final void p(boolean z) {
-        boolean z2;
-        float f;
-        bm.U3(this.f, z);
-        if (!z && this.a0.G != 3 && !this.Q) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        bm.U3(this.h, z2);
-        oo6 oo6Var = this.w;
-        if (oo6Var.getVisibility() != 8) {
-            if (z) {
-                f = 8.0f;
-            } else {
-                f = 16.0f;
-            }
-            oo6Var.setLayoutParams(l3f.d(-1, 16.0f, 17, 0.0f, 0.0f, 0.0f, f));
-            oo6Var.requestLayout();
-        }
-    }
-
-    public final void q() {
-        String str;
-        String a0;
-        int currentTimeMillis = (int) (this.I - (System.currentTimeMillis() / 1000));
-        int i = this.I;
-        ac acVar = this.r;
-        if (i > 0 && currentTimeMillis > 0) {
-            int i2 = currentTimeMillis / 86400;
-            int i3 = currentTimeMillis % 86400;
-            int i4 = i3 / 3600;
-            int i5 = i3 % 3600;
-            int i6 = i5 / 60;
-            int i7 = i5 % 60;
-            if (i4 >= 16) {
-                i2++;
-            }
-            if (i2 != 0) {
-                a0 = ki6.a0(null, null, 2131748452, ki6.G(i2, "Days", new Object[0]));
-            } else {
-                if (i4 == 0) {
-                    str = "";
-                } else {
-                    str = String.format(Locale.ROOT, "%02d:", Integer.valueOf(i4));
-                }
-                StringBuilder sb = new StringBuilder(str);
-                Locale locale = Locale.ROOT;
-                sb.append(String.format(locale, "%02d:", Integer.valueOf(i6)));
-                sb.append(String.format(locale, "%02d", Integer.valueOf(i7)));
-                a0 = ki6.a0(null, null, 2131748452, sb.toString());
-            }
-            String a02 = ki6.a0(null, null, 2131748451, a0);
-            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(a02);
-            int indexOf = a02.indexOf(42);
-            int lastIndexOf = a02.lastIndexOf(42);
-            if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
-                valueOf.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
-                valueOf.replace(indexOf, indexOf + 1, (CharSequence) "");
-                valueOf.setSpan(new fs4(gyb.k6, this.a0.getResourceProvider()), indexOf, lastIndexOf - 1, 33);
-            }
-            acVar.setText(valueOf);
-            bm.g3(this.V, 1000L);
-            return;
-        }
-        acVar.setVisibility(0);
-        acVar.setText(ki6.M0(2131748449, null));
-        bm.g3(new ul6(this, (byte) 0), 1000L);
+    public final boolean s() {
+        return false;
     }
 
     @Override
-    public final void updateColors() {
-        this.b.setTextColor(gyb.v0(null, gyb.A6, false));
-        int i = gyb.x6;
-        this.c.setTextColor(gyb.v0(null, i, false));
-        int i2 = gyb.k6;
-        this.d.setTextColor(gyb.v0(null, i2, false));
-        this.w.updateColors();
-        this.f.setTextColor(gyb.v0(null, i2, false));
-        this.n.setTextColor(gyb.v0(null, i2, false));
-        this.r.setTextColor(gyb.v0(null, i, false));
-        this.s.setTextColor(gyb.v0(null, gyb.k7, false));
-        this.a.invalidate();
+    public final boolean t() {
+        return true;
+    }
+
+    @Override
+    public final boolean u0() {
+        return false;
+    }
+
+    @Override
+    public final boolean x0() {
+        return true;
+    }
+
+    @Override
+    public final boolean y(boolean z, float f, vfa vfaVar) {
+        return false;
+    }
+
+    @Override
+    public final boolean y0() {
+        return false;
+    }
+
+    @Override
+    public final void T() {
+    }
+
+    @Override
+    public final void W(float f) {
+    }
+
+    @Override
+    public final void c(long j) {
+    }
+
+    @Override
+    public final void z0(int i) {
+    }
+
+    @Override
+    public final void q0(int i, ArrayList arrayList) {
+    }
+
+    @Override
+    public final void t0(Canvas canvas, int i, int i2) {
     }
 }

@@ -1,220 +1,123 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-public final class ms3 {
-    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(tl0.class, am5.class, oe4.class, qo5.class, qxb.class, vd6.class, wv5.class));
-    public static final Map q;
-    public String a;
-    public boolean d;
-    public boolean h;
-    public final ArrayList i;
-    public final gw5 j;
-    public final ArrayList k;
-    public final js3 l;
-    public final ArrayList n;
-    public final LinkedHashSet o;
-    public int b = 0;
-    public int c = 0;
-    public int e = 0;
-    public int f = 0;
-    public int g = 0;
-    public final LinkedHashMap m = new LinkedHashMap();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class ms3 extends FrameLayout {
+    public final TextView a;
+    public final rm b;
+    public final Drawable c;
+    public final boolean d;
+    public final Paint e;
+    public final Paint f;
+    public long h;
 
-    static {
-        HashMap hashMap = new HashMap();
-        hashMap.put(tl0.class, new ul0((byte) 0));
-        hashMap.put(am5.class, new ul0((byte) 2));
-        hashMap.put(oe4.class, new ul0((byte) 1));
-        hashMap.put(qo5.class, new ul0((byte) 3));
-        hashMap.put(qxb.class, new ul0((byte) 8));
-        hashMap.put(vd6.class, new ul0((byte) 6));
-        hashMap.put(wv5.class, new ul0((byte) 4));
-        q = DesugarCollections.unmodifiableMap(hashMap);
-    }
-
-    public ms3(ArrayList arrayList, gw5 gw5Var, ArrayList arrayList2) {
-        ArrayList arrayList3 = new ArrayList();
-        this.n = arrayList3;
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        this.o = linkedHashSet;
-        this.i = arrayList;
-        this.j = gw5Var;
-        this.k = arrayList2;
-        js3 js3Var = new js3((byte) 0);
-        this.l = js3Var;
-        arrayList3.add(js3Var);
-        linkedHashSet.add(js3Var);
-    }
-
-    public final void a(y1 y1Var) {
-        while (!h().b(y1Var.e())) {
-            e(h());
+    public ms3(Context context, jr3 jr3Var, int i, int i2, boolean z) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.e = paint;
+        this.f = new Paint(1);
+        this.d = z;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 19.0f);
+        textView.setGravity(17);
+        addView(textView, zdf.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        long j = jr3Var.b;
+        if (j != 0) {
+            this.b = rm.m(i2, j, null, 2);
+        } else if (jr3Var.f != 0) {
+            Drawable mutate = context.getResources().getDrawable(jr3Var.f).mutate();
+            this.c = mutate;
+            mutate.setColorFilter(new PorterDuffColorFilter(j6c.v0(null, j6c.z8, false), PorterDuff.Mode.SRC_IN));
+        } else if (jr3Var.d) {
+            sc scVar = new sc(context);
+            this.c = scVar;
+            scVar.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
         }
-        h().e().b(y1Var.e());
-        this.n.add(y1Var);
-        this.o.add(y1Var);
+        TextView textView2 = new TextView(context);
+        this.a = textView2;
+        textView2.setText(jr3Var.a());
+        textView2.setTextSize(1, 16.0f);
+        textView2.setTextColor(i);
+        textView2.setSingleLine(true);
+        textView2.setGravity(16);
+        addView(textView2, zdf.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
+        fr1.r(paint, Paint.Style.STROKE, 1.75f);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setColor(i);
     }
 
-    public final void b(s68 s68Var) {
-        cd6 cd6Var = s68Var.b;
-        cd6Var.a();
-        ArrayList arrayList = cd6Var.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            bd6 bd6Var = (bd6) obj;
-            r68 r68Var = s68Var.a;
-            bd6Var.g();
-            up6 up6Var = (up6) r68Var.e;
-            bd6Var.e = up6Var;
-            if (up6Var != null) {
-                up6Var.f = bd6Var;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float min;
+        super.dispatchDraw(canvas);
+        float height = getHeight() / 2.0f;
+        rm rmVar = this.b;
+        if (rmVar != null) {
+            int M = cm.M(24.0f);
+            int M2 = cm.M(16.0f);
+            im imVar = rmVar.k;
+            if (imVar != null && imVar.B() && this.h == 0) {
+                this.h = SystemClock.uptimeMillis();
             }
-            bd6Var.f = r68Var;
-            r68Var.e = bd6Var;
-            up6 up6Var2 = (up6) r68Var.b;
-            bd6Var.b = up6Var2;
-            if (((up6) bd6Var.e) == null) {
-                up6Var2.c = bd6Var;
-            }
-            String str = bd6Var.g;
-            LinkedHashMap linkedHashMap = this.m;
-            if (!linkedHashMap.containsKey(str)) {
-                linkedHashMap.put(str, bd6Var);
-            }
-        }
-    }
-
-    public final void c() {
-        CharSequence subSequence;
-        if (this.d) {
-            String str = this.a;
-            CharSequence subSequence2 = str.subSequence(this.b + 1, str.length());
-            int i = 4 - (this.c % 4);
-            StringBuilder sb = new StringBuilder(subSequence2.length() + i);
-            for (int i2 = 0; i2 < i; i2++) {
-                sb.append(' ');
-            }
-            sb.append(subSequence2);
-            subSequence = sb.toString();
-        } else {
-            String str2 = this.a;
-            subSequence = str2.subSequence(this.b, str2.length());
-        }
-        h().a(subSequence);
-    }
-
-    public final void d() {
-        char charAt = this.a.charAt(this.b);
-        int i = this.b + 1;
-        if (charAt == '\t') {
-            this.b = i;
-            int i2 = this.c;
-            this.c = (4 - (i2 % 4)) + i2;
-            return;
-        }
-        this.b = i;
-        this.c++;
-    }
-
-    public final void e(y1 y1Var) {
-        if (h() == y1Var) {
-            jo4.v(1, this.n);
-        }
-        if (y1Var instanceof s68) {
-            b((s68) y1Var);
-        }
-        y1Var.d();
-    }
-
-    public final void f(ArrayList arrayList) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            e((y1) arrayList.get(size));
-        }
-    }
-
-    public final void g() {
-        int i = this.b;
-        int i2 = this.c;
-        this.h = true;
-        int length = this.a.length();
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = this.a.charAt(i);
-            if (charAt != '\t') {
-                if (charAt != ' ') {
-                    this.h = false;
-                    break;
-                } else {
-                    i++;
-                    i2++;
-                }
+            if (this.h == 0) {
+                min = 0.0f;
             } else {
-                i++;
-                i2 += 4 - (i2 % 4);
+                min = Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - this.h)) / 260.0f);
+            }
+            float f = min;
+            if (f < 1.0f) {
+                int p1 = j6c.p1((1.0f - f) * 0.08f, this.a.getCurrentTextColor());
+                Paint paint = this.f;
+                paint.setColor(p1);
+                canvas.drawRoundRect(cm.M(1.0f) + M2, height - cm.M(11.0f), (M2 + M) - cm.M(1.0f), height + cm.M(11.0f), cm.M(7.0f), cm.M(7.0f), paint);
+                invalidate();
+            }
+            rmVar.setAlpha((int) (f * 255.0f));
+            float f2 = M / 2.0f;
+            rmVar.setBounds(M2, (int) (height - f2), M + M2, (int) (f2 + height));
+            rmVar.draw(canvas);
+        } else {
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                int M3 = cm.M(24.0f);
+                int M4 = cm.M(16.0f);
+                float f3 = M3 / 2.0f;
+                drawable.setBounds(M4, (int) (height - f3), M3 + M4, (int) (f3 + height));
+                drawable.draw(canvas);
             }
         }
-        this.e = i;
-        this.f = i2;
-        this.g = i2 - this.c;
+        if (this.d) {
+            float width = getWidth() - cm.M(26.0f);
+            Paint paint2 = this.e;
+            canvas.drawLine(width - cm.M(5.0f), height, width - cm.M(1.5f), height + cm.M(3.5f), paint2);
+            canvas.drawLine(width - cm.M(1.5f), height + cm.M(3.5f), width + cm.M(5.5f), height - cm.M(4.0f), paint2);
+        }
     }
 
-    public final y1 h() {
-        return (y1) o40.h(1, this.n);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        rm rmVar = this.b;
+        if (rmVar != null) {
+            rmVar.b(this);
+        }
     }
 
-    public final void i(java.lang.String r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ms3.i(java.lang.String):void");
-    }
-
-    public final void j(int i) {
-        int i2;
-        int i3 = this.f;
-        if (i >= i3) {
-            this.b = this.e;
-            this.c = i3;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        rm rmVar = this.b;
+        if (rmVar != null) {
+            rmVar.o(this);
         }
-        int length = this.a.length();
-        while (true) {
-            i2 = this.c;
-            if (i2 >= i || this.b == length) {
-                break;
-            }
-            d();
-        }
-        if (i2 > i) {
-            this.b--;
-            this.c = i;
-            this.d = true;
-            return;
-        }
-        this.d = false;
-    }
-
-    public final void k(int i) {
-        int i2 = this.e;
-        if (i >= i2) {
-            this.b = i2;
-            this.c = this.f;
-        }
-        int length = this.a.length();
-        while (true) {
-            int i3 = this.b;
-            if (i3 >= i || i3 == length) {
-                break;
-            }
-            d();
-        }
-        this.d = false;
     }
 }

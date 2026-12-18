@@ -1,31 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class kt0 implements cnc {
-    public final de a;
-    public final Context b;
-    public final int c;
-    public final long d;
-    public final TLRPC.TL_messages_preparedInlineMessage e;
-    public final cyb f;
-    public final kv0 g;
-    public final p h;
+import org.telegram.ui.ActionBar.e;
+public final class kt0 {
+    public final nt0 a;
 
-    public kt0(de deVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, cyb cybVar, kv0 kv0Var, p pVar) {
-        this.a = deVar;
-        this.b = context;
-        this.c = i;
-        this.d = j;
-        this.e = tL_messages_preparedInlineMessage;
-        this.f = cybVar;
-        this.g = kv0Var;
-        this.h = pVar;
+    public kt0(nt0 nt0Var) {
+        this.a = nt0Var;
     }
 
-    @Override
-    public final void a(Object obj) {
-        this.a.dismiss();
-        new ut0(this.b, this.c, this.d, this.e, null, (TLRPC.WebPage) obj, this.f, this.g, this.h).show();
+    public final void a() {
+        b95 b95Var;
+        nt0 nt0Var = this.a;
+        it0 it0Var = nt0Var.n;
+        b95Var = ((e) nt0Var).glassEngine;
+        b95Var.g();
+        gfa gfaVar = nt0Var.c;
+        if (gfaVar != null) {
+            gfaVar.invalidate();
+        }
+        if (nt0Var.s == null) {
+            cm.r(it0Var);
+            cm.g3(it0Var, 300L);
+        }
     }
 }

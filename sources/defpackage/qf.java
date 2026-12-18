@@ -1,26 +1,26 @@
 package defpackage;
 public final class qf implements Runnable {
     public final byte a;
-    public final cnc b;
-    public final long c;
+    public final jr7 b;
 
-    public qf(cnc cncVar, long j, byte b) {
+    public qf(jr7 jr7Var, byte b) {
         this.a = b;
-        this.b = cncVar;
-        this.c = j;
+        this.b = jr7Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        cnc cncVar = this.b;
+        jr7 jr7Var = this.b;
         switch (b) {
             case 0:
-                cncVar.a(Long.valueOf(j));
+                jr7Var.m(false);
+                return;
+            case 1:
+                jr7Var.m(false);
                 return;
             default:
-                cncVar.a(Long.valueOf(j));
+                jr7Var.m(true);
                 return;
         }
     }

@@ -1,154 +1,163 @@
 package defpackage;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-import com.android.billingclient.api.Purchase;
-import java.util.ArrayList;
-import org.json.JSONException;
-public abstract class swd {
-    public static final int a = Runtime.getRuntime().availableProcessors();
+import android.os.Parcel;
+public abstract class swd extends jpd {
+    public final byte b;
 
-    public static int a(String str, Bundle bundle) {
-        if (bundle == null) {
-            h(str, "Unexpected null bundle received!");
-            return 6;
-        }
-        Object obj = bundle.get("RESPONSE_CODE");
-        if (obj == null) {
-            g(str, "getResponseCodeFromBundle() got null response code, assuming OK");
-            return 0;
-        } else if (obj instanceof Integer) {
-            return ((Integer) obj).intValue();
-        } else {
-            h(str, "Unexpected type for bundle response code: ".concat(obj.getClass().getName()));
-            return 6;
-        }
-    }
-
-    public static void b(Bundle bundle, String str, String str2, long j) {
-        bundle.putString("playBillingLibraryVersion", str);
-        if (str2 != null) {
-            bundle.putString("playBillingLibraryWrapperVersion", str2);
-        }
-        bundle.putLong("billingClientSessionId", j);
-    }
-
-    public static Bundle c(qj0 qj0Var, int i) {
-        Bundle bundle = new Bundle();
-        bundle.putInt("RESPONSE_CODE", qj0Var.a);
-        bundle.putString("DEBUG_MESSAGE", qj0Var.c);
-        bundle.putInt("LOG_REASON", n4c.e(i));
-        return bundle;
-    }
-
-    public static Bundle d(String str, String str2, ArrayList arrayList, mkd mkdVar, long j) {
-        Bundle bundle = new Bundle();
-        b(bundle, str, str2, j);
-        bundle.putBoolean("enablePendingPurchases", true);
-        bundle.putString("SKU_DETAILS_RESPONSE_FORMAT", "PRODUCT_DETAILS");
-        oud oudVar = avd.b;
-        Object[] objArr = {"subs", "inapp"};
-        ygf.a(2, objArr);
-        bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_MULTIPLE_OFFERS", new ArrayList<>(avd.o(2, objArr)));
-        Object[] objArr2 = {"inapp"};
-        ygf.a(1, objArr2);
-        bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_RENT_OFFERS", new ArrayList<>(avd.o(1, objArr2)));
-        bundle.putBoolean("SHOULD_RETURN_UNFETCHED_PRODUCTS", true);
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList<String> arrayList3 = new ArrayList<>();
-        ArrayList arrayList4 = new ArrayList();
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            arrayList2.add(null);
-            arrayList4.add(null);
-            if (((q99) arrayList.get(i)).b.equals("first_party")) {
-                bbd.f("Serialized DocId is required for constructing ExtraParams to query ProductDetails for all first party products.");
-                return null;
-            }
-        }
-        if (!arrayList3.isEmpty()) {
-            bundle.putStringArrayList("SKU_SERIALIZED_DOCID_LIST", arrayList3);
-        }
-        return bundle;
-    }
-
-    public static qj0 e(String str, Intent intent) {
-        if (intent == null) {
-            h("BillingHelper", "Got null intent!");
-            h1 a2 = qj0.a();
-            a2.a = 6;
-            a2.c = "An internal error occurred.";
-            return a2.a();
-        }
-        h1 a3 = qj0.a();
-        a3.a = a(str, intent.getExtras());
-        a3.c = f(str, intent.getExtras());
-        return a3.a();
-    }
-
-    public static String f(String str, Bundle bundle) {
-        if (bundle == null) {
-            h(str, "Unexpected null bundle received!");
-            return "";
-        }
-        Object obj = bundle.get("DEBUG_MESSAGE");
-        if (obj == null) {
-            g(str, "getDebugMessageFromBundle() got null response code, assuming OK");
-            return "";
-        } else if (obj instanceof String) {
-            return (String) obj;
-        } else {
-            h(str, "Unexpected type for debug message: ".concat(obj.getClass().getName()));
-            return "";
-        }
-    }
-
-    public static void g(String str, String str2) {
-        if (Log.isLoggable(str, 2)) {
-            if (!str2.isEmpty()) {
-                int i = 40000;
-                while (!str2.isEmpty() && i > 0) {
-                    int min = Math.min(str2.length(), Math.min(4000, i));
-                    Log.v(str, str2.substring(0, min));
-                    str2 = str2.substring(min);
-                    i -= min;
-                }
+    public swd(byte b) {
+        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
+        this.b = b;
+        switch (b) {
+            case 1:
+                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
                 return;
-            }
-            Log.v(str, str2);
+            default:
+                return;
         }
     }
 
-    public static void h(String str, String str2) {
-        if (Log.isLoggable(str, 5)) {
-            Log.w(str, str2);
-        }
+    public abstract void T(ws wsVar, String str, String str2, boolean z);
+
+    public abstract void U(Bundle bundle);
+
+    public abstract void V(int i);
+
+    public abstract void W(int i);
+
+    public abstract void X(int i);
+
+    public abstract void Y(kvd kvdVar);
+
+    public abstract void Z(int i);
+
+    public void a0(String str, byte[] bArr) {
+        c5e.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
     }
 
-    public static void i(String str, String str2, Throwable th) {
-        try {
-            if (Log.isLoggable(str, 5)) {
-                if (th == null) {
-                    Log.w(str, str2);
-                } else {
-                    Log.w(str, str2, th);
+    public abstract void c0(wvd wvdVar);
+
+    @Override
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        boolean z = false;
+        switch (this.b) {
+            case 0:
+                if (i != 1) {
+                    return false;
                 }
-            }
-        } catch (Throwable unused) {
+                l6e.b(parcel);
+                U((Bundle) l6e.a(parcel, Bundle.CREATOR));
+                return true;
+            default:
+                switch (i) {
+                    case 1:
+                        int readInt = parcel.readInt();
+                        l6e.b(parcel);
+                        d0(readInt);
+                        break;
+                    case 2:
+                        ws wsVar = (ws) l6e.a(parcel, ws.CREATOR);
+                        String readString = parcel.readString();
+                        String readString2 = parcel.readString();
+                        if (parcel.readInt() != 0) {
+                            z = true;
+                        }
+                        l6e.b(parcel);
+                        T(wsVar, readString, readString2, z);
+                        break;
+                    case 3:
+                        int readInt2 = parcel.readInt();
+                        l6e.b(parcel);
+                        V(readInt2);
+                        break;
+                    case 4:
+                        parcel.readString();
+                        parcel.readDouble();
+                        int i2 = l6e.a;
+                        parcel.readInt();
+                        l6e.b(parcel);
+                        g0();
+                        break;
+                    case 5:
+                        String readString3 = parcel.readString();
+                        String readString4 = parcel.readString();
+                        l6e.b(parcel);
+                        i0(readString3, readString4);
+                        break;
+                    case 6:
+                        String readString5 = parcel.readString();
+                        byte[] createByteArray = parcel.createByteArray();
+                        l6e.b(parcel);
+                        a0(readString5, createByteArray);
+                        break;
+                    case 7:
+                        int readInt3 = parcel.readInt();
+                        l6e.b(parcel);
+                        X(readInt3);
+                        break;
+                    case 8:
+                        int readInt4 = parcel.readInt();
+                        l6e.b(parcel);
+                        Z(readInt4);
+                        break;
+                    case 9:
+                        int readInt5 = parcel.readInt();
+                        l6e.b(parcel);
+                        W(readInt5);
+                        break;
+                    case 10:
+                        parcel.readString();
+                        long readLong = parcel.readLong();
+                        int readInt6 = parcel.readInt();
+                        l6e.b(parcel);
+                        f0(readInt6, readLong);
+                        break;
+                    case 11:
+                        parcel.readString();
+                        long readLong2 = parcel.readLong();
+                        l6e.b(parcel);
+                        e0(readLong2);
+                        break;
+                    case 12:
+                        l6e.b(parcel);
+                        Y((kvd) l6e.a(parcel, kvd.CREATOR));
+                        break;
+                    case 13:
+                        l6e.b(parcel);
+                        c0((wvd) l6e.a(parcel, wvd.CREATOR));
+                        break;
+                    case 14:
+                        int readInt7 = parcel.readInt();
+                        l6e.b(parcel);
+                        b0(readInt7);
+                        break;
+                    case 15:
+                        int readInt8 = parcel.readInt();
+                        l6e.b(parcel);
+                        h0(readInt8);
+                        break;
+                    default:
+                        return false;
+                }
+                return true;
         }
     }
 
-    public static Purchase j(String str, String str2) {
-        if (str != null && str2 != null) {
-            try {
-                return new Purchase(str, str2);
-            } catch (JSONException e) {
-                h("BillingHelper", "Got JSONException while parsing purchase data: ".concat(e.toString()));
-                return null;
-            }
-        }
-        g("BillingHelper", "Received a null purchase data.");
-        return null;
+    public abstract void d0(int i);
+
+    public abstract void e0(long j);
+
+    public abstract void f0(int i, long j);
+
+    public void g0() {
+        c5e.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
+    }
+
+    public abstract void i0(String str, String str2);
+
+    public void b0(int i) {
+    }
+
+    public void h0(int i) {
     }
 }

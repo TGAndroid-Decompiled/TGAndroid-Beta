@@ -10,53 +10,53 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class l5 extends FrameLayout {
-    public final yva a;
+    public final t3b a;
     public final TextView b;
-    public final mf0 c;
+    public final xf0 c;
     public final ImageView d;
-    public final ad0 e;
+    public final ld0 e;
     public int f;
 
     public l5(Activity activity, boolean z) {
         super(activity);
-        setMinimumWidth(bm.M(196.0f));
-        ad0 ad0Var = new ad0((cyb) null);
-        this.e = ad0Var;
-        ad0Var.s(bm.M(12.0f));
-        mf0 mf0Var = new mf0(activity);
-        this.c = mf0Var;
-        mf0Var.setRoundRadius(bm.M(18.0f));
-        addView(mf0Var, l3f.d(36, 36.0f, 51, 10.0f, 10.0f, 0.0f, 0.0f));
-        yva yvaVar = new yva(activity);
-        this.a = yvaVar;
-        yvaVar.setTextSize(15);
-        yvaVar.setTypeface(bm.o());
-        yvaVar.setEllipsizeByGradient(true);
-        yvaVar.setMaxLines(1);
-        yvaVar.setGravity(19);
+        setMinimumWidth(cm.M(196.0f));
+        ld0 ld0Var = new ld0((f6c) null);
+        this.e = ld0Var;
+        ld0Var.s(cm.M(12.0f));
+        xf0 xf0Var = new xf0(activity);
+        this.c = xf0Var;
+        xf0Var.setRoundRadius(cm.M(18.0f));
+        addView(xf0Var, zdf.d(36, 36.0f, 51, 10.0f, 10.0f, 0.0f, 0.0f));
+        t3b t3bVar = new t3b(activity);
+        this.a = t3bVar;
+        t3bVar.setTextSize(15);
+        t3bVar.setTypeface(cm.o());
+        t3bVar.setEllipsizeByGradient(true);
+        t3bVar.setMaxLines(1);
+        t3bVar.setGravity(19);
         if (z) {
-            addView(yvaVar, l3f.d(-2, -2.0f, 51, 61.0f, 7.0f, 8.0f, 0.0f));
-            izb.W(yvaVar, gyb.Wg, null);
-            yvaVar.l(ki6.M0(2131742940, null), false);
+            addView(t3bVar, zdf.d(-2, -2.0f, 51, 61.0f, 7.0f, 8.0f, 0.0f));
+            m7c.W(t3bVar, j6c.Wg, null);
+            t3bVar.l(on6.M0(2131742904, null), false);
             TextView textView = new TextView(activity);
             this.b = textView;
-            izb.X(textView, gyb.Xg, null);
-            ft8.x(textView, 1, 15.0f, 1, 1);
+            m7c.X(textView, j6c.Xg, null);
+            wz8.x(textView, 1, 15.0f, 1, 1);
             textView.setSingleLine(true);
-            textView.setMaxWidth(bm.M(320.0f));
+            textView.setMaxWidth(cm.M(320.0f));
             textView.setGravity(51);
             textView.setEllipsize(TextUtils.TruncateAt.END);
-            addView(textView, l3f.d(-2, -2.0f, 51, 61.0f, 27.0f, 8.0f, 0.0f));
+            addView(textView, zdf.d(-2, -2.0f, 51, 61.0f, 27.0f, 8.0f, 0.0f));
             return;
         }
-        addView(yvaVar, l3f.d(-1, -1.0f, 51, 61.0f, 0.0f, 52.0f, 0.0f));
-        izb.W(yvaVar, gyb.y8, null);
+        addView(t3bVar, zdf.d(-1, -1.0f, 51, 61.0f, 0.0f, 52.0f, 0.0f));
+        m7c.W(t3bVar, j6c.y8, null);
         ImageView imageView = new ImageView(activity);
         this.d = imageView;
         imageView.setImageResource(2131230862);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        izb.s(imageView, gyb.B9, null, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, l3f.d(40, -1.0f, 53, 0.0f, 0.0f, 6.0f, 0.0f));
+        m7c.s(imageView, j6c.B9, null, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, zdf.d(40, -1.0f, 53, 0.0f, 0.0f, 6.0f, 0.0f));
     }
 
     public int getAccountNumber() {
@@ -67,7 +67,7 @@ public final class l5 extends FrameLayout {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (this.b == null) {
-            izb.W(this.a, gyb.A9, null);
+            m7c.W(this.a, j6c.A9, null);
         }
     }
 
@@ -79,50 +79,50 @@ public final class l5 extends FrameLayout {
         ImageView imageView = this.d;
         if (imageView == null && ((textView = this.b) == null || getLayoutParams().width == -2)) {
             if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-                float M = bm.M(196.0f);
+                float M = cm.M(196.0f);
                 if (imageView != null) {
                     i3 = 50;
                 } else {
                     i3 = 0;
                 }
-                float M2 = bm.M(i3 + 69);
-                yva yvaVar = this.a;
-                float measureText = yvaVar.getTextPaint().measureText(yvaVar.getText().toString());
+                float M2 = cm.M(i3 + 69);
+                t3b t3bVar = this.a;
+                float measureText = t3bVar.getTextPaint().measureText(t3bVar.getText().toString());
                 if (textView != null) {
                     f = textView.getPaint().measureText(textView.getText().toString());
                 } else {
                     f = 0.0f;
                 }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.max(M, Math.max(measureText, f) + M2), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), 1073741824));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.max(M, Math.max(measureText, f) + M2), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cm.M(56.0f), 1073741824));
                 return;
             }
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), 1073741824));
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(56.0f), 1073741824));
             return;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(56.0f), 1073741824));
     }
 
     public void setObject(TLObject tLObject) {
         String str;
         boolean z = tLObject instanceof TLRPC.User;
-        mf0 mf0Var = this.c;
+        xf0 xf0Var = this.c;
         TextView textView = this.b;
-        ad0 ad0Var = this.e;
+        ld0 ld0Var = this.e;
         if (z) {
             TLRPC.User user = (TLRPC.User) tLObject;
-            ad0Var.q(user);
-            textView.setText(by2.m(0, user.first_name, user.last_name));
-            mf0Var.g(user, ad0Var);
+            ld0Var.q(user);
+            textView.setText(gz2.m(0, user.first_name, user.last_name));
+            xf0Var.g(user, ld0Var);
             return;
         }
         TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-        ad0Var.p(chat);
+        ld0Var.p(chat);
         if (chat == null) {
             str = "";
         } else {
             str = chat.title;
         }
         textView.setText(str);
-        mf0Var.g(chat, ad0Var);
+        xf0Var.g(chat, ld0Var);
     }
 }

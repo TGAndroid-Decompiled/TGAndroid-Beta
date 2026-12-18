@@ -1,100 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
+import android.view.TextureView;
 import android.view.View;
-public final class wo2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public float c;
-    public final fp2 d;
+import org.telegram.SQLite.SQLitePreparedStatement;
+public final class wo2 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final Object e;
 
-    public wo2(fp2 fp2Var, Context context) {
-        super(context);
-        this.d = fp2Var;
-        this.a = new Paint(1);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(bm.M(3.0f));
-    }
-
-    public final void a() {
-        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{0, this.d.l1}, (float[]) null, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(float f) {
-        float M = bm.M(6.0f);
-        float a = q4f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
-        this.c = a;
-        fp2 fp2Var = this.d;
-        fp2Var.z0(hp2.o(fp2Var.l1, (int) (a * 255.0f)), 1);
-        invalidate();
+    public wo2(Object obj, int i, int i2, int i3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        Path path3;
-        super.onDraw(canvas);
-        float height = getHeight() / 2.0f;
-        float M = bm.M(6.0f);
-        RectF rectF = bm.P;
-        float f = height - M;
-        float f2 = height + M;
-        rectF.set(M, f, getWidth() - M, f2);
-        canvas.save();
-        fp2 fp2Var = this.d;
-        path = fp2Var.k1;
-        path.rewind();
-        path2 = fp2Var.k1;
-        path2.addRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
-        path3 = fp2Var.k1;
-        canvas.clipPath(path3);
-        v38.G1(canvas, rectF, bm.M(6.0f));
-        canvas.restore();
-        rectF.set(M, f, getWidth() - M, f2);
-        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), this.a);
-        float M2 = bm.M(13.0f);
-        Paint paint = this.b;
-        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
-        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
-        canvas.drawCircle(max, height, M2, paint);
-        v38.H1(max, height, strokeWidth, hp2.o(fp2Var.l1, (int) (this.c * 255.0f)), canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked == 3) {
-                        getParent().requestDisallowInterceptTouchEvent(false);
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                yo2 yo2Var = (yo2) ((xo2) obj).b;
+                aqb aqbVar = yo2Var.n;
+                if (aqbVar != null) {
+                    if (aqbVar.k0 != i3 || aqbVar.l0 != i2 || aqbVar.Q != i) {
+                        aqbVar.k0 = i3;
+                        aqbVar.l0 = i2;
+                        aqbVar.Q = i;
+                        TextureView textureView = yo2Var.e;
+                        if (textureView != null) {
+                            textureView.requestLayout();
+                            return;
+                        }
+                        return;
                     }
+                    return;
                 }
-            } else {
-                b(motionEvent.getX());
-                getParent().requestDisallowInterceptTouchEvent(false);
-            }
-            return true;
+                return;
+            case 1:
+                sr7 sr7Var = (sr7) obj;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    try {
+                        sQLitePreparedStatement = sr7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        sQLitePreparedStatement.bindInteger(1, i3);
+                        sQLitePreparedStatement.bindInteger(2, i2);
+                        sQLitePreparedStatement.bindInteger(3, i);
+                        sQLitePreparedStatement.step();
+                    } catch (Exception e) {
+                        sr7Var.p(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    sQLitePreparedStatement.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            case 2:
+                ky9 ky9Var = (ky9) obj;
+                View J4 = ky9Var.J4(i3);
+                if (J4 instanceof j4c) {
+                    ky9Var.z3.a0(i2, i, (j4c) J4);
+                    return;
+                }
+                return;
+            default:
+                ((zx9) obj).b.F4(i3, i2, i);
+                return;
         }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        b(motionEvent.getX());
-        return true;
     }
 }

@@ -1,24 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class mz5 extends elc {
-    public final TextView c0;
-    public final TextView d0;
+import java.io.OutputStream;
+import java.util.Arrays;
+public final class mz5 extends OutputStream {
+    public byte[] a;
+    public int b;
 
-    public mz5(Context context) {
-        super(context, 6, 0, true);
-        LinearLayout i = ss9.i(context, 1);
-        TextView textView = new TextView(context);
-        this.c0 = textView;
-        zu2.s(textView, gyb.A6, null, 1, 16.0f);
-        i.addView(textView, l3f.r(-2, -2, 5));
-        TextView textView2 = new TextView(context);
-        this.d0 = textView2;
-        izb.X(textView2, gyb.t6, null);
-        textView2.setTextSize(1, 13.0f);
-        i.addView(textView2, l3f.t(-2, -2, 5, 0, 1, 0, 0));
-        addView(i, l3f.d(-2, -2.0f, (ki6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+    public mz5(int i) {
+        this.a = new byte[i];
+    }
+
+    public final void a(int i) {
+        byte[] bArr = this.a;
+        if (i - bArr.length > 0) {
+            int length = bArr.length << 1;
+            if (length - i < 0) {
+                length = i;
+            }
+            if (length - 2147483639 > 0) {
+                if (i >= 0) {
+                    if (i > 2147483639) {
+                        length = Integer.MAX_VALUE;
+                    } else {
+                        length = 2147483639;
+                    }
+                } else {
+                    throw new OutOfMemoryError();
+                }
+            }
+            this.a = Arrays.copyOf(bArr, length);
+        }
+    }
+
+    public final synchronized void b() {
+        this.b = 0;
+    }
+
+    public final void c(int i) {
+        a(this.b + 4);
+        byte[] bArr = this.a;
+        int i2 = this.b;
+        bArr[i2] = (byte) (i >>> 24);
+        bArr[i2 + 1] = (byte) (i >>> 16);
+        bArr[i2 + 2] = (byte) (i >>> 8);
+        bArr[i2 + 3] = (byte) i;
+        this.b = i2 + 4;
+    }
+
+    public final void d(long j) {
+        a(this.b + 8);
+        byte[] bArr = this.a;
+        int i = this.b;
+        bArr[i] = (byte) (j >>> 56);
+        bArr[i + 1] = (byte) (j >>> 48);
+        bArr[i + 2] = (byte) (j >>> 40);
+        bArr[i + 3] = (byte) (j >>> 32);
+        bArr[i + 4] = (byte) (j >>> 24);
+        bArr[i + 5] = (byte) (j >>> 16);
+        bArr[i + 6] = (byte) (j >>> 8);
+        bArr[i + 7] = (byte) j;
+        this.b = i + 8;
+    }
+
+    @Override
+    public final synchronized void write(byte[] bArr, int i, int i2) {
+        if (i >= 0) {
+            if (i <= bArr.length && i2 >= 0 && (i + i2) - bArr.length <= 0) {
+                a(this.b + i2);
+                System.arraycopy(bArr, i, this.a, this.b, i2);
+                this.b += i2;
+            }
+        }
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override
+    public final synchronized void write(int i) {
+        a(this.b + 1);
+        byte[] bArr = this.a;
+        int i2 = this.b;
+        bArr[i2] = (byte) i;
+        this.b = i2 + 1;
     }
 }

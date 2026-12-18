@@ -1,53 +1,12 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class i64 extends e {
-    public long a;
-    public TLRPC.Chat b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public e64 f;
-    public zp0 h;
-
+public final class i64 extends zw1 {
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 15));
-        this.simpleActionBar.setTitle(ki6.M0(2131743539, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        e64 e64Var = new e64(this, new la2(this, (byte) 27), new hx3(this, (byte) 7), null);
-        this.f = e64Var;
-        e64Var.y1();
-        this.f.setSectionsDrawBackground(true);
-        frameLayout.addView(this.f, l3f.e(-1, -1, 119));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override
-    public final gg9 getListViewForSimpleGlass() {
-        return this.f;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        this.b = getMessagesController().M0(Long.valueOf(-this.a));
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        ot1 ot1Var;
+        super.onTransitionAnimationEnd(z, z2);
+        if (z && (ot1Var = this.d0) != null) {
+            ot1Var.j2();
+            this.d0.postDelayed(new b24(this, (byte) 5), 100L);
+        }
     }
 }

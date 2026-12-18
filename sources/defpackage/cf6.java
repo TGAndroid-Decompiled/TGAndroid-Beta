@@ -1,18 +1,13 @@
 package defpackage;
 
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class cf6 extends qvb {
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-    }
+import android.app.Activity;
+import android.content.Intent;
+public interface cf6 {
+    void a(String str, ye6 ye6Var);
 
-    @Override
-    public final void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onPopulateAccessibilityEvent(accessibilityEvent);
-        accessibilityEvent.setContentDescription(getTextView().getText());
-        setContentDescription(getTextView().getText());
-    }
+    ye6 b(Class cls, String str);
+
+    Activity e();
+
+    void startActivityForResult(Intent intent, int i);
 }

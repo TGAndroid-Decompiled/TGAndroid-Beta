@@ -1,11 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-public final class llb extends l63 {
-    public final zlb G;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class llb extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final f6c b;
 
-    public llb(zlb zlbVar, Context context, olb olbVar) {
-        super(context, olbVar);
-        this.G = zlbVar;
+    public llb(int i, f6c f6cVar) {
+        this.a = i;
+        this.b = f6cVar;
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(j6c.u0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

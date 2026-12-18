@@ -1,37 +1,40 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public final class hcb {
-    public final int a;
-    public final long b;
-    public final Uri c;
-    public final bv5 d;
-    public final bv5 e;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class hcb implements View.OnClickListener {
+    public final byte a;
+    public final lcb b;
 
-    public hcb(int i, long j, Uri uri, li9 li9Var, li9 li9Var2) {
-        this.a = i;
-        this.b = j;
-        this.c = uri;
-        this.d = bv5.q(li9Var);
-        this.e = bv5.q(li9Var2);
+    public hcb(lcb lcbVar, byte b) {
+        this.a = b;
+        this.b = lcbVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
+        byte b = this.a;
+        lcb lcbVar = this.b;
+        switch (b) {
+            case 0:
+                CharSequence text = lcbVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (lcbVar.T.getVisibility() == 0 && (onClickListener = lcbVar.e0) != null) {
+                    onClickListener.onClick(view);
+                    return;
+                }
+                return;
         }
-        if (!(obj instanceof hcb)) {
-            return false;
-        }
-        hcb hcbVar = (hcb) obj;
-        if (this.a == hcbVar.a && this.b == hcbVar.b && Objects.equals(this.c, hcbVar.c) && Objects.equals(this.d, hcbVar.d) && Objects.equals(this.e, hcbVar.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

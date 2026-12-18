@@ -1,17 +1,20 @@
 package defpackage;
-public final class ede implements iz7 {
-    public static final ede a = new Object();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class ede {
+    public static final int a = 0;
 
     static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
+        ede.class.getClassLoader();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

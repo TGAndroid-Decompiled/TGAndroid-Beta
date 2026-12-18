@@ -1,48 +1,26 @@
 package defpackage;
+public abstract class gza extends bn9 implements bob {
+    public int j3;
+    public int k3;
+    public int l3;
+    public int m3;
+    public boolean n3;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import org.telegram.messenger.Utilities;
-public final class gza implements Runnable {
-    public final byte a;
-    public final iza b;
-    public final int c;
-
-    public gza(iza izaVar, int i, byte b) {
-        this.a = b;
-        this.b = izaVar;
-        this.c = i;
+    @Override
+    public final void b(int[] iArr) {
+        if (this.n3) {
+            iArr[0] = getPaddingTop() - cm.M(2.0f);
+            iArr[1] = getMeasuredHeight() - getPaddingBottom();
+            return;
+        }
+        iArr[0] = (getPaddingTop() - cm.M(2.0f)) - this.l3;
+        iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.m3;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        iza izaVar = this.b;
-        switch (b) {
-            case 0:
-                int i2 = izaVar.k;
-                hza[] hzaVarArr = izaVar.c;
-                if (hzaVarArr[i] == null) {
-                    hzaVarArr[i] = new hza(i2);
-                }
-                Bitmap bitmap = izaVar.e;
-                if (bitmap == null) {
-                    izaVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
-                    izaVar.f = new Canvas(izaVar.e);
-                } else {
-                    bitmap.eraseColor(0);
-                }
-                izaVar.a(izaVar.f);
-                Utilities.copyBitmaps(izaVar.e, (Bitmap) hzaVarArr[i].b);
-                bm.f3(new gza(izaVar, i, (byte) 1));
-                return;
-            default:
-                izaVar.d = i;
-                izaVar.g.setShader((BitmapShader) izaVar.c[i].c);
-                izaVar.j = false;
-                return;
-        }
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        this.j3 = i2;
+        this.k3 = i4;
+        super.setPadding(i, i2, i3, i4);
     }
 }

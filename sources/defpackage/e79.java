@@ -1,72 +1,100 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class e79 extends c4 {
-    public static final Parcelable.Creator<e79> CREATOR;
-    public final i79 a;
-    public final kqe b;
-    public final ArrayList c;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ProfileActivity;
+public final class e79 implements f6c {
+    public final ProfileActivity a;
 
-    static {
-        iyd.y(2, vzd.a, vzd.b);
-        CREATOR = new qkd((byte) 27);
+    public e79(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    public e79(String str, byte[] bArr, ArrayList arrayList) {
-        kqe kqeVar = kqe.c;
-        kqe o = kqe.o(bArr.length, bArr);
-        n7f.h(str);
-        try {
-            this.a = i79.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (h79 e) {
-            throw new IllegalArgumentException(e);
+    @Override
+    public final boolean a() {
+        f6c f6cVar = this.a.D0;
+        if (f6cVar != null) {
+            return f6cVar.a();
         }
+        return j6c.I.o();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof e79) {
-            e79 e79Var = (e79) obj;
-            ArrayList arrayList = e79Var.c;
-            if (this.a.equals(e79Var.a) && l6f.a(this.b, e79Var.b)) {
-                ArrayList arrayList2 = this.c;
-                if (arrayList2 == null) {
-                    if (arrayList == null) {
-                        return true;
-                    }
-                    return false;
-                } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-            return false;
+    @Override
+    public final ColorFilter b() {
+        f6c f6cVar = this.a.D0;
+        if (f6cVar != null) {
+            return f6cVar.b();
+        }
+        return j6c.p3;
+    }
+
+    @Override
+    public final Paint c(String str) {
+        ProfileActivity profileActivity = this.a;
+        Paint paint = profileActivity.Q5;
+        if (profileActivity.N5 > 0.0f && "paintDivider".equals(str)) {
+            paint.setColor(profileActivity.q2(j6c.X6));
+            return paint;
+        }
+        f6c f6cVar = profileActivity.D0;
+        if (f6cVar != null) {
+            return f6cVar.c(str);
+        }
+        return j6c.U0(str);
+    }
+
+    @Override
+    public final vpa d() {
+        return j6c.L0(this.a.D0);
+    }
+
+    @Override
+    public final boolean e() {
+        return hwa.C0;
+    }
+
+    @Override
+    public final int f(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final boolean g() {
+        f6c f6cVar = this.a.D0;
+        if (f6cVar != null && f6cVar.g()) {
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = w3e.b(this.b.p());
-        return o40.l(n4c.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
+    @Override
+    public final Drawable getDrawable(String str) {
+        f6c f6cVar = this.a.D0;
+        if (f6cVar != null) {
+            return f6cVar.getDrawable(str);
+        }
+        return null;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        this.a.getClass();
-        q9f.l(parcel, 2, "public-key");
-        q9f.c(parcel, 3, this.b.p());
-        q9f.p(parcel, 4, this.c);
-        q9f.s(parcel, r);
+    public final f6c h() {
+        return this.a.D0;
+    }
+
+    @Override
+    public final int i(int i) {
+        RectF rectF = ProfileActivity.v7;
+        return this.a.q2(i);
+    }
+
+    @Override
+    public final int k(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final void j(int i, int i2) {
     }
 }

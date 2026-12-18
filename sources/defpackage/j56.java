@@ -1,47 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class j56 extends FrameLayout {
-    Path a;
-    public final k56 b;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import java.util.ArrayList;
+public final class j56 {
+    public final ArrayList a;
+    public final int b;
+    public final d78 c;
+    public final y68 d;
+    public final CarText e;
 
-    public j56(k56 k56Var, Context context) {
-        super(context);
-        this.b = k56Var;
-        this.a = new Path();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        k56 k56Var = this.b;
-        if (k56Var.h != null) {
-            if (k56Var.f) {
-                if (view == k56Var.d) {
-                    f = k56Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
-                }
-            } else if (view == k56Var.c) {
-                f = 1.0f - k56Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
-        }
-        return super.drawChild(canvas, view, j);
+    public j56(ItemList itemList) {
+        this.b = itemList.getSelectedIndex();
+        this.c = itemList.getOnSelectedDelegate();
+        this.d = itemList.getOnItemVisibilityChangedDelegate();
+        this.e = itemList.getNoItemsMessage();
+        this.a = new ArrayList(itemList.getItems());
     }
 }

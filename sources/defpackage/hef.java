@@ -1,50 +1,44 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class hef {
-    public static int a(int i) {
-        int i2 = 0;
-        while (i > 0) {
-            i2++;
-            i >>>= 1;
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if (length <= Integer.MAX_VALUE) {
+                    return;
+                }
+                throw gff.a();
+            }
+            throw gff.b();
+        } catch (gff e) {
+            throw new IllegalArgumentException(e);
         }
-        return i2;
     }
 
-    public static u89 b(v68 v68Var, boolean z, boolean z2) {
-        if (z) {
-            c(3, v68Var, false);
-        }
-        v68Var.y((int) v68Var.r(), StandardCharsets.UTF_8);
-        long r = v68Var.r();
-        String[] strArr = new String[(int) r];
-        for (int i = 0; i < r; i++) {
-            strArr[i] = v68Var.y((int) v68Var.r(), StandardCharsets.UTF_8);
-        }
-        if (z2 && (v68Var.A() & 1) == 0) {
-            throw y68.a("framing bit expected to be set", null);
-        }
-        return new u89(strArr, (byte) 20);
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 
-    public static boolean c(int i, v68 v68Var, boolean z) {
-        if (v68Var.a() < 7) {
-            if (!z) {
-                throw y68.a("too short header: " + v68Var.a(), null);
-            }
-            return false;
-        } else if (v68Var.A() != i) {
-            if (!z) {
-                throw y68.a("expected header type " + Integer.toHexString(i), null);
-            }
-            return false;
-        } else if (v68Var.A() == 118 && v68Var.A() == 111 && v68Var.A() == 114 && v68Var.A() == 98 && v68Var.A() == 105 && v68Var.A() == 115) {
-            return true;
-        } else {
-            if (z) {
-                return false;
-            }
-            throw y68.a("expected characters 'vorbis'", null);
+    public static odf b(Object obj, Object obj2) {
+        odf odfVar = (odf) ((r3f) obj);
+        kdf kdfVar = (kdf) odfVar.d(5);
+        kdfVar.a(odfVar);
+        r3f r3fVar = (r3f) obj2;
+        if (kdfVar.a.getClass().isInstance(r3fVar)) {
+            kdfVar.a((odf) r3fVar);
+            return kdfVar.e();
         }
+        nn6.k("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

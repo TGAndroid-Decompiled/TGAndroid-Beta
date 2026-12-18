@@ -1,29 +1,17 @@
 package defpackage;
+public final class eve implements j58 {
+    public static final eve a = new Object();
 
-import java.util.concurrent.TimeUnit;
-public abstract class eve {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = cv3.d;
-        int i2 = ev3.a;
-        return j2;
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = cv3.d;
-        int i2 = ev3.a;
-        return j2;
-    }
-
-    public static final long c(int i, gv3 gv3Var) {
-        if (gv3Var.compareTo(gv3.SECONDS) <= 0) {
-            return b(TimeUnit.NANOSECONDS.convert(i, gv3Var.a));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return d(i, gv3Var);
-    }
-
-    public static final long d(long r5, defpackage.gv3 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eve.d(long, gv3):long");
+        throw new ClassCastException();
     }
 }

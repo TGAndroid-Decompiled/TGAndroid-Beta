@@ -1,35 +1,34 @@
 package defpackage;
 
-import androidx.appcompat.widget.Toolbar;
-public final class p7c implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.t;
+public final class p7c extends AnimatorListenerAdapter {
     public final byte a;
-    public final Toolbar b;
+    public final ThemeEditorView b;
 
-    public p7c(Toolbar toolbar, byte b) {
+    public p7c(ThemeEditorView themeEditorView, byte b) {
         this.a = b;
-        this.b = toolbar;
+        this.b = themeEditorView;
     }
 
     @Override
-    public final void run() {
-        r87 r87Var;
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        Toolbar toolbar = this.b;
+        ThemeEditorView themeEditorView = this.b;
         switch (b) {
             case 0:
-                r7c r7cVar = toolbar.f0;
-                if (r7cVar == null) {
-                    r87Var = null;
-                } else {
-                    r87Var = r7cVar.b;
-                }
-                if (r87Var != null) {
-                    r87Var.collapseActionView();
+                t tVar = themeEditorView.c;
+                if (tVar != null) {
+                    tVar.setBackground(null);
+                    themeEditorView.j.removeView(themeEditorView.c);
                     return;
                 }
                 return;
             default:
-                toolbar.m();
+                j6c.v1(themeEditorView.o, true, false, false);
+                themeEditorView.a();
                 return;
         }
     }

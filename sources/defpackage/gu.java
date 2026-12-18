@@ -1,68 +1,36 @@
 package defpackage;
 
+import android.text.TextUtils;
 import org.telegram.ui.o;
-import org.telegram.ui.web.HttpGetFileTask;
 public final class gu implements Runnable {
     public final byte a;
-    public final float b;
-    public final Object c;
+    public final o b;
+    public final String c;
 
-    public gu(Object obj, float f, byte b) {
+    public gu(o oVar, String str, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = oVar;
+        this.c = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        String str = this.c;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                ((o) obj).i0.N.c(true, f);
-                return;
-            case 1:
-                u21 u21Var = (u21) obj;
-                if (u21Var.a.getTranslationX() == f) {
-                    u21Var.E.b();
-                    return;
+                uu0 uu0Var = oVar.l0.f0;
+                if (TextUtils.isEmpty(str)) {
+                    str = "about:blank";
                 }
-                return;
-            case 2:
-                HttpGetFileTask.a((HttpGetFileTask) obj, f);
-                return;
-            case 3:
-                ax8 ax8Var = (ax8) obj;
-                int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                uuc uucVar = ax8Var.c;
-                int i2 = uucVar.x;
-                if (i > 0) {
-                    if (i2 < 2) {
-                        uucVar.c(i2 + 1, true);
-                    }
-                } else if (i2 > 0) {
-                    uucVar.c(i2 - 1, true);
-                }
-                ax8Var.b = false;
-                return;
-            case 4:
-                f0a f0aVar = ((uz9) obj).a;
-                if (f0aVar.t0 != f) {
-                    f0aVar.t0 = f;
-                    f0aVar.r();
-                    f0aVar.f.requestLayout();
-                    return;
-                }
+                uu0Var.setText(str);
+                uu0 uu0Var2 = oVar.l0.f0;
+                uu0Var2.setSelection(uu0Var2.getText().length());
+                cm.H3(oVar.l0.f0);
                 return;
             default:
-                r0a r0aVar = (r0a) obj;
-                r0aVar.i = f;
-                r94 r94Var = r0aVar.f;
-                if (r94Var != null) {
-                    r94Var.R(f);
-                    return;
-                }
+                l21.o(oVar.P, str, false, null);
                 return;
         }
     }

@@ -1,158 +1,30 @@
 package defpackage;
+public final class lh1 implements Runnable {
+    public final byte a;
+    public final ci1 b;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.LaunchActivity;
-public final class lh1 implements View.OnClickListener {
-    public final byte a = 1;
-    public final o61 b;
-    public final long c;
-    public final TLRPC.User d;
-    public final int e;
-    public final vy0 f;
-    public final boolean h;
-    public final cyb n;
-    public final Object r;
-    public final Object s;
-    public final Object w;
-
-    public lh1(o61 o61Var, ztb ztbVar, oj7 oj7Var, long j, TLRPC.User user, String[] strArr, int i, vy0 vy0Var, boolean z, cyb cybVar) {
-        this.b = o61Var;
-        this.r = ztbVar;
-        this.s = oj7Var;
-        this.c = j;
-        this.d = user;
-        this.w = strArr;
-        this.e = i;
-        this.f = vy0Var;
-        this.h = z;
-        this.n = cybVar;
+    public lh1(ci1 ci1Var, byte b) {
+        this.a = b;
+        this.b = ci1Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.w;
-        Object obj2 = this.s;
-        Object obj3 = this.r;
+        ci1 ci1Var = this.b;
         switch (b) {
             case 0:
-                long[] jArr = (long[]) obj3;
-                final TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj2;
-                final Context context = (Context) obj;
-                final o61 o61Var = this.b;
-                if (!o61Var.R) {
-                    o61Var.setLoading(true);
-                    final long j = jArr[0];
-                    TL_payments.connectStarRefBot connectstarrefbot = new TL_payments.connectStarRefBot();
-                    final int i = this.e;
-                    connectstarrefbot.bot = oj7.s1(i).o1(starrefprogram.bot_id);
-                    connectstarrefbot.peer = oj7.s1(i).j1(j);
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                    final vy0 vy0Var = this.f;
-                    final long j2 = this.c;
-                    final boolean z = this.h;
-                    final cyb cybVar = this.n;
-                    final TLRPC.User user = this.d;
-                    connectionsManager.sendRequest(connectstarrefbot, new RequestDelegate() {
-                        @Override
-                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                            bm.f3(new qh1(o61.this, tLObject, i, j, vy0Var, starrefprogram, j2, z, context, cybVar, user, tL_error));
-                        }
-                    });
-                    return;
-                }
+                ci1Var.L0 = Integer.MAX_VALUE;
+                ci1Var.q1();
+                ci1Var.M0 = null;
+                return;
+            case 1:
+                ci1Var.i1(false);
+                ci1Var.I.f();
                 return;
             default:
-                ztb ztbVar = (ztb) obj3;
-                wq8 wq8Var = ztbVar.f;
-                final oj7 oj7Var = (oj7) obj2;
-                String[] strArr = (String[]) obj;
-                final o61 o61Var2 = this.b;
-                if (!o61Var2.R) {
-                    EditTextBoldCursor textView = wq8Var.getTextView();
-                    if (textView.getText().toString().trim().length() <= 16) {
-                        o61Var2.setLoading(true);
-                        bm.w1(wq8Var);
-                        final TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank = new TLRPC.TL_messages_editChatParticipantRank();
-                        final long j3 = this.c;
-                        tL_messages_editChatParticipantRank.peer = oj7Var.j1(j3);
-                        final TLRPC.User user2 = this.d;
-                        tL_messages_editChatParticipantRank.participant = oj7.n1(user2);
-                        tL_messages_editChatParticipantRank.rank = strArr[0];
-                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(this.e);
-                        tc tcVar = new tc((byte) 0);
-                        final vy0 vy0Var2 = this.f;
-                        final boolean z2 = this.h;
-                        final cyb cybVar2 = this.n;
-                        connectionsManager2.sendRequestTyped(tL_messages_editChatParticipantRank, tcVar, new vmc() {
-                            @Override
-                            public final void a(Object obj4, Object obj5) {
-                                int i2;
-                                TLRPC.Updates updates = (TLRPC.Updates) obj4;
-                                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj5;
-                                vy0 vy0Var3 = vy0Var2;
-                                if (updates != null) {
-                                    long j4 = user2.id;
-                                    TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank2 = tL_messages_editChatParticipantRank;
-                                    String str = tL_messages_editChatParticipantRank2.rank;
-                                    oj7 oj7Var2 = oj7.this;
-                                    oj7Var2.E5(-j3, j4, str);
-                                    oj7Var2.Z3(updates, false);
-                                    vy0Var3.dismiss();
-                                    e S = LaunchActivity.S();
-                                    if (!TextUtils.isEmpty(tL_messages_editChatParticipantRank2.rank) && S != null) {
-                                        m41 b0 = m41.b0(S);
-                                        if (z2) {
-                                            i2 = 2131743844;
-                                        } else {
-                                            i2 = 2131743843;
-                                        }
-                                        e41 I = b0.I(2131623990, ki6.M0(i2, null), tL_messages_editChatParticipantRank2.rank);
-                                        i31 i31Var = I.e;
-                                        if (i31Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
-                                            ((FrameLayout.LayoutParams) i31Var.getLayoutParams()).width = -2;
-                                            ((FrameLayout.LayoutParams) i31Var.getLayoutParams()).gravity |= 1;
-                                        }
-                                        I.j();
-                                    }
-                                } else if (tL_error != null) {
-                                    ft8.v(vy0Var3.E, cybVar2, tL_error, false);
-                                    o61Var2.setLoading(false);
-                                }
-                            }
-                        });
-                        return;
-                    }
-                    float f = -ztbVar.y;
-                    ztbVar.y = f;
-                    bm.D3(f, textView, null);
-                    gy0.APP_ERROR.a();
-                    return;
-                }
+                ci1Var.h1();
                 return;
         }
-    }
-
-    public lh1(o61 o61Var, long[] jArr, int i, TL_payments.starRefProgram starrefprogram, vy0 vy0Var, long j, boolean z, Context context, cyb cybVar, TLRPC.User user) {
-        this.b = o61Var;
-        this.r = jArr;
-        this.e = i;
-        this.s = starrefprogram;
-        this.f = vy0Var;
-        this.c = j;
-        this.h = z;
-        this.w = context;
-        this.n = cybVar;
-        this.d = user;
     }
 }

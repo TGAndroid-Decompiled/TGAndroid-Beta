@@ -1,22 +1,30 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class dz2 extends o8 {
-    public final ez2 p;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class dz2 {
+    public int a;
+    public String b;
+    public String c;
+    public boolean d;
+    public final ArrayList e = new ArrayList(4);
+    public final ArrayList f = new ArrayList(4);
+    public final ArrayList g = new ArrayList(4);
+    public final ArrayList h = new ArrayList(4);
+    public String i;
+    public String j;
+    public boolean k;
+    public int l;
+    public TLRPC.User m;
 
-    public dz2(ez2 ez2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = ez2Var;
-    }
-
-    @Override
-    public final void dismiss() {
-        d(true);
-        iz2 iz2Var = this.p.a;
-        iz2Var.k = null;
-        iz2Var.K = false;
-        if (iz2Var.R) {
-            iz2Var.b();
+    public static String a(String str, String str2) {
+        if (!TextUtils.isEmpty(str)) {
+            return str.substring(0, 1);
         }
+        if (!TextUtils.isEmpty(str2)) {
+            return str2.substring(0, 1);
+        }
+        return "#";
     }
 }

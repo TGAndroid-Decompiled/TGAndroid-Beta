@@ -1,28 +1,43 @@
 package defpackage;
+public final class jwc {
+    public float a;
+    public float b;
+    public float c;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class jwc implements vmc {
-    public final byte a;
-    public final VoIPService b;
-
-    public jwc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public jwc(float f) {
+        d(f);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
-        switch (b) {
-            case 0:
-                voIPService.lambda$switchToSpeaker$88(bool, bool2);
-                return;
-            default:
-                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
-                return;
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float z = nk4.z(this.c, f2, f, f2);
+        if (this.a != z) {
+            this.a = z;
+            return true;
         }
+        return false;
+    }
+
+    public final boolean b(float f) {
+        if (this.c != f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(boolean z) {
+        if (z) {
+            float f = this.c;
+            this.a = f;
+            this.b = f;
+            return;
+        }
+        this.b = this.a;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

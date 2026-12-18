@@ -1,94 +1,54 @@
 package defpackage;
-
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.os.Bundle;
-public final class brf extends BroadcastReceiver {
-    public boolean a;
-    public final boolean b;
-    public final pj0 c;
-
-    public brf(pj0 pj0Var, boolean z) {
-        this.c = pj0Var;
-        this.b = z;
-    }
-
-    public final synchronized void a(Context context, IntentFilter intentFilter) {
-        int i;
-        if (!this.a) {
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (true != this.b) {
-                    i = 4;
-                } else {
-                    i = 2;
-                }
-                context.registerReceiver(this, intentFilter, i);
-            } else {
-                context.registerReceiver(this, intentFilter);
-            }
-            this.a = true;
+public abstract class brf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-    }
-
-    public final synchronized void b(Context context, IntentFilter intentFilter) {
-        brf brfVar;
-        int i;
-        try {
-            try {
-                if (this.a) {
-                    return;
-                }
-                if (Build.VERSION.SDK_INT >= 33) {
-                    if (true != this.b) {
-                        i = 4;
-                    } else {
-                        i = 2;
-                    }
-                    brfVar = this;
-                    context.registerReceiver(brfVar, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null, i);
-                } else {
-                    brfVar = this;
-                    context.registerReceiver(brfVar, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null);
-                }
-                brfVar.a = true;
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            throw th;
-        }
-    }
-
-    public final void c(Bundle bundle, qj0 qj0Var, int i, xze xzeVar, long j, boolean z) {
-        ide b;
-        try {
-            byte[] byteArray = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
-            pj0 pj0Var = this.c;
-            if (byteArray != null) {
-                ugc ugcVar = (ugc) pj0Var.d;
-                byte[] byteArray2 = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
-                int i2 = ide.a;
-                synchronized (ide.class) {
-                    int i3 = ide.a;
-                    dqe dqeVar = dqe.c;
-                    b = lfe.b();
-                    int i4 = ide.a;
-                }
-                ugcVar.D(zwe.n(byteArray2, b), j, z);
+        if (i >= 0) {
+            if (i2 < 0) {
+                nn6.k(le9.l(i2, "negative size: "));
                 return;
             }
-            ((ugc) pj0Var.d).D(uyd.b(23, i, qj0Var, null, xzeVar), j, z);
-        } catch (Throwable unused) {
-            swd.h("BillingBroadcastManager", "Failed parsing Api failure.");
+            a = drf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = drf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    @Override
-    public final void onReceive(android.content.Context r19, android.content.Intent r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.brf.onReceive(android.content.Context, android.content.Intent):void");
+    public static void b(int i, int i2) {
+        if (i >= 0 && i <= i2) {
+            return;
+        }
+        au3.e(d(i, i2, "index"));
+    }
+
+    public static void c(int i, int i2, int i3) {
+        String d;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                d = drf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                d = d(i2, i3, "end index");
+            }
+        } else {
+            d = d(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(d);
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return drf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return drf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        nn6.k(le9.l(i2, "negative size: "));
+        return null;
     }
 }

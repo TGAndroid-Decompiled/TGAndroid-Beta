@@ -1,39 +1,24 @@
 package defpackage;
 
-import org.telegram.ui.PrivacySettingsActivity;
-public final class nw8 implements Runnable {
-    public final byte a;
-    public final PrivacySettingsActivity b;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public abstract class nw8 {
+    public final ImageReceiver a = new ImageReceiver(null);
 
-    public nw8(PrivacySettingsActivity privacySettingsActivity, byte b) {
-        this.a = b;
-        this.b = privacySettingsActivity;
+    public void a(View view) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.o0(view);
+        imageReceiver.H();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 0:
-                privacySettingsActivity.a.f();
-                privacySettingsActivity.S = true;
-                return;
-            case 1:
-                privacySettingsActivity.c.dismiss();
-                return;
-            default:
-                privacySettingsActivity.getClass();
-                l31 l31Var = new l31(privacySettingsActivity.getParentActivity(), null);
-                l31Var.h(2131624009, new String[0]);
-                l31Var.b.setText(ki6.M0(2131742268, null));
-                e41.g(privacySettingsActivity, l31Var, 1500).j();
-                try {
-                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                privacySettingsActivity.F0();
-                return;
-        }
+    public void b() {
+        this.a.J();
+    }
+
+    public void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.h0(0.0f, 0.0f, i, i2);
+        imageReceiver.g(canvas);
     }
 }

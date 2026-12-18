@@ -1,15 +1,25 @@
 package defpackage;
-public final class jv5 extends uu5 {
-    public fz7 a;
-    public boolean b;
 
-    @Override
-    public final uu5 a(Object obj) {
-        c(1, obj);
-        return this;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+public final class jv5 implements kv5 {
+    public IBinder a;
+
+    public final void a(int i, Bundle bundle) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            cbf.a(obtain, bundle);
+            this.a.transact(3001, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 
-    public final void c(int r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jv5.c(int, java.lang.Object):void");
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

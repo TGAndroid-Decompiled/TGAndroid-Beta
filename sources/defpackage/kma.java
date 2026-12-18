@@ -1,59 +1,52 @@
 package defpackage;
-public final class kma extends mma {
-    public final byte f;
-    public final jma g;
-    public final nma h;
 
-    public kma(nma nmaVar, jma jmaVar, byte b) {
-        this.f = b;
-        this.h = nmaVar;
-        this.g = jmaVar;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+public final class kma implements Runnable {
+    public final TL_stories.StoryItem H;
+    public final yla I;
+    public final long J;
+    public final boolean K;
+    public final long L;
+    public final nma M;
+    public final yx8 a;
+    public final ArrayList b;
+    public final long c;
+    public final k5 d;
+    public final CharSequence e;
+    public final boolean f;
+    public final ArrayList h;
+    public final ug7 n;
+    public final ug7 r;
+    public final ug7 s;
+    public final boolean w;
+    public final int x;
+    public final int y;
+
+    public kma(yx8 yx8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, ug7 ug7Var, ug7 ug7Var2, ug7 ug7Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, yla ylaVar, long j2, boolean z3, long j3, nma nmaVar) {
+        this.a = yx8Var;
+        this.b = arrayList;
+        this.c = j;
+        this.d = k5Var;
+        this.e = charSequence;
+        this.f = z;
+        this.h = arrayList2;
+        this.n = ug7Var;
+        this.r = ug7Var2;
+        this.s = ug7Var3;
+        this.w = z2;
+        this.x = i;
+        this.y = i2;
+        this.H = storyItem;
+        this.I = ylaVar;
+        this.J = j2;
+        this.K = z3;
+        this.L = j3;
+        this.M = nmaVar;
     }
 
     @Override
-    public final void a() {
-        byte b = this.f;
-        nma nmaVar = this.h;
-        switch (b) {
-            case 0:
-                ema emaVar = nmaVar.h;
-                float f = emaVar.i;
-                float f2 = emaVar.j;
-                this.d = f;
-                this.e = f2;
-                return;
-            default:
-                ema emaVar2 = nmaVar.h;
-                float f3 = emaVar2.d;
-                float f4 = emaVar2.e;
-                this.d = f3;
-                this.e = f4;
-                return;
-        }
-    }
-
-    @Override
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        jma jmaVar = this.g;
-        nma nmaVar = this.h;
-        switch (b) {
-            case 0:
-                ema emaVar = nmaVar.h;
-                emaVar.i = f;
-                emaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                jmaVar.a();
-                return;
-            default:
-                ema emaVar2 = nmaVar.h;
-                emaVar2.d = f;
-                emaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                jmaVar.a();
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kma.run():void");
     }
 }

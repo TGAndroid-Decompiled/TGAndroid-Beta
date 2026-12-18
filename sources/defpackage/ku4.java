@@ -1,33 +1,20 @@
 package defpackage;
+public final class ku4 extends w03 {
+    public Object a;
+    public int b;
+    public final lu4 c;
+    public lu4 d;
+    public eu4 e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class ku4 implements Parcelable {
-    public static final Parcelable.Creator<ku4> CREATOR = new p41((byte) 19);
-    public ArrayList a;
-    public ArrayList b;
-    public ue0[] c;
-    public int d;
-    public String e;
-    public ArrayList f;
-    public ArrayList h;
-    public ArrayList n;
-
-    @Override
-    public final int describeContents() {
-        return 0;
+    public ku4(lu4 lu4Var, v03 v03Var) {
+        super(v03Var);
+        this.c = lu4Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStringList(this.a);
-        parcel.writeStringList(this.b);
-        parcel.writeTypedArray(this.c, i);
-        parcel.writeInt(this.d);
-        parcel.writeString(this.e);
-        parcel.writeStringList(this.f);
-        parcel.writeTypedList(this.h);
-        parcel.writeTypedList(this.n);
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.d(null, this);
     }
 }

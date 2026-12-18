@@ -1,12 +1,17 @@
 package defpackage;
-public final class b4f {
-    public final dve a;
-    public final gwe b;
-    public final b3f c;
+public final class b4f implements j58 {
+    public static final b4f a = new Object();
 
-    public b4f(dyd dydVar) {
-        this.a = (dve) dydVar.b;
-        this.b = (gwe) dydVar.c;
-        this.c = (b3f) dydVar.d;
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

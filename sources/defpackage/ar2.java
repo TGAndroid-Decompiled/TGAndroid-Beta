@@ -1,54 +1,49 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class ar2 implements TextWatcher {
-    public final byte a;
-    public final ir2 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class ar2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RectF d;
+    public final f6c e;
 
-    public ar2(ir2 ir2Var, byte b) {
-        this.a = b;
-        this.b = ir2Var;
+    public ar2(Context context, f6c f6cVar) {
+        super(context);
+        this.e = f6cVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.d = new RectF();
+        paint2.setColor(-1);
+        paint.setColor(j6c.u0(j6c.X5, f6cVar));
+        paint3.setColor(j6c.u0(j6c.fk, f6cVar));
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        ir2 ir2Var = this.b;
-        switch (b) {
-            case 0:
-                String obj = editable.toString();
-                boolean isEmpty = TextUtils.isEmpty(ir2Var.H1);
-                ir2Var.H1 = obj;
-                ir2Var.v1.h(0L, ir2Var.k1, 0L, 0L, null, false, obj, isEmpty);
-                return;
-            default:
-                ir2Var.I1 = editable.toString();
-                ir2Var.w1.h3.O(true);
-                return;
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = j6c.X5;
+        f6c f6cVar = this.e;
+        int u0 = j6c.u0(i, f6cVar);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        int u02 = j6c.u0(j6c.fk, f6cVar);
+        Paint paint2 = this.c;
+        paint2.setColor(u02);
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
+        rectF.inset(cm.M(1.33f), cm.M(1.33f));
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
+        rectF.inset(cm.O(4.67f), cm.O(9.066f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
     }
 }

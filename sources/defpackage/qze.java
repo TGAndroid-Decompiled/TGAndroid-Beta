@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class qze {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+public final class qze implements j58 {
+    public static final qze a = new Object();
+
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
     }
 
-    public static int b(Object obj) {
-        int hashCode;
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return a(hashCode);
+        throw new ClassCastException();
     }
 }

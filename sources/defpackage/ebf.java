@@ -1,17 +1,12 @@
 package defpackage;
-public final class ebf implements iz7 {
-    public static final ebf a = new Object();
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class ebf {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        throw new ClassCastException();
+        return null;
     }
 }

@@ -1,109 +1,101 @@
 package defpackage;
 
-import java.util.LinkedList;
-public final class g31 implements qv3 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.os.Build;
+import j$.util.Objects;
+import java.lang.Thread;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+public abstract class g31 {
+    public static boolean a = true;
+    public static final boolean b;
+    public static final String c;
+    public static final byte d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static String h;
+    public static final boolean i;
+    public static final boolean j;
+    public static Boolean k;
 
-    public g31(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT <= 29) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+        c = "13.4.7";
+        d = (byte) 4;
+        e = "014b35b6184100b085b0d0572f9b5103";
+        f = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
+        g = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
+        h = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
+        i = true;
+        j = true;
+        if (a.b != null) {
+            a.b.getSharedPreferences("systemConfig", 0);
+            a = true;
+            final Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+                @Override
+                public final void uncaughtException(Thread thread, Throwable th) {
+                    pj4.i(th, false);
+                    Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
+                    if (uncaughtExceptionHandler != null) {
+                        uncaughtExceptionHandler.uncaughtException(thread, th);
+                    }
+                }
+            });
+        }
     }
 
-    @Override
-    public final void a(pza pzaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ct0 ct0Var = (ct0) obj;
-                ((i31) obj2).setInOutOffset(0.0f);
-                if (!z) {
-                    ct0Var.run();
-                    return;
-                }
-                return;
-            case 1:
-                b32 b32Var = (b32) obj2;
-                es0 es0Var = (es0) obj;
-                if (b32Var.z2 == pzaVar) {
-                    b32Var.H1.F(1.0f);
-                    b32Var.I1.F(1.0f);
-                    b32Var.H1.v();
-                    b32Var.I1.v();
-                    b32Var.d.invalidate();
-                    es0Var.run();
-                    return;
-                }
-                return;
-            case 2:
-                v32 v32Var = (v32) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (pzaVar == v32Var.H) {
-                    v32Var.H = null;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    Runnable runnable2 = v32Var.F;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                    }
-                    float f3 = v32Var.h;
-                    if (f3 != -1.0f) {
-                        boolean z2 = v32Var.s;
-                        v32Var.s = true;
-                        v32Var.setOffsetY(f3);
-                        v32Var.h = -1.0f;
-                        v32Var.s = z2;
-                    }
-                    v32Var.n = -2.1474836E9f;
-                    return;
-                }
-                return;
-            case 3:
-                ((r15) obj2).b(0.0f);
-                ((ll4) obj).run();
-                return;
-            case 4:
-                w78 w78Var = (w78) obj2;
-                ao7 ao7Var = (ao7) obj;
-                LinkedList linkedList = w78Var.V;
-                w78Var.U = null;
-                ao7Var.A = null;
-                ao7Var.A();
-                if (!z) {
-                    ao7Var.f = 1.0f;
-                    ao7Var.A();
-                    if (!linkedList.isEmpty()) {
-                        ((Runnable) linkedList.poll()).run();
-                        w78Var.W.poll();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 5:
-                dha dhaVar = (dha) obj2;
-                pza pzaVar2 = (pza) obj;
-                if (!z) {
-                    dhaVar.A.remove(pzaVar2);
-                    pzaVar.d();
-                    return;
-                }
-                return;
-            default:
-                qy1 qy1Var = (qy1) obj2;
-                pza pzaVar3 = (pza) obj;
-                if (!z) {
-                    qy1Var.A.remove(pzaVar3);
-                    pzaVar.d();
-                    return;
-                }
-                qy1Var.getClass();
-                return;
+    public static boolean a() {
+        boolean z;
+        Boolean bool = k;
+        if (bool == null) {
+            if (a.b != null && "org.telegram.messenger.beta".equals(a.b.getPackageName())) {
+                z = true;
+            } else {
+                z = false;
+            }
+            bool = Boolean.valueOf(z);
+            k = bool;
         }
+        return bool.booleanValue();
+    }
+
+    public static boolean b() {
+        n49 n49Var;
+        if (!yj0.n) {
+            a.t();
+            a();
+            a.q();
+            if (yj0.h().j() && (n49Var = yj0.l) != null) {
+                ArrayList arrayList = n49Var.h;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    ArrayList arrayList2 = ((m49) obj).b.a;
+                    int size2 = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj2 = arrayList2.get(i3);
+                        i3++;
+                        k49 k49Var = (k49) obj2;
+                        for (String str : ep7.s1(ztc.w0).q4.K3.f) {
+                            if (Objects.equals(k49Var.c, str)) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 }

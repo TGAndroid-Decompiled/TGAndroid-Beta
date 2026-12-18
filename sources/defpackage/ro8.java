@@ -1,6 +1,6 @@
 package defpackage;
-public final class ro8 {
-    static {
-        bbf.a(new u50((byte) 6));
-    }
+public interface ro8 {
+    void c();
+
+    void i(String str);
 }

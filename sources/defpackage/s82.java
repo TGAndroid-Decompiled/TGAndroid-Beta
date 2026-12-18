@@ -1,150 +1,45 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Arrays;
-public final class s82 extends wq8 {
-    public final t82 G;
+import java.util.HashMap;
+public final class s82 {
+    public float a;
+    public int b;
+    public int c;
+    public int d;
+    public final Object e;
+    public final Object f;
+    public Object g;
+    public final Object h;
 
-    public s82(t82 t82Var, Context context, int i, o82 o82Var, cyb cybVar) {
-        super(context, i, o82Var, cybVar);
-        this.G = t82Var;
-        ((v82) t82Var.e).L.getChildCount();
+    public s82(Context context, br4 br4Var) {
+        this.b = -1;
+        this.c = -1;
+        this.d = -1;
+        this.h = new int[]{Integer.MAX_VALUE, 0};
+        this.e = context;
+        this.f = br4Var;
     }
 
-    @Override
-    public final boolean f() {
-        hh9 V;
-        v82 v82Var = (v82) this.G.e;
-        wyb wybVar = v82Var.L;
-        View H = wybVar.H(this);
-        if (H == null) {
-            V = null;
-        } else {
-            V = wybVar.V(H);
+    public static float b(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
         }
-        if (V != null) {
-            int b = V.b();
-            int i = v82Var.b0;
-            if (i == v82Var.V && b == (v82Var.F0 + i) - 1) {
-                return false;
-            }
-        }
-        return true;
+        return 1000.0f / f;
     }
 
-    @Override
-    public final boolean g(wq8 wq8Var) {
-        hh9 V;
-        int b;
-        v82 v82Var = (v82) this.G.e;
-        wyb wybVar = v82Var.L;
-        View H = wybVar.H(wq8Var);
-        if (H == null) {
-            V = null;
-        } else {
-            V = wybVar.V(H);
-        }
-        if (V != null && (b = V.b()) != -1) {
-            return v82Var.a0[b - v82Var.F0];
-        }
-        return false;
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s82.a():void");
     }
 
-    @Override
-    public final void h(a00 a00Var, ActionMode actionMode) {
-        v82 v82Var = (v82) this.G.e;
-        if (v82Var.J && a00Var.isFocused() && a00Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                gw1.D6(menu, ((gw1) v82Var.d.k1).h, false, true, true, true);
-            }
-        }
-    }
-
-    @Override
-    public final void i(wq8 wq8Var, boolean z) {
-        hh9 V;
-        int b;
-        v82 v82Var = (v82) this.G.e;
-        if (z && v82Var.o0 && !v82Var.n0) {
-            Arrays.fill(v82Var.a0, false);
-            for (int i = v82Var.F0; i < v82Var.F0 + v82Var.b0; i++) {
-                hh9 M = v82Var.L.M(i);
-                if (M != null) {
-                    View view = M.a;
-                    if (view instanceof wq8) {
-                        ((wq8) view).r.a(false, true);
-                    }
-                }
-            }
-        }
-        super.i(wq8Var, z);
-        wyb wybVar = v82Var.L;
-        View H = wybVar.H(wq8Var);
-        if (H == null) {
-            V = null;
-        } else {
-            V = wybVar.V(H);
-        }
-        if (V != null && (b = V.b()) != -1) {
-            v82Var.a0[b - v82Var.F0] = z;
-        }
-        v82Var.i0();
-    }
-
-    @Override
-    public final void j(boolean z) {
-        f73 f73Var = v82.E1;
-        ((v82) this.G.e).q0(this, z);
-    }
-
-    @Override
-    public final void k(wq8 wq8Var) {
-        f73 f73Var = v82.E1;
-        ((v82) this.G.e).r0(wq8Var);
-    }
-
-    @Override
-    public final void l(a00 a00Var) {
-        ((v82) this.G.e).d.A0(a00Var, true);
-    }
-
-    @Override
-    public final boolean m(ArrayList arrayList) {
-        v82 v82Var = (v82) this.G.e;
-        if (!arrayList.isEmpty()) {
-            v82Var.L.getClass();
-            int T = RecyclerView.T(this) - v82Var.F0;
-            if (T >= 0) {
-                a00 a00Var = this.d;
-                a00Var.getText().replace(a00Var.getSelectionStart(), a00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-                int i = T + 1;
-                while (!arrayList.isEmpty() && i < v82Var.V) {
-                    for (int length = v82Var.W.length - 1; length > i; length--) {
-                        CharSequence[] charSequenceArr = v82Var.W;
-                        charSequenceArr[length] = charSequenceArr[length - 1];
-                    }
-                    v82Var.W[i] = (CharSequence) arrayList.remove(0);
-                    v82Var.b0++;
-                    i++;
-                }
-                v82Var.C0();
-                v82Var.w0 = (v82Var.F0 + i) - 1;
-                v82Var.L.setItemAnimator(v82Var.M);
-                v82Var.K.f();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean p() {
-        return ((v82) this.G.e).o0;
+    public s82(y82 y82Var, ArrayList arrayList) {
+        this.h = y82Var;
+        this.e = new ArrayList();
+        this.g = new HashMap();
+        this.f = arrayList;
+        a();
     }
 }

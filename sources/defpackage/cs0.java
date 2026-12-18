@@ -1,475 +1,154 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.util.Pair;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.LaunchActivity;
-public final class cs0 {
-    public static final HashMap g = new HashMap();
-    public final Context a;
-    public final int b;
-    public final long c;
-    public boolean d;
-    public boolean e;
-    public final HashSet f;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class cs0 extends Drawable {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public ColorFilter f;
 
-    public cs0(Context context, int i, long j) {
-        HashSet hashSet = new HashSet();
-        this.f = hashSet;
-        this.a = context;
-        this.b = i;
-        this.c = j;
-        SharedPreferences sharedPreferences = context.getSharedPreferences("botlocation_" + i, 0);
-        this.d = sharedPreferences.getBoolean(j + "_requested", false);
-        boolean z = sharedPreferences.getBoolean(j + "_granted", false);
-        this.e = z;
-        if (z && !a()) {
-            this.e = false;
-            this.d = false;
-            j();
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                ((Runnable) it.next()).run();
-            }
+    public cs0(Context context) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new Paint();
+        this.e = 255;
+        Drawable e = y40.e(context, 2131232172);
+        this.a = e;
+        e.setColorFilter(new PorterDuffColorFilter(-13628751, PorterDuff.Mode.SRC_IN));
+        paint.setShader(new RadialGradient(400.0f, 213.0f, 500.0f, -4811527, -9674273, Shader.TileMode.CLAMP));
+        paint2.setColor(-1);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+    }
+
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        Drawable drawable = this.a;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+            drawable.setAlpha(Math.round(this.e * f4));
+            drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+            canvas.save();
+            canvas.translate(f, f2);
+            canvas.scale(f3 / intrinsicWidth, f3 / intrinsicHeight);
+            canvas.translate((-intrinsicWidth) / 2.0f, (-intrinsicHeight) / 2.0f);
+            drawable.draw(canvas);
+            canvas.restore();
         }
     }
 
-    public static void b() {
-        Context context = a.b;
-        if (context == null) {
-            return;
-        }
-        for (int i = 0; i < 4; i++) {
-            context.getSharedPreferences("botlocation_" + i, 0).edit().clear().apply();
-        }
-        g.clear();
+    public final void b(Canvas canvas, Rect rect, float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7 = rect.left;
+        float f8 = rect.top;
+        canvas.drawLine((f3 * f) + f7, (f4 * f2) + f8, (f5 * f) + f7, (f6 * f2) + f8, this.c);
     }
 
-    public static cs0 d(Context context, int i, long j) {
-        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
-        HashMap hashMap = g;
-        cs0 cs0Var = (cs0) hashMap.get(pair);
-        if (cs0Var == null) {
-            cs0 cs0Var2 = new cs0(context, i, j);
-            hashMap.put(pair, cs0Var2);
-            return cs0Var2;
-        }
-        return cs0Var;
-    }
-
-    public static JSONObject g(Location location) {
-        boolean z;
-        JSONObject jSONObject = new JSONObject();
-        if (location != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        try {
-            jSONObject.put("available", z);
-            if (location == null) {
-                return jSONObject;
-            }
-            jSONObject.put("latitude", location.getLatitude());
-            jSONObject.put("longitude", location.getLongitude());
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 26) {
-                jSONObject.put("horizontal_accuracy", location.getAccuracy());
+    @Override
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty() && this.e != 0) {
+            ColorFilter colorFilter = this.f;
+            if (colorFilter != null) {
+                Paint paint = this.d;
+                paint.setColorFilter(colorFilter);
+                i = canvas.saveLayer(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
+                canvas2 = canvas;
             } else {
-                jSONObject.put("horizontal_accuracy", (Object) null);
+                canvas2 = canvas;
+                i = -1;
             }
-            jSONObject.put("altitude", location.getAltitude());
-            if (i >= 26) {
-                jSONObject.put("vertical_accuracy", location.getVerticalAccuracyMeters());
-            } else {
-                jSONObject.put("vertical_accuracy", (Object) null);
+            float width = bounds.width() / 800.0f;
+            float height = bounds.height() / 427.0f;
+            int i2 = this.e;
+            Canvas canvas3 = canvas2;
+            Paint paint2 = this.b;
+            paint2.setAlpha(i2);
+            canvas3.save();
+            canvas3.translate(bounds.left, bounds.top);
+            canvas3.scale(width, height);
+            canvas3.drawRect(0.0f, 0.0f, 800.0f, 427.0f, paint2);
+            canvas3.restore();
+            int i3 = this.e;
+            Paint paint3 = this.c;
+            paint3.setAlpha(i3);
+            paint3.setStrokeWidth(Math.min(width, height) * 16.4f);
+            b(canvas3, bounds, width, height, 449.809f, 246.04f, 483.703f, 212.418f);
+            b(canvas3, bounds, width, height, 483.703f, 212.418f, 451.291f, 179.901f);
+            b(canvas3, bounds, width, height, 350.197f, 246.04f, 316.302f, 212.418f);
+            b(canvas3, bounds, width, height, 316.302f, 212.418f, 348.716f, 179.901f);
+            b(canvas3, bounds, width, height, 379.613f, 278.0f, 420.657f, 146.0f);
+            canvas3.save();
+            canvas3.translate(bounds.left, bounds.top);
+            canvas3.scale(width, height);
+            a(299.339f, 60.9305f, 56.0f, 0.1629f, canvas3);
+            a(500.651f, 60.9305f, 56.0f, 0.1629f, canvas3);
+            a(579.018f, 225.477f, 56.0f, 0.2239f, canvas3);
+            a(220.979f, 225.477f, 56.0f, 0.2239f, canvas3);
+            a(548.102f, 359.18f, 52.0f, 0.1816f, canvas3);
+            a(400.0f, 382.172f, 52.0f, 0.123f, canvas3);
+            a(251.891f, 359.18f, 52.0f, 0.1816f, canvas3);
+            a(698.424f, 175.361f, 42.0f, 0.12f, canvas3);
+            a(572.549f, 125.064f, 42.0f, 0.2409f, canvas3);
+            a(650.19f, 61.1149f, 42.0f, 0.0764f, canvas3);
+            a(399.994f, 18.0016f, 42.0f, 0.1231f, canvas3);
+            a(149.799f, 61.1149f, 42.0f, 0.0753f, canvas3);
+            a(227.44f, 125.064f, 42.0f, 0.2409f, canvas3);
+            a(101.565f, 175.361f, 42.0f, 0.12f, canvas3);
+            a(167.057f, 316.916f, 42.0f, 0.15f, canvas3);
+            a(114.502f, 408.888f, 42.0f, 0.075f, canvas3);
+            a(678.299f, 408.888f, 42.0f, 0.075f, canvas3);
+            a(655.947f, 316.916f, 42.0f, 0.15f, canvas3);
+            canvas3.restore();
+            if (i >= 0) {
+                canvas3.restoreToCount(i);
             }
-            jSONObject.put("course", location.getBearing());
-            if (i >= 26) {
-                jSONObject.put("course_accuracy", location.getBearingAccuracyDegrees());
-            } else {
-                jSONObject.put("course_accuracy", (Object) null);
-            }
-            jSONObject.put("speed", location.getSpeed());
-            if (i >= 26) {
-                jSONObject.put("speed_accuracy", location.getSpeedAccuracyMetersPerSecond());
-                return jSONObject;
-            }
-            jSONObject.put("speed_accuracy", (Object) null);
-            return jSONObject;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return jSONObject;
         }
     }
 
-    public final boolean a() {
-        Activity e = e();
-        if (e != null) {
-            if (e.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") == 0 || e.checkSelfPermission("android.permission.ACCESS_FINE_LOCATION") == 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    @Override
+    public final int getIntrinsicHeight() {
+        return cm.M(427.0f);
     }
 
-    public final boolean c() {
-        if (e() != null && e().getPackageManager().hasSystemFeature("android.hardware.location.gps")) {
-            return true;
-        }
-        return false;
+    @Override
+    public final int getIntrinsicWidth() {
+        return cm.M(800.0f);
     }
 
-    public final Activity e() {
-        Activity activity = LaunchActivity.I1;
-        if (activity == null) {
-            activity = bm.X(this.a);
-        }
-        if (activity == null) {
-            return bm.X(a.b);
-        }
-        return activity;
+    @Override
+    public final int getOpacity() {
+        return -3;
     }
 
-    public final boolean f() {
-        if (a() && this.e) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void h(final hv0 hv0Var) {
-        Activity e;
-        Activity e2 = e();
-        if (e2 == null) {
-            return;
-        }
-        if (!c()) {
-            Boolean bool = Boolean.FALSE;
-            hv0Var.a(bool, bool);
-        } else if (a() && (this.d || this.e)) {
-            hv0Var.a(Boolean.FALSE, Boolean.TRUE);
-        } else {
-            final boolean[] zArr = new boolean[1];
-            int i = this.b;
-            TLRPC.User X1 = oj7.s1(i).X1(Long.valueOf(this.c));
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, e2);
-            SpannableStringBuilder V2 = bm.V2(ki6.a0(null, null, 2131753035, wlc.r(X1), wlc.r(X1)));
-            de deVar = alertDialog$Builder.a;
-            deVar.U = V2;
-            bs0 bs0Var = new bs0(this.a, ilc.h(i).f(), X1);
-            int i2 = gyb.F5;
-            int v0 = gyb.v0(null, i2, false);
-            deVar.c0 = bs0Var;
-            deVar.d0 = v0;
-            deVar.e0 = -1;
-            alertDialog$Builder.m(i2, null);
-            if (!a() && (e = e()) != null && (!e.shouldShowRequestPermissionRationale("android.permission.ACCESS_COARSE_LOCATION") || !e.shouldShowRequestPermissionRationale("android.permission.ACCESS_FINE_LOCATION"))) {
-                alertDialog$Builder.j(ki6.M0(2131753031, null), new cf(e2, zArr, hv0Var, (byte) 5));
-            } else {
-                alertDialog$Builder.j(ki6.M0(2131753037, null), new vd(this) {
-                    public final cs0 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void o(de deVar2, int i3) {
-                        byte b = r4;
-                        hv0 hv0Var2 = hv0Var;
-                        boolean[] zArr2 = zArr;
-                        cs0 cs0Var = this.b;
-                        cs0Var.getClass();
-                        switch (b) {
-                            case 0:
-                                zArr2[0] = true;
-                                if (!cs0Var.a()) {
-                                    b7f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, hv0Var2, (byte) 5));
-                                    return;
-                                }
-                                cs0Var.d = true;
-                                cs0Var.e = true;
-                                cs0Var.j();
-                                Iterator it = cs0Var.f.iterator();
-                                while (it.hasNext()) {
-                                    ((Runnable) it.next()).run();
-                                }
-                                Boolean bool2 = Boolean.TRUE;
-                                hv0Var2.a(bool2, bool2);
-                                return;
-                            default:
-                                if (!zArr2[0]) {
-                                    zArr2[0] = true;
-                                    cs0Var.d = true;
-                                    cs0Var.e = false;
-                                    cs0Var.j();
-                                    Iterator it2 = cs0Var.f.iterator();
-                                    while (it2.hasNext()) {
-                                        ((Runnable) it2.next()).run();
-                                    }
-                                    hv0Var2.a(Boolean.TRUE, Boolean.FALSE);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            }
-            alertDialog$Builder.g(ki6.M0(2131753036, null), new vd(this) {
-                public final cs0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void o(de deVar2, int i3) {
-                    byte b = r4;
-                    hv0 hv0Var2 = hv0Var;
-                    boolean[] zArr2 = zArr;
-                    cs0 cs0Var = this.b;
-                    cs0Var.getClass();
-                    switch (b) {
-                        case 0:
-                            zArr2[0] = true;
-                            if (!cs0Var.a()) {
-                                b7f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, hv0Var2, (byte) 5));
-                                return;
-                            }
-                            cs0Var.d = true;
-                            cs0Var.e = true;
-                            cs0Var.j();
-                            Iterator it = cs0Var.f.iterator();
-                            while (it.hasNext()) {
-                                ((Runnable) it.next()).run();
-                            }
-                            Boolean bool2 = Boolean.TRUE;
-                            hv0Var2.a(bool2, bool2);
-                            return;
-                        default:
-                            if (!zArr2[0]) {
-                                zArr2[0] = true;
-                                cs0Var.d = true;
-                                cs0Var.e = false;
-                                cs0Var.j();
-                                Iterator it2 = cs0Var.f.iterator();
-                                while (it2.hasNext()) {
-                                    ((Runnable) it2.next()).run();
-                                }
-                                hv0Var2.a(Boolean.TRUE, Boolean.FALSE);
-                                return;
-                            }
-                            return;
-                    }
-                }
-            });
-            alertDialog$Builder.i(new xf(this, zArr, hv0Var, (byte) 3));
-            alertDialog$Builder.o();
+    @Override
+    public final void setAlpha(int i) {
+        int max = Math.max(0, Math.min(255, i));
+        if (this.e != max) {
+            this.e = max;
+            invalidateSelf();
         }
     }
 
-    public final void i(cnc cncVar) {
-        JSONObject jSONObject = new JSONObject();
-        if (this.e && a() && c()) {
-            LocationManager locationManager = (LocationManager) a.b.getSystemService("location");
-            List<String> providers = locationManager.getProviders(true);
-            Location location = null;
-            for (int size = providers.size() - 1; size >= 0; size--) {
-                location = locationManager.getLastKnownLocation(providers.get(size));
-                if (location != null) {
-                    break;
-                }
-            }
-            if (location == null) {
-                if (!locationManager.isProviderEnabled("gps")) {
-                    Context context = LaunchActivity.I1;
-                    if (context == null) {
-                        context = a.b;
-                    }
-                    if (context != null) {
-                        try {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                            int i = gyb.F5;
-                            alertDialog$Builder.l(2131624123, 72, gyb.v0(null, i, false), null);
-                            alertDialog$Builder.m(i, null);
-                            alertDialog$Builder.a.U = ki6.M0(2131749268, null);
-                            alertDialog$Builder.j(ki6.M0(2131751119, null), new kh(context, (byte) 2));
-                            alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-                            alertDialog$Builder.o();
-                        } catch (Exception e) {
-                            cg4.g(e, true);
-                        }
-                    }
-                    cncVar.a(g(null));
-                    return;
-                }
-                try {
-                    as0 as0Var = new as0(this, locationManager, r0, cncVar);
-                    LocationListener[] locationListenerArr = {as0Var};
-                    locationManager.requestLocationUpdates("gps", 1L, 0.0f, as0Var);
-                    return;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    cncVar.a(g(null));
-                    return;
-                }
-            }
-            cncVar.a(g(location));
-            return;
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        if (this.f != colorFilter) {
+            this.f = colorFilter;
+            invalidateSelf();
         }
-        try {
-            jSONObject.put("available", false);
-        } catch (Exception e3) {
-            cg4.g(e3, true);
-        }
-        cncVar.a(jSONObject);
-    }
-
-    public final void j() {
-        SharedPreferences.Editor edit = this.a.getSharedPreferences("botlocation_" + this.b, 0).edit();
-        StringBuilder sb = new StringBuilder();
-        long j = this.c;
-        edit.putBoolean(g37.p(sb, j, "_granted"), this.e);
-        edit.putBoolean(j + "_requested", this.d);
-        edit.apply();
-    }
-
-    public final void k(boolean z, final hl8 hl8Var) {
-        this.d = true;
-        if (z && !a()) {
-            Activity e = e();
-            if (e == null) {
-                return;
-            }
-            int i = this.b;
-            TLRPC.User X1 = oj7.s1(i).X1(Long.valueOf(this.c));
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, e());
-            SpannableStringBuilder V2 = bm.V2(ki6.a0(null, null, 2131753035, wlc.r(X1), wlc.r(X1)));
-            de deVar = alertDialog$Builder.a;
-            deVar.U = V2;
-            bs0 bs0Var = new bs0(this.a, ilc.h(i).f(), X1);
-            int i2 = gyb.F5;
-            int v0 = gyb.v0(null, i2, false);
-            deVar.c0 = bs0Var;
-            deVar.d0 = v0;
-            deVar.e0 = -1;
-            alertDialog$Builder.m(i2, null);
-            Activity e2 = e();
-            if (e2 == null || (e2.shouldShowRequestPermissionRationale("android.permission.ACCESS_COARSE_LOCATION") && e2.shouldShowRequestPermissionRationale("android.permission.ACCESS_FINE_LOCATION"))) {
-                alertDialog$Builder.j(ki6.M0(2131753037, null), new vd(this) {
-                    public final cs0 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void o(de deVar2, int i3) {
-                        byte b = r3;
-                        hl8 hl8Var2 = hl8Var;
-                        cs0 cs0Var = this.b;
-                        switch (b) {
-                            case 0:
-                                if (!cs0Var.a()) {
-                                    b7f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, hl8Var2, (byte) 6));
-                                    return;
-                                }
-                                cs0Var.d = true;
-                                cs0Var.e = true;
-                                cs0Var.j();
-                                Iterator it = cs0Var.f.iterator();
-                                while (it.hasNext()) {
-                                    ((Runnable) it.next()).run();
-                                }
-                                return;
-                            default:
-                                cs0Var.d = true;
-                                cs0Var.e = false;
-                                cs0Var.j();
-                                Iterator it2 = cs0Var.f.iterator();
-                                while (it2.hasNext()) {
-                                    ((Runnable) it2.next()).run();
-                                }
-                                if (hl8Var2 != null) {
-                                    hl8Var2.run();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            } else {
-                alertDialog$Builder.j(ki6.M0(2131753031, null), new jf(e, (byte) 1));
-            }
-            alertDialog$Builder.g(ki6.M0(2131753036, null), new vd(this) {
-                public final cs0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void o(de deVar2, int i3) {
-                    byte b = r3;
-                    hl8 hl8Var2 = hl8Var;
-                    cs0 cs0Var = this.b;
-                    switch (b) {
-                        case 0:
-                            if (!cs0Var.a()) {
-                                b7f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, hl8Var2, (byte) 6));
-                                return;
-                            }
-                            cs0Var.d = true;
-                            cs0Var.e = true;
-                            cs0Var.j();
-                            Iterator it = cs0Var.f.iterator();
-                            while (it.hasNext()) {
-                                ((Runnable) it.next()).run();
-                            }
-                            return;
-                        default:
-                            cs0Var.d = true;
-                            cs0Var.e = false;
-                            cs0Var.j();
-                            Iterator it2 = cs0Var.f.iterator();
-                            while (it2.hasNext()) {
-                                ((Runnable) it2.next()).run();
-                            }
-                            if (hl8Var2 != null) {
-                                hl8Var2.run();
-                                return;
-                            }
-                            return;
-                    }
-                }
-            });
-            alertDialog$Builder.o();
-        } else {
-            this.e = z;
-            Iterator it = this.f.iterator();
-            while (it.hasNext()) {
-                ((Runnable) it.next()).run();
-            }
-            if (hl8Var != null) {
-                hl8Var.run();
-            }
-        }
-        j();
     }
 }

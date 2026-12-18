@@ -1,19 +1,30 @@
 package defpackage;
+public final class dp6 implements Runnable {
+    public final byte a;
+    public final jp6 b;
+    public final Integer c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class dp6 extends c4 {
-    public static final Parcelable.Creator<dp6> CREATOR = new lxe((byte) 10);
-    public String a;
-    public ep6 b;
-    public a2c c;
+    public dp6(jp6 jp6Var, Integer num, byte b) {
+        this.a = b;
+        this.b = jp6Var;
+        this.c = num;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 2, this.a);
-        q9f.k(parcel, 3, this.b, i);
-        q9f.k(parcel, 5, this.c, i);
-        q9f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        Integer num = this.c;
+        jp6 jp6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!jp6Var.b.isEmpty()) {
+                    cm.f3(new dp6(jp6Var, num, (byte) 1));
+                    return;
+                }
+                return;
+            default:
+                jp6Var.getNotificationCenter().k(79, num);
+                return;
+        }
     }
 }

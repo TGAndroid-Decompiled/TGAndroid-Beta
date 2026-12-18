@@ -1,46 +1,24 @@
 package defpackage;
+public final class t58 implements Runnable {
+    public final byte a;
+    public final v58 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class t58 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public float U;
-    public float V;
-    public final e61 W;
-    public boolean a0;
-
-    public t58(u58 u58Var, Context context) {
-        super(context, u58Var.h1);
-        this.W = new e61(this);
-        this.a0 = true;
+    public t58(v58 v58Var, byte b) {
+        this.a = b;
+        this.b = v58Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float a = this.W.a(0.05f);
-        int i = (a > 1.0f ? 1 : (a == 1.0f ? 0 : -1));
-        if (i < 0) {
-            canvas.save();
-            canvas.scale(a, a, this.U, this.V);
+    public final void run() {
+        byte b = this.a;
+        v58 v58Var = this.b;
+        switch (b) {
+            case 0:
+                v58Var.j0();
+                return;
+            default:
+                v58Var.i0();
+                return;
         }
-        super.dispatchDraw(canvas);
-        if (i < 0) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        e61 e61Var = this.W;
-        if (action == 0) {
-            this.U = motionEvent.getX();
-            this.V = motionEvent.getY();
-            e61Var.c(this.a0);
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            e61Var.c(false);
-        }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

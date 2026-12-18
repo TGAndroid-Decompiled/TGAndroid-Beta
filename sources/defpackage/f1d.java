@@ -1,57 +1,7 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class f1d extends FrameLayout implements zxb {
-    public final cyb a;
-    public final ImageView b;
-    public final TextView c;
-    public final TextView d;
-
-    public f1d(Context context, cyb cybVar) {
-        super(context);
-        this.a = cybVar;
-        setPadding(bm.M(36.0f), bm.M(8.0f), bm.M(36.0f), bm.M(8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, l3f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, l3f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        zu2.r(textView, 1, 14.0f);
-        TextView m = ft8.m(linearLayout, textView, l3f.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.d = m;
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, l3f.t(-1, -2, 55, 0, 0, 0, 2));
-        updateColors();
-    }
-
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.b.setImageResource(i);
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.A6));
-        hashSet.add(Integer.valueOf(gyb.t6));
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = gyb.A6;
-        cyb cybVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(gyb.u0(i, cybVar), PorterDuff.Mode.SRC_IN));
-        this.c.setTextColor(gyb.u0(i, cybVar));
-        this.d.setTextColor(gyb.u0(gyb.t6, cybVar));
-    }
+import android.graphics.Bitmap;
+public final class f1d {
+    public Bitmap a;
+    public float b;
 }

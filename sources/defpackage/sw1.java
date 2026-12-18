@@ -1,68 +1,29 @@
 package defpackage;
 
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
-public abstract class sw1 extends LinearLayout {
-    public ImageView a;
-    public TextView b;
-    public Space c;
-    public boolean d;
+import android.animation.ValueAnimator;
+public final class sw1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final rt7 b;
 
-    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = imageView;
-            addView(imageView, layoutParams);
-        }
+    public sw1(rt7 rt7Var, byte b) {
+        this.a = b;
+        this.b = rt7Var;
     }
 
-    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
-        if (this.c == null) {
-            this.c = space;
-            addView(space, layoutParams);
-        }
-    }
-
-    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
-        if (this.b == null) {
-            this.b = textView;
-            addView(textView, layoutParams);
-        }
-    }
-
-    public abstract void d();
-
-    public ImageView getImageView() {
-        return this.a;
-    }
-
-    public TextView getTextView() {
-        return this.b;
-    }
-
-    public void setEditButton(boolean z) {
-        this.d = z;
-    }
-
-    public void setOnlyIconMode(boolean z) {
-        int i;
-        TextView textView = this.b;
-        int i2 = 0;
-        if (textView != null) {
-            if (z) {
-                i = 8;
-            } else {
-                i = 0;
-            }
-            textView.setVisibility(i);
-        }
-        Space space = this.c;
-        if (space != null) {
-            if (z) {
-                i2 = 8;
-            }
-            space.setVisibility(i2);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        rt7 rt7Var = this.b;
+        switch (b) {
+            case 0:
+                rt7Var.u(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                rt7Var.u(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                rt7Var.u(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
         }
     }
 }

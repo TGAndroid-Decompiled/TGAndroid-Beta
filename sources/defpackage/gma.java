@@ -1,14 +1,29 @@
 package defpackage;
-public final class gma {
-    public double a;
-    public double b;
 
-    public gma(double d, double d2) {
-        this.a = d;
-        this.b = d2;
+import org.telegram.tgnet.TLRPC;
+public final class gma implements Runnable {
+    public final byte a;
+    public final noa b;
+    public final TLRPC.Updates c;
+
+    public gma(noa noaVar, TLRPC.Updates updates, byte b) {
+        this.a = b;
+        this.b = noaVar;
+        this.c = updates;
     }
 
-    public final double a(double d, double d2) {
-        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Updates updates = this.c;
+        noa noaVar = this.b;
+        switch (b) {
+            case 0:
+                noaVar.getMessagesController().Z3(updates, false);
+                return;
+            default:
+                noaVar.getMessagesController().Z3(updates, false);
+                return;
+        }
     }
 }

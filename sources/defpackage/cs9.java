@@ -1,26 +1,26 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class cs9 extends jic {
-    public static final int b = 0;
+import java.io.Serializable;
+import org.telegram.tgnet.tl.TL_stars;
+public final class cs9 implements zab, wvc {
+    public final it9 a;
 
-    static {
-        jic.h(new jic());
+    public cs9(it9 it9Var) {
+        this.a = it9Var;
     }
 
     @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        ((ds9) view).g((wl0) kicVar.H, (bs9) kicVar.I);
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        this.a.r0(tL_starGiftUnique, j, z);
     }
 
     @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new ds9(i, cybVar, context);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.v0((zqc) obj);
     }
 }

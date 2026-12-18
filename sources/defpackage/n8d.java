@@ -1,82 +1,103 @@
 package defpackage;
+public final class n8d implements Runnable {
+    public final byte a;
+    public final s8d b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class n8d extends FrameLayout implements zxb {
-    public final ImageView a;
-    public final TextView b;
-    public final ny0 c;
-    public qm d;
-    public String e;
-    public boolean f;
-    public ShapeDrawable h;
-
-    public n8d(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        addView(imageView, l3f.d(32, 32.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        izb.X(textView, gyb.A6, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setMaxLines(1);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        addView(textView, l3f.d(-1, -2.0f, 55, 68.0f, 7.0f, 54.0f, 0.0f));
-        ny0 ny0Var = new ny0((byte) 12, context, this);
-        this.c = ny0Var;
-        izb.X(ny0Var, gyb.s6, null);
-        ny0Var.setTextSize(1, 13.0f);
-        ny0Var.setMaxLines(1);
-        ny0Var.setEllipsize(truncateAt);
-        ny0Var.setPivotX(0.0f);
-        addView(ny0Var, l3f.d(-1, -2.0f, 55, 68.0f, 30.0f, 54.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(2131231250);
-        izb.s(imageView2, gyb.u6, null, PorterDuff.Mode.SRC_IN);
-        addView(imageView2, l3f.d(32, 32.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+    public n8d(s8d s8dVar, byte b) {
+        this.a = b;
+        this.b = s8dVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            canvas.drawRect(bm.M(64.0f), getHeight() - 1, getWidth(), getHeight(), gyb.h0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.h;
-            if (shapeDrawable != null) {
-                gyb.A1(gyb.p1(0.1f, gyb.v0(null, gyb.A6, false)), shapeDrawable);
-                ImageView imageView = this.a;
-                if (imageView != null) {
-                    imageView.invalidate();
+    public final void run() {
+        boolean z;
+        String str;
+        byte b = this.a;
+        boolean z2 = true;
+        s8d s8dVar = this.b;
+        switch (b) {
+            case 0:
+                if (s8dVar.c == 3) {
+                    if (!s8dVar.b.c()) {
+                        s8dVar.j("draft gone", true);
+                        return;
+                    } else {
+                        cm.g3(this, 300L);
+                        return;
+                    }
                 }
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
+                return;
+            case 1:
+                float[] fArr = s8dVar.c0;
+                if (s8dVar.c == 4) {
+                    if (s8dVar.b.b(fArr)) {
+                        float f = fArr[0];
+                        float f2 = fArr[1];
+                        if (fArr[2] > 0.5f) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (Math.abs(f - s8dVar.W) > 5.0E-4f || Math.abs(f2 - s8dVar.X) > 5.0E-4f || z != s8dVar.a0) {
+                            if (z && !s8dVar.a0) {
+                                s8dVar.Y = s8dVar.W;
+                                s8dVar.Z = s8dVar.X;
+                            }
+                            if (z != s8dVar.a0) {
+                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
+                                if (z) {
+                                    str = "drag";
+                                } else {
+                                    str = "release";
+                                }
+                                sb.append(str);
+                                sb.append(" l=");
+                                sb.append(f);
+                                sb.append(" r=");
+                                sb.append(f2);
+                                sb.append(" total=");
+                                sb.append(s8dVar.V);
+                                sb.append(" frozen=");
+                                if (s8dVar.m0 == null) {
+                                    z2 = false;
+                                }
+                                sb.append(z2);
+                                pj4.b(sb.toString());
+                            }
+                            s8dVar.W = f;
+                            s8dVar.X = f2;
+                            s8dVar.a0 = z;
+                            s8dVar.r();
+                            if (!z) {
+                                int i = 0;
+                                for (boolean z3 : s8dVar.d(s8dVar.a(), s8dVar.W, s8dVar.X)) {
+                                    if (z3) {
+                                        i++;
+                                    }
+                                }
+                                StringBuilder m = le9.m(i, "VoiceLive: field: trim applied, ", " of ");
+                                m.append(s8dVar.a().size());
+                                m.append(" words cut, text ");
+                                m.append(s8dVar.n.length());
+                                m.append(" chars");
+                                pj4.b(m.toString());
+                            }
+                        }
+                    }
+                    cm.g3(this, 50L);
+                    return;
+                }
+                return;
+            default:
+                if (s8dVar.c != 0) {
+                    s8dVar.v();
+                    if (s8dVar.c != 0) {
+                        cm.g3(this, 250L);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

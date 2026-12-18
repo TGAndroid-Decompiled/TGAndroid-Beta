@@ -1,7 +1,7 @@
 package org.telegram.ui;
-public final class b extends so {
+public final class b extends to {
     @Override
-    public final void c(Object obj, float f) {
+    public final void b(Object obj, float f) {
         ((ArticleViewer$WindowView) obj).setInnerTranslationX(f);
     }
 

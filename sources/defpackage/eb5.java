@@ -1,51 +1,27 @@
 package defpackage;
 
-import org.json.JSONObject;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class eb5 {
-    public final TL_wallet.tonConnectSession a;
-    public final int b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final hb5 f;
-    public final byte[] g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final String k;
-    public final int l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public Runnable r;
+import android.os.Bundle;
+import org.telegram.messenger.a;
+public final class eb5 implements wa5 {
+    public final ru5 a;
 
-    public eb5(TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
-        hb5 hb5Var;
-        this.a = tonconnectpending.session;
-        this.b = tonconnectrequest.msg_id;
-        this.c = tonconnectrequest.expires;
-        tonconnectrequest.body.clone();
-        this.i = tonconnectrequest.trace_id;
-        this.d = jSONObject.getString("id");
-        this.e = jSONObject.optString("method");
-        int optInt = jSONObject.optInt("errorCode", -1);
-        this.l = optInt;
-        String str2 = null;
-        this.j = jSONObject.optString("errorMessage", null);
-        if (optInt < 0 && jSONObject.has("transaction")) {
-            hb5Var = new hb5(jSONObject.getJSONObject("transaction"));
-        } else {
-            hb5Var = null;
+    public eb5(ru5 ru5Var) {
+        this.a = ru5Var;
+    }
+
+    @Override
+    public final void onConnected(Bundle bundle) {
+        jp6 jp6Var = (jp6) this.a;
+        jp6Var.P = true;
+        try {
+            ((re3) a.i()).checkLocationSettings(jp6Var.R, new cp6(jp6Var, (byte) 1));
+        } catch (Throwable th) {
+            pj4.g(th, true);
         }
-        this.f = hb5Var;
-        if (optInt < 0 && jSONObject.has("data")) {
-            str2 = jSONObject.getJSONObject("data").toString();
-        }
-        this.k = str2;
-        this.h = str;
-        this.g = (byte[]) bArr.clone();
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        this.a.getClass();
     }
 }

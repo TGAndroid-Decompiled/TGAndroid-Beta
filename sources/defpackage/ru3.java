@@ -1,31 +1,28 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.AbsListView;
-import android.widget.AdapterView;
-import java.lang.reflect.Method;
-public abstract class ru3 {
-    public static final Method a;
-    public static final Method b;
-    public static final Method c;
-    public static final boolean d;
+import android.view.DisplayCutout;
+public final class ru3 {
+    public final DisplayCutout a;
 
-    static {
-        try {
-            Class cls = Integer.TYPE;
-            Class cls2 = Float.TYPE;
-            Method declaredMethod = AbsListView.class.getDeclaredMethod("positionSelector", cls, View.class, Boolean.TYPE, cls2, cls2);
-            a = declaredMethod;
-            declaredMethod.setAccessible(true);
-            Method declaredMethod2 = AdapterView.class.getDeclaredMethod("setSelectedPositionInt", cls);
-            b = declaredMethod2;
-            declaredMethod2.setAccessible(true);
-            Method declaredMethod3 = AdapterView.class.getDeclaredMethod("setNextSelectedPositionInt", cls);
-            c = declaredMethod3;
-            declaredMethod3.setAccessible(true);
-            d = true;
-        } catch (NoSuchMethodException e) {
-            e.printStackTrace();
+    public ru3(DisplayCutout displayCutout) {
+        this.a = displayCutout;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && ru3.class == obj.getClass()) {
+            return this.a.equals(((ru3) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

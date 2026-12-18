@@ -1,59 +1,82 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public abstract class pla extends LinearLayout {
-    public TextView a;
-    public id6 b;
-    public TextView c;
-    public TextView d;
-    public int e;
-    public int f;
-
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class pla implements en1 {
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final e B() {
+        return null;
     }
 
-    public void setType(int i) {
-        int i2 = this.f;
-        TextView textView = this.c;
-        id6 id6Var = this.b;
-        TextView textView2 = this.a;
-        TextView textView3 = this.d;
-        this.e = i;
-        if (i == 0) {
-            textView2.setText(ki6.a0(null, null, 2131752115, n4c.k(new StringBuilder("+"), oj7.s1(i2).X1(Long.valueOf(ilc.h(i2).n)).phone, yf8.g())));
-            String M0 = ki6.M0(2131752114, null);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-            int indexOf = M0.indexOf("**");
-            int lastIndexOf = M0.lastIndexOf("**");
-            if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
-                spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
-                spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
-                try {
-                    spannableStringBuilder.setSpan(new oic(ki6.M0(2131752113, null), (zwb) null), indexOf, lastIndexOf - 2, 33);
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                }
-            }
-            id6Var.setText(spannableStringBuilder);
-            textView.setText(ki6.M0(2131752111, null));
-            textView3.setVisibility(0);
-            textView3.setText(ki6.M0(2131752112, null));
-        } else if (i == 1) {
-            textView2.setText(ki6.M0(2131742260, null));
-            id6Var.setText(ki6.M0(2131742259, null));
-            textView.setText(ki6.M0(2131742257, null));
-            textView3.setVisibility(0);
-            textView3.setText(ki6.M0(2131742258, null));
-        } else if (i == 2) {
-            textView2.setText(ki6.M0(2131749264, null));
-            id6Var.setText(ki6.M0(2131749265, null));
-            textView.setText(ki6.M0(2131749266, null));
-            textView3.setVisibility(8);
-        }
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean e1(hn1 hn1Var, float f, float f2) {
+        return false;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final void C(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override
+    public final void F0(hn1 hn1Var) {
+    }
+
+    @Override
+    public final void N0(hn1 hn1Var) {
+    }
+
+    @Override
+    public final void l(hn1 hn1Var) {
+    }
+
+    @Override
+    public final void q(hn1 hn1Var) {
+    }
+
+    @Override
+    public final void r0(long j) {
+    }
+
+    @Override
+    public final void w0(hn1 hn1Var) {
+    }
+
+    @Override
+    public final void L(hn1 hn1Var, int i) {
+    }
+
+    @Override
+    public final void n(hn1 hn1Var, String str) {
+    }
+
+    @Override
+    public final void V0(yc2 yc2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void c1(hn1 hn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void o(hn1 hn1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void F(hn1 hn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

@@ -1,44 +1,59 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class dv0 implements TextWatcher {
-    public boolean a;
-    public final EditTextBoldCursor b;
-    public final int c;
-    public final b38 d;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class dv0 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public dv0(EditTextBoldCursor editTextBoldCursor, int i, b38 b38Var) {
-        this.b = editTextBoldCursor;
-        this.c = i;
-        this.d = b38Var;
+    public dv0(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        CharSequence text = editTextBoldCursor.getText();
-        if (!this.a) {
-            int length = text.length();
-            int i = this.c;
-            if (length > i) {
-                this.a = true;
-                text = text.subSequence(0, i);
-                editTextBoldCursor.setText(text);
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                this.a = false;
-            }
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ConnectionsManager.getInstance(((hv0) obj).a).cancelRequest(i, true);
+                return;
+            case 1:
+                ((ch1) obj).o0(i);
+                return;
+            case 2:
+                ((jw1) obj).a.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 3:
+                float f = ChatActivityEnterView.j9;
+                ((ChatActivityEnterView) obj).H3.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 4:
+                ic2 ic2Var = (ic2) obj;
+                ic2Var.R0 = false;
+                ic2Var.b = null;
+                ic2Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 5:
+                ConnectionsManager.getInstance(((i74) ((f74) obj).c.b).J.g1).cancelRequest(i, true);
+                return;
+            case 6:
+                ConnectionsManager.getInstance(((rk5) obj).m1.a).cancelRequest(i, true);
+                return;
+            case 7:
+                ((vo6) obj).getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 8:
+                ((lea) obj).getConnectionsManager().cancelRequest(i, true);
+                return;
+            default:
+                ((o9c) obj).k0(i);
+                return;
         }
-        this.d.c(editTextBoldCursor.isFocused(), !TextUtils.isEmpty(text));
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

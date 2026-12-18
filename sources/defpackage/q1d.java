@@ -1,112 +1,20 @@
 package defpackage;
+public final class q1d {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final byte e;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.View;
-public final class q1d extends View {
-    public boolean a;
-    public final s1d b;
-
-    public q1d(s1d s1dVar, Context context) {
-        super(context);
-        this.b = s1dVar;
+    public q1d(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        boolean z;
-        super.onDraw(canvas);
-        int save = canvas.save();
-        float f4 = 336.0f;
-        float f5 = 205.0f;
-        canvas.scale(getWidth() / 336.0f, getHeight() / 205.0f);
-        s1d s1dVar = this.b;
-        o1d o1dVar = s1dVar.b;
-        int i = 0;
-        if (o1dVar != null) {
-            if (!s1dVar.a && this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            o1dVar.g(canvas, z);
-        }
-        o1d o1dVar2 = s1dVar.b;
-        if (o1dVar2 != null && !s1dVar.a) {
-            o1dVar2.f(canvas);
-        }
-        o1d o1dVar3 = s1dVar.b;
-        if (o1dVar3 != null) {
-            RectF rectF = o1dVar3.g;
-            Paint paint = o1dVar3.d;
-            double radians = Math.toRadians((o1dVar3.T * 3.6d) - (o1dVar3.S * 3.2d)) - 2.0420352248333655d;
-            float cos = (float) Math.cos(radians);
-            float sin = (float) Math.sin(radians);
-            float abs = ((Math.abs(sin) * 205.0f) + (Math.abs(cos) * 336.0f)) * 0.5f;
-            while (true) {
-                float f6 = 0.8f;
-                if (i >= 3) {
-                    break;
-                }
-                if (i == 0) {
-                    f6 = 0.66f;
-                } else if (i != 1) {
-                    f6 = 0.92f;
-                }
-                if (i == 0) {
-                    f = 0.4f;
-                } else if (i == 1) {
-                    f = 0.24f;
-                } else {
-                    f = 0.1f;
-                }
-                float f7 = f4;
-                float f8 = f5;
-                int rgb = Color.rgb(Math.round(Color.red(o1dVar3.g0) * f6), Math.round(Color.green(o1dVar3.g0) * f6), Math.round(Color.blue(o1dVar3.g0) * f6));
-                int f9 = hp2.f(0.45f, o1dVar3.g0, o1dVar3.h0);
-                int f10 = hp2.f(f, o1dVar3.h0, -1);
-                float f11 = cos * abs;
-                float f12 = sin * abs;
-                paint.setShader(new LinearGradient(168.0f - f11, 102.5f - f12, f11 + 168.0f, f12 + 102.5f, new int[]{rgb, rgb, f9, f10, f10}, new float[]{0.0f, 0.32f, 0.53f, 0.76f, 1.0f}, Shader.TileMode.CLAMP));
-                if (i == 0) {
-                    f2 = 0.3f;
-                } else if (i == 1) {
-                    f2 = 0.88f;
-                } else {
-                    f2 = 1.47f;
-                }
-                if (i == 0) {
-                    f3 = 0.6f;
-                } else if (i == 1) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.43f;
-                }
-                paint.setStrokeWidth(f3);
-                rectF.set(f2, f2, f7 - f2, f8 - f2);
-                float f13 = 25.2f - f2;
-                canvas.drawRoundRect(rectF, f13, f13, paint);
-                i++;
-                f4 = f7;
-                f5 = f8;
-            }
-            float c = o1d.c(((float) Math.sin(Math.toRadians(o1dVar3.T))) * 1.7f);
-            float c2 = o1d.c((-((float) Math.sin(Math.toRadians(o1dVar3.T)))) * 1.7f);
-            int f14 = hp2.f(0.38f, o1dVar3.h0, -1);
-            paint.setShader(new LinearGradient(0.0f, 102.5f, 336.0f, 102.5f, new int[]{o1d.a(c2 * 0.8f, f14), o1d.a(c2 * 0.38f, f14), o1d.a(0.0f, f14), o1d.a(0.0f, f14), o1d.a(0.38f * c, f14), o1d.a(c * 0.8f, f14)}, new float[]{0.0f, 0.15f, 0.34f, 0.66f, 0.85f, 1.0f}, Shader.TileMode.CLAMP));
-            paint.setStrokeWidth(1.05f);
-            rectF.set(0.95f, 0.95f, 335.05f, 204.05f);
-            canvas.drawRoundRect(rectF, 24.25f, 24.25f, paint);
-            paint.setShader(null);
-        }
-        canvas.restoreToCount(save);
+    public final void a(android.view.View r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q1d.a(android.view.View, java.lang.Object):void");
     }
 }

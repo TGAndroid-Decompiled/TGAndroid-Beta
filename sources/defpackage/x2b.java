@@ -1,54 +1,24 @@
 package defpackage;
+public final class x2b implements Runnable {
+    public final byte a;
+    public final t3b b;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class x2b extends ClickableSpan {
-    public final boolean[] a;
-    public final int b;
-    public final Context c;
-    public final cyb d;
-    public final long e;
-    public final String f;
-    public final String h;
-
-    public x2b(boolean[] zArr, int i, Context context, cyb cybVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = cybVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    public x2b(t3b t3bVar, byte b) {
+        this.a = b;
+        this.b = t3bVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        t3b t3bVar = this.b;
+        switch (b) {
+            case 0:
+                t3bVar.setVisibility(8);
+                return;
+            default:
+                t3bVar.setVisibility(8);
+                return;
         }
-        zArr[0] = true;
-        int i = this.b;
-        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        String str = this.f;
-        if (i2 != 0) {
-            fVar.a(Long.valueOf(j), str);
-            return;
-        }
-        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-        getuniquestargift.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new w2b(fVar, str, (byte) 0));
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
     }
 }

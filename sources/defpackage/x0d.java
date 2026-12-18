@@ -1,28 +1,14 @@
 package defpackage;
+public interface x0d {
+    public static final e4g F = new e4g((byte) 29);
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-public final class x0d extends rm3 {
-    public final ShapeDrawable H;
-    public final m1d I;
+    void b(b1d b1dVar);
 
-    public x0d(m1d m1dVar, Context context) {
-        super(context);
-        this.I = m1dVar;
-        this.H = gyb.Y(bm.M(22.0f), m1dVar.getThemedColor(gyb.X5));
-    }
+    void c0();
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.H;
-            shapeDrawable.getPaint().setColor(this.I.getThemedColor(gyb.X5));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
-    }
+    void k0(z0d z0dVar);
+
+    void l0();
+
+    void onFirstFrameRendered();
 }

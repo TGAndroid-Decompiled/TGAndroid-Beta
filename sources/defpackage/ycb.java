@@ -1,29 +1,35 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ycb extends AnimatorListenerAdapter {
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class ycb implements Runnable {
     public final byte a;
-    public final zcb b;
+    public final bdb b;
 
-    public ycb(zcb zcbVar, byte b) {
+    public ycb(bdb bdbVar, byte b) {
         this.a = b;
-        this.b = zcbVar;
+        this.b = bdbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        zcb zcbVar = this.b;
+        bdb bdbVar = this.b;
         switch (b) {
             case 0:
-                zcbVar.s.setVisibility(8);
-                return;
-            case 1:
-                zcbVar.s.setVisibility(8);
+                bdbVar.invalidate();
+                cm.f3(new ycb(bdbVar, (byte) 1));
                 return;
             default:
-                zcbVar.s.setVisibility(8);
+                adb adbVar = bdbVar.e;
+                if (adbVar != null) {
+                    bdbVar.getVisibilityFactor();
+                    ProfileActivity profileActivity = ((s49) adbVar).b;
+                    RectF rectF = ProfileActivity.v7;
+                    profileActivity.r.setTranslationX(profileActivity.x2(profileActivity.X6, profileActivity.Z6));
+                    profileActivity.r.setTranslationY(profileActivity.y2(profileActivity.a7));
+                    return;
+                }
                 return;
         }
     }

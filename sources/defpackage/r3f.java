@@ -1,22 +1,63 @@
 package defpackage;
+
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 public abstract class r3f {
-    public static final void a(asc ascVar, op opVar, s96 s96Var) {
-        AutoCloseable autoCloseable;
-        opVar.getClass();
-        s96Var.getClass();
-        bsc bscVar = ascVar.a;
-        synchronized (bscVar.a) {
-            autoCloseable = (AutoCloseable) bscVar.b.get("androidx.lifecycle.savedstate.vm.tag");
-        }
-        p2a p2aVar = (p2a) autoCloseable;
-        if (p2aVar != null && !p2aVar.c) {
-            p2aVar.a(opVar, s96Var);
-            r96 r96Var = ((ca6) s96Var).b;
-            if (r96Var != r96.b && r96Var.compareTo(r96.d) < 0) {
-                s96Var.a(new xe3(s96Var, opVar, (byte) 1));
-            } else {
-                opVar.g();
+    protected int zza;
+
+    public static void a(List list, List list2) {
+        Charset charset = hef.a;
+        list.getClass();
+        if (list instanceof fhf) {
+            List zzd = ((fhf) list).zzd();
+            fhf fhfVar = (fhf) list2;
+            int size = list2.size();
+            for (Object obj : zzd) {
+                if (obj == null) {
+                    StringBuilder sb = new StringBuilder(37);
+                    sb.append("Element at index ");
+                    sb.append(fhfVar.size() - size);
+                    sb.append(" is null.");
+                    String sb2 = sb.toString();
+                    for (int size2 = fhfVar.size() - 1; size2 >= size; size2--) {
+                        fhfVar.remove(size2);
+                    }
+                    ild.c(sb2);
+                    return;
+                } else if (obj instanceof t8f) {
+                    fhfVar.e((t8f) obj);
+                } else {
+                    fhfVar.add((String) obj);
+                }
+            }
+        } else if (list instanceof ylf) {
+            list2.addAll(list);
+        } else {
+            if ((list2 instanceof ArrayList) && (list instanceof Collection)) {
+                ((ArrayList) list2).ensureCapacity(list.size() + list2.size());
+            }
+            int size3 = list2.size();
+            for (Object obj2 : list) {
+                if (obj2 == null) {
+                    StringBuilder sb3 = new StringBuilder(37);
+                    sb3.append("Element at index ");
+                    sb3.append(list2.size() - size3);
+                    sb3.append(" is null.");
+                    String sb4 = sb3.toString();
+                    for (int size4 = list2.size() - 1; size4 >= size3; size4--) {
+                        list2.remove(size4);
+                    }
+                    ild.c(sb4);
+                    return;
+                }
+                list2.add(obj2);
             }
         }
     }
+
+    public abstract void b(int i);
+
+    public abstract int c();
 }

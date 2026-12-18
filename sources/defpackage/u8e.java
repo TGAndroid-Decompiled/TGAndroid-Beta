@@ -1,19 +1,50 @@
 package defpackage;
-public abstract class u8e {
-    public static int a(int i) {
-        if (i != 0) {
-            if (i != 90) {
-                if (i != 180) {
-                    if (i == 270) {
-                        return 3;
-                    }
-                    ji6.j(ss9.j(i, "Invalid rotation: "));
-                    return 0;
-                }
-                return 2;
-            }
-            return 1;
+public final class u8e implements pge {
+    public static final u8e b = new u8e((byte) 0);
+    public final byte a;
+
+    public u8e(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return x8e.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        return 0;
+    }
+
+    @Override
+    public final fke zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!x8e.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (fke) x8e.d(cls.asSubclass(x8e.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

@@ -1,145 +1,256 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.util.StateSet;
-import android.view.MotionEvent;
-import android.view.View;
-public final class r0c extends View {
-    public xub a;
-    public xub b;
-    public boolean c;
-    public final gn d;
-    public final zv9 e;
-    public final Paint f;
-    public final Paint h;
-    public final Paint n;
-    public final aia r;
-    public final a1c s;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
+public final class r0c extends FrameLayout {
+    public final TableRow H;
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public final TextView e;
+    public final xf0 f;
+    public final xf0 h;
+    public final f6c n;
+    public final Paint r;
+    private final Path s;
+    public final RectF w;
+    public final FrameLayout x;
+    public final FrameLayout y;
 
-    public r0c(a1c a1cVar, Context context) {
+    public r0c(Context context, f6c f6cVar) {
         super(context);
-        this.s = a1cVar;
-        this.d = new gn(this, 0L, 350L, f73.h);
-        zv9 V = gyb.V(285212671, 8, 8);
-        this.e = V;
-        Paint paint = new Paint(3);
-        this.f = paint;
-        this.h = new Paint(1);
-        this.n = new Paint(1);
-        this.r = new aia(a1cVar.a);
-        V.setCallback(this);
-        ColorMatrix colorMatrix = new ColorMatrix();
-        bm.i(colorMatrix, 0.35f);
-        bm.o2(colorMatrix, 0.9f);
-        paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-    }
-
-    public final CharSequence a() {
-        xub xubVar = this.a;
-        if (xubVar != null) {
-            return xubVar.i();
-        }
-        return null;
-    }
-
-    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
-        boolean z2;
-        if (spannableStringBuilder != null) {
-            this.b = new xub(spannableStringBuilder, 12.0f, null);
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.c = z2;
-        if (!z) {
-            this.d.f(z2, true);
-        }
-        invalidate();
-    }
-
-    public final void c(CharSequence charSequence) {
-        this.a = new xub(charSequence, 14.0f, bm.o());
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float height = getHeight() / 2.0f;
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        a1c a1cVar = this.s;
-        q0c q0cVar = a1cVar.z0;
-        aia aiaVar = this.r;
-        gyb.G1(this, q0cVar, aiaVar);
-        Paint paint = this.f;
-        aiaVar.a(paint, 1.0f);
-        canvas.drawRoundRect(rectF, height, height, paint);
-        if (a1cVar.O1) {
-            float f = a1cVar.p1;
-            if (f > 0.0f) {
-                int o = hp2.o(-16777216, (int) (f * 255.0f * a1cVar.q1));
-                Paint paint2 = this.n;
-                paint2.setColor(o);
-                canvas.drawRoundRect(rectF, height, height, paint2);
-            }
-        }
-        Paint paint3 = this.h;
-        paint3.setColor(520093695);
-        canvas.drawRoundRect(rectF, height, height, paint3);
-        float d = this.d.d(this.c);
-        xub xubVar = this.a;
-        if (xubVar != null) {
-            xubVar.p = getWidth() - bm.M(14.0f);
-            xubVar.c((getWidth() - this.a.j()) / 2.0f, ((bm.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (bm.M(7.0f) * d), 1.0f, -1, canvas);
-        }
-        if (this.b != null) {
-            canvas.save();
-            canvas.scale(d, d, getWidth() / 2.0f, (getHeight() / 2.0f) + bm.M(11.0f));
-            xub xubVar2 = this.b;
-            xubVar2.p = getWidth() - bm.M(14.0f);
-            float M = 0.0f * bm.M(24.0f);
-            xubVar2.c((getWidth() - this.b.j()) / 2.0f, bm.M(11.0f) + M + (getHeight() / 2.0f), 1.0f, gyb.p1(0.75f, -1), canvas);
-            canvas.restore();
-        }
-        int width = getWidth();
-        int height2 = getHeight();
-        zv9 zv9Var = this.e;
-        zv9Var.setBounds(0, 0, width, height2);
-        zv9Var.draw(canvas);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float f;
+        int i;
+        float f2;
+        int i2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        int i3;
+        float f7;
+        float f8;
+        float f9;
+        float f10;
         boolean z;
-        int action = motionEvent.getAction();
-        zv9 zv9Var = this.e;
-        if (action == 0) {
-            zv9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            zv9Var.setState(new int[]{16842910, 16842919});
-            z = true;
+        Paint paint = new Paint();
+        this.r = paint;
+        this.s = new Path();
+        this.w = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
+        this.n = f6cVar;
+        TextView b = b(on6.M0(2131753510, null), false);
+        TextView b2 = b(on6.M0(2131753166, null), false);
+        TextView b3 = b(on6.M0(2131753488, null), false);
+        TextView b4 = b(on6.M0(2131753309, null), false);
+        TextView b5 = b(on6.M0(2131753527, null), false);
+        TextView b6 = b(null, true);
+        this.a = b6;
+        TextView b7 = b(null, true);
+        this.b = b7;
+        TextView b8 = b(null, false);
+        this.c = b8;
+        TextView b9 = b(null, true);
+        this.d = b9;
+        TextView b10 = b(null, false);
+        this.e = b10;
+        xf0 xf0Var = new xf0(context);
+        this.f = xf0Var;
+        xf0Var.setRoundRadius(cm.M(12.0f));
+        xf0 xf0Var2 = new xf0(context);
+        this.h = xf0Var2;
+        xf0Var2.setRoundRadius(cm.M(12.0f));
+        TableRow tableRow = new TableRow(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.x = frameLayout;
+        boolean z2 = on6.a0;
+        if (z2) {
+            i = 5;
+            f = 0.0f;
         } else {
-            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                zv9Var.setState(StateSet.NOTHING);
-            }
-            z = false;
+            f = 12.0f;
+            i = 3;
         }
-        if (super.onTouchEvent(motionEvent) || z) {
-            return true;
+        if (z2) {
+            f2 = 12.0f;
+        } else {
+            f2 = 0.0f;
         }
-        return false;
+        frameLayout.addView(xf0Var, zdf.d(24, 24.0f, i, f, 0.0f, f2, 0.0f));
+        boolean z3 = on6.a0;
+        if (z3) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i4 = i2 | 16;
+        if (z3) {
+            f3 = 0.0f;
+        } else {
+            f3 = 29.0f;
+        }
+        if (z3) {
+            f4 = 29.0f;
+        } else {
+            f4 = 0.0f;
+        }
+        frameLayout.addView(b6, zdf.d(-2, -2.0f, i4, f3, 0.0f, f4, 0.0f));
+        if (on6.a0) {
+            f5 = 1.0f;
+        } else {
+            f5 = 0.0f;
+        }
+        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -2, f5);
+        layoutParams.gravity = 16;
+        if (on6.a0) {
+            tableRow.addView(frameLayout, layoutParams);
+            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
+            tableRow.addView(frameLayout, layoutParams);
+        }
+        frameLayout.setPadding(0, cm.M(6.0f), 0, cm.M(6.0f));
+        TableRow tableRow2 = new TableRow(context);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.y = frameLayout2;
+        boolean z4 = on6.a0;
+        if (z4) {
+            i3 = 5;
+            f6 = 0.0f;
+        } else {
+            f6 = 12.0f;
+            i3 = 3;
+        }
+        if (z4) {
+            f7 = 12.0f;
+        } else {
+            f7 = 0.0f;
+        }
+        frameLayout2.addView(xf0Var2, zdf.d(24, 24.0f, i3, f6, 0.0f, f7, 0.0f));
+        boolean z5 = on6.a0;
+        int i5 = (z5 ? 5 : 3) | 16;
+        if (z5) {
+            f8 = 0.0f;
+        } else {
+            f8 = 29.0f;
+        }
+        if (z5) {
+            f9 = 29.0f;
+        } else {
+            f9 = 0.0f;
+        }
+        frameLayout2.addView(b7, zdf.d(-2, -2.0f, i5, f8, 0.0f, f9, 0.0f));
+        if (on6.a0) {
+            f10 = 1.0f;
+        } else {
+            f10 = 0.0f;
+        }
+        TableRow.LayoutParams layoutParams2 = new TableRow.LayoutParams(-2, -2, f10);
+        layoutParams2.gravity = 16;
+        if (on6.a0) {
+            tableRow2.addView(frameLayout2, layoutParams2);
+            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
+            tableRow2.addView(frameLayout2, layoutParams2);
+        }
+        frameLayout2.setPadding(0, cm.M(6.0f), 0, cm.M(6.0f));
+        TableRow tableRow3 = new TableRow(context);
+        if (on6.a0) {
+            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
+            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2));
+        }
+        TableRow tableRow4 = new TableRow(context);
+        this.H = tableRow4;
+        if (on6.a0) {
+            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
+            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2));
+        }
+        TableRow tableRow5 = new TableRow(context);
+        if (on6.a0) {
+            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
+            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2));
+        }
+        p0c p0cVar = new p0c(this, context, f6cVar);
+        p0cVar.addView(tableRow);
+        p0cVar.addView(tableRow2);
+        p0cVar.addView(tableRow3);
+        p0cVar.addView(tableRow4);
+        p0cVar.addView(tableRow5);
+        if (on6.a0) {
+            z = true;
+            p0cVar.setColumnShrinkable(0, true);
+        } else {
+            z = true;
+            p0cVar.setColumnShrinkable(1, true);
+        }
+        addView(p0cVar, zdf.c(-2.0f, -1));
+        p0cVar.setOutlineProvider(new tj((byte) 16));
+        p0cVar.setClipToOutline(z);
+        setPaddingRelative(cm.M(14.0f), cm.M(18.0f), cm.M(14.0f), 0);
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.e && !super.verifyDrawable(drawable)) {
-            return false;
+    public final TextView b(String str, boolean z) {
+        TextView textView;
+        int i;
+        float f;
+        int i2;
+        f6c f6cVar = this.n;
+        if (z) {
+            textView = new mi6(getContext(), f6cVar);
+            m7c.G(textView, j6c.D6, f6cVar);
+            i = j6c.g5;
+        } else {
+            textView = new TextView(getContext());
+            i = j6c.d5;
         }
-        return true;
+        m7c.X(textView, i, f6cVar);
+        textView.setTextSize(1, 14.0f);
+        if (!z) {
+            if (on6.a0) {
+                i2 = 5;
+            } else {
+                i2 = 3;
+            }
+            textView.setGravity(i2);
+        }
+        if (str != null) {
+            textView.setTypeface(cm.o());
+            textView.setText(str);
+            m7c.h(j6c.Y6, f6cVar, textView);
+            float f2 = 12.0f;
+            if (on6.a0) {
+                f = 32.0f;
+            } else {
+                f = 12.0f;
+            }
+            int M = cm.M(f);
+            int M2 = cm.M(11.0f);
+            if (!on6.a0) {
+                f2 = 32.0f;
+            }
+            textView.setPadding(M, M2, cm.M(f2), cm.M(11.0f));
+            return textView;
+        }
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setPadding(cm.M(14.0f), 0, cm.M(14.0f), 0);
+        return textView;
     }
 }

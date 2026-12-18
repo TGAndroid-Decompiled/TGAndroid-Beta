@@ -1,40 +1,96 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-public final class dgc extends c5a {
-    public final ogc f;
+import android.view.View;
+import android.view.Window;
+import androidx.appcompat.widget.Toolbar;
+public final class dgc implements ee3 {
+    public Toolbar a;
+    public int b;
+    public View c;
+    public Drawable d;
+    public Drawable e;
+    public Drawable f;
+    public boolean g;
+    public CharSequence h;
+    public CharSequence i;
+    public CharSequence j;
+    public Window.Callback k;
+    public boolean l;
+    public e9 m;
+    public int n;
+    public Drawable o;
 
-    public dgc(ogc ogcVar, Context context, cyb cybVar) {
-        super(context, 14.0f, cybVar);
-        this.f = ogcVar;
+    public final void a(int i) {
+        View view;
+        Toolbar toolbar = this.a;
+        int i2 = this.b ^ i;
+        this.b = i;
+        if (i2 != 0) {
+            if ((i2 & 4) != 0) {
+                if ((i & 4) != 0) {
+                    b();
+                }
+                if ((this.b & 4) != 0) {
+                    Drawable drawable = this.f;
+                    if (drawable == null) {
+                        drawable = this.o;
+                    }
+                    toolbar.setNavigationIcon(drawable);
+                } else {
+                    toolbar.setNavigationIcon((Drawable) null);
+                }
+            }
+            if ((i2 & 3) != 0) {
+                c();
+            }
+            if ((i2 & 8) != 0) {
+                if ((i & 8) != 0) {
+                    toolbar.setTitle(this.h);
+                    toolbar.setSubtitle(this.i);
+                } else {
+                    toolbar.setTitle((CharSequence) null);
+                    toolbar.setSubtitle((CharSequence) null);
+                }
+            }
+            if ((i2 & 16) != 0 && (view = this.c) != null) {
+                if ((i & 16) != 0) {
+                    toolbar.addView(view);
+                } else {
+                    toolbar.removeView(view);
+                }
+            }
+        }
     }
 
-    @Override
-    public final void a(String str) {
-        afb afbVar = this.f.w;
-        zeb zebVar = afbVar.T;
-        int i = afbVar.c;
-        if (afbVar.O != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(afbVar.O, true);
-            afbVar.O = 0;
+    public final void b() {
+        if ((this.b & 4) != 0) {
+            boolean isEmpty = TextUtils.isEmpty(this.j);
+            Toolbar toolbar = this.a;
+            if (isEmpty) {
+                toolbar.setNavigationContentDescription(this.n);
+            } else {
+                toolbar.setNavigationContentDescription(this.j);
+            }
         }
-        if (afbVar.P != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(afbVar.P, true);
-            afbVar.P = 0;
-        }
-        if (TextUtils.isEmpty(str)) {
-            afbVar.S = null;
-            afbVar.G.clear();
-            afbVar.J.clear();
-            afbVar.F.clear();
-            afbVar.e.b(false);
-            afbVar.f();
+    }
+
+    public final void c() {
+        Drawable drawable;
+        int i = this.b;
+        if ((i & 2) != 0) {
+            if ((i & 1) != 0) {
+                drawable = this.e;
+                if (drawable == null) {
+                    drawable = this.d;
+                }
+            } else {
+                drawable = this.d;
+            }
         } else {
-            afbVar.S = str.toLowerCase();
+            drawable = null;
         }
-        bm.r(zebVar);
-        bm.g3(zebVar, 300L);
+        this.a.setLogo(drawable);
     }
 }

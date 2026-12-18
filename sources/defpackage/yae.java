@@ -1,17 +1,22 @@
 package defpackage;
-public final class yae implements iz7 {
-    public static final yae a = new Object();
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)), 5)), 6)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class yae extends bdf {
+    public final TaskCompletionSource b;
+    public final fce c;
+
+    public yae(TaskCompletionSource taskCompletionSource, fce fceVar) {
+        this.b = taskCompletionSource;
+        this.c = fceVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(yve yveVar) {
+        amf.a(yveVar.a, null, this.b);
+    }
+
+    @Override
+    public final void zze() {
+        this.c.T();
     }
 }

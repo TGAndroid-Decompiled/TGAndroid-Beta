@@ -1,14 +1,13 @@
 package defpackage;
-public final class b50 extends Exception {
-    public final is4 a;
 
-    public b50(Exception exc, is4 is4Var) {
-        super(exc);
-        this.a = is4Var;
-    }
+import java.nio.ShortBuffer;
+public interface b50 {
+    public static final ewe i = new Object();
+    public static final bt7 j = new Object();
+    public static final en2 k = new en2((byte) 24);
+    public static final c5g l = new c5g((byte) 27);
 
-    public b50(String str, is4 is4Var) {
-        super(str);
-        this.a = is4Var;
-    }
+    void h(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
+
+    int o(int i2, int i3, int i4);
 }

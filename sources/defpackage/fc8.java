@@ -1,39 +1,47 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class fc8 extends jic {
-    public static final int b = 0;
+import android.widget.FrameLayout;
+public final class fc8 extends FrameLayout {
+    Path a;
+    public final gc8 b;
 
-    static {
-        jic.h(new jic());
+    public fc8(gc8 gc8Var, Context context) {
+        super(context);
+        this.b = gc8Var;
+        this.a = new Path();
     }
 
     @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        gc8 gc8Var = (gc8) view;
-        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) kicVar.H;
-        n35 n35Var = gc8Var.h;
-        j35 j35Var = gc8Var.e;
-        gc8Var.a = savedStarGift.gift.id;
-        gc8Var.setPadding(0, 0, 0, 0);
-        gc8Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
-        gc8Var.b = (TL_stars.starGiftAttributeBackdrop) g7b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        gc8Var.c = (TL_stars.starGiftAttributePattern) g7b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
-        j35Var.e(gc8Var.b);
-        j35Var.f(gc8Var.c);
-        if (n35Var != null) {
-            n35Var.setBackdrop(gc8Var.b);
-            String concat = "#".concat(ki6.E(savedStarGift.gift.num, ','));
-            n35Var.b = concat;
-            n35Var.a.h(9, concat, false);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        gc8 gc8Var = this.b;
+        if (gc8Var.h != null) {
+            if (gc8Var.f) {
+                if (view == gc8Var.d) {
+                    f = gc8Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
+                }
+            } else if (view == gc8Var.c) {
+                f = 1.0f - gc8Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
+            }
         }
-        gc8Var.b(kicVar.e, false);
-    }
-
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new gc8(cybVar, context, true);
+        return super.drawChild(canvas, view, j);
     }
 }

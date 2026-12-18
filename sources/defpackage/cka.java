@@ -1,30 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
-public final class cka extends UndoView {
-    public final SessionsActivity k0;
+import android.view.View;
+public final class cka extends bn9 implements bob {
+    public final uka j3;
+    public final uka k3;
 
-    public cka(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.k0 = sessionsActivity;
+    public cka(uka ukaVar, Context context, y93 y93Var) {
+        super(context, y93Var);
+        this.k3 = ukaVar;
+        this.j3 = ukaVar;
     }
 
     @Override
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-            resetauthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.k0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new fs7(this, tL_authorization, (byte) 21));
-        }
-        super.d(i, z);
+    public final void b(int[] iArr) {
+        iArr[0] = cm.M(this.j3.e);
+        iArr[1] = getMeasuredHeight();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        this.k3.n = View.MeasureSpec.getSize(i2);
+        super.onMeasure(i, i2);
     }
 }

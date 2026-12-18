@@ -1,47 +1,33 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class jjd extends b65 {
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class jjd extends TLObject {
+    public final ArrayList a = new ArrayList();
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt32; i++) {
+            kjd kjdVar = new kjd();
+            kjdVar.readParams(inputSerializedData, z);
+            if (!TextUtils.isEmpty(kjdVar.b)) {
+                this.a.add(kjdVar);
+            } else {
+                return;
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
-        if (queryLocalInterface instanceof kid) {
-            return (kid) queryLocalInterface;
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        ArrayList arrayList = this.a;
+        outputSerializedData.writeInt32(arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((kjd) arrayList.get(i)).serializeToStream(outputSerializedData);
         }
-        return new yed(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
-    }
-
-    @Override
-    public final yb4[] f() {
-        return xtd.b;
-    }
-
-    @Override
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

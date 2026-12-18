@@ -1,25 +1,42 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class fvf extends yed {
-    public final nvf Z(kz7 kz7Var, zuf zufVar) {
-        nvf createFromParcel;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = rwd.a;
-        obtain.writeStrongBinder(kz7Var);
-        obtain.writeInt(1);
-        zufVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        Parcelable.Creator<nvf> creator = nvf.CREATOR;
-        if (T.readInt() == 0) {
-            createFromParcel = null;
-        } else {
-            createFromParcel = creator.createFromParcel(T);
+import android.os.IBinder;
+import android.os.IInterface;
+public final class fvf extends oa5 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        nvf nvfVar = createFromParcel;
-        T.recycle();
-        return nvfVar;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
+        if (queryLocalInterface instanceof uxd) {
+            return (uxd) queryLocalInterface;
+        }
+        return new kpd(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
+    }
+
+    @Override
+    public final lf4[] f() {
+        return r4e.e;
+    }
+
+    @Override
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

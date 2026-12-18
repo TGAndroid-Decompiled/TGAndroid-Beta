@@ -1,59 +1,85 @@
 package defpackage;
 
-import java.io.File;
-import java.util.Comparator;
-public final class r42 implements Comparator {
-    public final byte a;
-    public final h52 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
+public class r42 extends View implements c6c {
+    public final q3b a;
+    public final Paint b;
+    public float c;
+    public j7b d;
+    public final f6c e;
 
-    public r42(h52 h52Var, byte b) {
-        this.a = b;
-        this.b = h52Var;
+    public r42(Context context, f6c f6cVar) {
+        super(context);
+        q3b q3bVar = new q3b(new dz1((byte) 3), new dz1((byte) 4));
+        q3bVar.c = 100.0f;
+        this.a = q3bVar;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.e = f6cVar;
+        paint.setColor(j6c.u0(j6c.xi, f6cVar));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(cm.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        h52 h52Var = this.b;
-        a52 a52Var = (a52) obj;
-        a52 a52Var2 = (a52) obj2;
-        switch (b) {
-            case 0:
-                File file = a52Var.f;
-                if (file != null) {
-                    if (a52Var2.f == null) {
-                        return 1;
-                    }
-                    boolean isDirectory = file.isDirectory();
-                    if (isDirectory != a52Var2.f.isDirectory()) {
-                        if (!isDirectory) {
-                            return 1;
-                        }
-                    } else if (!isDirectory && !h52Var.q0) {
-                        int i = (a52Var.f.lastModified() > a52Var2.f.lastModified() ? 1 : (a52Var.f.lastModified() == a52Var2.f.lastModified() ? 0 : -1));
-                        if (i == 0) {
-                            return 0;
-                        }
-                        if (i <= 0) {
-                            return 1;
-                        }
-                    } else {
-                        return a52Var.f.getName().compareToIgnoreCase(a52Var2.f.getName());
-                    }
-                }
-                return -1;
-            default:
-                if (h52Var.q0) {
-                    return a52Var.f.getName().compareToIgnoreCase(a52Var2.f.getName());
-                }
-                int i2 = (a52Var.f.lastModified() > a52Var2.f.lastModified() ? 1 : (a52Var.f.lastModified() == a52Var2.f.lastModified() ? 0 : -1));
-                if (i2 == 0) {
-                    return 0;
-                }
-                if (i2 <= 0) {
-                    return 1;
-                }
-                return -1;
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.c > 0.0f) {
+            Paint paint = this.b;
+            float height = getHeight() - (paint.getStrokeWidth() / 2.0f);
+            canvas.drawLine(0.0f, height, getWidth() * this.c, height, paint);
         }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        j7b j7bVar = new j7b(this, this.a);
+        k7b k7bVar = new k7b();
+        k7bVar.b(400.0f);
+        k7bVar.a(1.0f);
+        j7bVar.m = k7bVar;
+        this.d = j7bVar;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.d();
+        this.d = null;
+    }
+
+    public void setLoadProgress(float f) {
+        this.c = f;
+        invalidate();
+    }
+
+    public void setLoadProgressAnimated(float f) {
+        j7b j7bVar = this.d;
+        if (j7bVar == null) {
+            setLoadProgress(f);
+            return;
+        }
+        j7bVar.m.i = f * 100.0f;
+        j7bVar.h();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.b.setColor(j6c.u0(j6c.xi, this.e));
+            invalidate();
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

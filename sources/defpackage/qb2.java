@@ -1,96 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
-public final class qb2 extends c36 {
-    public final Context x;
-    public final ub2 y;
+public final class qb2 extends kb {
+    public final gfa x;
 
-    public qb2(ub2 ub2Var, Context context, TLRPC.Chat chat, Context context2) {
-        super(context, chat);
-        this.y = ub2Var;
-        this.x = context2;
+    public qb2(gfa gfaVar, gfa gfaVar2) {
+        super(gfaVar2);
+        this.x = gfaVar;
     }
 
     @Override
-    public final boolean a(final boolean z, a36 a36Var) {
-        TLRPC.ChatFull chatFull;
-        int i;
-        String str;
-        cyb cybVar;
-        ub2 ub2Var = this.y;
-        if (!ub2Var.W || (chatFull = ub2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
-            return true;
+    public final boolean b() {
+        boolean z;
+        boolean z2;
+        ub2 ub2Var = (ub2) this.x.c;
+        aw5 parentLayout = ub2Var.getParentLayout();
+        z = ((e) ub2Var).inPreviewMode;
+        if (!z && !cm.R1()) {
+            z2 = ((e) ub2Var).inBubbleMode;
+            if (!z2 && !cm.E && parentLayout != null) {
+                return true;
+            }
+            return false;
         }
-        if (ub2Var.b0) {
-            if (z) {
-                str = "ApproveNewMembersEnableForLinksChannel";
-            } else {
-                str = "ApproveNewMembersDisableForLinksChannel";
-            }
-        } else if (z) {
-            str = "ApproveNewMembersEnableForLinks";
-        } else {
-            str = "ApproveNewMembersDisableForLinks";
-        }
-        Context context = this.x;
-        cybVar = ((e) ub2Var).resourceProvider;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, context);
-        String M0 = ki6.M0(2131754189, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = bm.V2(ki6.G(i, str, new Object[0]));
-        alertDialog$Builder.j(ki6.M0(2131754191, null), new vd(this) {
-            public final qb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void o(de deVar2, int i2) {
-                byte b = r3;
-                boolean z2 = z;
-                qb2 qb2Var = this.b;
-                switch (b) {
-                    case 0:
-                        qb2Var.setJoinRequest(z2);
-                        qb2Var.y.X = true;
-                        return;
-                    default:
-                        qb2Var.setJoinRequest(z2);
-                        qb2Var.y.X = false;
-                        return;
-                }
-            }
-        });
-        alertDialog$Builder.g(ki6.M0(2131754190, null), new vd(this) {
-            public final qb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void o(de deVar2, int i2) {
-                byte b = r3;
-                boolean z2 = z;
-                qb2 qb2Var = this.b;
-                switch (b) {
-                    case 0:
-                        qb2Var.setJoinRequest(z2);
-                        qb2Var.y.X = true;
-                        return;
-                    default:
-                        qb2Var.setJoinRequest(z2);
-                        qb2Var.y.X = false;
-                        return;
-                }
-            }
-        });
-        ub2Var.showDialog(deVar);
         return false;
+    }
+
+    @Override
+    public final void e(float f, float f2, boolean z) {
+        ub2 ub2Var = (ub2) this.x.c;
+        if (ub2Var.getParentLayout() != null) {
+            boolean z2 = ((ActionBarLayout) ub2Var.getParentLayout()).n;
+        }
+    }
+
+    @Override
+    public final void g(boolean z) {
+        float f;
+        ub2 ub2Var = (ub2) this.x.c;
+        ub2Var.w.setVisibility(0);
+        ViewPropertyAnimator animate = ub2Var.w.animate();
+        if (!z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        animate.alpha(f).withEndAction(new ytc((byte) 10, this, z)).start();
     }
 }

@@ -1,22 +1,20 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class lx7 implements Runnable {
-    public final byte a;
-    public final sx7 b;
-    public final LongSparseIntArray c;
-    public final ArrayList d;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class lx7 extends FrameLayout {
+    public final FrameLayout a;
 
-    public lx7(sx7 sx7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = sx7Var;
-        this.c = longSparseIntArray;
-        this.d = arrayList;
+    public lx7(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        addView(frameLayout, zdf.e(-1, -2, 80));
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lx7.run():void");
+    public FrameLayout getContent() {
+        return this.a;
     }
 }

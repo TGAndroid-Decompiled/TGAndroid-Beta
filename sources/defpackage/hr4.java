@@ -1,33 +1,23 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class hr4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final jr4 b;
+import java.io.Serializable;
+public final class hr4 {
+    public long a;
+    public Object b;
+    public Serializable c;
+    public Object d;
 
-    public hr4(jr4 jr4Var, byte b) {
-        this.a = b;
-        this.b = jr4Var;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jr4 jr4Var = this.b;
-        switch (b) {
-            case 0:
-                jr4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jr4Var.invalidate();
-                return;
-            case 1:
-                jr4Var.getClass();
-                jr4Var.w = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                jr4Var.invalidate();
-                return;
-            default:
-                jr4Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jr4Var.invalidate();
-                return;
+    public final void a(l96 l96Var, boolean z) {
+        ff5 ff5Var = (ff5) this.d;
+        if (((l96) this.c) != l96Var) {
+            cm.r(ff5Var);
+            this.c = l96Var;
+            if (z) {
+                ((pdd) this.b).a(l96Var);
+            }
+            if (l96Var == l96.b || l96Var == l96.c) {
+                cm.g3(ff5Var, this.a);
+            }
         }
     }
 }

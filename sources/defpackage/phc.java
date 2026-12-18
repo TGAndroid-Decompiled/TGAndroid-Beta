@@ -1,81 +1,54 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class phc implements Runnable {
-    public final byte a;
-    public final xhc b;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class phc extends ug6 {
+    public boolean I;
+    public final lic J;
 
-    public phc(xhc xhcVar, byte b) {
-        this.a = b;
-        this.b = xhcVar;
+    public phc(lic licVar) {
+        this.J = licVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        xhc xhcVar = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = xhcVar.n;
-                if (editTextBoldCursor != null) {
-                    if (editTextBoldCursor.length() != 0) {
-                        xhcVar.c0[2].L(49);
-                        xhcVar.c0[2].P(false, 0.0f);
-                        xhcVar.a.d();
-                        return;
-                    }
-                    xhcVar.G0(true);
-                    return;
-                }
-                return;
-            case 1:
-                EditTextBoldCursor editTextBoldCursor2 = xhcVar.n;
-                if (editTextBoldCursor2 != null && editTextBoldCursor2.getVisibility() == 0) {
-                    xhcVar.n.requestFocus();
-                    bm.H3(xhcVar.n);
-                    return;
-                }
-                return;
-            case 2:
-                yl6 yl6Var = xhcVar.s;
-                if (yl6Var != null && yl6Var.getVisibility() == 0) {
-                    xhcVar.s.f[0].requestFocus();
-                    return;
-                }
-                return;
-            case 3:
-                if (xhcVar.d0 != null) {
-                    xhcVar.G0(false);
-                    return;
-                }
-                return;
-            case 4:
-                xhcVar.q0();
-                return;
-            case 5:
-                bm.g3(new phc(xhcVar, (byte) 7), 150L);
-                return;
-            case 6:
-                xhcVar.J0();
-                return;
-            case 7:
-                zm2[] zm2VarArr = xhcVar.s.f;
-                int length = zm2VarArr.length;
-                while (i < length) {
-                    zm2VarArr[i].B(0.0f);
-                    i++;
-                }
-                return;
+    public final void a0(bl2 bl2Var, zn9 zn9Var) {
+        boolean z = g31.a;
+        try {
+            super.a0(bl2Var, zn9Var);
+        } catch (IndexOutOfBoundsException e) {
+            pj4.g(e, true);
+            cm.f3(new stb(this, (byte) 22));
         }
-        while (true) {
-            zm2[] zm2VarArr2 = xhcVar.s.f;
-            if (i < zm2VarArr2.length) {
-                zm2VarArr2[i].B(0.0f);
-                i++;
-            } else {
-                return;
-            }
+    }
+
+    @Override
+    public final void a1(View view, View view2, int i, int i2) {
+        this.I = true;
+        super.a1(view, view2, i, i2);
+        this.I = false;
+    }
+
+    @Override
+    public final void g1(int i, int i2) {
+        if (this.I) {
+            i2 -= this.J.R.getPaddingTop();
         }
+        super.g1(i, i2);
+    }
+
+    @Override
+    public final int n0(int r17, defpackage.bl2 r18, defpackage.zn9 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.phc.n0(int, bl2, zn9):int");
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, zn9 zn9Var, int i) {
+        if (this.J.y > 0 && i == 1) {
+            super.u0(recyclerView, zn9Var, i);
+            return;
+        }
+        wg6 wg6Var = new wg6(recyclerView.getContext(), 0);
+        wg6Var.a = i;
+        v0(wg6Var);
     }
 }

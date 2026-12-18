@@ -1,193 +1,95 @@
 package defpackage;
 
-import android.media.MediaCodecInfo;
-import android.os.Build;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-public abstract class rt6 {
-    public static final HashMap a = new HashMap();
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+public final class rt6 extends AnimatedPhoneNumberEditText {
+    public final byte g2;
+    public final tt6 h2;
 
-    public static void a(String str, ArrayList arrayList) {
-        if ("audio/raw".equals(str)) {
-            if (Build.VERSION.SDK_INT < 26 && Build.DEVICE.equals("R9") && arrayList.size() == 1 && ((it6) arrayList.get(0)).a.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
-                arrayList.add(it6.i("OMX.google.raw.decoder", "audio/raw", "audio/raw", null, false, true, false, false));
-            }
-            Collections.sort(arrayList, new s01(new ji6((byte) 7), (byte) 6));
-        }
-        if (Build.VERSION.SDK_INT < 32 && arrayList.size() > 1 && "OMX.qti.audio.decoder.flac".equals(((it6) arrayList.get(0)).a)) {
-            arrayList.add((it6) arrayList.remove(0));
-        }
+    public rt6(tt6 tt6Var, Context context, byte b) {
+        super(context);
+        this.g2 = b;
+        this.h2 = tt6Var;
     }
 
-    public static MediaCodecInfo.CodecProfileLevel b(int i, int i2) {
-        MediaCodecInfo.CodecProfileLevel codecProfileLevel = new MediaCodecInfo.CodecProfileLevel();
-        codecProfileLevel.profile = i;
-        codecProfileLevel.level = i2;
-        return codecProfileLevel;
-    }
-
-    public static String c(is4 is4Var) {
-        cn2 d;
-        boolean z;
-        String str = is4Var.t;
-        if ("audio/eac3-joc".equals(str)) {
-            if (!Objects.equals(Build.MANUFACTURER, "Google")) {
-                return "audio/eac3";
-            }
-            return null;
-        } else if (!"audio/vnd.dts.hd".equals(str) && !"audio/vnd.dts.uhd;profile=p2".equals(str)) {
-            if ("video/dolby-vision".equals(str) && (d = dn2.d(is4Var)) != null && (z = d.c)) {
-                o7f.p(z);
-                int i = d.a;
-                if (i != 16 && i != 256) {
-                    if (i == 512) {
-                        return "video/avc";
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.g2;
+        float f = 1.0f;
+        tt6 tt6Var = this.h2;
+        switch (b) {
+            case 0:
+                super.onFocusChanged(z, i, rect);
+                l98 l98Var = tt6Var.f;
+                if (!z && !tt6Var.b.isFocused()) {
+                    f = 0.0f;
+                }
+                l98Var.b(f, f, true);
+                if (z) {
+                    tt6Var.k0.c.setEditText(this);
+                    return;
+                }
+                return;
+            default:
+                super.onFocusChanged(z, i, rect);
+                ut6 ut6Var = tt6Var.k0;
+                l98 l98Var2 = tt6Var.f;
+                if (!z && !tt6Var.a.isFocused()) {
+                    f = 0.0f;
+                }
+                l98Var2.b(f, f, true);
+                if (z) {
+                    ut6Var.c.setEditText(this);
+                    ut6Var.c.setDispatchBackWhenEmpty(true);
+                    if (tt6Var.I == 2) {
+                        tt6.n(tt6Var, on6.M0(2131742278, null));
+                        return;
                     }
-                    if (i == 1024) {
-                        no2 no2Var = is4Var.L;
-                        if (no2Var == null || no2Var.c != 6 || no2Var.b != 1) {
-                            return "video/av01";
-                        }
-                        return null;
-                    }
+                    return;
+                } else if (tt6Var.I == 2) {
+                    tt6.n(tt6Var, null);
+                    return;
                 } else {
-                    return "video/hevc";
+                    return;
                 }
-            }
-            if ("video/mv-hevc".equals(str)) {
-                return "video/hevc";
-            }
-            return null;
-        } else {
-            return "audio/vnd.dts";
         }
     }
 
-    public static String d(MediaCodecInfo mediaCodecInfo, String str, String str2) {
-        String[] supportedTypes;
-        for (String str3 : mediaCodecInfo.getSupportedTypes()) {
-            if (str3.equalsIgnoreCase(str2)) {
-                return str3;
-            }
-        }
-        if (str2.equals("video/dolby-vision")) {
-            if ("OMX.MS.HEVCDV.Decoder".equals(str)) {
-                return "video/hevcdv";
-            }
-            if ("OMX.RTK.video.decoder".equals(str) || "OMX.realtek.video.decoder.tunneled".equals(str)) {
-                return "video/dv_hevc";
-            }
-            return null;
-        } else if (str2.equals("video/mv-hevc")) {
-            if ("c2.qti.mvhevc.decoder".equals(str) || "c2.qti.mvhevc.decoder.secure".equals(str)) {
-                return "video/x-mvhevc";
-            }
-            return null;
-        } else if (str2.equals("audio/alac") && "OMX.lge.alac.decoder".equals(str)) {
-            return "audio/x-lg-alac";
-        } else {
-            if (str2.equals("audio/flac") && "OMX.lge.flac.decoder".equals(str)) {
-                return "audio/x-lg-flac";
-            }
-            if (str2.equals("audio/ac3") && "OMX.lge.ac3.decoder".equals(str)) {
-                return "audio/lg-ac3";
-            }
-            return null;
-        }
-    }
-
-    public static synchronized List e(String str, boolean z, boolean z2) {
-        synchronized (rt6.class) {
-            nt6 nt6Var = new nt6(str, z, z2);
-            HashMap hashMap = a;
-            List list = (List) hashMap.get(nt6Var);
-            if (list != null) {
-                return list;
-            }
-            ArrayList f = f(nt6Var, new w41(z, z2, str.equals("video/mv-hevc")));
-            if (z && f.isEmpty() && Build.VERSION.SDK_INT == 23) {
-                f = f(nt6Var, new ilf((byte) 21));
-                if (!f.isEmpty()) {
-                    nqd.f("MediaCodecUtil", "MediaCodecList API didn't list secure decoder for: " + str + ". Assuming: " + ((it6) f.get(0)).a);
+    @Override
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        switch (this.g2) {
+            case 1:
+                tt6 tt6Var = this.h2;
+                rt6 rt6Var = tt6Var.a;
+                if (i == 67 && tt6Var.b.length() == 0) {
+                    rt6Var.requestFocus();
+                    rt6Var.setSelection(rt6Var.length());
+                    rt6Var.dispatchKeyEvent(keyEvent);
                 }
-            }
-            a(str, f);
-            bv5 q = bv5.q(f);
-            hashMap.put(nt6Var, q);
-            return q;
+                return super.onKeyDown(i, keyEvent);
+            default:
+                return super.onKeyDown(i, keyEvent);
         }
     }
 
-    public static java.util.ArrayList f(defpackage.nt6 r20, defpackage.pt6 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rt6.f(nt6, pt6):java.util.ArrayList");
-    }
-
-    public static li9 g(is4 is4Var, boolean z, boolean z2) {
-        Iterable e;
-        List e2 = e(is4Var.t, z, z2);
-        String c = c(is4Var);
-        if (c == null) {
-            zu5 zu5Var = bv5.b;
-            e = li9.e;
-        } else {
-            e = e(c, z, z2);
-        }
-        yu5 p = bv5.p();
-        p.d(e2);
-        p.d(e);
-        return p.f();
-    }
-
-    public static boolean h(MediaCodecInfo mediaCodecInfo, String str, boolean z, String str2) {
-        if (!mediaCodecInfo.isEncoder()) {
-            if (z || !str.endsWith(".secure")) {
-                int i = Build.VERSION.SDK_INT;
-                if (i < 24 && (("OMX.SEC.aac.dec".equals(str) || "OMX.Exynos.AAC.Decoder".equals(str)) && "samsung".equals(Build.MANUFACTURER))) {
-                    String str3 = Build.DEVICE;
-                    if (str3.startsWith("zeroflte") || str3.startsWith("zerolte") || str3.startsWith("zenlte") || "SC-05G".equals(str3) || "marinelteatt".equals(str3) || "404SC".equals(str3) || "SC-04G".equals(str3) || "SCV31".equals(str3)) {
-                        return false;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.g2) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    ut6 ut6Var = this.h2.k0;
+                    short s = ut6.F0;
+                    if (!ut6Var.V1(this)) {
+                        clearFocus();
+                        requestFocus();
                     }
                 }
-                if (i != 23 || !"audio/eac3-joc".equals(str2) || !"OMX.MTK.AUDIO.DECODER.DSPAC3".equals(str)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        return false;
-    }
-
-    public static boolean i(MediaCodecInfo mediaCodecInfo, String str) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return mediaCodecInfo.isHardwareAccelerated();
-        }
-        return !j(mediaCodecInfo, str);
-    }
-
-    public static boolean j(MediaCodecInfo mediaCodecInfo, String str) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return mediaCodecInfo.isSoftwareOnly();
-        }
-        if (!wm7.i(str)) {
-            String c = t2e.c(mediaCodecInfo.getName());
-            if (!c.startsWith("arc.")) {
-                if (!c.startsWith("omx.google.") && !c.startsWith("omx.ffmpeg.")) {
-                    if ((!c.startsWith("omx.sec.") || !c.contains(".sw.")) && !c.equals("omx.qcom.video.decoder.hevcswvdec") && !c.startsWith("c2.android.") && !c.startsWith("c2.google.")) {
-                        if (c.startsWith("omx.") || c.startsWith("c2.")) {
-                            return false;
-                        }
-                        return true;
-                    }
-                    return true;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
     }
 }

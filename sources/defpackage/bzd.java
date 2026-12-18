@@ -1,50 +1,28 @@
 package defpackage;
+public final class bzd extends mxd {
+    public static final bzd n = new bzd(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class bzd extends iyd {
-    public final jzd s;
+    public bzd(Object obj, Object[] objArr, int i) {
+        super((byte) 0);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
 
-    public bzd(jzd jzdVar) {
-        super((byte) 4);
-        this.s = jzdVar;
+    public static defpackage.bzd c(int r19, java.lang.Object[] r20, defpackage.lq r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bzd.c(int, java.lang.Object[], lq):bzd");
     }
 
     @Override
-    public final sxd B() {
-        return new vyd(this);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object obj2 = this.s.get(entry.getKey());
-            if (obj2 != null && obj2.equals(entry.getValue())) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        return ghf.a(this.s.entrySet());
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return A().listIterator(0);
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bzd.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
     public final int size() {
-        return this.s.d.size();
-    }
-
-    @Override
-    public final fkc u() {
-        return A().listIterator(0);
+        return this.h;
     }
 }

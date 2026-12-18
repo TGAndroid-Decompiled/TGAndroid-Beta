@@ -1,32 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class p6a implements Runnable {
-    public final byte a;
-    public final v6a b;
-    public final TLRPC.TL_encryptedChatDiscarded c;
+import java.util.ArrayList;
+public final class p6a implements x7a {
+    public final q6a a;
 
-    public p6a(v6a v6aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
-        this.a = b;
-        this.b = v6aVar;
-        this.c = tL_encryptedChatDiscarded;
+    public p6a(q6a q6aVar) {
+        this.a = q6aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
-        v6a v6aVar = this.b;
-        switch (b) {
-            case 0:
-                v6aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
-                v6aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
-                return;
-            default:
-                v6aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
-                v6aVar.getMessagesStorage().a2(tL_encryptedChatDiscarded);
-                v6aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
-                return;
-        }
+    public final void onRejoinRequested() {
+        cm.f3(new w0a(this, (byte) 7));
+    }
+
+    @Override
+    public final void onStreamChannels(ArrayList arrayList) {
+        cm.f3(new ay9(this, arrayList, (byte) 15));
     }
 }

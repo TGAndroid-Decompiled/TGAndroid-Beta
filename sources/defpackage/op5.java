@@ -1,34 +1,38 @@
 package defpackage;
 
-import java.io.InputStream;
-public abstract class op5 extends o10 {
-    public static String b(int i, int i2, byte[] bArr) {
-        try {
-            String str = new String(bArr, i, i2, "ISO-8859-1");
-            int indexOf = str.indexOf(0);
-            if (indexOf < 0) {
-                return str;
-            }
-            return str.substring(0, indexOf);
-        } catch (Exception unused) {
-            return "";
-        }
+import java.util.LinkedHashMap;
+public final class op5 implements tu3 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public op5(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static boolean c(InputStream inputStream) {
-        boolean z;
-        inputStream.mark(3);
-        try {
-            if (inputStream.read() == 84 && inputStream.read() == 65) {
-                if (inputStream.read() == 71) {
-                    z = true;
-                    return z;
+    @Override
+    public final void dispose() {
+        switch (this.a) {
+            case 0:
+                ((pp5) this.b).c.removeCallbacks((ibc) this.c);
+                return;
+            default:
+                String str = (String) this.b;
+                mv7 mv7Var = (mv7) this.c;
+                synchronized (nv7.b) {
+                    LinkedHashMap linkedHashMap = nv7.c;
+                    nv7 nv7Var = (nv7) linkedHashMap.get(str);
+                    if (nv7Var != null) {
+                        nv7Var.a.remove(mv7Var);
+                        if (nv7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            nv7Var.stopWatching();
+                        }
+                    }
                 }
-            }
-            z = false;
-            return z;
-        } finally {
-            inputStream.reset();
+                return;
         }
     }
 }

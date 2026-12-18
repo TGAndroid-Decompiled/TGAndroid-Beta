@@ -1,39 +1,46 @@
 package defpackage;
-public final class crf extends puf {
-    private static final tuf zzb = new Object();
-    private static final crf zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzi;
-    private long zzk;
-    private suf zzh = quf.d;
-    private xuf zzj = lwf.d;
+public final class crf {
+    public final byte a;
 
-    static {
-        crf crfVar = new crf();
-        zzd = crfVar;
-        puf.e(crf.class, crfVar);
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = jqf.a(j, bArr);
+                    byte a2 = jqf.a(j + 1, bArr);
+                    crf crfVar = rqf.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
+                    }
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    wd5.i();
+                    return 0;
+                }
+            } else {
+                byte a3 = jqf.a(j, bArr);
+                crf crfVar2 = rqf.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
+            }
+            return i ^ i3;
+        }
+        crf crfVar3 = rqf.a;
+        if (i > -12) {
+            return -1;
+        }
+        return i;
     }
 
-    @Override
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new ouf(zzd);
-                }
-                return new crf();
-            }
-            return new mwf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", yle.x, "zzg", bm2.r, "zzh", kn7.y, "zzi", kn7.n, "zzj", qqf.class, "zzk"});
-        }
-        return (byte) 1;
+    public final int b(java.lang.String r26, byte[] r27, int r28, int r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.crf.b(java.lang.String, byte[], int, int):int");
+    }
+
+    public final boolean c(int r23, int r24, byte[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.crf.c(int, int, byte[]):boolean");
     }
 }

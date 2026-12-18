@@ -1,43 +1,27 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.lang.reflect.InvocationTargetException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class gad extends ep {
-    public final Pattern d;
+import android.animation.ValueAnimator;
+public final class gad implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final vbd b;
 
-    public gad() {
-        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
-        this.d = Pattern.compile("\\A\\d+");
+    public gad(vbd vbdVar, byte b) {
+        this.a = b;
+        this.b = vbdVar;
     }
 
     @Override
-    public final boolean b() {
-        int i;
-        PackageInfo packageInfo;
-        boolean b = super.b();
-        if (b && (i = Build.VERSION.SDK_INT) < 29) {
-            boolean z = fad.a;
-            if (i >= 26) {
-                packageInfo = bx5.c();
-            } else {
-                try {
-                    packageInfo = fad.b();
-                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-                    packageInfo = null;
-                }
-            }
-            if (packageInfo == null) {
-                return false;
-            }
-            Matcher matcher = this.d.matcher(packageInfo.versionName);
-            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
-                return false;
-            }
-            return true;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        vbd vbdVar = this.b;
+        switch (b) {
+            case 0:
+                vbdVar.a1(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                vbdVar.T0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vbdVar.j1();
+                return;
         }
-        return b;
     }
 }

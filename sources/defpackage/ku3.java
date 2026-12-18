@@ -1,27 +1,38 @@
 package defpackage;
-public final class ku3 implements Runnable {
-    public final byte a;
-    public final mu3 b;
-    public final nu3 c;
 
-    public ku3(mu3 mu3Var, nu3 nu3Var, byte b) {
-        this.a = b;
-        this.b = mu3Var;
-        this.c = nu3Var;
-    }
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+public final class ku3 {
+    public static ArrayList j;
+    public static ku3 k;
+    public static final ArrayList l = new ArrayList();
+    public static final rw m = new rw((byte) 6);
+    public ArrayList a;
+    public SparseIntArray b;
+    public ArrayList c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean h;
+    public o1 i;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        nu3 nu3Var = this.c;
-        mu3 mu3Var = this.b;
-        switch (b) {
-            case 0:
-                nu3Var.I(mu3Var.a, mu3Var.b);
-                return;
-            default:
-                nu3Var.y(mu3Var.a, mu3Var.b);
-                return;
+    public static void a(Runnable runnable) {
+        if (Thread.currentThread() != a.d.getLooper().getThread()) {
+            boolean z = g31.a;
+            pj4.g(new RuntimeException("wrong thread"), true);
+            return;
         }
+        if (j == null) {
+            ArrayList arrayList = l;
+            if (!arrayList.isEmpty()) {
+                j = (ArrayList) nk4.n(1, arrayList);
+            } else {
+                j = new ArrayList(100);
+            }
+            cm.f3(m);
+        }
+        j.add(runnable);
     }
 }

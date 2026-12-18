@@ -1,22 +1,49 @@
 package defpackage;
-public enum a6c extends e7c {
-    public a6c() {
-        super("MarkupDeclarationOpen", 43);
+
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class a6c extends Drawable {
+    public final RectF a = new RectF();
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final float f;
+
+    public a6c(int i, int i2, int i3, int i4, float f) {
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = f;
     }
 
     @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        if (ul1Var.k("--")) {
-            o4cVar.n.s();
-            o4cVar.c = e7c.i0;
-        } else if (ul1Var.l("DOCTYPE")) {
-            o4cVar.c = e7c.o0;
-        } else if (ul1Var.k("[CDATA[")) {
-            o4cVar.e();
-            o4cVar.c = e7c.E0;
-        } else {
-            o4cVar.m(this);
-            o4cVar.a(e7c.g0);
-        }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        rectF.left += this.b;
+        rectF.top += this.c;
+        rectF.right -= this.d;
+        rectF.bottom -= this.e;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, j6c.z);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

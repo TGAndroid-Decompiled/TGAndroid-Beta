@@ -1,28 +1,38 @@
 package defpackage;
-public final class jcf {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final evf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public abstract class jcf {
+    public static final int[] a;
+    public static final int[] b;
 
-    public jcf(j8f j8fVar) {
-        this.a = j8fVar.a;
-        this.b = j8fVar.b;
-        this.c = j8fVar.c;
-        this.d = j8fVar.d;
-        this.e = (evf) j8fVar.k;
-        this.f = j8fVar.e;
-        this.g = j8fVar.f;
-        this.h = j8fVar.g;
-        this.i = j8fVar.h;
-        this.j = j8fVar.i;
-        this.k = j8fVar.j;
+    static {
+        int[] iArr = new int[qff.values().length];
+        b = iArr;
+        try {
+            iArr[qff.BYTE_STRING.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            b[qff.MESSAGE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            int[] iArr2 = b;
+            qff qffVar = qff.VOID;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[wz8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

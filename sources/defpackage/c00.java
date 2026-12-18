@@ -1,110 +1,97 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.os.Bundle;
 import android.view.View;
-import android.widget.LinearLayout;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class c00 extends LinearLayout implements qv7 {
-    public final mf0 a;
-    public final jo b;
-    public final jo c;
-    public final jo d;
-    public final ip2[] e;
-    public boolean f;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class c00 implements View.OnClickListener {
+    public final byte a;
+    public final long b;
+    public final Object c;
 
-    public c00(Context context, cyb cybVar) {
-        super(context);
-        this.e = new ip2[1];
-        setOrientation(0);
-        jo joVar = new jo(context, false, false, false);
-        this.c = joVar;
-        int i = gyb.A6;
-        izb.U(joVar, i, cybVar);
-        joVar.setTextSize(bm.M(15.0f));
-        joVar.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        joVar.setEllipsizeByGradient(true);
-        jo joVar2 = new jo(context, false, false, false);
-        this.d = joVar2;
-        izb.U(joVar2, gyb.s6, cybVar);
-        joVar2.setTextSize(bm.M(15.0f));
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        jo joVar3 = new jo(context, false, false, false);
-        this.b = joVar3;
-        joVar3.setTextSize(bm.M(15.0f));
-        joVar3.setPadding(bm.M(20.0f), 0, 0, 0);
-        izb.U(joVar3, i, cybVar);
-        joVar3.setTypeface(bm.o());
-        joVar3.setGravity(17);
-        addView(joVar3, l3f.p(66, -2, 0.0f, 16));
-        addView(mf0Var, l3f.p(32, 32, 0.0f, 16));
-        addView(joVar, l3f.p(0, -2, 1.0f, 16));
-        addView(joVar2, l3f.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
+    public c00(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        jo joVar = this.b;
-        if (z && i <= 3) {
-            if (i == 1) {
-                joVar.c(ry3.p("🥇", joVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                k00 k00Var = (k00) obj;
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (!muc.C(j)) {
+                        Bundle bundle = new Bundle();
+                        if (j > 0) {
+                            bundle.putLong("user_id", j);
+                            if (j == ztc.h(k00Var.a).e()) {
+                                bundle.putBoolean("my_profile", true);
+                            }
+                        } else {
+                            bundle.putLong("chat_id", -j);
+                        }
+                        bundle.putBoolean("open_gifts", true);
+                        S.presentFragment(new ProfileActivity(bundle, null));
+                    } else {
+                        return;
+                    }
+                }
+                Runnable runnable = k00Var.h2;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                k00Var.dismiss();
                 return;
-            } else if (i == 2) {
-                joVar.c(ry3.p("🥈", joVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+            case 1:
+                bp3 bp3Var = (bp3) obj;
+                ep7 messagesController = bp3Var.getMessagesController();
+                long j2 = this.b;
+                boolean p2 = messagesController.p2(j2, 0L, null);
+                if (!p2) {
+                    bp3Var.getNotificationsController().T(j2, 3, 0L);
+                } else {
+                    bp3Var.getNotificationsController().T(j2, 4, 0L);
+                }
+                d51.A(bp3Var, !p2, null).j();
+                bp3Var.finishPreviewFragment();
                 return;
-            } else if (i == 3) {
-                joVar.c(ry3.p("🥉", joVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+            case 2:
+                u75 u75Var = (u75) obj;
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    u75Var.dismiss();
+                    S2.presentFragment(ProfileActivity.i3(j));
+                    return;
+                }
                 return;
-            } else {
+            case 3:
+                d86 d86Var = (d86) obj;
+                d86Var.dismiss();
+                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
+                tL_messages_importChatInvite.hash = d86Var.l1;
+                ConnectionsManager.getInstance(d86Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new c45(d86Var, this.b, tL_messages_importChatInvite, (byte) 1), 2);
                 return;
-            }
+            case 4:
+                xl8 xl8Var = (xl8) obj;
+                Bundle bundle2 = new Bundle();
+                if (j >= 0) {
+                    bundle2.putLong("user_id", j);
+                } else {
+                    bundle2.putLong("chat_id", -j);
+                }
+                xl8Var.n0.L(new ProfileActivity(bundle2, null));
+                return;
+            default:
+                ((pl9) obj).f.a(Long.valueOf(j));
+                return;
         }
-        if (i >= 10000) {
-            joVar.setTextSize(bm.M(12.0f));
-        } else if (i >= 1000) {
-            joVar.setTextSize(bm.M(14.0f));
-        } else {
-            joVar.setTextSize(bm.M(15.0f));
-        }
-        joVar.c(Integer.toString(i), z2, true);
-    }
-
-    public final void b(TLRPC.User user) {
-        ad0 ad0Var = new ad0((cyb) null);
-        ad0Var.q(user);
-        mf0 mf0Var = this.a;
-        mf0Var.g(user, ad0Var);
-        mf0Var.setRoundRadius(bm.M(16.0f));
-        this.c.setText(wlc.r(user));
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        this.b.invalidate();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            canvas.drawLine(bm.M(112.0f), getMeasuredHeight() - 1, getMeasuredWidth() - bm.M(16.0f), getMeasuredHeight(), gyb.h0);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        uv7.e().b(this, uv7.n4);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        uv7.e().n(this, uv7.n4);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(52.0f), 1073741824));
     }
 }

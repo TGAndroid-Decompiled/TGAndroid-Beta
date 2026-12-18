@@ -1,44 +1,48 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class dwc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
+public abstract class dwc {
+    public static final ExecutorService a;
 
-    public dwc(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 2;
-        this.b = voIPService;
-        this.d = tLObject;
-        this.c = tL_error;
+    static {
+        ph3 ph3Var = new ph3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), ph3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new nb4(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.d;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
-                return;
-            case 1:
-                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
-                return;
-            default:
-                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
-                return;
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new t6c(countDownLatch, (byte) 15));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
+        } else {
+            countDownLatch.await(4000L, timeUnit);
         }
-    }
-
-    public dwc(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
-        this.d = tLObject;
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else if (!task.isCanceled()) {
+            if (task.isComplete()) {
+                ffa.o(task.getException());
+                return;
+            }
+            throw new TimeoutException();
+        } else {
+            throw new CancellationException("Task is already canceled");
+        }
     }
 }

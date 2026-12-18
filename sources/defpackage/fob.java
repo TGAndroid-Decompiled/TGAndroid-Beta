@@ -1,27 +1,31 @@
 package defpackage;
-public final class fob extends IllegalStateException {
+
+import org.telegram.tgnet.tl.TL_stories;
+public final class fob implements Runnable {
     public final byte a;
-    public final int b;
+    public final gob b;
+    public final TL_stories.PeerStories c;
 
-    public fob(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fob.<init>(int, int):void");
+    public fob(gob gobVar, TL_stories.PeerStories peerStories, byte b) {
+        this.a = b;
+        this.b = gobVar;
+        this.c = peerStories;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && fob.class == obj.getClass()) {
-                fob fobVar = (fob) obj;
-                if (this.a == fobVar.a && this.b == fobVar.b) {
-                    return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TL_stories.PeerStories peerStories = this.c;
+        gob gobVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < peerStories.stories.size(); i++) {
+                    gobVar.l(gl3.n(peerStories.peer), peerStories.stories.get(i));
                 }
-                return false;
-            }
-            return false;
+                return;
+            default:
+                gobVar.g(gl3.n(peerStories.peer), peerStories);
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
     }
 }

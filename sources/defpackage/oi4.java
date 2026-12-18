@@ -1,31 +1,31 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class oi4 implements cnc {
+public final class oi4 implements Runnable {
     public final byte a;
-    public final nj4 b;
+    public final ti4 b;
 
-    public oi4(nj4 nj4Var, byte b) {
+    public oi4(ti4 ti4Var, byte b) {
         this.a = b;
-        this.b = nj4Var;
+        this.b = ti4Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        nj4 nj4Var = this.b;
+        ti4 ti4Var = this.b;
         switch (b) {
             case 0:
-                Boolean bool = (Boolean) obj;
-                nj4Var.finishFragment();
+                Runnable runnable = ti4Var.l;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
                 return;
-            case 1:
-            case 3:
-                nj4Var.t0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                return;
-            case 2:
             default:
-                nj4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                Runnable runnable2 = ti4Var.l;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
+                }
                 return;
         }
     }

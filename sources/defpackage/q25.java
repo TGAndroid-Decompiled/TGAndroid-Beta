@@ -1,27 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class q25 extends jic {
-    public static final int b = 0;
+import java.lang.ref.WeakReference;
+public final class q25 implements s25 {
+    public final WeakReference a;
+    public final r25 b;
 
-    static {
-        jic.h(new jic());
+    public q25(WeakReference weakReference, r25 r25Var) {
+        this.a = weakReference;
+        this.b = r25Var;
     }
 
     @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        fca fcaVar = (fca) view;
-        TLRPC.Chat chat = (TLRPC.Chat) kicVar.H;
-        fcaVar.h(chat.participants_count, chat);
-        fcaVar.setDivider(z);
-    }
-
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        fca fcaVar = new fca(context, false, false, cybVar, false);
-        fcaVar.setCellBackgroundVisible(false);
-        return fcaVar;
+    public final void a(p25 p25Var, int[] iArr) {
+        Object obj = this.a.get();
+        if (obj == null) {
+            t25.a().c(this);
+        } else {
+            this.b.c(obj, p25Var, iArr);
+        }
     }
 }

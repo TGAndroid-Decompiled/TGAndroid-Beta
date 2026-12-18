@@ -1,107 +1,78 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-public final class qy3 extends ny3 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public my3 c;
-    public boolean d;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.media.AudioManager;
+import android.os.PowerManager;
+import org.telegram.messenger.a;
+public final class qy3 implements SensorEventListener {
+    public byte H;
+    public int I;
+    public int J;
+    public long K;
+    public boolean M;
+    public boolean N;
+    public float P;
+    public final SensorManager a;
+    public final AudioManager b;
+    public final Sensor c;
+    public final Sensor d;
+    public final Sensor e;
+    public final Sensor f;
+    public final PowerManager.WakeLock h;
+    public boolean n;
+    public boolean r;
+    public b0d s;
+    public boolean w;
+    public long x;
+    public int y;
+    public long L = 0;
+    public float O = -100.0f;
+    public final float[] Q = new float[3];
+    public final float[] R = new float[3];
+    public final float[] S = new float[3];
 
-    @Override
-    public final boolean a() {
-        Bitmap[][] bitmapArr = ry3.f;
-        my3 my3Var = this.c;
-        if (bitmapArr[my3Var.a][my3Var.b] != null) {
-            return true;
+    public qy3() {
+        SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = sensorManager.getDefaultSensor(8);
+        Sensor defaultSensor = sensorManager.getDefaultSensor(10);
+        this.e = defaultSensor;
+        Sensor defaultSensor2 = sensorManager.getDefaultSensor(9);
+        this.f = defaultSensor2;
+        if (defaultSensor == null || defaultSensor2 == null) {
+            if (g31.a) {
+                pj4.b("gravity or linear sensor not found");
+            }
+            this.d = sensorManager.getDefaultSensor(1);
+            this.e = null;
+            this.f = null;
         }
-        return false;
+        this.h = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock2");
+        this.b = (AudioManager) a.b.getSystemService("audio");
     }
 
-    @Override
-    public final void b() {
-        if (!a()) {
-            my3 my3Var = this.c;
-            ry3.i(my3Var.a, my3Var.b);
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds;
+    public final void a() {
         int i;
-        int i2;
-        int i3;
-        int i4;
-        boolean z = this.d;
-        my3 my3Var = this.c;
-        if (!a()) {
-            ry3.i(my3Var.a, my3Var.b);
-            Paint paint = ry3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+        b0d b0dVar = this.s;
+        if (b0dVar == null) {
             return;
         }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            if (z2) {
-                i = ry3.c;
-            } else {
-                i = ry3.b;
-            }
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            if (z2) {
-                i2 = ry3.c;
-            } else {
-                i2 = ry3.b;
-            }
-            bounds.right = (i2 / 2) + centerX;
-            if (z2) {
-                i3 = ry3.c;
-            } else {
-                i3 = ry3.b;
-            }
-            bounds.top = centerY - (i3 / 2);
-            if (z2) {
-                i4 = ry3.c;
-            } else {
-                i4 = ry3.b;
-            }
-            bounds.bottom = (i4 / 2) + centerY;
+        if (this.r) {
+            i = 0;
         } else {
-            bounds = getBounds();
+            i = 3;
         }
-        if (!canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            if (z) {
-                canvas.save();
-                canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
-            }
-            canvas.drawBitmap(ry3.f[my3Var.a][my3Var.b], (Rect) null, bounds, e);
-            if (z) {
-                canvas.restore();
-            }
-        }
+        b0dVar.w0(i);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void onSensorChanged(android.hardware.SensorEvent r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qy3.onSensorChanged(android.hardware.SensorEvent):void");
     }
 
     @Override
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

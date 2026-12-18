@@ -1,3 +1,8 @@
 package defpackage;
-public final class tk0 extends i4e {
+
+import android.hardware.biometrics.BiometricPrompt;
+public abstract class tk0 {
+    public static void a(BiometricPrompt.Builder builder, int i) {
+        builder.setAllowedAuthenticators(i);
+    }
 }

@@ -1,11 +1,4 @@
 package defpackage;
-public final class f7b extends x31 {
-    public int y;
-
-    @Override
-    public final void setColor(int i) {
-        super.setColor(i);
-        this.y = i;
-        invalidate();
-    }
+public interface f7b {
+    void m(b7b b7bVar, float f, float f2);
 }

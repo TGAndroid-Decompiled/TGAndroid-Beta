@@ -1,3 +1,12 @@
 package defpackage;
-public final class zmd extends yed implements jnd {
+
+import android.view.View;
+public interface zmd {
+    void V();
+
+    View X();
+
+    void q(cod codVar);
+
+    void y();
 }

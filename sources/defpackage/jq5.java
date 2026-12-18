@@ -1,3 +1,3 @@
 package defpackage;
-public interface jq5 {
+public abstract class jq5 {
 }

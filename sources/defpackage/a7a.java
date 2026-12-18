@@ -1,60 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
-import org.telegram.ui.SecretMediaViewer;
-public final class a7a extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class a7a implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final fl8 b;
+    public final r7a b;
 
-    public a7a(fl8 fl8Var, byte b) {
+    public a7a(r7a r7aVar, byte b) {
         this.a = b;
-        this.b = fl8Var;
+        this.b = r7aVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        fl8 fl8Var = this.b;
+        r7a r7aVar = this.b;
         switch (b) {
             case 0:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) fl8Var.b;
-                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
-                cl8 cl8Var = secretMediaViewer.Z;
-                cl8Var.l0 = false;
-                if (cl8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) cl8Var.o0.getLayoutParams()).topMargin = cl8Var.m0;
-                    cl8Var.m0 = -1;
-                    cl8Var.requestLayout();
+                r7aVar.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                r7aVar.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 2:
+                r7aVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r7aVar.f.requestLayout();
+                return;
+            default:
+                r7aVar.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z2b z2bVar = r7aVar.I;
+                if (z2bVar.getTitleTextView() != null) {
+                    z2bVar.getTitleTextView().invalidate();
                     return;
                 }
-                return;
-            default:
-                ((SecretMediaViewer) fl8Var.b).Y.setTranslationY(0.0f);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                cl8 cl8Var = ((SecretMediaViewer) this.b.b).Z;
-                Method method = cl8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(cl8Var, null);
-                        return;
-                    } catch (Exception e) {
-                        cg4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
                 return;
         }
     }

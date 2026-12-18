@@ -18,17 +18,17 @@ public final class s5 implements View.OnClickListener {
         a aVar = this.b;
         switch (b) {
             case 0:
-                if (!aVar.o0 && (runnable = aVar.k0) != null) {
+                if (!aVar.r0 && (runnable = aVar.n0) != null) {
                     runnable.run();
                     return;
                 }
                 return;
             default:
-                if (!aVar.K && aVar.o0) {
+                if (!aVar.N && aVar.r0) {
                     aVar.r(true);
                     return;
                 }
-                d6 d6Var = aVar.v0;
+                d6 d6Var = aVar.y0;
                 if (d6Var != null) {
                     d6Var.b(-1);
                     return;

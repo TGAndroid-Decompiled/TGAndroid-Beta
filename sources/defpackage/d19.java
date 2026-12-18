@@ -1,124 +1,34 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.GradientDrawable;
+import android.app.Activity;
 import android.view.View;
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
-public final class d19 extends View implements j29 {
-    public final float[] E;
-    public boolean F;
-    public float G;
-    public float H;
-    public float[] I;
-    public long J;
-    public float K;
-    public int L;
-    public float M;
-    public int N;
-    public float O;
-    public int P;
-    public final ProfileActivity Q;
-    public final int a;
-    public final Rect b;
-    public final Rect c;
-    public final RectF d;
-    public final GradientDrawable e;
-    public final GradientDrawable f;
-    public final ValueAnimator h;
-    public final float[] n;
-    public final Paint r;
-    public final Paint s;
-    public final Paint w;
-    public final GradientDrawable[] x;
-    public final boolean[] y;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class d19 extends iia {
+    public final tm7 i2;
+    public final zha[] j2;
+    public final PremiumPreviewFragment k2;
 
-    public d19(org.telegram.ui.ProfileActivity r7, android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d19.<init>(org.telegram.ui.ProfileActivity, android.content.Context):void");
+    public d19(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, f6c f6cVar, int i2, tm7 tm7Var, zha[] zhaVarArr) {
+        super(premiumPreviewFragment2, activity, true, num, i, true, f6cVar, i2);
+        this.k2 = premiumPreviewFragment;
+        this.i2 = tm7Var;
+        this.j2 = zhaVarArr;
     }
 
     @Override
-    public final void a() {
-        Arrays.fill(this.y, false);
-        postInvalidateOnAnimation();
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
     }
 
     @Override
-    public final void b(boolean z) {
-        this.y[!z ? 1 : 0] = true;
-        postInvalidateOnAnimation();
-    }
-
-    @Override
-    public final void c() {
-        RectF rectF = ProfileActivity.s7;
-        this.Q.p4(false);
-    }
-
-    @Override
-    public final void d() {
-        invalidate();
-    }
-
-    public final void e(boolean z, float f) {
-        int i = (int) (255.0f * f);
-        this.e.setAlpha(i);
-        this.f.setAlpha(i);
-        this.r.setAlpha((int) (66.0f * f));
-        this.s.setAlpha((int) (85.0f * f));
-        this.w.setAlpha(i);
-        this.H = f;
-        if (!z) {
-            this.G = f;
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.i2.a(l, num);
+        zha zhaVar = this.j2[0];
+        if (zhaVar != null) {
+            this.k2.y0 = null;
+            zhaVar.dismiss();
         }
-        invalidate();
-    }
-
-    public final void f(boolean z, float f) {
-        if (z != this.F) {
-            this.F = z;
-            ValueAnimator valueAnimator = this.h;
-            valueAnimator.cancel();
-            float f2 = this.G;
-            float[] fArr = this.n;
-            float V1 = bm.V1(f2, fArr);
-            float f3 = 1.0f;
-            if (z) {
-                valueAnimator.setDuration(((1.0f - V1) * 250.0f) / f);
-            } else {
-                valueAnimator.setDuration((250.0f * V1) / f);
-            }
-            fArr[0] = V1;
-            if (!z) {
-                f3 = 0.0f;
-            }
-            fArr[1] = f3;
-            valueAnimator.start();
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d19.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
-        Rect rect = this.b;
-        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
-        Rect rect2 = this.c;
-        rect2.set(0, (int) (i2 - (bm.M(72.0f) * 0.5f)), i, i2);
-        this.e.setBounds(0, rect.bottom, i, bm.M(16.0f) + currentActionBarHeight);
-        RectF rectF = ProfileActivity.s7;
-        this.f.setBounds(0, ((i2 - this.Q.e2()) - bm.M(72.0f)) - bm.M(24.0f), i, rect2.top);
-        GradientDrawable[] gradientDrawableArr = this.x;
-        int i5 = i / 5;
-        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
-        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 }

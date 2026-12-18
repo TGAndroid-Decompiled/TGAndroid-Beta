@@ -1,41 +1,41 @@
 package defpackage;
-public final class lq7 implements hc1, ezc {
-    public final jc1 a;
-    public final mq7 b;
+public final class lq7 implements Runnable {
+    public final byte a;
+    public final sr7 b;
+    public final long c;
+    public final long d;
+    public final int e;
 
-    public lq7(mq7 mq7Var, jc1 jc1Var) {
-        this.b = mq7Var;
-        this.a = jc1Var;
+    public lq7(sr7 sr7Var, long j, int i, long j2) {
+        this.a = (byte) 2;
+        this.b = sr7Var;
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lq7.a():void");
     }
 
     @Override
-    public final void a(i8a i8aVar, int i) {
-        this.a.a(i8aVar, i);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lq7.run():void");
     }
 
-    @Override
-    public final bl9 b(Object obj, lw4 lw4Var) {
-        mq7 mq7Var = this.b;
-        ic1 ic1Var = new ic1(mq7Var, this);
-        bl9 E = this.a.E((qjc) obj, ic1Var);
-        if (E != null) {
-            mq7.h.set(mq7Var, null);
-        }
-        return E;
+    public lq7(sr7 sr7Var, int i, long j, long j2, byte b) {
+        this.a = b;
+        this.b = sr7Var;
+        this.e = i;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override
-    public final void e(Object obj) {
-        this.a.e(obj);
-    }
-
-    @Override
-    public final d03 getContext() {
-        return this.a.e;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    public lq7(sr7 sr7Var, long j, long j2, int i, byte b) {
+        this.a = b;
+        this.b = sr7Var;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
     }
 }

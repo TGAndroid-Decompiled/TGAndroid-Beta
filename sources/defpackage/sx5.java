@@ -1,43 +1,35 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public abstract class sx5 {
-    public static final int[] a;
+import java.util.Arrays;
+public final class sx5 {
+    public static final sx5 b;
+    public final float a;
 
     static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+        ?? obj = new Object();
+        obj.a = 0.5f;
+        b = new sx5(obj);
+    }
+
+    public sx5(ns4 ns4Var) {
+        this.a = ns4Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (!(obj instanceof sx5)) {
+            return false;
         }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+        sx5 sx5Var = (sx5) obj;
+        if (sx5.class.equals(sx5.class) && Float.compare(this.a, sx5Var.a) == 0 && ghf.a(null, null)) {
+            return true;
         }
-        try {
-            a[RoundingMode.UP.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{sx5.class, Float.valueOf(this.a), null});
     }
 }

@@ -1,56 +1,29 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class rb2 implements uf9 {
-    public final tb2 a;
+import android.content.Context;
+public final class rb2 extends k93 {
+    public final ub2 m2;
 
-    public rb2(tb2 tb2Var) {
-        this.a = tb2Var;
+    public rb2(ub2 ub2Var, Context context, f6c f6cVar, int i) {
+        super(i, f6cVar, context);
+        this.m2 = ub2Var;
     }
 
     @Override
-    public final void c(int i, View view) {
-        TLRPC.TL_username tL_username;
-        int i2;
-        int i3;
-        int i4;
-        tb2 tb2Var = this.a;
-        ub2 ub2Var = tb2Var.j3;
-        if ((view instanceof eg1) && (tL_username = ((eg1) view).w) != null) {
-            if (tL_username.editable) {
-                if (ub2Var.fragmentView instanceof ScrollView) {
-                    ub2Var.a.smoothScrollTo(0, ub2Var.E.getTop() - bm.M(128.0f));
-                }
-                ub2Var.b.requestFocus();
-                bm.H3(ub2Var.b);
-                return;
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ub2Var.getResourceProvider(), tb2Var.getContext());
-            if (tL_username.active) {
-                i2 = 2131743222;
-            } else {
-                i2 = 2131743229;
-            }
-            String M0 = ki6.M0(i2, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M0;
-            if (tL_username.active) {
-                i3 = 2131743221;
-            } else {
-                i3 = 2131743228;
-            }
-            deVar.U = ki6.M0(i3, null);
-            if (tL_username.active) {
-                i4 = 2131749046;
-            } else {
-                i4 = 2131744987;
-            }
-            alertDialog$Builder.j(ki6.M0(i4, null), new cf(this, tL_username, view, (byte) 27));
-            alertDialog$Builder.g(ki6.M0(2131752564, null), new p32((byte) 9));
-            alertDialog$Builder.o();
+    public final void H(int i, int i2) {
+        if (i2 > i) {
+            this.m2.I.C0(0, cm.M(30.0f), null);
         }
+    }
+
+    @Override
+    public final boolean onTextContextMenuItem(int i) {
+        if (i != 2131296496 && i != 16908320) {
+            if (i != 16908322 && i != 16908321) {
+                return super.onTextContextMenuItem(i);
+            }
+            return false;
+        }
+        return this.m2.n0();
     }
 }

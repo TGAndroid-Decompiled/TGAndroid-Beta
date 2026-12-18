@@ -1,177 +1,92 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class bo2 extends FrameLayout implements zxb {
-    public final cyb a;
-    public final mf0 b;
-    public final TextView c;
-    public final TextView d;
-    public boolean e;
-    public boolean f;
-    public Drawable h;
-    public ShapeDrawable n;
-    public int r;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class bo2 implements ActionMode.Callback {
+    public final byte a;
+    public final EditTextBoldCursor b;
 
-    public bo2(Context context, cyb cybVar) {
-        super(context);
-        this.a = cybVar;
-        setWillNotDraw(false);
-        mf0 mf0Var = new mf0(context);
-        this.b = mf0Var;
-        mf0Var.setRoundRadius(bm.M(8.0f));
-        addView(mf0Var, l3f.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(16);
-        addView(linearLayout, l3f.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(16);
-        textView.setTextSize(1, 16.0f);
-        textView.setTypeface(bm.q1("fonts/rmedium.ttf"));
-        linearLayout.addView(textView, l3f.o(-1, 20));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setIncludeFontPadding(false);
-        textView2.setGravity(16);
-        textView2.setTextSize(1, 14.0f);
-        linearLayout.addView(textView2, l3f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
-        updateColors();
+    public bo2(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
-    public static String b(TL_wallet.nftItem nftitem, String str) {
-        ArrayList<TL_wallet.nftAttribute> arrayList = nftitem.attributes;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            TL_wallet.nftAttribute nftattribute = arrayList.get(i);
-            i++;
-            TL_wallet.nftAttribute nftattribute2 = nftattribute;
-            if (TextUtils.equals(nftattribute2.trait_type, str)) {
-                return nftattribute2.value;
-            }
-        }
-        return null;
-    }
-
-    public static vt5 c(TL_wallet.nftItem nftitem, boolean z) {
-        TLRPC.WebDocument webDocument;
-        if ((!z || (webDocument = nftitem.image_small) == null) && (webDocument = nftitem.image) == null) {
-            webDocument = nftitem.image_small;
-        }
-        if (webDocument == null) {
-            return null;
-        }
-        return vt5.p(p8d.c(webDocument));
-    }
-
-    public void setGrid(boolean z) {
-        FrameLayout.LayoutParams d;
-        float f;
+    @Override
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        on2 on2Var;
+        ClipboardManager clipboardManager;
+        ClipData primaryClip;
         int i;
-        if (this.f == z) {
-            return;
-        }
-        this.f = z;
-        if (z) {
-            d = l3f.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
-        } else {
-            d = l3f.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
-        }
-        mf0 mf0Var = this.b;
-        mf0Var.setLayoutParams(d);
-        if (z) {
-            f = 11.0f;
-        } else {
-            f = 8.0f;
-        }
-        mf0Var.setRoundRadius(bm.M(f));
-        View view = (View) this.c.getParent();
-        if (z) {
-            i = 8;
-        } else {
-            i = 0;
-        }
-        view.setVisibility(i);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.A6));
-        hashSet.add(Integer.valueOf(gyb.t6));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        int u0;
-        super.onDraw(canvas);
-        if (this.h != null && this.n != null && (u0 = gyb.u0(gyb.s6, this.a)) != this.r) {
-            this.r = u0;
-            this.h.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-            gyb.A1(gyb.p1(0.1f, u0), this.n);
-            mf0 mf0Var = this.b;
-            if (mf0Var != null) {
-                mf0Var.invalidate();
-            }
-        }
-        if (this.e) {
-            if (ki6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(71.0f);
-            }
-            float f = M;
-            float height = getHeight() - 1;
-            int width = getWidth();
-            if (ki6.a0) {
-                i = bm.M(71.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f, height, width - i, getHeight(), gyb.h0);
+        switch (this.a) {
+            case 0:
+                co2 co2Var = (co2) this.b;
+                if (menuItem.getItemId() == 16908322) {
+                    if (co2Var.getParent() instanceof on2) {
+                        on2Var = (on2) co2Var.getParent();
+                    } else {
+                        on2Var = null;
+                    }
+                    if (on2Var != null && (clipboardManager = (ClipboardManager) co2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
+                        String charSequence = primaryClip.getItemAt(0).getText().toString();
+                        try {
+                            i = Integer.parseInt(charSequence);
+                        } catch (Exception unused) {
+                            i = -1;
+                        }
+                        if (i > 0) {
+                            on2Var.c(charSequence, true);
+                        }
+                    }
+                    co2Var.m();
+                }
+                return true;
+            default:
+                return false;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.f) {
-            f = 112.0f;
-        } else {
-            f = 58.0f;
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                menu.add(0, 16908322, 0, 17039371);
+                return true;
+            default:
+                return true;
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(bm.M(f), 1073741824));
     }
 
     @Override
-    public final void updateColors() {
-        setBackgroundColor(0);
-        int i = gyb.A6;
-        cyb cybVar = this.a;
-        this.c.setTextColor(gyb.u0(i, cybVar));
-        this.d.setTextColor(gyb.u0(gyb.t6, cybVar));
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                if (((yv9) this.b).length() != 0) {
+                    return false;
+                }
+                for (int size = menu.size() - 1; size >= 0; size--) {
+                    int itemId = menu.getItem(size).getItemId();
+                    if (itemId != 16908322 && itemId != 16908337) {
+                        menu.removeItem(itemId);
+                    }
+                }
+                return true;
+        }
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
     }
 }

@@ -1,34 +1,41 @@
 package defpackage;
-public final class n02 {
-    public static final n02 a;
-    public static final n02 b;
-    public static final n02 c;
-    public static final n02 d;
-    public static final n02 e;
-    public static final n02 f;
-    public static final n02[] h;
 
-    static {
-        ?? r0 = new Enum("VOICE", 0);
-        a = r0;
-        ?? r1 = new Enum("VIDEO", 1);
-        b = r1;
-        ?? r3 = new Enum("STICKER", 2);
-        c = r3;
-        ?? r5 = new Enum("KEYBOARD", 3);
-        d = r5;
-        ?? r7 = new Enum("SMILE", 4);
-        e = r7;
-        ?? r9 = new Enum("GIF", 5);
-        f = r9;
-        h = new n02[]{r0, r1, r3, r5, r7, r9};
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class n02 implements ViewTreeObserver.OnPreDrawListener {
+    public final yz1 a;
+    public final float b;
+    public final float c;
+    public final ChatActivityEnterView d;
+
+    public n02(ChatActivityEnterView chatActivityEnterView, yz1 yz1Var, float f, float f2) {
+        this.d = chatActivityEnterView;
+        this.a = yz1Var;
+        this.b = f;
+        this.c = f2;
     }
 
-    public static n02 valueOf(String str) {
-        return (n02) Enum.valueOf(n02.class, str);
-    }
-
-    public static n02[] values() {
-        return (n02[]) h.clone();
+    @Override
+    public final boolean onPreDraw() {
+        zoa zoaVar;
+        yz1 yz1Var = this.a;
+        yz1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+        ChatActivityEnterView chatActivityEnterView = this.d;
+        xy1 xy1Var = chatActivityEnterView.U0;
+        if (chatActivityEnterView.I0 == yz1Var && (zoaVar = chatActivityEnterView.t0) != null && zoaVar.getVisibility() != 0) {
+            float left = (this.b - yz1Var.getLeft()) - chatActivityEnterView.L;
+            float left2 = this.c - xy1Var.getLeft();
+            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+            duration.setInterpolator(i83.f);
+            duration.addUpdateListener(new m02(this, left, left2, (byte) 0));
+            duration.addListener(new v5(this, duration, (byte) 14));
+            chatActivityEnterView.t0.setTag(duration);
+            chatActivityEnterView.K = left;
+            chatActivityEnterView.C2();
+            xy1Var.setTranslationX(left2);
+            duration.start();
+        }
+        return true;
     }
 }

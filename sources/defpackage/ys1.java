@@ -1,76 +1,42 @@
 package defpackage;
+public final class ys1 implements Runnable {
+    public final byte a;
+    public final zs1 b;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class ys1 extends sw1 {
-    public zv9 e;
-    public int f;
-    public final boolean h;
-    public final gw1 n;
-
-    public ys1(gw1 gw1Var, Context context, boolean z) {
-        super(context);
-        this.n = gw1Var;
-        this.h = z;
+    public ys1(zs1 zs1Var, byte b) {
+        this.a = b;
+        this.b = zs1Var;
     }
 
     @Override
-    public final void d() {
-        int i;
-        try {
-            int themedColor = this.n.getThemedColor(gyb.gf);
-            if (this.e != null) {
-                Drawable background = getBackground();
-                Drawable drawable = this.e;
-                if (background == drawable) {
-                    if (themedColor != this.f) {
-                        gyb.F1(drawable, 436207615 & themedColor, true);
-                    }
-                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
-                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-                    }
-                    this.f = themedColor;
-                    if (getTextView() == null && getTextView().getCurrentTextColor() != themedColor) {
-                        getTextView().setTextColor(themedColor);
-                        return;
-                    }
+    public final void run() {
+        byte b = this.a;
+        zs1 zs1Var = this.b;
+        switch (b) {
+            case 0:
+                zs1Var.W = null;
+                zw1 zw1Var = zs1Var.X;
+                if (zw1Var.na != -1) {
+                    zw1Var.getNotificationCenter().j(zw1Var.na);
+                    zw1Var.na = -1;
                 }
-            }
-            if (this.h) {
-                i = bm.M(4.0f);
-            } else {
-                i = 0;
-            }
-            int i2 = i;
-            zv9 T = gyb.T(bm.M(19.0f), themedColor & 436207615, i2, bm.M(3.0f), 0, bm.M(3.0f));
-            this.e = T;
-            setBackground(T);
-            if (getImageView() != null) {
-                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-            }
-            this.f = themedColor;
-            if (getTextView() == null) {
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void setEditButton(boolean z) {
-        int i;
-        super.setEditButton(z);
-        if (this.h) {
-            TextView textView = getTextView();
-            if (z) {
-                i = bm.M(116.0f);
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            textView.setMaxWidth(i);
+                if (g31.a) {
+                    pj4.b("chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
+            default:
+                zs1Var.W = null;
+                zw1 zw1Var2 = zs1Var.X;
+                if (zw1Var2.na != -1) {
+                    zw1Var2.getNotificationCenter().j(zw1Var2.na);
+                    zw1Var2.na = -1;
+                }
+                if (g31.a) {
+                    pj4.b("chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
         }
     }
 }

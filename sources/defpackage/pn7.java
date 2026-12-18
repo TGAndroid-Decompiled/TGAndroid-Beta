@@ -1,24 +1,45 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pn7 extends c4 {
-    public static final Parcelable.Creator<pn7> CREATOR = new vgd((byte) 5);
-    public final int a;
-    public final boolean b;
+import android.app.Activity;
+public final class pn7 implements Runnable {
+    public final byte a;
+    public final Activity b;
+    public final ee c;
 
-    public pn7(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public pn7(Activity activity, ee eeVar, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = eeVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        q9f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        ee eeVar = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                if (!activity.isFinishing()) {
+                    try {
+                        eeVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                try {
+                    if (!activity.isFinishing()) {
+                        eeVar.dismiss();
+                        return;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
+                    return;
+                }
+        }
     }
 }

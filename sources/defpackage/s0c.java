@@ -1,8 +1,5 @@
 package defpackage;
-public interface s0c {
-    void N(boolean z);
-
-    boolean a();
-
-    boolean p();
+public final class s0c extends e93 {
+    public boolean g;
+    public q0c h;
 }

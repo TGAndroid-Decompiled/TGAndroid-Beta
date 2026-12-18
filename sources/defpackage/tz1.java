@@ -1,24 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class tz1 extends p54 {
-    public final ChatActivityEnterView V2;
+public final class tz1 extends o8 {
+    public final ChatActivityEnterView p;
 
-    public tz1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, cyb cybVar, boolean z3, boolean z4) {
-        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, cybVar, z3, z4);
-        this.V2 = chatActivityEnterView;
+    public tz1(ChatActivityEnterView chatActivityEnterView, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = chatActivityEnterView;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ChatActivityEnterView chatActivityEnterView = this.V2;
-        if (chatActivityEnterView.W0 != null && chatActivityEnterView.d4 == 0) {
-            chatActivityEnterView.O3.j(f);
-        }
+    public final void dismiss() {
+        d(true);
+        this.p.N0.invalidate();
     }
 }

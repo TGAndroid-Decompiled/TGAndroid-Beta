@@ -1,17 +1,8 @@
 package defpackage;
-public final class u0e implements iz7 {
-    public static final u0e a = new Object();
+public final class u0e {
+    public final x0e a;
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public u0e(x0e x0eVar) {
+        this.a = x0eVar;
     }
 }

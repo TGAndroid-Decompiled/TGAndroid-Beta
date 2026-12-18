@@ -1,52 +1,57 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public final class na2 extends kb {
-    public final p7a x;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.EditText;
+public final class na2 implements ViewTreeObserver.OnGlobalFocusChangeListener {
+    public final byte a;
+    public final Object b;
 
-    public na2(p7a p7aVar, p7a p7aVar2) {
-        super(p7aVar2);
-        this.x = p7aVar;
+    public na2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean b() {
-        boolean z;
-        boolean z2;
-        ra2 ra2Var = (ra2) this.x.c;
-        ir5 parentLayout = ra2Var.getParentLayout();
-        z = ((e) ra2Var).inPreviewMode;
-        if (!z && !bm.R1()) {
-            z2 = ((e) ra2Var).inBubbleMode;
-            if (!z2 && !bm.E && parentLayout != null) {
-                return true;
-            }
-            return false;
+    public final void onGlobalFocusChanged(View view, View view2) {
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ta2) obj).w0();
+                return;
+            case 1:
+                ui7 ui7Var = (ui7) obj;
+                if (!ui7Var.w0 && (view2 instanceof EditText)) {
+                    cm.w1(ui7Var.V);
+                    cm.g3(new fi7(ui7Var, (EditText) view2, (byte) 0), 200L);
+                    return;
+                }
+                return;
+            case 2:
+                ((tw9) obj).J0();
+                return;
+            case 3:
+                ky9 ky9Var = (ky9) obj;
+                if (view2 != null && ky9Var.I(view2) != null) {
+                    z = true;
+                }
+                ky9Var.m3 = z;
+                if (view2 instanceof yv9) {
+                    ky9Var.X3 = (yv9) view2;
+                    return;
+                }
+                return;
+            default:
+                t1a t1aVar = (t1a) obj;
+                t1aVar.z();
+                v1a v1aVar = t1aVar.w;
+                if (v1aVar != null) {
+                    v1aVar.invalidate();
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void e(float f, float f2, boolean z) {
-        ra2 ra2Var = (ra2) this.x.c;
-        if (ra2Var.getParentLayout() != null) {
-            boolean z2 = ((ActionBarLayout) ra2Var.getParentLayout()).n;
-        }
-    }
-
-    @Override
-    public final void g(boolean z) {
-        float f;
-        ra2 ra2Var = (ra2) this.x.c;
-        ra2Var.w.setVisibility(0);
-        ViewPropertyAnimator animate = ra2Var.w.animate();
-        if (!z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        animate.alpha(f).withEndAction(new glc((byte) 10, this, z)).start();
     }
 }

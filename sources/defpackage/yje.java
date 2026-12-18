@@ -1,17 +1,14 @@
 package defpackage;
-public final class yje implements iz7 {
-    public static final yje a = new Object();
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public abstract class yje {
+    public static List a(List list) {
+        if (list == null) {
+            return Collections.EMPTY_LIST;
         }
-        throw new ClassCastException();
+        return DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 }

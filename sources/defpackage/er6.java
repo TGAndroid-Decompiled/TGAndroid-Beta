@@ -1,16 +1,25 @@
 package defpackage;
-public abstract class er6 {
-    public static final dr6 a;
-    public static final dr6 b;
 
-    static {
-        w59 w59Var = w59.c;
-        dr6 dr6Var = null;
-        try {
-            dr6Var = (dr6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+import android.content.Context;
+import android.view.View;
+import android.widget.ViewSwitcher;
+public final class er6 extends ViewSwitcher {
+    public final byte a;
+
+    public er6(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(100.0f), Integer.MIN_VALUE));
+                return;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(100.0f), Integer.MIN_VALUE));
+                return;
         }
-        a = dr6Var;
-        b = new Object();
     }
 }

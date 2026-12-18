@@ -1,43 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
-public final class zf6 extends LinearLayout {
-    public x9b a;
-    Path b;
-    public final dg6 c;
+import android.view.View;
+import java.util.ArrayList;
+public final class zf6 implements View.OnClickListener {
+    public final ag6 a;
 
-    public zf6(dg6 dg6Var, Context context) {
-        super(context);
-        this.c = dg6Var;
-        this.b = new Path();
+    public zf6(ag6 ag6Var) {
+        this.a = ag6Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.c.a) {
-            this.b.rewind();
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            this.b.addRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.b);
-            x9b x9bVar = this.a;
-            if (x9bVar == null) {
-                x9bVar = new x9b(1, 250);
-                this.a = x9bVar;
-            }
-            x9bVar.f(0, 0, getWidth(), getHeight());
-            x9b x9bVar2 = this.a;
-            x9bVar2.h = 30.0f;
-            x9bVar2.d();
-            this.a.b(canvas, -1, 0.85f);
-            invalidate();
-            canvas.restore();
-        }
-        super.dispatchDraw(canvas);
+    public final void onClick(View view) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(((nb) view.getParent()).getCurrentChannel());
+        ig6 ig6Var = this.a.c;
+        int i = ig6.Q2;
+        ig6Var.j1(arrayList);
     }
 }

@@ -1,10 +1,21 @@
 package defpackage;
-public interface f8a extends a8a {
-    long a();
 
-    long b();
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpReceiver;
+public final class f8a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
+    public final RtpReceiver a;
 
-    long c(long j);
+    public f8a(RtpReceiver rtpReceiver) {
+        this.a = rtpReceiver;
+    }
 
-    int g();
+    @Override
+    public final void dispose(long j) {
+        RtpReceiver.f(this.a, j);
+    }
+
+    @Override
+    public final void run(long j) {
+        RtpReceiver.e(this.a, j);
+    }
 }

@@ -1,124 +1,54 @@
 package defpackage;
-
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class qwf extends oka {
-    public final e3 b;
-
-    public qwf(e3 e3Var) {
-        super((byte) 2);
-        this.b = e3Var;
-    }
-
-    @Override
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        try {
-            return ((wr2) this.b.d).entrySet().contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+public abstract class qwf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new d3(this.b, (char) 0);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        Object obj2;
-        if (!contains(obj)) {
-            return false;
-        }
-        Map.Entry entry = (Map.Entry) obj;
-        entry.getClass();
-        gnd gndVar = (gnd) this.b.e;
-        Object key = entry.getKey();
-        wr2 wr2Var = gndVar.c;
-        wr2Var.getClass();
-        try {
-            obj2 = wr2Var.remove(key);
-        } catch (ClassCastException | NullPointerException unused) {
-            obj2 = null;
-        }
-        Collection collection = (Collection) obj2;
-        if (collection != null) {
-            int size = collection.size();
-            collection.clear();
-            gndVar.d -= size;
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        try {
-            if (collection != null) {
-                return ahf.a(this, collection);
+        if (i >= 0) {
+            if (i2 < 0) {
+                nn6.k(le9.l(i2, "negative size: "));
+                return;
             }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            boolean z = false;
-            for (Object obj : collection) {
-                z |= remove(obj);
-            }
-            return z;
+            a = twf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = twf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    @Override
-    public final boolean retainAll(Collection collection) {
-        int i;
-        try {
-            if (collection != null) {
-                return super.retainAll(collection);
-            }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            int size = collection.size();
-            if (size < 3) {
-                if (size >= 0) {
-                    i = size + 1;
-                } else {
-                    ji6.j(ss9.j(size, "expectedSize cannot be negative but was: "));
-                    return false;
-                }
-            } else if (size < 1073741824) {
-                i = (int) Math.ceil(size / 0.75d);
+    public static void b(int i, int i2) {
+        if (i >= 0 && i <= i2) {
+            return;
+        }
+        au3.e(d(i, i2, "index"));
+    }
+
+    public static void c(int i, int i2, int i3) {
+        String d;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                d = twf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
             } else {
-                i = Integer.MAX_VALUE;
+                d = d(i2, i3, "end index");
             }
-            HashSet hashSet = new HashSet(i);
-            for (Object obj : collection) {
-                if (contains(obj) && (obj instanceof Map.Entry)) {
-                    hashSet.add(((Map.Entry) obj).getKey());
-                }
-            }
-            gnd gndVar = (gnd) this.b.e;
-            ald aldVar = gndVar.a;
-            if (aldVar == null) {
-                aldVar = new ald(gndVar, gndVar.c);
-                gndVar.a = aldVar;
-            }
-            return aldVar.retainAll(hashSet);
+        } else {
+            d = d(i, i3, "start index");
         }
+        throw new IndexOutOfBoundsException(d);
     }
 
-    @Override
-    public final int size() {
-        return ((wr2) this.b.d).size();
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return twf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return twf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        nn6.k(le9.l(i2, "negative size: "));
+        return null;
     }
 }

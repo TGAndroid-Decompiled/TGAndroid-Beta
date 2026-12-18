@@ -1,11 +1,34 @@
 package defpackage;
-public final class mn5 extends pn5 {
-    public final boolean x;
-    public final boolean y;
 
-    public mn5(String str, on5 on5Var, long j, int i, long j2, hu3 hu3Var, String str2, String str3, long j3, long j4, boolean z, boolean z2, boolean z3) {
-        super(str, on5Var, j, i, j2, hu3Var, str2, str3, j3, j4, z);
-        this.x = z2;
-        this.y = z3;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class mn5 implements Runnable {
+    public final byte a;
+    public final xn5 b;
+
+    public mn5(xn5 xn5Var, byte b) {
+        this.a = b;
+        this.b = xn5Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        xn5 xn5Var = this.b;
+        switch (b) {
+            case 0:
+                xn5Var.finishFragment();
+                return;
+            case 1:
+                xn5Var.r0();
+                xn5Var.n0();
+                return;
+            case 2:
+                xn5Var.getClass();
+                xn5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                return;
+            default:
+                xn5Var.n.postOnAnimation(new mn5(xn5Var, (byte) 1));
+                return;
+        }
     }
 }

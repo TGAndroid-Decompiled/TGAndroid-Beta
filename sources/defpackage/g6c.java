@@ -1,17 +1,59 @@
 package defpackage;
-public enum g6c extends e7c {
-    public g6c() {
-        super("CharacterReferenceInRcdata", 3);
+
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class g6c extends Drawable {
+    public final float[] b;
+    private Path a = new Path();
+    public boolean c = true;
+
+    public g6c(float f, float f2, float f3, float f4) {
+        this.b = r0;
+        float M = cm.M(f);
+        float M2 = cm.M(f2);
+        float M3 = cm.M(f3);
+        float M4 = cm.M(f4);
+        float[] fArr = {M, M, M2, M2, M3, M3, M4, M4};
     }
 
     @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        int[] c = o4cVar.c(null, false);
-        if (c == null) {
-            o4cVar.f('&');
-        } else {
-            o4cVar.h(new String(c, 0, c.length));
+    public final void draw(Canvas canvas) {
+        if (this.c) {
+            this.c = false;
+            this.a.reset();
+            RectF rectF = cm.P;
+            rectF.set(getBounds());
+            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
         }
-        o4cVar.c = e7c.c;
+        canvas.drawPath(this.a, j6c.z);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        this.c = true;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public g6c(float f, float f2) {
+        this.b = r0;
+        float M = cm.M(f);
+        float M2 = cm.M(f2);
+        float[] fArr = {M, M, M, M, M2, M2, M2, M2};
     }
 }

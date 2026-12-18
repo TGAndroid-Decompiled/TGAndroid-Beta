@@ -1,39 +1,26 @@
 package defpackage;
-public final class jqb {
-    public char a;
-    public String b;
-    public int c;
-    public int d;
 
-    public static void c(char c) {
-        throw new RuntimeException("Unexpected char '" + c + "'.");
+import android.view.View;
+public final class jqb implements View.OnClickListener {
+    public final byte a;
+    public final oqb b;
+
+    public jqb(oqb oqbVar, byte b) {
+        this.a = b;
+        this.b = oqbVar;
     }
 
-    public final float a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jqb.a():float");
-    }
-
-    public final char b() {
-        int i = this.c;
-        int i2 = this.d;
-        if (i < i2) {
-            i++;
-            this.c = i;
-        }
-        if (i == i2) {
-            return (char) 0;
-        }
-        return this.b.charAt(i);
-    }
-
-    public final void d() {
-        while (true) {
-            int i = this.c;
-            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
-                this.a = b();
-            } else {
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        oqb oqbVar = this.b;
+        switch (b) {
+            case 0:
+                oqbVar.U0();
                 return;
-            }
+            default:
+                oqbVar.X0();
+                return;
         }
     }
 }

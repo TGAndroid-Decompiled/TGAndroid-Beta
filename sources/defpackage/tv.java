@@ -9,89 +9,95 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class tv extends View implements iwb, ax {
-    public final jp5 a;
-    public final ay b;
-    public yw c;
-    public TL_iv.pageBlockKicker d;
+public final class tv extends View implements j4c, cx {
+    public final bu5 a;
+    public final dy b;
+    public ax c;
+    public int d;
     public int e;
-    public int f;
+    public TL_iv.pageBlockFooter f;
 
-    public tv(Activity activity, jp5 jp5Var, ay ayVar) {
+    public tv(Activity activity, bu5 bu5Var, dy dyVar) {
         super(activity);
-        this.a = jp5Var;
-        this.b = ayVar;
+        this.a = bu5Var;
+        this.b = dyVar;
     }
 
     @Override
     public int getBoundLeft() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
+        ax axVar = this.c;
+        if (axVar == null) {
             return -1;
         }
-        int i = ywVar.s;
-        return ft8.h(this.a, 18.0f, ywVar.m() + i);
+        int i = axVar.s;
+        return wz8.h(this.a, 18.0f, axVar.m() + i);
     }
 
     @Override
     public int getBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
+        ax axVar = this.c;
+        if (axVar == null) {
             return -1;
         }
-        int i = ywVar.s;
-        return ft8.D(this.a, 18.0f, ywVar.n() + i);
+        int i = axVar.s;
+        return wz8.D(this.a, 18.0f, axVar.n() + i);
     }
 
     @Override
     public int getLastLineBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
+        ax axVar = this.c;
+        if (axVar == null) {
             return -1;
         }
-        int i = ywVar.s;
-        return ft8.D(this.a, 18.0f, ywVar.o() + i);
+        int i = axVar.s;
+        return wz8.D(this.a, 18.0f, axVar.o() + i);
     }
 
     public int getMinWidth() {
-        return ft8.a(this);
+        return wz8.a(this);
     }
 
     @Override
     public final void j(ArrayList arrayList) {
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
+        ax axVar = this.c;
+        if (axVar != null) {
+            arrayList.add(axVar);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.k(this);
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.h(this);
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        if (this.d != null && this.c != null) {
+        if (this.f == null) {
+            return;
+        }
+        ax axVar = this.c;
+        bu5 bu5Var = this.a;
+        if (axVar != null) {
             canvas.save();
-            canvas.translate(this.e, this.f);
-            o.s(this.a, canvas, this, 0);
+            canvas.translate(this.d, this.e);
+            o.s(bu5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
+        o.r(canvas, bu5Var, this.f, getMeasuredHeight());
     }
 
     @Override
@@ -101,11 +107,11 @@ public final class tv extends View implements iwb, ax {
         accessibilityNodeInfo.setEnabled(true);
         accessibilityNodeInfo.setClickable(false);
         accessibilityNodeInfo.setLongClickable(false);
-        yw ywVar = this.c;
-        if (ywVar == null) {
+        ax axVar = this.c;
+        if (axVar == null) {
             return;
         }
-        accessibilityNodeInfo.setText(o.f(2131754856, o.g(this.a, this.b, ywVar)));
+        accessibilityNodeInfo.setText(o.f(2131754860, o.g(this.a, this.b, axVar)));
     }
 
     @Override
@@ -113,39 +119,47 @@ public final class tv extends View implements iwb, ax {
         tv tvVar;
         int i3;
         Layout.Alignment alignment;
+        int D;
         int size = View.MeasureSpec.getSize(i);
-        jp5 jp5Var = this.a;
-        jp5Var.getClass();
-        this.e = bm.M(18.0f);
-        TL_iv.pageBlockKicker pageblockkicker = this.d;
-        if (pageblockkicker != null) {
-            if (pageblockkicker.first) {
-                this.f = bm.M(16.0f);
-                i3 = bm.M(8.0f);
+        TL_iv.pageBlockFooter pageblockfooter = this.f;
+        if (pageblockfooter != null) {
+            int i4 = pageblockfooter.level;
+            bu5 bu5Var = this.a;
+            i3 = 0;
+            if (i4 == 0) {
+                bu5Var.getClass();
+                this.e = cm.M(8.0f);
+                bu5Var.getClass();
+                this.d = cm.M(18.0f);
             } else {
-                this.f = bm.M(8.0f);
-                i3 = 0;
+                this.e = 0;
+                bu5Var.getClass();
+                this.d = cm.M((this.f.level * 14) + 18);
             }
-            TL_iv.RichText richText = this.d.text;
-            jp5 jp5Var2 = this.a;
-            int h = ft8.h(jp5Var2, 36.0f, size);
-            int i4 = this.f;
-            TL_iv.pageBlockKicker pageblockkicker2 = this.d;
-            ay ayVar = this.b;
-            if (ayVar != null && ayVar.H) {
-                alignment = nab.a();
+            TL_iv.RichText richText = this.f.text;
+            bu5 bu5Var2 = this.a;
+            int h = wz8.h(bu5Var2, 36.0f, size) - this.d;
+            TL_iv.pageBlockFooter pageblockfooter2 = this.f;
+            dy dyVar = this.b;
+            if (dyVar != null && dyVar.K) {
+                alignment = gib.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             tvVar = this;
-            yw n = o.n(jp5Var2, tvVar, null, richText, h, i4, pageblockkicker2, alignment, 0, this.b);
+            ax n = o.n(bu5Var2, tvVar, null, richText, h, 0, pageblockfooter2, alignment, 0, this.b);
             tvVar.c = n;
             if (n != null) {
-                jp5Var.getClass();
-                i3 += tvVar.c.d.getHeight() + bm.M(16.0f);
-                yw ywVar = tvVar.c;
-                ywVar.s = tvVar.e;
-                ywVar.w = tvVar.f;
+                int height = n.d.getHeight();
+                if (tvVar.f.level > 0) {
+                    D = wz8.D(bu5Var, 8.0f, height);
+                } else {
+                    D = wz8.D(bu5Var, 16.0f, height);
+                }
+                i3 = D;
+                ax axVar = tvVar.c;
+                axVar.s = tvVar.d;
+                axVar.w = tvVar.e;
             }
         } else {
             tvVar = this;
@@ -156,14 +170,14 @@ public final class tv extends View implements iwb, ax {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.e, this.f) && !super.onTouchEvent(motionEvent)) {
+        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
             return false;
         }
         return true;
     }
 
-    public void setBlock(TL_iv.pageBlockKicker pageblockkicker) {
-        this.d = pageblockkicker;
+    public void setBlock(TL_iv.pageBlockFooter pageblockfooter) {
+        this.f = pageblockfooter;
         requestLayout();
     }
 }

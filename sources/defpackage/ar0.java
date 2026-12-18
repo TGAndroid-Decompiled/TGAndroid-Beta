@@ -1,18 +1,14 @@
 package defpackage;
+public final class ar0 extends fe7 {
+    public final dr0 p;
 
-import org.telegram.tgnet.TLRPC;
-public final class ar0 {
-    public final long a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public Runnable f;
-    public TLRPC.TL_textWithEntities g;
-    public db7 h;
+    public ar0(dr0 dr0Var) {
+        this.p = dr0Var;
+    }
 
-    public ar0(long j, int i) {
-        this.a = j;
-        this.b = i;
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.p.invalidate();
     }
 }

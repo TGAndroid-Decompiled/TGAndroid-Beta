@@ -1,19 +1,28 @@
 package defpackage;
-public final class hib {
-    public int a;
-    public int b;
 
-    public final int a() {
-        if (this.a == 6) {
-            int i = this.b;
-            if (i == 7) {
-                return 1;
-            }
-            if (i == 6) {
-                return 2;
-            }
-            return 0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hib implements RequestDelegate {
+    public final byte a;
+    public final njb b;
+
+    public hib(njb njbVar, byte b) {
+        this.a = b;
+        this.b = njbVar;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        njb njbVar = this.b;
+        switch (b) {
+            case 0:
+                njbVar.p0(tLObject);
+                return;
+            default:
+                njbVar.q0(tLObject);
+                return;
         }
-        return 0;
     }
 }

@@ -1,66 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-public final class vda extends pwa {
-    public int U;
-    public final bea V;
+import androidx.recyclerview.widget.RecyclerView;
+public final class vda extends sn9 {
+    public final byte a;
+    public final io3 b;
 
-    public vda(bea beaVar, Context context) {
-        super(context, null);
-        this.V = beaVar;
-        this.U = -1;
+    public vda(io3 io3Var, byte b) {
+        this.a = b;
+        this.b = io3Var;
     }
 
     @Override
-    public final boolean H() {
-        return false;
-    }
-
-    @Override
-    public final boolean I() {
-        return false;
-    }
-
-    @Override
-    public final void L() {
-        this.V.j1.invalidate();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.M) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        bea beaVar = this.V;
-        LinearLayout linearLayout = beaVar.Z1;
-        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
-        vb2 vb2Var = beaVar.b2;
-        vb2Var.g0(vb2Var.getY() + linearLayout.getY(), getBackgroundSizeY());
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.U != -1) {
-            super.onMeasure(i, i2);
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.U;
-            if (measuredHeight < i3) {
-                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), Integer.MIN_VALUE);
-            }
-        }
-        super.onMeasure(i, i2);
-        int i4 = this.U;
-        if (i4 == -1) {
-            this.U = Math.max(i4, getMeasuredHeight());
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        io3 io3Var = this.b;
+        switch (b) {
+            case 0:
+                io3Var.T();
+                return;
+            default:
+                io3Var.T();
+                return;
         }
     }
 }

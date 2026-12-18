@@ -1,30 +1,21 @@
 package defpackage;
-
-import android.app.Activity;
-import android.content.Intent;
-public final class ivc implements vd {
+public final class ivc implements Runnable {
     public final byte a;
-    public final Activity b;
-    public final Intent c;
+    public final jvc b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
 
-    public ivc(Activity activity, Intent intent, byte b) {
+    public ivc(jvc jvcVar, String str, boolean z, boolean z2, byte b) {
         this.a = b;
-        this.b = activity;
-        this.c = intent;
+        this.b = jvcVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        Intent intent = this.c;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                activity.startActivity(intent);
-                return;
-            default:
-                activity.startActivity(intent);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ivc.run():void");
     }
 }

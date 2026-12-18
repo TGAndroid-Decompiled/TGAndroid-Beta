@@ -1,40 +1,62 @@
 package defpackage;
 
 import org.telegram.tgnet.ConnectionsManager;
-public final class ld5 implements Runnable {
-    public final xf5 a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.a;
+import org.telegram.ui.Wallet.c;
+public final class ld5 implements rvc {
+    public final byte a;
+    public final a b;
 
-    public ld5(xf5 xf5Var) {
-        this.a = xf5Var;
+    public ld5(a aVar, byte b) {
+        this.a = b;
+        this.b = aVar;
     }
 
     @Override
-    public final void run() {
-        int i;
-        xf5 xf5Var = this.a;
-        yva yvaVar = xf5Var.J1;
-        ff5 ff5Var = xf5Var.K1;
-        if (ff5Var != null && !xf5Var.I) {
-            ze2 ze2Var = xf5Var.P2;
-            if (ze2Var != null) {
-                i = ze2Var.b.schedule_date;
-            } else {
-                i = xf5Var.Y3;
-            }
-            if (i != 0) {
-                int currentTime = i - ConnectionsManager.getInstance(xf5Var.j1.a).getCurrentTime();
-                if (currentTime >= 86400) {
-                    ff5Var.l(ki6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
-                } else {
-                    ff5Var.l(bm.k0(Math.abs(currentTime)), false);
-                    if (currentTime < 0 && yvaVar.getTag() == null) {
-                        yvaVar.setTag(1);
-                        yvaVar.l(ki6.M0(2131742995, null), false);
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = "NULL_ERROR";
+        a aVar = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
+                String str2 = (String) obj2;
+                c cVar = aVar.d;
+                if (importedWalletProof == null) {
+                    if (str2 != null) {
+                        str = str2;
                     }
+                    c.m("disable backup: failed to prove challenge: ".concat(str));
+                    return;
                 }
-                xf5Var.L1.l(ki6.W(3, i, true), false);
-                bm.g3(xf5Var.k4, 1000L);
-            }
+                TL_wallet.disableBackup disablebackup = new TL_wallet.disableBackup();
+                disablebackup.new_public_key = aVar.c;
+                TL_wallet.walletOwnershipProof walletownershipproof = new TL_wallet.walletOwnershipProof();
+                disablebackup.proof = walletownershipproof;
+                walletownershipproof.signature = importedWalletProof.signature;
+                walletownershipproof.timestamp = importedWalletProof.timestamp;
+                ConnectionsManager.getInstance(cVar.a).sendRequestTyped(disablebackup, new tc((byte) 0), new ld5(aVar, (byte) 1));
+                return;
+            default:
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                ?? r5 = (TLRPC.TL_error) obj2;
+                c cVar2 = aVar.d;
+                if (walletState == null) {
+                    StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
+                    if (r5 != 0) {
+                        str = r5;
+                    }
+                    sb.append((Object) str);
+                    c.m(sb.toString());
+                    return;
+                }
+                cVar2.D0(walletState);
+                cVar2.c0();
+                cm.g3(new ur3((byte) 9), 1000L);
+                return;
         }
     }
 }

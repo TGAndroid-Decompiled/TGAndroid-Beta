@@ -1,71 +1,17 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.Log;
-import java.net.UnknownHostException;
-public abstract class nqd {
-    public static final Object a = new Object();
+import android.content.Context;
+public final class nqd implements qq4 {
+    public static final hj0 b = new hj0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final ipd a;
 
-    public static String a(String str, Throwable th) {
-        String replace;
-        if (th == null) {
-            replace = null;
-        } else {
-            synchronized (a) {
-                Throwable th2 = th;
-                while (true) {
-                    if (th2 != null) {
-                        if (th2 instanceof UnknownHostException) {
-                            replace = "UnknownHostException (no network)";
-                            break;
-                        }
-                        th2 = th2.getCause();
-                    } else {
-                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
-                        break;
-                    }
-                }
-            }
-        }
-        if (!TextUtils.isEmpty(replace)) {
-            return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
-        }
-        return str;
-    }
-
-    public static void b(String str, String str2) {
-        synchronized (a) {
-            Log.d(str, a(str2, null));
-        }
-    }
-
-    public static void c(String str, String str2) {
-        synchronized (a) {
-            Log.e(str, a(str2, null));
-        }
-    }
-
-    public static void d(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.e(str, a(str2, th));
-        }
-    }
-
-    public static void e(String str, String str2) {
-        synchronized (a) {
-            Log.i(str, a(str2, null));
-        }
-    }
-
-    public static void f(String str, String str2) {
-        synchronized (a) {
-            Log.w(str, a(str2, null));
-        }
-    }
-
-    public static void g(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.w(str, a(str2, th));
-        }
+    public nqd(Context context, ipd ipdVar, f63 f63Var, gqd gqdVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = ipdVar;
+        b76 b76Var = new b76();
+        ih3 ih3Var = qu3.a;
+        f0f.c(b76Var, cv6.a);
     }
 }

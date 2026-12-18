@@ -1,19 +1,16 @@
 package defpackage;
-public final class zld extends cnd {
-    public final transient Object[] e;
+public final class zld {
+    public final int a;
+    public final long b;
+    public final long c;
+    public long d;
+    public int f;
+    public int e = 30;
+    public final m6d g = new m6d(this, (byte) 26);
 
-    public zld(Object[] objArr) {
-        super((byte) 6);
-        this.e = objArr;
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zld.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public zld(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 }

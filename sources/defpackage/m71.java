@@ -1,36 +1,57 @@
 package defpackage;
-public final class m71 implements a46 {
-    public final byte a;
-    public final p71 b;
-    public final g71 c;
 
-    public m71(p71 p71Var, g71 g71Var, byte b) {
-        this.a = b;
-        this.b = p71Var;
-        this.c = g71Var;
+import java.io.InputStream;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+public abstract class m71 {
+    public static byte[] a(ArrayDeque arrayDeque, int i) {
+        if (arrayDeque.isEmpty()) {
+            return new byte[0];
+        }
+        byte[] bArr = (byte[]) arrayDeque.remove();
+        if (bArr.length == i) {
+            return bArr;
+        }
+        int length = i - bArr.length;
+        byte[] copyOf = Arrays.copyOf(bArr, i);
+        while (length > 0) {
+            byte[] bArr2 = (byte[]) arrayDeque.remove();
+            int min = Math.min(length, bArr2.length);
+            System.arraycopy(bArr2, 0, copyOf, i - length, min);
+            length -= min;
+        }
+        return copyOf;
     }
 
-    @Override
-    public final void a(int i) {
-        byte b = this.a;
-        g71 g71Var = this.c;
-        p71 p71Var = this.b;
-        switch (b) {
-            case 0:
-                g71Var.b = i;
-                p71Var.getMessagesController().k4.h(p71Var.e, p71Var.d);
-                bm.Y3(p71Var.b);
-                return;
-            default:
-                if (i == 4) {
-                    p71Var.d.remove(g71Var);
-                    p71Var.a0();
-                } else {
-                    g71Var.b = i;
-                    bm.Y3(p71Var.b);
+    public static byte[] b(InputStream inputStream) {
+        int i;
+        inputStream.getClass();
+        ArrayDeque arrayDeque = new ArrayDeque(20);
+        int i2 = 128;
+        int i3 = 0;
+        while (i3 < 2147483639) {
+            int min = Math.min(i2, 2147483639 - i3);
+            byte[] bArr = new byte[min];
+            arrayDeque.add(bArr);
+            int i4 = 0;
+            while (i4 < min) {
+                int read = inputStream.read(bArr, i4, min - i4);
+                if (read == -1) {
+                    return a(arrayDeque, i3);
                 }
-                p71Var.getMessagesController().k4.h(p71Var.e, p71Var.d);
-                return;
+                i4 += read;
+                i3 += read;
+            }
+            if (i2 < 4096) {
+                i = 4;
+            } else {
+                i = 2;
+            }
+            i2 = bcf.e(i2 * i);
         }
+        if (inputStream.read() == -1) {
+            return a(arrayDeque, 2147483639);
+        }
+        throw new OutOfMemoryError("input is too large to fit in a byte array");
     }
 }

@@ -1,38 +1,41 @@
 package defpackage;
 
-import android.view.View;
-public final class rd8 implements View.OnLongClickListener {
+import org.telegram.ui.PasscodeActivity;
+public final class rd8 implements Runnable {
     public final byte a;
-    public final hf8 b;
+    public final PasscodeActivity b;
+    public final boolean c;
 
-    public rd8(hf8 hf8Var, byte b) {
+    public rd8(PasscodeActivity passcodeActivity, boolean z, byte b) {
         this.a = b;
-        this.b = hf8Var;
+        this.b = passcodeActivity;
+        this.c = z;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
+    public final void run() {
         byte b = this.a;
-        boolean z = false;
-        hf8 hf8Var = this.b;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                if (hf8Var.p0(true)) {
-                    return false;
+                passcodeActivity.getMediaDataController().o();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    uh6 uh6Var = passcodeActivity.Y;
+                    if (uh6Var != null) {
+                        cm.f3(uh6Var);
+                        passcodeActivity.Y = null;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
                 }
-                v06 I = v06.I(hf8Var.k0.w, hf8Var.c0, view);
-                I.b(2131232126, ki6.M0(2131748528, null), new od8(hf8Var, (byte) 6), false);
-                if (hf8Var.l3 > 0) {
-                    z = true;
-                }
-                I.l(2131231794, ki6.M0(2131748527, null), new od8(hf8Var, (byte) 7), z);
-                I.Y(5);
-                I.l0 = true;
-                I.c0();
-                return true;
+                v18.e().k(53, new Object[0]);
+                return;
             default:
-                hf8Var.m0.j(hf8Var.p0(false));
-                return true;
+                passcodeActivity.x.e(true, z);
+                cm.r(passcodeActivity.X);
+                return;
         }
     }
 }

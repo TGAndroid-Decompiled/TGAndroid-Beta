@@ -1,97 +1,30 @@
 package defpackage;
 
-import java.util.Map;
-public final class hxa implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final gxa c;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class hxa implements wd, qr7 {
+    public final m0b a;
+    public final TL_stories.StoryItem b;
 
-    public hxa(gxa gxaVar, Comparable comparable, Object obj) {
-        this.c = gxaVar;
-        this.a = comparable;
-        this.b = obj;
+    public hxa(m0b m0bVar, TL_stories.StoryItem storyItem) {
+        this.a = m0bVar;
+        this.b = storyItem;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((hxa) obj).a);
+    public final void a(String str) {
+        this.a.D0(this.b, str);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        boolean equals2;
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null) {
-                    if (key == null) {
-                        equals = true;
-                    } else {
-                        equals = false;
-                    }
-                } else {
-                    equals = comparable.equals(key);
-                }
-                if (equals) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null) {
-                        if (value == null) {
-                            equals2 = true;
-                        } else {
-                            equals2 = false;
-                        }
-                    } else {
-                        equals2 = obj2.equals(value);
-                    }
-                    if (equals2) {
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Comparable comparable = this.a;
-        if (comparable == null) {
-            hashCode = 0;
-        } else {
-            hashCode = comparable.hashCode();
-        }
-        Object obj = this.b;
-        if (obj != null) {
-            i = obj.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    public final void p(ee eeVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        m0b m0bVar = this.a;
+        e eVar = m0bVar.i1;
+        eVar.getMessagesController().O1().r(arrayList, m0bVar.a1);
+        d51.b0(eVar).Q(2131624067, 36, on6.G(1, "StoriesDeleted", new Object[0])).j();
+        m0bVar.E(false);
     }
 }

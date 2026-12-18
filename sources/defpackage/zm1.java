@@ -1,45 +1,84 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class zm1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final gw1 b;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+public final class zm1 {
+    public final long[] a;
+    public final CharSequence[] b;
+    public final CharSequence[] c;
+    public final StaticLayout[] d;
+    public final StaticLayout[] e;
+    public int f;
+    public int g;
+    public DecimalFormat h;
 
-    public zm1(gw1 gw1Var, byte b) {
-        this.a = b;
-        this.b = gw1Var;
+    public zm1(long r24, long r26, boolean r28, float r29, int r30, android.text.TextPaint r31, android.text.TextPaint r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zm1.<init>(long, long, boolean, float, int, android.text.TextPaint, android.text.TextPaint):void");
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gw1 gw1Var = this.b;
-        switch (b) {
-            case 0:
-                gw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gw1Var.Uc();
-                return;
-            case 1:
-                gw1Var.gb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gw1Var.K7();
-                return;
-            case 2:
-                gw1Var.gb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gw1Var.K7();
-                return;
-            case 3:
-                gw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gw1Var.Uc();
-                return;
-            default:
-                gw1Var.c9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uu1 uu1Var = gw1Var.m1;
-                if (uu1Var != null) {
-                    uu1Var.invalidate();
-                    gw1Var.A0.invalidate();
-                    return;
-                }
-                return;
+    public final void a(Canvas canvas, int i, int i2, float f, float f2, TextPaint textPaint) {
+        StaticLayout[] staticLayoutArr;
+        CharSequence[] charSequenceArr;
+        StaticLayout[] staticLayoutArr2 = this.e;
+        StaticLayout[] staticLayoutArr3 = this.d;
+        if (i == 0) {
+            staticLayoutArr = staticLayoutArr3;
+        } else {
+            staticLayoutArr = staticLayoutArr2;
+        }
+        StaticLayout staticLayout = staticLayoutArr[i2];
+        if (staticLayout == null) {
+            if (i == 0) {
+                charSequenceArr = this.b;
+            } else {
+                charSequenceArr = this.c;
+            }
+            CharSequence charSequence = charSequenceArr[i2];
+            if (i == 0) {
+                staticLayoutArr2 = staticLayoutArr3;
+            }
+            staticLayout = new StaticLayout(charSequence, textPaint, cm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            staticLayoutArr2[i2] = staticLayout;
+        }
+        canvas.save();
+        canvas.translate(f, textPaint.ascent() + f2);
+        staticLayout.draw(canvas);
+        canvas.restore();
+    }
+
+    public final CharSequence b(int i, TextPaint textPaint, long j, int i2) {
+        int i3 = 2;
+        if (i2 == 1) {
+            if (i == 1) {
+                return "≈" + yj0.h().e(j, "USD");
+            }
+            if (this.h == null) {
+                DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+                decimalFormatSymbols.setDecimalSeparator('.');
+                DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+                this.h = decimalFormat;
+                decimalFormat.setMinimumFractionDigits(2);
+                this.h.setMaximumFractionDigits(6);
+                this.h.setGroupingUsed(false);
+            }
+            DecimalFormat decimalFormat2 = this.h;
+            if (j <= 1000000000) {
+                i3 = 6;
+            }
+            decimalFormat2.setMaximumFractionDigits(i3);
+            return rl1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -cm.M(0.66f), false);
+        } else if (i2 == 2) {
+            if (i == 1) {
+                return "≈" + yj0.h().e(j, "USD");
+            }
+            return fhb.j1(false, "XTR ".concat(on6.E(j, ' ')), 0.65f, null);
+        } else {
+            return cm.p0((int) j, 0);
         }
     }
 }

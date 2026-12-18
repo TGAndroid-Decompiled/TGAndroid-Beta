@@ -1,77 +1,60 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.DrawableWrapper;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class uy0 extends DrawableWrapper {
-    public final byte a = 0;
-    public Object b;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import org.telegram.messenger.a;
+public enum uy0 {
+    IMPACT_LIGHT(new long[]{7}, new int[]{65}, new long[]{60}),
+    IMPACT_MEDIUM(new long[]{7}, new int[]{145}, new long[]{70}),
+    IMPACT_HEAVY(new long[]{7}, new int[]{255}, new long[]{80}),
+    IMPACT_RIGID(new long[]{3}, new int[]{225}, new long[]{50}),
+    IMPACT_SOFT(new long[]{10}, new int[]{175}, new long[]{55}),
+    NOTIFICATION_ERROR(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{200, 0, 200, 0, 255, 0, 145}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    NOTIFICATION_SUCCESS(new long[]{14, 65, 14}, new int[]{175, 0, 255}, new long[]{50, 60, 65}),
+    NOTIFICATION_WARNING(new long[]{14, 64, 14}, new int[]{225, 0, 175}, new long[]{65, 60, 40}),
+    SELECTION_CHANGE(new long[]{1}, new int[]{65}, new long[]{30}),
+    APP_ERROR(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
+    
+    public final long[] a;
+    public final int[] b;
+    public final long[] c;
+    public Object d;
 
-    public uy0(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, zv9 zv9Var) {
-        super(zv9Var);
-        this.b = scrollSlidingTextTabStrip;
+    uy0(long[] jArr, int[] iArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = iArr;
+        this.c = jArr2;
     }
 
-    @Override
-    public final ColorFilter getColorFilter() {
-        switch (this.a) {
-            case 0:
-                return (ColorFilter) this.b;
-            default:
-                return super.getColorFilter();
-        }
-    }
-
-    @Override
-    public final boolean getPadding(Rect rect) {
-        switch (this.a) {
-            case 1:
-                if (((ScrollSlidingTextTabStrip) this.b).m0) {
-                    rect.set(0, 0, 0, 0);
-                    return false;
+    public final void a() {
+        long[] jArr = this.c;
+        if (Build.VERSION.SDK_INT >= 26) {
+            Vibrator vibrator = cm.J;
+            if (vibrator == null) {
+                vibrator = (Vibrator) a.b.getSystemService("vibrator");
+                cm.J = vibrator;
+            }
+            Vibrator vibrator2 = vibrator;
+            if (this.d == null) {
+                if (vibrator2 == null) {
+                    vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
+                    cm.J = vibrator2;
                 }
-                rect.set(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-                return true;
-            default:
-                return super.getPadding(rect);
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = getDrawable();
-                if (drawable != null) {
-                    int height = rect.height();
-                    int i = ScrollSlidingTextTabStrip.q0;
-                    int d = ((ScrollSlidingTextTabStrip) this.b).d(height);
-                    drawable.setBounds(bm.M(4.0f) + rect.left, rect.top + d, rect.right - bm.M(4.0f), rect.bottom - d);
-                    return;
+                if (!vibrator2.hasAmplitudeControl()) {
+                    this.d = VibrationEffect.createWaveform(jArr, -1);
+                } else {
+                    this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
                 }
-                return;
-            default:
-                super.onBoundsChange(rect);
-                return;
+            }
+            vibrator.vibrate((VibrationEffect) this.d);
+            return;
         }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                this.b = colorFilter;
-                super.setColorFilter(colorFilter);
-                return;
-            default:
-                super.setColorFilter(colorFilter);
-                return;
+        Vibrator vibrator3 = cm.J;
+        if (vibrator3 == null) {
+            vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
+            cm.J = vibrator3;
         }
-    }
-
-    public uy0(Drawable drawable) {
-        super(drawable);
+        vibrator3.vibrate(jArr, -1);
     }
 }

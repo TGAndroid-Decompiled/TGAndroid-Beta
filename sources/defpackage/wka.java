@@ -1,36 +1,82 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class wka extends jic {
-    public static final int b = 0;
+import android.view.MotionEvent;
+public final class wka extends z2d {
+    public boolean A0;
+    public final bla B0;
+    public final bla C0;
 
-    static {
-        jic.h(new jic());
+    public wka(bla blaVar, Context context) {
+        super(context);
+        this.C0 = blaVar;
+        this.B0 = blaVar;
     }
 
-    @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        ((xka) view).set(kicVar.A);
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.A0 = true;
+        }
+        if (this.A0 && this.B0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final boolean c(kic kicVar, kic kicVar2) {
-        if (kicVar.A == kicVar2.A) {
-            return true;
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.A0 = true;
+        }
+        if (this.A0 && this.B0.y <= 0) {
+            return super.onTouchEvent(motionEvent);
         }
         return false;
     }
 
     @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new xka(context, cybVar);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.C0.getCurrentTopOffset();
+        if (y < currentTopOffset && motionEvent.getAction() == 0) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final boolean e(kic kicVar, kic kicVar2) {
-        if (kicVar.d == kicVar2.d) {
-            return true;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        bla blaVar = this.C0;
+        currentTopOffset = blaVar.getCurrentTopOffset();
+        if (y >= currentTopOffset) {
+            currentTopOffset2 = blaVar.getCurrentTopOffset();
+            if (Math.abs(currentTopOffset2 - blaVar.d) > cm.M(1.0f)) {
+                return false;
+            }
+            return A(motionEvent);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        bla blaVar = this.C0;
+        currentTopOffset = blaVar.getCurrentTopOffset();
+        if (y >= currentTopOffset) {
+            currentTopOffset2 = blaVar.getCurrentTopOffset();
+            if (Math.abs(currentTopOffset2 - blaVar.d) > cm.M(1.0f)) {
+                return false;
+            }
+            return B(motionEvent);
         }
         return false;
     }

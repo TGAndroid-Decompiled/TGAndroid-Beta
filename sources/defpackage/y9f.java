@@ -1,6 +1,17 @@
 package defpackage;
-public interface y9f {
-    boolean zza(Class cls);
+public final class y9f implements j58 {
+    public static final y9f a = new Object();
 
-    mcf zzb(Class cls);
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

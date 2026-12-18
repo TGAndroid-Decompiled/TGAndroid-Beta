@@ -1,6 +1,13 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface mj6 {
-    void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j);
+import android.graphics.Rect;
+import android.widget.PopupWindow;
+public abstract class mj6 {
+    public static void a(PopupWindow popupWindow, Rect rect) {
+        popupWindow.setEpicenterBounds(rect);
+    }
+
+    public static void b(PopupWindow popupWindow, boolean z) {
+        popupWindow.setIsClippedToScreen(z);
+    }
 }

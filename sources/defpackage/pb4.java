@@ -1,71 +1,238 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class pb4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final Object d;
+import android.util.Log;
+import java.io.DataInput;
+import java.io.DataInputStream;
+import java.io.EOFException;
+import java.io.InputStream;
+import java.nio.ByteOrder;
+public class pb4 extends InputStream implements DataInput {
+    public static final ByteOrder e = ByteOrder.LITTLE_ENDIAN;
+    public static final ByteOrder f = ByteOrder.BIG_ENDIAN;
+    public final DataInputStream a;
+    public ByteOrder b;
+    public int c;
+    public byte[] d;
 
-    public pb4(Object obj, float f, float f2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = f2;
+    public pb4(int i, InputStream inputStream) {
+        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+        this.b = byteOrder;
+        DataInputStream dataInputStream = new DataInputStream(inputStream);
+        this.a = dataInputStream;
+        dataInputStream.mark(0);
+        this.c = 0;
+        this.b = byteOrder;
     }
 
-    public final void a() {
-        rb4 rb4Var = (rb4) this.d;
-        if (rb4Var.h) {
-            rb4Var.d(this.b + this.c, 1.0f);
-            if (rb4Var.h) {
-                rb4Var.h = false;
+    public final void a(int i) {
+        int i2 = 0;
+        while (i2 < i) {
+            int i3 = i - i2;
+            DataInputStream dataInputStream = this.a;
+            int skip = (int) dataInputStream.skip(i3);
+            if (skip <= 0) {
+                if (this.d == null) {
+                    this.d = new byte[8192];
+                }
+                skip = dataInputStream.read(this.d, 0, Math.min(8192, i3));
+                if (skip == -1) {
+                    throw new EOFException(nk4.p(i, "Reached EOF while skipping ", " bytes."));
+                }
             }
-            rb4Var.b.E(rb4Var.f, rb4Var.a);
+            i2 += skip;
         }
+        this.c += i2;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
+    public final int available() {
+        return this.a.available();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                iuc iucVar = (iuc) this.d;
-                iucVar.P = false;
-                iucVar.N = true;
-                iucVar.a0 = this.b;
-                iucVar.b0 = this.c;
-                iucVar.requestLayout();
-                return;
-        }
+    public final void mark(int i) {
+        throw new UnsupportedOperationException("Mark is currently unsupported");
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
+    public final int read() {
+        this.c++;
+        return this.a.read();
     }
 
-    private final void b(Animator animator) {
+    @Override
+    public final boolean readBoolean() {
+        this.c++;
+        return this.a.readBoolean();
+    }
+
+    @Override
+    public final byte readByte() {
+        this.c++;
+        int read = this.a.read();
+        if (read >= 0) {
+            return (byte) read;
+        }
+        throw new EOFException();
+    }
+
+    @Override
+    public final char readChar() {
+        this.c += 2;
+        return this.a.readChar();
+    }
+
+    @Override
+    public final double readDouble() {
+        return Double.longBitsToDouble(readLong());
+    }
+
+    @Override
+    public final float readFloat() {
+        return Float.intBitsToFloat(readInt());
+    }
+
+    @Override
+    public final void readFully(byte[] bArr) {
+        this.c += bArr.length;
+        this.a.readFully(bArr);
+    }
+
+    @Override
+    public final int readInt() {
+        this.c += 4;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        int read3 = dataInputStream.read();
+        int read4 = dataInputStream.read();
+        if ((read | read2 | read3 | read4) >= 0) {
+            ByteOrder byteOrder = this.b;
+            if (byteOrder == e) {
+                return (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
+            }
+            if (byteOrder == f) {
+                return (read << 24) + (read2 << 16) + (read3 << 8) + read4;
+            }
+            au3.c(this.b, "Invalid byte order: ");
+            return 0;
+        }
+        throw new EOFException();
+    }
+
+    @Override
+    public final String readLine() {
+        Log.d("ExifInterface", "Currently unsupported");
+        return null;
+    }
+
+    @Override
+    public final long readLong() {
+        this.c += 8;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        int read3 = dataInputStream.read();
+        int read4 = dataInputStream.read();
+        int read5 = dataInputStream.read();
+        int read6 = dataInputStream.read();
+        int read7 = dataInputStream.read();
+        int read8 = dataInputStream.read();
+        if ((read | read2 | read3 | read4 | read5 | read6 | read7 | read8) >= 0) {
+            ByteOrder byteOrder = this.b;
+            if (byteOrder == e) {
+                return (read8 << 56) + (read7 << 48) + (read6 << 40) + (read5 << 32) + (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
+            }
+            if (byteOrder == f) {
+                return (read << 56) + (read2 << 48) + (read3 << 40) + (read4 << 32) + (read5 << 24) + (read6 << 16) + (read7 << 8) + read8;
+            }
+            au3.c(this.b, "Invalid byte order: ");
+            return 0L;
+        }
+        throw new EOFException();
+    }
+
+    @Override
+    public final short readShort() {
+        this.c += 2;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        if ((read | read2) >= 0) {
+            ByteOrder byteOrder = this.b;
+            if (byteOrder == e) {
+                return (short) ((read2 << 8) + read);
+            }
+            if (byteOrder == f) {
+                return (short) ((read << 8) + read2);
+            }
+            au3.c(this.b, "Invalid byte order: ");
+            return (short) 0;
+        }
+        throw new EOFException();
+    }
+
+    @Override
+    public final String readUTF() {
+        this.c += 2;
+        return this.a.readUTF();
+    }
+
+    @Override
+    public final int readUnsignedByte() {
+        this.c++;
+        return this.a.readUnsignedByte();
+    }
+
+    @Override
+    public final int readUnsignedShort() {
+        this.c += 2;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        if ((read | read2) >= 0) {
+            ByteOrder byteOrder = this.b;
+            if (byteOrder == e) {
+                return (read2 << 8) + read;
+            }
+            if (byteOrder == f) {
+                return (read << 8) + read2;
+            }
+            au3.c(this.b, "Invalid byte order: ");
+            return 0;
+        }
+        throw new EOFException();
+    }
+
+    @Override
+    public final void reset() {
+        throw new UnsupportedOperationException("Reset is currently unsupported");
+    }
+
+    @Override
+    public final int skipBytes(int i) {
+        throw new UnsupportedOperationException("skipBytes is currently unsupported");
+    }
+
+    @Override
+    public final void readFully(byte[] bArr, int i, int i2) {
+        this.c += i2;
+        this.a.readFully(bArr, i, i2);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        int read = this.a.read(bArr, i, i2);
+        this.c += read;
+        return read;
+    }
+
+    public pb4(InputStream inputStream) {
+        this(0, inputStream);
+        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+    }
+
+    public pb4(byte[] r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pb4.<init>(byte[]):void");
     }
 }

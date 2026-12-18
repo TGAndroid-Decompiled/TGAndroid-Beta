@@ -1,99 +1,95 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class c5a extends FrameLayout implements zxb {
-    public final View a;
-    public final ImageView b;
-    public final f7 c;
-    public final gu0 d;
-    public final cyb e;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.IOException;
+public final class c5a implements Runnable {
+    public final byte a;
+    public final r5a b;
 
-    public c5a(Context context, float f, cyb cybVar) {
-        super(context);
-        this.e = cybVar;
-        View view = new View(context);
-        this.a = view;
-        view.setBackgroundDrawable(gyb.Y(bm.M(18.0f), gyb.u0(gyb.I5, cybVar)));
-        addView(view, l3f.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(2131232764);
-        izb.s(imageView, gyb.K5, cybVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, l3f.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.b = imageView2;
-        imageView2.setScaleType(scaleType);
-        f7 f7Var = new f7(this, (byte) 4);
-        this.c = f7Var;
-        imageView2.setImageDrawable(f7Var);
-        f7Var.f = bm.M(7.0f);
-        imageView2.setScaleX(0.1f);
-        imageView2.setScaleY(0.1f);
-        imageView2.setAlpha(0.0f);
-        addView(imageView2, l3f.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
-        imageView2.setOnClickListener(new su8(this, (byte) 19));
-        gu0 gu0Var = new gu0(this, context);
-        this.d = gu0Var;
-        gu0Var.setTextSize(1, 16.0f);
-        izb.D(gu0Var, gyb.J5, cybVar);
-        izb.X(gu0Var, gyb.L5, cybVar);
-        gu0Var.setBackgroundDrawable(null);
-        gu0Var.setPadding(0, 0, 0, 0);
-        gu0Var.setMaxLines(1);
-        gu0Var.setLines(1);
-        gu0Var.setSingleLine(true);
-        gu0Var.setGravity(l3f.y() | 16);
-        gu0Var.setImeOptions(268435459);
-        izb.l(gu0Var, 30, gyb.vi, cybVar);
-        gu0Var.setCursorSize(bm.M(20.0f));
-        gu0Var.setCursorWidth(1.5f);
-        float f2 = f + 2.0f;
-        addView(gu0Var, l3f.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
-        gu0Var.addTextChangedListener(new sm6(this, (byte) 10));
-        gu0Var.setOnEditorActionListener(new t6(this, (byte) 23));
-    }
-
-    public abstract void a(String str);
-
-    public cm2 getProgressDrawable() {
-        return this.c;
-    }
-
-    public View getSearchBackground() {
-        return this.a;
-    }
-
-    public EditTextBoldCursor getSearchEditText() {
-        return this.d;
-    }
-
-    public void setHint(String str) {
-        this.d.setHint(str);
+    public c5a(r5a r5aVar, byte b) {
+        this.a = b;
+        this.b = r5aVar;
     }
 
     @Override
-    public final void updateColors() {
-        View view = this.a;
-        if (view != null) {
-            try {
-                gyb.A1(gyb.u0(gyb.I5, this.e), view.getBackground());
-                view.invalidate();
-            } catch (Exception e) {
-                cg4.g(e, true);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                r5a r5aVar = this.b;
+                k4a k4aVar = r5aVar.c0;
+                File file = r5aVar.d0;
+                if (k4aVar != null) {
+                    try {
+                        synchronized (k4aVar) {
+                            k4aVar.y = true;
+                            k4aVar.g();
+                            k4aVar.y = false;
+                        }
+                    } catch (IOException unused) {
+                    }
+                    ckf.c(k4aVar.a);
+                }
+                if (file != null) {
+                    ckf.c(file);
+                    return;
+                }
                 return;
-            }
+            case 1:
+                r5a r5aVar2 = this.b;
+                if (r5aVar2.k0 == 3) {
+                    r5aVar2.w();
+                    return;
+                }
+                return;
+            case 2:
+                r5a r5aVar3 = this.b;
+                int i = r5aVar3.k0;
+                if (i == 2 || i == 6) {
+                    r5aVar3.O = SystemClock.elapsedRealtime();
+                    r3a r3aVar = r5aVar3.o;
+                    r3aVar.b("recording started: retainedDurationMs=" + r5aVar3.N);
+                    r5aVar3.D(3);
+                    long j = ((long) r5aVar3.t) - r5aVar3.N;
+                    if (j > 0 && !r5aVar3.I) {
+                        r5aVar3.i.postDelayed(r5aVar3.f0, j);
+                        return;
+                    }
+                    r5aVar3.I = false;
+                    r5aVar3.w();
+                    return;
+                }
+                return;
+            default:
+                r5a r5aVar4 = this.b;
+                r5aVar4.J = false;
+                r3a r3aVar2 = r5aVar4.o;
+                r3aVar2.b("recording segment stopped: state=" + le9.B(r5aVar4.k0) + ", retainedDurationMs=" + r5aVar4.N);
+                if (r5aVar4.H) {
+                    r5aVar4.H = false;
+                    r5aVar4.l();
+                    return;
+                } else if (r5aVar4.F) {
+                    r5aVar4.F = false;
+                    boolean z = r5aVar4.G;
+                    r5aVar4.j.execute(new ho7(r5aVar4, r5aVar4.c0, z, r5aVar4.b0, (byte) 13));
+                    return;
+                } else if (r5aVar4.k0 == 4) {
+                    try {
+                        File f = r5aVar4.f("round_video_preview_");
+                        r5aVar4.d0 = f;
+                        r5aVar4.V = System.nanoTime();
+                        r3a r3aVar3 = r5aVar4.o;
+                        r3aVar3.b("preview snapshot started: file=" + f.getName());
+                        r5aVar4.j.execute(new es9(r5aVar4, r5aVar4.c0, f, (byte) 10));
+                        return;
+                    } catch (IOException e) {
+                        r5aVar4.k(e);
+                        return;
+                    }
+                } else {
+                    return;
+                }
         }
-        invalidate();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

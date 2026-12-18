@@ -1,46 +1,20 @@
 package defpackage;
-public final class rmd extends xmd {
-    public final transient int r;
-    public final transient int s;
-    public final xmd w;
+public final class rmd {
+    public final rld a;
+    public final float[] b;
+    public final float[] c;
+    public final double d;
+    public final double e;
+    public final boolean f;
+    public final float[] g;
 
-    public rmd(xmd xmdVar, int i, int i2) {
-        super((byte) 3);
-        this.w = xmdVar;
-        this.r = i;
-        this.s = i2;
-    }
-
-    @Override
-    public final Object get(int i) {
-        lkf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final xmd subList(int i, int i2) {
-        lkf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public rmd(rld rldVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
+        this.a = rldVar;
+        this.b = fArr;
+        this.c = fArr2;
+        this.d = d;
+        this.e = d2;
+        this.f = z;
+        this.g = fArr3;
     }
 }

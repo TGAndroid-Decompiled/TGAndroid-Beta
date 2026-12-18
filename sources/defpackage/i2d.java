@@ -1,15 +1,20 @@
 package defpackage;
-public final class i2d implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public i2d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+public final class i2d {
+    public final en2 a = new en2((byte) 28);
+    public final LinkedHashMap b = new LinkedHashMap();
+    public final LinkedHashSet c = new LinkedHashSet();
+    public volatile boolean d;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i2d.run():void");
+    public static void a(AutoCloseable autoCloseable) {
+        if (autoCloseable != null) {
+            try {
+                cyb.u(autoCloseable);
+            } catch (Exception e) {
+                nhc.n(e);
+            }
+        }
     }
 }

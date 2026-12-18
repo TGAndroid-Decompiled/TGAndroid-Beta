@@ -1,83 +1,60 @@
 package defpackage;
 
-import android.graphics.Rect;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class gtb extends la4 {
-    public final Rect o;
-    public final itb p;
+import android.app.Activity;
+import android.graphics.Matrix;
+import android.view.View;
+public final class gtb extends f29 {
+    public final qtb G0;
 
-    public gtb(itb itbVar, itb itbVar2) {
-        super(itbVar2);
-        this.p = itbVar;
-        this.o = new Rect();
+    public gtb(qtb qtbVar, Activity activity, tn0 tn0Var, f20 f20Var) {
+        super(activity, tn0Var, f20Var);
+        this.G0 = qtbVar;
     }
 
     @Override
-    public final int g(float f, float f2) {
-        int i;
-        itb itbVar = this.p;
-        int childCount = itbVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            btb e = itbVar.e(i2);
-            int i3 = e.k;
-            if (i3 > 0 && (i = e.l) > 0) {
-                int i4 = e.p;
-                if (f >= i4 && f < i4 + i3) {
-                    int i5 = e.q;
-                    if (f2 >= i5 && f2 < i5 + i) {
-                        return i2;
-                    }
+    public final void a() {
+        aqb aqbVar = this.d;
+        if (aqbVar != null && !aqbVar.u) {
+            if (this.n != null) {
+                Matrix matrix = aqbVar.n0;
+                Matrix matrix2 = this.d0;
+                matrix2.set(matrix);
+                float width = 1.0f / getWidth();
+                int i = this.d.k0;
+                if (i < 0) {
+                    i = this.f;
                 }
+                float f = width * i;
+                float height = 1.0f / getHeight();
+                int i2 = this.d.l0;
+                if (i2 < 0) {
+                    i2 = this.h;
+                }
+                matrix2.preScale(f, height * i2);
+                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
+                Matrix matrix3 = this.n0;
+                matrix3.reset();
+                this.m0.invert(matrix3);
+                this.n.setTransform(matrix2);
+                this.n.invalidate();
             }
+            invalidate();
         }
-        return Integer.MIN_VALUE;
+        this.G0.h();
     }
 
     @Override
-    public final void h(ArrayList arrayList) {
-        itb itbVar = this.p;
-        int childCount = itbVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            btb e = itbVar.e(i);
-            if (e.k > 0 && e.l > 0) {
-                arrayList.add(Integer.valueOf(i));
+    public final void h() {
+        vsb vsbVar;
+        qtb qtbVar = this.G0;
+        aqb aqbVar = qtbVar.O1;
+        if (aqbVar != null && aqbVar.u && aqbVar.K && (vsbVar = qtbVar.z1) != null && vsbVar.v0 != null) {
+            for (int i = 0; i < qtbVar.z1.v0.getChildCount(); i++) {
+                View childAt = qtbVar.z1.v0.getChildAt(i);
+                if (childAt instanceof dg7) {
+                    ((dg7) childAt).s();
+                }
             }
         }
-    }
-
-    @Override
-    public final void l(int i, v4 v4Var) {
-        String str;
-        Rect rect = this.o;
-        if (i >= 0) {
-            itb itbVar = this.p;
-            if (i < itbVar.getChildCount()) {
-                btb e = itbVar.e(i);
-                int i2 = e.p;
-                int i3 = e.q;
-                rect.set(i2, i3, e.k + i2, e.l + i3);
-                v4Var.h(rect);
-                v4Var.i("android.widget.TextView");
-                v4Var.a.setEnabled(true);
-                atb atbVar = e.b;
-                if (atbVar != null) {
-                    str = atbVar.getText();
-                } else {
-                    str = null;
-                }
-                v4Var.o((str == null || str.length() == 0) ? " " : " ");
-                TL_iv.pageTableCell pagetablecell = e.c;
-                if (pagetablecell != null && pagetablecell.header) {
-                    v4Var.k(true);
-                    return;
-                }
-                return;
-            }
-        }
-        rect.set(0, 0, 1, 1);
-        v4Var.h(rect);
-        v4Var.p(false);
-        v4Var.j("");
     }
 }

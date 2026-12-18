@@ -1,367 +1,178 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
+import android.os.Bundle;
 import android.util.Pair;
-import android.view.View;
+import j$.util.Objects;
 import java.util.ArrayList;
-public final class i24 implements k45, wf9, v3a, qb4 {
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.LaunchActivity;
+public final class i24 implements RequestDelegate {
     public final byte a;
-    public final p54 b;
+    public final Object b;
+    public final Object c;
 
-    public i24(p54 p54Var, byte b) {
+    public i24(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = p54Var;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        c54 c54Var;
-        byte b = this.a;
-        p54 p54Var = this.b;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                cm.f3(new l43((j24) this.b, (String) this.c, tLObject, (byte) 17));
+                return;
+            case 1:
+                cm.f3(new s34((xl4) this.b, (ee) this.c, (byte) 28));
+                return;
             case 2:
-                v44 v44Var = p54Var.j0;
-                int i7 = p54Var.d1;
-                u44 u44Var = p54Var.o0;
-                x44 x44Var = p54Var.l0;
-                if (i != p54Var.t0 || !u44Var.y.isEmpty()) {
-                    p54Var.i0.H0();
-                    p54Var.q0.k(i, 0);
-                    if (i != p54Var.s0 && i != p54Var.t0) {
-                        ArrayList arrayList = oj7.s1(i7).A3;
-                        p54Var.k0.H((String) arrayList.get(i - p54Var.u0));
-                        int i8 = i - p54Var.u0;
-                        if (i8 > 0) {
-                            x44Var.a((String) arrayList.get(i8 - 1), true);
-                        }
-                        if (i - p54Var.u0 < arrayList.size() - 1) {
-                            x44Var.a((String) arrayList.get((i - p54Var.u0) + 1), true);
-                        }
-                    } else {
-                        p54Var.p0.d.setText("");
-                        if (i == p54Var.t0 && (i3 = u44Var.J) >= 1) {
-                            v44Var.g1(i3, -bm.M(4.0f));
-                        } else {
-                            q44 q44Var = p54Var.u1;
-                            if (q44Var != null && q44Var.A()) {
-                                i2 = 0;
-                            } else {
-                                i2 = 1;
-                            }
-                            v44Var.g1(i2, 0);
-                        }
-                        if (i == p54Var.t0) {
-                            ArrayList arrayList2 = oj7.s1(i7).A3;
-                            if (!arrayList2.isEmpty()) {
-                                x44Var.a((String) arrayList2.get(0), true);
-                            }
-                        }
-                    }
-                    p54Var.D(2);
+                cm.f3(new hm4((bn4) this.b, (ee) this.c, (byte) 2));
+                return;
+            case 3:
+                cm.f3(new l43((vm4) this.b, tL_error, (um4) this.c, (byte) 29));
+                return;
+            case 4:
+                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) this.b;
+                filtersSetupActivity.getClass();
+                cm.f3(new hm4(filtersSetupActivity, (TLRPC.TL_messages_toggleDialogFilterTags) this.c, (byte) 6));
+                return;
+            case 5:
+                cm.f3(new eq1((jv4) this.b, tL_error, tLObject, (yvc) this.c, (byte) 20));
+                return;
+            case 6:
+                cm.f3(new hm4((jv4) this.b, (Pair) this.c, (byte) 16));
+                return;
+            case 7:
+                cm.f3(new dn4((d25) this.b, tLObject, (ep7) this.c, (byte) 6));
+                return;
+            case 8:
+                cm.f3(new dn4((y65) this.b, (String) this.c, tLObject, (byte) 8));
+                return;
+            case 9:
+                cm.f3(new yf5((bk5) this.b, tL_error, tLObject, (String) this.c, (byte) 4));
+                return;
+            case 10:
+                no5 no5Var = (no5) this.b;
+                if (Objects.equals(no5Var.a.e, (String) this.c)) {
+                    cm.f3(new dg5(no5Var, tLObject, (byte) 7));
                     return;
                 }
                 return;
-            default:
-                b34 b34Var = p54Var.H0;
-                ArrayList arrayList3 = p54Var.e1;
-                c34 c34Var = p54Var.C0;
-                h54 h54Var = p54Var.z0;
-                x24 x24Var = p54Var.E0;
-                if (!p54Var.T0) {
-                    if (i == p54Var.I1) {
-                        p54Var.u1.g(new ogc(p54Var.getContext(), new k34(p54Var), p54Var.y1, p54Var.z1, p54Var.A1, null, p54Var.a2));
-                        return;
-                    }
-                    if (b34Var != null && (c54Var = b34Var.r) != null && c54Var.getSelectedCategory() != null) {
-                        b34Var.b(null, false);
-                        c54Var.P1(null);
-                    }
-                    if (i == p54Var.G1) {
-                        x24Var.H0();
-                        p54Var.G(h54Var.E("recent"), 0);
-                        p54Var.D(0);
-                        int i9 = p54Var.G1;
-                        if (i9 > 0) {
-                            i6 = i9;
-                        } else {
-                            i6 = p54Var.F1;
-                        }
-                        c34Var.k(i9, i6);
-                        return;
-                    } else if (i == p54Var.H1) {
-                        x24Var.H0();
-                        p54Var.G(h54Var.E("fav"), 0);
-                        p54Var.D(0);
-                        int i10 = p54Var.H1;
-                        if (i10 > 0) {
-                            i5 = i10;
-                        } else {
-                            i5 = p54Var.F1;
-                        }
-                        c34Var.k(i10, i5);
-                        return;
-                    } else if (i == p54Var.J1) {
-                        x24Var.H0();
-                        p54Var.G(h54Var.E("premium"), 0);
-                        p54Var.D(0);
-                        int i11 = p54Var.J1;
-                        if (i11 > 0) {
-                            i4 = i11;
-                        } else {
-                            i4 = p54Var.F1;
-                        }
-                        c34Var.k(i11, i4);
-                        return;
-                    } else {
-                        int i12 = i - p54Var.F1;
-                        if (i12 < arrayList3.size()) {
-                            if (i12 >= arrayList3.size()) {
-                                i12 = arrayList3.size() - 1;
-                            }
-                            p54Var.J0 = false;
-                            x24Var.H0();
-                            p54Var.G(h54Var.E(arrayList3.get(i12)), 0);
-                            p54Var.D(0);
-                            p54Var.m(0);
-                            int i13 = p54Var.H1;
-                            if (i13 <= 0 && (i13 = p54Var.G1) <= 0) {
-                                i13 = p54Var.F1;
-                            }
-                            c34Var.k(i, i13);
-                            p54Var.Y1 = false;
-                            p54Var.Z();
+            case 11:
+                cm.f3(new yf5((wo5) this.b, tL_error, tLObject, (TLRPC.TL_channels_getParticipants) this.c, (byte) 7));
+                return;
+            case 12:
+                o36 o36Var = (o36) this.b;
+                String str = (String) this.c;
+                if (tLObject instanceof Vector) {
+                    Vector vector = (Vector) tLObject;
+                    if (!vector.objects.isEmpty()) {
+                        TLRPC.LangPackString langPackString = (TLRPC.LangPackString) vector.objects.get(0);
+                        if (langPackString instanceof TLRPC.TL_langPackString) {
+                            cm.f3(new dn4(o36Var, (TLRPC.TL_langPackString) langPackString, str, (byte) 26));
                             return;
                         }
                         return;
                     }
+                    return;
                 }
                 return;
-        }
-    }
-
-    @Override
-    public final boolean c(int i, View view) {
-        String str;
-        String str2;
-        boolean z;
-        boolean z2;
-        String str3;
-        int i2;
-        float f;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        float f2;
-        boolean z3;
-        p54 p54Var = this.b;
-        int i7 = p54Var.D1;
-        int[] iArr = p54Var.E1;
-        c44 c44Var = p54Var.Q;
-        d04 d04Var = p54Var.C1;
-        if (view instanceof y44) {
-            y44 y44Var = (y44) view;
-            hh9 hh9Var = null;
-            if (y44Var.c) {
-                View H = c44Var.H(view);
-                if (H != null) {
-                    hh9Var = c44Var.V(H);
-                }
-                if (hh9Var != null && hh9Var.b() <= p54Var.getRecentEmoji().size()) {
-                    p54Var.u1.n();
-                }
-                c44Var.H1(view);
-                return true;
-            } else if (y44Var.getSpan() == null && (str = (String) y44Var.getTag()) != null) {
-                String replace = str.replace("🏻", "").replace("🏼", "").replace("🏽", "").replace("🏾", "").replace("🏿", "");
-                if (!y44Var.c) {
-                    str2 = (String) ry3.j.get(replace);
+            case 13:
+                x8 x8Var = (x8) this.c;
+                String str2 = LaunchActivity.G1;
+                cm.f3(new yf5((ee) this.b, tLObject, x8Var, tL_error, (byte) 10));
+                return;
+            case 14:
+                i6c i6cVar = (i6c) this.c;
+                String str3 = LaunchActivity.G1;
+                cm.f3(new t46((LaunchActivity) this.b, tLObject, i6cVar, false, (byte) 3));
+                return;
+            case 15:
+                cm.f3(new yf5((gh6) this.b, (TLRPC.TL_chatInviteExported) this.c, tL_error, tLObject, (byte) 12));
+                return;
+            case 16:
+                cm.f3(new t46((bi6) this.b, tLObject, (String) this.c, false, (byte) 12));
+                return;
+            case 17:
+                cm.f3(new t46((yh6) this.b, tLObject, (TLRPC.User) this.c, false, (byte) 15));
+                return;
+            case 18:
+                cm.f3(new yf5((yh6) this.b, tLObject, (HashSet) this.c, tL_error, (byte) 14));
+                return;
+            case 19:
+                ut6 ut6Var = (ut6) this.b;
+                Bundle bundle = (Bundle) this.c;
+                if (tLObject != null && !(((TLRPC.auth_SentCode) tLObject).type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
+                    cm.f3(new t46(ut6Var, bundle, tLObject, (byte) 24));
+                    return;
                 } else {
-                    str2 = null;
+                    cm.f3(new kq6(ut6Var, (byte) 2));
+                    return;
                 }
-                if (zt2.a(replace, null, null) != null) {
-                    z = true;
-                } else {
-                    z = false;
+            case 20:
+                cm.f3(new yf5((yr6) this.b, tLObject, (String) this.c, tL_error, (byte) 18));
+                return;
+            case 21:
+                cm.f3(new t46((ys6) this.b, tL_error, (TL_account.confirmPhone) this.c, (byte) 28));
+                return;
+            case 22:
+                cm.f3(new qs6((Object) ((tt6) this.b), tLObject, (Object) ((HashMap) this.c), (byte) 3));
+                return;
+            case 23:
+                cm.f3(new yf5((tt6) this.b, tL_error, tLObject, (String) this.c, (byte) 22));
+                return;
+            case 24:
+                qw6 qw6Var = (qw6) this.b;
+                ow6 ow6Var = (ow6) this.c;
+                synchronized (qw6Var) {
+                    if (tLObject instanceof Vector) {
+                        qw6Var.a(((Vector) tLObject).objects);
+                    } else {
+                        qw6Var.k = false;
+                    }
+                    qw6Var.h(ow6Var);
                 }
-                if (z || l04.k.contains(replace)) {
-                    p54Var.S1 = y44Var;
-                    p54Var.V1 = p54Var.T1;
-                    p54Var.W1 = p54Var.U1;
-                    if (z) {
-                        replace = p54.c(replace, str2);
-                    } else {
-                        int indexOf = zt2.a.indexOf(str2) + 1;
-                        c04 c04Var = d04Var.c;
-                        int[] iArr2 = c04Var.n;
-                        if (iArr2[0] != indexOf) {
-                            iArr2[0] = indexOf;
-                            c04Var.invalidate();
-                        }
-                    }
-                    d04Var.getClass();
-                    c04 c04Var2 = d04Var.c;
-                    int i8 = d04Var.e;
-                    if (zt2.a(replace, null, null) != null) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    d04Var.d = z2;
-                    int i9 = 3;
-                    Drawable[] drawableArr = c04Var2.b;
-                    int[] iArr3 = c04Var2.n;
-                    c04Var2.f = z2;
-                    c04Var2.e = replace;
-                    int i10 = 5;
-                    if (z2) {
-                        drawableArr[0] = zt2.a(replace, -1, -1);
-                        drawableArr[1] = zt2.a(c04Var2.e, 0, -2);
-                        drawableArr[2] = zt2.a(c04Var2.e, 1, -2);
-                        drawableArr[3] = zt2.a(c04Var2.e, 2, -2);
-                        drawableArr[4] = zt2.a(c04Var2.e, 3, -2);
-                        drawableArr[5] = zt2.a(c04Var2.e, 4, -2);
-                        drawableArr[6] = zt2.a(c04Var2.e, -2, 0);
-                        drawableArr[7] = zt2.a(c04Var2.e, -2, 1);
-                        drawableArr[8] = zt2.a(c04Var2.e, -2, 2);
-                        drawableArr[9] = zt2.a(c04Var2.e, -2, 3);
-                        drawableArr[10] = zt2.a(c04Var2.e, -2, 4);
-                        Pair c = zt2.c(replace);
-                        if (c != null) {
-                            int intValue = ((Integer) c.first).intValue();
-                            if (iArr3[0] != intValue) {
-                                iArr3[0] = intValue;
-                                c04Var2.invalidate();
-                            }
-                            int intValue2 = ((Integer) c.second).intValue();
-                            if (iArr3[1] != intValue2) {
-                                iArr3[1] = intValue2;
-                                c04Var2.invalidate();
-                            }
-                            if (iArr3[0] == iArr3[1]) {
-                                z3 = true;
-                            } else {
-                                z3 = false;
-                            }
-                            c04Var2.H = z3;
-                        }
-                        c04Var2.J = true;
-                    } else {
-                        for (int i11 = 0; i11 < 6; i11++) {
-                            if (i11 != 0) {
-                                str3 = p54.c(replace, (String) zt2.a.get(i11 - 1));
-                            } else {
-                                str3 = replace;
-                            }
-                            drawableArr[i11] = ry3.f(str3);
-                        }
-                    }
-                    c04Var2.invalidate();
-                    int i12 = i8 * 6;
-                    if (d04Var.d) {
-                        i2 = 3;
-                    } else {
-                        i2 = 0;
-                    }
-                    d04Var.setWidth(bm.M(i2 + 30) + i12);
-                    float f3 = 15.0f;
-                    if (d04Var.d) {
-                        f = 11.66f;
-                    } else {
-                        f = 15.0f;
-                    }
-                    int M = bm.M(f);
-                    if (d04Var.d) {
-                        i3 = 2;
-                    } else {
-                        i3 = 1;
-                    }
-                    d04Var.setHeight((i3 * i8) + M);
-                    int i13 = i8 * 6;
-                    if (!d04Var.d) {
-                        i9 = 0;
-                    }
-                    int M2 = bm.M(i9 + 30) + i13;
-                    if (d04Var.d) {
-                        f3 = 11.66f;
-                    }
-                    int M3 = bm.M(f3);
-                    if (d04Var.d) {
-                        i4 = 2;
-                    } else {
-                        i4 = 1;
-                    }
-                    int i14 = (i4 * i8) + M3;
-                    y44Var.getLocationOnScreen(iArr);
-                    if (!d04Var.d) {
-                        int i15 = c04Var2.n[0];
-                        int i16 = i15 * i7;
-                        int i17 = i15 << 2;
-                        if (!bm.R1()) {
-                            i10 = 1;
-                        }
-                        i5 = bm.M(i17 - i10) + i16;
-                    } else {
-                        i5 = 0;
-                    }
-                    if (iArr[0] - i5 < bm.M(5.0f)) {
-                        i5 = ds1.k(5.0f, iArr[0] - i5, i5);
-                    } else {
-                        int i18 = (iArr[0] - i5) + M2;
-                        Point point = bm.q;
-                        if (i18 > point.x - bm.M(5.0f)) {
-                            i5 += ((iArr[0] - i5) + M2) - (point.x - bm.M(5.0f));
-                        }
-                    }
-                    int i19 = -i5;
-                    if (y44Var.getTop() < 0) {
-                        i6 = y44Var.getTop();
-                    } else {
-                        i6 = 0;
-                    }
-                    if (bm.R1()) {
-                        f2 = 30.0f;
-                    } else {
-                        f2 = 22.0f;
-                    }
-                    c04Var2.setArrowX((bm.M(f2) - i19) + ((int) bm.O(0.5f)));
-                    d04Var.setFocusable(true);
-                    d04Var.showAsDropDown(view, i19, (((view.getMeasuredHeight() - i7) / 2) + ((-view.getMeasuredHeight()) - i14)) - i6);
-                    p54Var.h.requestDisallowInterceptTouchEvent(true);
-                    c44Var.i1(true);
-                    c44Var.H1(view);
-                    return true;
+                return;
+            case 25:
+                l47 l47Var = (l47) this.b;
+                TLRPC.TL_messages_saveGif tL_messages_saveGif = (TLRPC.TL_messages_saveGif) this.c;
+                if (tL_error != null && mk4.r(tL_error.text)) {
+                    l47Var.getFileRefController().u(new Object[]{tL_messages_saveGif}, "gif");
+                    return;
                 }
-            }
+                return;
+            case 26:
+                cm.f3(new qs6((Object) ((l47) this.b), tLObject, (Object) ((TLRPC.Document) this.c), (byte) 9));
+                return;
+            case 27:
+                l47 l47Var2 = (l47) this.b;
+                q65 q65Var = (q65) this.c;
+                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                if (tLObject instanceof TLRPC.TL_attachMenuBotsNotModified) {
+                    l47Var2.x1(null, 0L, currentTimeMillis, false);
+                } else if (tLObject instanceof TLRPC.TL_attachMenuBots) {
+                    TLRPC.TL_attachMenuBots tL_attachMenuBots = (TLRPC.TL_attachMenuBots) tLObject;
+                    l47Var2.x1(tL_attachMenuBots, tL_attachMenuBots.hash, currentTimeMillis, false);
+                }
+                if (q65Var != null) {
+                    cm.f3(q65Var);
+                    return;
+                }
+                return;
+            case 28:
+                cm.f3(new qs6((pd7) this.b, (String) this.c, tLObject, (byte) 17));
+                return;
+            default:
+                cm.f3(new qs6((Object) ((ep7) this.b), tLObject, (Object) ((ArrayList) this.c), (byte) 20));
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void q(int i) {
-        p54 p54Var = this.b;
-        tt3 tt3Var = p54Var.k2;
-        if (Build.VERSION.SDK_INT >= 31 && tt3Var != null) {
-            if (n4e.a(i, 4)) {
-                tt3Var.h(p54Var.n2.e());
-            }
-            tt3Var.e(p54Var.l2, p54Var.getWidth(), p54Var.getHeight());
-        }
-    }
-
-    @Override
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        this.b.S();
-    }
-
-    @Override
-    public final void E(float f, int i) {
     }
 }

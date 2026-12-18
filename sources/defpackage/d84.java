@@ -1,359 +1,351 @@
 package defpackage;
 
-import java.util.concurrent.locks.LockSupport;
-import sun.misc.Unsafe;
-public abstract class d84 extends y74 implements rg3 {
-    public static final long h;
-    public static final long n;
-    public static final long r;
-    public static final int s = 0;
-    private volatile Object _delayed$volatile;
-    private volatile int _isCompleted$volatile = 0;
-    private volatile Object _queue$volatile;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class d84 extends an9 {
+    public boolean H;
+    public int P;
+    public int Q;
+    public String R;
+    public final i84 U;
+    public final d74 c;
+    public long d;
+    public TLRPC.StickerSet e;
+    public ArrayList f;
+    public final Context h;
+    public int y;
+    public final SparseArray n = new SparseArray();
+    public final SparseArray r = new SparseArray();
+    public final SparseArray s = new SparseArray();
+    public final SparseIntArray w = new SparseIntArray();
+    public final SparseArray x = new SparseArray();
+    public ArrayList I = new ArrayList();
+    public HashMap J = new HashMap();
+    public HashMap K = new HashMap();
+    public HashMap L = new HashMap();
+    public ArrayList M = new ArrayList();
+    public ArrayList N = new ArrayList();
+    public ArrayList O = new ArrayList();
+    public final c84 S = new c84(this);
+    public int T = -1;
 
-    static {
-        Unsafe unsafe = cy.a;
-        r = unsafe.objectFieldOffset(d84.class.getDeclaredField("_queue$volatile"));
-        h = unsafe.objectFieldOffset(d84.class.getDeclaredField("_delayed$volatile"));
-        n = unsafe.objectFieldOffset(d84.class.getDeclaredField("_isCompleted$volatile"));
+    public d84(i84 i84Var, Context context) {
+        this.U = i84Var;
+        this.h = context;
+        d74 d74Var = new d74(context, i84Var.g1, new ob2(this, (byte) 26), new b04(this, (byte) 5), i84Var.d2);
+        this.c = d74Var;
+        d74Var.setPadding(cm.M(10.0f), 0, cm.M(10.0f), cm.M(5.0f));
+        d74Var.setClipToPadding(false);
+        d74Var.k3.r = false;
+        d74Var.setNestedScrollingEnabled(false);
+        d74Var.setDrawSelection(false);
+        d74Var.setOnTouchListener(new e74(this, (byte) 2));
     }
 
     @Override
-    public es3 a(long j, z2c z2cVar, d03 d03Var) {
-        return xd3.a.a(j, z2cVar, d03Var);
-    }
-
-    @Override
-    public final void b(long j, jc1 jc1Var) {
-        long j2 = 0;
-        if (j > 0) {
-            if (j >= 9223372036854L) {
-                j2 = Long.MAX_VALUE;
-            } else {
-                j2 = 1000000 * j;
-            }
-        }
-        if (j2 < 4611686018427387903L) {
-            long nanoTime = System.nanoTime();
-            z74 z74Var = new z74(this, j2 + nanoTime, jc1Var);
-            p(nanoTime, z74Var);
-            jc1Var.v(new ec1(z74Var, (byte) 2));
-        }
-    }
-
-    @Override
-    public final void c(d03 d03Var, Runnable runnable) {
-        j(runnable);
-    }
-
-    @Override
-    public final long h() {
-        Unsafe unsafe;
-        b84 b84Var;
-        d84 d84Var;
-        Unsafe unsafe2;
-        Runnable runnable;
-        long j;
-        bl9 bl9Var = xod.b;
-        long j2 = r;
-        if (!i()) {
-            k();
-            loop0: while (true) {
-                unsafe = cy.a;
-                Object objectVolatile = unsafe.getObjectVolatile(this, j2);
-                b84Var = null;
-                if (objectVolatile == null) {
-                    d84Var = this;
-                    break;
-                } else if (objectVolatile instanceof uk6) {
-                    uk6 uk6Var = (uk6) objectVolatile;
-                    Object d = uk6Var.d();
-                    if (d != uk6.e) {
-                        Runnable runnable2 = (Runnable) d;
-                        d84Var = this;
-                        runnable = runnable2;
-                        unsafe2 = unsafe;
-                        break;
-                    }
-                    uk6 c = uk6Var.c();
-                    while (true) {
-                        Unsafe unsafe3 = cy.a;
-                        d84Var = this;
-                        if (!unsafe3.compareAndSwapObject(d84Var, r, objectVolatile, c) && unsafe3.getObjectVolatile(d84Var, j2) == objectVolatile) {
-                            this = d84Var;
-                        }
-                    }
-                    this = d84Var;
-                } else {
-                    d84Var = this;
-                    if (objectVolatile == bl9Var) {
-                        break;
-                    }
-                    do {
-                        unsafe2 = cy.a;
-                        if (unsafe2.compareAndSwapObject(d84Var, r, objectVolatile, (Object) null)) {
-                            runnable = (Runnable) objectVolatile;
-                            unsafe = unsafe2;
-                            break loop0;
-                        }
-                    } while (unsafe2.getObjectVolatile(d84Var, j2) == objectVolatile);
-                    this = d84Var;
-                }
-            }
-            unsafe2 = unsafe;
-            runnable = null;
-            if (runnable != null) {
-                runnable.run();
-                return 0L;
-            }
-            kt ktVar = d84Var.e;
-            if (ktVar == null || ktVar.isEmpty()) {
-                j = Long.MAX_VALUE;
-            } else {
-                j = 0;
-            }
-            if (j != 0) {
-                Object objectVolatile2 = unsafe.getObjectVolatile(d84Var, j2);
-                if (objectVolatile2 != null) {
-                    if (objectVolatile2 instanceof uk6) {
-                        long longVolatile = unsafe2.getLongVolatile((uk6) objectVolatile2, uk6.g);
-                        if (((int) (1073741823 & longVolatile)) != ((int) ((longVolatile & 1152921503533105152L) >> 30))) {
-                            return 0L;
-                        }
-                    } else if (objectVolatile2 == bl9Var) {
-                        return Long.MAX_VALUE;
-                    }
-                }
-                c84 c84Var = (c84) unsafe.getObjectVolatile(d84Var, h);
-                if (c84Var != null) {
-                    synchronized (c84Var) {
-                        b84[] b84VarArr = c84Var.a;
-                        if (b84VarArr != null) {
-                            b84Var = b84VarArr[0];
-                        }
-                    }
-                    if (b84Var != null) {
-                        long nanoTime = b84Var.a - System.nanoTime();
-                        if (nanoTime >= 0) {
-                            return nanoTime;
-                        }
-                    }
-                }
-                return Long.MAX_VALUE;
-            }
-        }
-        return 0L;
-    }
-
-    public void j(Runnable runnable) {
-        k();
-        if (l(runnable)) {
-            Thread m = m();
-            if (Thread.currentThread() != m) {
-                LockSupport.unpark(m);
-                return;
-            }
-            return;
-        }
-        wd3.w.j(runnable);
-    }
-
-    public final void k() {
-        b84 b84Var;
-        b84 b84Var2;
-        boolean z;
-        c84 c84Var = (c84) cy.a.getObjectVolatile(this, h);
-        if (c84Var == null || c84Var.b() == 0) {
-            return;
-        }
-        long nanoTime = System.nanoTime();
-        do {
-            synchronized (c84Var) {
-                b84[] b84VarArr = c84Var.a;
-                b84Var = null;
-                if (b84VarArr != null) {
-                    b84Var2 = b84VarArr[0];
-                } else {
-                    b84Var2 = null;
-                }
-                if (b84Var2 == null) {
-                    continue;
-                } else {
-                    if (nanoTime - b84Var2.a >= 0) {
-                        z = l(b84Var2);
-                    } else {
-                        z = false;
-                    }
-                    if (z) {
-                        b84Var = c84Var.d(0);
-                    }
-                    continue;
-                }
-            }
-        } while (b84Var != null);
-    }
-
-    public final boolean l(java.lang.Runnable r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d84.l(java.lang.Runnable):boolean");
-    }
-
-    public abstract Thread m();
-
-    public final boolean n() {
-        boolean z;
-        kt ktVar = this.e;
-        if (ktVar != null) {
-            z = ktVar.isEmpty();
-        } else {
-            z = true;
-        }
-        if (z) {
-            Unsafe unsafe = cy.a;
-            c84 c84Var = (c84) unsafe.getObjectVolatile(this, h);
-            if (c84Var != null && c84Var.b() != 0) {
-                return false;
-            }
-            Object objectVolatile = unsafe.getObjectVolatile(this, r);
-            if (objectVolatile != null) {
-                if (objectVolatile instanceof uk6) {
-                    long longVolatile = unsafe.getLongVolatile((uk6) objectVolatile, uk6.g);
-                    if (((int) (1073741823 & longVolatile)) == ((int) ((longVolatile & 1152921503533105152L) >> 30))) {
-                        return true;
-                    }
-                    return false;
-                } else if (objectVolatile == xod.b) {
-                }
-            }
+    public final boolean D(co9 co9Var) {
+        if (co9Var.f == 7) {
             return true;
         }
         return false;
     }
 
-    public void o(long j, b84 b84Var) {
-        wd3.w.p(j, b84Var);
-    }
-
-    public final void p(long j, b84 b84Var) {
-        d84 d84Var;
-        int c;
-        Unsafe unsafe;
-        Thread m;
-        long j2 = h;
-        Unsafe unsafe2 = cy.a;
-        if (unsafe2.getIntVolatile(this, n) != 0) {
-            d84Var = this;
-            c = 1;
-        } else {
-            c84 c84Var = (c84) unsafe2.getObjectVolatile(this, j2);
-            if (c84Var == null) {
-                ?? obj = new Object();
-                obj.c = j;
-                while (true) {
-                    unsafe = cy.a;
-                    d84Var = this;
-                    if (unsafe.compareAndSwapObject(d84Var, h, (Object) null, (Object) obj) || unsafe.getObjectVolatile(d84Var, j2) != null) {
-                        break;
-                    }
-                    this = d84Var;
-                }
-                Object objectVolatile = unsafe.getObjectVolatile(d84Var, j2);
-                objectVolatile.getClass();
-                c84Var = (c84) objectVolatile;
-                unsafe2 = unsafe;
-            } else {
-                d84Var = this;
-            }
-            c = b84Var.c(j, c84Var, d84Var);
+    @Override
+    public final int b() {
+        int i = this.y;
+        if (i != 1) {
+            return i + 1;
         }
-        if (c != 0) {
-            if (c != 1) {
-                if (c != 2) {
-                    vrb.b("unexpected result");
-                    return;
-                }
-                return;
-            }
-            d84Var.o(j, b84Var);
-            return;
-        }
-        c84 c84Var2 = (c84) unsafe2.getObjectVolatile(d84Var, j2);
-        b84 b84Var2 = null;
-        if (c84Var2 != null) {
-            synchronized (c84Var2) {
-                b84[] b84VarArr = c84Var2.a;
-                if (b84VarArr != null) {
-                    b84Var2 = b84VarArr[0];
-                }
-            }
-        }
-        if (b84Var2 == b84Var && Thread.currentThread() != (m = d84Var.m())) {
-            LockSupport.unpark(m);
-        }
+        return 2;
     }
 
     @Override
-    public void shutdown() {
-        bl9 bl9Var;
-        Unsafe unsafe;
-        b84 b84Var;
-        o1c.a.set(null);
-        cy.a.putIntVolatile(this, n, 1);
-        bl9 bl9Var2 = xod.b;
-        long j = r;
-        loop0: while (true) {
-            Object objectVolatile = cy.a.getObjectVolatile(this, j);
-            if (objectVolatile != null) {
-                bl9Var = bl9Var2;
-                if (objectVolatile instanceof uk6) {
-                    ((uk6) objectVolatile).b();
-                    break;
-                } else if (objectVolatile == bl9Var) {
-                    break;
-                } else {
-                    uk6 uk6Var = new uk6(8, true);
-                    uk6Var.a((Runnable) objectVolatile);
-                    do {
-                        unsafe = cy.a;
-                        if (unsafe.compareAndSwapObject(this, r, objectVolatile, uk6Var)) {
-                            break loop0;
-                        }
-                    } while (unsafe.getObjectVolatile(this, j) == objectVolatile);
-                    bl9Var2 = bl9Var;
-                }
+    public final int d(int i) {
+        if (this.d != 0 && i == b() - 1) {
+            return 8;
+        }
+        if (i == this.T) {
+            return 7;
+        }
+        if (i == 0) {
+            return 4;
+        }
+        if (i == 1 && this.y == 1) {
+            return 5;
+        }
+        Object obj = this.r.get(i);
+        if (obj == null) {
+            return 1;
+        }
+        if (obj instanceof TLRPC.Document) {
+            return 0;
+        }
+        if (obj instanceof TLRPC.StickerSetCovered) {
+            return 3;
+        }
+        return 2;
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        int i;
+        int i2;
+        boolean z2;
+        boolean z3;
+        int i3;
+        int i4;
+        i84 i84Var = this.U;
+        int i5 = i84Var.g1;
+        a84 a84Var = i84Var.C0;
+        this.T = -1;
+        SparseArray sparseArray = this.n;
+        sparseArray.clear();
+        SparseIntArray sparseIntArray = this.w;
+        sparseIntArray.clear();
+        SparseArray sparseArray2 = this.r;
+        sparseArray2.clear();
+        SparseArray sparseArray3 = this.x;
+        sparseArray3.clear();
+        this.y = 0;
+        int size = this.K.size() + this.I.size();
+        this.c.k3.O(false);
+        int i6 = (this.d > 0L ? 1 : (this.d == 0L ? 0 : -1));
+        String str = "";
+        SparseArray sparseArray4 = this.s;
+        if (i6 != 0) {
+            ArrayList arrayList = this.f;
+            int i7 = this.y;
+            this.y = i7 + 1;
+            sparseArray2.put(i7, "search");
+            if (size > 0) {
+                int i8 = this.y;
+                this.y = i8 + 1;
+                this.T = i8;
+                sparseArray2.put(i8, "packs");
+                int i9 = this.y;
+                this.y = i9 + 1;
+                sparseArray2.put(i9, on6.G(this.e.count, "Stickers", new Object[0]));
+                i4 = 3;
             } else {
+                i4 = 1;
+            }
+            String str2 = (String) this.L.get(arrayList);
+            if (str2 != null && !"".equals(str2)) {
+                sparseArray3.put(this.y, str2);
+            }
+            int size2 = arrayList.size();
+            int i10 = 0;
+            int i11 = 0;
+            while (i10 < size2) {
+                int i12 = this.y + i11;
+                int i13 = (i11 / a84Var.d) + i4;
+                TLRPC.Document document = (TLRPC.Document) arrayList.get(i10);
+                sparseArray2.put(i12, document);
+                ArrayList arrayList2 = arrayList;
+                int i14 = i10;
+                TLRPC.TL_messages_stickerSet p0 = l47.d0(i5).p0(l47.r0(document));
+                if (p0 != null) {
+                    sparseArray4.put(i12, p0);
+                }
+                sparseIntArray.put(i12, i13);
+                i11++;
+                i10 = i14 + 1;
+                arrayList = arrayList2;
+            }
+            int ceil = (int) Math.ceil(i11 / a84Var.d);
+            for (int i15 = 0; i15 < ceil; i15++) {
+                sparseArray.put(i4 + i15, Integer.valueOf(i11));
+            }
+            this.y = (ceil * a84Var.d) + this.y;
+        } else {
+            boolean isEmpty = this.M.isEmpty();
+            ArrayList arrayList3 = this.O;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int i16 = this.y;
+            this.y = i16 + 1;
+            sparseArray2.put(i16, "search");
+            if (size > 0) {
+                int i17 = this.y;
+                this.y = i17 + 1;
+                this.T = i17;
+                sparseArray2.put(i17, "packs");
+                i = 2;
+            } else {
+                i = 1;
+            }
+            if (!isEmpty) {
+                int i18 = this.y;
+                this.y = i18 + 1;
+                sparseArray2.put(i18, on6.M0(2131744398, null));
+                int i19 = i + 1;
+                int size3 = this.M.size();
+                int i20 = 0;
+                int i21 = 0;
                 while (true) {
-                    Unsafe unsafe2 = cy.a;
-                    bl9Var = bl9Var2;
-                    if (unsafe2.compareAndSwapObject(this, r, (Object) null, bl9Var2)) {
-                        break loop0;
-                    } else if (unsafe2.getObjectVolatile(this, j) == null) {
-                        bl9Var2 = bl9Var;
+                    i2 = i5;
+                    if (i21 >= size3) {
+                        break;
                     }
-                }
-                bl9Var2 = bl9Var;
-            }
-        }
-        do {
-        } while (h() <= 0);
-        long nanoTime = System.nanoTime();
-        while (true) {
-            c84 c84Var = (c84) cy.a.getObjectVolatile(this, h);
-            if (c84Var != null) {
-                synchronized (c84Var) {
-                    if (c84Var.b() > 0) {
-                        b84Var = c84Var.d(0);
-                    } else {
-                        b84Var = null;
+                    ArrayList arrayList4 = (ArrayList) this.M.get(i21);
+                    boolean z4 = isEmpty;
+                    String str3 = (String) this.L.get(arrayList4);
+                    if (str3 != null && !str.equals(str3)) {
+                        sparseArray3.put(this.y + i20, str3);
+                        str = str3;
                     }
+                    int size4 = arrayList4.size();
+                    boolean z5 = z;
+                    int i22 = 0;
+                    while (i22 < size4) {
+                        int i23 = size4;
+                        int i24 = this.y + i20;
+                        int i25 = size;
+                        int i26 = (i20 / a84Var.d) + i19;
+                        ArrayList arrayList5 = arrayList4;
+                        TLRPC.Document document2 = (TLRPC.Document) arrayList4.get(i22);
+                        sparseArray2.put(i24, document2);
+                        String str4 = str;
+                        int i27 = i19;
+                        TLRPC.TL_messages_stickerSet p02 = l47.d0(i2).p0(l47.r0(document2));
+                        if (p02 != null) {
+                            sparseArray4.put(i24, p02);
+                        }
+                        sparseIntArray.put(i24, i26);
+                        i20++;
+                        i22++;
+                        size4 = i23;
+                        size = i25;
+                        arrayList4 = arrayList5;
+                        i19 = i27;
+                        str = str4;
+                    }
+                    i21++;
+                    i5 = i2;
+                    isEmpty = z4;
+                    z = z5;
                 }
-                if (b84Var != null) {
-                    o(nanoTime, b84Var);
-                } else {
-                    return;
+                z2 = isEmpty;
+                z3 = z;
+                i3 = size;
+                int i28 = i19;
+                int ceil2 = (int) Math.ceil(i20 / a84Var.d);
+                for (int i29 = 0; i29 < ceil2; i29++) {
+                    sparseArray.put(i28 + i29, Integer.valueOf(i20));
                 }
+                this.y = (a84Var.d * ceil2) + this.y;
+                i = i28 + ceil2;
             } else {
-                return;
+                i2 = i5;
+                z2 = isEmpty;
+                z3 = z;
+                i3 = size;
+            }
+            if (z3) {
+                int i30 = this.y;
+                this.y = i30 + 1;
+                sparseArray2.put(i30, on6.M0(2131744399, null));
+                int i31 = i + 1;
+                String str5 = (String) this.L.get(this.O);
+                if (str5 != null) {
+                    sparseArray3.put(this.y, str5);
+                }
+                int size5 = this.O.size();
+                int i32 = 0;
+                for (int i33 = 0; i33 < size5; i33++) {
+                    int i34 = this.y + i32;
+                    int i35 = (i32 / a84Var.d) + i31;
+                    TLRPC.Document document3 = (TLRPC.Document) this.O.get(i33);
+                    sparseArray2.put(i34, document3);
+                    TLRPC.TL_messages_stickerSet p03 = l47.d0(i2).p0(l47.r0(document3));
+                    if (p03 != null) {
+                        sparseArray4.put(i34, p03);
+                    }
+                    sparseIntArray.put(i34, i35);
+                    i32++;
+                }
+                int ceil3 = (int) Math.ceil(i32 / a84Var.d);
+                for (int i36 = 0; i36 < ceil3; i36++) {
+                    sparseArray.put(i31 + i36, Integer.valueOf(i32));
+                }
+                this.y = (ceil3 * a84Var.d) + this.y;
+            }
+            if (z2 && !z3 && i3 == 0) {
+                this.y = 1;
             }
         }
+        super.f();
+    }
+
+    @Override
+    public final void t(defpackage.co9 r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d84.t(co9, int):void");
+    }
+
+    @Override
+    public final co9 x(ViewGroup viewGroup, int i) {
+        i84 i84Var = this.U;
+        f6c f6cVar = i84Var.d2;
+        Context context = this.h;
+        View view = null;
+        switch (i) {
+            case 0:
+                view = new z74(context, true, f6cVar, (byte) 1);
+                break;
+            case 1:
+                view = new n84(context);
+                break;
+            case 2:
+                view = new mlb(this.h, false, false, i84Var.d2, i84Var.l2);
+                break;
+            case 3:
+                sf4 sf4Var = new sf4(17, i84Var.d2, this.h, false, true);
+                sf4Var.setAddOnClickListener(new kk3(this, (byte) 9));
+                view = sf4Var;
+                break;
+            case 4:
+                view = new View(context);
+                view.setLayoutParams(new on9(-1, i84Var.f1));
+                break;
+            case 5:
+                ld ldVar = new ld((byte) 19, context, this);
+                ImageView imageView = new ImageView(context);
+                imageView.setScaleType(ImageView.ScaleType.CENTER);
+                imageView.setImageResource(2131232799);
+                int i2 = j6c.xf;
+                m7c.s(imageView, i2, f6cVar, PorterDuff.Mode.MULTIPLY);
+                imageView.setTranslationY(-cm.M(24.0f));
+                ldVar.addView(imageView, zdf.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 28.0f));
+                TextView textView = new TextView(context);
+                nk4.u(16.0f, 2131747759, 1, textView, null);
+                m7c.X(textView, i2, f6cVar);
+                ldVar.addView(textView, zdf.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 9.0f));
+                ldVar.setLayoutParams(new on9(-1, -2));
+                view = ldVar;
+                break;
+            case 7:
+                on9 on9Var = new on9(-1, cm.M(79.0f));
+                view = this.c;
+                view.setLayoutParams(on9Var);
+                break;
+            case 8:
+                view = new View(i84Var.getContext());
+                view.setLayoutParams(new on9(-1, cm.M(68.0f)));
+                break;
+        }
+        return new co9(view);
     }
 }

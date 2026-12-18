@@ -1,66 +1,47 @@
 package defpackage;
+public final class yr1 extends o8 {
+    public final hk9 p;
+    public final zw1 q;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class yr1 extends aa2 {
-    public final gw1 B0;
-
-    public yr1(gw1 gw1Var, Context context, gw1 gw1Var2, boolean z, cyb cybVar) {
-        super(context, gw1Var2, z, cybVar);
-        this.B0 = gw1Var;
+    public yr1(zw1 zw1Var, oh1 oh1Var, hk9 hk9Var) {
+        super(oh1Var, -2, -2);
+        this.q = zw1Var;
+        this.p = hk9Var;
     }
 
     @Override
-    public final boolean a() {
-        boolean z;
-        gw1 gw1Var = this.B0;
-        if (!gw1Var.rb && !gw1Var.isInPreviewMode()) {
-            z = ((e) gw1Var).inBubbleMode;
-            if (!z && gw1Var.k0 != null && !gw1Var.H3) {
-                if ((!gw1Var.g8() || gw1Var.x4) && !wlc.B(gw1Var.f)) {
-                    return true;
-                }
-                return false;
+    public final void d(boolean z) {
+        super.d(z);
+        hk9 hk9Var = this.p;
+        if (hk9Var != null) {
+            hk9Var.a(z);
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        d(true);
+        zw1 zw1Var = this.q;
+        if (zw1Var.m9 == this) {
+            w41 w41Var = w41.x;
+            w41 w41Var2 = zw1Var.F1;
+            if (w41Var == w41Var2 && w41Var2 != null) {
+                w41Var2.b();
+                zw1Var.F1 = null;
             }
-            return false;
+            zw1Var.m9 = null;
+            zw1Var.r9 = null;
+            zw1Var.q9 = null;
+            zw1Var.F0.R = true;
+            if (zw1Var.n9) {
+                zw1Var.E6(false, true, 0.0f);
+            } else {
+                zw1Var.n9 = true;
+            }
+            ot1 ot1Var = zw1Var.d0;
+            if (ot1Var != null && ot1Var.getEditField() != null) {
+                zw1Var.d0.getEditField().setAllowDrawCursor(true);
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final boolean d() {
-        gw1 gw1Var = this.B0;
-        TLRPC.User user = gw1Var.f;
-        if (user != null && user.linked_community_id != 0) {
-            gw1Var.showDialog(new ir2(gw1Var, gw1Var.f.linked_community_id, null, null));
-            return true;
-        }
-        TLRPC.Chat chat = gw1Var.e;
-        if (chat != null && chat.linked_community_id != 0) {
-            gw1Var.showDialog(new ir2(gw1Var, gw1Var.e.linked_community_id, null, null));
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        String str;
-        gw1 gw1Var = this.B0;
-        if (gw1Var.f8()) {
-            str = "";
-        } else {
-            str = null;
-        }
-        gw1Var.ya(str);
-    }
-
-    @Override
-    public final boolean o() {
-        if (this.B0.g4 == 3) {
-            return true;
-        }
-        return false;
     }
 }

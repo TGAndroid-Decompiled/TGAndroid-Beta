@@ -1,6 +1,13 @@
 package defpackage;
-public interface p3a {
-    void onScrollLimit(int i, int i2, int i3, boolean z);
 
-    void onScrollProgress(int i, int i2, int i3, int i4);
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
+public final class p3a {
+    public final ByteBuffer a;
+    public final MediaCodec.BufferInfo b;
+
+    public p3a(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = byteBuffer;
+        this.b = bufferInfo;
+    }
 }

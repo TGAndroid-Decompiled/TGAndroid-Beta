@@ -1,43 +1,26 @@
 package defpackage;
-public final class usb {
+
+import android.animation.ValueAnimator;
+public final class usb implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
+    public final qtb b;
 
-    public usb(byte b) {
+    public usb(qtb qtbVar, byte b) {
         this.a = b;
+        this.b = qtbVar;
     }
 
-    public final int a(btb btbVar, int i) {
-        switch (this.a) {
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        qtb qtbVar = this.b;
+        switch (b) {
             case 0:
-            case 3:
+                qtbVar.g1.m();
+                return;
             default:
-                return Integer.MIN_VALUE;
-            case 1:
-                return 0;
-            case 2:
-                return i;
-        }
-    }
-
-    public final int b(btb btbVar, int i) {
-        switch (this.a) {
-            case 0:
-                return Integer.MIN_VALUE;
-            case 1:
-            case 3:
-            default:
-                return 0;
-            case 2:
-                return i;
-        }
-    }
-
-    public final int c(int i, int i2) {
-        switch (this.a) {
-            case 4:
-                return i2;
-            default:
-                return i;
+                qtbVar.n0();
+                return;
         }
     }
 }

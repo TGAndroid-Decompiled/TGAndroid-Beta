@@ -1,9 +1,5 @@
 package defpackage;
-public abstract class ev3 {
-    public static final int a = 0;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-        }
-    }
+import java.util.RandomAccess;
+public abstract class ev3 extends t3 implements RandomAccess {
 }

@@ -1,52 +1,63 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class pea implements Runnable {
-    public final TL_stories.StoryItem E;
-    public final dea F;
-    public final long G;
-    public final boolean H;
-    public final long I;
-    public final sea J;
-    public final hr8 a;
-    public final ArrayList b;
-    public final long c;
-    public final k5 d;
-    public final CharSequence e;
-    public final boolean f;
-    public final ArrayList h;
-    public final db7 n;
-    public final db7 r;
-    public final db7 s;
-    public final boolean w;
-    public final int x;
-    public final int y;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.SecretMediaViewer;
+public final class pea extends Fade {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final SecretMediaViewer d;
 
-    public pea(hr8 hr8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, db7 db7Var, db7 db7Var2, db7 db7Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, dea deaVar, long j2, boolean z3, long j3, sea seaVar) {
-        this.a = hr8Var;
-        this.b = arrayList;
-        this.c = j;
-        this.d = k5Var;
-        this.e = charSequence;
-        this.f = z;
-        this.h = arrayList2;
-        this.n = db7Var;
-        this.r = db7Var2;
-        this.s = db7Var3;
-        this.w = z2;
-        this.x = i;
-        this.y = i2;
-        this.E = storyItem;
-        this.F = deaVar;
-        this.G = j2;
-        this.H = z3;
-        this.I = j3;
-        this.J = seaVar;
+    public pea(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                return;
+            default:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                return;
+        }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pea.run():void");
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.b0) {
+                    onAppear.addListener(new t79(this, (byte) 13));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new v79(this, (byte) 25));
+                }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.b0) {
+                    onDisappear.addListener(new t79(this, (byte) 14));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new v79(this, (byte) 26));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+        }
     }
 }

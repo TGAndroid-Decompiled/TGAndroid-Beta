@@ -1,82 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pe9 implements vmc {
-    public final byte a;
-    public final ue9 b;
+import android.util.SparseArray;
+public final class pe9 {
+    public static final pe9 a;
+    public static final pe9[] b;
 
-    public pe9(ue9 ue9Var, byte b) {
-        this.a = b;
-        this.b = ue9Var;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        Enum r1 = new Enum("UNMETERED_ONLY", 1);
+        Enum r3 = new Enum("UNMETERED_OR_DAILY", 2);
+        Enum r5 = new Enum("FAST_IF_RADIO_AWAKE", 3);
+        Enum r7 = new Enum("NEVER", 4);
+        Enum r9 = new Enum("UNRECOGNIZED", 5);
+        b = new pe9[]{r0, r1, r3, r5, r7, r9};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(-1, r9);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 0;
-        boolean z = false;
-        ue9 ue9Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                vjc vjcVar = (vjc) obj2;
-                arrayList.clear();
-                ArrayList arrayList2 = ue9Var.j;
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj3 = arrayList2.get(i);
-                    i++;
-                    TLRPC.MessagePeerVote messagePeerVote = (TLRPC.MessagePeerVote) obj3;
-                    long n = si3.n(messagePeerVote.peer);
-                    TLObject b2 = oj7.s1(ue9Var.a).b2(n);
-                    int i2 = messagePeerVote.date;
-                    wz wzVar = new wz(ue9Var, n, (byte) 5);
-                    int i3 = re9.b;
-                    kic M = kic.M(re9.class);
-                    M.H = b2;
-                    M.C = n;
-                    M.A = i2;
-                    M.E = wzVar;
-                    arrayList.add(M);
-                }
-                if (!ue9Var.h) {
-                    if (arrayList2.isEmpty()) {
-                        int i4 = se9.b;
-                        arrayList.add(kic.M(se9.class));
-                        arrayList.add(kic.M(se9.class));
-                        arrayList.add(kic.M(se9.class));
-                        arrayList.add(kic.M(se9.class));
-                        arrayList.add(kic.M(se9.class));
-                        return;
-                    }
-                    int i5 = te9.b;
-                    arrayList.add(kic.M(te9.class));
-                    return;
-                }
-                return;
-            default:
-                TLRPC.TL_messages_votesList tL_messages_votesList = (TLRPC.TL_messages_votesList) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                int i6 = ue9Var.a;
-                ue9Var.i = false;
-                if (tL_messages_votesList != null) {
-                    oj7.s1(i6).k4(tL_messages_votesList.users, false);
-                    oj7.s1(i6).d4(tL_messages_votesList.chats, false);
-                    String str = tL_messages_votesList.next_offset;
-                    ue9Var.g = str;
-                    if (str == null) {
-                        z = true;
-                    }
-                    ue9Var.h = z;
-                    ue9Var.j.addAll(tL_messages_votesList.votes);
-                    ue9Var.e.run();
-                    return;
-                }
-                ue9Var.g = null;
-                ue9Var.h = true;
-                return;
-        }
+    public static pe9 valueOf(String str) {
+        return (pe9) Enum.valueOf(pe9.class, str);
+    }
+
+    public static pe9[] values() {
+        return (pe9[]) b.clone();
     }
 }

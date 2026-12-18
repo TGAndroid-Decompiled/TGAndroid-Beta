@@ -1,14 +1,19 @@
 package defpackage;
-
-import java.math.RoundingMode;
 public abstract class q5f {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long b0 = smc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (b0 > 0 && b0 <= 2147483647L) {
-                return (int) b0;
-            }
+    public static long a(double d) {
+        nif.e("not a normal value", b(d));
+        int exponent = Math.getExponent(d);
+        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
+        if (exponent == -1023) {
+            return doubleToRawLongBits << 1;
         }
-        return -2147483647;
+        return doubleToRawLongBits | 4503599627370496L;
+    }
+
+    public static boolean b(double d) {
+        if (Math.getExponent(d) <= 1023) {
+            return true;
+        }
+        return false;
     }
 }

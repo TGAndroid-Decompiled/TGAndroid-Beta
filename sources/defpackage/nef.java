@@ -1,31 +1,9 @@
 package defpackage;
-
-import android.content.Context;
-public final class nef implements jdf {
-    public final a96 a;
-    public final bcf b;
-
-    public nef(Context context, bcf bcfVar) {
-        this.b = bcfVar;
-        c71 c71Var = c71.e;
-        tfc.b(context);
-        qfc c = tfc.a().c(c71Var);
-        if (c71.d.contains(new o64("json"))) {
-            new a96(new def(c, (byte) 0));
+public abstract class nef {
+    public static final void a(int i) {
+        if (i >= 1) {
+            return;
         }
-        this.a = new a96(new def(c, (byte) 1));
-    }
-
-    @Override
-    public final void a(oy oyVar) {
-        ya0 ya0Var;
-        this.b.getClass();
-        sfc sfcVar = (sfc) this.a.get();
-        if (oyVar.b) {
-            ya0Var = ya0.a(oyVar.k());
-        } else {
-            ya0Var = new ya0(null, oyVar.k(), pv8.b, null);
-        }
-        sfcVar.a(ya0Var, new rfc((byte) 0));
+        ffa.l(le9.l(i, "Expected positive parallelism level, but got "));
     }
 }

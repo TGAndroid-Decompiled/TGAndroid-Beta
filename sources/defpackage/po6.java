@@ -1,25 +1,17 @@
 package defpackage;
 
-import android.view.View;
-public final class po6 implements vf9, vd {
-    public final ro6 a;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class po6 extends o8 {
+    public final vo6 p;
 
-    @Override
-    public final void g(float f, float f2, int i, View view) {
-        this.a.a0(i);
+    public po6(vo6 vo6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = vo6Var;
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        this.a.c0();
-    }
-
-    @Override
-    public final boolean z(View view) {
-        return false;
-    }
-
-    @Override
-    public final void l(View view, float f, float f2) {
+    public final void dismiss() {
+        d(true);
+        this.p.S0 = null;
     }
 }

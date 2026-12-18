@@ -1,44 +1,15 @@
 package defpackage;
+public final class nt6 implements tvc {
+    public final byte a;
+    public final r18 b;
 
-import android.text.TextUtils;
-public final class nt6 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
-
-    public nt6(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
+    public nt6(r18 r18Var, byte b) {
+        this.a = b;
+        this.b = r18Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && obj.getClass() == nt6.class) {
-                nt6 nt6Var = (nt6) obj;
-                if (TextUtils.equals(this.a, nt6Var.a) && this.b == nt6Var.b && this.c == nt6Var.c) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int h = zu2.h(31, 31, this.a);
-        int i2 = 1237;
-        if (this.b) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        int i3 = (h + i) * 31;
-        if (this.c) {
-            i2 = 1231;
-        }
-        return i3 + i2;
+    @Override
+    public final void a(java.lang.Object r18, java.lang.Object r19, java.lang.Object r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nt6.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
     }
 }

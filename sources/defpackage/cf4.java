@@ -1,63 +1,71 @@
 package defpackage;
 
-import org.telegram.messenger.a;
-public final class cf4 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class cf4 extends AnimatorListenerAdapter {
     public final byte a;
-    public final hf4 b;
-    public final boolean c;
+    public final float b;
+    public final float c;
+    public final Object d;
 
-    public cf4(hf4 hf4Var, boolean z, byte b) {
+    public cf4(Object obj, float f, float f2, byte b) {
         this.a = b;
-        this.b = hf4Var;
-        this.c = z;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
+    }
+
+    public final void a() {
+        ef4 ef4Var = (ef4) this.d;
+        if (ef4Var.h) {
+            ef4Var.d(this.b + this.c, 1.0f);
+            if (ef4Var.h) {
+                ef4Var.h = false;
+            }
+            ef4Var.b.z0(ef4Var.f, ef4Var.a);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        hf4 hf4Var = this.b;
-        switch (b) {
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
             case 0:
-                try {
-                    hf4Var.i(0, z, false);
-                    return;
-                } catch (Exception unused) {
-                    hf4Var.h(0, false);
-                    return;
-                }
-            case 1:
-                String str = hf4Var.P0;
-                if (o21.a) {
-                    cg4.b("finished downloading file to " + hf4Var.L0 + " time = " + (System.currentTimeMillis() - hf4Var.d1) + " dc = " + hf4Var.T + " size = " + bm.j0(hf4Var.b0, false, false));
-                }
-                if (z) {
-                    int i = hf4Var.b1;
-                    if (i == 50331648) {
-                        zbb.c(hf4Var.R).g(a.f(), 3, 1);
-                    } else if (i == 33554432) {
-                        zbb.c(hf4Var.R).g(a.f(), 2, 1);
-                    } else if (i == 16777216) {
-                        zbb.c(hf4Var.R).g(a.f(), 4, 1);
-                    } else if (i == 67108864) {
-                        if (str != null && (str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
-                            zbb.c(hf4Var.R).g(a.f(), 7, 1);
-                        } else {
-                            zbb.c(hf4Var.R).g(a.f(), 5, 1);
-                        }
-                    }
-                }
-                hf4Var.g0.c(hf4Var, hf4Var.L0);
+                a();
                 return;
             default:
-                hf4Var.Q = 0L;
-                hf4Var.c(null, true, true);
-                hf4Var.y = z;
-                if (hf4Var.j0 != 0 && !hf4Var.e && !hf4Var.j && !hf4Var.r0) {
-                    hf4Var.r();
-                }
-                hf4Var.q(-1);
+                super.onAnimationCancel(animator);
                 return;
         }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            default:
+                q4d q4dVar = (q4d) this.d;
+                q4dVar.S = false;
+                q4dVar.Q = true;
+                q4dVar.d0 = this.b;
+                q4dVar.e0 = this.c;
+                q4dVar.requestLayout();
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
+    }
+
+    private final void b(Animator animator) {
     }
 }

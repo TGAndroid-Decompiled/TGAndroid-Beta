@@ -1,56 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class i49 extends avb {
-    public final x9b b0;
-    public final int c0;
-    public final il8 d0;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
+public final class i49 extends b2 implements eh1, kla {
+    public final a31 e;
 
-    public i49(Context context, int i, n09 n09Var) {
-        super(context, n09Var);
-        int i2;
-        this.b0 = new x9b(1, 15);
-        this.d0 = new il8(this, (byte) 29);
-        if (i == 1) {
-            i2 = gyb.Ok;
-        } else {
-            i2 = gyb.vk;
+    public i49(i13 i13Var, a31 a31Var) {
+        super(i13Var, true);
+        this.e = a31Var;
+    }
+
+    @Override
+    public final void P(Throwable th, boolean z) {
+        if (!this.e.c(th, false) && !z) {
+            c1f.a(this.d, th);
         }
-        this.c0 = i2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean e = bf6.e(131072);
-        il8 il8Var = this.d0;
-        if (e) {
-            x9b x9bVar = this.b0;
-            x9bVar.d();
-            x9bVar.a(canvas, gyb.v0(null, this.c0, false));
-            tj2.d().a(15, il8Var);
-        } else {
-            tj2.d().g(il8Var);
+    public final void Q(Object obj) {
+        fsc fscVar = (fsc) obj;
+        this.e.c(null, false);
+    }
+
+    public final void S(d63 d63Var) {
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        a31 a31Var = this.e;
+        a31Var.getClass();
+        long j = a31.s;
+        do {
+            unsafe = ey.a;
+            if (unsafe.compareAndSwapObject(a31Var, a31.s, (Object) null, d63Var)) {
+                return;
+            }
+        } while (unsafe.getObjectVolatile(a31Var, j) == null);
+        while (true) {
+            Object objectVolatile = ey.a.getObjectVolatile(a31Var, j);
+            cv3 cv3Var = c31.q;
+            if (objectVolatile == cv3Var) {
+                cv3 cv3Var2 = c31.r;
+                do {
+                    unsafe2 = ey.a;
+                    if (unsafe2.compareAndSwapObject(a31Var, a31.s, cv3Var, cv3Var2)) {
+                        d63Var.invoke(a31Var.k());
+                        return;
+                    }
+                } while (unsafe2.getObjectVolatile(a31Var, j) == cv3Var);
+            } else if (objectVolatile == c31.r) {
+                wzb.b("Another handler was already registered and successfully invoked");
+                return;
+            } else {
+                wd5.j(objectVolatile, "Another handler is already registered: ");
+                return;
+            }
         }
-        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        tj2.d().g(this.d0);
+    public final Object a(v03 v03Var, Object obj) {
+        return this.e.a(v03Var, obj);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        jb9 jb9Var = this.e;
-        float width = (jb9Var.getWidth() / 2.0f) + jb9Var.getX();
-        float y = jb9Var.getY();
-        float height = ((jb9Var.getHeight() / 2.0f) + (y + jb9Var.getPaddingTop())) - bm.M(3.0f);
-        RectF rectF = bm.P;
-        rectF.set(width - bm.M(16.0f), height - bm.M(16.0f), width + bm.M(16.0f), height + bm.M(16.0f));
-        this.b0.g(rectF);
+    public final void cancel(CancellationException cancellationException) {
+        if (isCancelled()) {
+            return;
+        }
+        if (cancellationException == null) {
+            cancellationException = new a76(l(), null, this);
+        }
+        j(cancellationException);
+    }
+
+    @Override
+    public final Object d(Object obj) {
+        return this.e.d(fsc.a);
+    }
+
+    @Override
+    public final void j(CancellationException cancellationException) {
+        CancellationException M = n76.M(this, cancellationException);
+        this.e.c(M, true);
+        i(M);
     }
 }

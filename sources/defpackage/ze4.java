@@ -1,37 +1,70 @@
 package defpackage;
-public final class ze4 implements Runnable {
-    public final byte a;
-    public final hf4 b;
-    public final int c;
 
-    public ze4(hf4 hf4Var, int i, byte b) {
-        this.a = b;
-        this.b = hf4Var;
-        this.c = i;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class ze4 implements TextWatcher {
+    public boolean a;
+    public final int b;
+    public final xe4 c;
+    public final TextView[] d;
+    public final TLRPC.TL_factCheck e;
+
+    public ze4(int i, xe4 xe4Var, TextView[] textViewArr, TLRPC.TL_factCheck tL_factCheck) {
+        this.b = i;
+        this.c = xe4Var;
+        this.d = textViewArr;
+        this.e = tL_factCheck;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        hf4 hf4Var = this.b;
-        switch (b) {
-            case 0:
-                vf4 vf4Var = hf4Var.g0;
-                if (vf4Var != null) {
-                    vf4Var.b(hf4Var, i);
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        int i2;
+        if (!this.a) {
+            int length = editable.length();
+            boolean z = true;
+            int i3 = this.b;
+            if (length > i3) {
+                this.a = true;
+                editable.delete(i3, editable.length());
+                xe4 xe4Var = this.c;
+                cm.C3(xe4Var);
+                try {
+                    xe4Var.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-                hf4Var.g();
-                return;
-            case 1:
-                hf4Var.F0.add(Integer.valueOf(i));
-                return;
-            case 2:
-                hf4Var.F0.remove(Integer.valueOf(i));
-                return;
-            default:
-                hf4Var.F0.remove(Integer.valueOf(i));
-                return;
+                this.a = false;
+            }
+            TextView[] textViewArr = this.d;
+            if (textViewArr[0] != null) {
+                if (editable.length() <= 0 && this.e != null) {
+                    z = false;
+                }
+                TextView textView = textViewArr[0];
+                if (z) {
+                    i = 2131751313;
+                } else {
+                    i = 2131745927;
+                }
+                textView.setText(on6.M0(i, null));
+                TextView textView2 = textViewArr[0];
+                if (z) {
+                    i2 = j6c.B5;
+                } else {
+                    i2 = j6c.k7;
+                }
+                textView2.setTextColor(j6c.v0(null, i2, false));
+            }
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

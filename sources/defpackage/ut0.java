@@ -1,419 +1,143 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ut0 extends wz0 {
-    public final int O1;
-    public final String P1;
-    public vjc Q1;
-    public final rt0 R1;
-    public boolean S1;
-    public boolean T1;
-    public final p U1;
-    public int V1;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class ut0 implements RequestDelegate {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public ut0(Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, File file, TLRPC.WebPage webPage, cyb cybVar, kv0 kv0Var, p pVar) {
-        super(context, null, false, false, cybVar);
-        ?? r11;
-        int i2;
-        tt0 T0;
-        char c;
-        char c2;
-        TLRPC.TL_document tL_document;
-        TLRPC.TL_photo tL_photo;
-        int i3;
-        TLRPC.TL_photo tL_photo2;
-        this.S1 = false;
-        this.T1 = false;
-        this.O1 = i;
-        this.P1 = wlc.r(oj7.s1(i).X1(Long.valueOf(j)));
-        this.U1 = pVar;
-        O0();
-        this.y1 = bm.M(4.0f);
-        this.z1 = bm.M(-10.0f);
-        TLRPC.BotInlineResult botInlineResult = tL_messages_preparedInlineMessage.result;
-        if (file != null && file.exists() && webPage == null) {
-            String str = botInlineResult.type;
-            String absolutePath = file.getAbsolutePath();
-            str.getClass();
-            boolean z = true;
-            switch (str.hashCode()) {
-                case -1890252483:
-                    if (str.equals("sticker")) {
-                        c = 0;
-                        break;
+    public ut0(int i, ee eeVar, Context context, long j, f6c f6cVar, yv0 yv0Var, o oVar) {
+        this.b = i;
+        this.d = eeVar;
+        this.e = context;
+        this.c = j;
+        this.f = f6cVar;
+        this.g = yv0Var;
+        this.h = oVar;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.e;
+        Object obj4 = this.f;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                cm.f3(new xt0(tLObject, this.b, (ee) obj5, (Context) obj3, this.c, (f6c) obj4, (yv0) obj2, (o) obj));
+                return;
+            case 1:
+                cm.f3(new xt0(this.b, tL_error, (nu0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (m00) obj2, (e) obj, this.c));
+                return;
+            case 2:
+                rk5 rk5Var = (rk5) obj5;
+                HashSet hashSet = (HashSet) obj3;
+                AtomicInteger atomicInteger = (AtomicInteger) obj4;
+                bg2 bg2Var = (bg2) obj2;
+                String str = (String) obj;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                long j = this.c;
+                if (z) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    ep7.s1(rk5Var.a).Z3(updates, false);
+                    cm.f3(new ei2(rk5Var, updates, j, (byte) 26));
+                } else {
+                    rk5Var.getClass();
+                    if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
+                        hashSet.add(Long.valueOf(j));
                     }
-                    c = 65535;
-                    break;
-                case 102340:
-                    if (str.equals("gif")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3143036:
-                    if (str.equals("file")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 93166550:
-                    if (str.equals("audio")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 106642994:
-                    if (str.equals("photo")) {
-                        c = 4;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 112202875:
-                    if (str.equals("video")) {
-                        c = 5;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 112386354:
-                    if (str.equals("voice")) {
-                        c = 6;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                case 1:
-                case 2:
-                case 3:
-                case 5:
-                case 6:
-                    TLRPC.TL_document tL_document2 = new TLRPC.TL_document();
-                    tL_document2.id = 0L;
-                    tL_document2.size = 0L;
-                    tL_document2.dc_id = 0;
-                    tL_document2.mime_type = botInlineResult.content.mime_type;
-                    tL_document2.file_reference = new byte[0];
-                    tL_document2.date = ConnectionsManager.getInstance(i).getCurrentTime();
-                    TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
-                    tL_document2.attributes.add(tL_documentAttributeFilename);
-                    switch (str.hashCode()) {
-                        case -1890252483:
-                            if (str.equals("sticker")) {
-                                c2 = 0;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case 102340:
-                            if (str.equals("gif")) {
-                                c2 = 1;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case 3143036:
-                            if (str.equals("file")) {
-                                c2 = 2;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case 93166550:
-                            if (str.equals("audio")) {
-                                c2 = 3;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case 112202875:
-                            if (str.equals("video")) {
-                                c2 = 4;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case 112386354:
-                            if (str.equals("voice")) {
-                                c2 = 5;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        default:
-                            c2 = 65535;
-                            break;
-                    }
-                    switch (c2) {
-                        case 0:
-                            TLRPC.TL_documentAttributeSticker tL_documentAttributeSticker = new TLRPC.TL_documentAttributeSticker();
-                            tL_documentAttributeSticker.alt = "";
-                            tL_documentAttributeSticker.stickerset = new TLRPC.TL_inputStickerSetEmpty();
-                            tL_document2.attributes.add(tL_documentAttributeSticker);
-                            TLRPC.TL_documentAttributeImageSize tL_documentAttributeImageSize = new TLRPC.TL_documentAttributeImageSize();
-                            int[] h1 = db7.h1(botInlineResult);
-                            tL_documentAttributeImageSize.w = h1[0];
-                            tL_documentAttributeImageSize.h = h1[1];
-                            tL_document2.attributes.add(tL_documentAttributeImageSize);
-                            tL_documentAttributeFilename.file_name = "sticker.webp";
-                            try {
-                                if (botInlineResult.thumb != null) {
-                                    Bitmap H = ut5.H(new File(xf4.A(4), Utilities.a(botInlineResult.thumb.url) + "." + ut5.x(botInlineResult.thumb.url, "webp")).getAbsolutePath(), null, 90.0f, 90.0f, true);
-                                    if (H != null) {
-                                        TLRPC.PhotoSize V = ut5.V(H, 90.0f, 90.0f, 55, false);
-                                        if (V != null) {
-                                            tL_document2.thumbs.add(V);
-                                            tL_document2.flags |= 1;
-                                        }
-                                        H.recycle();
-                                        break;
-                                    }
-                                }
-                            } catch (Throwable th) {
-                                cg4.g(th, true);
-                                break;
-                            }
-                            break;
-                        case 1:
-                            tL_documentAttributeFilename.file_name = "animation.gif";
-                            if (absolutePath.endsWith("mp4")) {
-                                tL_document2.mime_type = "video/mp4";
-                                tL_document2.attributes.add(new TLRPC.TL_documentAttributeAnimated());
-                                break;
-                            } else {
-                                tL_document2.mime_type = "image/gif";
-                                break;
-                            }
-                        case 2:
-                            int lastIndexOf = botInlineResult.content.mime_type.lastIndexOf(47);
-                            if (lastIndexOf != -1) {
-                                tL_documentAttributeFilename.file_name = "file.".concat(botInlineResult.content.mime_type.substring(lastIndexOf + 1));
-                                break;
-                            } else {
-                                tL_documentAttributeFilename.file_name = "file";
-                                break;
-                            }
-                        case 3:
-                            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
-                            tL_documentAttributeAudio.duration = db7.g1(botInlineResult);
-                            tL_documentAttributeAudio.title = botInlineResult.title;
-                            int i4 = tL_documentAttributeAudio.flags;
-                            tL_documentAttributeAudio.flags = i4 | 1;
-                            String str2 = botInlineResult.description;
-                            if (str2 != null) {
-                                tL_documentAttributeAudio.performer = str2;
-                                tL_documentAttributeAudio.flags = i4 | 3;
-                            }
-                            tL_documentAttributeFilename.file_name = "audio.mp3";
-                            tL_document2.attributes.add(tL_documentAttributeAudio);
-                            break;
-                        case 4:
-                            tL_documentAttributeFilename.file_name = "video.mp4";
-                            TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
-                            int[] h12 = db7.h1(botInlineResult);
-                            tL_documentAttributeVideo.w = h12[0];
-                            tL_documentAttributeVideo.h = h12[1];
-                            tL_documentAttributeVideo.duration = db7.g1(botInlineResult);
-                            tL_documentAttributeVideo.supports_streaming = true;
-                            tL_document2.attributes.add(tL_documentAttributeVideo);
-                            try {
-                                if (botInlineResult.thumb != null) {
-                                    Bitmap H2 = ut5.H(new File(xf4.A(4), Utilities.a(botInlineResult.thumb.url) + "." + ut5.x(botInlineResult.thumb.url, "jpg")).getAbsolutePath(), null, 90.0f, 90.0f, true);
-                                    if (H2 != null) {
-                                        TLRPC.PhotoSize V2 = ut5.V(H2, 90.0f, 90.0f, 55, false);
-                                        if (V2 != null) {
-                                            tL_document2.thumbs.add(V2);
-                                            tL_document2.flags |= 1;
-                                        }
-                                        H2.recycle();
-                                        break;
-                                    }
-                                }
-                            } catch (Throwable th2) {
-                                cg4.g(th2, true);
-                                break;
-                            }
-                            break;
-                        case 5:
-                            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2 = new TLRPC.TL_documentAttributeAudio();
-                            tL_documentAttributeAudio2.duration = db7.g1(botInlineResult);
-                            tL_documentAttributeAudio2.voice = true;
-                            tL_documentAttributeFilename.file_name = "audio.ogg";
-                            tL_document2.attributes.add(tL_documentAttributeAudio2);
-                            break;
-                    }
-                    if (tL_documentAttributeFilename.file_name == null) {
-                        tL_documentAttributeFilename.file_name = "file";
-                    }
-                    if (tL_document2.mime_type == null) {
-                        tL_document2.mime_type = "application/octet-stream";
-                    }
-                    if (tL_document2.thumbs.isEmpty()) {
-                        TLRPC.TL_photoSize tL_photoSize = new TLRPC.TL_photoSize();
-                        int[] h13 = db7.h1(botInlineResult);
-                        tL_photoSize.w = h13[0];
-                        z = true;
-                        tL_photoSize.h = h13[1];
-                        tL_photoSize.size = 0;
-                        tL_photoSize.location = new TLRPC.TL_fileLocationUnavailable();
-                        tL_photoSize.type = "x";
-                        tL_document2.thumbs.add(tL_photoSize);
-                        tL_document2.flags |= 1;
+                }
+                if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
+                    cm.f3(new yf5(rk5Var, hashSet, bg2Var, str, (byte) 2));
+                    return;
+                }
+                return;
+            case 3:
+                String str2 = LaunchActivity.G1;
+                cm.f3(new xt0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
+                return;
+            default:
+                Activity activity = (Activity) obj5;
+                f6c f6cVar = (f6c) obj4;
+                byte[] bArr = (byte[]) obj3;
+                zw1 zw1Var = (zw1) obj2;
+                ug7 ug7Var = (ug7) obj;
+                if (tLObject != null) {
+                    if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
+                        cm.f3(new u17((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, f6cVar, this.c, bArr, zw1Var, ug7Var, (byte) 4));
+                        return;
+                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
+                        cm.g3(new er9(zw1Var, activity, f6cVar, ug7Var, (byte) 0), 200L);
+                        return;
+                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
+                        cm.g3(new xn1(zw1Var, i, ug7Var), 200L);
+                        return;
                     } else {
-                        z = true;
+                        return;
                     }
-                    tL_document = tL_document2;
-                    tL_photo = null;
-                    break;
-                case 4:
-                    if (file.exists()) {
-                        i3 = 0;
-                        tL_photo2 = tga.B(i).z(absolutePath, null, false);
-                    } else {
-                        i3 = 0;
-                        tL_photo2 = null;
-                    }
-                    if (tL_photo2 == null) {
-                        tL_photo2 = new TLRPC.TL_photo();
-                        tL_photo2.date = ConnectionsManager.getInstance(i).getCurrentTime();
-                        tL_photo2.file_reference = new byte[i3];
-                        TLRPC.TL_photoSize tL_photoSize2 = new TLRPC.TL_photoSize();
-                        int[] h14 = db7.h1(botInlineResult);
-                        tL_photoSize2.w = h14[i3];
-                        tL_photoSize2.h = h14[1];
-                        tL_photoSize2.size = 1;
-                        tL_photoSize2.location = new TLRPC.TL_fileLocationUnavailable();
-                        tL_photoSize2.type = "x";
-                        tL_photo2.sizes.add(tL_photoSize2);
-                    }
-                    tL_photo = tL_photo2;
-                    tL_document = null;
-                    z = true;
-                    break;
-                default:
-                    tL_photo = null;
-                    tL_document = null;
-                    break;
-            }
-            i2 = i;
-            r11 = z;
-            T0 = T0(i2, j, botInlineResult, tL_photo, tL_document, null);
-        } else {
-            r11 = 1;
-            i2 = i;
-            T0 = T0(i2, j, botInlineResult, null, null, webPage);
-        }
-        tt0 tt0Var = T0;
-        lm1 lm1Var = new lm1(cybVar, context, false);
-        lm1Var.setDelegate(new Object());
-        lm1Var.setCustomText(ki6.M0(2131752954, null));
-        yd2 yd2Var = new yd2(context, i2);
-        yd2Var.setDelegate(new Object());
-        yd2Var.B3(tt0Var, null, false, false, false, false);
-        LinearLayout i5 = ss9.i(context, r11);
-        i5.addView(lm1Var, l3f.o(-1, -2));
-        i5.addView(yd2Var, l3f.o(-1, -2));
-        ?? pwaVar = new pwa(context, null);
-        this.R1 = pwaVar;
-        pwaVar.P(mv8.d(null, i2, j, gyb.I.o()));
-        pwaVar.addView(i5, l3f.d(-1, -1.0f, 119, 4.0f, 8.0f, 4.0f, 8.0f));
-        FrameLayout frameLayout = new FrameLayout(context);
-        o61 i6 = n4c.i(24, cybVar, context, r11);
-        i6.i(ki6.M0(2131752953, null), false, r11);
-        i6.setOnClickListener(new ht0(this, tL_messages_preparedInlineMessage, pVar, i2, j, kv0Var));
-        frameLayout.addView(i6, l3f.d(-1, 48.0f, 119, 10.0f, 10.0f, 10.0f, 10.0f));
-        ViewGroup viewGroup = this.b;
-        int i7 = this.s0;
-        viewGroup.addView(frameLayout, l3f.f(-2.0f, -1, 87, i7, 0, i7, 0));
-        gg9 gg9Var = this.j1;
-        int i8 = this.s0;
-        gg9Var.setPadding(i8, 0, i8, bm.M(68.0f) + r11);
-        this.j1.y1();
-        int i9 = gyb.U6;
-        o0(gyb.u0(i9, this.H0));
-        I(i9);
-        this.Q1.O(false);
-    }
-
-    public static defpackage.tt0 T0(int r4, long r5, org.telegram.tgnet.TLRPC.BotInlineResult r7, org.telegram.tgnet.TLRPC.TL_photo r8, org.telegram.tgnet.TLRPC.TL_document r9, org.telegram.tgnet.TLRPC.WebPage r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ut0.T0(int, long, org.telegram.tgnet.TLRPC$BotInlineResult, org.telegram.tgnet.TLRPC$TL_photo, org.telegram.tgnet.TLRPC$TL_document, org.telegram.tgnet.TLRPC$WebPage):tt0");
-    }
-
-    public static void U0(Context context, int i, long j, String str, cyb cybVar, kv0 kv0Var, p pVar) {
-        de deVar = new de(3, null, context);
-        deVar.r(500L);
-        TLRPC.TL_messages_getPreparedInlineMessage tL_messages_getPreparedInlineMessage = new TLRPC.TL_messages_getPreparedInlineMessage();
-        tL_messages_getPreparedInlineMessage.bot = oj7.s1(i).o1(j);
-        tL_messages_getPreparedInlineMessage.id = str;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getPreparedInlineMessage, new gt0(i, deVar, context, j, cybVar, kv0Var, pVar));
-    }
-
-    @Override
-    public final fg9 B0(gg9 gg9Var) {
-        vjc vjcVar = new vjc(gg9Var, getContext(), this.O1, 0, true, new c(this, (byte) 17), this.H0);
-        this.Q1 = vjcVar;
-        return vjcVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return ki6.M0(2131752956, null);
-    }
-
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        if (!this.S1 && !this.T1) {
-            this.T1 = true;
-            p pVar = this.U1;
-            if (pVar != null) {
-                pVar.a("USER_DECLINED", null);
-            }
+                } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                    cm.g3(new er9(zw1Var, activity, f6cVar, ug7Var, (byte) 1), 200L);
+                    return;
+                } else {
+                    return;
+                }
         }
     }
 
-    @Override
-    public final void l0() {
-        try {
-            super.l0();
-            int u0 = gyb.u0(gyb.U6, this.H0);
-            if (u0 != this.V1) {
-                this.V1 = u0;
-                o0(u0);
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+    public ut0(int i, nu0 nu0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, m00 m00Var, e eVar, long j) {
+        this.b = i;
+        this.d = nu0Var;
+        this.e = tL_inputCheckPasswordSRP;
+        this.f = twoStepVerificationActivity;
+        this.g = m00Var;
+        this.h = eVar;
+        this.c = j;
     }
 
-    @Override
-    public final void onCreate(Bundle bundle) {
-        int b;
-        super.onCreate(bundle);
-        gg9 gg9Var = this.j1;
-        if (gg9Var.getAdapter() == null) {
-            b = 0;
-        } else {
-            b = gg9Var.getAdapter().b();
-        }
-        gg9Var.A0(Math.max(b - 1, 0));
+    public ut0(rk5 rk5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, bg2 bg2Var, String str) {
+        this.d = rk5Var;
+        this.c = j;
+        this.e = hashSet;
+        this.f = atomicInteger;
+        this.b = i;
+        this.g = bg2Var;
+        this.h = str;
+    }
+
+    public ut0(Activity activity, f6c f6cVar, long j, byte[] bArr, zw1 zw1Var, ug7 ug7Var, int i) {
+        this.d = activity;
+        this.f = f6cVar;
+        this.c = j;
+        this.e = bArr;
+        this.g = zw1Var;
+        this.h = ug7Var;
+        this.b = i;
+    }
+
+    public ut0(LaunchActivity launchActivity, int i, String str, String str2, TLRPC.User user, String str3, long j) {
+        this.d = launchActivity;
+        this.b = i;
+        this.e = str;
+        this.f = str2;
+        this.g = user;
+        this.h = str3;
+        this.c = j;
     }
 }

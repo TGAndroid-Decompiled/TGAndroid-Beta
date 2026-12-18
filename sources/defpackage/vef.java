@@ -1,24 +1,72 @@
 package defpackage;
+public final class vef extends dse {
+    private static final vef zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private mbf zzg;
+    private ybf zzh;
 
-import android.app.AppOpsManager;
-import android.os.Process;
-import android.text.TextUtils;
-import org.telegram.messenger.a;
-public abstract class vef {
-    public static boolean a() {
-        try {
-            Class cls = Integer.TYPE;
-            if (((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke((AppOpsManager) a.b.getSystemService("appops"), 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0) {
-                return true;
-            }
-            return false;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return true;
-        }
+    static {
+        vef vefVar = new vef();
+        zzb = vefVar;
+        dse.k(vef.class, vefVar);
     }
 
-    public static boolean b() {
-        return !TextUtils.isEmpty(bm.m1("ro.miui.ui.version.name"));
+    public static void n(vef vefVar, g7f g7fVar) {
+        vefVar.zzf = g7fVar;
+        vefVar.zze = 2;
+    }
+
+    public static void o(vef vefVar, g8f g8fVar) {
+        vefVar.zzf = g8fVar;
+        vefVar.zze = 3;
+    }
+
+    public static void p(vef vefVar, w9f w9fVar) {
+        w9fVar.getClass();
+        vefVar.zzf = w9fVar;
+        vefVar.zze = 7;
+    }
+
+    public static void q(vef vefVar, mbf mbfVar) {
+        mbfVar.getClass();
+        vefVar.zzg = mbfVar;
+        vefVar.zzd |= 1;
+    }
+
+    public static void r(vef vefVar, agf agfVar) {
+        vefVar.zzf = agfVar;
+        vefVar.zze = 8;
+    }
+
+    public static void s(vef vefVar, pgf pgfVar) {
+        vefVar.zzf = pgfVar;
+        vefVar.zze = 4;
+    }
+
+    public static mef t() {
+        return (mef) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new fqe(zzb);
+                }
+                return new vef();
+            }
+            return new v0f(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", g7f.class, g8f.class, pgf.class, waf.class, "zzh", w9f.class, agf.class});
+        }
+        return (byte) 1;
     }
 }

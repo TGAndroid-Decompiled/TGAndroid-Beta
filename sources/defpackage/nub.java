@@ -1,19 +1,20 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.tgnet.TLRPC;
-public final class nub {
-    public final File a;
-    public long b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public TLRPC.InputFile f;
-    public TLRPC.InputEncryptedFile g;
-    public byte[] h;
-    public byte[] i;
+import android.content.Context;
+import android.view.View;
+public final class nub extends mp6 {
+    public final oub V;
 
-    public nub(File file) {
-        this.a = file;
+    public nub(oub oubVar, Context context, float f) {
+        super(context, f);
+        this.V = oubVar;
+    }
+
+    @Override
+    public final void invalidate() {
+        View view = this.V.c;
+        if (view != null) {
+            view.invalidate();
+        }
     }
 }

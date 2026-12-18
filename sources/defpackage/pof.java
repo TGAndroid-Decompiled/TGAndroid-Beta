@@ -1,3 +1,9 @@
 package defpackage;
-public final class pof extends ouf {
+public abstract class pof {
+    public static boolean a(byte b) {
+        if (b > -65) {
+            return true;
+        }
+        return false;
+    }
 }

@@ -1,130 +1,113 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.Build;
-import android.view.Surface;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.List;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
-public final class bx extends ul8 {
-    public final int[] a = new int[2];
-    public final List b;
-    public final o c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class bx extends FrameLayout {
+    public final LinearLayout a;
+    public boolean b;
+    public final xf0 c;
+    public final TextView d;
+    public final TextView e;
+    public final TextView f;
+    public final f71 h;
+    public ValueAnimator n;
+    public boolean r;
 
-    public bx(o oVar, List list) {
-        this.c = oVar;
-        this.b = list;
+    public bx(Context context) {
+        super(context);
+        this.r = true;
+        setVisibility(8);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setPadding(cm.M(32.0f), cm.M(24.0f), cm.M(32.0f), cm.M(24.0f));
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(3);
+        addView(linearLayout, zdf.e(-2, -2, 17));
+        xf0 xf0Var = new xf0(context);
+        this.c = xf0Var;
+        linearLayout.addView(xf0Var, zdf.o(100, 100));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 19.0f);
+        textView.setTypeface(cm.o());
+        textView.setTextColor(-1);
+        TextView m = wz8.m(linearLayout, textView, zdf.t(-2, -2, 3, 0, 4, 0, 2), context);
+        this.e = m;
+        m.setTextSize(1, 15.0f);
+        m.setTextColor(-1);
+        m.setSingleLine(false);
+        m.setMaxLines(3);
+        TextView m2 = wz8.m(linearLayout, m, zdf.t(-2, -2, 3, 0, 0, 0, 1), context);
+        this.f = m2;
+        m2.setTextSize(1, 12.0f);
+        m2.setTextColor(-1);
+        m2.setAlpha(0.4f);
+        linearLayout.addView(m2, zdf.r(-2, -2, 3));
+        f71 f71Var = new f71(null, context, true);
+        this.h = f71Var;
+        f71Var.setMinWidth(cm.M(140.0f));
+        f71Var.i(on6.M0(2131745946, null), false, true);
+        linearLayout.addView(f71Var, zdf.t(-2, 40, 3, 0, 12, 0, 0));
     }
 
-    @Override
-    public final void C() {
-        this.c.k();
+    public final void a(String str, String str2) {
+        this.d.setText(on6.M0(2131742341, null));
+        le9.r(null, null, 2131742343, new Object[]{str}, this.e);
+        this.f.setText(str2);
     }
 
-    @Override
-    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (i >= 0) {
-            List list = this.b;
-            if (i < list.size()) {
-                o oVar = this.c;
-                int[] iArr = this.a;
-                ImageReceiver e0 = e0(oVar.v0[0].b, (TL_iv.PageBlock) list.get(i), iArr);
-                if (e0 != null) {
-                    bm8 bm8Var = new bm8();
-                    bm8Var.b = iArr[0];
-                    bm8Var.c = iArr[1];
-                    bm8Var.d = oVar.v0[0].b;
-                    bm8Var.a = e0;
-                    bm8Var.e = e0.p();
-                    bm8Var.h = e0.z();
-                    bm8Var.j = oVar.K0;
-                    return bm8Var;
-                }
-                return null;
-            }
-            return null;
+    public final void b(boolean z, boolean z2) {
+        int i;
+        int i2;
+        if (this.r == z) {
+            return;
         }
-        return null;
-    }
-
-    @Override
-    public final void Z(int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bx.Z(int):void");
-    }
-
-    public final ImageReceiver e0(ViewGroup viewGroup, TL_iv.PageBlock pageBlock, int[] iArr) {
-        int childCount = viewGroup.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            ImageReceiver f0 = f0(viewGroup.getChildAt(i), pageBlock, iArr);
-            if (f0 != null) {
-                return f0;
-            }
+        this.r = z;
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        return null;
-    }
-
-    public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
-        qf9 qf9Var;
-        ImageReceiver f0;
-        ImageReceiver f02;
-        VideoPlayerHolderBase videoPlayerHolderBase;
-        if (view instanceof zv) {
-            zv zvVar = (zv) view;
-            if (zvVar.O == pageBlock) {
-                view.getLocationInWindow(iArr);
-                return zvVar.e;
+        if (z2) {
+            float f = 1.0f;
+            float f2 = 0.0f;
+            if (!z) {
+                f2 = 1.0f;
+                f = 0.0f;
             }
-            return null;
-        } else if (view instanceof uw) {
-            uw uwVar = (uw) view;
-            ImageReceiver imageReceiver = uwVar.e;
-            TextureView textureView = uwVar.n;
-            if (uwVar.M == pageBlock) {
-                view.getLocationInWindow(iArr);
-                o oVar = this.c;
-                if (uwVar == oVar.y && (videoPlayerHolderBase = oVar.x) != null && videoPlayerHolderBase.firstFrameRendered && textureView.getSurfaceTexture() != null) {
-                    if (Build.VERSION.SDK_INT >= 24) {
-                        Surface surface = new Surface(textureView.getSurfaceTexture());
-                        Bitmap createBitmap = Bitmap.createBitmap(textureView.getMeasuredWidth(), textureView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                        bm.y0(surface, createBitmap);
-                        surface.release();
-                        imageReceiver.f0(createBitmap);
-                    } else {
-                        imageReceiver.f0(textureView.getBitmap());
-                    }
-                    textureView.setAlpha(0.0f);
-                }
-                return imageReceiver;
-            }
-            return null;
-        } else if (view instanceof jv) {
-            ImageReceiver e0 = e0(((jv) view).a, pageBlock, iArr);
-            if (e0 != null) {
-                return e0;
-            }
-            return null;
-        } else if (view instanceof mw) {
-            ImageReceiver e02 = e0(((mw) view).b, pageBlock, iArr);
-            if (e02 != null) {
-                return e02;
-            }
-            return null;
-        } else if (view instanceof uv) {
-            qf9 qf9Var2 = ((uv) view).d;
-            if (qf9Var2 != null && (f02 = f0(qf9Var2.a, pageBlock, iArr)) != null) {
-                return f02;
-            }
-            return null;
-        } else if ((view instanceof xv) && (qf9Var = ((xv) view).d) != null && (f0 = f0(qf9Var.a, pageBlock, iArr)) != null) {
-            return f0;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.n = ofFloat;
+            ofFloat.addUpdateListener(new f0(this, (byte) 8));
+            this.n.start();
+            return;
+        }
+        int i3 = -1;
+        if (!z) {
+            i = -16777216;
         } else {
-            return null;
+            i = -1;
+        }
+        this.d.setTextColor(i);
+        if (!z) {
+            i2 = -16777216;
+        } else {
+            i2 = -1;
+        }
+        this.e.setTextColor(i2);
+        if (!z) {
+            i3 = -16777216;
+        }
+        this.f.setTextColor(i3);
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 0 && !this.b) {
+            this.b = true;
+            l47.d0(ztc.w0).f2(this.c, "tg_placeholders_android", "🧐", "100_100");
         }
     }
 }

@@ -1,27 +1,35 @@
 package defpackage;
+public final class nt7 {
+    public final float[] a;
+    public final float[] b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final float[] g;
+    public final float[] h;
+    public final float[] i;
+    public final float[] j = new float[3];
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.graphics.Path;
-public final class nt7 extends m09 implements s06 {
-    private final Path b;
-    public final Matrix c;
-
-    public nt7(Context context) {
-        super(context);
-        this.b = new Path();
-        this.c = new Matrix();
+    public nt7(float f, float f2, float f3, float[] fArr, float[] fArr2) {
+        boolean z;
+        this.a = fArr;
+        this.b = fArr2;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        if (f2 > f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.f = z;
+        this.g = new float[fArr.length];
+        this.h = new float[fArr.length];
+        this.i = new float[fArr.length];
     }
 
-    @Override
-    public final void d(q06 q06Var) {
-        if (getAlpha() > 0.0f && (getBackground() instanceof rm0)) {
-            float scaleX = getScaleX();
-            float scaleY = getScaleY();
-            Matrix matrix = this.c;
-            matrix.setScale(scaleX, scaleY);
-            ((rm0) getBackground()).m().transform(matrix, this.b);
-            q06Var.a(this.b);
-        }
+    public final void a(int[] r43, int[] r44, float r45, defpackage.ot7 r46, boolean r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nt7.a(int[], int[], float, ot7, boolean):void");
     }
 }

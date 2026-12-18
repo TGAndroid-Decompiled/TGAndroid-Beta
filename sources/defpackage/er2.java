@@ -1,70 +1,45 @@
 package defpackage;
+public final class er2 implements mr7 {
+    public final byte a;
+    public final ee b;
+    public final long c;
+    public final boolean d;
+    public final r18 e;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class er2 extends FrameLayout {
-    public final gn a;
-    public float b;
-    private final Path c;
-    public final ir2 d;
-
-    public er2(ir2 ir2Var, Context context) {
-        super(context);
-        this.d = ir2Var;
-        this.a = new gn(250L, this, f73.h);
-        this.c = new Path();
+    public er2(r18 r18Var, ee eeVar, long j, boolean z, byte b) {
+        this.a = b;
+        this.e = r18Var;
+        this.b = eeVar;
+        this.c = j;
+        this.d = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ir2 ir2Var = this.d;
-        View[] viewPages = ir2Var.j1.getViewPages();
-        float f = 0.0f;
-        this.b = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                gr2 gr2Var = (gr2) view;
-                this.b = (gr2Var.b() * Utilities.i(1.0f - Math.abs(gr2Var.getTranslationX() / gr2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
-                if (gr2Var.getVisibility() == 0) {
-                    gr2Var.c();
+    public final void run(long j) {
+        byte b = this.a;
+        boolean z = this.d;
+        long j2 = this.c;
+        ee eeVar = this.b;
+        r18 r18Var = this.e;
+        switch (b) {
+            case 0:
+                gr2 gr2Var = (gr2) r18Var;
+                eeVar.dismiss();
+                if (j != 0) {
+                    gr2Var.b = -j;
+                    gr2Var.c = gr2Var.getMessagesController().M0(Long.valueOf(j));
+                    gr2Var.h0(j2, z);
+                    return;
                 }
-            }
+                return;
+            default:
+                ns2 ns2Var = (ns2) r18Var;
+                eeVar.dismiss();
+                if (j != 0) {
+                    ns2Var.A0(ep7.s1(ns2Var.a).M0(Long.valueOf(j)), j2, z);
+                    return;
+                }
+                return;
         }
-        if (this.b <= bm.m) {
-            f = 1.0f;
-        }
-        float e = this.a.e(false, f);
-        float max = (Math.max(bm.m, this.b) - (bm.m * e)) - (bm.M(10.0f) * Math.max(ir2Var.h1.e, ir2Var.i1.e));
-        this.b = max;
-        RectF rectF = bm.P;
-        rectF.set(ir2Var.s0, max, getWidth() - ir2Var.s0, bm.M(8.0f) + getHeight());
-        float X1 = bm.X1(e, bm.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, X1, X1, ir2Var.F1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
-            this.d.dismiss();
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

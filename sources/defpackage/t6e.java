@@ -1,156 +1,32 @@
 package defpackage;
-public final class t6e {
-    public static final t6e b = new t6e((byte) 0);
-    public static final t6e c = new t6e((byte) 1);
-    public static final t6e d = new t6e((byte) 2);
-    public static final t6e e = new t6e((byte) 3);
-    public static final t6e f = new t6e((byte) 4);
-    public static final t6e g = new t6e((byte) 5);
-    public static final t6e h = new t6e((byte) 6);
-    public static final t6e i = new t6e((byte) 7);
-    public final byte a;
 
-    public t6e(byte b2) {
-        this.a = b2;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class t6e {
+    public static final int a = 0;
+
+    static {
+        t6e.class.getClassLoader();
     }
 
-    public final boolean a(int i2) {
-        xze xzeVar;
-        switch (this.a) {
-            case 0:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                        return true;
-                    default:
-                        return false;
-                }
-            case 1:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 14:
-                    case 15:
-                        break;
-                    default:
-                        switch (i2) {
-                            case 22:
-                            case 23:
-                            case 24:
-                            case 25:
-                            case 26:
-                            case 27:
-                            case 28:
-                            case 29:
-                            case 30:
-                            case 31:
-                            case 32:
-                            case 33:
-                            case 34:
-                            case 35:
-                            case 36:
-                                break;
-                            default:
-                                return false;
-                        }
-                }
-                return true;
-            case 2:
-                if (n4c.d(i2) == 0) {
-                    return false;
-                }
-                return true;
-            case 3:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 != 3) {
-                                xzeVar = null;
-                            } else {
-                                xzeVar = xze.ALTERNATIVE_BILLING_ACTION;
-                            }
-                        } else {
-                            xzeVar = xze.LOCAL_PURCHASES_UPDATED_ACTION;
-                        }
-                    } else {
-                        xzeVar = xze.PURCHASES_UPDATED_ACTION;
-                    }
-                } else {
-                    xzeVar = xze.BROADCAST_ACTION_UNSPECIFIED;
-                }
-                if (xzeVar == null) {
-                    return false;
-                }
-                return true;
-            case 4:
-                if (i2 != 0 && i2 != 1 && i2 != 2 && i2 != 3) {
-                    return false;
-                }
-                return true;
-            case 5:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 17:
-                    case 18:
-                    case 19:
-                    case 20:
-                        return true;
-                    case 14:
-                    case 15:
-                    case 16:
-                    default:
-                        return false;
-                }
-            case 6:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                        return true;
-                    default:
-                        return false;
-                }
-            default:
-                if (i2 != 0 && i2 != 1) {
-                    return false;
-                }
-                return true;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(le9.l(dataAvail, "Parcel data not fully consumed, unread size: "));
+    }
+
+    public static void c(Parcel parcel, IInterface iInterface) {
+        parcel.writeStrongBinder(iInterface.asBinder());
     }
 }

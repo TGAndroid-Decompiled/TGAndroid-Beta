@@ -1,131 +1,88 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class tz implements vmc {
-    public final byte a;
-    public final long b;
-    public final Object c;
+import java.util.Map;
+public final class tz implements Map.Entry, Cloneable {
+    public String a;
+    public String b;
+    public uz c;
 
-    public tz(oj7 oj7Var, long j, yq0 yq0Var) {
-        this.a = (byte) 4;
-        this.c = oj7Var;
-        this.b = j;
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        boolean z;
-        int i;
-        byte b = this.a;
-        long j = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                e00 e00Var = (e00) obj3;
-                Boolean bool = (Boolean) obj;
-                String str = (String) obj2;
-                FrameLayout frameLayout = e00Var.b2;
-                e00Var.R1.setLoading(false);
-                e00Var.q2 = false;
-                if (bool != null) {
-                    if (j > 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    a41 a41Var = new a41(e00Var.getContext(), e00Var.H0);
-                    a41Var.a.setImageResource(2131231122);
-                    if (z) {
-                        i = 2131750258;
-                    } else {
-                        i = 2131750257;
-                    }
-                    String M0 = ki6.M0(i, null);
-                    TextView textView = a41Var.b;
-                    textView.setText(M0);
-                    textView.setSingleLine(true);
-                    textView.setTextSize(1, 15.0f);
-                    textView.setMaxLines(1);
-                    textView.setTypeface(bm.o());
-                    String a0 = ki6.a0(null, null, 2131750293, Integer.valueOf(e00Var.c2.d.gifts_per_round));
-                    TextView textView2 = a41Var.c;
-                    textView2.setText(a0);
-                    textView2.setSingleLine(false);
-                    textView2.setMaxLines(5);
-                    e00Var.X0();
-                    e41.f(frameLayout, a41Var, 2750).j();
-                    g7b.v(e00Var.a, false).n(null, false, true);
-                }
-                if (str != null) {
-                    e00Var.X0();
-                    new m41(frameLayout, e00Var.H0).Q(2131624012, 36, ki6.a0(null, null, 2131743436, str)).j();
-                    return;
-                }
-                return;
-            case 1:
-                e eVar = (e) obj3;
-                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    if (TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text)) {
-                        rr2.d(2, -j, eVar);
-                        return;
-                    } else {
-                        m41.b0(eVar).g0(tL_error, false);
-                        return;
-                    }
-                }
-                rr2.d(1, -j, eVar);
-                return;
-            case 2:
-                h05 h05Var = (h05) obj3;
-                TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                LongSparseArray longSparseArray = h05Var.e;
-                if (tL_StarGiftAuctionState != null) {
-                    h05Var.getMessagesController().k4(tL_StarGiftAuctionState.users, false);
-                    h05Var.getMessagesController().d4(tL_StarGiftAuctionState.chats, false);
-                    Boolean bool3 = Boolean.FALSE;
-                    long j2 = this.b;
-                    if (!((Boolean) longSparseArray.get(j2, bool3)).booleanValue()) {
-                        longSparseArray.put(j2, Boolean.TRUE);
-                        h05Var.j(j2, new zec(h05Var, j2, tL_StarGiftAuctionState, (byte) 3));
-                        return;
-                    }
-                    h05Var.f(j2, tL_StarGiftAuctionState);
-                    return;
-                }
-                return;
-            case 3:
-                LaunchActivity launchActivity = (LaunchActivity) obj3;
-                Long l = (Long) obj2;
-                String str2 = LaunchActivity.D1;
-                if ("paid".equals((String) obj) && l.longValue() != 0) {
-                    bm.f3(new bh2(launchActivity, l, this.b, (byte) 26));
-                    return;
-                }
-                return;
-            default:
-                oj7 oj7Var = (oj7) obj3;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (((TLRPC.Bool) obj) != null) {
-                    oj7Var.e3(0, j, true);
-                    return;
-                }
-                return;
+    public final Object clone() {
+        try {
+            return (tz) super.clone();
+        } catch (CloneNotSupportedException e) {
+            nhc.n(e);
+            return null;
         }
     }
 
-    public tz(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    @Override
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && tz.class == obj.getClass()) {
+            tz tzVar = (tz) obj;
+            String str = this.a;
+            String str2 = tzVar.a;
+            if (str == null ? str2 != null : !str.equals(str2)) {
+                return false;
+            }
+            String str3 = this.b;
+            String str4 = tzVar.b;
+            if (str3 != null) {
+                return str3.equals(str4);
+            }
+            if (str4 == null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i;
+        String str = this.a;
+        int i2 = 0;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = i * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return i3 + i2;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        String str;
+        String str2 = (String) obj;
+        uz uzVar = this.c;
+        String str3 = this.a;
+        int f = uzVar.f(str3);
+        String str4 = "";
+        if (f != -1 && (str = uzVar.c[f]) != null) {
+            str4 = str;
+        }
+        int f2 = uzVar.f(str3);
+        if (f2 != -1) {
+            uzVar.c[f2] = str2;
+        }
+        this.b = str2;
+        return str4;
     }
 }

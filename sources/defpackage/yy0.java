@@ -1,32 +1,36 @@
 package defpackage;
+public final class yy0 implements Runnable {
+    public final byte a;
+    public final i3b b;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public abstract class yy0 extends wz0 {
-    public final LinearLayout O1;
-    public FrameLayout P1;
-    public o61 Q1;
-
-    public yy0(Context context, cyb cybVar) {
-        super(context, null, false, false, cybVar);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.O1 = linearLayout;
-        linearLayout.setOrientation(1);
+    public yy0(i3b i3bVar, byte b) {
+        this.a = b;
+        this.b = i3bVar;
     }
 
     @Override
-    public final fg9 B0(gg9 gg9Var) {
-        return new wy0(this, (byte) 0);
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return null;
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.k1.setTitle(charSequence);
+    public final void run() {
+        byte b = this.a;
+        i3b i3bVar = this.b;
+        switch (b) {
+            case 0:
+                i3bVar.a(true);
+                return;
+            case 1:
+                i3bVar.a(true);
+                return;
+            case 2:
+                i3bVar.a(true);
+                return;
+            case 3:
+                if (!i3bVar.L && i3bVar.c0) {
+                    i3bVar.c();
+                    return;
+                }
+                return;
+            default:
+                i3bVar.a(true);
+                return;
+        }
     }
 }

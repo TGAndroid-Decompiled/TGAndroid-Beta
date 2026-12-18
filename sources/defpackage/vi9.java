@@ -1,41 +1,87 @@
 package defpackage;
 
-import android.app.RemoteInput;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.HashSet;
-import java.util.Iterator;
-public final class vi9 {
-    public final String a;
-    public final Bundle b;
-    public final HashSet c;
+import android.media.Rating;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vi9 implements Parcelable {
+    public static final Parcelable.Creator<vi9> CREATOR = new k97((byte) 12);
+    public final int a;
+    public final float b;
+    public Rating c;
 
-    public vi9(String str, Bundle bundle, HashSet hashSet) {
-        this.a = str;
-        this.b = bundle;
-        this.c = hashSet;
+    public vi9(int i, float f) {
+        this.a = i;
+        this.b = f;
     }
 
-    public static RemoteInput[] a(vi9[] vi9VarArr) {
-        if (vi9VarArr == null) {
-            return null;
+    public static vi9 c(float f) {
+        if (f >= 0.0f && f <= 100.0f) {
+            return new vi9(6, f);
         }
-        RemoteInput[] remoteInputArr = new RemoteInput[vi9VarArr.length];
-        for (int i = 0; i < vi9VarArr.length; i++) {
-            vi9 vi9Var = vi9VarArr[i];
-            vi9Var.getClass();
-            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(vi9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(vi9Var.b);
-            if (Build.VERSION.SDK_INT >= 26) {
-                Iterator it = vi9Var.c.iterator();
-                while (it.hasNext()) {
-                    q10.j(addExtras, (String) it.next());
+        v0e.d("Rating", "Invalid percentage-based rating value");
+        return null;
+    }
+
+    public static vi9 d(float f, int i) {
+        float f2;
+        if (i != 3) {
+            if (i != 4) {
+                if (i != 5) {
+                    v0e.d("Rating", "Invalid rating style (" + i + ") for a star rating");
+                    return null;
                 }
+                f2 = 5.0f;
+            } else {
+                f2 = 4.0f;
             }
-            if (Build.VERSION.SDK_INT >= 29) {
-                td.t(addExtras);
-            }
-            remoteInputArr[i] = addExtras.build();
+        } else {
+            f2 = 3.0f;
         }
-        return remoteInputArr;
+        if (f >= 0.0f && f <= f2) {
+            return new vi9(i, f);
+        }
+        v0e.d("Rating", "Trying to set out of range star-based rating");
+        return null;
+    }
+
+    public final float a() {
+        int i = this.a;
+        if ((i == 3 || i == 4 || i == 5) && b()) {
+            return this.b;
+        }
+        return -1.0f;
+    }
+
+    public final boolean b() {
+        if (this.b >= 0.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int describeContents() {
+        return this.a;
+    }
+
+    public final String toString() {
+        String valueOf;
+        StringBuilder sb = new StringBuilder("Rating:style=");
+        sb.append(this.a);
+        sb.append(" rating=");
+        float f = this.b;
+        if (f < 0.0f) {
+            valueOf = "unrated";
+        } else {
+            valueOf = String.valueOf(f);
+        }
+        sb.append(valueOf);
+        return sb.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeFloat(this.b);
     }
 }

@@ -1,82 +1,39 @@
 package defpackage;
+public final class uxb implements sxb {
+    public static final f60 d = new f60((byte) 7);
+    public final Object a = new Object();
+    public volatile sxb b;
+    public Object c;
 
-import android.util.SparseIntArray;
-public final class uxb extends ca7 {
-    public final byte U;
-    public final Object V;
-
-    public uxb(boolean z, SparseIntArray sparseIntArray, byte b) {
-        super(2, z, false, null);
-        this.U = b;
-        this.V = sparseIntArray;
+    public uxb(sxb sxbVar) {
+        this.b = sxbVar;
     }
 
     @Override
-    public final int h(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey > 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
+    public final Object get() {
+        sxb sxbVar = this.b;
+        f60 f60Var = d;
+        if (sxbVar != f60Var) {
+            synchronized (this.a) {
+                if (this.b != f60Var) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = f60Var;
+                    return obj;
                 }
-                return gyb.Zl[i];
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.h(i);
+            }
         }
+        return this.c;
     }
 
-    @Override
-    public final int j(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                return ((SparseIntArray) obj).get(i);
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.j(i);
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
         }
-    }
-
-    @Override
-    public final void p(int i, int i2, int i3) {
-        switch (this.U) {
-            case 2:
-                if (!((a1c) this.V).f2) {
-                    super.p(i, i2, i3);
-                    return;
-                }
-                return;
-            default:
-                super.p(i, i2, i3);
-                return;
-        }
-    }
-
-    @Override
-    public final void q(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
-        switch (this.U) {
-            case 2:
-                if (!((a1c) this.V).f2) {
-                    super.q(i, i2, i3, i4, i5, i6, z, z2);
-                    return;
-                }
-                return;
-            default:
-                super.q(i, i2, i3, i4, i5, i6, z, z2);
-                return;
-        }
-    }
-
-    public uxb(a1c a1cVar, int i, boolean z) {
-        super(i, true, z, null);
-        this.U = (byte) 2;
-        this.V = a1cVar;
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

@@ -1,176 +1,320 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class ia9 extends LinearLayout implements zxb {
-    public final byte a = 0;
-    public final cyb b;
-    public final TextView c;
-    public final View d;
-    public final TextView e;
+public final class ia9 implements ja9 {
+    public final float f;
+    public final Paint i;
+    public final RectF j;
+    public final ka9 k;
+    public final Paint a = new Paint(1);
+    public final RenderNode b = new RenderNode("render");
+    public final RenderNode c = new RenderNode("effectNotch");
+    public final RenderNode d = new RenderNode("effect");
+    public final RenderNode e = new RenderNode("blur");
+    public final RectF g = new RectF();
+    public final RectF h = new RectF();
 
-    public ia9(Activity activity, int i, long j, String str, cyb cybVar) {
-        super(activity);
-        String str2;
-        setOrientation(1);
-        this.b = cybVar;
-        TextView textView = new TextView(activity);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(bm.o());
-        textView.setTextAlignment(4);
-        textView.setLineSpacing(bm.M(1.66f), 1.0f);
-        textView.setGravity(17);
-        ha9 ha9Var = new ha9(activity, (byte) 0);
-        this.d = ha9Var;
-        ha9Var.setTextAlignment(4);
-        ha9Var.setGravity(17);
-        ha9Var.setTextSize(1, 12.0f);
-        ha9Var.setLineSpacing(bm.M(2.0f), 1.0f);
-        ha9Var.setGravity(1);
-        ImageView imageView = new ImageView(activity);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        ha9Var.setMaxWidth(bm.M(160.0f));
-        int i2 = 22;
-        if (i == 9) {
-            imageView.setImageResource(2131231613);
-            textView.setText(ki6.M0(2131742353, null));
-            ha9Var.setText(ki6.M0(2131742354, null));
-            ha9Var.setMaxWidth(Math.min(bm.M(160.0f), xm5.a(ha9Var.getText(), ha9Var.getPaint())));
-        } else if ("hello".equalsIgnoreCase(str)) {
-            imageView.setImageResource(2131231613);
-            textView.setText(ki6.M0(2131752740, null));
-            ha9Var.setText(ki6.M0(2131752741, null));
-            ha9Var.setMaxWidth(Math.min(bm.M(160.0f), xm5.a(ha9Var.getText(), ha9Var.getPaint())));
-        } else if ("away".equalsIgnoreCase(str)) {
-            imageView.setImageResource(2131231610);
-            textView.setText(ki6.M0(2131752808, null));
-            ha9Var.setText(ki6.M0(2131752809, null));
-            ha9Var.setMaxWidth(Math.min(bm.M(160.0f), xm5.a(ha9Var.getText(), ha9Var.getPaint())));
-        } else {
-            if (i == 5) {
-                imageView.setImageResource(2131231621);
-                fa9 c = ga9.f(ilc.t0).c(j);
-                if (c == null) {
-                    str2 = str;
-                } else {
-                    str2 = c.b;
-                }
-                textView.setText(ki6.M0(2131752642, null));
-                ha9Var.setMaxWidth(bm.M(208.0f));
-                ha9Var.setTextAlignment(2);
-                ha9Var.setGravity(3);
-                ha9Var.setText(bm.V2(ki6.a0(null, null, 2131752644, str2)));
-                ha9Var.setPadding(bm.M(28.0f), 0, 0, 0);
-                ha9 ha9Var2 = new ha9(activity, (byte) 0);
-                this.e = ha9Var2;
-                ha9Var2.setMaxWidth(bm.M(208.0f));
-                ha9Var2.setTextAlignment(2);
-                ha9Var2.setGravity(3);
-                ha9Var2.setTextSize(1, 13.0f);
-                ha9Var2.setText(bm.V2(ki6.M0(2131752643, null)));
-                ha9Var2.setPadding(bm.M(28.0f), 0, 0, 0);
+    public ia9(ka9 ka9Var, float f) {
+        BlendMode blendMode;
+        this.k = ka9Var;
+        Paint paint = new Paint();
+        this.i = paint;
+        this.j = new RectF();
+        this.f = f;
+        paint.setColor(-16777216);
+        blendMode = BlendMode.SRC_IN;
+        paint.setBlendMode(blendMode);
+    }
+
+    @Override
+    public final void a(td8 td8Var, Canvas canvas) {
+        Paint paint;
+        float U1;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        Paint paint2;
+        Path path;
+        Path path2;
+        Path path3;
+        Path path4;
+        Path path5;
+        Path path6;
+        Path path7;
+        Path path8;
+        Path path9;
+        Path path10;
+        Path path11;
+        Path path12;
+        Path path13;
+        Path path14;
+        Path path15;
+        Path path16;
+        Path path17;
+        Path path18;
+        Path path19;
+        Path path20;
+        Path path21;
+        Path path22;
+        Path path23;
+        Path path24;
+        ka9 ka9Var = this.k;
+        Paint paint3 = ka9Var.a;
+        if (!canvas.isHardwareAccelerated()) {
+            return;
+        }
+        RectF rectF = this.g;
+        rectF.set(0.0f, 0.0f, ka9Var.getWidth(), ka9Var.getHeight());
+        int childCount = ka9Var.getChildCount();
+        RectF rectF2 = this.j;
+        if (childCount > 0) {
+            View childAt = ka9Var.getChildAt(0);
+            float scaleX = childAt.getScaleX() * childAt.getWidth();
+            float scaleY = childAt.getScaleY() * childAt.getHeight();
+            float x = childAt.getX();
+            float y = childAt.getY();
+            rectF2.set(x, y, scaleX + x, scaleY + y);
+            e18 e18Var = ka9Var.n;
+            if (e18Var != null) {
+                rectF2.union(e18Var.e);
             }
-            i2 = 12;
+            rectF2.inset(-cm.M(20.0f), -cm.M(20.0f));
+            rectF2.intersect(rectF);
+            rectF2.top = 0.0f;
+        } else {
+            rectF2.set(rectF);
         }
-        int i3 = i2;
-        addView(imageView, l3f.t(78, 78, 49, 20, 17, 20, 9));
-        addView(textView, l3f.t(-2, -2, 49, 20, 0, 20, 6));
-        addView(ha9Var, l3f.t(-2, -2, 49, i3, 0, i3, ((ha9) this.e) == null ? 19 : 9));
-        View view = (ha9) this.e;
-        if (view != null) {
-            addView(view, l3f.t(-2, -2, 49, 12, 0, 12, 19));
+        rectF2.bottom += cm.M(32.0f);
+        int ceil = (int) Math.ceil(rectF2.width());
+        int ceil2 = (int) Math.ceil(rectF2.height());
+        float f5 = rectF2.left;
+        float f6 = rectF2.top;
+        this.b.setPosition(0, 0, ceil, ceil2);
+        this.e.setPosition(0, 0, ceil, ceil2);
+        this.d.setPosition(0, 0, ceil, ceil2);
+        this.c.setPosition(0, 0, ceil, ceil2);
+        float f7 = ceil;
+        float f8 = ceil2;
+        rectF2.set(0.0f, 0.0f, f7, f8);
+        RecordingCanvas beginRecording = this.b.beginRecording();
+        float f9 = -f5;
+        float f10 = -f6;
+        beginRecording.translate(f9, f10);
+        int A1 = (int) ((1.0f - cm.A1(ka9Var.e, 0.5f, 1.0f)) * 255.0f);
+        int b = dff.b(A1, 0, 255);
+        ((ka9) td8Var.b).b(beginRecording);
+        this.b.endRecording();
+        float f11 = this.f;
+        float z = nk4.z(f11, 1.0f, 2.0f, y40.y(ka9Var.f, 0.5f, f11, (f11 / 4.0f) + 1.0f));
+        RecordingCanvas beginRecording2 = this.e.beginRecording();
+        float f12 = 1.0f / z;
+        beginRecording2.scale(f12, f12, 0.0f, 0.0f);
+        beginRecording2.drawRenderNode(this.b);
+        this.e.endRecording();
+        float f13 = f11 + 2.0f;
+        RecordingCanvas beginRecording3 = this.d.beginRecording();
+        float f14 = 1.0f / f13;
+        beginRecording3.scale(f14, f14, 0.0f, 0.0f);
+        Paint paint4 = this.i;
+        if (b < 255) {
+            beginRecording3.saveLayer(rectF2, null);
+            beginRecording3.drawRenderNode(this.b);
+            beginRecording3.drawRect(rectF2, paint4);
+            beginRecording3.restore();
         }
-        updateColors();
+        float M = cm.M(7.0f) * f13;
+        float f15 = ka9Var.e;
+        if (f15 < 0.5f) {
+            paint = paint4;
+            U1 = cm.U1(0.0f, M, f15 / 0.5f);
+        } else {
+            paint = paint4;
+            U1 = cm.U1(M, 0.0f, (f15 - 0.5f) / 0.5f);
+        }
+        float f16 = U1;
+        if (ka9Var.getChildCount() > 0) {
+            View childAt2 = ka9Var.getChildAt(0);
+            float scaleX2 = (((childAt2.getScaleX() * childAt2.getWidth()) / 2.0f) + childAt2.getX()) - f5;
+            float scaleY2 = ((((childAt2.getScaleY() * childAt2.getHeight()) / 2.0f) + childAt2.getY()) + cm.M(32.0f)) - f6;
+            float scaleX3 = childAt2.getScaleX() * (childAt2.getWidth() / 2.0f);
+            path19 = ka9Var.b;
+            path19.rewind();
+            path20 = ka9Var.b;
+            f2 = f16;
+            f = f13;
+            float f17 = scaleY2 - (0.70710677f * scaleX3);
+            path20.moveTo(scaleX2 - scaleX3, f17);
+            path21 = ka9Var.b;
+            path21.lineTo(scaleX2, (scaleY2 - scaleX3) - (0.25f * f2));
+            path22 = ka9Var.b;
+            path22.lineTo(scaleX2 + scaleX3, f17);
+            path23 = ka9Var.b;
+            path23.close();
+            path24 = ka9Var.b;
+            beginRecording3.drawPath(path24, paint3);
+        } else {
+            f = f13;
+            f2 = f16;
+        }
+        if (b > 0) {
+            if (b != 255) {
+                beginRecording3.saveLayerAlpha(rectF2, b);
+            }
+            beginRecording3.drawRenderNode(this.b);
+            if (b != 255) {
+                beginRecording3.restore();
+            }
+        }
+        this.d.endRecording();
+        RecordingCanvas beginRecording4 = this.c.beginRecording();
+        beginRecording4.scale(f14, f14, 0.0f, 0.0f);
+        if (ka9Var.n != null) {
+            beginRecording4.translate(f9, f10);
+            beginRecording4.translate(0.0f, cm.M(32.0f));
+            e18 e18Var2 = ka9Var.n;
+            if (e18Var2.c) {
+                float min = Math.min(e18Var2.e.width(), ka9Var.n.e.height()) / 2.0f;
+                RectF rectF3 = ka9Var.n.e;
+                float width = rectF3.bottom - (rectF3.width() / 2.0f);
+                beginRecording4.drawCircle(ka9Var.n.e.centerX(), width, min, paint3);
+                path13 = ka9Var.b;
+                path13.rewind();
+                path14 = ka9Var.b;
+                float f18 = f2 / 2.0f;
+                path14.moveTo(ka9Var.n.e.centerX() - f18, width);
+                path15 = ka9Var.b;
+                path15.lineTo(ka9Var.n.e.centerX(), min + width + f2);
+                path16 = ka9Var.b;
+                path16.lineTo(ka9Var.n.e.centerX() + f18, width);
+                path17 = ka9Var.b;
+                path17.close();
+                path18 = ka9Var.b;
+                beginRecording4.drawPath(path18, paint3);
+            } else if (e18Var2.b) {
+                beginRecording4.drawPath(e18Var2.d, paint3);
+            } else {
+                float max = Math.max(e18Var2.e.width(), ka9Var.n.e.height()) / 2.0f;
+                RectF rectF4 = ka9Var.n.e;
+                RectF rectF5 = this.h;
+                rectF5.set(rectF4);
+                beginRecording4.drawRoundRect(rectF5, max, max, paint3);
+                path7 = ka9Var.b;
+                path7.rewind();
+                path8 = ka9Var.b;
+                float f19 = f2 / 2.0f;
+                path8.moveTo(rectF5.centerX() - f19, rectF5.bottom);
+                path9 = ka9Var.b;
+                path9.lineTo(rectF5.centerX(), rectF5.bottom + f2);
+                path10 = ka9Var.b;
+                path10.lineTo(rectF5.centerX() + f19, rectF5.bottom);
+                path11 = ka9Var.b;
+                path11.close();
+                path12 = ka9Var.b;
+                beginRecording4.drawPath(path12, paint3);
+            }
+            f3 = f7;
+            f4 = z;
+            paint2 = paint;
+        } else {
+            f3 = f7;
+            f4 = z;
+            paint2 = paint;
+            beginRecording4.drawRect(0.0f, 0.0f, f3, cm.M(32.0f), paint3);
+            path = ka9Var.b;
+            path.rewind();
+            path2 = ka9Var.b;
+            path2.moveTo((f3 - f2) / 2.0f, cm.M(32.0f));
+            path3 = ka9Var.b;
+            path3.lineTo(f3 / 2.0f, cm.M(32.0f) + f2);
+            path4 = ka9Var.b;
+            path4.lineTo((f3 + f2) / 2.0f, cm.M(32.0f));
+            path5 = ka9Var.b;
+            path5.close();
+            path6 = ka9Var.b;
+            beginRecording4.drawPath(path6, paint3);
+        }
+        this.c.endRecording();
+        canvas.save();
+        canvas.translate(f5, f6 - cm.M(32.0f));
+        e18 e18Var3 = ka9Var.n;
+        if (e18Var3 != null) {
+            canvas.clipRect(0.0f, e18Var3.e.top, f3, f8);
+        }
+        Paint paint5 = this.a;
+        canvas.saveLayer(rectF2, paint5);
+        float f20 = f;
+        canvas.scale(f20, f20);
+        canvas.drawRenderNode(this.c);
+        canvas.drawRenderNode(this.d);
+        canvas.restore();
+        int b2 = dff.b((A1 * 3) / 4, 0, 255);
+        if (b2 < 255) {
+            canvas.saveLayer(rectF2, null);
+            if (ka9Var.f != 0.0f) {
+                canvas.saveLayer(rectF2, paint5);
+                canvas.scale(f4, f4);
+                canvas.drawRenderNode(this.e);
+                canvas.restore();
+            } else {
+                canvas.drawRenderNode(this.b);
+            }
+            canvas.drawRect(rectF2, paint2);
+            canvas.restore();
+        }
+        if (b2 > 0) {
+            if (b2 != 255) {
+                canvas.saveLayerAlpha(rectF2, b2);
+            }
+            if (ka9Var.f != 0.0f) {
+                canvas.saveLayer(rectF2, paint5);
+                canvas.scale(f4, f4);
+                canvas.drawRenderNode(this.e);
+                canvas.restore();
+            } else {
+                canvas.drawRenderNode(this.b);
+            }
+            if (b2 != 255) {
+                canvas.restore();
+            }
+        }
+        canvas.restore();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                hashSet.add(Integer.valueOf(gyb.A6));
-                return;
-        }
+    public final void b(float f) {
+        RenderNode renderNode = this.d;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        this.c.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        this.a.setColorFilter(new ColorMatrixColorFilter(new float[]{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 51.0f, -6375.0f}));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public final void c(float f) {
+        Shader.TileMode tileMode;
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        RenderNode renderNode = this.e;
+        if (i == 0) {
+            renderNode.setRenderEffect(null);
+            return;
         }
+        float f2 = (f * this.k.d) / this.f;
+        tileMode = Shader.TileMode.DECAL;
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
     }
 
     @Override
-    public final void updateColors() {
-        byte b = this.a;
-        TextView textView = this.e;
-        TextView textView2 = this.c;
-        cyb cybVar = this.b;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                ha9 ha9Var = (ha9) view;
-                if (textView2 != null && ha9Var != null) {
-                    int i = gyb.Tc;
-                    textView2.setTextColor(gyb.u0(i, cybVar));
-                    ha9Var.setTextColor(gyb.u0(i, cybVar));
-                    ha9 ha9Var2 = (ha9) textView;
-                    if (ha9Var2 != null) {
-                        ha9Var2.setTextColor(gyb.u0(i, cybVar));
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                int i2 = gyb.A6;
-                ((ImageView) view).setColorFilter(new PorterDuffColorFilter(gyb.u0(i2, cybVar), PorterDuff.Mode.SRC_IN));
-                textView2.setTextColor(gyb.u0(i2, cybVar));
-                textView.setTextColor(gyb.p1(0.75f, gyb.u0(i2, cybVar)));
-                return;
-        }
-    }
-
-    private final void a(HashSet hashSet) {
-    }
-
-    public ia9(Context context, io9 io9Var, cyb cybVar) {
-        super(context);
-        this.b = cybVar;
-        setOrientation(0);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, l3f.t(42, 42, 19, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 16.0f);
-        textView2.setGravity(5);
-        addView(textView, l3f.t(-2, -2, 19, 8, 0, 0, 0));
-        addView(new Space(context), l3f.p(0, -2, 1.0f, 119));
-        addView(textView2, l3f.t(-2, -2, 21, 8, 0, 0, 0));
-        imageView.setImageResource(io9Var.a);
-        textView.setText(io9Var.b);
-        textView2.setText((CharSequence) io9Var.c.get(0));
-        updateColors();
+    public final void d(int i, int i2) {
     }
 }

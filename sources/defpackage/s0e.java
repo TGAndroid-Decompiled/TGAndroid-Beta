@@ -1,22 +1,15 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class s0e extends u2f {
-    public final TaskCompletionSource b;
-    public final a2e c;
+import android.os.SystemClock;
+public final class s0e {
+    public final byte a;
 
-    public s0e(TaskCompletionSource taskCompletionSource, a2e a2eVar) {
-        this.b = taskCompletionSource;
-        this.c = a2eVar;
-    }
-
-    @Override
-    public final void t(rle rleVar) {
-        hbf.a(rleVar.a, null, this.b);
-    }
-
-    @Override
-    public final void zze() {
-        this.c.T();
+    public final long a() {
+        switch (this.a) {
+            case 0:
+                return SystemClock.elapsedRealtimeNanos();
+            default:
+                return SystemClock.elapsedRealtime() * 1000000;
+        }
     }
 }

@@ -1,34 +1,82 @@
 package defpackage;
-public enum x5c extends e7c {
-    public x5c() {
-        super("AfterAttributeValue_quoted", 40);
+
+import android.util.SparseIntArray;
+public final class x5c extends sf7 {
+    public final byte U;
+    public final Object V;
+
+    public x5c(boolean z, SparseIntArray sparseIntArray, byte b) {
+        super(2, z, false, null);
+        this.U = b;
+        this.V = sparseIntArray;
     }
 
     @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        p5c p5cVar = e7c.X;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                z4c z4cVar = e7c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        o4cVar.m(this);
-                        ul1Var.q();
-                        o4cVar.c = p5cVar;
-                        return;
-                    }
-                    o4cVar.l(this);
-                    o4cVar.c = z4cVar;
+    public final int h(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) obj;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey > 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                return j6c.Zl[i];
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.h(i);
+        }
+    }
+
+    @Override
+    public final int j(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                return ((SparseIntArray) obj).get(i);
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.j(i);
+        }
+    }
+
+    @Override
+    public final void p(int i, int i2, int i3) {
+        switch (this.U) {
+            case 2:
+                if (!((f9c) this.V).i2) {
+                    super.p(i, i2, i3);
                     return;
                 }
-                o4cVar.k();
-                o4cVar.c = z4cVar;
                 return;
-            }
-            o4cVar.c = e7c.f0;
-            return;
+            default:
+                super.p(i, i2, i3);
+                return;
         }
-        o4cVar.c = p5cVar;
+    }
+
+    @Override
+    public final void q(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
+        switch (this.U) {
+            case 2:
+                if (!((f9c) this.V).i2) {
+                    super.q(i, i2, i3, i4, i5, i6, z, z2);
+                    return;
+                }
+                return;
+            default:
+                super.q(i, i2, i3, i4, i5, i6, z, z2);
+                return;
+        }
+    }
+
+    public x5c(f9c f9cVar, int i, boolean z) {
+        super(i, true, z, null);
+        this.U = (byte) 2;
+        this.V = f9cVar;
     }
 }

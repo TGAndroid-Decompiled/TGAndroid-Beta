@@ -1,22 +1,47 @@
 package defpackage;
-public final class e8a extends zd0 implements f8a {
-    @Override
-    public final long a() {
-        return -1L;
+
+import android.view.Surface;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
+public final class e8a implements c8a {
+    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
+    public SurfaceTextureHelper b;
+    public Surface c;
+
+    public e8a() {
+        EglBase.Context context;
+        EglBase eglBase = VideoCapturerDevice.getEglBase();
+        if (eglBase != null) {
+            context = eglBase.getEglBaseContext();
+        } else {
+            context = null;
+        }
+        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", context);
+        this.b = create;
+        if (create != null) {
+            this.c = new Surface(this.b.getSurfaceTexture());
+            this.b.startListening(new b21(this, (byte) 1));
+        }
     }
 
     @Override
-    public final long b() {
-        return 0L;
+    public final void a(int i, int i2) {
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        if (surfaceTextureHelper != null) {
+            surfaceTextureHelper.setTextureSize(i, i2);
+            this.b.setFrameRotation(0);
+        }
     }
 
     @Override
-    public final long c(long j) {
-        return 0L;
+    public final boolean b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e8a.b():boolean");
     }
 
     @Override
-    public final int g() {
-        return -2147483647;
+    public final Surface getSurface() {
+        return this.c;
     }
 }

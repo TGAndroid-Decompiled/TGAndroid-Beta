@@ -1,115 +1,81 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.util.Log;
-import java.util.List;
-public final class mm7 {
-    public byte a;
-    public int b;
-    public String c;
-    public Object d;
-    public Object e;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.WearReplyReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class mm7 implements Runnable {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public static String b(jm4 jm4Var) {
-        jm4Var.a();
-        ym4 ym4Var = jm4Var.c;
-        String str = ym4Var.e;
-        if (str != null) {
-            return str;
-        }
-        jm4Var.a();
-        String str2 = ym4Var.b;
-        if (!str2.startsWith("1:")) {
-            return str2;
-        }
-        String[] split = str2.split(":");
-        if (split.length < 2) {
-            return null;
-        }
-        String str3 = split[1];
-        if (str3.isEmpty()) {
-            return null;
-        }
-        return str3;
+    public mm7(y56 y56Var, int i, long j, long j2, y56 y56Var2, zw1 zw1Var, f6c f6cVar) {
+        this.e = y56Var;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.f = y56Var2;
+        this.h = zw1Var;
+        this.n = f6cVar;
     }
 
-    public final synchronized String a() {
-        if (this.c == null) {
-            f();
-        }
-        return this.c;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm7.run():void");
     }
 
-    public final synchronized int c() {
-        PackageInfo d;
-        if (this.b == 0 && (d = d("com.google.android.gms")) != null) {
-            this.b = d.versionCode;
-        }
-        return this.b;
+    public mm7(ep7 ep7Var, TLRPC.updates_ChannelDifference updates_channeldifference, long j, TLRPC.Chat chat, cu6 cu6Var, int i, long j2) {
+        this.e = ep7Var;
+        this.f = updates_channeldifference;
+        this.c = j;
+        this.h = chat;
+        this.n = cu6Var;
+        this.b = i;
+        this.d = j2;
     }
 
-    public final PackageInfo d(String str) {
-        try {
-            return ((Context) this.d).getPackageManager().getPackageInfo(str, 0);
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.w("FirebaseMessaging", "Failed to find package " + e);
-            return null;
-        }
+    public mm7(noa noaVar, long j, long j2, int i, TLRPC.Message message, ArrayList arrayList, ug7 ug7Var) {
+        this.e = noaVar;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.f = message;
+        this.h = arrayList;
+        this.n = ug7Var;
     }
 
-    public final boolean e() {
-        byte b;
-        synchronized (this) {
-            b = this.a;
-            if (b == 0) {
-                PackageManager packageManager = ((Context) this.d).getPackageManager();
-                if (packageManager.checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
-                    Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
-                    b = 0;
-                } else {
-                    if (!i7f.a()) {
-                        Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-                        intent.setPackage("com.google.android.gms");
-                        List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-                        if (queryIntentServices != null && queryIntentServices.size() > 0) {
-                            this.a = (byte) 1;
-                            b = 1;
-                        }
-                    }
-                    Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-                    intent2.setPackage("com.google.android.gms");
-                    List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-                    if (queryBroadcastReceivers != null && queryBroadcastReceivers.size() > 0) {
-                        this.a = (byte) 2;
-                        b = 2;
-                    } else {
-                        Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
-                        if (i7f.a()) {
-                            this.a = (byte) 2;
-                            b = 2;
-                        } else {
-                            this.a = (byte) 1;
-                            b = 1;
-                        }
-                    }
-                }
-            }
-        }
-        if (b != 0) {
-            return true;
-        }
-        return false;
+    public mm7(ppb ppbVar, hpb hpbVar, ipb ipbVar, long j, long j2, AtomicBoolean atomicBoolean, int i) {
+        this.e = ppbVar;
+        this.f = hpbVar;
+        this.h = ipbVar;
+        this.c = j;
+        this.d = j2;
+        this.n = atomicBoolean;
+        this.b = i;
     }
 
-    public final synchronized void f() {
-        PackageInfo d = d(((Context) this.d).getPackageName());
-        if (d != null) {
-            this.c = Integer.toString(d.versionCode);
-            this.e = d.versionName;
-        }
+    public mm7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.Chat chat, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
+        this.e = k5Var;
+        this.h = chat;
+        this.f = charSequence;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.n = iArr;
+    }
+
+    public mm7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.User user, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
+        this.e = k5Var;
+        this.f = user;
+        this.h = charSequence;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.n = iArr;
     }
 }

@@ -1,27 +1,24 @@
 package defpackage;
-public final class ve8 implements Runnable {
-    public final byte a;
-    public final dkb b;
+public final class ve8 implements v03 {
+    public final pp1 a;
 
-    public ve8(dkb dkbVar, byte b) {
-        this.a = b;
-        this.b = dkbVar;
+    public ve8(pp1 pp1Var) {
+        this.a = pp1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dkb dkbVar = this.b;
-        switch (b) {
-            case 0:
-                dkbVar.dismiss();
-                return;
-            case 1:
-                dkbVar.dismiss();
-                return;
-            default:
-                dkbVar.onBackPressed();
-                return;
+    public final i13 getContext() {
+        return o84.a;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        boolean z = obj instanceof cu9;
+        pp1 pp1Var = this.a;
+        if (z) {
+            pp1Var.a(null, ((cu9) obj).a);
+        } else {
+            pp1Var.a(obj, null);
         }
     }
 }

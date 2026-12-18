@@ -1,65 +1,93 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class je8 implements kx5 {
-    public final hf8 a;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class je8 extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
 
-    public je8(hf8 hf8Var) {
-        this.a = hf8Var;
+    public je8(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231197);
+        addView(imageView, zdf.e(-1, -1, 119));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTypeface(cm.o());
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 26.0f);
+        textView.setGravity(17);
+        addView(textView, zdf.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTypeface(cm.o());
+        textView2.setTextSize(1, 10.0f);
+        textView2.setTextColor(Integer.MAX_VALUE);
+        textView2.setGravity(17);
+        addView(textView2, zdf.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void I(wu6 wu6Var, bpc bpcVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        boolean z3;
-        k5 accountInstance3;
-        hf8 hf8Var = this.a;
-        TL_stories.StoryItem storyItem = hf8Var.p1.a;
-        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            storyItem.dialogId = hf8Var.c1;
-            if (wu6Var.b) {
-                accountInstance3 = hf8Var.getAccountInstance();
-                String str = wu6Var.I;
-                long j2 = hf8Var.c1;
-                ArrayList arrayList = wu6Var.n;
-                tga.a0(wu6Var.x, i, j2, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, bpcVar, wu6Var.a, str, null, arrayList, null, storyItem, z, false, wu6Var.M);
-            } else if (wu6Var.h != null) {
-                accountInstance2 = hf8Var.getAccountInstance();
-                tga.Y(accountInstance2, wu6Var.h, wu6Var.c, null, hf8Var.c1, null, null, null, wu6Var.n, wu6Var.r, null, wu6Var.x, null, bpcVar, z, i, false, wu6Var.a, null, 0L, j, 0L, null);
-            } else if (wu6Var.I != null) {
-                accountInstance = hf8Var.getAccountInstance();
-                tga.Y(accountInstance, wu6Var.I, wu6Var.c, null, hf8Var.c1, null, null, null, wu6Var.n, wu6Var.r, null, wu6Var.x, null, bpcVar, z, i, false, wu6Var.a, null, 0L, j, 0L, null);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    public void setImage(int i) {
+        ImageView imageView = this.a;
+        imageView.setVisibility(0);
+        this.b.setVisibility(8);
+        this.c.setVisibility(8);
+        imageView.setImageResource(i);
+    }
+
+    public void setNum(int i) {
+        String str;
+        this.a.setVisibility(8);
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        TextView textView2 = this.c;
+        textView2.setVisibility(0);
+        textView.setText(String.valueOf(i));
+        if (i != 0) {
+            switch (i) {
+                case 2:
+                    str = "ABC";
+                    break;
+                case 3:
+                    str = "DEF";
+                    break;
+                case 4:
+                    str = "GHI";
+                    break;
+                case 5:
+                    str = "JKL";
+                    break;
+                case 6:
+                    str = "MNO";
+                    break;
+                case 7:
+                    str = "PQRS";
+                    break;
+                case 8:
+                    str = "TUV";
+                    break;
+                case 9:
+                    str = "WXYZ";
+                    break;
+                default:
+                    str = "";
+                    break;
             }
-            if (j <= 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            hf8Var.U(z3);
+        } else {
+            str = "+";
         }
-    }
-
-    @Override
-    public final int getClassGuid() {
-        return this.a.a2;
-    }
-
-    @Override
-    public final View getFragmentView() {
-        return this.a;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        return bm.X(this.a.getContext());
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
+        textView2.setText(str);
     }
 }

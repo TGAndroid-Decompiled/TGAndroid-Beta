@@ -1,128 +1,227 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class g3c {
-    public long a;
-    public long b;
-    public long c;
-    public final ThreadLocal d = new ThreadLocal();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class g3c extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ck2 c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public float h;
 
-    public g3c(long j) {
-        g(j);
+    static {
+        new qn("animationProgress", (byte) 18);
     }
 
-    public final synchronized long a(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        if (!f()) {
-            long j2 = this.a;
-            if (j2 == 9223372036854775806L) {
-                Long l = (Long) this.d.get();
-                l.getClass();
-                j2 = l.longValue();
-            }
-            this.b = j2 - j;
-            notifyAll();
-        }
-        this.c = j;
-        return j + this.b;
-    }
-
-    public final synchronized long b(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = smc.a;
-            long b0 = smc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = (4294967296L + b0) / 8589934592L;
-            long j4 = ((j3 - 1) * 8589934592L) + j;
-            long j5 = (j3 * 8589934592L) + j;
-            if (Math.abs(j4 - b0) < Math.abs(j5 - b0)) {
-                j = j4;
-            } else {
-                j = j5;
-            }
-        }
-        long j6 = j;
-        String str2 = smc.a;
-        return a(smc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long c(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = smc.a;
-            long b0 = smc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = b0 / 8589934592L;
-            Long.signum(j3);
-            long j4 = (j3 * 8589934592L) + j;
-            long j5 = ((j3 + 1) * 8589934592L) + j;
-            if (j4 >= b0) {
-                j = j4;
-            } else {
-                j = j5;
-            }
-        }
-        long j6 = j;
-        String str2 = smc.a;
-        return a(smc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long d() {
-        long j;
-        j = this.a;
-        return (j == Long.MAX_VALUE || j == 9223372036854775806L) ? -9223372036854775807L : -9223372036854775807L;
-    }
-
-    public final synchronized long e() {
-        return this.b;
-    }
-
-    public final synchronized boolean f() {
-        boolean z;
-        if (this.b != -9223372036854775807L) {
-            z = true;
+    public g3c(Context context) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        this.f = 50;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        m7c.X(textView, j6c.A6, null);
+        wz8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (on6.a0) {
+            i = 5;
         } else {
-            z = false;
+            i = 3;
         }
-        return z;
-    }
-
-    public final synchronized void g(long j) {
-        long j2;
-        this.a = j;
-        if (j == Long.MAX_VALUE) {
-            j2 = 0;
+        textView.setGravity(i | 16);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        boolean z = on6.a0;
+        if (z) {
+            i2 = 5;
         } else {
-            j2 = -9223372036854775807L;
+            i2 = 3;
         }
-        this.b = j2;
-        this.c = -9223372036854775807L;
-    }
-
-    public final synchronized void h(long j, boolean z) {
-        boolean z2;
-        if (this.a == 9223372036854775806L) {
-            z2 = true;
+        int i5 = i2 | 48;
+        if (z) {
+            f = 21.0f;
         } else {
-            z2 = false;
-        }
-        o7f.p(z2);
-        if (f()) {
-            return;
+            f = 64.0f;
         }
         if (z) {
-            this.d.set(Long.valueOf(j));
+            f2 = 64.0f;
         } else {
-            while (!f()) {
-                wait();
-            }
+            f2 = 21.0f;
         }
+        addView(textView, zdf.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        m7c.X(textView2, j6c.t6, null);
+        textView2.setTextSize(1, 13.0f);
+        if (on6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView2.setGravity(i3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setEllipsize(truncateAt);
+        boolean z2 = on6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i6 = i4 | 48;
+        if (z2) {
+            f3 = 21.0f;
+        } else {
+            f3 = 64.0f;
+        }
+        if (z2) {
+            f4 = 64.0f;
+        } else {
+            f4 = 21.0f;
+        }
+        addView(textView2, zdf.d(-2, -2.0f, i6, f3, 36.0f, f4, 0.0f));
+        ck2 ck2Var = new ck2(21, null, context);
+        this.c = ck2Var;
+        ck2Var.setDrawUnchecked(true);
+        ck2Var.setDrawBackgroundAsArc(10);
+        ck2Var.setDuration(100L);
+        ck2Var.b(j6c.b7, j6c.d7, j6c.e7);
+        addView(ck2Var, zdf.d(20, 20.0f, (on6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        setClipChildren(false);
+    }
+
+    public void setAnimationProgress(float f) {
+        this.h = f;
+        getMeasuredWidth();
+        cm.M(40.0f);
+        getMeasuredHeight();
+    }
+
+    public final void b(String str, String str2, boolean z, boolean z2) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        this.d = z2;
+        textView2.setVisibility(0);
+        this.e = z;
+        if (z) {
+            textView2.setLines(0);
+            textView2.setMaxLines(0);
+            textView2.setSingleLine(false);
+            textView2.setEllipsize(null);
+            textView2.setPadding(0, 0, 0, cm.M(11.0f));
+        } else {
+            textView2.setLines(1);
+            textView2.setMaxLines(1);
+            textView2.setSingleLine(true);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            textView2.setPadding(0, 0, 0, 0);
+        }
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -2;
+        layoutParams.topMargin = cm.M(10.0f);
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z2);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (on6.a0) {
+                M = 0.0f;
+            } else {
+                M = cm.M(64.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (on6.a0) {
+                i = cm.M(64.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, j6c.h0);
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.checkbox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.a.q);
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        TextView textView = this.b;
+        if (textView != null) {
+            sb.append("\n");
+            sb.append(textView.getText());
+        }
+        accessibilityNodeInfo.setText(sb);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        if (this.e) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
+            return;
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.b.getVisibility() == 0) {
+            f = 64.0f;
+        } else {
+            f = this.f;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(cm.M(f) + (this.d ? 1 : 0), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        motionEvent.getX();
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public void setBackgroundColor(int i) {
+        clearAnimation();
+        super.setBackgroundColor(i);
+    }
+
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public void setHeight(int i) {
+        this.f = i;
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+    }
+
+    public void setTypeface(Typeface typeface) {
+        this.a.setTypeface(typeface);
     }
 }

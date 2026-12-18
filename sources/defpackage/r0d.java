@@ -1,40 +1,23 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class r0d implements TextWatcher {
-    public final String[] a;
-    public final kwc b;
-    public final Runnable[] c;
-    public final kl0 d;
+import android.graphics.drawable.Drawable;
+public final class r0d extends pq2 {
+    public final s0d H;
 
-    public r0d(String[] strArr, kwc kwcVar, Runnable[] runnableArr, kl0 kl0Var) {
-        this.a = strArr;
-        this.b = kwcVar;
-        this.c = runnableArr;
-        this.d = kl0Var;
+    public r0d(s0d s0dVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.H = s0dVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a[0] = editable.toString();
-        this.b.run();
-        Runnable[] runnableArr = this.c;
-        Runnable runnable = runnableArr[0];
-        if (runnable != null) {
-            runnable.run();
-            runnableArr[0] = null;
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        s0d s0dVar = this.H;
+        boolean z = s0dVar.d;
+        float f = s0dVar.Q;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
-        kl0 kl0Var = this.d;
-        bm.r(kl0Var);
-        bm.g3(kl0Var, 1000L);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

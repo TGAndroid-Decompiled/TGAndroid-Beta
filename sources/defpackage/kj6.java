@@ -1,17 +1,43 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class kj6 extends o8 {
-    public final qj6 p;
+import android.view.View;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
+public final class kj6 implements AdapterView.OnItemSelectedListener {
+    public final byte a;
+    public final Object b;
 
-    public kj6(qj6 qj6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = qj6Var;
+    public kj6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        this.p.P0 = null;
+    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
+        jx3 jx3Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (i != -1 && (jx3Var = ((pj6) obj).c) != null) {
+                    jx3Var.setListSelectionHidden(false);
+                    return;
+                }
+                return;
+            default:
+                ((SearchView) obj).n(i);
+                return;
+        }
+    }
+
+    @Override
+    public final void onNothingSelected(AdapterView adapterView) {
+        byte b = this.a;
+    }
+
+    private final void a(AdapterView adapterView) {
+    }
+
+    private final void b(AdapterView adapterView) {
     }
 }

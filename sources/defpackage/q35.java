@@ -1,24 +1,20 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.NinePatchDrawable;
-import java.util.Arrays;
-public final class q35 {
-    public NinePatchDrawable b;
-    public NinePatchDrawable d;
-    public NinePatchDrawable f;
-    public final float[] g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public final Bitmap[] a = new Bitmap[1];
-    public final Bitmap[] c = new Bitmap[1];
-    public final Bitmap[] e = new Bitmap[1];
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+public final class q35 extends o63 {
+    public final Context e;
+    public e63 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final n53 i;
 
-    public q35() {
-        float[] fArr = new float[8];
-        this.g = fArr;
-        Arrays.fill(fArr, bm.M(11.0f));
+    public q35(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new n53(this, new Handler(Looper.getMainLooper()), (byte) 4);
     }
 }

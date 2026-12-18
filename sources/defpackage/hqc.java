@@ -1,41 +1,33 @@
 package defpackage;
 public final class hqc implements Runnable {
-    public final byte a = 0;
-    public final ugc b;
-    public final long c;
-    public final int d;
+    public final byte a;
+    public final mqc b;
+    public final byte[] c;
 
-    public hqc(ugc ugcVar, int i, long j) {
-        this.b = ugcVar;
-        this.d = i;
-        this.c = j;
+    public hqc(mqc mqcVar, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = mqcVar;
+        this.c = bArr;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        ugc ugcVar = this.b;
+        byte[] bArr = this.c;
+        mqc mqcVar = this.b;
         switch (b) {
             case 0:
-                String str = smc.a;
-                zc3 zc3Var = ((m94) ((jqc) ugcVar.c)).a.s;
-                ok R = zc3Var.R((c67) zc3Var.d.e);
-                zc3Var.V(R, 1018, new vc3(R, i, j));
+                mqcVar.t0(bArr);
                 return;
             default:
-                String str2 = smc.a;
-                zc3 zc3Var2 = ((m94) ((jqc) ugcVar.c)).a.s;
-                ok R2 = zc3Var2.R((c67) zc3Var2.d.e);
-                zc3Var2.V(R2, 1021, new vc3(R2, j, i));
+                mqcVar.E0();
+                mqcVar.Y = bArr;
+                mqcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                mqc mqcVar2 = new mqc(9, mqcVar.X);
+                mqcVar2.N = mqcVar.N;
+                mqcVar2.M = mqcVar.M;
+                mqcVar.presentFragment(mqcVar2, true);
                 return;
         }
-    }
-
-    public hqc(ugc ugcVar, long j, int i) {
-        this.b = ugcVar;
-        this.c = j;
-        this.d = i;
     }
 }

@@ -1,133 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
-import java.util.WeakHashMap;
-import org.telegram.messenger.a;
-public final class fr0 extends zg0 {
-    public static volatile fr0[] f = new fr0[4];
-    public final bw9 a;
-    public final bw9 b;
-    public final Set c;
-    public final LongSparseArray d;
-    public final SharedPreferences e;
+import android.os.AsyncTask;
+import android.os.Build;
+import android.util.Pair;
+import java.net.HttpURLConnection;
+import java.net.URL;
+public final class fr0 extends AsyncTask {
+    public String a;
+    public long b;
+    public final String c;
+    public final c d;
 
-    public fr0(int i) {
-        super(i);
-        this.a = new bw9((byte) 12);
-        this.b = new bw9((byte) 12);
-        this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
-        this.d = new LongSparseArray();
-        Context context = a.b;
-        this.e = context.getSharedPreferences("bot_drafts" + i, 0);
+    public fr0(String str, c cVar) {
+        this.c = str;
+        this.d = cVar;
     }
 
-    public static fr0 b(int i) {
-        fr0 fr0Var;
-        fr0 fr0Var2 = f[i];
-        if (fr0Var2 == null) {
-            synchronized (fr0.class) {
-                fr0Var = f[i];
-                if (fr0Var == null) {
-                    fr0[] fr0VarArr = f;
-                    fr0 fr0Var3 = new fr0(i);
-                    fr0VarArr[i] = fr0Var3;
-                    fr0Var = fr0Var3;
-                }
+    @Override
+    public final Object doInBackground(Object[] objArr) {
+        String[] strArr = (String[]) objArr;
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(this.c).openConnection();
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("Accept-Encoding", "identity");
+            httpURLConnection.setConnectTimeout(1000);
+            httpURLConnection.setReadTimeout(1000);
+            httpURLConnection.setUseCaches(false);
+            httpURLConnection.setDefaultUseCaches(false);
+            httpURLConnection.setDoOutput(false);
+            httpURLConnection.setDoInput(false);
+            httpURLConnection.getResponseCode();
+            if (Build.VERSION.SDK_INT >= 24) {
+                this.b = httpURLConnection.getContentLengthLong();
+            } else {
+                this.b = httpURLConnection.getContentLength();
             }
-            return fr0Var;
-        }
-        return fr0Var2;
-    }
-
-    public static boolean d(int i, long j) {
-        if (j > 0) {
-            return wlc.w(oj7.s1(i).X1(Long.valueOf(j)));
-        }
-        oj7.s1(i).M0(Long.valueOf(-j));
-        return false;
-    }
-
-    public final boolean a(final org.telegram.tgnet.TLObject r21, java.util.List r22, final java.lang.Runnable r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fr0.a(org.telegram.tgnet.TLObject, java.util.List, java.lang.Runnable):boolean");
-    }
-
-    public final boolean c(int i, long j) {
-        LongSparseArray y = this.a.y(j, i);
-        if (y != null && y.size() > 0) {
-            int size = y.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                if (!((ar0) y.valueAt(i2)).e) {
-                    return true;
-                }
+            String contentType = httpURLConnection.getContentType();
+            this.a = contentType;
+            if (contentType.contains("; ")) {
+                String str = this.a;
+                this.a = str.substring(0, str.indexOf("; "));
             }
-        }
-        return false;
-    }
-
-    public final boolean e(long j, long j2) {
-        return this.e.getBoolean(j + "_" + j2, false);
-    }
-
-    public final void f(long j, int i, long j2) {
-        long j3 = i;
-        ar0 ar0Var = (ar0) this.a.K(j, j3, j2);
-        if (ar0Var == null) {
-            return;
-        }
-        getNotificationCenter().k(uv7.Q5, new br0(j, ar0Var.b, j3));
-    }
-
-    public final void g(int i, long j) {
-        LongSparseArray longSparseArray = this.d;
-        List<vl7> list = (List) longSparseArray.get(j);
-        if (list != null) {
-            longSparseArray.remove(j);
-            for (vl7 vl7Var : list) {
-                vl7Var.a(i);
-            }
+            httpURLConnection.getInputStream().close();
+            return null;
+        } catch (Exception e) {
+            pj4.g(e, true);
+            return null;
         }
     }
 
-    public final void h(int i, long j) {
-        long j2;
-        bw9 bw9Var;
-        long j3 = i;
-        bw9 bw9Var2 = this.a;
-        long j4 = j;
-        LongSparseArray y = bw9Var2.y(j4, j3);
-        if (y != null) {
-            int size = y.size();
-            int i2 = 0;
-            while (i2 < size) {
-                ar0 ar0Var = (ar0) y.valueAt(i2);
-                if (ar0Var.e) {
-                    long j5 = j3;
-                    getNotificationCenter().k(uv7.Q5, new br0(j4, ar0Var.b, j5));
-                    bw9Var = bw9Var2;
-                    bw9Var.K(j, j5, ar0Var.a);
-                    j2 = j5;
-                    i2--;
-                    size--;
-                } else {
-                    j2 = j3;
-                    bw9Var = bw9Var2;
-                }
-                i2++;
-                j4 = j;
-                bw9Var2 = bw9Var;
-                j3 = j2;
-            }
-        }
-    }
-
-    public final void i(long j, long j2, boolean z) {
-        SharedPreferences.Editor edit = this.e.edit();
-        edit.putBoolean(j + "_" + j2, z).apply();
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        lr0.h.put(this.c, new Pair(this.a, Long.valueOf(this.b)));
+        this.d.a(this.a, Long.valueOf(this.b));
     }
 }

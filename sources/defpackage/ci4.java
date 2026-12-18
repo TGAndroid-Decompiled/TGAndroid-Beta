@@ -1,56 +1,61 @@
 package defpackage;
+public final class ci4 extends x1 {
+    public final bi4 a;
+    public String b;
+    public final StringBuilder c;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public abstract class ci4 extends FrameLayout {
-    public float[] E;
-    public FrameLayout a;
-    public yva b;
-    public yva c;
-    public ImageView d;
-    public bi4 e;
-    public ac f;
-    public ac h;
-    public TextView n;
-    public e r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
-    public o8 y;
-
-    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
-        float f = 0.0f;
-        float f2 = 0.0f;
-        FrameLayout frameLayout3 = frameLayout;
-        while (frameLayout3 != frameLayout2) {
-            float y = frameLayout3.getY() + f;
-            f2 += frameLayout3.getX();
-            if (frameLayout3 instanceof ScrollView) {
-                y -= frameLayout3.getScrollY();
-            }
-            f = y;
-            if (!(frameLayout3.getParent() instanceof View)) {
-                break;
-            }
-            ?? r3 = (View) frameLayout3.getParent();
-            boolean z = r3 instanceof ViewGroup;
-            frameLayout3 = r3;
-            if (!z) {
-                return;
-            }
-        }
-        fArr[0] = f2 - frameLayout2.getPaddingLeft();
-        fArr[1] = f - frameLayout2.getPaddingTop();
+    public ci4(char c, int i, int i2) {
+        ?? bv6Var = new bv6();
+        this.a = bv6Var;
+        this.c = new StringBuilder();
+        bv6Var.g = c;
+        bv6Var.h = i;
+        bv6Var.i = i2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(127.0f), 1073741824));
+    public final void a(CharSequence charSequence) {
+        if (this.b == null) {
+            this.b = charSequence.toString();
+            return;
+        }
+        StringBuilder sb = this.c;
+        sb.append(charSequence);
+        sb.append('\n');
+    }
+
+    @Override
+    public final void d() {
+        String a = pa4.a(this.b.trim());
+        bi4 bi4Var = this.a;
+        bi4Var.j = a;
+        bi4Var.k = this.c.toString();
+    }
+
+    @Override
+    public final hm0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final fo2 h(bv3 bv3Var) {
+        int i = bv3Var.e;
+        int i2 = bv3Var.b;
+        String str = bv3Var.a;
+        int i3 = bv3Var.g;
+        bi4 bi4Var = this.a;
+        if (i3 < 4) {
+            char c = bi4Var.g;
+            int i4 = bi4Var.h;
+            int b = phf.b(c, str, i, str.length()) - i;
+            if (b >= i4 && phf.c(i + b, str.length(), str) == str.length()) {
+                return new fo2(-1, -1, true);
+            }
+        }
+        int length = str.length();
+        for (int i5 = bi4Var.i; i5 > 0 && i2 < length && str.charAt(i2) == ' '; i5--) {
+            i2++;
+        }
+        return fo2.a(i2);
     }
 }

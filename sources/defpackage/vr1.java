@@ -1,27 +1,21 @@
 package defpackage;
+public final class vr1 implements sm9 {
+    public final zw1 a;
 
-import org.telegram.tgnet.TLRPC;
-public final class vr1 implements tl7 {
-    public final boolean a;
-    public final wr1 b;
-
-    public vr1(wr1 wr1Var, boolean z) {
-        this.b = wr1Var;
-        this.a = z;
+    public vr1(zw1 zw1Var) {
+        this.a = zw1Var;
     }
 
     @Override
-    public final void n(boolean z) {
-        gw1 gw1Var = this.b.b;
-        if (z) {
-            TLRPC.User user = gw1Var.f;
-            boolean z2 = this.a;
-            if (user != null || z2) {
-                cm7 messagesStorage = gw1Var.getMessagesStorage();
-                messagesStorage.a.b(new dl7(messagesStorage, gw1Var.l6, new ur1((byte) 1, this, z2), (byte) 0));
-                return;
-            }
-        }
-        gw1Var.Ea(gw1Var.s4, z);
+    public final boolean mo9f(float r10, float r11, int r12, android.view.View r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vr1.mo9f(float, float, int, android.view.View):boolean");
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void j(float f) {
     }
 }

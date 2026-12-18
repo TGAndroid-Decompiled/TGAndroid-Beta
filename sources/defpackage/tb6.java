@@ -1,68 +1,81 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class tb6 implements Iterator {
-    public final CharSequence a;
-    public byte b;
-    public int c;
-    public int d;
-    public int e;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.LaunchActivity;
+public final class tb6 implements RequestDelegate {
+    public final byte a;
+    public final LaunchActivity b;
+    public final int c;
+    public final xb6 d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
+    public final Object i;
 
-    public tb6(CharSequence charSequence) {
-        this.a = charSequence;
+    public tb6(LaunchActivity launchActivity, xb6 xb6Var, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, String str3) {
+        this.a = (byte) 0;
+        this.b = launchActivity;
+        this.d = xb6Var;
+        this.c = i;
+        this.i = authorizationform;
+        this.e = getauthorizationform;
+        this.f = str;
+        this.g = str2;
+        this.h = str3;
     }
 
     @Override
-    public final boolean hasNext() {
-        int i;
-        byte b = this.b;
-        if (b != 0) {
-            if (b != 1) {
-                return false;
-            }
-            return true;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.i;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.G1;
+                cm.f3(new i02(this.b, this.d, tLObject, this.c, (TL_account.authorizationForm) obj5, (TL_account.getAuthorizationForm) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 2));
+                return;
+            case 1:
+                int[] iArr = (int[]) obj5;
+                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj4;
+                String str2 = (String) obj3;
+                String str3 = (String) obj2;
+                String str4 = (String) obj;
+                String str5 = LaunchActivity.G1;
+                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
+                LaunchActivity launchActivity = this.b;
+                xb6 xb6Var = this.d;
+                if (authorizationform != null) {
+                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                    int i = this.c;
+                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(getpassword, new tb6(launchActivity, xb6Var, i, authorizationform, getauthorizationform, str2, str3, str4));
+                    return;
+                }
+                cm.f3(new t46(launchActivity, xb6Var, tL_error, false, (byte) 4));
+                return;
+            default:
+                String str6 = LaunchActivity.G1;
+                cm.f3(new i02(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 3));
+                return;
         }
-        int i2 = 2;
-        if (this.e < 0) {
-            this.b = (byte) 2;
-            return false;
-        }
-        CharSequence charSequence = this.a;
-        int length = charSequence.length();
-        int length2 = charSequence.length();
-        for (int i3 = this.c; i3 < length2; i3++) {
-            char charAt = charSequence.charAt(i3);
-            if (charAt == '\n' || charAt == '\r') {
-                i2 = (charAt == '\r' && (i = i3 + 1) < charSequence.length() && charSequence.charAt(i) == '\n') ? 1 : 1;
-                length = i3;
-                this.b = (byte) 1;
-                this.e = i2;
-                this.d = length;
-                return true;
-            }
-        }
-        i2 = -1;
-        this.b = (byte) 1;
-        this.e = i2;
-        this.d = length;
-        return true;
     }
 
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b = (byte) 0;
-            int i = this.d;
-            int i2 = this.c;
-            this.c = this.e + i;
-            return this.a.subSequence(i2, i).toString();
-        }
-        j95.p();
-        return null;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public tb6(LaunchActivity launchActivity, int[] iArr, int i, xb6 xb6Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+        this.i = iArr;
+        this.c = i;
+        this.d = xb6Var;
+        this.e = obj;
+        this.f = obj2;
+        this.g = obj3;
+        this.h = obj4;
     }
 }

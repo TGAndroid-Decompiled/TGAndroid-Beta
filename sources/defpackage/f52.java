@@ -1,101 +1,82 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-public final class f52 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final db7 b;
-    public final boolean c;
-    public final ViewGroup d;
-    public final fg9 e;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class f52 extends il4 {
+    public final byte U;
+    public final r32 V;
 
-    public f52(fg9 fg9Var, ViewGroup viewGroup, db7 db7Var, boolean z, byte b) {
-        this.a = b;
-        this.e = fg9Var;
-        this.d = viewGroup;
-        this.b = db7Var;
-        this.c = z;
+    public f52(k72 k72Var, ev evVar) {
+        super(0, 0, evVar);
+        this.U = (byte) 2;
+        this.V = k72Var;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        fg9 fg9Var = this.e;
-        ViewGroup viewGroup = this.d;
-        db7 db7Var = this.b;
-        boolean z = this.c;
-        switch (b) {
-            case 0:
-                loa loaVar = (loa) viewGroup;
-                loaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                g52 g52Var = (g52) fg9Var;
-                rk4 rk4Var = g52Var.I;
-                h52 h52Var = g52Var.Y;
-                if (h52Var.d.h2.M()) {
-                    int f1 = db7Var.f1();
-                    rk4Var.a = db7.B0(db7Var.k);
-                    rk4Var.b = f1;
-                    loaVar.b(h52Var.i0.containsKey(rk4Var), z);
-                } else {
-                    loaVar.b(false, z);
-                }
-                return true;
-            case 1:
-                ki3 ki3Var = (ki3) viewGroup;
-                ki3Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                zk4 zk4Var = ((sk4) fg9Var).c;
-                if (zk4Var.p0.u()) {
-                    rk4 rk4Var2 = zk4Var.T;
-                    int f12 = db7Var.f1();
-                    rk4Var2.a = db7.B0(db7Var.k);
-                    rk4Var2.b = f12;
-                    ki3Var.c0(zk4Var.p0.b(zk4Var.T), z);
-                } else {
-                    ki3Var.c0(false, z);
-                }
-                return true;
-            case 2:
-                loa loaVar2 = (loa) viewGroup;
-                loaVar2.getViewTreeObserver().removeOnPreDrawListener(this);
-                zk4 zk4Var2 = ((uk4) fg9Var).w;
-                if (zk4Var2.p0.u()) {
-                    rk4 rk4Var3 = zk4Var2.T;
-                    int f13 = db7Var.f1();
-                    rk4Var3.a = db7.B0(db7Var.k);
-                    rk4Var3.b = f13;
-                    loaVar2.b(zk4Var2.p0.b(zk4Var2.T), z);
-                } else {
-                    loaVar2.b(false, z);
-                }
-                return true;
+    public final int[] t(View view, Rect rect) {
+        switch (this.U) {
             case 3:
-                hoa hoaVar = (hoa) viewGroup;
-                hoaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                zk4 zk4Var3 = ((uk4) fg9Var).w;
-                if (zk4Var3.p0.u()) {
-                    rk4 rk4Var4 = zk4Var3.T;
-                    int f14 = db7Var.f1();
-                    rk4Var4.a = db7.B0(db7Var.k);
-                    rk4Var4.b = f14;
-                    hoaVar.e(zk4Var3.p0.b(zk4Var3.T), z);
-                } else {
-                    hoaVar.e(false, z);
+                int B = this.n - B();
+                int top = (view.getTop() + rect.top) - view.getScrollY();
+                int min = Math.min(0, top);
+                int max = Math.max(0, (rect.height() + top) - B);
+                if (min == 0) {
+                    min = Math.min(top, max);
                 }
-                return true;
+                return new int[]{0, min};
             default:
-                ooa ooaVar = (ooa) viewGroup;
-                ooaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                zk4 zk4Var4 = ((wk4) fg9Var).w;
-                if (zk4Var4.p0.u()) {
-                    rk4 rk4Var5 = zk4Var4.T;
-                    int f15 = db7Var.f1();
-                    rk4Var5.a = db7.B0(db7Var.k);
-                    rk4Var5.b = f15;
-                    ooaVar.f(zk4Var4.p0.b(zk4Var4.T), z);
-                } else {
-                    ooaVar.f(false, z);
-                }
-                return true;
+                return super.t(view, rect);
         }
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, zn9 zn9Var, int i) {
+        switch (this.U) {
+            case 0:
+                e52 e52Var = new e52(this, recyclerView.getContext());
+                e52Var.a = i;
+                v0(e52Var);
+                return;
+            case 1:
+                y52 y52Var = new y52(this, recyclerView.getContext());
+                y52Var.a = i;
+                v0(y52Var);
+                return;
+            case 2:
+                f72 f72Var = new f72(this, recyclerView.getContext());
+                f72Var.a = i;
+                v0(f72Var);
+                return;
+            case 3:
+                o92 o92Var = new o92(this, recyclerView.getContext());
+                o92Var.a = i;
+                v0(o92Var);
+                return;
+            default:
+                z92 z92Var = new z92(this, recyclerView.getContext());
+                z92Var.a = i;
+                v0(z92Var);
+                return;
+        }
+    }
+
+    @Override
+    public final void y0(zn9 zn9Var, int[] iArr) {
+        switch (this.U) {
+            case 2:
+                super.y0(zn9Var, iArr);
+                iArr[1] = Math.max(iArr[1], ((k72) this.V).j0.getHeight());
+                return;
+            default:
+                super.y0(zn9Var, iArr);
+                return;
+        }
+    }
+
+    public f52(r32 r32Var, int i, bn9 bn9Var, byte b) {
+        super(i, 0, bn9Var);
+        this.U = b;
+        this.V = r32Var;
     }
 }

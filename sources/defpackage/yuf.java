@@ -1,17 +1,46 @@
 package defpackage;
+public final class yuf extends fxf {
+    public final transient int h;
+    public final transient int n;
+    public final fxf r;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class yuf {
-    public static final Charset a;
-    public static final byte[] b;
+    public yuf(fxf fxfVar, int i, int i2) {
+        super((byte) 2);
+        this.r = fxfVar;
+        this.h = i;
+        this.n = i2;
+    }
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
+    @Override
+    public final int g() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final Object get(int i) {
+        lsf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final fxf subList(int i, int i2) {
+        lsf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

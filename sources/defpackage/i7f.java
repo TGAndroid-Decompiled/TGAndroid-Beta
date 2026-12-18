@@ -1,11 +1,17 @@
 package defpackage;
+public final class i7f implements j58 {
+    public static final i7f a = new Object();
 
-import android.os.Build;
-public abstract class i7f {
-    public static boolean a() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return true;
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

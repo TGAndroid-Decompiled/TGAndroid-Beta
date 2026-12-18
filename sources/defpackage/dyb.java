@@ -1,59 +1,43 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class dyb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+import android.view.Surface;
+public final class dyb {
+    public final Surface a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
 
-    public dyb(float f, float f2, float f3, float f4) {
-        this.b = r0;
-        float M = bm.M(f);
-        float M2 = bm.M(f2);
-        float M3 = bm.M(f3);
-        float M4 = bm.M(f4);
-        float[] fArr = {M, M, M2, M2, M3, M3, M4, M4};
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = bm.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+    public dyb(Surface surface, int i, int i2, int i3, boolean z) {
+        boolean z2;
+        if (i3 != 0 && i3 != 90 && i3 != 180 && i3 != 270) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
-        canvas.drawPath(this.a, gyb.z);
+        nif.e("orientationDegrees must be 0, 90, 180, or 270", z2);
+        this.a = surface;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = z;
     }
 
-    @Override
-    public final int getOpacity() {
-        return 0;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof dyb) {
+                dyb dybVar = (dyb) obj;
+                if (this.b == dybVar.b && this.c == dybVar.c && this.d == dybVar.d && this.e == dybVar.e && this.a.equals(dybVar.a)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public dyb(float f, float f2) {
-        this.b = r0;
-        float M = bm.M(f);
-        float M2 = bm.M(f2);
-        float[] fArr = {M, M, M, M, M2, M2, M2, M2};
+    public final int hashCode() {
+        return (((((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + (this.e ? 1 : 0);
     }
 }

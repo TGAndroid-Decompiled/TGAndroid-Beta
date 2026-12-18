@@ -1,56 +1,41 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class pn3 extends AnimatorListenerAdapter {
+import android.view.View;
+public final class pn3 {
     public final byte a;
-    public final hh9 b;
-    public final ki3 c;
-    public final nk3 d;
+    public final qn3 b;
+    public final View c;
 
-    public pn3(nk3 nk3Var, hh9 hh9Var, ki3 ki3Var, byte b) {
+    public pn3(qn3 qn3Var, View view, byte b) {
         this.a = b;
-        this.d = nk3Var;
-        this.b = hh9Var;
-        this.c = ki3Var;
+        this.b = qn3Var;
+        this.c = view;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(boolean z) {
         byte b = this.a;
-        hh9 hh9Var = this.b;
-        nk3 nk3Var = this.d;
-        ki3 ki3Var = this.c;
+        View view = this.c;
+        qn3 qn3Var = this.b;
         switch (b) {
             case 0:
-                animator.removeAllListeners();
-                ki3Var.setClipProgress(0.0f);
-                ki3Var.setElevation(0.0f);
-                nk3Var.d(hh9Var);
-                nk3Var.x.remove(hh9Var);
-                nk3Var.A();
+                if (view instanceof yl3) {
+                    qn3Var.S0.I0.i((yl3) view, false);
+                    if (z) {
+                        cm.g3(new vc((byte) 28), 500L);
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                animator.removeAllListeners();
-                ki3Var.setClipProgress(0.0f);
-                ki3Var.setElevation(0.0f);
-                nk3Var.d(hh9Var);
-                nk3Var.x.remove(hh9Var);
-                nk3Var.A();
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        nk3 nk3Var = this.d;
-        switch (b) {
-            case 0:
-                nk3Var.y();
-                return;
-            default:
-                nk3Var.y();
+                if (view instanceof yl3) {
+                    qn3Var.S0.I0.i((yl3) view, false);
+                    if (z) {
+                        cm.g3(new vc((byte) 28), 500L);
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
     }

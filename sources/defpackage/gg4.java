@@ -1,23 +1,24 @@
 package defpackage;
 public final class gg4 implements Runnable {
-    public final jg4 a;
-    public final long b;
-    public final int c;
-    public final byte d;
-    public final String e;
-    public final boolean f;
+    public final byte a;
+    public final tg4 b;
 
-    public gg4(jg4 jg4Var, long j, int i, int i2, String str, int i3) {
-        this.a = jg4Var;
-        this.b = j;
-        this.c = i;
-        this.d = i2;
-        this.e = str;
-        this.f = i3;
+    public gg4(tg4 tg4Var, byte b) {
+        this.a = b;
+        this.b = tg4Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gg4.run():void");
+        byte b = this.a;
+        tg4 tg4Var = this.b;
+        switch (b) {
+            case 0:
+                tg4Var.C();
+                return;
+            default:
+                tg4Var.requestLayout();
+                return;
+        }
     }
 }

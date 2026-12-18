@@ -1,16 +1,52 @@
 package defpackage;
-public final class pmc {
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+public final class pmc extends View {
     public final byte a;
 
-    public pmc(byte b) {
+    public pmc(Context context, byte b) {
+        super(context);
         this.a = b;
     }
 
-    public final java.lang.String a(int r10, int r11, byte[] r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pmc.a(int, int, byte[]):java.lang.String");
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        switch (this.a) {
+            case 1:
+                if (on6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = cm.M(20.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (on6.a0) {
+                    i = cm.M(20.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, j6c.h0);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
-    public final int b(java.lang.String r25, byte[] r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pmc.b(java.lang.String, byte[], int, int):int");
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (cm.q.y * 0.4f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 }

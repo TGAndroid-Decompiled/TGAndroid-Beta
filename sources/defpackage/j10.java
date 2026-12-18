@@ -1,32 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-public final class j10 implements tpb {
-    public final byte a;
-    public final Context b;
+import android.content.ContentResolver;
+import android.database.ContentObserver;
+import android.net.Uri;
+import android.os.Handler;
+public final class j10 extends ContentObserver {
+    public final ContentResolver a;
+    public final Uri b;
+    public final k10 c;
 
-    public j10(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    public j10(k10 k10Var, Handler handler, ContentResolver contentResolver, Uri uri) {
+        super(handler);
+        this.c = k10Var;
+        this.a = contentResolver;
+        this.b = uri;
     }
 
     @Override
-    public final Object get() {
-        byte b = this.a;
-        Context context = this.b;
-        switch (b) {
-            case 0:
-                return q10.e(context);
-            case 1:
-                return new ff3(context, new zd3());
-            case 2:
-                return new kf3(context);
-            case 3:
-                return new ff3(context, new zd3());
-            case 4:
-                return new hg3(context, new ilf((byte) 13));
-            default:
-                return gd3.d(context);
-        }
+    public final void onChange(boolean z) {
+        this.c.o();
     }
 }

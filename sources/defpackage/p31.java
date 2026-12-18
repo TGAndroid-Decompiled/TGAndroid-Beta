@@ -1,68 +1,62 @@
 package defpackage;
 
-import org.telegram.messenger.support.SparseLongArray;
-import org.telegram.ui.ActionBar.e;
-public final class p31 extends l31 implements qv7 {
-    public final m31 d;
-    public SparseLongArray e;
-    public final e f;
-    public final int h;
-    public e41 n;
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Build;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+public final class p31 extends Dialog {
+    public final o31 a;
+    public final WindowManager.LayoutParams b;
 
-    public p31(int i, e eVar) {
-        super(eVar.getContext(), eVar.getResourceProvider());
-        this.f = eVar;
-        this.h = i;
-        this.b.setLayoutParams(l3f.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
-        this.a.setLayoutParams(l3f.h(56.0f, 48.0f, 8388659));
-        m31 m31Var = new m31(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
-        this.d = m31Var;
-        m31Var.setPadding(bm.M(4.0f), bm.M(24.0f), bm.M(4.0f), bm.M(0.0f));
-        this.d.setDelegate(new o31(this));
-        this.d.setTop(true);
-        this.d.setClipChildren(false);
-        this.d.setClipToPadding(false);
-        this.d.setVisibility(0);
-        this.d.setBubbleOffset(-bm.M(80.0f));
-        this.d.setHint(ki6.M0(2131745515, null));
-        addView(this.d, l3f.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
-        this.d.m(null, null, true);
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == uv7.n3) {
-            this.e = (SparseLongArray) objArr[0];
+    public p31(Context context, f00 f00Var) {
+        super(context);
+        cm.T(getWindow());
+        o31 o31Var = new o31(this, context);
+        this.a = o31Var;
+        setContentView(o31Var, new ViewGroup.LayoutParams(-1, -1));
+        xh0 xh0Var = new xh0(this, (byte) 18);
+        WeakHashMap weakHashMap = c2d.a;
+        u1d.i(o31Var, xh0Var);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            o31Var.setSystemUiVisibility(1792);
+        } else {
+            o31Var.setSystemUiVisibility(1280);
         }
-    }
-
-    @Override
-    public int getMeasuredBackgroundHeight() {
-        return bm.M(30.0f) + this.b.getMeasuredHeight();
-    }
-
-    public final void j() {
-        if (this.d.getReactionsWindow() != null) {
-            this.d.b();
-            if (this.d.getReactionsWindow().a != null) {
-                this.d.getReactionsWindow().a.animate().alpha(0.0f).setDuration(180L).start();
+        o31Var.setTag(2131296353, new iz(f00Var, (byte) 3));
+        try {
+            Window window = getWindow();
+            window.setWindowAnimations(2131755178);
+            window.setBackgroundDrawable(null);
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            this.b = attributes;
+            attributes.width = -1;
+            attributes.height = -1;
+            attributes.gravity = 51;
+            attributes.dimAmount = 0.0f;
+            attributes.format = -3;
+            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
+            if (i >= 28) {
+                attributes.layoutInDisplayCutoutMode = 1;
             }
+            window.setAttributes(attributes);
+            cm.l3(this, cm.B(j6c.v0(null, j6c.U6, false)) > 0.721f);
+        } catch (Exception unused) {
         }
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        uv7.f(ilc.t0).b(this, uv7.n3);
+    public static o31 a(Context context) {
+        return new p31(context, null).a;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        uv7.f(ilc.t0).n(this, uv7.n3);
-    }
-
-    public void setBulletin(e41 e41Var) {
-        this.n = e41Var;
+    public final void show() {
+        if (!cm.N1(getContext())) {
+            return;
+        }
+        super.show();
     }
 }

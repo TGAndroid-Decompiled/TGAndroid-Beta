@@ -1,65 +1,47 @@
 package defpackage;
-public final class p63 {
-    public boolean a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
 
-    public final p63 clone() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.g = this.g;
-        obj.h = this.h;
-        obj.i = this.i;
-        obj.j = this.j;
-        obj.k = this.k;
-        obj.l = this.l;
-        obj.m = this.m;
-        return obj;
+import org.json.JSONException;
+public final class p63 implements Runnable {
+    public final byte a;
+    public final t63 b;
+    public final JSONException c;
+
+    public p63(t63 t63Var, JSONException jSONException, byte b) {
+        this.a = b;
+        this.b = t63Var;
+        this.c = jSONException;
     }
 
-    public final void b(boolean z, float f, float f2, float f3, int i, float f4, float f5, float f6, float f7, float f8, float f9, float f10, boolean z2) {
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.f = f4;
-        this.g = f3;
-        this.i = i;
-        while (true) {
-            int i2 = this.i;
-            if (i2 >= 0) {
-                break;
-            }
-            this.i = i2 + 360;
-        }
-        while (true) {
-            int i3 = this.i;
-            if (i3 >= 360) {
-                this.i = i3 - 360;
-            } else {
-                this.j = f7;
-                this.k = f8;
-                this.d = f9;
-                this.e = f10;
-                this.l = f5;
-                this.m = f6;
-                this.h = z2;
-                return;
-            }
+    @Override
+    public final void run() {
+        p53 p53Var;
+        byte b = this.a;
+        JSONException jSONException = this.c;
+        t63 t63Var = this.b;
+        switch (b) {
+            case 0:
+                e63 e63Var = t63Var.f;
+                if (e63Var != null) {
+                    e63Var.b(new p53(new h1((byte) 4), jSONException.getMessage()));
+                    return;
+                } else {
+                    j36.e("callback");
+                    throw null;
+                }
+            default:
+                e63 e63Var2 = t63Var.f;
+                if (e63Var2 != null) {
+                    String message = jSONException.getMessage();
+                    if (message != null && message.length() > 0) {
+                        p53Var = new p53(new h1((byte) 4), message);
+                    } else {
+                        p53Var = new p53(new h1((byte) 4), "Unknown error");
+                    }
+                    e63Var2.b(p53Var);
+                    return;
+                }
+                j36.e("callback");
+                throw null;
         }
     }
 }

@@ -1,40 +1,27 @@
 package defpackage;
+public final class ahb implements Runnable {
+    public final long a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-import android.animation.ValueAnimator;
-public final class ahb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final hhb b;
-    public final float c;
-    public final float d;
-
-    public ahb(hhb hhbVar, float f, float f2, byte b) {
-        this.a = b;
-        this.b = hhbVar;
-        this.c = f;
-        this.d = f2;
+    public ahb(int i, int i2, long j, boolean z) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        hhb hhbVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hhbVar.setScrollY((int) bm.U1(f2, 0.0f, floatValue));
-                ghb ghbVar = hhbVar.b0;
-                ghbVar.x = bm.U1(f, 0.0f, floatValue);
-                ghbVar.invalidate();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hhbVar.setScrollY((int) bm.U1(f2, Math.min((hhbVar.getMeasuredHeight() - hhbVar.u0) - bm.M(64.0f), hhbVar.r0.getBottom() - hhbVar.getMeasuredHeight()), floatValue2));
-                ghb ghbVar2 = hhbVar.b0;
-                ghbVar2.x = bm.U1(f, 1.0f, floatValue2);
-                ghbVar2.invalidate();
-                return;
+    public final void run() {
+        long j = this.a;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i != 0) {
+            hv0.g(i2).p(i3, j);
+        } else {
+            afb.v(i2, this.d).W(i3);
         }
     }
 }

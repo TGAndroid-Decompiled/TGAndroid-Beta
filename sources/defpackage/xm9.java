@@ -1,5 +1,6 @@
 package defpackage;
-
-import android.content.res.Resources;
-public abstract class xm9 extends Resources {
+public final class xm9 {
+    public float a;
+    public float b;
+    public float c;
 }

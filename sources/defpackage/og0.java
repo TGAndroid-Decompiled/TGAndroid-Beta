@@ -1,50 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-public final class og0 extends yva {
-    public final byte O0;
-
-    public og0(Context context, byte b) {
-        super(context);
-        this.O0 = b;
-    }
-
-    @Override
-    public final boolean k(CharSequence charSequence) {
-        switch (this.O0) {
-            case 0:
-                return l(ry3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 4:
-                return l(ry3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 5:
-                return l(ry3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            default:
-                return super.k(charSequence);
-        }
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class og0 extends c4 {
+    public static final Parcelable.Creator<og0> CREATOR = new s7f((byte) 2);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
 
     @Override
-    public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.O0) {
-            case 1:
-                return super.l(ry3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 2:
-                return super.l(ry3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            default:
-                return super.l(charSequence, z);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.O0) {
-            case 3:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight() / 2.0f);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 2, this.a);
+        hkf.l(parcel, 3, this.b);
+        hkf.l(parcel, 4, this.c);
+        hkf.l(parcel, 5, this.d);
+        hkf.l(parcel, 6, this.e);
+        hkf.l(parcel, 7, this.f);
+        hkf.l(parcel, 8, this.h);
+        hkf.s(parcel, r);
     }
 }

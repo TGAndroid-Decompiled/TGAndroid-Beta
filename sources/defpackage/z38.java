@@ -1,14 +1,15 @@
 package defpackage;
-public final class z38 {
-    public final byte a;
-    public final byte b;
-    public final byte c;
-    public final byte d;
 
-    public z38(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+public final class z38 extends pg3 {
+    public final NotificationsCustomSettingsActivity F;
+
+    public z38(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
+        this.F = notificationsCustomSettingsActivity;
+    }
+
+    @Override
+    public final void P(co9 co9Var) {
+        this.F.a.invalidate();
     }
 }

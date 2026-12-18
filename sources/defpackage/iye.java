@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class iye {
-    public static final java.lang.Object a(defpackage.kq4 r5, defpackage.rz2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iye.a(kq4, rz2):java.lang.Object");
+public final class iye implements j58 {
+    public static final iye a = new Object();
+
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
     }
 
-    public static final java.lang.Object b(defpackage.kq4 r4, defpackage.rz2 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iye.b(kq4, rz2):java.lang.Object");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

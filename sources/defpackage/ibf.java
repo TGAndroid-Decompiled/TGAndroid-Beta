@@ -1,17 +1,14 @@
 package defpackage;
-public final class ibf implements iz7 {
-    public static final ibf a = new Object();
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+import java.io.Closeable;
+import java.io.IOException;
+public abstract class ibf {
+    public static void a(Closeable closeable) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

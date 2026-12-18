@@ -1,29 +1,34 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class sk3 extends n79 {
-    public final byte f0 = 1;
-    public final Object g0;
+import android.view.animation.Interpolator;
+public final class sk3 implements Interpolator {
+    public final byte a;
 
-    public sk3(dac dacVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
-        super(spannableStringBuilder, spannableStringBuilder2);
-        this.g0 = dacVar;
+    public sk3(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final float d() {
-        byte b = this.f0;
-        Object obj = this.g0;
-        switch (b) {
+    public final float getInterpolation(float f) {
+        switch (this.a) {
             case 0:
-                return ((nm3) obj).a.getViewOffset();
+                if (f < 0.33f) {
+                    return (f / 0.33f) * 0.1f;
+                }
+                float f2 = f - 0.33f;
+                if (f2 < 0.33f) {
+                    return cyb.x(f2, 0.34f, 0.15f, 0.1f);
+                }
+                return (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
+            case 1:
+                return f * f * f * f * f;
+            case 2:
+            case 3:
             default:
-                return ((dac) obj).O.n3;
+                float f3 = f - 1.0f;
+                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
+            case 4:
+                return (float) Math.pow(f, 2.0d);
         }
-    }
-
-    public sk3(String str, String str2, nm3 nm3Var) {
-        super(str, str2);
-        this.g0 = nm3Var;
     }
 }

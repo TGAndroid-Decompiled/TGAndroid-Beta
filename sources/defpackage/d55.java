@@ -1,44 +1,42 @@
 package defpackage;
-public final class d55 {
-    public byte a;
-    public final int[] b = new int[8];
-    public float c;
-    public float d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
+public final class d55 implements Runnable {
+    public final byte a;
+    public final m55 b;
 
-    public static long b(int i, long j) {
-        return (j ^ i) * 1099511628211L;
+    public d55(m55 m55Var, byte b) {
+        this.a = b;
+        this.b = m55Var;
     }
 
-    public final long a() {
-        int i;
-        long b = b(this.a, -3750763034362895579L);
-        for (int i2 : this.b) {
-            b = b(i2, b);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        m55 m55Var = this.b;
+        switch (b) {
+            case 0:
+                m55Var.n.setVisibility(8);
+                return;
+            case 1:
+                if (!m55Var.B) {
+                    m55Var.o.setVisibility(8);
+                    return;
+                }
+                return;
+            case 2:
+                m55Var.b.presentFragment(new fhb());
+                return;
+            case 3:
+                m55Var.b.presentFragment(new c0c());
+                return;
+            case 4:
+                if (!m55Var.A) {
+                    m55Var.i.setVisibility(8);
+                }
+                m55Var.f.a.J0();
+                return;
+            default:
+                m55Var.f();
+                return;
         }
-        long b2 = b(Float.floatToIntBits(this.d), b(Float.floatToIntBits(this.c), b));
-        int i3 = -1;
-        if (this.j) {
-            i = -1;
-        } else {
-            i = this.h;
-        }
-        long b3 = b(i, b2);
-        if (!this.k) {
-            i3 = this.i;
-        }
-        return b(this.q, b(this.p, b(this.o, b(this.n, b(this.m, b(this.l, b(i3, b3)))))));
     }
 }

@@ -1,33 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class vx0 extends AnimatorListenerAdapter {
-    public final int a;
-    public final int b;
-    public final ax0 c;
-    public final fy0 d;
+import org.telegram.tgnet.TLRPC;
+public final class vx0 implements yvc {
+    public final byte a;
+    public final ty0 b;
 
-    public vx0(fy0 fy0Var, int i, int i2, ax0 ax0Var) {
-        this.d = fy0Var;
-        this.a = i;
-        this.b = i2;
-        this.c = ax0Var;
+    public vx0(ty0 ty0Var, byte b) {
+        this.a = b;
+        this.b = ty0Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int f = hp2.f(1.0f, this.a, this.b);
-        fy0 fy0Var = this.d;
-        fy0Var.S = f;
-        fy0Var.h();
-        ey0 ey0Var = fy0Var.f;
-        ey0Var.invalidate();
-        cy0 cy0Var = fy0Var.Y;
-        cy0Var.setBackgroundColor(fy0Var.S);
-        ax0 ax0Var = this.c;
-        ax0Var.b(cy0Var, 1.0f);
-        fy0Var.a = ax0Var.a(gyb.rj);
-        ey0Var.invalidate();
+    public final void a(Object obj) {
+        byte b = this.a;
+        ty0 ty0Var = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                ly0 ly0Var = ty0Var.H;
+                if (ly0Var != null) {
+                    if (bool.booleanValue()) {
+                        ly0Var.T = System.currentTimeMillis();
+                        ly0Var.v("main_button_pressed", null);
+                        return;
+                    }
+                    ly0Var.T = System.currentTimeMillis();
+                    ly0Var.v("secondary_button_pressed", null);
+                    return;
+                }
+                return;
+            default:
+                cm.f3(new n40(ty0Var, (TLRPC.UserFull) obj, (byte) 22));
+                return;
+        }
     }
 }

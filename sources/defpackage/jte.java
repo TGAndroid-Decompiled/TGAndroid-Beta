@@ -1,18 +1,79 @@
 package defpackage;
-public final class jte implements iz7 {
-    public static final jte a = new Object();
-    public static final se4 b = new se4("imageFormat", o40.o(n4c.p(byd.class, new wvd(1))));
-    public static final se4 c = new se4("originalImageSize", o40.o(n4c.p(byd.class, new wvd(2))));
-    public static final se4 d = new se4("compressedImageSize", o40.o(n4c.p(byd.class, new wvd(3))));
-    public static final se4 e = new se4("isOdmlImage", o40.o(n4c.p(byd.class, new wvd(4))));
+
+import java.util.ListIterator;
+public final class jte extends xsc implements ListIterator {
+    public final int b;
+    public int c;
+    public final vte d;
+
+    public jte(vte vteVar, int i) {
+        super((byte) 12);
+        int size = vteVar.size();
+        ksf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = vteVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        kjf kjfVar = (kjf) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, kjfVar.a);
-        jz7Var.a(c, kjfVar.b);
-        jz7Var.a(d, null);
-        jz7Var.a(e, null);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        wd5.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        wd5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

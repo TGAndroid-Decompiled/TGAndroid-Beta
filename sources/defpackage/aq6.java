@@ -1,14 +1,61 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public interface aq6 {
-    p55 B();
+import android.content.LocusId;
+import android.os.Build;
+import android.text.TextUtils;
+public final class aq6 {
+    public final String a;
+    public final LocusId b;
 
-    void H();
+    public aq6(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            this.a = str;
+            if (Build.VERSION.SDK_INT >= 29) {
+                this.b = ud.c(str);
+                return;
+            } else {
+                this.b = null;
+                return;
+            }
+        }
+        nn6.k("id cannot be empty");
+        throw null;
+    }
 
-    boolean X(MotionEvent motionEvent, boolean z);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || aq6.class != obj.getClass()) {
+            return false;
+        }
+        String str = ((aq6) obj).a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str == null) {
+                return true;
+            }
+            return false;
+        }
+        return str2.equals(str);
+    }
 
-    p55 j();
+    public final int hashCode() {
+        int hashCode;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        return 31 + hashCode;
+    }
 
-    void w();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LocusIdCompat[");
+        int length = this.a.length();
+        sb.append(length + "_chars");
+        sb.append("]");
+        return sb.toString();
+    }
 }

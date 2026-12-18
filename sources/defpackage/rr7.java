@@ -1,14 +1,35 @@
 package defpackage;
 
-import android.view.View;
-public interface rr7 {
-    void k(int i, View view);
+import j$.util.Objects;
+public final class rr7 {
+    public long a;
+    public long b;
 
-    void m(View view, int i, int i2, int i3, int i4, int i5);
+    public static rr7 a(long j, long j2) {
+        ?? obj = new Object();
+        obj.a = j;
+        obj.b = j2;
+        return obj;
+    }
 
-    boolean n(View view, View view2, int i, int i2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && rr7.class == obj.getClass()) {
+            rr7 rr7Var = (rr7) obj;
+            if (this.a == rr7Var.a && this.b == rr7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    void q(View view, View view2, int i, int i2);
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+    }
 
-    void r(View view, int i, int i2, int[] iArr, int i3);
+    public final String toString() {
+        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
+    }
 }

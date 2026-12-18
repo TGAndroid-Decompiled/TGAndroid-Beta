@@ -1,98 +1,24 @@
 package defpackage;
-
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qnd extends yed implements bod {
-    public final Bundle Z(String str, String str2, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(9);
-        X.writeString(str);
-        X.writeString(str2);
-        int i = zod.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 12);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) zod.a(Y);
-        Y.recycle();
-        return bundle2;
+public class qnd extends pnd {
+    public qnd() {
     }
 
-    public final Bundle a0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        Parcel Y = Y(X, 3);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) zod.a(Y);
-        Y.recycle();
-        return bundle;
+    @Override
+    public void c(int i, u16 u16Var) {
+        this.c.setInsets(aod.a(i), u16Var.d());
     }
 
-    public final Bundle b0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        int i2 = zod.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 8);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) zod.a(Y);
-        Y.recycle();
-        return bundle2;
+    @Override
+    public void d(int i, u16 u16Var) {
+        this.c.setInsetsIgnoringVisibility(aod.a(i), u16Var.d());
     }
 
-    public final Bundle c0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        Parcel Y = Y(X, 4);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) zod.a(Y);
-        Y.recycle();
-        return bundle;
+    @Override
+    public void j(int i, boolean z) {
+        this.c.setVisible(aod.a(i), z);
     }
 
-    public final Bundle d0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        int i2 = zod.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 11);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) zod.a(Y);
-        Y.recycle();
-        return bundle2;
-    }
-
-    public final Bundle e0(int i, String str, String str2, Bundle bundle, Bundle bundle2) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        int i2 = zod.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        X.writeInt(1);
-        bundle2.writeToParcel(X, 0);
-        Parcel Y = Y(X, 901);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle3 = (Bundle) zod.a(Y);
-        Y.recycle();
-        return bundle3;
+    public qnd(cod codVar) {
+        super(codVar);
     }
 }

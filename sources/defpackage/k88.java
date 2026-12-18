@@ -1,101 +1,139 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class k88 implements View.OnClickListener {
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class k88 {
     public final byte a;
-    public final u98 b;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    public k88(u98 u98Var, byte b) {
-        this.a = b;
-        this.b = u98Var;
+    public k88(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    @Override
-    public final void onClick(View view) {
+    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
+            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
+        }
+        return null;
+    }
+
+    public static defpackage.k88 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k88.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):k88");
+    }
+
+    public static k88 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4;
+        long j5 = wallettransaction.amount;
+        if (j5 != 0) {
+            j4 = Math.abs(j5);
+        } else {
+            j4 = j;
+        }
+        return new k88(i, 2131232881, true, 0, j4, j2, 0L, j3, 0, str, 2131742535);
+    }
+
+    public static SpannableStringBuilder f(int i, long j) {
+        return fhb.j1(true, on6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
         byte b = this.a;
-        u98 u98Var = this.b;
+        long j = this.e;
+        long j2 = this.f;
         switch (b) {
             case 0:
-                u98Var.T0 = (byte) 2;
-                u98Var.H1();
-                return;
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742576, j2);
             case 1:
-                u98Var.X0();
-                return;
+                if (j != 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742565, j2);
             case 2:
-                u98Var.T0 = (byte) 3;
-                u98Var.H1();
-                return;
+                return f(2131742575, Math.abs(j));
             case 3:
-                u98Var.T0 = (byte) 1;
-                u98Var.H1();
-                return;
+                if (j2 != 0) {
+                    return f(2131742569, j2);
+                }
+                return on6.M0(2131742570, null);
             case 4:
-                u98Var.T0 = (byte) 4;
-                u98Var.H1();
-                return;
+                return on6.M0(2131742568, null);
             case 5:
-                if (u98Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
-                    u98Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 22);
-                    return;
-                }
-                zb1 zb1Var = new zb1(0);
-                zb1Var.O = new yl4(u98Var, (byte) 23);
-                u98Var.presentFragment(zb1Var);
-                return;
+                return on6.M0(2131742571, null);
             case 6:
-                u98Var.f = true;
-                u98Var.M.callOnClick();
-                u98Var.f = false;
-                return;
+                return on6.M0(2131742574, null);
             case 7:
-                u98Var.T0 = (byte) 0;
-                u98Var.H1();
-                return;
+                return on6.M0(2131742573, null);
             case 8:
-                u98Var.T0 = (byte) 4;
-                u98Var.H1();
-                return;
+                return on6.M0(2131742572, null);
             case 9:
-                u98Var.X0();
-                return;
-            case 10:
-                u98Var.u1();
-                return;
-            case 11:
-                u98Var.t1();
-                return;
-            case 12:
-                u98Var.G1();
-                return;
-            case 13:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(u98Var.getParentActivity());
-                String M0 = ki6.M0(2131743788, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = ki6.M0(2131743789, null);
-                alertDialog$Builder.j(ki6.M0(2131751557, null), new m88(u98Var, (byte) 5));
-                alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-                u98Var.showDialog(deVar);
-                TextView textView = (TextView) deVar.d(-1);
-                if (textView != null) {
-                    izb.X(textView, gyb.k7, null);
-                    return;
-                }
-                return;
-            case 14:
-                u98Var.G1();
-                return;
-            case 15:
-                u98Var.w1();
-                return;
+                return f(2131742567, j2);
             default:
-                u98Var.f = true;
-                u98Var.M.callOnClick();
-                u98Var.f = false;
-                return;
+                return "";
+        }
+    }
+
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return on6.M0(2131742562, null);
+            case 1:
+                return on6.M0(2131742559, null);
+            case 2:
+                return on6.M0(2131742564, null);
+            case 3:
+                return on6.M0(2131742561, null);
+            case 4:
+                return on6.M0(2131742560, null);
+            case 5:
+                return on6.M0(2131742571, null);
+            case 6:
+                return on6.M0(2131742574, null);
+            case 7:
+                return on6.M0(2131742573, null);
+            case 8:
+                return on6.M0(2131742572, null);
+            case 9:
+                return on6.M0(2131742563, null);
+            default:
+                return "";
         }
     }
 }

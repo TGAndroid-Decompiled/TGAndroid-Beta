@@ -1,91 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class gu0 extends EditTextBoldCursor {
-    public final byte N1;
+import android.os.Bundle;
+public final class gu0 extends bp3 {
+    public final o M4;
+    public final iu0 N4;
 
-    public gu0(c5a c5aVar, Context context) {
-        super(context);
-        this.N1 = (byte) 5;
+    public gu0(iu0 iu0Var, Bundle bundle, o oVar) {
+        super(bundle);
+        this.N4 = iu0Var;
+        this.M4 = oVar;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 4:
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
+    public final boolean l3() {
+        return true;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        switch (this.N1) {
-            case 0:
-                super.onDetachedFromWindow();
-                bm.w1(this);
-                return;
-            case 1:
-                super.onDetachedFromWindow();
-                bm.w1(this);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        iu0 iu0Var = this.N4;
+        if (!iu0Var.W1) {
+            iu0Var.W1 = true;
+            this.M4.a("USER_DECLINED", null);
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.N1) {
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(64.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 2:
-                if (!isEnabled()) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            case 3:
-            case 4:
-            default:
-                return super.onTouchEvent(motionEvent);
-            case 5:
-                if (!isEnabled()) {
-                    return false;
-                }
-                motionEvent.getAction();
-                return super.onTouchEvent(motionEvent);
-            case 6:
-                if (motionEvent.getAction() == 0 && !bm.H3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                return super.onTouchEvent(motionEvent);
-            case 7:
-                if (motionEvent.getAction() == 0 && !bm.H3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    public gu0(Context context, byte b) {
-        super(context);
-        this.N1 = b;
     }
 }

@@ -1,28 +1,20 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-public final class cdf implements Callable {
-    public final byte a;
-    public final ysa b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class cdf extends c4 {
+    public static final Parcelable.Creator<cdf> CREATOR = new s7f((byte) 19);
+    public final boolean a;
 
-    public cdf(ysa ysaVar, byte b) {
-        this.a = b;
-        this.b = ysaVar;
+    public cdf(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return this.b.a();
-            case 1:
-                return this.b.a();
-            case 2:
-                return this.b.a();
-            case 3:
-                return this.b.a();
-            default:
-                return this.b.a();
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        hkf.s(parcel, r);
     }
 }

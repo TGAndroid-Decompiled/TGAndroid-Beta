@@ -1,8 +1,14 @@
 package defpackage;
-public abstract class whd extends rid {
-    public abstract yb4[] f(ohd ohdVar);
 
-    public abstract boolean g(ohd ohdVar);
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class whd extends FrameLayout implements c6c {
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.U6));
+    }
 
-    public abstract int h(ohd ohdVar);
+    @Override
+    public final void updateColors() {
+    }
 }

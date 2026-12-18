@@ -1,24 +1,24 @@
 package defpackage;
+public final class gnc implements za6, ya6 {
+    public final boc a;
+    public final ug7 b;
+    public final w31 c;
+    public final ps2 d;
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
-public final class gnc {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static gnc c;
-    public final yle a;
-
-    public gnc(yle yleVar) {
-        this.a = yleVar;
+    public gnc(boc bocVar, ug7 ug7Var, w31 w31Var, ps2 ps2Var) {
+        this.a = bocVar;
+        this.b = ug7Var;
+        this.c = w31Var;
+        this.d = ps2Var;
     }
 
-    public final boolean a(rb0 rb0Var) {
-        if (!TextUtils.isEmpty(rb0Var.c)) {
-            this.a.getClass();
-            if (rb0Var.f + rb0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
-                return true;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void a(String str) {
+        cm.f3(new keb(this.a, this.b, str, this.c, this.d, (byte) 9));
+    }
+
+    @Override
+    public final void j(Exception exc) {
+        cm.f3(new r9b(this.a, this.b, this.c, this.d, (byte) 18));
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class zlf extends ouf {
+public abstract class zlf {
 }

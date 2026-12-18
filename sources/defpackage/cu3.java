@@ -1,45 +1,32 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-public abstract class cu3 {
-    public static final int[] a = {16842912};
-    public static final int[] b = new int[0];
+import java.util.concurrent.Executor;
+public final class cu3 implements Executor {
+    public static final cu3 b = new cu3((byte) 0);
+    public static final cu3 c = new cu3((byte) 1);
+    public static final cu3 d = new cu3((byte) 2);
+    public static final cu3 e = new cu3((byte) 3);
+    public final byte a;
 
-    public static void a(Drawable drawable) {
-        String name = drawable.getClass().getName();
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29 && i < 31 && "android.graphics.drawable.ColorStateListDrawable".equals(name)) {
-            int[] state = drawable.getState();
-            if (state != null && state.length != 0) {
-                drawable.setState(b);
-            } else {
-                drawable.setState(a);
-            }
-            drawable.setState(state);
-        }
+    public cu3(byte b2) {
+        this.a = b2;
     }
 
-    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
-        if (i != 3) {
-            if (i != 5) {
-                if (i != 9) {
-                    switch (i) {
-                        case 14:
-                            return PorterDuff.Mode.MULTIPLY;
-                        case 15:
-                            return PorterDuff.Mode.SCREEN;
-                        case 16:
-                            return PorterDuff.Mode.ADD;
-                        default:
-                            return mode;
-                    }
-                }
-                return PorterDuff.Mode.SRC_ATOP;
-            }
-            return PorterDuff.Mode.SRC_IN;
+    @Override
+    public final void execute(Runnable runnable) {
+        switch (this.a) {
+            case 0:
+                runnable.run();
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            default:
+                runnable.run();
+                return;
         }
-        return PorterDuff.Mode.SRC_OVER;
     }
 }

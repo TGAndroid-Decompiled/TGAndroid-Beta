@@ -1,173 +1,326 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-public final class ib6 extends xg0 {
-    @Override
-    public final hb6 h(zl1 zl1Var) {
-        return new hb6(zl1Var, true, null);
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadioButton;
+import org.telegram.ui.LanguageSelectActivity;
+public final class ib6 extends an9 {
+    public final byte c;
+    public final Context d;
+    public final boolean e;
+    public final e f;
+
+    public ib6(e eVar, Context context, boolean z, byte b) {
+        this.c = b;
+        this.f = eVar;
+        this.d = context;
+        this.e = z;
     }
 
     @Override
-    public final void k(android.graphics.Canvas r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ib6.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        float f;
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        int i2;
-        float f2;
-        ArrayList arrayList2;
-        int i3;
-        float f3;
-        float f4;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        am1 am1Var = this.i0;
-        if (am1Var != null) {
-            float[] fArr = am1Var.b;
-            if (fArr.length < 2) {
-                f = 1.0f;
-            } else {
-                f = fArr[1] * this.D0;
-            }
-            int i4 = 0;
-            while (i4 < size) {
-                hb6 hb6Var = (hb6) arrayList3.get(i4);
-                boolean z2 = hb6Var.n;
-                Paint paint = hb6Var.b;
-                float[] fArr2 = hb6Var.l;
-                float f5 = 0.0f;
-                if (!z2 && hb6Var.o == 0.0f) {
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
-                } else {
-                    hb6Var.e.reset();
-                    int length = this.i0.b.length;
-                    long[] jArr = hb6Var.a.a;
-                    hb6Var.f.reset();
-                    int i5 = 0;
-                    int i6 = 0;
-                    while (true) {
-                        z = xg0.B1;
-                        if (i5 >= length) {
-                            break;
-                        }
-                        int i7 = i4;
-                        long j = jArr[i5];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i3 = size;
-                            f2 = f5;
-                        } else {
-                            f2 = f5;
-                            am1 am1Var2 = this.i0;
-                            arrayList2 = arrayList3;
-                            float f6 = am1Var2.b[i5] * this.D0;
-                            if (xg0.C1) {
-                                f4 = this.k0;
-                                f3 = this.l0;
-                                i3 = size;
-                            } else {
-                                i3 = size;
-                                float f7 = (float) am1Var2.e;
-                                f3 = (float) am1Var2.f;
-                                f4 = f7;
-                            }
-                            float f8 = (1.0f - ((((float) j) - f3) / (f4 - f3))) * this.C0;
-                            if (z) {
-                                if (i6 == 0) {
-                                    float f9 = f / 2.0f;
-                                    fArr2[i6] = f6 - f9;
-                                    fArr2[i6 + 1] = f8;
-                                    float f10 = f6 + f9;
-                                    fArr2[i6 + 2] = f10;
-                                    fArr2[i6 + 3] = f8;
-                                    int i8 = i6 + 5;
-                                    fArr2[i6 + 4] = f10;
-                                    i6 += 6;
-                                    fArr2[i8] = f8;
-                                } else if (i5 == length - 1) {
-                                    float f11 = f / 2.0f;
-                                    float f12 = f6 - f11;
-                                    fArr2[i6] = f12;
-                                    fArr2[i6 + 1] = f8;
-                                    fArr2[i6 + 2] = f12;
-                                    fArr2[i6 + 3] = f8;
-                                    float f13 = f6 + f11;
-                                    fArr2[i6 + 4] = f13;
-                                    fArr2[i6 + 5] = f8;
-                                    fArr2[i6 + 6] = f13;
-                                    fArr2[i6 + 7] = f8;
-                                    int i9 = i6 + 9;
-                                    fArr2[i6 + 8] = f13;
-                                    i6 += 10;
-                                    fArr2[i9] = f2;
-                                } else {
-                                    float f14 = f / 2.0f;
-                                    float f15 = f6 - f14;
-                                    fArr2[i6] = f15;
-                                    fArr2[i6 + 1] = f8;
-                                    fArr2[i6 + 2] = f15;
-                                    fArr2[i6 + 3] = f8;
-                                    float f16 = f6 + f14;
-                                    fArr2[i6 + 4] = f16;
-                                    fArr2[i6 + 5] = f8;
-                                    int i10 = i6 + 7;
-                                    fArr2[i6 + 6] = f16;
-                                    i6 += 8;
-                                    fArr2[i10] = f8;
-                                }
-                            } else {
-                                Path path = hb6Var.e;
-                                float f17 = f6 - (f / 2.0f);
-                                if (i5 == 0) {
-                                    path.moveTo(f17, f8);
-                                } else {
-                                    path.lineTo(f17, f8);
-                                }
-                                hb6Var.e.lineTo((f / 2.0f) + f6, f8);
-                            }
-                        }
-                        i5++;
-                        i4 = i7;
-                        f5 = f2;
-                        arrayList3 = arrayList2;
-                        size = i3;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
-                    float f18 = f5;
-                    hb6Var.j = i6;
-                    if (hb6Var.n || hb6Var.o != f18) {
-                        paint.setAlpha((int) (hb6Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr2, 0, hb6Var.j, paint);
-                        } else {
-                            canvas.drawPath(hb6Var.e, paint);
-                        }
-                    }
+    public final boolean D(co9 co9Var) {
+        switch (this.c) {
+            case 0:
+                int i = co9Var.f;
+                if (i != 0 && i != 4 && i != 5 && i != 2) {
+                    return false;
                 }
-                i4 = i2 + 1;
-                arrayList3 = arrayList;
-                size = i;
-            }
+                return true;
+            default:
+                if (co9Var.f != 0) {
+                    return false;
+                }
+                return true;
         }
     }
 
     @Override
-    public final void t() {
-        this.Q0 = true;
-        super.t();
+    public final int b() {
+        int i;
+        int i2;
+        byte b = this.c;
+        int i3 = 1;
+        e eVar = this.f;
+        boolean z = this.e;
+        switch (b) {
+            case 0:
+                LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) eVar;
+                if (z) {
+                    ArrayList arrayList = languageSelectActivity.e;
+                    if (arrayList == null) {
+                        return 0;
+                    }
+                    return arrayList.size();
+                }
+                if (!languageSelectActivity.getMessagesController().N2() && !languageSelectActivity.getMessagesController().M2()) {
+                    i2 = 1;
+                } else {
+                    if (languageSelectActivity.getMessagesController().N2()) {
+                        i = 3;
+                    } else {
+                        i = 2;
+                    }
+                    if (languageSelectActivity.getMessagesController().M2() && !languageSelectActivity.getMessagesController().N3()) {
+                        i++;
+                    }
+                    if (languageSelectActivity.m0() || languageSelectActivity.n0()) {
+                        i++;
+                    }
+                    i2 = i + 1;
+                }
+                int size = languageSelectActivity.f.size() + i2 + 1;
+                if (!languageSelectActivity.h.isEmpty()) {
+                    return size + languageSelectActivity.h.size() + 1;
+                }
+                return size;
+            default:
+                au9 au9Var = (au9) eVar;
+                if (z) {
+                    ArrayList arrayList2 = au9Var.f;
+                    if (arrayList2 == null) {
+                        return 0;
+                    }
+                    return arrayList2.size();
+                }
+                if (au9Var.e < 0) {
+                    i3 = 0;
+                }
+                return au9Var.h.size() + i3;
+        }
+    }
+
+    @Override
+    public final int d(int i) {
+        int i2;
+        byte b = this.c;
+        e eVar = this.f;
+        boolean z = this.e;
+        switch (b) {
+            case 0:
+                LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) eVar;
+                if (!z) {
+                    if (!languageSelectActivity.getMessagesController().N2() && !languageSelectActivity.getMessagesController().M2()) {
+                        i2 = i;
+                    } else {
+                        int i3 = i - 1;
+                        if (i != 0) {
+                            if (!languageSelectActivity.getMessagesController().N2()) {
+                                languageSelectActivity.manualTranslationPosition = -1;
+                            } else {
+                                int i4 = i - 2;
+                                if (i3 == 0) {
+                                    languageSelectActivity.manualTranslationPosition = i;
+                                    return 2;
+                                }
+                                i3 = i4;
+                            }
+                            if (!languageSelectActivity.getMessagesController().M2() || languageSelectActivity.getMessagesController().N3()) {
+                                languageSelectActivity.autoTranslationPosition = -1;
+                            } else {
+                                int i5 = i3 - 1;
+                                if (i3 == 0) {
+                                    languageSelectActivity.autoTranslationPosition = i;
+                                    return 2;
+                                }
+                                i3 = i5;
+                            }
+                            if (languageSelectActivity.m0() || languageSelectActivity.n0()) {
+                                languageSelectActivity.doNotTranslatePosition = i;
+                                int i6 = i3 - 1;
+                                if (i3 == 0) {
+                                    return 4;
+                                }
+                                i3 = i6;
+                            }
+                            i2 = i3 - 1;
+                            if (i3 == 0) {
+                                languageSelectActivity.n = i;
+                                return 6;
+                            }
+                        }
+                        return 3;
+                    }
+                    int i7 = i2 - 1;
+                    if (i2 != 0) {
+                        if (!languageSelectActivity.h.isEmpty()) {
+                            if (i7 == languageSelectActivity.h.size()) {
+                                return 1;
+                            }
+                            if (i7 == languageSelectActivity.f.size() + languageSelectActivity.h.size() + 1) {
+                                return 1;
+                            }
+                        }
+                        if (languageSelectActivity.h.isEmpty() && i7 == languageSelectActivity.f.size()) {
+                            return 1;
+                        }
+                        languageSelectActivity.r = i - i7;
+                    }
+                    return 3;
+                }
+                return 0;
+            default:
+                if (!z && i == ((au9) eVar).e) {
+                    return 1;
+                }
+                return 0;
+        }
+    }
+
+    @Override
+    public final void t(defpackage.co9 r22, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ib6.t(co9, int):void");
+    }
+
+    @Override
+    public final co9 x(ViewGroup viewGroup, int i) {
+        int i2;
+        int i3;
+        float f;
+        float f2;
+        int i4;
+        int i5;
+        float f3;
+        float f4;
+        aua auaVar;
+        qq5 qq5Var;
+        byte b = this.c;
+        Context context = this.d;
+        switch (b) {
+            case 0:
+                int i6 = 5;
+                if (i != 0) {
+                    if (i != 2) {
+                        if (i != 3) {
+                            if (i != 4 && i != 5) {
+                                if (i != 6) {
+                                    auaVar = new aua(context, (le9) null);
+                                } else {
+                                    auaVar = new r3c(context);
+                                }
+                            } else {
+                                auaVar = new z4c(context);
+                            }
+                        } else {
+                            auaVar = new qq5(context);
+                        }
+                    } else {
+                        auaVar = new f3c(context);
+                    }
+                } else {
+                    ?? frameLayout = new FrameLayout(context);
+                    frameLayout.e = 50;
+                    frameLayout.n = (byte) 21;
+                    TextView textView = new TextView(context);
+                    frameLayout.a = textView;
+                    m7c.X(textView, j6c.A6, null);
+                    wz8.x(textView, 1, 16.0f, 1, 1);
+                    textView.setSingleLine(true);
+                    if (on6.a0) {
+                        i2 = 5;
+                    } else {
+                        i2 = 3;
+                    }
+                    textView.setGravity(i2 | 16);
+                    TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+                    textView.setEllipsize(truncateAt);
+                    boolean z = on6.a0;
+                    if (z) {
+                        i3 = 5;
+                    } else {
+                        i3 = 3;
+                    }
+                    int i7 = i3 | 48;
+                    if (z) {
+                        f = 21.0f;
+                    } else {
+                        f = 64.0f;
+                    }
+                    if (z) {
+                        f2 = 64.0f;
+                    } else {
+                        f2 = 21.0f;
+                    }
+                    frameLayout.addView(textView, zdf.d(-1, -1.0f, i7, f, 0.0f, f2, 0.0f));
+                    TextView textView2 = new TextView(context);
+                    frameLayout.b = textView2;
+                    m7c.X(textView2, j6c.t6, null);
+                    textView2.setTextSize(1, 13.0f);
+                    if (on6.a0) {
+                        i4 = 5;
+                    } else {
+                        i4 = 3;
+                    }
+                    textView2.setGravity(i4);
+                    textView2.setLines(1);
+                    textView2.setMaxLines(1);
+                    textView2.setSingleLine(true);
+                    textView2.setPadding(0, 0, 0, 0);
+                    textView2.setEllipsize(truncateAt);
+                    boolean z2 = on6.a0;
+                    if (z2) {
+                        i5 = 5;
+                    } else {
+                        i5 = 3;
+                    }
+                    int i8 = i5 | 48;
+                    if (z2) {
+                        f3 = 21.0f;
+                    } else {
+                        f3 = 64.0f;
+                    }
+                    if (z2) {
+                        f4 = 64.0f;
+                    } else {
+                        f4 = 21.0f;
+                    }
+                    frameLayout.addView(textView2, zdf.d(-2, -2.0f, i8, f3, 36.0f, f4, 0.0f));
+                    RadioButton radioButton = new RadioButton(context);
+                    frameLayout.c = radioButton;
+                    radioButton.setSize(cm.M(20.0f));
+                    m7c.O(radioButton, j6c.a7, j6c.b7, null);
+                    if (!on6.a0) {
+                        i6 = 3;
+                    }
+                    frameLayout.addView(radioButton, zdf.d(20, 20.0f, i6 | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+                    frameLayout.h = on6.a0;
+                    frameLayout.setClipChildren(false);
+                    auaVar = frameLayout;
+                }
+                return new co9(auaVar);
+            default:
+                if (i != 0) {
+                    if (i != 2) {
+                        qq5Var = new aua(context, (le9) null);
+                    } else {
+                        qq5 qq5Var2 = new qq5(context);
+                        qq5Var2.setText(on6.M0(2131752083, null));
+                        qq5Var = qq5Var2;
+                    }
+                } else {
+                    qq5Var = new g3c(context);
+                }
+                return new co9(qq5Var);
+        }
+    }
+
+    @Override
+    public final void y(co9 co9Var) {
+        switch (this.c) {
+            case 0:
+                View view = co9Var.a;
+                if (view instanceof e4c) {
+                    ((e4c) view).c();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 }

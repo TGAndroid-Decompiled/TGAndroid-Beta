@@ -1,87 +1,146 @@
 package defpackage;
-public final class x22 {
-    public int a = 1;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
 
-    public final boolean a() {
-        int i;
-        int i2;
-        int i3;
-        int i4 = this.a;
-        int i5 = 2;
-        if ((i4 & 7) != 0) {
-            int i6 = this.d;
-            int i7 = this.b;
-            if (i6 > i7) {
-                i3 = 1;
-            } else if (i6 == i7) {
-                i3 = 2;
-            } else {
-                i3 = 4;
-            }
-            if ((i3 & i4) == 0) {
-                return false;
-            }
-        }
-        if ((i4 & 112) != 0) {
-            int i8 = this.d;
-            int i9 = this.c;
-            if (i8 > i9) {
-                i2 = 1;
-            } else if (i8 == i9) {
-                i2 = 2;
-            } else {
-                i2 = 4;
-            }
-            if (((i2 << 4) & i4) == 0) {
-                return false;
-            }
-        }
-        if ((i4 & 1792) != 0) {
-            int i10 = this.e;
-            int i11 = this.b;
-            if (i10 > i11) {
-                i = 1;
-            } else if (i10 == i11) {
-                i = 2;
-            } else {
-                i = 4;
-            }
-            if (((i << 8) & i4) == 0) {
-                return false;
-            }
-        }
-        if ((i4 & 28672) != 0) {
-            int i12 = this.e;
-            int i13 = this.c;
-            if (i12 > i13) {
-                i5 = 1;
-            } else if (i12 != i13) {
-                i5 = 4;
-            }
-            if ((i4 & (i5 << 12)) == 0) {
-                return false;
-            }
-        }
-        return true;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class x22 extends FrameLayout {
+    public final byte a;
+    public final d42 b;
+
+    public x22(d42 d42Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = d42Var;
     }
 
-    public final void b(int i, int i2, int i3, int i4) {
-        int max = Math.max(1, i3);
-        int max2 = Math.max(0, i4);
-        int max3 = Math.max(i2, max2);
-        int max4 = Math.max(0, i - (max3 << 1));
-        int i5 = (max - 1) * max2;
-        int max5 = Math.max(0, (max4 - i5) / max);
-        int max6 = Math.max(0, (max4 - (max5 * max)) - i5);
-        int i6 = max6 / 2;
-        this.a = max;
-        this.b = max2;
-        this.c = max5;
-        this.d = max3 + i6;
-        this.e = ((max6 - i6) + max3) - max2;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                canvas.save();
+                canvas.clipRect(0.0f, this.b.c3, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                d42 d42Var = this.b;
+                if (d42Var.O1.getAlpha() > 0.0f) {
+                    int top = d42Var.P1.getTop() + d42Var.r3.a;
+                    float f = d42Var.d3;
+                    if (f != 0.0f) {
+                        float f2 = top;
+                        if (f != f2 + f) {
+                            ValueAnimator valueAnimator = d42Var.e3;
+                            if (valueAnimator != null) {
+                                valueAnimator.cancel();
+                            }
+                            float f3 = d42Var.d3 - (f2 + d42Var.c3);
+                            d42Var.c3 = f3;
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, 0.0f);
+                            d42Var.e3 = ofFloat;
+                            ofFloat.addUpdateListener(new h12(this, (byte) 3));
+                            d42Var.e3.setInterpolator(i83.f);
+                            d42Var.e3.setDuration(200L);
+                            d42Var.e3.start();
+                            d42Var.d3 = 0.0f;
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 2:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                d42 d42Var = this.b;
+                r32 r32Var = d42Var.K1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = d42Var.s1;
+                if (r32Var == chatAttachAlertPhotoLayout) {
+                    accessibilityNodeInfo.setText(on6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
+                } else {
+                    j62 j62Var = d42Var.y1;
+                    if (r32Var == j62Var) {
+                        accessibilityNodeInfo.setText(on6.G(j62Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
+                    } else {
+                        n42 n42Var = d42Var.u1;
+                        if (r32Var == n42Var) {
+                            accessibilityNodeInfo.setText(on6.G(n42Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
+                        }
+                    }
+                }
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                d42 d42Var = this.b;
+                if (d42Var.L0 && d42Var.M0 != 0) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), cm.M(36.0f) + (cm.M(80.0f) * Integer.bitCount(d42Var.M0))), 1073741824), i2);
+                    return;
+                }
+                super.onMeasure(i, i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 1:
+                super.setAlpha(f);
+                invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 0:
+                super.setTranslationY(f);
+                this.b.K1.t();
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
     }
 }

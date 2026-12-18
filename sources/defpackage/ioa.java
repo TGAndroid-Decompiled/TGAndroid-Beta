@@ -1,68 +1,84 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.SerializedData;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.tgnet.TLRPC;
 public final class ioa {
-    public r69 a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
+    public String e;
+    public String f;
+    public String g;
+    public long h;
+    public long i;
+    public int j;
+    public double k;
+    public long l;
+    public long m;
+    public final noa o;
+    public final HashMap a = new HashMap();
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
+    public final ArrayList d = new ArrayList();
+    public int n = Integer.MAX_VALUE;
 
-    public ioa(r69 r69Var) {
-        this.a = r69Var;
+    public ioa(noa noaVar) {
+        this.o = noaVar;
     }
 
-    public static ioa a(int i, SerializedData serializedData) {
-        long j;
-        long j2;
-        fd6 a = r69.a();
-        boolean z = false;
-        String readString = serializedData.readString(false);
-        String str = "";
-        if (readString == null) {
-            readString = "";
+    public final void a(String str, long j, float f) {
+        this.b.put(str, Float.valueOf(f));
+        Long valueOf = Long.valueOf(j);
+        HashMap hashMap = this.c;
+        hashMap.put(str, valueOf);
+        this.i = 0L;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            this.i = ((Long) entry.getValue()).longValue() + this.i;
         }
-        a.c = readString;
-        a.b = serializedData.readInt32(false);
-        String readString2 = serializedData.readString(false);
-        if (readString2 == null) {
-            readString2 = "";
-        }
-        a.d = readString2;
-        String readString3 = serializedData.readString(false);
-        if (readString3 == null) {
-            readString3 = "";
-        }
-        a.e = readString3;
-        String readString4 = serializedData.readString(false);
-        if (readString4 != null) {
-            str = readString4;
-        }
-        a.f = str;
-        int i2 = 2;
-        if (i >= 2) {
-            j = serializedData.readInt64(false);
-            j2 = serializedData.readInt64(false);
-        } else {
-            j = 0;
-            j2 = 0;
-        }
-        if (i >= 3) {
-            a.o(r69.f(serializedData.readInt32(false)));
-        } else {
-            if (TextUtils.isEmpty(readString4)) {
-                i2 = 1;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = this.i;
+        long j3 = this.m;
+        if (j2 != j3) {
+            long j4 = this.l;
+            if (elapsedRealtime != j4) {
+                double d = (j2 - j3) / ((elapsedRealtime - j4) / 1000.0d);
+                double d2 = this.k;
+                if (d2 == 0.0d) {
+                    this.k = d;
+                } else {
+                    d = (d * 0.01d) + (0.99d * d2);
+                    this.k = d;
+                }
+                this.n = (int) (((this.h - j2) * 1000) / d);
+                this.m = j2;
+                this.l = elapsedRealtime;
             }
-            a.o(i2);
         }
-        ioa ioaVar = new ioa(a.c());
-        ioaVar.e = j2;
-        ioaVar.b = j;
-        if (j > 0) {
-            z = true;
+        int i = (int) ((((float) j2) / ((float) this.h)) * 100.0f);
+        if (this.j != i) {
+            this.j = i;
+            this.o.getNotificationCenter().k(v18.y1, this.e);
         }
-        ioaVar.d = z;
-        return ioaVar;
+    }
+
+    public final void b() {
+        TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet = new TLRPC.TL_stickers_createStickerSet();
+        tL_stickers_createStickerSet.user_id = new TLRPC.TL_inputUserSelf();
+        tL_stickers_createStickerSet.title = this.f;
+        tL_stickers_createStickerSet.short_name = this.e;
+        String str = this.g;
+        if (str != null) {
+            tL_stickers_createStickerSet.software = str;
+            tL_stickers_createStickerSet.flags |= 8;
+        }
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            TLRPC.TL_inputStickerSetItem tL_inputStickerSetItem = ((goa) arrayList.get(i)).f;
+            if (tL_inputStickerSetItem != null) {
+                tL_stickers_createStickerSet.stickers.add(tL_inputStickerSetItem);
+            }
+        }
+        this.o.getConnectionsManager().sendRequest(tL_stickers_createStickerSet, new hoa(this, tL_stickers_createStickerSet));
     }
 }

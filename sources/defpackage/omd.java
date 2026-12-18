@@ -1,165 +1,263 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class omd extends efd implements List, RandomAccess, j$.util.List {
-    public static final yld n = new yld(ynd.w, 0);
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.HashMap;
+import java.util.Map;
+import org.json.JSONObject;
+import org.telegram.utils.twidget.z;
+public final class omd implements Runnable {
+    public final byte a;
+    public final z b;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public omd(z zVar, byte b) {
+        this.a = b;
+        this.b = zVar;
     }
 
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
+    private final void a() {
+        qmd qmdVar;
+        JSONObject jSONObject;
+        hmd hmdVar;
+        hmd hmdVar2;
+        mmd mmdVar;
+        z zVar;
+        boolean z;
+        String str;
+        xld g;
+        int i;
+        double d;
+        int i2;
+        int i3;
+        z zVar2 = this.b;
+        synchronized (zVar2.s) {
+            qmdVar = zVar2.O;
+            zVar2.O = null;
+            jSONObject = zVar2.P;
+            zVar2.P = null;
+            zVar2.Q = false;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
-                        }
-                        return true;
+        if (zVar2.A) {
+            if (qmdVar != null) {
+                qmdVar.a.b();
+                return;
+            }
+            return;
+        }
+        if (qmdVar != null && (i3 = zVar2.M) != 0 && Math.abs(qmdVar.d - i3) > 1) {
+            qmdVar.a.b();
+            zVar2.K = false;
+            qmdVar = null;
+        }
+        if (qmdVar != null) {
+            zVar2.N = qmdVar;
+            zVar2.K = false;
+            hmd hmdVar3 = zVar2.R;
+            if (hmdVar3 != null) {
+                hmdVar3.h(zVar2);
+            }
+        }
+        if (jSONObject != null && (hmdVar = zVar2.R) != null) {
+            String str2 = hmdVar.a;
+            if (hmdVar.d != null) {
+                xld g2 = amd.g(hmdVar);
+                if (g31.a && g2 != null) {
+                    int optInt = jSONObject.optInt("throttled");
+                    double optDouble = jSONObject.optDouble("jsMs", 0.0d);
+                    double optDouble2 = jSONObject.optDouble("validatorMs", 0.0d);
+                    z = true;
+                    str = str2;
+                    double optDouble3 = jSONObject.optDouble("queryMs", 0.0d);
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    int i4 = g2.F;
+                    int i5 = hmdVar.p;
+                    if (i4 == i5 && optInt >= (i2 = g2.G)) {
+                        d = optDouble3;
+                        i = i2;
+                        hmdVar2 = hmdVar;
+                    } else {
+                        g2.F = i5;
+                        i = 0;
+                        g2.G = 0;
+                        hmdVar2 = hmdVar;
+                        d = optDouble3;
+                        g2.J = 0.0d;
+                        g2.I = 0.0d;
+                        g2.H = 0.0d;
+                        g2.K = elapsedRealtime;
                     }
-                    yld listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
+                    if (optInt > i) {
+                        if (elapsedRealtime - g2.K >= 5000) {
+                            StringBuilder p = wz8.p("widget ", str, " held by the CPU quota: ");
+                            p.append(optInt - g2.G);
+                            p.append(" tasks deferred in ");
+                            p.append(elapsedRealtime - g2.K);
+                            p.append(" ms (JavaScript ");
+                            p.append(Math.round(optDouble - g2.H));
+                            p.append(" ms, validator ");
+                            p.append(Math.round(optDouble2 - g2.I));
+                            p.append(" ms, layout queries ");
+                            p.append(Math.round(d - g2.J));
+                            p.append(" ms; ");
+                            p.append(optInt);
+                            p.append(" deferred in all); last: ");
+                            p.append(jSONObject.optString("throttle"));
+                            pj4.b(p.toString());
+                            g2.G = optInt;
                         }
+                    }
+                    g2.H = optDouble;
+                    g2.I = optDouble2;
+                    g2.J = d;
+                    g2.K = elapsedRealtime;
+                } else {
+                    hmdVar2 = hmdVar;
+                    z = true;
+                    str = str2;
+                }
+                String optString = jSONObject.optString("dead");
+                if (!TextUtils.isEmpty(optString) && (g = amd.g(hmdVar2)) != null) {
+                    int i6 = g.E;
+                    int i7 = hmdVar2.p;
+                    if (i6 != i7) {
+                        g.E = i7;
+                        g.D++;
+                        g.L = z;
+                        StringBuilder p2 = wz8.p("widget ", str, " stopped (");
+                        p2.append(g.D);
+                        p2.append("): ");
+                        p2.append(optString);
+                        pj4.b(p2.toString());
+                        amd.s(g);
+                        amd.b();
                     }
                 }
+            } else {
+                hmdVar2 = hmdVar;
             }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+            if (jSONObject.optBoolean("loaded") && hmdVar2.f != null && (zVar = hmdVar2.e) != null) {
+                hmdVar2.h(zVar);
+            } else if (hmdVar2.f() && (mmdVar = hmdVar2.g) != null) {
+                lmd lmdVar = mmdVar.a;
+                lmdVar.j();
+                lmdVar.h();
             }
         }
-        return -1;
     }
 
     @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    public final void run() {
+        HashMap hashMap;
+        xld g;
+        String str;
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            case 1:
+                this.b.e();
+                return;
+            case 2:
+                z zVar = this.b;
+                zVar.r.set(true);
+                zVar.e();
+                return;
+            case 3:
+                z zVar2 = this.b;
+                zVar2.a0 = false;
+                long j = zVar2.v;
+                if (!zVar2.A && j != 0 && zVar2.o.get()) {
+                    if (zVar2.L && SystemClock.uptimeMillis() - zVar2.Z > 15000) {
+                        zVar2.c.f(j);
+                        return;
+                    }
+                    zVar2.a0 = true;
+                    zVar2.a.postDelayed(zVar2.b0, 5000L);
+                    return;
+                }
+                return;
+            case 4:
+                z zVar3 = this.b;
+                long j2 = zVar3.v;
+                long nanoTime = System.nanoTime();
+                long max = (long) (1.0E9d / Math.max(30.0f, cm.r));
+                if (!zVar3.A && j2 != 0 && zVar3.L && zVar3.p.get() && nanoTime - zVar3.c0 >= (max * 9) / 10 && zVar3.o.compareAndSet(false, true)) {
+                    zVar3.p.set(false);
+                    zVar3.c0 = nanoTime;
+                    zVar3.Z = SystemClock.uptimeMillis();
+                    if (!zVar3.a0) {
+                        zVar3.a0 = true;
+                        zVar3.a.postDelayed(zVar3.b0, 5000L);
+                    }
+                    zVar3.c.j(j2, ((float) (nanoTime - zVar3.m)) / 1000000.0f, true, false, false);
+                    return;
+                }
+                zVar3.e();
+                return;
+            case 5:
+                z zVar4 = this.b;
+                zVar4.y.set(false);
+                float f = zVar4.x;
+                if (!zVar4.A) {
+                    zVar4.a.removeCallbacks(zVar4.X);
+                    int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+                    if (i > 0) {
+                        zVar4.a.postDelayed(zVar4.X, (long) Math.ceil(Math.min(f, 3600000.0f)));
+                        return;
+                    } else if (i == 0) {
+                        zVar4.e();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            default:
+                z zVar5 = this.b;
+                synchronized (zVar5.w) {
+                    hashMap = new HashMap(zVar5.w);
+                    zVar5.w.clear();
+                }
+                if (zVar5.T != null) {
+                    for (Map.Entry entry : hashMap.entrySet()) {
+                        hmd hmdVar = zVar5.T;
+                        String str2 = (String) entry.getKey();
+                        JSONObject jSONObject = (JSONObject) entry.getValue();
+                        if (hmdVar.d != null && (g = amd.g(hmdVar)) != null) {
+                            String a = g.a();
+                            JSONObject jSONObject2 = (JSONObject) amd.c.get(a);
+                            if (jSONObject2 == null) {
+                                jSONObject2 = new JSONObject();
+                            }
+                            try {
+                                jSONObject2.put(str2, jSONObject);
+                            } catch (Exception unused) {
+                            }
+                            amd.c.put(a, jSONObject2);
+                            for (xld xldVar : amd.a.values()) {
+                                if (xldVar.v != null && a.equals(xldVar.a())) {
+                                    hmd hmdVar2 = xldVar.v;
+                                    try {
+                                        str = on6.D0().y.toLanguageTag();
+                                    } catch (Exception unused2) {
+                                        str = null;
+                                    }
+                                    String jSONObject3 = jSONObject2.toString();
+                                    hmdVar2.s = str;
+                                    hmdVar2.t = jSONObject3;
+                                }
+                            }
+                            if ("local".equals(str2)) {
+                                amd.d.put(a, g);
+                                f5b f5bVar = amd.e;
+                                cm.r(f5bVar);
+                                cm.g3(f5bVar, 1000L);
+                            }
+                        }
+                    }
+                    return;
+                }
+                return;
         }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public omd subList(int i, int i2) {
-        tlf.c(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return ynd.w;
-        }
-        return new gmd(this, i, i3);
-    }
-
-    @Override
-    public final yld listIterator(int i) {
-        tlf.b(i, size());
-        if (isEmpty()) {
-            return n;
-        }
-        return new yld(this, i);
     }
 }

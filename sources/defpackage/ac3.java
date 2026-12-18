@@ -1,20 +1,15 @@
 package defpackage;
+public final class ac3 implements eu4 {
+    public final byte a;
+    public final Object b;
 
-import androidx.car.app.model.DateTimeWithZone;
-import j$.time.LocalDateTime;
-import j$.time.ZoneId;
-import j$.time.ZoneOffset;
-import j$.time.ZonedDateTime;
-import j$.time.format.TextStyle;
-import j$.util.Objects;
-import java.util.Locale;
-import java.util.concurrent.TimeUnit;
-public abstract class ac3 {
-    public static DateTimeWithZone a(ZonedDateTime zonedDateTime) {
-        Objects.requireNonNull(zonedDateTime);
-        LocalDateTime p = zonedDateTime.p();
-        ZoneId zone = zonedDateTime.getZone();
-        ZoneOffset offset = zone.getRules().getOffset(p);
-        return DateTimeWithZone.create(TimeUnit.SECONDS.toMillis(p.toEpochSecond(offset)), offset.getTotalSeconds(), zone.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
+    public ac3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final java.lang.Object c(java.lang.Object r9, defpackage.v03 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ac3.c(java.lang.Object, v03):java.lang.Object");
     }
 }

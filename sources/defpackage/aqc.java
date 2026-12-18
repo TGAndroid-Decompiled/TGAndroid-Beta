@@ -1,38 +1,17 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class aqc implements Runnable {
-    public final byte a;
-    public final VideoPlayerHolderBase b;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class aqc extends mqc {
+    public final TwoStepVerificationActivity k0;
 
-    public aqc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
+    public aqc(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
+        super(i, 4, password);
+        this.k0 = twoStepVerificationActivity;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                VideoPlayerHolderBase.k(videoPlayerHolderBase);
-                return;
-            case 1:
-                VideoPlayerHolderBase.j(videoPlayerHolderBase);
-                return;
-            case 2:
-                VideoPlayerHolderBase.h(videoPlayerHolderBase);
-                return;
-            case 3:
-                VideoPlayerHolderBase.g(videoPlayerHolderBase);
-                return;
-            case 4:
-                VideoPlayerHolderBase.a(videoPlayerHolderBase);
-                return;
-            default:
-                VideoPlayerHolderBase.f(videoPlayerHolderBase);
-                return;
-        }
+    public final void J0() {
+        this.k0.M = true;
     }
 }

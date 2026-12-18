@@ -1,55 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.app.FragmentTransaction;
-import android.app.PendingIntent;
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-public abstract class w80 {
-    public static final long a = SystemClock.elapsedRealtime();
-    public static final int b = 0;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class w80 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final Object f;
 
-    public static void a(Task task, Activity activity) {
-        ?? obj = new Object();
-        int incrementAndGet = zwd.f.incrementAndGet();
-        obj.a = incrementAndGet;
-        zwd.e.put(incrementAndGet, obj);
-        zwd.d.postDelayed(obj, 600000L);
-        task.addOnCompleteListener(obj);
-        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
-        int i = obj.a;
-        Bundle bundle = new Bundle();
-        bundle.putInt("resolveCallId", i);
-        bundle.putInt("requestCode", 991);
-        bundle.putLong("initializationElapsedRealtime", a);
-        Fragment fragment = new Fragment();
-        fragment.setArguments(bundle);
-        int i2 = obj.a;
-        StringBuilder sb = new StringBuilder(58);
-        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
-        sb.append(i2);
-        beginTransaction.add(fragment, sb.toString()).commit();
+    public w80(int i, int i2, long j, sr7 sr7Var, ArrayList arrayList) {
+        this.a = (byte) 5;
+        this.b = sr7Var;
+        this.d = j;
+        this.f = arrayList;
+        this.c = i;
+        this.e = i2;
     }
 
-    public static void b(Activity activity, int i, int i2, Intent intent) {
-        PendingIntent createPendingResult = activity.createPendingResult(i, intent, 1073741824);
-        if (createPendingResult == null) {
-            if (Log.isLoggable("AutoResolveHelper", 5)) {
-                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
-                return;
-            }
-            return;
-        }
-        try {
-            createPendingResult.send(i2);
-        } catch (PendingIntent.CanceledException e) {
-            if (Log.isLoggable("AutoResolveHelper", 6)) {
-                Log.e("AutoResolveHelper", "Exception sending pending result", e);
-            }
-        }
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w80.run():void");
+    }
+
+    public w80(k5 k5Var, TLObject tLObject, int i, long j, int i2, byte b) {
+        this.a = b;
+        this.b = k5Var;
+        this.f = tLObject;
+        this.c = i;
+        this.d = j;
+        this.e = i2;
+    }
+
+    public w80(qk6 qk6Var, int i, float[] fArr, int i2, long j) {
+        this.a = (byte) 2;
+        this.b = qk6Var;
+        this.c = i;
+        this.f = fArr;
+        this.e = i2;
+        this.d = j;
+    }
+
+    public w80(l47 l47Var, ArrayList arrayList, int i, int i2, long j) {
+        this.a = (byte) 3;
+        this.b = l47Var;
+        this.f = arrayList;
+        this.c = i;
+        this.e = i2;
+        this.d = j;
+    }
+
+    public w80(sr7 sr7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
+        this.a = (byte) 4;
+        this.b = sr7Var;
+        this.c = i;
+        this.f = tL_forumTopic;
+        this.d = j;
+        this.e = i2;
     }
 }

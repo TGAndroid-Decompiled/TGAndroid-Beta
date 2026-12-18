@@ -1,29 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingRegistrar;
-import java.util.concurrent.Executor;
-public final class be3 implements et2 {
-    public final byte a;
-    public final p99 b;
+import android.text.TextUtils;
+public final class be3 {
+    public final String a;
+    public final ew4 b;
+    public final ew4 c;
+    public final byte d;
+    public final int e;
 
-    public be3(p99 p99Var, byte b) {
-        this.a = b;
-        this.b = p99Var;
+    public be3(String str, ew4 ew4Var, ew4 ew4Var2, int i, int i2) {
+        boolean z;
+        if (i != 0 && i2 != 0) {
+            z = false;
+        } else {
+            z = true;
+        }
+        nif.f(z);
+        nif.f(!TextUtils.isEmpty(str));
+        this.a = str;
+        ew4Var.getClass();
+        this.b = ew4Var;
+        ew4Var2.getClass();
+        this.c = ew4Var2;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override
-    public final Object H(mo2 mo2Var) {
-        FirebaseMessaging lambda$getComponents$0;
-        byte b = this.a;
-        p99 p99Var = this.b;
-        switch (b) {
-            case 0:
-                return new de3((Context) mo2Var.a(Context.class), ((jm4) mo2Var.a(jm4.class)).d(), mo2Var.H(cm5.class), mo2Var.e(ig3.class), (Executor) mo2Var.l(p99Var));
-            default:
-                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(p99Var, mo2Var);
-                return lambda$getComponents$0;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && be3.class == obj.getClass()) {
+                be3 be3Var = (be3) obj;
+                if (this.d == be3Var.d && this.e == be3Var.e && this.a.equals(be3Var.a) && this.b.equals(be3Var.b) && this.c.equals(be3Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int k = xv2.k((((527 + this.d) * 31) + this.e) * 31, 31, this.a);
+        return this.c.hashCode() + ((this.b.hashCode() + k) * 31);
     }
 }

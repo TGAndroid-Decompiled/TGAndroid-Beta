@@ -1,31 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class tg8 extends FrameLayout {
-    public final byte a;
-    public RectF b;
+import java.util.Arrays;
+import java.util.Vector;
+public final class tg8 {
+    public double a;
+    public Vector b;
+    public int c;
+    public float d;
+    public v21 e;
 
-    public tg8(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), gyb.c2);
-                return;
-            default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, bm.M(4.0f), bm.M(4.0f), gyb.c2);
-                return;
-        }
+    public tg8(jw8[] jw8VarArr) {
+        Vector vector = new Vector();
+        this.b = vector;
+        vector.addAll(Arrays.asList(jw8VarArr));
     }
 }

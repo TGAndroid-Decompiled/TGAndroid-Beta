@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.ArrayList;
-public final class ma extends fue {
+public final class ma extends x4f {
     public final byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -38,9 +38,9 @@ public final class ma extends fue {
                 }
                 return naVar.equals(naVar2);
             default:
-                tac tacVar = (tac) this.b.get(i);
-                tac tacVar2 = (tac) this.c.get(i2);
-                if (tacVar.a != tacVar2.a || !Objects.equals(tacVar.b, tacVar2.b)) {
+                cjc cjcVar = (cjc) this.b.get(i);
+                cjc cjcVar2 = (cjc) this.c.get(i2);
+                if (cjcVar.a != cjcVar2.a || !Objects.equals(cjcVar.b, cjcVar2.b)) {
                     return false;
                 }
                 return true;

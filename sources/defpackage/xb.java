@@ -2,19 +2,19 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class xb extends o61 {
-    public final byte m0;
+public final class xb extends f71 {
+    public final byte p0;
 
-    public xb(Context context, boolean z, cyb cybVar, byte b) {
-        super(cybVar, context, z);
-        this.m0 = b;
+    public xb(Context context, boolean z, f6c f6cVar, byte b) {
+        super(f6cVar, context, z);
+        this.p0 = b;
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.m0) {
+        switch (this.p0) {
             case 1:
-                if (!this.e0) {
+                if (!this.h0) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
@@ -25,7 +25,7 @@ public final class xb extends o61 {
 
     @Override
     public final boolean j() {
-        switch (this.m0) {
+        switch (this.p0) {
             case 0:
             case 3:
                 return false;

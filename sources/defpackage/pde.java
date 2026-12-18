@@ -1,17 +1,15 @@
 package defpackage;
-public final class pde implements iz7 {
-    public static final pde a = new Object();
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)), 5)));
-    }
-
+import dalvik.system.PathClassLoader;
+public final class pde extends PathClassLoader {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final Class loadClass(String str, boolean z) {
+        if (!str.startsWith("java.") && !str.startsWith("android.")) {
+            try {
+                return findClass(str);
+            } catch (ClassNotFoundException unused) {
+            }
         }
-        throw new ClassCastException();
+        return super.loadClass(str, z);
     }
 }

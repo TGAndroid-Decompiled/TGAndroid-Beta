@@ -1,36 +1,51 @@
 package defpackage;
 
-import android.os.StrictMode;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.util.Collections;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-public final class gt2 implements d69 {
-    public final byte a;
+import android.hardware.GeomagneticField;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.location.Location;
+public final class gt2 implements SensorEventListener {
+    public float H;
+    public boolean I;
+    public float J;
+    public boolean K;
+    public long L;
+    public final do6 a;
+    public SensorManager b;
+    public Sensor c;
+    public Sensor d;
+    public Sensor e;
+    public boolean f;
+    public final float[] h = new float[9];
+    public final float[] n = new float[9];
+    public final float[] r = new float[4];
+    public final float[] s = new float[3];
+    public final float[] w = new float[3];
+    public boolean x;
+    public float y;
 
-    public gt2(byte b) {
-        this.a = b;
+    public gt2(do6 do6Var) {
+        this.a = do6Var;
+    }
+
+    public final void a(Location location) {
+        if (location == null) {
+            return;
+        }
+        try {
+            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
     }
 
     @Override
-    public final Object get() {
-        switch (this.a) {
-            case 0:
-                return Collections.EMPTY_SET;
-            case 1:
-                return ExecutorsRegistrar.a();
-            case 2:
-                a96 a96Var = ExecutorsRegistrar.a;
-                return new wg3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new l83("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 3:
-                a96 a96Var2 = ExecutorsRegistrar.a;
-                return new wg3(Executors.newCachedThreadPool(new l83("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 4:
-                a96 a96Var3 = ExecutorsRegistrar.a;
-                return Executors.newSingleThreadScheduledExecutor(new l83("Firebase Scheduler", 0, null));
-            case 5:
-            default:
-                return null;
-        }
+    public final void onSensorChanged(android.hardware.SensorEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gt2.onSensorChanged(android.hardware.SensorEvent):void");
+    }
+
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

@@ -1,62 +1,139 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-public final class ha9 extends TextView {
-    public final byte a;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
+public final class ha9 implements ja9 {
+    public Bitmap a;
+    public Canvas b;
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public final ka9 i;
 
-    public ha9(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public ha9(ka9 ka9Var) {
+        this.i = ka9Var;
+        Paint paint = new Paint();
+        this.c = paint;
+        Paint paint2 = new Paint();
+        this.d = paint2;
+        paint.setFlags(7);
+        paint.setFilterBitmap(true);
+        paint2.setFlags(7);
+        paint2.setFilterBitmap(true);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+        paint.setColorFilter(new ColorMatrixColorFilter(new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 60.0f, -7500.0f}));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                if (getPaddingLeft() > 0) {
-                    canvas.drawCircle((getPaddingLeft() - bm.M(2.5f)) / 2.0f, bm.M(10.0f), bm.M(2.5f), getPaint());
+    public final void a(td8 td8Var, Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        int i2;
+        ka9 ka9Var = (ka9) td8Var.b;
+        ka9 ka9Var2 = this.i;
+        Paint paint = ka9Var2.a;
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            int a = (int) ((1.0f - ((dff.a(ka9Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
+            float width = (ka9Var2.getWidth() - this.f) / 2.0f;
+            canvas.save();
+            canvas.translate(0.0f, -cm.M(32.0f));
+            if (a != 255) {
+                this.a.eraseColor(0);
+                this.b.save();
+                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
+                float f = -width;
+                this.b.translate(f, 0.0f);
+                ka9Var.b(this.b);
+                this.b.restore();
+                this.b.save();
+                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
+                e18 e18Var = ka9Var2.n;
+                Canvas canvas3 = this.b;
+                if (e18Var != null) {
+                    canvas3.save();
+                    this.b.translate(f, cm.M(32.0f));
+                    e18 e18Var2 = ka9Var2.n;
+                    if (e18Var2.c) {
+                        Canvas canvas4 = this.b;
+                        float centerX = ka9Var2.n.e.centerX();
+                        RectF rectF = ka9Var2.n.e;
+                        canvas4.drawCircle(centerX, rectF.bottom - (rectF.width() / 2.0f), Math.min(e18Var2.e.width(), ka9Var2.n.e.height()) / 2.0f, paint);
+                    } else if (e18Var2.b) {
+                        this.b.drawPath(e18Var2.d, paint);
+                    } else {
+                        float max = Math.max(e18Var2.e.width(), ka9Var2.n.e.height()) / 2.0f;
+                        this.b.drawRoundRect(ka9Var2.n.e, max, max, paint);
+                    }
+                    this.b.restore();
+                } else {
+                    canvas3.drawRect(0.0f, 0.0f, this.f, cm.M(32.0f), paint);
                 }
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+                this.b.restore();
+                Utilities.stackBlurBitmap(this.a, (int) ((ka9Var2.d * 2.0f) / 6.0f));
+                canvas.save();
+                canvas.translate(width, 0.0f);
+                i = 255;
+                canvas2 = canvas;
+                canvas2.saveLayer(0.0f, 0.0f, this.g, this.h, null);
+                canvas2.scale(this.g / this.a.getWidth(), this.h / this.a.getHeight());
+                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.c);
+                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.d);
+                canvas2.restore();
+                canvas2.restore();
+            } else {
+                canvas2 = canvas;
+                i = 255;
+            }
+            if (a != 0) {
+                if (a != i) {
+                    Canvas canvas5 = canvas2;
+                    i2 = a;
+                    canvas5.saveLayerAlpha(width, 0.0f, width + this.f, this.e, i2);
+                    canvas2 = canvas5;
+                } else {
+                    i2 = a;
+                }
+                ka9Var.b(canvas2);
+                if (i2 != i) {
+                    canvas2.restore();
+                }
+            }
+            canvas2.restore();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(bm.M(26.0f)), 1073741824));
-                return;
-            case 2:
-            default:
-                super.onMeasure(i, i2);
-                return;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
-                return;
+    public final void d(int i, int i2) {
+        Bitmap bitmap = this.a;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.a = null;
         }
+        this.f = Math.min(cm.M(120.0f), i);
+        int min = Math.min(cm.M(220.0f), i2);
+        this.e = min;
+        this.g = this.f;
+        int M = cm.M(32.0f) + min;
+        this.h = M;
+        this.a = Bitmap.createBitmap((int) (this.g / 6.0f), (int) (M / 6.0f), Bitmap.Config.ARGB_8888);
+        this.b = new Canvas(this.a);
     }
 
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.a) {
-            case 2:
-                super.setText(ry3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 3:
-            default:
-                super.setText(charSequence, bufferType);
-                return;
-            case 4:
-                super.setText(ry3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-        }
+    public final void b(float f) {
+    }
+
+    @Override
+    public final void c(float f) {
     }
 }

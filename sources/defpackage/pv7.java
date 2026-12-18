@@ -1,10 +1,40 @@
 package defpackage;
-public final class pv7 {
-    public final int a;
-    public final Object[] b;
 
-    public pv7(int i, Object[] objArr) {
-        this.a = i;
-        this.b = objArr;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.NavigableMap;
+import java.util.Set;
+import java.util.SortedMap;
+public final class pv7 extends z2 {
+    public transient ov7 h;
+
+    @Override
+    public final Map d() {
+        Map map = this.e;
+        if (map instanceof NavigableMap) {
+            return new g3(this, (NavigableMap) map);
+        }
+        if (map instanceof SortedMap) {
+            return new j3(this, (SortedMap) map);
+        }
+        return new e3(this, map, (byte) 0);
+    }
+
+    @Override
+    public final Set f() {
+        Map map = this.e;
+        if (map instanceof NavigableMap) {
+            return new h3(this, (NavigableMap) map);
+        }
+        if (map instanceof SortedMap) {
+            return new k3(this, (SortedMap) map);
+        }
+        return new f3(this, map);
+    }
+
+    @Override
+    public final Collection m() {
+        return (List) this.h.get();
     }
 }

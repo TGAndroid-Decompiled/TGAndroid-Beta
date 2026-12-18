@@ -1,37 +1,24 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
-public final class eh6 {
-    public static final AtomicLong h = new AtomicLong();
-    public final long a;
-    public final ia3 b;
-    public final Uri c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final long g;
+import android.content.Context;
+import android.view.View;
+public final class eh6 extends de0 {
+    public final ga1 e;
 
-    public eh6(dh6 dh6Var) {
-        this.a = dh6Var.a;
-        this.b = dh6Var.b;
-        this.c = dh6Var.d;
-        this.d = dh6Var.e;
-        this.e = dh6Var.c;
-        this.f = dh6Var.f;
-        this.g = dh6Var.g;
+    public eh6(ga1 ga1Var, Context context) {
+        super(context, false);
+        this.e = ga1Var;
     }
 
-    public final dh6 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.d = this.c;
-        obj.e = this.d;
-        obj.c = this.e;
-        obj.f = this.f;
-        obj.g = this.g;
-        return obj;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int min = Math.min(3, ((gh6) this.e.d).x);
+        if (min == 0) {
+            i3 = 0;
+        } else {
+            i3 = fr1.i(min, 1, 20, 32);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cm.M(i3), 1073741824), i2);
     }
 }

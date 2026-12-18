@@ -1,31 +1,25 @@
 package defpackage;
+public class cg6 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final int e;
+    public boolean f;
 
-import android.content.Context;
-import android.view.View;
-public final class cg6 extends jic {
-    public static final int b = 0;
-
-    static {
-        jic.h(new jic());
+    public cg6(int i, int i2, int i3, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = i3;
     }
 
-    @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        ((dg6) view).set((ig6) kicVar.H);
+    public static cg6 a(int i, int i2) {
+        return new cg6(i, i2, -1, null, null);
     }
 
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        dg6 dg6Var = new dg6(i, context, false);
-        dg6Var.setLayoutParams(new tg9(-2, -2));
-        return dg6Var;
-    }
-
-    @Override
-    public final boolean e(kic kicVar, kic kicVar2) {
-        if (kicVar.H == kicVar2.H) {
-            return true;
-        }
-        return false;
+    public static cg6 b(int i, int i2, String str) {
+        return new cg6(i, -1, i2, null, str);
     }
 }

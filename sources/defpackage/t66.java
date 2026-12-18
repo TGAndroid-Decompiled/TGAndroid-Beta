@@ -1,121 +1,104 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class t66 implements Runnable {
-    public final Object E;
-    public final byte a = 1;
-    public final LaunchActivity b;
-    public final Bundle c;
-    public final Long d;
-    public final d86 e;
-    public final boolean f;
-    public final u11 h;
-    public final Long n;
-    public final Integer r;
-    public final Integer s;
-    public final byte[] w;
-    public final e x;
-    public final int y;
+import java.util.Arrays;
+public final class t66 extends gyb implements l05 {
+    public final byte a;
+    public boolean b;
+    public final v66 c;
+    public final nz8 d;
+    public final Long e;
 
-    public t66(LaunchActivity launchActivity, d86 d86Var, TLObject tLObject, boolean z, Long l, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
-        this.b = launchActivity;
-        this.e = d86Var;
-        this.E = tLObject;
-        this.f = z;
-        this.d = l;
-        this.h = u11Var;
-        this.n = l2;
-        this.r = num;
-        this.s = num2;
-        this.w = bArr;
-        this.x = eVar;
-        this.y = i;
-        this.c = bundle;
+    public t66(v66 v66Var, nz8 nz8Var, Long l, v03 v03Var, byte b) {
+        super(2, v03Var);
+        this.a = b;
+        this.c = v66Var;
+        this.d = nz8Var;
+        this.e = l;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.E;
-        switch (b) {
+    public final v03 create(Object obj, v03 v03Var) {
+        switch (this.a) {
             case 0:
-                d86 d86Var = this.e;
-                TLObject tLObject = (TLObject) obj;
-                String str = LaunchActivity.D1;
-                try {
-                    d86Var.run();
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                }
-                boolean z = tLObject instanceof TLRPC.TL_messages_chats;
-                LaunchActivity launchActivity = this.b;
-                if (z) {
-                    TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject;
-                    if (!tL_messages_chats.chats.isEmpty()) {
-                        oj7.s1(launchActivity.P).d4(tL_messages_chats.chats, false);
-                        TLRPC.Chat chat = tL_messages_chats.chats.get(0);
-                        Long l = this.d;
-                        if (chat != null && this.f && bf2.R(chat)) {
-                            launchActivity.w0(Long.valueOf(-l.longValue()), null, this.h, null);
-                        } else if (chat != null && chat.forum) {
-                            Long l2 = this.n;
-                            Integer num = this.s;
-                            byte[] bArr = this.w;
-                            if (l2 != null) {
-                                launchActivity.l0(-l.longValue(), this.r, null, num, bArr, null, 0, -1);
-                            } else {
-                                launchActivity.l0(-l.longValue(), null, null, num, bArr, null, 0, -1);
-                            }
-                        }
-                        e eVar = this.x;
-                        Bundle bundle = this.c;
-                        if (eVar == null || oj7.s1(this.y).C(bundle, eVar, null, null)) {
-                            ((ActionBarLayout) launchActivity.N()).R(new gw1(bundle));
-                            return;
-                        }
-                        return;
-                    }
-                }
-                launchActivity.F0(dk.E(launchActivity, ki6.M0(2131751413, null), ki6.M0(2131748613, null)));
-                return;
+                return new t66(this.c, this.d, this.e, v03Var, (byte) 0);
             default:
-                int[] iArr = (int[]) obj;
-                String str2 = LaunchActivity.D1;
-                LaunchActivity launchActivity2 = this.b;
-                ir5 N = launchActivity2.N();
-                Bundle bundle2 = this.c;
-                if (!((ActionBarLayout) N).R(new gw1(bundle2))) {
-                    TLRPC.TL_channels_getChannels tL_channels_getChannels = new TLRPC.TL_channels_getChannels();
-                    TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
-                    Long l3 = this.d;
-                    tL_inputChannel.channel_id = l3.longValue();
-                    tL_channels_getChannels.id.add(tL_inputChannel);
-                    iArr[0] = ConnectionsManager.getInstance(launchActivity2.P).sendRequest(tL_channels_getChannels, new mx2(launchActivity2, this.e, this.f, l3, this.h, this.n, this.r, this.s, this.w, this.x, this.y, bundle2));
-                    return;
-                }
-                return;
+                return new t66(this.c, this.d, this.e, v03Var, (byte) 1);
         }
     }
 
-    public t66(LaunchActivity launchActivity, Bundle bundle, Long l, int[] iArr, d86 d86Var, boolean z, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i) {
-        this.b = launchActivity;
-        this.c = bundle;
-        this.d = l;
-        this.E = iArr;
-        this.e = d86Var;
-        this.f = z;
-        this.h = u11Var;
-        this.n = l2;
-        this.r = num;
-        this.s = num2;
-        this.w = bArr;
-        this.x = eVar;
-        this.y = i;
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fsc fscVar = fsc.a;
+        q13 q13Var = (q13) obj;
+        v03 v03Var = (v03) obj2;
+        switch (b) {
+            case 0:
+                return ((t66) create(q13Var, v03Var)).invokeSuspend(fscVar);
+            default:
+                return ((t66) create(q13Var, v03Var)).invokeSuspend(fscVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Long l = this.e;
+        nz8 nz8Var = this.d;
+        v66 v66Var = this.c;
+        r13 r13Var = r13.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        wjf.b(obj);
+                    } else {
+                        wzb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    wjf.b(obj);
+                    du4 data = v66Var.c.a.getData();
+                    this.b = true;
+                    obj = b9f.b(data, this);
+                    if (obj == r13Var) {
+                        return r13Var;
+                    }
+                }
+                fw7 fw7Var = (fw7) obj;
+                if (fw7Var != null) {
+                    nz8Var.getClass();
+                    Object obj2 = fw7Var.a.get(nz8Var);
+                    if (obj2 instanceof byte[]) {
+                        byte[] bArr = (byte[]) obj2;
+                        obj2 = Arrays.copyOf(bArr, bArr.length);
+                    }
+                    if (obj2 != null) {
+                        return obj2;
+                    }
+                    return l;
+                }
+                return l;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        wjf.b(obj);
+                        return obj;
+                    }
+                    wzb.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                wjf.b(obj);
+                lz8 lz8Var = v66Var.c;
+                u66 u66Var = new u66(nz8Var, l, null);
+                this.b = true;
+                Object a = lz8Var.a(new kz8(u66Var, null, (byte) 1), this);
+                if (a == r13Var) {
+                    return r13Var;
+                }
+                return a;
+        }
     }
 }

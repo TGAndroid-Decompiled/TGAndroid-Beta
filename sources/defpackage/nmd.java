@@ -1,58 +1,25 @@
 package defpackage;
-public final class nmd extends xmd {
-    public final transient xmd r;
 
-    public nmd(xmd xmdVar) {
-        super((byte) 3);
-        this.r = xmdVar;
-    }
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public abstract class nmd {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new q40((byte) 11));
+    public static File b;
 
-    @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override
-    public final Object get(int i) {
-        xmd xmdVar = this.r;
-        lkf.a(i, xmdVar.size());
-        return xmdVar.get((xmdVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        xmd xmdVar = this.r;
-        int lastIndexOf = xmdVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[16384];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read != -1) {
+                byteArrayOutputStream.write(bArr, 0, read);
+            } else {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
+            }
         }
-        return (xmdVar.size() - 1) - lastIndexOf;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        xmd xmdVar = this.r;
-        int indexOf = xmdVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
-        }
-        return (xmdVar.size() - 1) - indexOf;
-    }
-
-    @Override
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override
-    public final xmd y() {
-        return this.r;
-    }
-
-    @Override
-    public final xmd subList(int i, int i2) {
-        xmd xmdVar = this.r;
-        lkf.b(i, i2, xmdVar.size());
-        return xmdVar.subList(xmdVar.size() - i2, xmdVar.size() - i).y();
     }
 }

@@ -1,90 +1,136 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.WallpapersListActivity;
-public final class gg2 implements View.OnClickListener {
-    public final byte a;
-    public final vg2 b;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
+public final class gg2 extends hn1 {
+    public StaticLayout B0;
+    public int C0;
+    public final RectF D0;
 
-    public gg2(vg2 vg2Var, byte b) {
-        this.a = b;
-        this.b = vg2Var;
+    public gg2(f6c f6cVar, Context context, boolean z) {
+        super(f6cVar, context, z);
+        this.D0 = new RectF();
+    }
+
+    public static CharSequence j0(CharSequence charSequence, TextPaint textPaint) {
+        if (charSequence instanceof Spannable) {
+            Spannable spannable = (Spannable) charSequence;
+            for (j14 j14Var : (j14[]) spannable.getSpans(0, spannable.length(), j14.class)) {
+                spannable.removeSpan(j14Var);
+            }
+        }
+        return m14.n(charSequence, textPaint.getFontMetricsInt(), false, null, 0, 0.85f, 0);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        vg2 vg2Var = this.b;
-        switch (b) {
-            case 0:
-                b32 b32Var = vg2Var.N1;
-                p22 p22Var = b32Var.H1;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
-                jo joVar = vg2Var.P1;
-                if (p22Var == chatAttachAlertPhotoLayout) {
-                    joVar.setText(ki6.M0(2131752097, null));
-                    b32 b32Var2 = vg2Var.N1;
-                    if (b32Var2.x1 == null) {
-                        p22[] p22VarArr = b32Var2.F1;
-                        Context context = b32Var2.getContext();
-                        cyb cybVar = b32Var2.a;
-                        ?? p22Var2 = new p22(b32Var2, cybVar, context);
-                        p22Var2.K = bm.M(80.0f);
-                        p22Var2.N = (byte) 3;
-                        cv cvVar = new cv(p22Var2, context, cybVar, (byte) 7);
-                        p22Var2.J = cvVar;
-                        uz0 uz0Var = new uz0(p22Var2, context);
-                        p22Var2.M = uz0Var;
-                        cvVar.setAdapter(uz0Var);
-                        cvVar.setClipToPadding(false);
-                        cvVar.setItemAnimator(null);
-                        cvVar.setLayoutAnimation(null);
-                        cvVar.setVerticalScrollBarEnabled(false);
-                        izb.l(cvVar, 21, gyb.u5, cybVar);
-                        p22Var2.addView(cvVar, l3f.c(-1.0f, -1));
-                        p22Var2.a(cvVar);
-                        cvVar.setOnScrollListener(new y(p22Var2, (byte) 18));
-                        js0 js0Var = new js0(p22Var2, p22Var2.K, (byte) 1);
-                        p22Var2.L = js0Var;
-                        js0Var.O = new is1(p22Var2, (byte) 1);
-                        cvVar.setLayoutManager(js0Var);
-                        b32Var2.x1 = p22Var2;
-                        p22VarArr[13] = p22Var2;
-                        p22Var2.setDelegate(new dx(b32Var2, (byte) 4));
-                    }
-                    b32Var2.d1(b32Var2.x1);
-                    z32 z32Var = vg2Var.N1.x1;
-                    boolean z = vg2Var.C1;
-                    uz0 uz0Var2 = z32Var.M;
-                    ((ArrayList) uz0Var2.e).clear();
-                    WallpapersListActivity.B0((ArrayList) uz0Var2.e, z);
-                    uz0Var2.f();
-                    return;
-                }
-                joVar.setText(ki6.M0(2131745171, null));
-                b32 b32Var3 = vg2Var.N1;
-                b32Var3.d1(b32Var3.p1);
-                return;
-            case 1:
-                if (vg2Var.E0()) {
-                    vg2Var.I0(true);
-                    vg2Var.P0(true);
-                    return;
-                }
-                vg2Var.dismiss();
-                return;
-            case 2:
-                if (vg2Var.I1 == null) {
-                    vg2Var.K0(!vg2Var.C1);
-                    return;
-                }
-                return;
-            default:
-                vg2Var.z0(false);
-                return;
+    public final StaticLayout C(int i, TextPaint textPaint, CharSequence charSequence) {
+        this.B0 = null;
+        this.C0 = 0;
+        if (!this.i0) {
+            return super.C(i, textPaint, charSequence);
         }
+        CharSequence j0 = j0(charSequence, textPaint);
+        StaticLayout staticLayout = new StaticLayout(m14.n(cm.V2(on6.M0(2131743886, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        this.B0 = staticLayout;
+        this.C0 = cm.M(12.0f) + staticLayout.getHeight();
+        return new StaticLayout(j0, textPaint, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+    }
+
+    @Override
+    public final void G(Canvas canvas) {
+        if (this.B0 == null) {
+            return;
+        }
+        canvas.save();
+        canvas.translate((getLayoutWidth() - this.B0.getWidth()) / 2, getTextY() - this.C0);
+        this.B0.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final RectF O(int i) {
+        if (this.B0 == null) {
+            return null;
+        }
+        float measuredWidth = getMeasuredWidth() / 2;
+        float textWidth = (getTextWidth() / 2.0f) + measuredWidth + cm.M(17.0f);
+        int textHeight = getTextHeight() + i + this.C0;
+        RectF rectF = this.D0;
+        rectF.set((measuredWidth - (getTextWidth() / 2.0f)) - cm.M(17.0f), i, textWidth, cm.M(28.0f) + textHeight);
+        return rectF;
+    }
+
+    @Override
+    public final int R(int i) {
+        float f;
+        if (this.i0) {
+            if (this.L) {
+                f = 28.0f;
+            } else {
+                f = 82.0f;
+            }
+            return Math.min(i - cm.M(f), cm.M(272.0f));
+        }
+        return i;
+    }
+
+    @Override
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    @Override
+    public int getCardExtraHeight() {
+        if (this.B0 != null) {
+            return cm.M(24.0f) + this.C0;
+        }
+        return 0;
+    }
+
+    @Override
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override
+    public mg7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override
+    public ed2 getItemType() {
+        return ed2.O;
+    }
+
+    @Override
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override
+    public TextPaint getTextLayoutPaint() {
+        if (this.i0) {
+            return (TextPaint) T("paintChatActionText3");
+        }
+        return super.getTextLayoutPaint();
+    }
+
+    @Override
+    public int getTextTopOffset() {
+        if (this.B0 != null) {
+            return cm.M(11.0f) + this.C0;
+        }
+        return 0;
     }
 }

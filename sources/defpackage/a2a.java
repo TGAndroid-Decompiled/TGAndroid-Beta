@@ -1,12 +1,9 @@
 package defpackage;
-public interface a2a {
-    int a();
 
-    void b();
-
-    boolean j();
-
-    int o(long j);
-
-    int t(rq4 rq4Var, nc3 nc3Var, int i);
+import android.view.View;
+public final class a2a implements View.OnLongClickListener {
+    @Override
+    public final boolean onLongClick(View view) {
+        return true;
+    }
 }

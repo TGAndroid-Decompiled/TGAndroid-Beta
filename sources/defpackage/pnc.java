@@ -1,177 +1,152 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import java.lang.ref.WeakReference;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.security.MessageDigest;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class pnc implements w34 {
-    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
-    public boolean a;
-    public int b;
-    public Object c;
+import android.content.Context;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.ProfileActivity;
+public final class pnc implements yvc {
+    public final byte a;
+    public final long b;
+    public final Object c;
+    public final Object d;
 
-    public pnc(MessageDigest messageDigest, int i) {
-        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
-        this.c = messageDigest;
-        this.b = i;
+    public pnc(Object obj, long j, TLObject tLObject, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = tLObject;
     }
 
-    public static long b(int i, boolean z, byte[] bArr) {
-        long j = bArr[0] & 255;
-        if (z) {
-            j &= ~d[i - 1];
-        }
-        for (int i2 = 1; i2 < i; i2++) {
-            j = (j << 8) | (bArr[i2] & 255);
-        }
-        return j;
-    }
-
-    public final boolean a() {
-        h54 h54Var;
-        az1 az1Var;
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        if (chatActivityEnterView.m4) {
-            if ((chatActivityEnterView.o4 || (az1Var = chatActivityEnterView.F0) == null || az1Var.length() <= 0) && (h54Var = chatActivityEnterView.V0.z0) != null && h54Var.b() > 0 && !chatActivityEnterView.Z3) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean c(Bitmap bitmap) {
-        Bitmap bitmap2;
-        int i;
-        if (this.a) {
-            WeakReference weakReference = (WeakReference) this.c;
-            if (weakReference != null) {
-                bitmap2 = (Bitmap) weakReference.get();
-            } else {
-                bitmap2 = null;
-            }
-            if (bitmap2 == bitmap) {
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    i = bitmap.getGenerationId();
+    @Override
+    public final void a(Object obj) {
+        ?? r0;
+        String a0;
+        byte b = this.a;
+        pd5 pd5Var = null;
+        boolean z = true;
+        long j = this.b;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                boc bocVar = (boc) obj3;
+                ug7 ug7Var = (ug7) obj2;
+                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
+                TLRPC.Message message = ug7Var.k;
+                message.summaryText = tL_textWithEntities;
+                if (tL_textWithEntities == null) {
+                    message.summarizedOpen = false;
+                }
+                bocVar.getMessagesStorage().c2(j, ug7Var.k);
+                v18.f(bocVar.currentAccount).k(131, ug7Var, Boolean.TRUE);
+                return;
+            case 1:
+                DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;
+                Long l = (Long) obj;
+                cm.r((cb3) obj2);
+                if (!dataSettingsActivity.Z && System.currentTimeMillis() - j <= 120) {
+                    z = false;
+                }
+                dataSettingsActivity.Z = z;
+                dataSettingsActivity.b0 = l.longValue();
+                dataSettingsActivity.a0 = false;
+                if (dataSettingsActivity.a != null && (r0 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.A0(r0 == true ? 1 : 0);
+                    return;
+                }
+                return;
+            case 2:
+                Runnable runnable = (Runnable) obj;
+                ((ee) obj2).r(150L);
+                bp3 bp3Var = ((yn3) obj3).b;
+                Boolean bool = bp3Var.K.bot_participant;
+                if (bool != null && bool.booleanValue()) {
+                    bp3Var.getMessagesController().k(this.b, bp3Var.getMessagesController().X1(Long.valueOf(bp3Var.L)), null, bp3Var, false, runnable, new pe(runnable, (byte) 12));
+                    return;
                 } else {
-                    i = 0;
+                    runnable.run();
+                    return;
                 }
-                if (i == this.b) {
-                    return false;
+            case 3:
+                i45 i45Var = (i45) obj3;
+                i45Var.d(j).c = (ArrayList) obj;
+                i45Var.f(j, (TL_payments.TL_StarGiftAuctionState) obj2);
+                return;
+            case 4:
+                yvc yvcVar = (yvc) obj2;
+                pd5 pd5Var2 = (pd5) obj;
+                if (j == ((ge5) obj3).l()) {
+                    pd5Var = pd5Var2;
                 }
-                return true;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final void d() {
-        int i;
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        pwa pwaVar = chatActivityEnterView.b2;
-        if (a()) {
-            AnimatorSet animatorSet = chatActivityEnterView.q4;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            chatActivityEnterView.t4 = true;
-            this.a = chatActivityEnterView.o4;
-            chatActivityEnterView.o4 = true;
-            uv7.e().k(uv7.l1, 1);
-            int height = ((((pwaVar.getHeight() - bm.m) - bm.n) - bm.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
-            chatActivityEnterView.s4 = height;
-            if (chatActivityEnterView.G2 == 2) {
-                int M = bm.M(175.0f);
-                Point point = bm.q;
-                if (point.x > point.y) {
-                    i = chatActivityEnterView.n3;
+                yvcVar.a(pd5Var);
+                return;
+            case 5:
+                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
+                ((ln7) obj3).run();
+                if (!((Boolean) obj).booleanValue()) {
+                    r78.g(j);
+                    r78.s(2131749455, tL_messageActionStarGiftOnchainOffer.gift);
+                    return;
+                }
+                return;
+            case 6:
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                String str = (String) obj2;
+                if (((Boolean) obj).booleanValue()) {
+                    a0 = on6.a0(null, null, 2131749447, str, j88.n(j));
                 } else {
-                    i = chatActivityEnterView.m3;
+                    a0 = on6.a0(null, null, 2131749527, str);
                 }
-                chatActivityEnterView.s4 = Math.min(height, M + i);
-            }
-            if (chatActivityEnterView.F7 == null) {
-                chatActivityEnterView.V0.getLayoutParams().height = chatActivityEnterView.s4;
-            }
-            chatActivityEnterView.V0.setLayerType(2, null);
-            pwaVar.requestLayout();
-            if (chatActivityEnterView.i6) {
-                pwaVar.setForeground(new mc1(chatActivityEnterView));
-            }
-            this.b = (int) chatActivityEnterView.getTranslationY();
-            e02 e02Var = chatActivityEnterView.O3;
-            if (e02Var != null) {
-                e02Var.P0();
-            }
-        }
-    }
-
-    public final long e(yd3 yd3Var, boolean z, boolean z2, int i) {
-        int i2;
-        byte[] bArr = (byte[]) this.c;
-        if (!this.a) {
-            if (!yd3Var.d(bArr, 0, 1, z)) {
-                return -1L;
-            }
-            int i3 = bArr[0] & 255;
-            int i4 = 0;
-            while (true) {
-                if (i4 < 8) {
-                    if ((d[i4] & i3) != 0) {
-                        i2 = i4 + 1;
-                        break;
-                    }
-                    i4++;
-                } else {
-                    i2 = -1;
-                    break;
+                j88.x(tL_starGiftUnique, a0, null);
+                return;
+            case 7:
+                RectF rectF = ProfileActivity.v7;
+                ((ProfileActivity) obj3).N2((Context) obj2, j, (TL_payments.connectedBotStarRef) obj);
+                return;
+            case 8:
+                pcb pcbVar = (pcb) obj3;
+                ep7 ep7Var = (ep7) obj2;
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus != null && tL_premium_boostsStatus.level < ep7Var.q4.h2.f()) {
+                    dj1 G0 = ep7Var.G0();
+                    long j2 = this.b;
+                    G0.b(j2, tL_premium_boostsStatus, new rnc(pcbVar, tL_premium_boostsStatus, j2, ep7Var, (byte) 8));
+                    return;
                 }
-            }
-            this.b = i2;
-            if (i2 != -1) {
-                this.a = true;
-            } else {
-                vrb.b("No valid varint length mask found");
-                return 0L;
-            }
+                pcbVar.e2.setLoading(false);
+                pcbVar.A2(true);
+                return;
+            default:
+                ppb ppbVar = (ppb) obj3;
+                c0d c0dVar = (c0d) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                if (!ppbVar.h && ppbVar.p == c0dVar) {
+                    StringBuilder sb = new StringBuilder("Dictation: captions: ");
+                    sb.append(arrayList.size());
+                    sb.append(" chunks kept, read in ");
+                    sb.append(SystemClock.elapsedRealtime() - j);
+                    le9.s(" ms", sb);
+                    ppbVar.q = arrayList;
+                    ppbVar.r = true;
+                    ppbVar.a();
+                    ppbVar.m();
+                    return;
+                }
+                return;
         }
-        int i5 = this.b;
-        if (i5 > i) {
-            this.a = false;
-            return -2L;
-        }
-        if (i5 != 1) {
-            yd3Var.d(bArr, 1, i5 - 1, false);
-        }
-        this.a = false;
-        return b(this.b, z2, bArr);
     }
 
-    public final void f(Bitmap bitmap) {
-        WeakReference weakReference;
-        int i;
-        if (bitmap != null) {
-            weakReference = new WeakReference(bitmap);
-        } else {
-            weakReference = null;
-        }
-        this.c = weakReference;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            i = bitmap.getGenerationId();
-        } else {
-            i = 0;
-        }
-        this.b = i;
-        this.a = true;
-    }
-
-    public pnc() {
-        this.c = new byte[8];
+    public pnc(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

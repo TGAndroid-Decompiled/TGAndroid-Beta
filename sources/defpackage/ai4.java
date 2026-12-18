@@ -1,43 +1,87 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import android.widget.PopupWindow;
-public final class ai4 implements PopupWindow.OnDismissListener {
-    public final byte a;
-    public final FrameLayout b;
-    public final View c;
-    public final ViewTreeObserver.OnPreDrawListener d;
-    public final ViewGroup e;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
+public final class ai4 {
+    public final lf3 a;
+    public th4 b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public e g;
 
-    public ai4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
-        this.a = b;
-        this.e = viewGroup;
-        this.c = view;
-        this.b = frameLayout;
-        this.d = onPreDrawListener;
+    public ai4(au3 au3Var, lf3 lf3Var) {
+        this.a = lf3Var;
     }
 
-    @Override
-    public final void onDismiss() {
-        byte b = this.a;
-        View view = this.c;
-        ViewGroup viewGroup = this.e;
-        switch (b) {
-            case 0:
-                ((ii4) viewGroup).y = null;
-                n91 n91Var = (n91) view;
-                n91Var.animate().cancel();
-                n91Var.animate().alpha(0.0f).setDuration(150L).setListener(new zi2(this, (byte) 26));
-                return;
-            default:
-                ((cc6) viewGroup).s = null;
-                n91 n91Var2 = (n91) view;
-                n91Var2.animate().cancel();
-                n91Var2.animate().alpha(0.0f).setDuration(150L).setListener(new sx4(this, (byte) 19));
-                return;
+    public final void a(th4 th4Var, boolean z, boolean z2) {
+        boolean z3;
+        b();
+        this.b = th4Var;
+        this.c = SystemClock.uptimeMillis();
+        this.d = z;
+        if (z && z2) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.e = z3;
+        this.g = null;
+        this.f = true;
+    }
+
+    public final void b() {
+        Integer num;
+        th4 th4Var = this.b;
+        if (th4Var != null) {
+            this.b = null;
+            if (this.e) {
+                num = Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c));
+            } else {
+                num = null;
+            }
+            String str = this.a.b;
+            if (th4Var == qh4.h) {
+                qh4.h = null;
+            }
+            th4Var.i = num;
+            if (str != null) {
+                qh4.e.postRunnable(new kh4(str, th4Var, (byte) 0));
+            }
+        }
+    }
+
+    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
+        boolean z4;
+        boolean z5 = false;
+        if (this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        th4 th4Var = this.b;
+        if (th4Var != null && (!z || z4)) {
+            this.e = true;
+        }
+        if (th4Var != null && !z && this.g == null) {
+            this.g = eVar;
+        }
+        e eVar2 = this.g;
+        if (eVar2 != null && eVar != eVar2) {
+            z5 = true;
+        }
+        if (th4Var != null && this.e && (z4 || (!this.d ? !((!z2 || this.f) && !z5) : !z3))) {
+            b();
+        }
+        this.f = z2;
+    }
+
+    public final void d(long j) {
+        if (this.b != null) {
+            if ((!this.d || !this.e) && j >= this.c + 1000) {
+                b();
+            }
         }
     }
 }

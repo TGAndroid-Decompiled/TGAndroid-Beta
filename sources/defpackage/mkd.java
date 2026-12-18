@@ -1,26 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-public final class mkd implements nsd, uv3, et2, tuf {
-    @Override
-    public final Object H(mo2 mo2Var) {
-        return new zi9(mo2Var.e(yle.class));
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
+public abstract class mkd {
+    public static final boolean a;
+    public static final WeakHashMap b;
+
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    @Override
-    public final int a(Context context, String str, boolean z) {
-        return wv3.d(context, str, z);
+    public static void a(WebView webView, String str, Set set, lkd lkdVar) {
+        if (pkd.c.b()) {
+            c(webView).a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new l01(new pf9(lkdVar, (byte) 21)));
+            return;
+        }
+        nhc.i("This method is not supported by the current version of the framework and the current WebView APK");
     }
 
-    @Override
-    public final int b(Context context, String str) {
-        return wv3.a(context, str);
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
     }
 
-    @Override
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public static rkd c(WebView webView) {
+        if (pkd.e.b() && a) {
+            WeakHashMap weakHashMap = b;
+            rkd rkdVar = (rkd) weakHashMap.get(webView);
+            if (rkdVar == null) {
+                rkd rkdVar2 = new rkd(qkd.a.createWebView(webView));
+                weakHashMap.put(webView, rkdVar2);
+                return rkdVar2;
+            }
+            return rkdVar;
+        }
+        return new rkd(qkd.a.createWebView(webView));
     }
 }

@@ -1,17 +1,14 @@
 package defpackage;
-public final class w4e implements iz7 {
-    public static final w4e a = new Object();
+public abstract class w4e {
+    public static final Class a;
 
     static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
+        } catch (ClassNotFoundException unused) {
+            cls = null;
         }
-        throw new ClassCastException();
+        a = cls;
     }
 }

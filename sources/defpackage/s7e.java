@@ -1,24 +1,46 @@
 package defpackage;
+public final class s7e extends z7e {
+    public final transient int r;
+    public final transient int s;
+    public final z7e w;
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-public final class s7e extends c4 {
-    public static final Parcelable.Creator<s7e> CREATOR = new m5e((byte) 8);
-    public final int a;
-    public final ParcelFileDescriptor b;
-
-    public s7e(int i, ParcelFileDescriptor parcelFileDescriptor) {
-        this.a = i;
-        this.b = parcelFileDescriptor;
+    public s7e(z7e z7eVar, int i, int i2) {
+        super((byte) 4);
+        this.w = z7eVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.k(parcel, 3, this.b, i);
-        q9f.s(parcel, r);
+    public final Object get(int i) {
+        irf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final z7e subList(int i, int i2) {
+        irf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

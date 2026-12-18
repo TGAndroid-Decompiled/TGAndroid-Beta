@@ -1,21 +1,14 @@
 package defpackage;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 public abstract class pdf {
-    public static final Object a(j3a j3aVar, j3a j3aVar2, jw4 jw4Var) {
-        Object js2Var;
-        Object C;
-        try {
-            zhc.a(2, jw4Var);
-            js2Var = jw4Var.invoke(j3aVar2, j3aVar);
-        } catch (Throwable th) {
-            js2Var = new js2(th, false);
-        }
-        m03 m03Var = m03.a;
-        if (js2Var != m03Var && (C = j3aVar.C(js2Var)) != iqd.b) {
-            if (!(C instanceof js2)) {
-                return iqd.a(C);
-            }
-            throw ((js2) C).a;
-        }
-        return m03Var;
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
+
+    public static boolean a(defpackage.i96 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pdf.a(i96, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
     }
 }

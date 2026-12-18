@@ -1,94 +1,36 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Set;
-public final class jfd extends efd implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final jfd x;
-    public transient ifd n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+import org.telegram.tgnet.TLRPC;
+public final class jfd implements yvc {
+    public final byte a;
+    public final nfd b;
 
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new jfd(objArr, objArr);
-    }
-
-    public jfd(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
+    public jfd(nfd nfdVar, byte b) {
+        this.a = b;
+        this.b = nfdVar;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            int length = this.s.length;
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    if (containsAll(set)) {
-                        return true;
+    public final void a(Object obj) {
+        n7 n7Var;
+        byte b = this.a;
+        nfd nfdVar = this.b;
+        switch (b) {
+            case 0:
+                nfdVar.m0((String) obj);
+                return;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!nfdVar.isFinished && (n7Var = nfdVar.R) != null) {
+                    if (user == null) {
+                        cm.f3(new kfd(nfdVar, (byte) 1));
+                        return;
                     }
-                    return false;
+                    cm.w1(n7Var);
+                    nfdVar.t0(null, user);
+                    return;
                 }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override
-    public final int i() {
-        return 0;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        ifd ifdVar = this.n;
-        if (ifdVar == null) {
-            ffd ffdVar = hfd.n;
-            ifdVar = ifd.s;
-            this.n = ifdVar;
-        }
-        return ifdVar.listIterator(0);
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return 0;
     }
 }

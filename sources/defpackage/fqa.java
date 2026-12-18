@@ -1,18 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.ClippingImageView;
-public final class fqa extends ClippingImageView {
-    public final wpa S;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class fqa implements View.OnClickListener {
+    public final TLRPC.TL_authorization a;
+    public final kqa b;
 
-    public fqa(Context context, wpa wpaVar) {
-        super(context);
-        this.S = wpaVar;
+    public fqa(kqa kqaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = kqaVar;
+        this.a = tL_authorization;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.S.invalidate();
+    public final void onClick(View view) {
+        this.b.x0(this.a.ip);
     }
 }

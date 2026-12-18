@@ -1,49 +1,31 @@
 package defpackage;
+public final class z93 extends ch8 {
+    public final byte c;
+    public final float d;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class z93 implements View.OnClickListener {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-
-    public z93(v06 v06Var, boolean z, ku7 ku7Var, String str) {
-        this.a = (byte) 1;
-        this.d = v06Var;
-        this.b = z;
-        this.e = ku7Var;
-        this.c = str;
+    public z93(float f, byte b) {
+        super(0, Float.valueOf(Math.max(f, 0.0f)));
+        this.c = b;
+        switch (b) {
+            case 1:
+                super(2, Float.valueOf(Math.max(f, 0.0f)));
+                this.d = Math.max(f, 0.0f);
+                return;
+            default:
+                this.d = Math.max(f, 0.0f);
+                return;
+        }
     }
 
     @Override
-    public final void onClick(android.view.View r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z93.onClick(android.view.View):void");
-    }
-
-    public z93(u98 u98Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
-        this.a = (byte) 2;
-        this.d = u98Var;
-        this.c = arrayList;
-        this.e = tL_secureRequiredType;
-        this.b = z;
-    }
-
-    public z93(ecb ecbVar, TLRPC.User user, int i, cyb cybVar) {
-        this.a = (byte) 7;
-        this.d = ecbVar;
-        this.c = user;
-        this.b = i;
-        this.e = cybVar;
-    }
-
-    public z93(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = obj2;
-        this.b = z;
-        this.e = obj3;
+    public final String toString() {
+        byte b = this.c;
+        float f = this.d;
+        switch (b) {
+            case 0:
+                return "[Dash: length=" + f + "]";
+            default:
+                return "[Gap: length=" + f + "]";
+        }
     }
 }

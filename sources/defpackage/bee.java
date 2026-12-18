@@ -1,17 +1,45 @@
 package defpackage;
-public final class bee implements iz7 {
-    public static final bee a = new Object();
 
-    static {
-        n4c.y(n4c.q(g0e.class, new yyd(1)));
+import android.os.Build;
+public abstract class bee {
+    public static int a(dl0 dl0Var, cl0 cl0Var) {
+        byte b = dl0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (cl0Var != null) {
+            return 15;
+        }
+        return 255;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public static boolean b(int i) {
+        if ((i & 32768) != 0) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public static boolean c(int i) {
+        if (i != 15 && i != 255) {
+            if (i != 32768) {
+                if (i != 32783) {
+                    if (i != 33023 && i != 0) {
+                        return false;
+                    }
+                    return true;
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 <= 29) {
+                    return false;
+                }
+                return true;
+            } else if (Build.VERSION.SDK_INT < 30) {
+                return false;
+            } else {
+                return true;
+            }
+        }
+        return true;
     }
 }

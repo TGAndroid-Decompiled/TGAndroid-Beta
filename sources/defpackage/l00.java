@@ -1,9 +1,24 @@
 package defpackage;
+public final class l00 implements Runnable {
+    public final byte a;
+    public final v00 b;
 
-import android.view.MotionEvent;
-public final class l00 extends m35 {
+    public l00(v00 v00Var, byte b) {
+        this.a = b;
+        this.b = v00Var;
+    }
+
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public final void run() {
+        byte b = this.a;
+        v00 v00Var = this.b;
+        switch (b) {
+            case 0:
+                v00Var.onBackPressed();
+                return;
+            default:
+                v00Var.V0();
+                return;
+        }
     }
 }

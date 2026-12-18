@@ -1,29 +1,38 @@
 package defpackage;
-public final class p2d implements Runnable {
-    public final byte a;
-    public final t2d b;
 
-    public p2d(t2d t2dVar, byte b) {
-        this.a = b;
-        this.b = t2dVar;
+import android.view.View;
+import java.util.ArrayList;
+public final class p2d implements View.OnAttachStateChangeListener {
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        o2d a;
+        q2d q2dVar = (q2d) view.getTag(2131296699);
+        if (q2dVar != null && (a = yof.a(view, q2dVar)) != null) {
+            ArrayList arrayList = q2dVar.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((oo9) a.a.b).add((t85) obj);
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        t2d t2dVar = this.b;
-        switch (b) {
-            case 0:
-                t2dVar.i();
-                return;
-            default:
-                Runnable runnable = t2dVar.d0;
-                t2dVar.d0 = null;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
+    public final void onViewDetachedFromWindow(View view) {
+        o2d o2dVar;
+        q2d q2dVar = (q2d) view.getTag(2131296699);
+        if (q2dVar != null && (o2dVar = q2dVar.b) != null) {
+            ArrayList arrayList = q2dVar.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((oo9) o2dVar.a.b).remove((t85) obj);
+            }
+            q2dVar.b = null;
         }
     }
 }

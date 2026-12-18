@@ -1,16 +1,17 @@
 package defpackage;
+public final class bse implements j58 {
+    public static final bse a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class bse implements IInterface {
-    public final IBinder a;
-
-    public bse(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

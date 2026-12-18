@@ -1,17 +1,42 @@
 package defpackage;
-public final class bde implements iz7 {
-    public static final bde a = new Object();
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)), 5)), 6)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class bde extends oa5 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
+        if (queryLocalInterface instanceof dje) {
+            return (dje) queryLocalInterface;
+        }
+        return new dje(iBinder);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final lf4[] f() {
+        return nae.b;
+    }
+
+    @Override
+    public final int i() {
+        return 261200000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.cloudmessaging.service.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

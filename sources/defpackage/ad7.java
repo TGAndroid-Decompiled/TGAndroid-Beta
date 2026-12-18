@@ -2,129 +2,134 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class ad7 extends gg9 {
-    public final ArrayList g3;
-    public final gn h3;
-    public final gn i3;
-    public final lp3 j3;
-    public final ed7 k3;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class ad7 extends ViewGroup {
+    public final GestureDetector a;
+    private final Path b;
+    public final RectF c;
+    public boolean d;
+    public final bd7 e;
 
-    public ad7(ed7 ed7Var, Context context, cyb cybVar) {
-        super(context, cybVar);
-        this.k3 = ed7Var;
-        this.g3 = new ArrayList(10);
-        f73 f73Var = f73.h;
-        this.h3 = new gn(this, 0L, 360L, f73Var);
-        this.i3 = new gn(this, 0L, 360L, f73Var);
-        this.j3 = new lp3((byte) 8);
+    public ad7(bd7 bd7Var, Context context) {
+        super(context);
+        this.e = bd7Var;
+        this.a = new GestureDetector(getContext(), new fr3(this, (byte) 1));
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = true;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ad7.dispatchDraw(android.graphics.Canvas):void");
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        yd2 yd2Var;
-        ed7 ed7Var = this.k3;
-        if (ed7Var.w && ((view == (yd2Var = ed7Var.Q) && yd2Var != null && yd2Var.getCurrentPosition() == null) || view == ed7Var.X)) {
-            return false;
-        }
-        if (!(view instanceof yd2)) {
-            return true;
-        }
-        yd2 yd2Var2 = (yd2) view;
-        yd2Var2.setInvalidatesParent(true);
-        yd2Var2.R0(canvas);
-        canvas.save();
-        canvas.translate(yd2Var2.getX(), yd2Var2.getY());
-        canvas.scale(yd2Var2.getScaleX(), yd2Var2.getScaleY(), yd2Var2.getPivotX(), yd2Var2.getPivotY());
-        if (yd2Var2.K0() && yd2Var2.getCurrentPosition() == null) {
-            canvas.save();
-            canvas.translate(0.0f, yd2Var2.getPaddingTop());
-            yd2Var2.L0(canvas, true, false);
-            canvas.restore();
-        }
-        canvas.restore();
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.save();
-        canvas.translate(yd2Var2.getX(), yd2Var2.getY() + yd2Var2.getPaddingTop());
-        canvas.scale(yd2Var2.getScaleX(), yd2Var2.getScaleY(), yd2Var2.getPivotX(), yd2Var2.getPivotY());
-        if (yd2Var2.getCurrentPosition() != null && (((yd2Var2.getCurrentPosition().l & yd2Var2.B()) != 0 && (yd2Var2.getCurrentPosition().l & 1) != 0) || (yd2Var2.getCurrentMessagesGroup() != null && yd2Var2.getCurrentMessagesGroup().i))) {
-            yd2Var2.P0(yd2Var2.getAlpha(), canvas, false);
-        }
-        if (yd2Var2.getCurrentPosition() != null && (((yd2Var2.getCurrentPosition().l & 8) != 0 && (yd2Var2.getCurrentPosition().l & 1) != 0) || (yd2Var2.getCurrentMessagesGroup() != null && yd2Var2.getCurrentMessagesGroup().i))) {
-            yd2Var2.p1(canvas, yd2Var2.getAlpha(), null);
-            yd2Var2.U0(canvas, yd2Var2.getAlpha());
-        }
-        if (yd2Var2.getCurrentPosition() != null) {
-            yd2Var2.g1(canvas, yd2Var2.getAlpha());
-        }
-        if (yd2Var2.getCurrentPosition() == null || yd2Var2.getCurrentPosition().h) {
-            yd2Var2.y1(yd2Var2.getAlpha(), canvas, true);
-        }
-        yd2Var2.h1(canvas);
-        yd2Var2.getTransitionParams().d();
-        canvas.restore();
-        yd2Var2.setInvalidatesParent(false);
-        return drawChild;
+    public final void onDraw(Canvas canvas) {
+        this.e.c.draw(canvas);
+        super.onDraw(canvas);
     }
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getTop() != 0 && (childAt instanceof dd7)) {
-                dd7 dd7Var = (dd7) childAt;
-                dd7Var.je = childAt.getTop();
-                dd7Var.ke = childAt.getBottom();
-                dd7Var.le = dd7Var.getMessageObject().f1();
-            }
+        int height = getHeight();
+        bd7 bd7Var = this.e;
+        int i5 = bd7Var.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = bd7Var.f;
+        int i6 = bd7Var.b;
+        int c = (height - bd7Var.c()) / 2;
+        int width = getWidth();
+        f99 f99Var = bd7Var.h;
+        int measuredWidth = (width - f99Var.getMeasuredWidth()) / 2;
+        f99Var.layout(measuredWidth, c, f99Var.getMeasuredWidth() + measuredWidth, f99Var.getMeasuredHeight() + c);
+        yc7 yc7Var = bd7Var.n;
+        yc7Var.layout(f99Var.getLeft(), f99Var.getTop(), f99Var.getRight(), yc7Var.getMeasuredHeight() + f99Var.getTop());
+        int w = le9.w(12.0f, f99Var.getMeasuredHeight(), c);
+        TextView textView = bd7Var.d;
+        textView.layout(cm.M(16.0f) + f99Var.getLeft(), w, f99Var.getRight() - cm.M(16.0f), textView.getMeasuredHeight() + w);
+        int measuredHeight = textView.getMeasuredHeight() + w;
+        TextView textView2 = bd7Var.e;
+        int i7 = 8;
+        if (textView2.getVisibility() != 8) {
+            int M = cm.M(4.0f) + measuredHeight;
+            textView2.layout(textView.getLeft(), M, textView.getRight(), textView2.getMeasuredHeight() + M);
+            measuredHeight = textView2.getMeasuredHeight() + M;
         }
-        super.onLayout(z, i, i2, i3, i4);
+        int M2 = cm.M(12.0f) + measuredHeight;
+        bd7Var.c.setBounds(f99Var.getLeft() - i6, f99Var.getTop() - i5, f99Var.getRight() + i6, i5 + M2);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.layout((f99Var.getRight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + i6, M2, f99Var.getRight() + i6, actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight() + M2);
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getBottom() < i4) {
+            i7 = 0;
+        }
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setVisibility(i7);
+        int M3 = cm.M(6.0f);
+        RectF rectF = this.c;
+        rectF.set(f99Var.getLeft(), f99Var.getTop(), f99Var.getRight(), f99Var.getTop() + (M3 << 1));
+        this.b.reset();
+        Path path = this.b;
+        float f = M3;
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, f, f, direction);
+        rectF.set(i, f99Var.getTop() + M3, i3, i4);
+        this.b.addRect(rectF, direction);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        float f;
-        int measuredHeight;
-        int l;
-        int i3;
-        ed7 ed7Var = this.k3;
-        if (ed7Var.N.isEmpty()) {
-            f = -6.0f;
-        } else {
-            f = 48.0f;
+        setWillNotDraw(false);
+        super.onMeasure(i, i2);
+        int min = Math.min(Math.min(getMeasuredWidth(), getMeasuredHeight()), (int) (getMeasuredHeight() * 0.66d)) - (cm.M(12.0f) << 1);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE);
+        bd7 bd7Var = this.e;
+        f99 f99Var = bd7Var.h;
+        f99Var.measure(makeMeasureSpec, makeMeasureSpec);
+        bd7Var.n.measure(makeMeasureSpec, makeMeasureSpec);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(min - (cm.M(16.0f) << 1), 1073741824);
+        bd7Var.d.measure(makeMeasureSpec2, 0);
+        bd7Var.e.measure(makeMeasureSpec2, 0);
+        bd7Var.f.measure(View.MeasureSpec.makeMeasureSpec(f99Var.getMeasuredWidth() + (bd7Var.b << 1), Integer.MIN_VALUE), 0);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Point point = cm.q;
+        int i5 = point.x;
+        int i6 = point.y;
+        bd7 bd7Var = this.e;
+        if (i5 > i6) {
+            super/*android.app.Dialog*/.dismiss();
         }
-        int M = bm.M(f);
-        ViewGroup viewGroup = ed7Var.Z;
-        if (viewGroup == null) {
-            measuredHeight = 0;
-        } else {
-            measuredHeight = viewGroup.getMeasuredHeight();
+        if (i != i3 && i2 != i4) {
+            if (!this.d) {
+                bd7Var.f();
+            }
+            this.d = false;
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, ((bm.q.y - (M + measuredHeight)) - bm.M(8.0f)) - ed7Var.d.b), Integer.MIN_VALUE));
-        if (ed7Var.p0) {
-            l = ed7Var.Y;
-        } else {
-            l = ed7Var.W.l();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e.c && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        int max = Math.max(bm.M(12.0f) + l, -((bm.M(7.0f) + ed7Var.r0[0]) - getMeasuredWidth()));
-        int i4 = ed7Var.O;
-        int measuredWidth = getMeasuredWidth() - max;
-        if (ed7Var.P.i()) {
-            i3 = 0;
-        } else {
-            i3 = 40;
-        }
-        float max2 = Math.max(1, getMeasuredWidth() - max) / Math.max(1, ((getMeasuredWidth() - max) - bm.M(8.0f)) + Math.max(0, i4 - (measuredWidth - bm.M(i3 + 8))));
-        setPivotX(getMeasuredWidth());
-        setPivotY(getMeasuredHeight());
-        setScaleX(max2);
-        setScaleY(max2);
+        return true;
     }
 }

@@ -1,34 +1,51 @@
 package defpackage;
 
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class yx5 implements Parcelable {
-    public static final Parcelable.Creator<yx5> CREATOR = new p41((byte) 23);
-    public final IntentSender a;
-    public final Intent b;
+import java.util.ArrayList;
+public final class yx5 implements Runnable {
+    public final byte a = 0;
+    public final String b;
     public final int c;
-    public final int d;
+    public final boolean d;
 
-    public yx5(IntentSender intentSender, Intent intent, int i, int i2) {
-        this.a = intentSender;
-        this.b = intent;
+    public yx5(int i, String str, boolean z) {
         this.c = i;
-        this.d = i2;
+        this.b = str;
+        this.d = z;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                v18.f(i).k(142, str, Boolean.valueOf(z));
+                return;
+            default:
+                xld xldVar = (xld) amd.a.get(str);
+                if (xldVar != null && xldVar.v != null) {
+                    if (amd.g.contains(xldVar)) {
+                        xldVar.M = i;
+                        xldVar.v.m(i);
+                        return;
+                    }
+                    xldVar.M = i;
+                    xldVar.N = z;
+                    ArrayList arrayList = amd.f;
+                    arrayList.remove(xldVar);
+                    arrayList.add(xldVar);
+                    amd.o();
+                    return;
+                }
+                return;
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        parcel.writeParcelable(this.a, i);
-        parcel.writeParcelable(this.b, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d);
+    public yx5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

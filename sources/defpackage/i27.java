@@ -1,168 +1,63 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.os.RemoteException;
-import android.util.Log;
-import j$.util.Objects;
-public abstract class i27 {
-    public final Context a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object h;
-    public Object n;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class i27 implements Runnable {
+    public final byte a;
+    public final l47 b;
+    public final TLRPC.messages_Messages c;
+    public final boolean d;
+    public final long e;
+    public final ArrayList f;
+    public final int h;
+    public final int n;
+    public final boolean r;
+    public final int s;
+    public final int w;
 
-    public i27(Context context, yl4 yl4Var) {
-        this.e = new d1(this, (byte) 10);
-        if (context != null) {
-            this.a = context;
-            if (yl4Var == null) {
-                this.d = new yl4(new ComponentName(context, getClass()), (byte) 18);
+    public i27(l47 l47Var, TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
+        this.a = b;
+        this.b = l47Var;
+        this.c = messages_messages;
+        this.d = i;
+        this.e = j;
+        this.f = arrayList;
+        this.h = i2;
+        this.n = i3;
+        this.r = z;
+        this.s = i4;
+        this.w = i5;
+    }
+
+    @Override
+    public final void run() {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                cm.f3(new i27(this.b, this.c, this.d ? 1 : 0, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
                 return;
-            } else {
-                this.d = yl4Var;
+            default:
+                TLRPC.messages_Messages messages_messages = this.c;
+                int i = messages_messages.count;
+                l47 l47Var = this.b;
+                ep7 messagesController = l47Var.getMessagesController();
+                ArrayList<TLRPC.User> arrayList = messages_messages.users;
+                boolean z2 = this.d;
+                messagesController.k4(arrayList, z2);
+                l47Var.getMessagesController().d4(messages_messages.chats, z2);
+                v18 notificationCenter = l47Var.getNotificationCenter();
+                Long valueOf = Long.valueOf(this.e);
+                Integer valueOf2 = Integer.valueOf(i);
+                Integer valueOf3 = Integer.valueOf(this.h);
+                Integer valueOf4 = Integer.valueOf(this.n);
+                Boolean valueOf5 = Boolean.valueOf(this.r);
+                if (this.s != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                notificationCenter.k(35, valueOf, valueOf2, this.f, valueOf3, valueOf4, valueOf5, Boolean.valueOf(z), Integer.valueOf(this.w));
                 return;
-            }
         }
-        ji6.j("context must not be null");
-        throw null;
-    }
-
-    public g27 c(String str) {
-        if (str != null) {
-            return null;
-        }
-        ji6.j("initialMemberRouteId cannot be null.");
-        return null;
-    }
-
-    public abstract h27 d(String str);
-
-    public h27 e(String str, String str2) {
-        if (str != null) {
-            if (str2 != null) {
-                return d(str);
-            }
-            ji6.j("routeGroupId cannot be null");
-            return null;
-        }
-        ji6.j("routeId cannot be null");
-        return null;
-    }
-
-    public abstract void f(n17 n17Var);
-
-    public final void g(ds4 ds4Var) {
-        r27.b();
-        if (((ds4) this.n) != ds4Var) {
-            this.n = ds4Var;
-            if (!this.c) {
-                this.c = true;
-                ((d1) this.e).sendEmptyMessage(1);
-            }
-        }
-    }
-
-    public final void h(n17 n17Var) {
-        r27.b();
-        if (!Objects.equals((n17) this.h, n17Var)) {
-            this.h = n17Var;
-            if (!this.b) {
-                this.b = true;
-                ((d1) this.e).sendEmptyMessage(2);
-            }
-        }
-    }
-
-    public abstract Object i(wv3 wv3Var, Context context);
-
-    public abstract void j();
-
-    public final boolean k() {
-        if (m() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void l() {
-        synchronized (this.d) {
-            if (this.n == null) {
-                return;
-            }
-            try {
-                j();
-            } catch (RemoteException e) {
-                Log.e((String) this.e, "Could not finalize native handle", e);
-            }
-        }
-    }
-
-    public final Object m() {
-        wv3 wv3Var;
-        synchronized (this.d) {
-            Object obj = this.n;
-            if (obj != null) {
-                return obj;
-            }
-            try {
-                wv3Var = wv3.c(this.a, wv3.c, (String) this.f);
-            } catch (tv3 unused) {
-                String concat = "com.google.android.gms.vision.".concat((String) this.h);
-                if (Log.isLoggable("Vision", 3)) {
-                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
-                }
-                try {
-                    wv3Var = wv3.c(this.a, wv3.b, concat);
-                } catch (tv3 e) {
-                    x2f.a(e, "Error loading optional module %s", concat);
-                    if (!this.b) {
-                        String str = (String) this.h;
-                        if (Log.isLoggable("Vision", 3)) {
-                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
-                        }
-                        Intent intent = new Intent();
-                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", (String) this.h);
-                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-                        this.a.sendBroadcast(intent);
-                        this.b = true;
-                    }
-                    wv3Var = null;
-                }
-            }
-            if (wv3Var != null) {
-                try {
-                    this.n = i(wv3Var, this.a);
-                } catch (RemoteException | tv3 e2) {
-                    Log.e((String) this.e, "Error creating remote native handle", e2);
-                }
-            }
-            boolean z = this.c;
-            Object obj2 = this.n;
-            if (!z) {
-                if (obj2 == null) {
-                    Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
-                    this.c = true;
-                }
-            } else if (obj2 != null) {
-                Log.w((String) this.e, "Native handle is now available.");
-            }
-            return this.n;
-        }
-    }
-
-    public i27(Context context, String str, String str2) {
-        this.d = new Object();
-        this.b = false;
-        this.c = false;
-        this.a = context;
-        this.e = str;
-        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
-        this.h = str2;
     }
 }

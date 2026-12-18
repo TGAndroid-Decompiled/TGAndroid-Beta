@@ -1,87 +1,84 @@
 package defpackage;
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
-public final class pzd extends chf {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.identity.intents.model.UserAddress;
+public final class pzd implements Parcelable.Creator {
+    public final byte a;
 
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 2));
-            }
-            try {
-                c = unsafe.objectFieldOffset(wzd.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(wzd.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(wzd.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(qzd.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(qzd.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                vrb.c(e2);
-            }
-        } catch (PrivilegedActionException e3) {
-            rfc.h("Could not initialize intrinsics", e3.getCause());
+    public pzd(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final java.lang.Object createFromParcel(android.os.Parcel r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pzd.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new d73[i];
+            case 1:
+                return new ae9[i];
+            case 2:
+                return new be9[i];
+            case 3:
+                return new szd[i];
+            case 4:
+                return new yzd[i];
+            case 5:
+                return new kt9[i];
+            case 6:
+                return new h0e[i];
+            case 7:
+                return new n0e[i];
+            case 8:
+                return new scc[i];
+            case 9:
+                return new ucc[i];
+            case 10:
+                return new sz[i];
+            case 11:
+                return new UserAddress[i];
+            case 12:
+                return new ib4[i];
+            case 13:
+                return new dvd[i];
+            case 14:
+                return new tg0[i];
+            case 15:
+                return new gvd[i];
+            case 16:
+                return new kvd[i];
+            case 17:
+                return new ide[i];
+            case 18:
+                return new lf4[i];
+            case 19:
+                return new da[i];
+            case 20:
+                return new uuc[i];
+            case 21:
+                return new vuc[i];
+            case 22:
+                return new fwc[i];
+            case 23:
+                return new gwc[i];
+            case 24:
+                return new x2e[i];
+            case 25:
+                return new q4e[i];
+            case 26:
+                return new be6[i];
+            case 27:
+                return new u5e[i];
+            case 28:
+                return new MediaError[i];
+            default:
+                return new MediaInfo[i];
         }
-    }
-
-    @Override
-    public final izd a(o4e o4eVar) {
-        izd izdVar;
-        izd izdVar2 = izd.d;
-        do {
-            izdVar = o4eVar.b;
-            if (izdVar2 == izdVar) {
-                break;
-            }
-        } while (!e(o4eVar, izdVar, izdVar2));
-        return izdVar;
-    }
-
-    @Override
-    public final qzd b(o4e o4eVar) {
-        qzd qzdVar;
-        qzd qzdVar2 = qzd.c;
-        do {
-            qzdVar = o4eVar.c;
-            if (qzdVar2 == qzdVar) {
-                break;
-            }
-        } while (!g(o4eVar, qzdVar, qzdVar2));
-        return qzdVar;
-    }
-
-    @Override
-    public final void c(qzd qzdVar, qzd qzdVar2) {
-        a.putObject(qzdVar, f, qzdVar2);
-    }
-
-    @Override
-    public final void d(qzd qzdVar, Thread thread) {
-        a.putObject(qzdVar, e, thread);
-    }
-
-    @Override
-    public final boolean e(o4e o4eVar, izd izdVar, izd izdVar2) {
-        return fhf.a(a, o4eVar, b, izdVar, izdVar2);
-    }
-
-    @Override
-    public final boolean f(wzd wzdVar, Object obj, Object obj2) {
-        return fhf.a(a, wzdVar, d, obj, obj2);
-    }
-
-    @Override
-    public final boolean g(wzd wzdVar, qzd qzdVar, qzd qzdVar2) {
-        return fhf.a(a, wzdVar, c, qzdVar, qzdVar2);
     }
 }

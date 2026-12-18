@@ -1,24 +1,13 @@
 package defpackage;
+public final class qub implements je0 {
+    public final ew4 a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
-public final class qub extends c4 {
-    public static final Parcelable.Creator<qub> CREATOR = new vgd((byte) 0);
-    public final int a;
-    public List b;
-
-    public qub(int i, List list) {
-        this.a = i;
-        this.b = list;
+    public qub(ew4 ew4Var) {
+        this.a = ew4Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.p(parcel, 2, this.b);
-        q9f.s(parcel, r);
+    public final int getType() {
+        return 1718776947;
     }
 }

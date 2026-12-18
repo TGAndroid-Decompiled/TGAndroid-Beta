@@ -1,13 +1,12 @@
 package defpackage;
-public abstract class wgf {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
-            }
-            bbd.f(jo4.x("null value in entry: ", obj.toString(), "=null"));
-            return;
-        }
-        bbd.f("null key in entry: null=".concat(String.valueOf(obj2)));
+public final class wgf extends fqe {
+    public final void c(boolean z) {
+        b();
+        ehf.n((ehf) this.b, z);
+    }
+
+    public final void d() {
+        b();
+        ehf.o((ehf) this.b);
     }
 }

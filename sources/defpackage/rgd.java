@@ -1,12 +1,23 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class rgd extends xed {
-    public final TaskCompletionSource b;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
+public final class rgd extends BitmapDrawable {
+    public final List a;
 
-    public rgd(TaskCompletionSource taskCompletionSource) {
-        super((byte) 0, false);
-        this.b = taskCompletionSource;
-        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
+    public rgd(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
+    }
+
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
+        }
+        if (list != null && !list.isEmpty()) {
+            return new rgd(bitmap, list);
+        }
+        return new BitmapDrawable(bitmap);
     }
 }

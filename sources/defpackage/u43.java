@@ -1,29 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-public final class u43 implements c69 {
-    public final byte a;
-    public final pd3 b;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class u43 extends c4 {
+    public static final Parcelable.Creator<u43> CREATOR = new g51((byte) 10);
+    public final PendingIntent a;
+    public final z43 b;
 
-    public u43(pd3 pd3Var, byte b) {
-        this.a = b;
-        this.b = pd3Var;
+    public u43(PendingIntent pendingIntent, z43 z43Var) {
+        this.a = pendingIntent;
+        this.b = z43Var;
+        if (pendingIntent == null && z43Var == null) {
+            nn6.k("pendingIntent or createCredentialResponse must be specified.");
+            throw null;
+        }
     }
 
     @Override
-    public final Object mo22get() {
-        byte b = this.a;
-        pd3 pd3Var = this.b;
-        switch (b) {
-            case 0:
-                return new y37((Context) pd3Var.b, new Object(), new cif((byte) 28), false, (byte) 26);
-            default:
-                String packageName = ((Context) pd3Var.b).getPackageName();
-                if (packageName == null) {
-                    bbd.f("Cannot return null from a non-@Nullable @Provides method");
-                    return null;
-                }
-                return packageName;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = hkf.r(parcel, 20293);
+        hkf.k(parcel, 1, this.a, i);
+        hkf.k(parcel, 2, this.b, i);
+        hkf.s(parcel, r);
     }
 }

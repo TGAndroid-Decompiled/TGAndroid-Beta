@@ -1,12 +1,14 @@
 package defpackage;
-public final class zhd {
-    public final rid a;
-    public final int b;
-    public final f65 c;
 
-    public zhd(rid ridVar, int i, f65 f65Var) {
-        this.a = ridVar;
-        this.b = i;
-        this.c = f65Var;
+import java.util.Arrays;
+public final class zhd implements yo {
+    public static final zhd a = new Object();
+
+    public final boolean equals(Object obj) {
+        return obj instanceof zhd;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{zhd.class});
     }
 }

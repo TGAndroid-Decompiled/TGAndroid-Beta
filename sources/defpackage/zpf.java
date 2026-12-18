@@ -1,33 +1,45 @@
 package defpackage;
-public final class zpf extends puf {
-    private static final zpf zzb;
-    private int zzd;
-    private vif zze;
 
-    static {
-        ?? pufVar = new puf();
-        zzb = pufVar;
-        puf.e(zpf.class, pufVar);
+import android.os.IBinder;
+import android.os.IInterface;
+public final class zpf extends oa5 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
+        if (queryLocalInterface instanceof qoe) {
+            return (qoe) queryLocalInterface;
+        }
+        return new qoe(iBinder);
     }
 
     @Override
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ouf(zzb);
-                }
-                return new puf();
-            }
-            return new mwf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
-        }
-        return (byte) 1;
+    public final lf4[] f() {
+        return z4e.c;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.recaptchabase.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
     }
 }

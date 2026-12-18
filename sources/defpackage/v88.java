@@ -1,86 +1,61 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class v88 implements TextWatcher {
-    public final byte a = 1;
-    public final EditTextBoldCursor b;
-    public final Serializable c;
-    public final Object d;
-    public final qv7 e;
+import java.util.Calendar;
+import java.util.Locale;
+public final class v88 {
+    public int a;
+    public int b;
 
-    public v88(seb sebVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = sebVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public v88(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                u98 u98Var = (u98) this.e;
-                String str = (String) this.c;
-                if (((HashMap) this.d) == u98Var.u1) {
-                    z = true;
-                } else {
-                    z = false;
+    public static String a(int i) {
+        String str;
+        String str2;
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        on6 D0 = on6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = on6.c0;
+                    if (z) {
+                        str = "HH:mm";
+                    } else {
+                        str = "h:mm a";
+                    }
+                    if (z) {
+                        str2 = "HH:mm";
+                    } else {
+                        str2 = "h:mm a";
+                    }
+                    D0.c = on6.k(str, str2, locale);
                 }
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                u98Var.Q0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = u98Var.Z[intValue];
-                if (intValue == 6) {
-                    u98Var.S0(true);
-                    return;
-                }
-                return;
-            default:
-                return;
+            }
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((seb) this.e).z0((TextView) this.d, this.b.getText().toString(), false);
-                    return;
-                }
-                return;
+        String format = D0.c.format(calendar.getTime());
+        if (i > 1440) {
+            return on6.a0(null, null, 2131752723, format);
         }
+        return format;
     }
 
-    public v88(u98 u98Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = u98Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

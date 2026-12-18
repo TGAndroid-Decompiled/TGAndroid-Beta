@@ -1,25 +1,6 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class oa1 extends AnimatorListenerAdapter {
-    public final AtomicBoolean a;
-    public final id6 b;
-    public final String c;
-
-    public oa1(AtomicBoolean atomicBoolean, id6 id6Var, String str) {
-        this.a = atomicBoolean;
-        this.b = id6Var;
-        this.c = str;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        AtomicBoolean atomicBoolean = this.a;
-        if (!atomicBoolean.get()) {
-            atomicBoolean.set(true);
-            this.b.setText(this.c);
-        }
-    }
+public final class oa1 {
+    public float a;
+    public float b;
+    public float c;
 }

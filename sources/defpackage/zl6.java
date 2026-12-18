@@ -1,25 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.ViewSwitcher;
-public final class zl6 extends ViewSwitcher {
-    public final byte a;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class zl6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final nd6 d = new nd6(this, (byte) 6);
+    public final am6 e;
 
-    public zl6(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public zl6(am6 am6Var) {
+        this.e = am6Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), Integer.MIN_VALUE));
-                return;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), Integer.MIN_VALUE));
-                return;
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            cm.f3(this.d);
+        }
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
         }
     }
 }

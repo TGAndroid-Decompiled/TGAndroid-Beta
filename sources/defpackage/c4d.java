@@ -1,23 +1,60 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class c4d extends c4 {
-    public static final Parcelable.Creator<c4d> CREATOR = new wff((byte) 9);
-    public String a;
-    public String b;
-    public a2c c;
-    public alc d;
-    public alc e;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class c4d extends d4 {
+    public int f;
+    public int h;
+    public String n;
+    public final long[] r;
+
+    public c4d(String str) {
+        super(str);
+        this.n = "";
+        this.r = new long[3];
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 2, this.a);
-        q9f.l(parcel, 3, this.b);
-        q9f.k(parcel, 4, this.c, i);
-        q9f.k(parcel, 5, this.d, i);
-        q9f.k(parcel, 6, this.e, i);
-        q9f.s(parcel, r);
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(78);
+        allocate.position(6);
+        hcf.d(1, allocate);
+        hcf.d(0, allocate);
+        hcf.d(0, allocate);
+        long[] jArr = this.r;
+        allocate.putInt((int) jArr[0]);
+        allocate.putInt((int) jArr[1]);
+        allocate.putInt((int) jArr[2]);
+        hcf.d(this.f, allocate);
+        hcf.d(this.h, allocate);
+        hcf.b(allocate, 72.0d);
+        hcf.b(allocate, 72.0d);
+        allocate.putInt(0);
+        hcf.d(1, allocate);
+        allocate.put((byte) (rof.b(this.n) & 255));
+        allocate.put(rof.a(this.n));
+        int b = rof.b(this.n);
+        while (b < 31) {
+            b++;
+            allocate.put((byte) 0);
+        }
+        hcf.d(24, allocate);
+        hcf.d(65535, allocate);
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
+    }
+
+    @Override
+    public final long getSize() {
+        int i;
+        long b = b();
+        long j = 78 + b;
+        if (b + 86 >= 4294967296L) {
+            i = 16;
+        } else {
+            i = 8;
+        }
+        return j + i;
     }
 }

@@ -1,22 +1,46 @@
 package defpackage;
-public enum bs5 {
-    c(-15431455, "BLUE"),
-    EF4(-15497247, "BLUE_ALT"),
-    d(-13276952, "BLUE_DEEP"),
-    e(-15431455, "BLUE_LIGHT"),
-    f(-1996271, "ORANGE"),
-    h(-1940716, "ORANGE_DEEP"),
-    n(-14175180, "GREEN"),
-    r(-2148011, "RED"),
-    s(-14836538, "CYAN"),
-    w(-6335009, "PURPLE"),
-    x(-9534569, "GRAY");
-    
-    public final int a;
-    public final int b;
 
-    bs5(int i, String str) {
-        this.a = r2;
+import j$.util.Objects;
+public final class bs5 {
+    public final String a;
+    public final byte b;
+    public final double c;
+    public final String d;
+
+    public bs5(int i, String str, String str2) {
+        boolean z = true;
+        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
+            z = false;
+        }
+        nif.q(z);
+        this.a = str;
         this.b = i;
+        this.d = str2;
+        this.c = 0.0d;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof bs5) {
+                bs5 bs5Var = (bs5) obj;
+                if (this.b == bs5Var.b && Double.compare(this.c, bs5Var.c) == 0 && this.a.equals(bs5Var.a) && Objects.equals(this.d, bs5Var.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
+    }
+
+    public bs5(String str, double d) {
+        this.a = str;
+        this.b = (byte) 2;
+        this.c = d;
+        this.d = null;
     }
 }

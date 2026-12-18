@@ -1,15 +1,34 @@
 package defpackage;
-public final class zrc {
-    public static final qd d = new qd(20, (byte) 11);
-    public int a;
-    public r99 b;
-    public r99 c;
 
-    public static zrc a() {
-        zrc zrcVar = (zrc) d.U();
-        if (zrcVar == null) {
-            return new Object();
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.UUID;
+public final class zrc {
+    public yrc a;
+    public final HashMap b = new HashMap();
+    public final ArrayList c = new ArrayList();
+
+    public final boolean a() {
+        return !this.c.isEmpty();
+    }
+
+    public final void b(UUID uuid, Runnable runnable) {
+        this.b.put(uuid, runnable);
+        this.c.add(uuid);
+        cm.f3(new noc(this, (byte) 2));
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.c;
+        if (arrayList.size() == 0) {
+            return;
         }
-        return zrcVar;
+        int size = arrayList.size() - 1;
+        UUID uuid = (UUID) arrayList.get(size);
+        HashMap hashMap = this.b;
+        hashMap.remove(uuid);
+        arrayList.remove(size);
+        ((Runnable) hashMap.get(uuid)).run();
+        cm.f3(new noc(this, (byte) 2));
     }
 }

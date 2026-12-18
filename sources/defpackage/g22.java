@@ -1,240 +1,257 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.graphics.Bitmap;
+import android.os.Build;
+import android.text.Editable;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
-public final class g22 extends AnimatorListenerAdapter {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class g22 implements wd, vq9, rm9, mn0, x85, y85, o7, i72, ck, x92, k42 {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final d42 b;
 
-    public g22(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public g22(d42 d42Var, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = obj2;
-        this.c = obj3;
-        this.d = obj4;
+        this.b = d42Var;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
+    public final void B(int i, int i2, boolean z) {
+        long j;
+        boolean R0;
         switch (this.a) {
-            case 1:
-                View view = (View) this.c;
-                view.setTranslationY(0.0f);
-                if (view instanceof yd2) {
-                    ((yd2) view).getTransitionParams().i = false;
+            case 13:
+                d42 d42Var = this.b;
+                r32 r32Var = d42Var.K1;
+                if (r32Var != d42Var.s1 && r32Var != d42Var.z1) {
+                    if (!r32Var.W(z, i, i2, 0L, d42Var.v0())) {
+                        d42Var.I4 = true;
+                        d42Var.dismiss();
+                        return;
+                    }
                     return;
                 }
+                d42Var.R0(z, i, 0, d42Var.Z1, d42Var.v0());
                 return;
             default:
-                super.onAnimationCancel(animator);
+                d42 d42Var2 = this.b;
+                vz1 vz1Var = d42Var2.p1;
+                if (vz1Var != null) {
+                    j = vz1Var.i();
+                } else {
+                    j = 0;
+                }
+                long j2 = j;
+                f32 f32Var = d42Var2.U1;
+                d42Var2.Z1 = j2;
+                f32Var.setEffect(j2);
+                r32 r32Var2 = d42Var2.K1;
+                if (r32Var2 != d42Var2.s1 && r32Var2 != d42Var2.z1) {
+                    if (!r32Var2.W(z, i, i2, j2, d42Var2.v0())) {
+                        d42Var2.dismiss();
+                    }
+                    R0 = false;
+                } else {
+                    R0 = d42Var2.R0(z, i, i2, j2, d42Var2.v0());
+                }
+                vz1 vz1Var2 = d42Var2.p1;
+                if (vz1Var2 != null) {
+                    vz1Var2.f(!R0);
+                    d42Var2.p1 = null;
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(org.telegram.tgnet.TLRPC.MessageMedia r87, android.text.Editable r88, defpackage.ww8 r89, java.util.ArrayList r90, final boolean r91, final int r92, final long r93) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g22.a(org.telegram.tgnet.TLRPC$MessageMedia, android.text.Editable, ww8, java.util.ArrayList, boolean, int, long):void");
+    }
+
+    @Override
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        Object obj4 = this.e;
+        d42 d42Var = this.b;
+        switch (b) {
+            case 12:
+                ((zw1) d42Var.n1).b(messageMedia, i, z, i2, 0L);
+                return;
+            case 15:
+                ((zw1) d42Var.n1).b(messageMedia, i, z, i2, j);
+                return;
+            default:
+                ((zw1) d42Var.n1).b(messageMedia, i, z, i2, j);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean d(int i, View view) {
+        TLRPC.User user;
+        if (view instanceof s32) {
+            s32 s32Var = (s32) view;
+            d42 d42Var = this.b;
+            if (!d42Var.Z0 && (user = s32Var.b) != null) {
+                d42Var.E0(s32Var.c, user);
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void e(wq9 wq9Var) {
+        this.b.B0();
+    }
+
+    @Override
+    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        Editable editable2;
+        d42 d42Var = this.b;
+        k42 k42Var = d42Var.c1;
+        if (k42Var != null) {
+            k42Var.f(arrayList, editable, z, i, i2, j, z2, j2);
+            return;
+        }
+        e eVar = d42Var.n1;
+        if (eVar != null && (eVar instanceof zw1)) {
+            zw1 zw1Var = (zw1) eVar;
+            if (zw1Var.x5()) {
+                zw1Var.L6(editable, null);
+                k5 accountInstance = zw1Var.getAccountInstance();
+                if (editable != null) {
+                    editable2 = editable;
+                } else {
+                    editable2 = null;
+                }
+                long j3 = zw1Var.o6;
+                ug7 ug7Var = zw1Var.I5;
+                ug7 ug7Var2 = zw1Var.p4;
+                ug7 ug7Var3 = zw1Var.K5;
+                yla d7 = zw1Var.d7();
+                iu3 iu3Var = noa.M;
+                new Thread(new kma(null, arrayList, j3, accountInstance, editable2, false, null, ug7Var3, ug7Var, ug7Var2, z, i, i2, null, d7, j, z2, j2, null)).start();
+                zw1Var.K4();
+                return;
+            }
+            return;
+        }
+        x32 x32Var = d42Var.g3;
+        if (x32Var != null) {
+            x32Var.x0(arrayList, editable, z, i, i2, j, z2, j2);
+        }
+    }
+
+    @Override
+    public final void g(int i) {
+        this.b.j2.getActionBarMenuOnItemClick().b(i);
+    }
+
+    @Override
+    public final int h() {
+        return j6c.u0(j6c.X5, this.b.a);
+    }
+
+    @Override
+    public final int o(f6c f6cVar, boolean z) {
+        float f;
+        int i;
+        byte b = this.a;
+        d42 d42Var = this.b;
+        switch (b) {
+            case 4:
+                if (fk6.e(262144)) {
+                    f = 0.85f;
+                } else {
+                    f = 0.76f;
+                }
+                if (z) {
+                    i = j6c.U6;
+                } else {
+                    i = j6c.c5;
+                }
+                int u0 = j6c.u0(i, f6cVar);
+                int u02 = j6c.u0(j6c.X5, f6cVar);
+                if (d42Var.o3) {
+                    return lq2.f(0.75f, u02, d42Var.p3);
+                }
+                return pfe.m(f, u0, u02);
+            case 5:
+                if (d42Var.o3) {
+                    return 0;
+                }
+                if (!z) {
+                    return -1;
+                }
+                return 687865855;
+            case 6:
+                if (d42Var.o3) {
+                    return 0;
+                }
+                if (!z) {
+                    return -1;
+                }
+                return 352321535;
+            default:
+                if (d42Var.o3) {
+                    if (cm.B(d42Var.p3) <= 0.72f) {
+                        return 1090519039;
+                    }
+                } else if (z) {
+                    return 0;
+                }
+                return 536870912;
+        }
+    }
+
+    @Override
+    public final void p(ee eeVar, int i) {
+        byte b = this.a;
+        d42 d42Var = this.b;
         switch (b) {
             case 0:
-                final iz izVar = (iz) obj3;
-                b32 b32Var = (b32) obj4;
-                if (b32Var.z2 == animator) {
-                    h22 h22Var = b32Var.j1;
-                    p22 p22Var = b32Var.H1;
-                    Float valueOf = Float.valueOf(1.0f);
-                    h22Var.getClass();
-                    h22Var.a(p22Var, valueOf);
-                    b32Var.i2.b(0.0f);
-                    final float M = bm.M(78.0f);
-                    pza pzaVar = new pza(new vo4(M));
-                    qza qzaVar = new qza(0.0f);
-                    pzaVar.m = qzaVar;
-                    qzaVar.a(0.75f);
-                    pzaVar.m.b(500.0f);
-                    pzaVar.b(new rv3() {
-                        @Override
-                        public final void a(pza pzaVar2, float f, float f2) {
-                            izVar.o = f / M;
-                            ((b32) g22.this.e).d.invalidate();
-                        }
-                    });
-                    final es0 es0Var = (es0) obj2;
-                    final p22 p22Var2 = (p22) obj;
-                    pzaVar.a(new qv3() {
-                        @Override
-                        public final void a(pza pzaVar2, boolean z, float f, float f2) {
-                            b32 b32Var2 = (b32) g22.this.e;
-                            if (b32Var2.z2 != pzaVar2) {
-                                return;
-                            }
-                            iz izVar2 = izVar;
-                            izVar2.m = false;
-                            izVar2.o = 0.0f;
-                            b32Var2.I1.setTranslationY(0.0f);
-                            b32Var2.I1.v();
-                            b32Var2.d.invalidate();
-                            es0Var.run();
-                            p22Var2.setTranslationY(0.0f);
-                            b32Var2.u1();
-                        }
-                    });
-                    b32Var.z2 = pzaVar;
-                    pzaVar.h();
-                    return;
-                }
-                return;
-            case 1:
-                hh9 hh9Var = (hh9) obj3;
-                cd2 cd2Var = (cd2) obj4;
-                View view = (View) obj2;
-                if (view instanceof yd2) {
-                    ((yd2) view).getTransitionParams().i = false;
-                }
-                ((ViewPropertyAnimator) obj).setListener(null);
-                if (cd2Var.y.remove(hh9Var)) {
-                    cd2Var.u(hh9Var);
-                    cd2Var.G();
-                    return;
-                }
-                return;
-            case 2:
-                ((hh9) obj2).a.setAlpha(1.0f);
-                ((AnimatorSet) obj).removeAllListeners();
-                nk3 nk3Var = (nk3) obj4;
-                rn3 rn3Var = (rn3) obj3;
-                nk3Var.d(rn3Var.a);
-                ArrayList arrayList = nk3Var.y;
-                arrayList.remove(rn3Var.a);
-                nk3Var.A();
-                nk3Var.d(rn3Var.b);
-                arrayList.remove(rn3Var.b);
-                nk3Var.A();
-                return;
-            case 3:
-                ((ViewPropertyAnimator) obj2).setListener(null);
-                View view2 = (View) obj;
-                view2.setAlpha(1.0f);
-                view2.setTranslationX(0.0f);
-                view2.setTranslationY(0.0f);
-                view2.setScaleX(1.0f);
-                view2.setScaleY(1.0f);
-                ml4 ml4Var = (ml4) obj4;
-                hh9 hh9Var2 = (hh9) obj3;
-                ml4Var.d(hh9Var2);
-                ml4Var.A.remove(hh9Var2);
-                ml4Var.G();
-                return;
-            case 4:
-                Runnable runnable = (Runnable) obj;
-                ProfileActivity profileActivity = (ProfileActivity) obj4;
-                a aVar = (a) obj3;
-                if (aVar != null) {
-                    aVar.setSkipDrawChild(false);
-                }
-                t7 t7Var = (t7) obj2;
-                if (t7Var != null) {
-                    t7Var.setAlpha(1.0f);
-                }
-                if (profileActivity.fragmentView == null) {
-                    runnable.run();
-                    return;
-                }
-                profileActivity.f0.setProgressToExpand(0.0f);
-                profileActivity.a.setLayerType(0, null);
-                runnable.run();
-                if (profileActivity.J1 == 2) {
-                    profileActivity.J1 = (byte) 1;
-                    profileActivity.f0.setForegroundAlpha(1.0f);
-                    profileActivity.Y.setVisibility(8);
-                    profileActivity.o0.setAlpha(1.0f);
-                    profileActivity.o0.L();
-                    profileActivity.o0.setVisibility(0);
-                }
-                profileActivity.a5 = null;
-                profileActivity.b5 = 0.0f;
-                profileActivity.Z.invalidate();
-                profileActivity.m5 = null;
-                profileActivity.l5 = null;
-                profileActivity.fragmentView.invalidate();
-                return;
-            case 5:
-                ((tsa) obj4).L1 = false;
-                View view3 = (View) obj3;
-                if (view3.getParent() != null) {
-                    ((nra) obj2).removeView(view3);
-                    ((Bitmap) obj).recycle();
-                    return;
-                }
+                d42Var.I4 = true;
+                d42Var.dismiss();
                 return;
             default:
-                swc swcVar = (swc) obj4;
-                TextView[] textViewArr = swcVar.a;
-                View view4 = (View) obj3;
-                view4.setVisibility(8);
-                view4.setAlpha(1.0f);
-                view4.setTranslationY(0.0f);
-                view4.setScaleY(1.0f);
-                view4.setScaleX(1.0f);
-                View view5 = (View) obj2;
-                view5.setAlpha(1.0f);
-                view5.setTranslationY(0.0f);
-                view5.setVisibility(0);
-                view5.setScaleY(1.0f);
-                view5.setScaleX(1.0f);
-                Runnable runnable2 = (Runnable) obj;
-                if (runnable2 != null) {
-                    runnable2.run();
-                }
-                swcVar.f = false;
-                CharSequence charSequence = swcVar.e;
-                if (charSequence != null) {
-                    if (charSequence.equals("timer")) {
-                        swcVar.e(true);
-                    } else {
-                        textViewArr[1].setText(swcVar.e);
-                        swcVar.a(textViewArr[0], textViewArr[1], new tlc(this, (byte) 22));
-                    }
-                    swcVar.e = null;
-                    return;
-                }
+                d42Var.D0();
                 return;
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 1:
-            case 2:
-            case 3:
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final void r(int i) {
+        boolean z;
+        d42 d42Var = this.b;
+        b95 b95Var = d42Var.e;
+        q85 q85Var = d42Var.K4;
+        if (Build.VERSION.SDK_INT >= 31 && q85Var != null && b95.f().a) {
+            if (dfe.a(i, 4) || dfe.a(i, 2)) {
+                l95 e = b95Var.e();
+                e.b(0.0f, d42Var.d.getWidth(), d42Var.d.getHeight());
+                q85Var.g(e);
+            }
+            q85Var.c = d42Var.O4;
+            q85Var.d = d42Var.d;
+            if (b95Var.j > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            q85Var.f(!z);
+            int i2 = b95Var.k;
+            int i3 = b95Var.l;
+            q85Var.t = i2;
+            q85Var.u = i3;
+            q85Var.h();
+            d42Var.P4++;
+            q85Var.e();
         }
     }
 
-    private final void a(Animator animator) {
-    }
-
-    private final void b(Animator animator) {
-    }
-
-    private final void c(Animator animator) {
+    @Override
+    public final void c() {
     }
 }

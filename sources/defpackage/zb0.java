@@ -1,96 +1,49 @@
 package defpackage;
+public final class zb0 extends ay7 {
+    public final zx7 a;
+    public final yx7 b;
 
-import android.os.Build;
-public final class zb0 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final int f;
-
-    public zb0(int i, int i2, int i3, long j, long j2, boolean z) {
-        String str = Build.MODEL;
-        String str2 = Build.MANUFACTURER;
-        String str3 = Build.PRODUCT;
-        this.a = i;
-        if (str != null) {
-            this.b = i2;
-            this.c = j;
-            this.d = j2;
-            this.e = z;
-            this.f = i3;
-            if (str2 != null) {
-                if (str3 != null) {
-                    return;
-                }
-                bbd.f("Null modelClass");
-                throw null;
-            }
-            bbd.f("Null manufacturer");
-            throw null;
-        }
-        bbd.f("Null model");
-        throw null;
+    public zb0(zx7 zx7Var, yx7 yx7Var) {
+        this.a = zx7Var;
+        this.b = yx7Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof zb0) {
-                zb0 zb0Var = (zb0) obj;
-                if (this.a == zb0Var.a) {
-                    String str = Build.MODEL;
-                    if (str.equals(str) && this.b == zb0Var.b && this.c == zb0Var.c && this.d == zb0Var.d && this.e == zb0Var.e && this.f == zb0Var.f) {
-                        String str2 = Build.MANUFACTURER;
-                        if (str2.equals(str2)) {
-                            String str3 = Build.PRODUCT;
-                            if (str3.equals(str3)) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof ay7) {
+            ay7 ay7Var = (ay7) obj;
+            zx7 zx7Var = this.a;
+            if (zx7Var != null ? zx7Var.equals(((zb0) ay7Var).a) : ((zb0) ay7Var).a == null) {
+                yx7 yx7Var = this.b;
+                zb0 zb0Var = (zb0) ay7Var;
+                if (yx7Var != null ? yx7Var.equals(zb0Var.b) : zb0Var.b == null) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int i;
-        long j = this.c;
-        long j2 = this.d;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.e) {
-            i = 1231;
+        int hashCode;
+        int i = 0;
+        zx7 zx7Var = this.a;
+        if (zx7Var == null) {
+            hashCode = 0;
         } else {
-            i = 1237;
+            hashCode = zx7Var.hashCode();
         }
-        return ((((((hashCode ^ i) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+        int i2 = (hashCode ^ 1000003) * 1000003;
+        yx7 yx7Var = this.b;
+        if (yx7Var != null) {
+            i = yx7Var.hashCode();
+        }
+        return i2 ^ i;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("DeviceData{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(Build.MODEL);
-        sb.append(", availableProcessors=");
-        sb.append(this.b);
-        sb.append(", totalRam=");
-        sb.append(this.c);
-        sb.append(", diskSpace=");
-        sb.append(this.d);
-        sb.append(", isEmulator=");
-        sb.append(this.e);
-        sb.append(", state=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(Build.MANUFACTURER);
-        sb.append(", modelClass=");
-        return o40.l(sb, Build.PRODUCT, "}");
+        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
     }
 }

@@ -1,108 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class vz5 extends fg9 {
-    public ArrayList c = new ArrayList();
-    public ArrayList d = new ArrayList();
-    public final s4a e;
-    public int f;
-    public Runnable h;
-    public final zz5 n;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public class vz5 extends ei0 implements Serializable {
+    public final transient mp9 e;
+    public final transient int f;
 
-    public vz5(zz5 zz5Var) {
-        this.n = zz5Var;
-        s4a s4aVar = new s4a(false);
-        this.e = s4aVar;
-        s4aVar.a = new c65(this, (byte) 15);
+    public vz5(mp9 mp9Var, int i) {
+        this.e = mp9Var;
+        this.f = i;
     }
 
     @Override
-    public final boolean D(hh9 hh9Var) {
-        if (hh9Var.f == 1) {
+    public final boolean c(Object obj) {
+        if (obj != null && super.c(obj)) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final int b() {
-        int size = this.c.size();
-        s4a s4aVar = this.e;
-        int size2 = s4aVar.d.size();
-        int size3 = s4aVar.e.size();
-        int i = size + size2;
-        if (size3 != 0) {
-            i += size3 + 1;
-        }
-        int i2 = i + 2;
-        this.f = i2;
-        return i2;
+    public final Collection e() {
+        return new a06(this);
     }
 
     @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 2;
-        }
-        if (i == this.f - 1) {
-            return 4;
-        }
-        if (i - 1 != this.e.d.size() + this.c.size()) {
-            return 1;
-        }
-        return 0;
+    public final Collection g() {
+        return (pz5) super.g();
     }
 
     @Override
-    public final void t(defpackage.hh9 r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz5.t(hh9, int):void");
+    public final Iterator h() {
+        return new zz5(this);
     }
 
     @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        int i2;
-        Context context = viewGroup.getContext();
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 4) {
-                    ?? frameLayout = new FrameLayout(context);
-                    izb.h(gyb.Y6, null, frameLayout);
-                    Drawable drawable = frameLayout.getResources().getDrawable(2131232750);
-                    frameLayout.a = drawable;
-                    izb.x(frameLayout, drawable, gyb.Ii, null, PorterDuff.Mode.MULTIPLY);
-                    TextView textView = new TextView(frameLayout.getContext());
-                    frameLayout.b = textView;
-                    zu2.r(textView, 1, 14.0f);
-                    izb.X(textView, gyb.Ji, null);
-                    int i3 = 3;
-                    if (ki6.a0) {
-                        i2 = 5;
-                    } else {
-                        i2 = 3;
-                    }
-                    textView.setGravity(i2 | 16);
-                    if (ki6.a0) {
-                        i3 = 5;
-                    }
-                    frameLayout.addView(textView, l3f.d(-1, -1.0f, i3 | 48, 16.0f, 0.0f, 16.0f, 0.0f));
-                    view = frameLayout;
-                } else {
-                    view = new View(context);
-                }
-            } else {
-                view = new wb((byte) 18, context, this);
-            }
-        } else {
-            view = new mj5(context, 1, 0, false);
+    public final Collection i(Object obj) {
+        uz5 uz5Var = (uz5) this.e.get(obj);
+        if (uz5Var == null) {
+            xu4 xu4Var = uz5.b;
+            return hp9.e;
         }
-        return new hh9(view);
+        return uz5Var;
+    }
+
+    @Override
+    public final Set j() {
+        return this.e.keySet();
+    }
+
+    @Override
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int l() {
+        return this.f;
+    }
+
+    @Override
+    public yz5 a() {
+        return this.e;
     }
 }

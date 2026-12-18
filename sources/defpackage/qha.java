@@ -1,62 +1,21 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.logging.Logger;
-public final class qha implements Executor {
-    public static final Logger f = Logger.getLogger(qha.class.getName());
-    public final Executor a;
-    public final ArrayDeque b = new ArrayDeque();
-    public int c = 1;
-    public long d = 0;
-    public final yw4 e = new yw4(this);
+import android.content.Context;
+import android.view.View;
+public final class qha extends r09 {
+    public final rha Q;
 
-    public qha(Executor executor) {
-        n7f.h(executor);
-        this.a = executor;
+    public qha(rha rhaVar, Context context) {
+        super(2, null, context);
+        this.Q = rhaVar;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        n7f.h(runnable);
-        synchronized (this.b) {
-            int i = this.c;
-            if (i != 4 && i != 3) {
-                long j = this.d;
-                boolean z = true;
-                p1a p1aVar = new p1a(runnable, (byte) 1);
-                this.b.add(p1aVar);
-                this.c = 2;
-                try {
-                    this.a.execute(this.e);
-                    if (this.c == 2) {
-                        synchronized (this.b) {
-                            if (this.d == j && this.c == 2) {
-                                this.c = 3;
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                } catch (Error | RuntimeException e) {
-                    synchronized (this.b) {
-                        int i2 = this.c;
-                        if ((i2 != 1 && i2 != 2) || !this.b.removeLastOccurrence(p1aVar)) {
-                            z = false;
-                        }
-                        if (!(e instanceof RejectedExecutionException) || z) {
-                            throw e;
-                        }
-                    }
-                    return;
-                }
-            }
-            this.b.add(runnable);
+    public final void invalidate() {
+        super.invalidate();
+        rha rhaVar = this.Q;
+        if (rhaVar.getParent() instanceof View) {
+            ((View) rhaVar.getParent()).invalidate();
         }
-    }
-
-    public final String toString() {
-        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
     }
 }

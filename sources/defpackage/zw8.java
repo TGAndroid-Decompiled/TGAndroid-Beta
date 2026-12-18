@@ -1,42 +1,46 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class zw8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final dx8 b;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public abstract class zw8 extends Drawable {
+    public final w2a a;
+    public int b;
+    public int c = 255;
 
-    public zw8(dx8 dx8Var, byte b) {
-        this.a = b;
-        this.b = dx8Var;
+    public zw8(f6c f6cVar) {
+        int u0 = j6c.u0(j6c.c6, f6cVar);
+        this.b = u0;
+        this.a = j6c.V(u0, 0, 0);
+    }
+
+    public abstract void a(int i);
+
+    @Override
+    public final int getAlpha() {
+        return this.c;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        dx8 dx8Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (dx8Var.getParent() != null) {
-                    ((ViewGroup) dx8Var.getParent()).removeView(dx8Var);
-                    return;
-                }
-                return;
-            case 1:
-                if (dx8Var.getParent() != null) {
-                    ((ViewGroup) dx8Var.getParent()).removeView(dx8Var);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                if (dx8Var.getParent() != null) {
-                    ((ViewGroup) dx8Var.getParent()).removeView(dx8Var);
-                    return;
-                }
-                return;
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.a.setBounds(rect);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            a(i);
         }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

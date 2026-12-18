@@ -1,13 +1,39 @@
 package defpackage;
-public final class am0 extends d84 {
-    public final Thread w;
 
-    public am0(Thread thread) {
-        this.w = thread;
+import android.graphics.Bitmap;
+import java.io.File;
+import java.io.FileOutputStream;
+import org.telegram.messenger.a;
+public final class am0 implements Runnable {
+    public final byte a;
+    public final Bitmap b;
+
+    public am0(Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = bitmap;
     }
 
     @Override
-    public final Thread m() {
-        return this.w;
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    bitmap.recycle();
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+            default:
+                try {
+                    FileOutputStream fileOutputStream = new FileOutputStream(new File(a.h(), "icthumb.jpg"));
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, 87, fileOutputStream);
+                    fileOutputStream.close();
+                } catch (Throwable unused2) {
+                }
+                bitmap.recycle();
+                return;
+        }
     }
 }

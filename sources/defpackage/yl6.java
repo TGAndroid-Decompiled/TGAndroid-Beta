@@ -1,39 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
-public final class yl6 extends lm2 {
-    public final byte h;
-    public final Object n;
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
+public final class yl6 implements Runnable {
+    public final byte a;
+    public final am6 b;
 
-    public yl6(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public yl6(am6 am6Var, byte b) {
+        this.a = b;
+        this.b = am6Var;
     }
 
     @Override
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
+    public final void run() {
+        zt8 zt8Var;
+        LaunchActivity launchActivity;
+        byte b = this.a;
+        am6 am6Var = this.b;
         switch (b) {
             case 0:
-                ((am6) obj).h(null);
-                return;
-            case 1:
-                ((tm6) obj).h(null);
-                return;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.F) {
-                    postDelayed(new j28(this, (byte) 4), 260L);
-                    return;
-                } else {
-                    passcodeActivity.v0();
+                zt8 zt8Var2 = am6Var.a;
+                if (zt8Var2 != null) {
+                    zt8Var2.e();
                     return;
                 }
+                return;
             default:
-                ((xhc) obj).D0();
+                kub kubVar = am6Var.c;
+                if (kubVar != null && am6Var.M() && (zt8Var = am6Var.a) != null && zt8Var.c == 0 && (launchActivity = LaunchActivity.L1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    kubVar.S();
+                    return;
+                }
                 return;
         }
     }

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class mpf {
+public final class mpf {
 }

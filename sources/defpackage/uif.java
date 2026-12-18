@@ -1,9 +1,18 @@
 package defpackage;
-public abstract class uif {
-    public static boolean a(byte b) {
-        if (b > -65) {
-            return true;
-        }
-        return false;
+public enum uif implements aae {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
+
+    uif(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

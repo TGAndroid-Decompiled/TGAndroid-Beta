@@ -1,39 +1,12 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class d3e implements Parcelable {
-    public static final Parcelable.Creator<d3e> CREATOR = new hpd((byte) 17);
-    public final Messenger a;
-
-    public d3e(IBinder iBinder) {
-        this.a = new Messenger(iBinder);
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != null) {
-            try {
-                return this.a.getBinder().equals(((d3e) obj).a.getBinder());
-            } catch (ClassCastException unused) {
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.getBinder().hashCode();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStrongBinder(this.a.getBinder());
-    }
+public abstract class d3e {
+    public static final fa4 a = new fa4("audio_recorder_noise_suppression", w40.a);
+    public static final fa4 b = new fa4("round_video_output_resolution", p5a.P480);
+    public static final fa4 c = new fa4("round_video_camera_resolution", l5a.a);
+    public static final fa4 d = new fa4("round_video_frame_rate", m5a.FPS_30);
+    public static final z26 e = new Object();
+    public static final io0 f = new Object();
+    public static final fa4 g = new fa4("round_video_last_camera", k5a.a);
+    public static final fa4 h = new fa4("header_done_button_style", b3b.a);
+    public static final fa4 i = new fa4("header_done_button_shape", a3b.b);
 }

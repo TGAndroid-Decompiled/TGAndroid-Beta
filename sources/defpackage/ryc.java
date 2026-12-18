@@ -1,14 +1,6 @@
 package defpackage;
-public final class ryc {
-    public static final String b;
-    public final String a;
 
-    static {
-        String str = smc.a;
-        b = "0";
-    }
-
-    public ryc(String str) {
-        this.a = str;
-    }
+import android.content.Context;
+public interface ryc {
+    tyc a(Context context, rp2 rp2Var, boolean z, mk2 mk2Var);
 }

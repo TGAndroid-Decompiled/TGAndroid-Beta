@@ -1,8 +1,12 @@
 package defpackage;
-public abstract class exd {
-    public static final int a = 0;
 
-    static {
-        exd.class.getClassLoader();
+import android.os.IBinder;
+public final class exd extends kpd {
+    public exd(IBinder iBinder) {
+        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
+    }
+
+    public final void Z() {
+        W(R(), 1);
     }
 }

@@ -1,17 +1,8 @@
 package defpackage;
-public final class t80 implements iz7 {
-    public static final t80 a = new Object();
+public interface t80 {
+    void dismiss();
 
-    static {
-        se4.c("clientMetrics");
-    }
+    void e(int i, int i2);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void j();
 }

@@ -1,33 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class pq8 extends wq8 {
-    public final rq8 G;
+import org.telegram.ui.PhotoViewer;
+public final class pq8 extends d6 {
+    public final f6c a;
+    public final PhotoViewer b;
 
-    public pq8(rq8 rq8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.G = rq8Var;
+    public pq8(PhotoViewer photoViewer, f6c f6cVar) {
+        this.b = photoViewer;
+        this.a = f6cVar;
     }
 
     @Override
-    public final void h(a00 a00Var, ActionMode actionMode) {
-        if (a00Var.isFocused() && a00Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                gw1.D6(menu, this.G.d.f.h, false, true, true, true);
-            }
-        }
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pq8.a():boolean");
     }
 
     @Override
-    public final void j(boolean z) {
-        this.G.d.p0(this, z);
-    }
-
-    @Override
-    public final void k(wq8 wq8Var) {
-        this.G.d.q0(wq8Var);
+    public final void b(int r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pq8.b(int):void");
     }
 }

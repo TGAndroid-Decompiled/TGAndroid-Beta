@@ -1,66 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-public final class x25 implements qb4, l45, lj0 {
-    public final s35 a;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class x25 {
+    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
+    public int a = -1;
+    public int b = -1;
 
-    public x25(s35 s35Var) {
-        this.a = s35Var;
-    }
-
-    @Override
-    public final void b(qj0 qj0Var, List list) {
-        int i;
-        s35 s35Var = this.a;
-        ArrayList arrayList = s35Var.c2;
-        Iterator it = list.iterator();
-        long j = 0;
-        while (true) {
-            i = 0;
-            if (!it.hasNext()) {
-                break;
-            }
-            ux8 ux8Var = (ux8) it.next();
-            int size = arrayList.size();
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    k25 k25Var = (k25) obj;
-                    if (k25Var.h() != null && k25Var.h().equals(ux8Var.c)) {
-                        k25Var.h = ux8Var;
-                        if (k25Var.f() > j) {
-                            j = k25Var.f();
-                        }
-                    }
+    public final boolean a(String str) {
+        Matcher matcher = c.matcher(str);
+        if (matcher.find()) {
+            try {
+                String group = matcher.group(1);
+                String str2 = ovc.a;
+                int parseInt = Integer.parseInt(group, 16);
+                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
+                if (parseInt > 0 || parseInt2 > 0) {
+                    this.a = parseInt;
+                    this.b = parseInt2;
+                    return true;
                 }
+                return false;
+            } catch (NumberFormatException unused) {
+                return false;
             }
         }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            ((k25) obj2).g = j;
-        }
-        bm.f3(new ll4(s35Var, (byte) 21));
+        return false;
     }
 
-    @Override
-    public final int h() {
-        return gyb.u0(gyb.V5, this.a.H0);
-    }
-
-    @Override
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        eva evaVar = this.a.r2;
-        if (evaVar != null) {
-            evaVar.setTitlesAlpha(f);
-        }
-    }
-
-    @Override
-    public final void E(float f, int i) {
+    public final void b(defpackage.es7 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x25.b(es7):void");
     }
 }

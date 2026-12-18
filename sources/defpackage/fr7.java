@@ -1,124 +1,126 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class fr7 {
-    public static volatile boolean a = false;
-    public static final StringBuilder b = new StringBuilder();
-    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public final class fr7 implements Runnable {
+    public final byte a;
+    public final sr7 b;
+    public final byte c;
 
-    public static String a() {
-        String str = "mips";
-        String str2 = "armeabi";
-        try {
-            String str3 = Build.CPU_ABI;
-            if (str3.equalsIgnoreCase("x86_64")) {
-                str = "x86_64";
-            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
-                str = "arm64-v8a";
-            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
-                str = "armeabi-v7a";
-            } else {
-                if (!str3.equalsIgnoreCase("armeabi")) {
-                    if (str3.equalsIgnoreCase("x86")) {
-                        str = "x86";
-                    } else if (!str3.equalsIgnoreCase("mips")) {
-                        if (o21.a) {
-                            cg4.d("Unsupported arch: ".concat(str3));
+    public fr7(sr7 sr7Var, int i, byte b) {
+        this.a = b;
+        this.b = sr7Var;
+        this.c = i;
+    }
+
+    @Override
+    public final void run() {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3;
+        byte b = this.a;
+        byte b2 = this.c;
+        sr7 sr7Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLiteDatabase sQLiteDatabase = sr7Var.b;
+                    if (b2 == 0) {
+                        sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE 1").stepThis().dispose();
+                    } else {
+                        Locale locale = Locale.US;
+                        sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE type = " + ((int) b2)).stepThis().dispose();
+                    }
+                    return;
+                } catch (Exception e) {
+                    sr7Var.p(e, true);
+                    return;
+                }
+            default:
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    try {
+                        ArrayList arrayList = new ArrayList();
+                        SQLiteDatabase sQLiteDatabase2 = sr7Var.b;
+                        Locale locale2 = Locale.US;
+                        try {
+                            SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT uid, type, data, parent FROM download_queue WHERE type = " + ((int) b2) + " ORDER BY date DESC LIMIT 3", new Object[0]);
+                            while (queryFinalized.next()) {
+                                try {
+                                    ?? obj = new Object();
+                                    obj.b = queryFinalized.intValue(1);
+                                    obj.c = queryFinalized.longValue(0);
+                                    obj.f = queryFinalized.stringValue(3);
+                                    NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(2);
+                                    if (byteBufferValue != null) {
+                                        TLRPC.MessageMedia TLdeserialize = TLRPC.MessageMedia.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                        byteBufferValue.reuse();
+                                        TLRPC.Document document = TLdeserialize.document;
+                                        if (document != null) {
+                                            obj.a = document;
+                                            if ((ug7.P4(document) || ug7.V4(TLdeserialize.document) || ug7.m4(TLdeserialize.document)) && (((i = TLdeserialize.ttl_seconds) > 0 && i <= 60) || i == Integer.MAX_VALUE)) {
+                                                z3 = true;
+                                            } else {
+                                                z3 = false;
+                                            }
+                                            obj.d = z3;
+                                        } else {
+                                            TLRPC.Photo photo = TLdeserialize.photo;
+                                            if (photo != null) {
+                                                obj.a = photo;
+                                                int i2 = TLdeserialize.ttl_seconds;
+                                                if ((i2 > 0 && i2 <= 60) || i2 == Integer.MAX_VALUE) {
+                                                    z = true;
+                                                } else {
+                                                    z = false;
+                                                }
+                                                obj.d = z;
+                                            }
+                                        }
+                                        if ((TLdeserialize.flags & Integer.MIN_VALUE) != 0) {
+                                            z2 = true;
+                                        } else {
+                                            z2 = false;
+                                        }
+                                        obj.e = z2;
+                                    }
+                                    arrayList.add(obj);
+                                } catch (Exception e2) {
+                                    e = e2;
+                                    sQLiteCursor = queryFinalized;
+                                    sr7Var.p(e, true);
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                        return;
+                                    }
+                                    return;
+                                } catch (Throwable th) {
+                                    th = th;
+                                    sQLiteCursor = queryFinalized;
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                    throw th;
+                                }
+                            }
+                            queryFinalized.dispose();
+                            cm.f3(new fj4(sr7Var, b2, arrayList, (byte) 12));
+                            return;
+                        } catch (Exception e3) {
+                            e = e3;
                         }
+                    } catch (Throwable th2) {
+                        th = th2;
                     }
+                } catch (Exception e4) {
+                    e = e4;
                 }
-                str = "armeabi";
-            }
-            str2 = str;
-        } catch (Exception e) {
-            cg4.g(e, true);
+                break;
         }
-        String property = System.getProperty("os.arch");
-        if (property != null && property.contains("686")) {
-            return "x86";
-        }
-        return str2;
-    }
-
-    public static void b(int i, v68 v68Var) {
-        v68Var.K(7);
-        byte[] bArr = v68Var.a;
-        bArr[0] = -84;
-        bArr[1] = 64;
-        bArr[2] = -1;
-        bArr[3] = -1;
-        bArr[4] = (byte) ((i >> 16) & 255);
-        bArr[5] = (byte) ((i >> 8) & 255);
-        bArr[6] = (byte) (i & 255);
-    }
-
-    public static synchronized void c(android.content.Context r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fr7.c(android.content.Context):void");
-    }
-
-    public static boolean d(android.content.Context r6, java.io.File r7, java.io.File r8, java.lang.String r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fr7.d(android.content.Context, java.io.File, java.io.File, java.lang.String):boolean");
-    }
-
-    public static defpackage.j4 e(defpackage.nf1 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fr7.e(nf1):j4");
-    }
-
-    public static void f(nf1 nf1Var, i4 i4Var) {
-        int f = nf1Var.f(5);
-        nf1Var.n(2);
-        if (nf1Var.e()) {
-            nf1Var.n(5);
-        }
-        if (f >= 7 && f <= 10) {
-            nf1Var.m();
-        }
-        if (nf1Var.e()) {
-            int f2 = nf1Var.f(3);
-            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
-                i4Var.b = f;
-            }
-            if (nf1Var.e()) {
-                h(nf1Var);
-            }
-        }
-    }
-
-    public static void g(nf1 nf1Var, i4 i4Var) {
-        nf1Var.n(2);
-        boolean e = nf1Var.e();
-        int f = nf1Var.f(8);
-        for (int i = 0; i < f; i++) {
-            nf1Var.n(2);
-            if (nf1Var.e()) {
-                nf1Var.n(5);
-            }
-            if (e) {
-                nf1Var.n(24);
-            } else {
-                if (nf1Var.e()) {
-                    if (!nf1Var.e()) {
-                        nf1Var.n(4);
-                    }
-                    i4Var.c = nf1Var.f(6) + 1;
-                }
-                nf1Var.n(4);
-            }
-        }
-        if (nf1Var.e()) {
-            nf1Var.n(3);
-            if (nf1Var.e()) {
-                h(nf1Var);
-            }
-        }
-    }
-
-    public static void h(nf1 nf1Var) {
-        int f = nf1Var.f(6);
-        if (f >= 2 && f <= 42) {
-            nf1Var.n(f << 3);
-            return;
-        }
-        throw y68.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
     }
 }

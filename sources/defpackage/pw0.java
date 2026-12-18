@@ -1,32 +1,32 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.webkit.JsPromptResult;
-import android.widget.TextView;
-public final class pw0 implements TextView.OnEditorActionListener {
-    public final boolean[] a;
-    public final JsPromptResult b;
-    public final yw3 c;
-    public final de d;
+import android.os.Bundle;
+import org.json.JSONObject;
+public final class pw0 extends bp3 {
+    public final boolean[] M4;
+    public final kx0 N4;
+    public final nx0 O4;
 
-    public pw0(boolean[] zArr, JsPromptResult jsPromptResult, yw3 yw3Var, de deVar) {
-        this.a = zArr;
-        this.b = jsPromptResult;
-        this.c = yw3Var;
-        this.d = deVar;
+    public pw0(nx0 nx0Var, Bundle bundle, boolean[] zArr, kx0 kx0Var) {
+        super(bundle);
+        this.O4 = nx0Var;
+        this.M4 = zArr;
+        this.N4 = kx0Var;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
-        }
-        boolean[] zArr = this.a;
+    public final void onFragmentDestroy() {
+        JSONObject jSONObject;
+        super.onFragmentDestroy();
+        boolean[] zArr = this.M4;
         if (!zArr[0]) {
             zArr[0] = true;
-            this.b.confirm(this.c.getText().toString());
-            this.d.dismiss();
+            try {
+                jSONObject = new JSONObject();
+            } catch (Exception unused) {
+                jSONObject = null;
+            }
+            this.O4.u(this.N4, "requested_chat_failed", jSONObject);
         }
-        return true;
     }
 }

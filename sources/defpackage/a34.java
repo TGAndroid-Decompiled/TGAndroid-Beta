@@ -1,17 +1,32 @@
 package defpackage;
-public final class a34 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public a34(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+import java.util.ArrayList;
+import java.util.List;
+public final class a34 implements Runnable {
+    public final ArrayList a;
+    public final byte b;
+
+    public a34(List list, int i, Throwable th) {
+        rif.a(list, "initCallbacks cannot be null");
+        this.a = new ArrayList(list);
+        this.b = i;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a34.run():void");
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        if (this.b != 1) {
+            while (i < size) {
+                ((z24) arrayList.get(i)).getClass();
+                i++;
+            }
+            return;
+        }
+        while (i < size) {
+            ((z24) arrayList.get(i)).a();
+            i++;
+        }
     }
 }

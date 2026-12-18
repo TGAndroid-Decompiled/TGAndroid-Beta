@@ -1,9 +1,27 @@
 package defpackage;
+public enum efc extends lfc {
+    public efc() {
+        super("AfterDoctypeSystemIdentifier", 64);
+    }
 
-import org.telegram.tgnet.TLRPC;
-public final class efc {
-    public int a;
-    public String b;
-    public String c;
-    public TLRPC.TL_textWithEntities d;
+    @Override
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        char d = qm1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            gdc gdcVar = lfc.a;
+            if (d != '>') {
+                if (d != 65535) {
+                    vccVar.m(this);
+                    vccVar.c = lfc.G0;
+                    return;
+                }
+                vccVar.l(this);
+                vccVar.j();
+                vccVar.c = gdcVar;
+                return;
+            }
+            vccVar.j();
+            vccVar.c = gdcVar;
+        }
+    }
 }

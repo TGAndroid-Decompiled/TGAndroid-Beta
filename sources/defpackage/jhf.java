@@ -1,23 +1,17 @@
 package defpackage;
+public final class jhf implements j58 {
+    public static final jhf a = new Object();
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
-public abstract class jhf {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = y0e.b;
-            }
-        } else if (collection instanceof rzd) {
-            obj = ((rzd) collection).s;
-        } else {
-            return false;
+    static {
+        cyb.w(cyb.n(i8e.class, new d6e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return comparator.equals(obj);
+        throw new ClassCastException();
     }
 }

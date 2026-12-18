@@ -1,83 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-public final class h51 {
-    public static volatile h51[] g = new h51[4];
-    public static final Object[] h = new Object[4];
-    public final int a;
-    public long b;
-    public TL_account.connectedBots c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.ArrayMap;
+import android.util.Log;
+import java.util.ArrayDeque;
+public final class h51 implements Parcelable {
+    public static final Parcelable.Creator<h51> CREATOR = new g51((byte) 0);
+    public final Bundle a;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            h[i] = new Object();
+    public h51(Object obj) {
+        ArrayMap arrayMap = v51.a;
+        String i = v51.i(obj.getClass());
+        if (Log.isLoggable("CarApp.Bun", 3)) {
+            Log.d("CarApp.Bun", "Bundling ".concat(i));
         }
+        this.a = v51.o(obj, i, new t51(null, "", new ArrayDeque()));
     }
 
-    public h51(int i) {
-        this.a = i;
-    }
-
-    public static h51 a(int i) {
-        h51 h51Var;
-        h51 h51Var2 = g[i];
-        if (h51Var2 == null) {
-            synchronized (h[i]) {
-                h51Var = g[i];
-                if (h51Var == null) {
-                    h51[] h51VarArr = g;
-                    h51 h51Var3 = new h51(i);
-                    h51VarArr[i] = h51Var3;
-                    h51Var = h51Var3;
-                }
+    public final Object a() {
+        ArrayMap arrayMap = v51.a;
+        boolean isLoggable = Log.isLoggable("CarApp.Bun", 3);
+        Bundle bundle = this.a;
+        if (isLoggable) {
+            String str = (String) v51.b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
+            if (str == null) {
+                str = "unknown";
             }
-            return h51Var;
+            Log.d("CarApp.Bun", "Unbundling ".concat(str));
         }
-        return h51Var2;
+        return v51.f(bundle, new t51(null, "", new ArrayDeque()));
     }
 
-    public final void b() {
-        this.f = false;
-        c(null);
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public final void c(cnc cncVar) {
-        boolean z;
-        if (cncVar != null) {
-            this.d.add(cncVar);
-        }
-        if (!this.e) {
-            if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
-                if (z) {
-                    d();
-                    return;
-                }
-                return;
-            }
-            this.e = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new tf(this, (byte) 8));
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
     }
 
-    public final void d() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i < arrayList.size()) {
-                if (arrayList.get(i) != null) {
-                    ((cnc) arrayList.get(i)).a(this.c);
-                }
-                i++;
-            } else {
-                arrayList.clear();
-                uv7.f(this.a).k(uv7.d4, new Object[0]);
-                return;
-            }
-        }
+    public h51(Bundle bundle) {
+        this.a = bundle;
     }
 }

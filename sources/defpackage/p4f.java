@@ -1,14 +1,110 @@
 package defpackage;
-public abstract class p4f {
-    public static float a(float f, float f2, float f3, float f4) {
-        double d = f - f3;
-        double d2 = f2 - f4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
+
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class p4f extends AbstractList implements lff {
+    public boolean a = true;
+
+    @Override
+    public boolean add(Object obj) {
+        f();
+        return super.add(obj);
     }
 
-    public static float b(int i, int i2, int i3, int i4) {
-        double d = i - i3;
-        double d2 = i2 - i4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
+    @Override
+    public boolean addAll(Collection collection) {
+        f();
+        return super.addAll(collection);
+    }
+
+    @Override
+    public void clear() {
+        f();
+        super.clear();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void f() {
+        if (this.a) {
+            return;
+        }
+        hpd.a();
+    }
+
+    @Override
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        f();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        f();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        f();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public final boolean zza() {
+        return this.a;
+    }
+
+    @Override
+    public final void zzb() {
+        this.a = false;
+    }
+
+    @Override
+    public boolean addAll(int i, Collection collection) {
+        f();
+        return super.addAll(i, collection);
     }
 }

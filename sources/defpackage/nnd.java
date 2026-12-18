@@ -1,50 +1,15 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class nnd extends xmd {
-    public static final nnd w = new nnd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+import android.os.Build;
+import android.view.animation.Interpolator;
+public final class nnd {
+    public mnd a;
 
-    public nnd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
-    }
-
-    @Override
-    public final Object get(int i) {
-        lkf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final Object[] r() {
-        return this.r;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.s;
-    }
-
-    @Override
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public nnd(int i, Interpolator interpolator, long j) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            this.a = new lnd(nh3.b(i, interpolator, j));
+        } else {
+            this.a = new mnd(i, interpolator, j);
+        }
     }
 }

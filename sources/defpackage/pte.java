@@ -1,6 +1,46 @@
 package defpackage;
-public final class pte extends RuntimeException {
-    public pte() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+public final class pte extends vte {
+    public final transient int r;
+    public final transient int s;
+    public final vte w;
+
+    public pte(vte vteVar, int i, int i2) {
+        super((byte) 5);
+        this.w = vteVar;
+        this.r = i;
+        this.s = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        ksf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] x() {
+        return this.w.x();
+    }
+
+    @Override
+    public final vte subList(int i, int i2) {
+        ksf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

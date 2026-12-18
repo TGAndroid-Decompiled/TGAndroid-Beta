@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.os.Handler;
-import android.os.Looper;
-public abstract class cu2 {
-    public static Handler a(Looper looper) {
-        return Handler.createAsync(looper);
-    }
+public final class cu2 {
+    public m2d a;
 }

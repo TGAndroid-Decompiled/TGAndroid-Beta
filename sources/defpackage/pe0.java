@@ -1,162 +1,120 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.animation.DecelerateInterpolator;
-public final class pe0 extends Drawable {
-    public final Paint a;
-    public boolean b;
-    public long c;
-    public float d;
-    public float e;
-    public int f;
-    public final boolean g;
-    public final DecelerateInterpolator h;
-    public int i;
-    public int j;
-    public float k;
-    public short l;
+import java.util.List;
+public final class pe0 implements pe4 {
+    public final byte a;
+    public final jd8 b;
+    public final b4b c;
 
-    public pe0(boolean z) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.h = new DecelerateInterpolator();
-        this.i = -1;
-        this.j = -9079435;
-        this.k = 300.0f;
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        paint2.setColor(-65536);
-        this.g = z;
-    }
-
-    public final void a(int i) {
-        this.i = i;
-        invalidateSelf();
-    }
-
-    public final void b(int i) {
-        this.j = i;
-        invalidateSelf();
-    }
-
-    public final void c(boolean z, float f) {
-        this.c = 0L;
-        float f2 = this.e;
-        if (f2 == 1.0f) {
-            this.b = true;
-        } else if (f2 == 0.0f) {
-            this.b = false;
+    public pe0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new jd8(4);
+                this.c = new b4b(-1, -1, "image/webp");
+                return;
+            default:
+                this.b = new jd8(4);
+                this.c = new b4b(-1, -1, "image/avif");
+                return;
         }
-        this.c = 0L;
-        if (z) {
-            int i = (f2 > f ? 1 : (f2 == f ? 0 : -1));
-            float f3 = this.k;
-            if (i < 0) {
-                this.f = (int) (f2 * f3);
-            } else {
-                this.f = (int) ((1.0f - f2) * f3);
-            }
-            this.c = System.currentTimeMillis();
-            this.d = f;
-        } else {
-            this.e = f;
-            this.d = f;
-        }
-        invalidateSelf();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        int i2;
-        if (this.e != this.d) {
-            if (this.c != 0) {
-                int currentTimeMillis = this.f + ((int) (System.currentTimeMillis() - this.c));
-                this.f = currentTimeMillis;
-                float f = currentTimeMillis;
-                float f2 = this.k;
-                if (f >= f2) {
-                    this.e = this.d;
-                } else {
-                    int i3 = (this.e > this.d ? 1 : (this.e == this.d ? 0 : -1));
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    float f3 = f / f2;
-                    if (i3 < 0) {
-                        this.e = decelerateInterpolator.getInterpolation(f3) * this.d;
-                    } else {
-                        this.e = 1.0f - decelerateInterpolator.getInterpolation(f3);
+    public final pe4 a() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final int b(qe4 qe4Var, w31 w31Var) {
+        byte b = this.a;
+        b4b b4bVar = this.c;
+        switch (b) {
+            case 0:
+                return b4bVar.b(qe4Var, w31Var);
+            default:
+                return b4bVar.b(qe4Var, w31Var);
+        }
+    }
+
+    @Override
+    public final boolean c(qe4 qe4Var) {
+        byte b = this.a;
+        jd8 jd8Var = this.b;
+        switch (b) {
+            case 0:
+                tf3 tf3Var = (tf3) qe4Var;
+                tf3Var.a(4, false);
+                jd8Var.K(4);
+                tf3Var.l(jd8Var.a, 0, 4, false);
+                if (jd8Var.C() == 1718909296) {
+                    jd8Var.K(4);
+                    tf3Var.l(jd8Var.a, 0, 4, false);
+                    if (jd8Var.C() == 1635150182) {
+                        return true;
                     }
                 }
-            }
-            this.c = System.currentTimeMillis();
-            invalidateSelf();
+                return false;
+            default:
+                jd8Var.K(4);
+                tf3 tf3Var2 = (tf3) qe4Var;
+                tf3Var2.l(jd8Var.a, 0, 4, false);
+                if (jd8Var.C() == 1380533830) {
+                    tf3Var2.a(4, false);
+                    jd8Var.K(4);
+                    tf3Var2.l(jd8Var.a, 0, 4, false);
+                    if (jd8Var.C() == 1464156752) {
+                        return true;
+                    }
+                }
+                return false;
         }
-        int f4 = hp2.f(this.e, this.i, this.j);
-        Paint paint = this.a;
-        paint.setColor(f4);
-        canvas.save();
-        canvas.translate(bm.M(24.0f) / 2.0f, bm.M(24.0f) / 2.0f);
-        short s = this.l;
-        if (s != 0) {
-            canvas.rotate(s);
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        byte b = this.a;
+        b4b b4bVar = this.c;
+        switch (b) {
+            case 0:
+                b4bVar.d(j, j2);
+                return;
+            default:
+                b4bVar.d(j, j2);
+                return;
         }
-        float f5 = this.e;
-        canvas.translate(-bm.M(0.66f), 0.0f);
-        float f6 = this.e;
-        boolean z = this.b;
-        if (!this.g) {
-            if (z) {
-                i2 = -225;
-            } else {
-                i2 = 135;
-            }
-            canvas.rotate(f6 * i2);
-        } else {
-            if (z) {
-                i = -180;
-            } else {
-                i = 180;
-            }
-            canvas.rotate((f6 * i) + 135.0f);
-            f5 = 1.0f;
+    }
+
+    @Override
+    public final List e() {
+        byte b = this.a;
+        xu4 xu4Var = uz5.b;
+        return hp9.e;
+    }
+
+    @Override
+    public final void f(re4 re4Var) {
+        byte b = this.a;
+        b4b b4bVar = this.c;
+        switch (b) {
+            case 0:
+                b4bVar.f(re4Var);
+                return;
+            default:
+                b4bVar.f(re4Var);
+                return;
         }
-        float f7 = 1.0f - f5;
-        canvas.drawLine(bm.M(bm.U1(-6.75f, -8.0f, f5)), 0.0f, bm.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f7), 0.0f, paint);
-        float M = bm.M(-0.25f);
-        float M2 = bm.M(bm.U1(7.0f, 8.0f, f5)) - ((paint.getStrokeWidth() / 4.0f) * f7);
-        float M3 = bm.M(bm.U1(-7.25f, 0.0f, f5));
-        canvas.drawLine(M3, -M, 0.0f, -M2, paint);
-        canvas.drawLine(M3, M, 0.0f, M2, paint);
-        canvas.restore();
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+    public final void release() {
+        byte b = this.a;
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+    private final void g() {
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    private final void h() {
     }
 }

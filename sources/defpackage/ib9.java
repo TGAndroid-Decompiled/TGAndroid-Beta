@@ -1,46 +1,72 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class ib9 extends Drawable {
-    public final byte a;
-    public final byte b;
-    public final jb9 c;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class ib9 {
+    public final int a;
+    public final ImageReceiver b;
+    public int c;
+    public boolean d;
+    public float e;
+    public final hn f;
+    public final hn g;
+    public final hn h;
+    public float i;
+    public float j;
+    public float k;
+    public final boolean l;
+    public final RectF m;
+    public final RectF n;
 
-    public ib9(jb9 jb9Var, int i, int i2) {
-        this.c = jb9Var;
-        this.a = i;
-        this.b = i2;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect rect = bm.Q;
-        int centerX = getBounds().centerX();
-        float f = this.a;
-        int M = centerX - (bm.M(f) / 2);
-        int centerY = getBounds().centerY();
-        float f2 = this.b;
-        rect.set(M, centerY - (bm.M(f2) / 2), (bm.M(f) / 2) + getBounds().centerX(), (bm.M(f2) / 2) + getBounds().centerY());
-        jb9 jb9Var = this.c;
-        jb9Var.c.j0(rect);
-        jb9Var.c.h(canvas, null);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.c.c.setAlpha(i / 255.0f);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.c.p1 = colorFilter;
+    public ib9(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
+        TLRPC.Photo photo;
+        ArrayList<TLRPC.PhotoSize> arrayList;
+        ld0 ld0Var = new ld0((f6c) null);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.b = imageReceiver;
+        this.c = 0;
+        this.d = false;
+        this.e = 1.0f;
+        i83 i83Var = i83.h;
+        this.f = new hn(420L, profileStoriesView, i83Var);
+        this.g = new hn(420L, profileStoriesView, i83Var);
+        this.h = new hn(420L, profileStoriesView, i83Var);
+        this.m = new RectF();
+        this.n = new RectF();
+        this.a = storyItem.id;
+        imageReceiver.p0(cm.M(200.0f));
+        imageReceiver.o0(profileStoriesView);
+        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
+        if (profileStoriesView.y) {
+            imageReceiver.H();
+        }
+        ac5[] ac5VarArr = mob.a;
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+            TLObject b2 = ep7.s1(imageReceiver.d).b2(storyItem.dialogId);
+            ld0Var.k(b2);
+            imageReceiver.T(b2, ld0Var, null);
+            return;
+        }
+        if (messageMedia != null) {
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                imageReceiver.Y(qy5.c(kj4.x(document.thumbs, cm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, py5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+                return;
+            }
+            photo = messageMedia.photo;
+        } else {
+            photo = null;
+        }
+        if (photo != null && (arrayList = photo.sizes) != null) {
+            imageReceiver.X(null, null, qy5.i(kj4.x(arrayList, cm.M(25.0f), false, null, true), photo), "25_25", null, null, py5.i(photo.sizes), 0L, null, storyItem, 0);
+        } else {
+            imageReceiver.f();
+        }
     }
 }

@@ -1,18 +1,17 @@
 package defpackage;
-
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class rdc extends bec {
-    public final Runnable P1;
-
-    public rdc(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.P1 = runnable;
+public enum rdc extends lfc {
+    public rdc() {
+        super("CharacterReferenceInData", 1);
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        int[] c = vccVar.c(null, false);
+        if (c == null) {
+            vccVar.f('&');
+        } else {
+            vccVar.h(new String(c, 0, c.length));
+        }
+        vccVar.c = lfc.a;
     }
 }

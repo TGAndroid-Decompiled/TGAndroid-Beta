@@ -1,138 +1,125 @@
 package defpackage;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.InetAddress;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Locale;
-import java.util.StringTokenizer;
-import java.util.logging.Level;
-public final class ar7 {
-    public final zq7 a;
-    public final OutputStream b;
-    public final BufferedInputStream c;
-    public int d;
-    public int e;
-    public String f;
-    public int g;
-    public HashMap h;
-    public final HashMap i;
-    public yq7 j;
-    public final String k;
-    public String l;
-    public final er7 m;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public final class ar7 implements Runnable {
+    public final byte a;
+    public final sr7 b;
+    public final ArrayList c;
+    public final long d;
 
-    public ar7(er7 er7Var, zq7 zq7Var, InputStream inputStream, OutputStream outputStream, InetAddress inetAddress) {
-        String str;
-        this.m = er7Var;
-        this.a = zq7Var;
-        this.c = new BufferedInputStream(inputStream, 8192);
-        this.b = outputStream;
-        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
-            str = inetAddress.getHostAddress().toString();
-        } else {
-            str = "127.0.0.1";
-        }
-        this.k = str;
-        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
-            inetAddress.getHostName().getClass();
-        }
-        this.i = new HashMap();
+    public ar7(sr7 sr7Var, long j, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = sr7Var;
+        this.d = j;
+        this.c = arrayList;
     }
 
-    public static void b(String str, HashMap hashMap) {
-        String trim;
-        String str2;
-        StringTokenizer stringTokenizer = new StringTokenizer(str, "&");
-        while (stringTokenizer.hasMoreTokens()) {
-            String nextToken = stringTokenizer.nextToken();
-            int indexOf = nextToken.indexOf(61);
-            if (indexOf >= 0) {
-                trim = er7.a(nextToken.substring(0, indexOf)).trim();
-                str2 = er7.a(nextToken.substring(indexOf + 1));
-            } else {
-                trim = er7.a(nextToken).trim();
-                str2 = "";
-            }
-            List list = (List) hashMap.get(trim);
-            if (list == null) {
-                list = new ArrayList();
-                hashMap.put(trim, list);
-            }
-            list.add(str2);
-        }
-    }
-
-    public static int d(int i, byte[] bArr) {
-        int i2;
-        int i3 = 0;
-        while (true) {
-            int i4 = i3 + 1;
-            if (i4 >= i) {
-                return 0;
-            }
-            byte b = bArr[i3];
-            if (b == 13 && bArr[i4] == 10 && (i2 = i3 + 3) < i && bArr[i3 + 2] == 13 && bArr[i2] == 10) {
-                return i3 + 4;
-            }
-            if (b == 10 && bArr[i4] == 10) {
-                return i3 + 2;
-            }
-            i3 = i4;
-        }
-    }
-
-    public final void a(BufferedReader bufferedReader, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
-        String a;
+    private final void a() {
+        sr7 sr7Var = this.b;
+        ArrayList arrayList = this.c;
+        long j = this.d;
         try {
-            String readLine = bufferedReader.readLine();
-            if (readLine == null) {
-                return;
+            String join = TextUtils.join(", ", arrayList);
+            SQLiteDatabase sQLiteDatabase = sr7Var.b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM topics WHERE did = " + j + " AND topic_id IN (" + join + ")").stepThis().dispose();
+            try {
+                SQLiteDatabase sQLiteDatabase2 = sr7Var.b;
+                sQLiteDatabase2.executeFast("DELETE FROM messages_v2 WHERE uid = " + j + " AND mid IN (SELECT mid FROM messages_topics WHERE uid = " + j + " AND topic_id IN (" + join + "))").stepThis().dispose();
+            } catch (SQLiteException e) {
+                e.printStackTrace();
             }
-            StringTokenizer stringTokenizer = new StringTokenizer(readLine);
-            if (stringTokenizer.hasMoreTokens()) {
-                hashMap.put("method", stringTokenizer.nextToken());
-                if (stringTokenizer.hasMoreTokens()) {
-                    String nextToken = stringTokenizer.nextToken();
-                    int indexOf = nextToken.indexOf(63);
-                    if (indexOf >= 0) {
-                        b(nextToken.substring(indexOf + 1), hashMap2);
-                        a = er7.a(nextToken.substring(0, indexOf));
-                    } else {
-                        a = er7.a(nextToken);
-                    }
-                    if (stringTokenizer.hasMoreTokens()) {
-                        this.l = stringTokenizer.nextToken();
-                    } else {
-                        this.l = "HTTP/1.1";
-                        er7.d.log(Level.FINE, "no protocol version specified, strange. Assuming HTTP/1.1.");
-                    }
-                    String readLine2 = bufferedReader.readLine();
-                    while (readLine2 != null && !readLine2.trim().isEmpty()) {
-                        int indexOf2 = readLine2.indexOf(58);
-                        if (indexOf2 >= 0) {
-                            hashMap3.put(readLine2.substring(0, indexOf2).trim().toLowerCase(Locale.US), readLine2.substring(indexOf2 + 1).trim());
-                        }
-                        readLine2 = bufferedReader.readLine();
-                    }
-                    hashMap.put("uri", a);
-                    return;
-                }
-                throw new dr7("BAD REQUEST: Missing URI. Usage: GET /example/file.html");
-            }
-            throw new dr7("BAD REQUEST: Syntax error. Usage: GET /example/file.html");
-        } catch (IOException e) {
-            String message = e.getMessage();
-            throw new dr7("SERVER INTERNAL ERROR: IOException: " + message, e);
+            SQLiteDatabase sQLiteDatabase3 = sr7Var.b;
+            Locale locale2 = Locale.US;
+            sQLiteDatabase3.executeFast("DELETE FROM messages_topics WHERE uid = " + j + " AND topic_id IN (" + join + ")").stepThis().dispose();
+        } catch (SQLiteException e2) {
+            e2.printStackTrace();
         }
     }
 
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ar7.c():void");
+    private final void b() {
+        Exception exc;
+        Throwable th;
+        SQLitePreparedStatement executeFast;
+        sr7 sr7Var = this.b;
+        long j = this.d;
+        ArrayList arrayList = this.c;
+        long j2 = -j;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                sr7Var.b.executeFast("DELETE FROM channel_users_v2 WHERE did = " + j2).stepThis().dispose();
+                sr7Var.b.beginTransaction();
+                executeFast = sr7Var.b.executeFast("REPLACE INTO channel_users_v2 VALUES(?, ?, ?, ?)");
+            } catch (Throwable th2) {
+                th = th2;
+            }
+        } catch (Exception e) {
+            exc = e;
+        }
+        try {
+            int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+            for (int i = 0; i < arrayList.size(); i++) {
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) arrayList.get(i);
+                executeFast.requery();
+                executeFast.bindLong(1, j2);
+                executeFast.bindLong(2, ug7.C1(channelParticipant.peer));
+                executeFast.bindInteger(3, currentTimeMillis);
+                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(channelParticipant.getObjectSize());
+                channelParticipant.serializeToStream(nativeByteBuffer);
+                executeFast.bindByteBuffer(4, nativeByteBuffer);
+                executeFast.step();
+                nativeByteBuffer.reuse();
+                currentTimeMillis--;
+            }
+            executeFast.dispose();
+            sr7Var.b.commitTransaction();
+            sr7Var.H0(j, true, null, false, true, 0);
+            SQLiteDatabase sQLiteDatabase = sr7Var.b;
+            if (sQLiteDatabase != null) {
+                sQLiteDatabase.commitTransaction();
+            }
+        } catch (Exception e2) {
+            exc = e2;
+            sQLitePreparedStatement = executeFast;
+            sr7Var.p(exc, true);
+            SQLiteDatabase sQLiteDatabase2 = sr7Var.b;
+            if (sQLiteDatabase2 != null) {
+                sQLiteDatabase2.commitTransaction();
+            }
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            sQLitePreparedStatement = executeFast;
+            SQLiteDatabase sQLiteDatabase3 = sr7Var.b;
+            if (sQLiteDatabase3 != null) {
+                sQLiteDatabase3.commitTransaction();
+            }
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
+        }
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ar7.run():void");
+    }
+
+    public ar7(sr7 sr7Var, ArrayList arrayList, long j, byte b) {
+        this.a = b;
+        this.b = sr7Var;
+        this.c = arrayList;
+        this.d = j;
     }
 }

@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class b8f {
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+public final class b8f implements j58 {
+    public static final b8f a = new Object();
+
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        bbd.f(str);
+        throw new ClassCastException();
     }
 }

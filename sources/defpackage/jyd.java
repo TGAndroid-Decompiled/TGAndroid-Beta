@@ -1,17 +1,15 @@
 package defpackage;
-public final class jyd implements iz7 {
-    public static final jyd a = new Object();
+public final class jyd {
+    public static final jyd a;
+    public static final jyd[] b;
 
     static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new jyd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static jyd[] values() {
+        return (jyd[]) b.clone();
     }
 }

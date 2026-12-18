@@ -1,25 +1,26 @@
 package defpackage;
 
-import android.util.LruCache;
+import android.content.Context;
 import java.util.ArrayList;
-public final class xqf extends LruCache {
-    public final j07 a;
+public final class xqf implements pqf {
+    public final ArrayList a;
 
-    public xqf(j07 j07Var) {
-        super(20);
-        this.a = j07Var;
+    public xqf(Context context, kqf kqfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        kqfVar.getClass();
+        arrayList.add(new trf(context, kqfVar));
     }
 
     @Override
-    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = this.a.g;
-        Integer num = (Integer) obj;
-        m07 m07Var = (m07) obj2;
-        m07 m07Var2 = (m07) obj3;
-        if (!z) {
-            return;
+    public final void a(iga igaVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((pqf) obj).a(igaVar);
         }
-        n7f.h(arrayList);
-        arrayList.add(num);
     }
 }

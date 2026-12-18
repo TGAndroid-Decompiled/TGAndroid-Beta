@@ -1,33 +1,44 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ok4 extends AnimatorListenerAdapter {
-    public final byte a = 0;
-    public final e52 b;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class ok4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final ug7 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
 
-    public ok4(e52 e52Var) {
-        this.b = e52Var;
+    public ok4(int i, ug7 ug7Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = ug7Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? kj4.s(null, document) : str;
+        a();
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        e52 e52Var = this.b;
-        switch (b) {
-            case 0:
-                ((zk4) e52Var.d).m0.e();
-                return;
-            default:
-                ro4 ro4Var = e52Var.b;
-                ro4Var.setAlpha(1.0f);
-                sg9.w0(ro4Var);
-                ((zk4) e52Var.d).b.removeView(ro4Var);
-                return;
+    public final void a() {
+        boolean z;
+        boolean z2 = false;
+        String str = this.c;
+        if (str != null) {
+            z = fr1.t(str);
+        } else {
+            z = false;
         }
-    }
-
-    public ok4(e52 e52Var, sg9 sg9Var) {
-        this.b = e52Var;
+        int i = this.a;
+        if (!z) {
+            kj4.H(i);
+            z = kj4.K(this.b).exists();
+        }
+        this.f = z;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && kj4.H(i).U(str2)) {
+            z2 = true;
+        }
+        this.g = z2;
     }
 }

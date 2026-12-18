@@ -1,123 +1,77 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
+import android.graphics.RectF;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class qy1 extends dha {
-    public final ChatActivityEnterView I;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class qy1 implements ck, za6, cqc {
+    public final Object a;
+    public final boolean b;
+    public final r18 c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public qy1(ChatActivityEnterView chatActivityEnterView, final Context context, final gw1 gw1Var, oj7 oj7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final cf cfVar, cyb cybVar) {
-        super(context);
-        int width;
-        this.I = chatActivityEnterView;
-        this.b = true;
-        this.c = (short) 150;
-        this.f = -1L;
-        this.j = new qo((int[]) null);
-        e();
-        this.A = new ArrayList();
-        this.H = new ArrayList();
-        this.s = peer;
-        this.t = tL_channels_sendAsPeers;
-        v86 v86Var = new v86((byte) 22, context, this);
-        this.u = v86Var;
-        v86Var.setLayoutParams(l3f.c(-2.0f, -2));
-        setContentView(v86Var);
-        setWidth(-2);
-        setHeight(-2);
-        setBackgroundDrawable(null);
-        Drawable mutate = context.getDrawable(2131232593).mutate();
-        izb.x(v86Var, mutate, gyb.A8, cybVar, PorterDuff.Mode.MULTIPLY);
-        v86Var.setBackground(mutate);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        v86Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        int M = bm.M(450.0f);
-        if (gw1Var == null) {
-            width = bm.q.x;
-        } else {
-            width = gw1Var.m1.getWidth();
-        }
-        int i = (int) (width * 0.75f);
-        xga xgaVar = new xga(context, i, M);
-        this.p = xgaVar;
-        xgaVar.setOrientation(1);
-        TextView textView = new TextView(context);
-        this.q = textView;
-        izb.X(textView, gyb.g5, cybVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(ki6.M0(2131745234, null));
-        textView.setTypeface(bm.o(), 1);
-        int M2 = bm.M(18.0f);
-        textView.setPadding(M2, bm.M(12.0f), M2, bm.M(12.0f));
-        xgaVar.addView(textView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
-        gg9 gg9Var = new gg9(context, null);
-        this.w = gg9Var;
-        qb6 qb6Var = new qb6();
-        this.x = qb6Var;
-        gg9Var.setLayoutManager(qb6Var);
-        gg9Var.setAdapter(new yga(cybVar, arrayList, oj7Var, i, peer));
-        gg9Var.k(new zga(this));
-        gg9Var.setOnItemClickListener(new uf9(arrayList, context, gw1Var, z, cfVar) {
-            public final List b;
-            public final Context c;
-            public final gw1 d;
-            public final cf e;
-
-            {
-                this.e = cfVar;
-            }
-
-            @Override
-            public final void c(int i2, View view) {
-                qy1.this.k(this.b, this.c, this.d, this.e, view, i2);
-            }
-        });
-        gg9Var.setOverScrollMode(2);
-        frameLayout.addView(gg9Var);
-        View view = new View(context);
-        this.v = view;
-        Drawable drawable = context.getDrawable(2131231243);
-        drawable.setAlpha(153);
-        view.setBackground(drawable);
-        view.setAlpha(0.0f);
-        frameLayout.addView(view, l3f.c(4.0f, -1));
-        xgaVar.addView(frameLayout, l3f.c(-2.0f, -1));
-        v86Var.addView(xgaVar);
+    public qy1(zw1 zw1Var, ug7 ug7Var, noa noaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.c = noaVar;
+        this.b = z;
+        this.d = ug7Var;
+        this.a = keyboardButtonProto;
+        this.e = twoStepVerificationActivity;
+        this.f = zw1Var;
     }
 
     @Override
-    public final void dismiss() {
-        ArrayList arrayList = this.A;
-        ChatActivityEnterView chatActivityEnterView = this.I;
-        if (chatActivityEnterView.r0 != this) {
-            super.dismiss();
-            return;
+    public final void B(int i, int i2, boolean z) {
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        TLRPC.Document document = (TLRPC.Document) this.d;
+        String str = (String) this.a;
+        qg7 qg7Var = (qg7) this.f;
+        float f = ChatActivityEnterView.j9;
+        chatActivityEnterView.e(document, str, this.e, qg7Var, this.b, z, i, i2);
+    }
+
+    @Override
+    public final void a(String str) {
+        boolean z;
+        TLRPC.Chat chat;
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        boolean[] zArr = (boolean[]) this.e;
+        String str2 = (String) this.a;
+        ru ruVar = (ru) this.f;
+        RectF rectF = ProfileActivity.v7;
+        ((String[]) this.d)[0] = str;
+        if (str != null && ((!str.equals(str2) || str.equals("und")) && ((this.b && !au9.j0().contains(str)) || ((chat = profileActivity.I2) != null && ((chat.has_link || dg2.t0(chat)) && ("uk".equals(str) || "ru".equals(str))))))) {
+            z = true;
+        } else {
+            z = false;
         }
-        chatActivityEnterView.r0 = null;
-        int i = 0;
-        if (!this.r) {
-            l(new pza[0]);
-            chatActivityEnterView.q0.a(true, true, 0.0f);
-            return;
-        }
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((pza) obj).d();
-        }
-        arrayList.clear();
-        super.dismiss();
+        zArr[0] = z;
+        ruVar.run();
+    }
+
+    @Override
+    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        ((noa) this.c).m0(this.b, (ug7) this.d, (TL_keyboard.KeyboardButtonProto) this.a, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.e, (zw1) this.f);
+    }
+
+    public qy1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, qg7 qg7Var, boolean z) {
+        this.c = chatActivityEnterView;
+        this.d = document;
+        this.a = str;
+        this.e = obj;
+        this.f = qg7Var;
+        this.b = z;
+    }
+
+    public qy1(ProfileActivity profileActivity, String[] strArr, boolean[] zArr, String str, boolean z, ru ruVar) {
+        this.c = profileActivity;
+        this.d = strArr;
+        this.e = zArr;
+        this.a = str;
+        this.b = z;
+        this.f = ruVar;
     }
 }

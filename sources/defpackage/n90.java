@@ -1,46 +1,18 @@
 package defpackage;
+public final class n90 implements j58 {
+    public static final n90 a = new Object();
+    public static final fi4 b = fi4.c("processName");
+    public static final fi4 c = fi4.c("pid");
+    public static final fi4 d = fi4.c("importance");
+    public static final fi4 e = fi4.c("defaultProcess");
 
-import java.util.List;
-public final class n90 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public long g;
-    public String h;
-    public List i;
-    public byte j;
-
-    public final o90 a() {
-        String str;
-        if (this.j == 63 && (str = this.b) != null) {
-            return new o90(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((this.j & 1) == 0) {
-            sb.append(" pid");
-        }
-        if (this.b == null) {
-            sb.append(" processName");
-        }
-        if ((this.j & 2) == 0) {
-            sb.append(" reasonCode");
-        }
-        if ((this.j & 4) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.j & 8) == 0) {
-            sb.append(" pss");
-        }
-        if ((this.j & 16) == 0) {
-            sb.append(" rss");
-        }
-        if ((this.j & 32) == 0) {
-            sb.append(" timestamp");
-        }
-        vrb.b(zu2.m("Missing required properties:", sb));
-        return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        c49 c49Var = (c49) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, c49Var.a);
+        k58Var.e(c, c49Var.b);
+        k58Var.e(d, c49Var.c);
+        k58Var.d(e, c49Var.d);
     }
 }

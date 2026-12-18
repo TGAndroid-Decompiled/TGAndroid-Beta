@@ -1,121 +1,39 @@
 package defpackage;
+public final class jac implements o9a {
+    public final o9a a;
+    public final long b;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class jac extends e {
-    public hac a;
-    public gg9 b;
-    public long c;
-    public ArrayList d;
-    public HashSet e;
-
-    public final void a0(int i) {
-        gy7 gy7Var = getNotificationsController().h0;
-        gy7Var.getClass();
-        String p = sx7.p(this.c, i, true);
-        SharedPreferences.Editor edit = gy7Var.b().edit();
-        SharedPreferences.Editor remove = edit.remove("notify2_" + p);
-        SharedPreferences.Editor remove2 = remove.remove("custom_" + p);
-        SharedPreferences.Editor remove3 = remove2.remove("notifyuntil_" + p);
-        SharedPreferences.Editor remove4 = remove3.remove("content_preview_" + p);
-        SharedPreferences.Editor remove5 = remove4.remove("silent_" + p);
-        remove5.remove("stories_" + p).apply();
-        TL_account.updateNotifySettings updatenotifysettings = new TL_account.updateNotifySettings();
-        updatenotifysettings.settings = new TLRPC.TL_inputPeerNotifySettings();
-        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
-        tL_inputNotifyForumTopic.peer = getMessagesController().j1(this.c);
-        tL_inputNotifyForumTopic.top_msg_id = i;
-        updatenotifysettings.peer = tL_inputNotifyForumTopic;
-        getConnectionsManager().sendRequest(updatenotifysettings, new eh2((byte) 0));
+    public jac(o9a o9aVar, long j) {
+        this.a = o9aVar;
+        this.b = j;
     }
 
-    public final void b0() {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        if (!this.isPaused && this.a != null) {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
-        } else {
-            arrayList = null;
+    @Override
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override
+    public final int b(bb4 bb4Var, xd3 xd3Var, int i) {
+        int b = this.a.b(bb4Var, xd3Var, i);
+        if (b == -4) {
+            xd3Var.e += this.b;
         }
-        arrayList2.clear();
-        arrayList2.add(new iac(1, null));
-        ArrayList l = getMessagesController().j4.l(-this.c);
-        int i = 0;
-        if (l != null) {
-            int i2 = 0;
-            while (i < l.size()) {
-                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) l.get(i)).id))) {
-                    arrayList2.add(new iac(2, (TLRPC.TL_forumTopic) l.get(i)));
-                    i2 = 1;
-                }
-                i++;
-            }
-            i = i2;
-        }
-        if (i != 0) {
-            arrayList2.add(new iac(3, null));
-            arrayList2.add(new iac(4, null));
-        }
-        arrayList2.add(new iac(3, null));
-        hac hacVar = this.a;
-        if (hacVar != null) {
-            hacVar.E(arrayList, arrayList2);
-        }
+        return b;
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new pe0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new rw8(this, (byte) 22));
-        this.simpleActionBar.setTitle(ki6.M0(2131747554, null));
-        gg9 gg9Var = new gg9(context, null);
-        this.b = gg9Var;
-        gg9Var.y1();
-        this.b.setSectionsDrawBackground(true);
-        ve3 ve3Var = new ve3();
-        ve3Var.C = false;
-        ve3Var.m = false;
-        this.b.setItemAnimator(ve3Var);
-        this.b.setLayoutManager(new qb6());
-        gg9 gg9Var2 = this.b;
-        hac hacVar = new hac(this);
-        this.a = hacVar;
-        gg9Var2.setAdapter(hacVar);
-        this.b.setOnItemClickListener(new gac(this));
-        frameLayout.addView(this.b);
-        return this.fragmentView;
+    public final void g() {
+        this.a.g();
     }
 
     @Override
-    public final gg9 getListViewForSimpleGlass() {
-        return this.b;
+    public final boolean k() {
+        return this.a.k();
     }
 
     @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        this.c = this.arguments.getLong("dialog_id");
-        b0();
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final int p(long j) {
+        return this.a.p(j - this.b);
     }
 }

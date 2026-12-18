@@ -1,27 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class et1 extends an8 {
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class et1 extends ugc {
+    public final zw1 e;
+
+    public et1(zw1 zw1Var, Context context, int i, f6c f6cVar) {
+        super(i, f6cVar, context);
+        this.e = zw1Var;
+    }
+
     @Override
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        if (f > 0.0f) {
-            ViewGroup viewGroup = this.e;
-            if (viewGroup instanceof yd2) {
-                yd2 yd2Var = (yd2) viewGroup;
-                RectF rectF = bm.P;
-                rectF.set(f2, (int) Math.max(f4, f3), yd2Var.getMeasuredWidth() + f2, (int) Math.min(f5, yd2Var.getMeasuredHeight() + f3));
-                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-                canvas.translate(f2, f3 + yd2Var.getPaddingTop());
-                yd2Var.ec = true;
-                yd2Var.i1(canvas);
-                if (yd2Var.N3() && yd2Var.getCurrentMessagesGroup() == null) {
-                    yd2Var.y1(1.0f, canvas, false);
-                }
-                yd2Var.ec = false;
-                canvas.restore();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() != 0.0f) {
+            zw1 zw1Var = this.e;
+            aVar = ((e) zw1Var).actionBar;
+            if (!aVar.B() && !zw1Var.f8()) {
+                return super.onTouchEvent(motionEvent);
             }
+            return false;
         }
+        return false;
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

@@ -1,35 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public abstract class jd0 {
-    public final id0 a = new id0(this, (byte) 0);
-    public final uv7 b = uv7.f(ilc.t0);
-    public final TLObject c;
-    public final int d;
-    public final int e;
-    public ld0 f;
-    public boolean g;
+public final class jd0 implements Runnable {
+    public final p82 a;
 
-    public jd0(int i, int i2, TLObject tLObject) {
-        this.c = tLObject;
-        this.d = i;
-        this.e = i2;
+    public jd0(p82 p82Var) {
+        this.a = p82Var;
     }
 
-    public void a() {
-        oj7.s1(ilc.t0).e3(this.d, ((TLRPC.Chat) this.c).id, false);
-    }
-
-    public void b(Object... objArr) {
-        boolean z;
-        TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
-        if (chatFull != null && chatFull.id == ((TLRPC.Chat) this.c).id && (z = this.g)) {
-            if (z) {
-                this.g = false;
-                this.b.n(this.a, this.e);
+    @Override
+    public final void run() {
+        im imVar;
+        p82 p82Var = this.a;
+        cm.g3(p82Var.H, 1000L);
+        TLRPC.TL_emojiList tL_emojiList = p82Var.n;
+        if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty() && p82Var.x == 1.0f) {
+            if (p82Var.y || ((imVar = p82Var.b.k) != null && imVar.B())) {
+                int i = p82Var.w + 1;
+                p82Var.w = i;
+                p82Var.s++;
+                if (i > tL_emojiList.document_id.size() - 1) {
+                    p82Var.w = 0;
+                }
+                if (p82Var.s > 6) {
+                    p82Var.s = 0;
+                }
+                rm rmVar = new rm(4, p82Var.r, tL_emojiList.document_id.get(p82Var.w).longValue());
+                p82Var.a = rmVar;
+                p82Var.d.setAnimatedEmojiDrawable(rmVar);
+                int[] iArr = id0.i0[p82Var.s];
+                int i2 = iArr[0];
+                int i3 = iArr[1];
+                int i4 = iArr[2];
+                int i5 = iArr[3];
+                ac5 ac5Var = new ac5();
+                p82Var.f = ac5Var;
+                ac5Var.d(i2, i3, i4, i5);
+                p82Var.x = 0.0f;
+                p82Var.b();
+                p82Var.invalidate();
             }
-            this.f.accept(chatFull);
         }
     }
 }

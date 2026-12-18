@@ -1,19 +1,92 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class j0e extends u2f {
-    public final TaskCompletionSource b;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class j0e extends AbstractList implements oae {
+    public boolean a = true;
 
-    public j0e(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
+    @Override
+    public final boolean add(Object obj) {
+        f();
+        return super.add(obj);
     }
 
     @Override
-    public final void t(rle rleVar) {
-        hbf.a(rleVar.a, Boolean.TRUE, this.b);
+    public boolean addAll(int i, Collection collection) {
+        f();
+        return super.addAll(i, collection);
     }
 
     @Override
-    public final void zze() {
+    public void clear() {
+        f();
+        super.clear();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void f() {
+        if (this.a) {
+            return;
+        }
+        hpd.a();
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        f();
+        return super.remove(obj);
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        f();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        f();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        f();
+        return super.addAll(collection);
     }
 }

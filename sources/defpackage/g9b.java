@@ -1,149 +1,79 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
 import android.text.TextUtils;
-import android.text.style.ImageSpan;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import j$.util.Objects;
 import java.util.HashMap;
-public final class g9b extends LinearLayout {
-    public static HashMap F;
-    public boolean E;
-    public final int a;
-    public final ad0 b;
-    public final mf0 c;
-    public final mf0 d;
-    public int e;
-    public final TextView f;
-    public final LinearLayout.LayoutParams h;
-    public final id6 n;
-    public final TextView r;
-    public final TextView s;
-    public final SpannableString w;
-    public final SpannableString x;
-    public boolean y;
+import org.telegram.tgnet.tl.TL_stars;
+public final class g9b implements yvc {
+    public final byte a;
+    public final pcb b;
+    public final q88[] c;
+    public final TL_stars.TL_starGiftUnique d;
 
-    public g9b(int i, cyb cybVar, Context context) {
-        super(context);
-        this.e = 1;
-        this.a = i;
-        setOrientation(0);
-        p91 p91Var = new p91(this, context, cybVar);
-        addView(p91Var, l3f.p(72, -1, 0.0f, 115));
-        mf0 mf0Var = new mf0(context);
-        this.d = mf0Var;
-        mf0Var.setRoundRadius(bm.M(46.0f));
-        p91Var.addView(mf0Var, l3f.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
-        this.b = new ad0((cyb) null);
-        mf0 mf0Var2 = new mf0(context);
-        this.c = mf0Var2;
-        mf0Var2.setRoundRadius(bm.M(46.0f));
-        p91Var.addView(mf0Var2, l3f.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(19);
-        addView(linearLayout, l3f.p(-2, -1, 1.0f, 119));
-        TextView textView = new TextView(context);
-        this.f = textView;
-        textView.setTypeface(bm.o());
-        int i2 = gyb.A6;
-        izb.X(textView, i2, cybVar);
-        textView.setTextSize(1, 16.0f);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        LinearLayout.LayoutParams k = l3f.k(0.0f, 0.0f, 0.0f, 4.33f, -1, -2);
-        this.h = k;
-        linearLayout.addView(textView, k);
-        id6 id6Var = new id6(context, null);
-        this.n = id6Var;
-        izb.X(id6Var, i2, cybVar);
-        id6Var.setTextSize(1, 13.0f);
-        id6Var.setEllipsize(truncateAt);
-        id6Var.setSingleLine(true);
-        linearLayout.addView(id6Var, l3f.k(0.0f, 0.0f, 0.0f, 0.33f, -1, -2));
-        TextView textView2 = new TextView(context);
-        this.r = textView2;
-        izb.X(textView2, gyb.t6, cybVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        linearLayout.addView(textView2, l3f.o(-1, -2));
-        TextView textView3 = new TextView(context);
-        this.s = textView3;
-        textView3.setTypeface(bm.o());
-        textView3.setTextSize(1, 15.3f);
-        textView3.setGravity(5);
-        addView(textView3, l3f.q(-2, -2, 0.0f, 21, 8, 0, 20, 0));
-        SpannableString spannableString = new SpannableString("⭐️");
-        this.w = spannableString;
-        Drawable e = o40.e(context, 2131232786);
-        e.setBounds(0, 0, bm.M(21.0f), bm.M(21.0f));
-        spannableString.setSpan(new ImageSpan(e), 0, spannableString.length(), 33);
-        SpannableString spannableString2 = new SpannableString("TON");
-        this.x = spannableString2;
-        ip2 ip2Var = new ip2(0, o40.e(context, 2131231966));
-        ip2Var.d = false;
-        ip2Var.c(bm.M(18.0f));
-        ip2Var.s = bm.M(0.5f);
-        spannableString2.setSpan(ip2Var, 0, spannableString2.length(), 33);
-    }
-
-    public static lp2 a(int i, String str) {
-        if (i != 44) {
-            return oia.a(i, str);
-        }
-        HashMap hashMap = F;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            F = hashMap;
-        }
-        lp2 lp2Var = (lp2) hashMap.get(str);
-        if (lp2Var == null) {
-            HashMap hashMap2 = F;
-            lp2 a = oia.a(44, str);
-            hashMap2.put(str, a);
-            return a;
-        }
-        return lp2Var;
+    public g9b(pcb pcbVar, q88[] q88VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = pcbVar;
+        this.c = q88VarArr;
+        this.d = tL_starGiftUnique;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.E) {
-            if (ki6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(72.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ki6.a0) {
-                i = bm.M(72.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f, measuredHeight, measuredWidth - i, getMeasuredHeight(), gyb.h0);
+    public final void a(Object obj) {
+        Boolean bool;
+        byte b = this.a;
+        q88[] q88VarArr = this.c;
+        pcb pcbVar = this.b;
+        Long l = (Long) obj;
+        switch (b) {
+            case 0:
+                q88VarArr[0].dismiss();
+                Context context = pcbVar.getContext();
+                int i = pcbVar.a;
+                long longValue = l.longValue();
+                f6c f6cVar = pcbVar.K0;
+                f71 f71Var = pcbVar.e2;
+                Objects.requireNonNull(f71Var);
+                hi7 hi7Var = new hi7(f71Var, (byte) 7);
+                d51 j = pcbVar.j();
+                u8b u8bVar = new u8b(pcbVar, (byte) 11);
+                HashMap hashMap = j88.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
+                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice = new TL_stars.updateStarGiftOnchainPrice();
+                    updatestargiftonchainprice.slug = tL_starGiftUnique.slug;
+                    updatestargiftonchainprice.amount = longValue;
+                    String j2 = j88.j(tL_starGiftUnique);
+                    if (tL_starGiftUnique.onchain_sale) {
+                        bool = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
+                    } else {
+                        bool = null;
+                    }
+                    j88.s(context, i, updatestargiftonchainprice, bool, f6cVar, hi7Var, j, new y78(longValue, tL_starGiftUnique, context, i, f6cVar, j2, u8bVar), null);
+                    return;
+                }
+                return;
+            default:
+                q88VarArr[0].dismiss();
+                Context context2 = pcbVar.getContext();
+                int i2 = pcbVar.a;
+                long longValue2 = l.longValue();
+                f6c f6cVar2 = pcbVar.K0;
+                f71 f71Var2 = pcbVar.e2;
+                Objects.requireNonNull(f71Var2);
+                hi7 hi7Var2 = new hi7(f71Var2, (byte) 7);
+                d51 j3 = pcbVar.j();
+                u8b u8bVar2 = new u8b(pcbVar, (byte) 12);
+                HashMap hashMap2 = j88.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
+                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
+                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice2 = new TL_stars.updateStarGiftOnchainPrice();
+                    updatestargiftonchainprice2.slug = tL_starGiftUnique2.slug;
+                    updatestargiftonchainprice2.amount = longValue2;
+                    j88.s(context2, i2, updatestargiftonchainprice2, Boolean.TRUE, f6cVar2, hi7Var2, j3, new y78(tL_starGiftUnique2, longValue2, context2, i2, f6cVar2, j88.j(tL_starGiftUnique2), u8bVar2), null);
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.y) {
-            f = 71.0f;
-        } else {
-            f = 58.0f;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(bm.M(f), 1073741824));
     }
 }

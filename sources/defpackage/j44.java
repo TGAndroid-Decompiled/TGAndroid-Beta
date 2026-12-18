@@ -1,49 +1,148 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class j44 extends k38 {
-    public final p54 c;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.WeakHashMap;
+public final class j44 extends View {
+    public static final long j0 = System.currentTimeMillis();
+    public static final String[] k0 = new String[100];
+    public float H;
+    public long I;
+    public final RectF J;
+    public float K;
+    public float L;
+    public final o2a M;
+    private final Path N;
+    public float O;
+    public final RectF P;
+    public final RectF Q;
+    public final WeakHashMap R;
+    private final Path S;
+    public final int[] T;
+    public LinearGradient U;
+    public final Paint V;
+    public final Paint.FontMetrics W;
+    public final it8 a;
+    public ye9 a0;
+    public rf9 b;
+    public float b0;
+    public final Paint c;
+    public float c0;
+    public final Paint d;
+    public float d0;
+    public final TextPaint e;
+    public long e0;
+    public final int[] f;
+    public long f0;
+    public boolean g0;
+    public final int[] h;
+    public final int[] h0;
+    public final RectF i0;
+    public final HashMap n;
+    public final ArrayList r;
+    public final ArrayList s;
+    public final ArrayList w;
+    public float x;
+    public float y;
 
-    public j44(p54 p54Var) {
-        this.c = p54Var;
+    public j44(Activity activity, it8 it8Var) {
+        super(activity);
+        this.c = new Paint(1);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        this.f = new int[2];
+        this.h = new int[2];
+        this.n = new HashMap();
+        this.r = new ArrayList();
+        this.s = new ArrayList();
+        this.w = new ArrayList();
+        this.J = new RectF();
+        this.K = Float.NaN;
+        this.L = -1.0f;
+        this.M = new o2a();
+        this.N = new Path();
+        this.O = Float.NaN;
+        this.P = new RectF();
+        this.Q = new RectF();
+        this.R = new WeakHashMap();
+        this.S = new Path();
+        this.T = new int[2];
+        this.V = new Paint(1);
+        this.W = new Paint.FontMetrics();
+        this.b0 = Float.NaN;
+        this.d0 = 0.45f;
+        this.h0 = new int[2];
+        this.i0 = new RectF();
+        this.a = it8Var;
+        textPaint.setTypeface(cm.o());
+        textPaint.setTextSize(cm.M(10.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        paint.setStyle(Paint.Style.STROKE);
+    }
+
+    public static float b(long j, float[] fArr) {
+        float min = Math.min(1.0f, ((float) (j - fArr[2])) / 180.0f);
+        float f = fArr[1];
+        float max = 1.0f - Math.max(0.0f, Math.min(1.0f, min));
+        return ((1.0f - ((max * max) * max)) * (fArr[0] - f)) + f;
+    }
+
+    public final boolean a(android.graphics.Canvas r38, android.view.ViewGroup r39, java.util.ArrayList r40, long r41) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j44.a(android.graphics.Canvas, android.view.ViewGroup, java.util.ArrayList, long):boolean");
     }
 
     @Override
-    public final void a(rsc rscVar, Object obj) {
-        rscVar.removeView((View) obj);
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
     @Override
-    public final int b() {
-        return this.c.e.size();
+    public final void onDraw(android.graphics.Canvas r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j44.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final CharSequence d(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i = 0;
+        if (this.y >= 0.5f) {
+            if (this.J.contains(motionEvent.getX(), motionEvent.getY())) {
+                if (motionEvent.getActionMasked() == 1) {
+                    int i2 = 0;
+                    while (true) {
+                        ArrayList arrayList = this.r;
+                        if (i >= arrayList.size()) {
+                            break;
+                        }
+                        i44 i44Var = (i44) arrayList.get(i);
+                        if (!i44Var.d) {
+                            if (Math.abs(motionEvent.getX() - i44Var.b) < cm.M(34.0f) / 2.0f) {
+                                hg9 hg9Var = ((tf9) this.a.b).d;
+                                ArrayList arrayList2 = hg9Var.M;
+                                if (i2 >= 0 && i2 < arrayList2.size()) {
+                                    arrayList2.remove(i2);
+                                    hg9Var.c();
+                                    hg9Var.i0();
+                                }
+                                invalidate();
+                                return true;
+                            }
+                            i2++;
+                        }
+                        i++;
+                    }
                 }
-                return ki6.M0(2131754751, null);
+                return true;
             }
-            return ki6.M0(2131754875, null);
-        }
-        return ki6.M0(2131751155, null);
-    }
-
-    @Override
-    public final Object e(rsc rscVar, int i) {
-        FrameLayout frameLayout = ((l54) this.c.e.get(i)).b;
-        rscVar.addView(frameLayout);
-        return frameLayout;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
         }
         return false;
     }

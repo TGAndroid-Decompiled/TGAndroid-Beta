@@ -2,24 +2,22 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-import android.widget.LinearLayout;
-public final class xga extends LinearLayout {
-    public final int a;
-    public final int b;
+import org.telegram.tgnet.tl.TL_stars;
+public final class xga extends eia {
+    public final View U;
+    public final TL_stars.TL_starGiftUnique V;
+    public final yga W;
 
-    public xga(Context context, int i, int i2) {
-        super(context);
-        this.a = i;
-        this.b = i2;
+    public xga(yga ygaVar, Context context, yha yhaVar, View view, rha rhaVar, f6c f6cVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        super(ygaVar.e, context, yhaVar, view, rhaVar, f6cVar);
+        this.W = ygaVar;
+        this.U = view2;
+        this.V = tL_starGiftUnique;
     }
 
     @Override
-    public final int getSuggestedMinimumWidth() {
-        return bm.M(260.0f);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
+    public final void dismiss() {
+        super.dismiss();
+        this.W.e.b1 = null;
     }
 }

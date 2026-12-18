@@ -1,24 +1,17 @@
 package defpackage;
-public final class ume extends cnd {
-    public static final ume n = new ume(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public final class ume implements j58 {
+    public static final ume a = new Object();
 
-    public ume(Object obj, Object[] objArr, int i) {
-        super((byte) 4);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ume.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

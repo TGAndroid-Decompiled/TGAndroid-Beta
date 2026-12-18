@@ -1,29 +1,58 @@
 package defpackage;
+
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.JniCommon;
 public final class qb7 implements Runnable {
     public final byte a;
-    public final zb7 b;
+    public final long b;
 
-    public qb7(zb7 zb7Var, byte b) {
+    public qb7(byte b, long j) {
         this.a = b;
-        this.b = zb7Var;
+        this.b = j;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        zb7 zb7Var = this.b;
+        long j = this.b;
         switch (b) {
             case 0:
-                boolean z = zb7Var.d0.d.r;
-                cv cvVar = zb7Var.f;
-                if (z) {
-                    cvVar.C0(-cvVar.computeVerticalScrollOffset(), 250, cd2.V);
+                JniCommon.nativeReleaseRef(j);
+                return;
+            case 1:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(zw1.ka(j));
                     return;
                 }
-                cvVar.C0(cvVar.computeVerticalScrollRange() - (cvVar.computeVerticalScrollExtent() + cvVar.computeVerticalScrollOffset()), 250, cd2.V);
+                return;
+            case 2:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(zw1.ka(j));
+                    return;
+                }
+                return;
+            case 3:
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", j);
+                    bundle.putBoolean("my_profile", true);
+                    bundle.putBoolean("open_gifts", true);
+                    S3.presentFragment(new ProfileActivity(bundle, null));
+                    return;
+                }
                 return;
             default:
-                zb7Var.g(true, false);
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    S4.presentFragment(zw1.ka(j));
+                    return;
+                }
                 return;
         }
     }

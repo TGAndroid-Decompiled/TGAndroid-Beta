@@ -1,25 +1,43 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 public final class eg9 {
-    public static final eg9 a;
-    public static final eg9 b;
-    public static final eg9[] c;
-    eg9 EF0;
-
-    static {
-        Enum r0 = new Enum("FULL_BACKGROUND", 0);
-        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
-        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
-        a = r3;
-        ?? r5 = new Enum("DRAW_VERTICES", 3);
-        b = r5;
-        c = new eg9[]{r0, r1, r3, r5};
-    }
-
-    public static eg9 valueOf(String str) {
-        return (eg9) Enum.valueOf(eg9.class, str);
-    }
-
-    public static eg9[] values() {
-        return (eg9[]) c.clone();
-    }
+    public TLRPC.Document A;
+    public TL_stars.TL_starGiftUnique B;
+    public long C;
+    public Bitmap D;
+    public long E;
+    public ef9 F;
+    public boolean G;
+    public byte a;
+    public Drawable[] b;
+    public rm c;
+    public rm d;
+    public Bitmap e;
+    public Bitmap f;
+    public long g;
+    public boolean h;
+    public int j;
+    public Bitmap k;
+    public Bitmap l;
+    public Bitmap m;
+    public Bitmap n;
+    public int o;
+    public int p;
+    public int r;
+    public PorterDuffColorFilter u;
+    public long[] w;
+    public boolean[] x;
+    public long[] y;
+    public TLRPC.Document z;
+    public final Paint i = new Paint(2);
+    public int q = -1;
+    public int s = -1;
+    public int t = -1;
+    public final Paint v = new Paint(2);
 }

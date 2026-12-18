@@ -1,27 +1,30 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Bundle;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.view.inputmethod.InputContentInfo;
-public final class qw5 extends InputConnectionWrapper {
-    public final sw5 a;
+import android.os.IInterface;
+public interface qw5 extends IInterface {
+    void B(int i, byte[] bArr);
 
-    public qw5(InputConnection inputConnection, sw5 sw5Var) {
-        super(inputConnection, false);
-        this.a = sw5Var;
-    }
+    void E(int i, int i2, byte[] bArr);
 
-    @Override
-    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
-        xl4 xl4Var = null;
-        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
-            xl4Var = new xl4(new tw5(inputContentInfo), (byte) 10);
-        }
-        if (this.a.d(xl4Var, i, bundle)) {
-            return true;
-        }
-        return super.commitContent(inputContentInfo, i, bundle);
-    }
+    void I(byte[] bArr);
+
+    void J(int i, float f);
+
+    void O(int i);
+
+    void m(int i, int i2, int i3, byte[] bArr);
+
+    byte[] n(int i, int i2, int i3, int i4, int i5);
+
+    void o(int i);
+
+    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+
+    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+
+    void w(byte[] bArr);
+
+    float y(int i, byte[] bArr);
+
+    void z(int i, int i2, int i3, int[] iArr);
 }

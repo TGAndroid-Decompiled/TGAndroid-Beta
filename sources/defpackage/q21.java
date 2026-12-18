@@ -1,44 +1,47 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
-public final class q21 implements LeadingMarginSpan {
-    public final int a;
-    public final int b;
-
-    public q21(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+public final class q21 extends v21 {
+    @Override
+    public final float a() {
+        return 0.3f;
     }
 
     @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
-        int i8;
-        if (((Spanned) charSequence).getSpanStart(this) == i6) {
-            Paint.Style style = paint.getStyle();
-            int color = paint.getColor();
-            paint.setColor(-11491093);
-            paint.setStyle(Paint.Style.FILL);
-            if (layout != null) {
-                if (layout.getLineForOffset(i6) != layout.getLineCount() - 1) {
-                    i8 = (int) layout.getSpacingAdd();
-                } else {
-                    i8 = 0;
-                }
-                i5 -= i8;
-            }
-            int i9 = this.b;
-            canvas.drawCircle((i2 * i9) + i, (i3 + i5) / 2.0f, i9, paint);
-            paint.setColor(color);
-            paint.setStyle(style);
-        }
+    public final int b() {
+        return -10742;
     }
 
     @Override
-    public final int getLeadingMargin(boolean z) {
-        return (this.b << 1) + this.a;
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624148;
+    }
+
+    @Override
+    public final float e() {
+        return 0.45f;
+    }
+
+    @Override
+    public final float f() {
+        return 0.4f;
+    }
+
+    @Override
+    public final float g() {
+        return 1.5f;
+    }
+
+    @Override
+    public final float j() {
+        return 0.04f;
+    }
+
+    @Override
+    public final int k() {
+        return 2131232539;
     }
 }

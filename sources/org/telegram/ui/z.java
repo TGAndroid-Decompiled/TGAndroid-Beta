@@ -21,10 +21,10 @@ public final class z extends FrameLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        gw1 gw1Var = this.a.k4;
-        if (gw1Var != null) {
-            gw1Var.h6();
-            UndoView undoView = gw1Var.N3;
+        zw1 zw1Var = this.a.n4;
+        if (zw1Var != null) {
+            zw1Var.o6();
+            UndoView undoView = zw1Var.Q3;
             if (undoView != null && undoView.getVisibility() == 0) {
                 canvas.save();
                 View view = (View) undoView.getParent();
@@ -41,8 +41,8 @@ public final class z extends FrameLayout {
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
         keyEvent.getKeyCode();
         PhotoViewer photoViewer = this.a;
-        if (!photoViewer.r && photoViewer.d2 != 1 && photoViewer.s1 && photoViewer.G2 != null && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 0 && (keyEvent.getKeyCode() == 24 || keyEvent.getKeyCode() == 25)) {
-            photoViewer.G2.A0(1.0f);
+        if (!photoViewer.r && photoViewer.g2 != 1 && photoViewer.v1 && photoViewer.J2 != null && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 0 && (keyEvent.getKeyCode() == 24 || keyEvent.getKeyCode() == 25)) {
+            photoViewer.J2.B0(1.0f);
         }
         return super.dispatchKeyEvent(keyEvent);
     }
@@ -51,17 +51,17 @@ public final class z extends FrameLayout {
     public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
         if (keyEvent != null && keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
             PhotoViewer photoViewer = this.a;
-            if (photoViewer.R.w()) {
-                photoViewer.R.e(false);
+            if (photoViewer.U.w()) {
+                photoViewer.U.e(false);
             }
             if (photoViewer.K0()) {
                 photoViewer.y(true);
                 return false;
-            } else if (iz2.e().E) {
-                iz2.e().c();
+            } else if (n03.e().E) {
+                n03.e().c();
                 return false;
             } else {
-                PhotoViewer.r0().A(true, false);
+                PhotoViewer.q0().A(true, false);
                 return true;
             }
         }
@@ -75,7 +75,7 @@ public final class z extends FrameLayout {
 
     @Override
     public final void draw(Canvas canvas) {
-        Drawable[] drawableArr = PhotoViewer.f9;
+        Drawable[] drawableArr = PhotoViewer.i9;
         super.draw(canvas);
     }
 
@@ -92,21 +92,21 @@ public final class z extends FrameLayout {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         PhotoViewer photoViewer = this.a;
-        photoViewer.B4.I();
-        photoViewer.A4.I();
-        photoViewer.C4.I();
-        photoViewer.R5 = true;
+        photoViewer.E4.H();
+        photoViewer.D4.H();
+        photoViewer.F4.H();
+        photoViewer.U5 = true;
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         PhotoViewer photoViewer = this.a;
-        photoViewer.B4.K();
-        photoViewer.A4.K();
-        photoViewer.C4.K();
-        photoViewer.R5 = false;
-        photoViewer.S5 = false;
+        photoViewer.E4.J();
+        photoViewer.D4.J();
+        photoViewer.F4.J();
+        photoViewer.U5 = false;
+        photoViewer.V5 = false;
     }
 
     @Override
@@ -125,26 +125,26 @@ public final class z extends FrameLayout {
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         PhotoViewer photoViewer = this.a;
+        photoViewer.l0.layout(getPaddingLeft(), 0, photoViewer.l0.getMeasuredWidth() + getPaddingLeft(), photoViewer.l0.getMeasuredHeight());
         photoViewer.i0.layout(getPaddingLeft(), 0, photoViewer.i0.getMeasuredWidth() + getPaddingLeft(), photoViewer.i0.getMeasuredHeight());
-        photoViewer.f0.layout(getPaddingLeft(), 0, photoViewer.f0.getMeasuredWidth() + getPaddingLeft(), photoViewer.f0.getMeasuredHeight());
-        photoViewer.k0.layout(getPaddingLeft(), photoViewer.f0.getMeasuredHeight(), photoViewer.k0.getMeasuredWidth(), photoViewer.k0.getMeasuredHeight() + photoViewer.f0.getMeasuredHeight());
-        photoViewer.S5 = true;
+        photoViewer.n0.layout(getPaddingLeft(), photoViewer.i0.getMeasuredHeight(), photoViewer.n0.getMeasuredWidth(), photoViewer.n0.getMeasuredHeight() + photoViewer.i0.getMeasuredHeight());
+        photoViewer.V5 = true;
         if (z) {
-            if (!photoViewer.T5) {
+            if (!photoViewer.W5) {
                 float z1 = photoViewer.z1(true);
-                photoViewer.Z5 = z1;
-                photoViewer.W5 = 0.0f;
-                photoViewer.X5 = 0.0f;
+                photoViewer.c6 = z1;
+                photoViewer.Z5 = 0.0f;
+                photoViewer.a6 = 0.0f;
                 photoViewer.I2(z1);
             }
-            CheckBox checkBox = photoViewer.O0;
+            CheckBox checkBox = photoViewer.R0;
             if (checkBox != null) {
-                checkBox.post(new il8(this, (byte) 4));
+                checkBox.post(new pr8(this, (byte) 5));
             }
         }
-        if (photoViewer.T5) {
+        if (photoViewer.W5) {
             photoViewer.W1();
-            photoViewer.T5 = false;
+            photoViewer.W5 = false;
         }
     }
 
@@ -153,21 +153,21 @@ public final class z extends FrameLayout {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         PhotoViewer photoViewer = this.a;
-        if (!photoViewer.s && bm.y) {
-            int i3 = bm.q.y;
+        if (!photoViewer.s && cm.y) {
+            int i3 = cm.q.y;
             if (size2 > i3) {
                 size2 = i3;
             }
-            size2 += bm.m;
+            size2 += cm.m;
         }
         setMeasuredDimension(size, size2);
-        int i4 = size2 - photoViewer.t2.bottom;
+        int i4 = size2 - photoViewer.w2.bottom;
         int paddingRight = size - (getPaddingRight() + getPaddingLeft());
         int paddingBottom = i4 - getPaddingBottom();
-        ViewGroup.LayoutParams layoutParams = photoViewer.i0.getLayoutParams();
-        photoViewer.i0.measure(View.MeasureSpec.makeMeasureSpec(layoutParams.width, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(layoutParams.height, Integer.MIN_VALUE));
-        photoViewer.f0.measure(View.MeasureSpec.makeMeasureSpec(paddingRight, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingBottom, 1073741824));
-        photoViewer.k0.measure(View.MeasureSpec.makeMeasureSpec(paddingRight, 1073741824), View.MeasureSpec.makeMeasureSpec(photoViewer.l0, 1073741824));
+        ViewGroup.LayoutParams layoutParams = photoViewer.l0.getLayoutParams();
+        photoViewer.l0.measure(View.MeasureSpec.makeMeasureSpec(layoutParams.width, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(layoutParams.height, Integer.MIN_VALUE));
+        photoViewer.i0.measure(View.MeasureSpec.makeMeasureSpec(paddingRight, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingBottom, 1073741824));
+        photoViewer.n0.measure(View.MeasureSpec.makeMeasureSpec(paddingRight, 1073741824), View.MeasureSpec.makeMeasureSpec(photoViewer.o0, 1073741824));
     }
 
     @Override

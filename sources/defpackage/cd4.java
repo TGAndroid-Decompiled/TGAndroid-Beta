@@ -1,23 +1,24 @@
 package defpackage;
+public final class cd4 {
+    public boolean a;
+    public av8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
-public final class cd4 implements LineHeightSpan {
-    public final int a;
-    public final int b;
-
-    public cd4(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
+    public cd4(av8 av8Var) {
+        this.b = av8Var;
     }
 
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
+    public final void a(int i) {
+        boolean z;
+        boolean z2 = this.a;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
+        this.a = z2 | z;
+        this.c += i;
     }
 }

@@ -1,36 +1,43 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class vy8 implements Runnable {
+import android.view.View;
+import java.io.Serializable;
+public final class vy8 implements wd, wvc {
     public final byte a;
-    public final TLRPC.User b;
+    public final wy8 b;
 
-    public vy8(TLRPC.User user, byte b) {
+    public vy8(wy8 wy8Var, byte b) {
         this.a = b;
-        this.b = user;
+        this.b = wy8Var;
     }
 
     @Override
-    public final void run() {
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        if (((zqc) obj).d == 1) {
+            f3c f3cVar = (f3c) view;
+            boolean z = !f3cVar.e.h;
+            wy8 wy8Var = this.b;
+            wy8Var.n = z;
+            f3cVar.setChecked(z);
+            wy8Var.d.k3.O(true);
+            wy8Var.g0(true);
+        }
+    }
+
+    @Override
+    public final void p(ee eeVar, int i) {
         byte b = this.a;
-        TLRPC.User user = this.b;
+        wy8 wy8Var = this.b;
         switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.s7;
-                bm.g("@" + wlc.p(user));
-                return;
-            case 1:
-                yu8.b1(new ArrayList(Arrays.asList(user)));
-                return;
-            case 2:
-                yu8.b1(new ArrayList(Arrays.asList(user)));
+                wy8Var.k0();
                 return;
             default:
-                yu8.b1(new ArrayList(Arrays.asList(user)));
+                wy8Var.finishFragment();
                 return;
         }
     }

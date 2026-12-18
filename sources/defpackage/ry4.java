@@ -1,4 +1,4 @@
 package defpackage;
-public interface ry4 {
-    void a(oy4 oy4Var, int[] iArr);
+public final class ry4 {
+    public static final ry4 a = new Object();
 }

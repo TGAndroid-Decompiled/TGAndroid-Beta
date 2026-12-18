@@ -1,54 +1,48 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class li4 implements vd, wf9 {
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class li4 implements Runnable {
     public final byte a;
-    public final nj4 b;
+    public final ui4 b;
+    public final vi4 c;
 
-    public li4(nj4 nj4Var, byte b) {
+    public li4(ui4 ui4Var, vi4 vi4Var, byte b) {
         this.a = b;
-        this.b = nj4Var;
+        this.b = ui4Var;
+        this.c = vi4Var;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        nj4 nj4Var = this.b;
-        ej4 ej4Var = (ej4) nj4Var.Q.get(i);
-        if (ej4Var != null && (view instanceof elc)) {
-            elc elcVar = (elc) view;
-            nj4Var.C0(ej4Var, elcVar.getName(), elcVar.getCurrentObject(), ej4Var.g);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        nj4 nj4Var = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                nj4Var.x0();
-                return;
-            case 1:
-            default:
-                nj4Var.finishFragment();
-                return;
-            case 2:
-                de deVar2 = null;
-                if (nj4Var.getParentActivity() != null) {
-                    de deVar3 = new de(3, null, nj4Var.getParentActivity());
-                    deVar3.j0 = false;
-                    deVar3.show();
-                    deVar2 = deVar3;
+                ui4 ui4Var = this.b;
+                vi4 vi4Var = this.c;
+                ArrayList arrayList = ui4Var.m;
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                    ui4Var.m = arrayList;
                 }
-                TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
-                tL_messages_updateDialogFilter.id = nj4Var.r.a;
-                nj4Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new oz3(nj4Var, deVar2, (byte) 2));
+                if (vi4Var != null && !arrayList.contains(vi4Var)) {
+                    ui4Var.m.add(vi4Var);
+                }
+                if (!ui4Var.m.isEmpty()) {
+                    Utilities.d.a(ui4Var.f1);
+                }
+                if (vi4Var != null && ui4Var.Y != 1 && ui4Var.Y != 0) {
+                    vi4Var.a();
+                    return;
+                }
                 return;
-            case 3:
-                nj4Var.x0();
+            default:
+                ui4 ui4Var2 = this.b;
+                vi4 vi4Var2 = this.c;
+                if (ui4Var2.m != null) {
+                    pj4.d("FileLoadOperation " + ui4Var2.r + " removing stream listener " + vi4Var2);
+                    ui4Var2.m.remove(vi4Var2);
+                    return;
+                }
                 return;
         }
     }

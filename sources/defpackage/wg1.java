@@ -1,5 +1,91 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class wg1 extends TLRPC.ChannelParticipant {
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class wg1 extends FrameLayout implements c6c {
+    public final EditTextBoldCursor a;
+    public final TextView b;
+    public final ch1 c;
+
+    public wg1(ch1 ch1Var, Activity activity) {
+        super(activity);
+        int i;
+        this.c = ch1Var;
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(0);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
+        this.a = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 17.0f);
+        m7c.D(editTextBoldCursor, j6c.B6, null);
+        int i2 = j6c.A6;
+        m7c.X(editTextBoldCursor, i2, null);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setSingleLine(true);
+        if (on6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        editTextBoldCursor.setGravity(i | 48);
+        editTextBoldCursor.setInputType(180224);
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setHint(on6.M0(2131743170, null));
+        m7c.l(editTextBoldCursor, 30, i2, null);
+        editTextBoldCursor.setCursorSize(cm.M(19.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setOnEditorActionListener(new t6(this, (byte) 4));
+        String str = ch1Var.r;
+        long j = ch1Var.y;
+        editTextBoldCursor.setText(str);
+        editTextBoldCursor.addTextChangedListener(new d7(this, (byte) 5));
+        int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        if (i3 != 0) {
+            editTextBoldCursor.setEnabled(false);
+        }
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        textView.setMaxLines(1);
+        textView.setLines(1);
+        textView.setPadding(0, 0, 0, 0);
+        textView.setSingleLine(true);
+        textView.setText(ch1Var.getMessagesController().S2 + "/");
+        textView.setTextSize(1, 17.0f);
+        m7c.X(textView, i2, null);
+        textView.setGravity((on6.a0 ? 5 : 3) | 48);
+        textView.setTranslationY(-cm.M(3.0f));
+        linearLayout.addView(textView, zdf.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
+        linearLayout.addView(editTextBoldCursor, zdf.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
+        addView(linearLayout, zdf.e(-1, -1, 48));
+        if (i3 != 0) {
+            editTextBoldCursor.setAlpha(0.6f);
+            textView.setAlpha(0.6f);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(50.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.a.setCursorColor(j6c.v0(null, j6c.A6, false));
+            invalidate();
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
 }

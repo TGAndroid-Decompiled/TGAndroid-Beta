@@ -1,59 +1,96 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.view.inputmethod.EditorInfo;
-public abstract class vx3 {
-    public static final String[] a = new String[0];
+import android.text.TextUtils;
+public final class vx3 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    public static String[] a(EditorInfo editorInfo) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            String[] strArr = editorInfo.contentMimeTypes;
-            if (strArr != null) {
-                return strArr;
-            }
-        } else {
-            Bundle bundle = editorInfo.extras;
-            if (bundle != null) {
-                String[] stringArray = bundle.getStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
-                if (stringArray == null) {
-                    stringArray = editorInfo.extras.getStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
-                }
-                if (stringArray != null) {
-                    return stringArray;
-                }
-            }
-        }
-        return a;
+    public vx3(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 
-    public static void b(EditorInfo editorInfo, String[] strArr) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            editorInfo.contentMimeTypes = strArr;
-            return;
+    public static vx3 a(String str) {
+        char c;
+        nif.f(str.startsWith("Format:"));
+        String[] split = TextUtils.split(str.substring(7), ",");
+        int i = -1;
+        int i2 = -1;
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        for (int i6 = 0; i6 < split.length; i6++) {
+            String c2 = vde.c(split[i6].trim());
+            c2.getClass();
+            switch (c2.hashCode()) {
+                case 100571:
+                    if (c2.equals("end")) {
+                        c = 0;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3556653:
+                    if (c2.equals("text")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 102749521:
+                    if (c2.equals("layer")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 109757538:
+                    if (c2.equals("start")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 109780401:
+                    if (c2.equals("style")) {
+                        c = 4;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                    i3 = i6;
+                    break;
+                case 1:
+                    i5 = i6;
+                    break;
+                case 2:
+                    i = i6;
+                    break;
+                case 3:
+                    i2 = i6;
+                    break;
+                case 4:
+                    i4 = i6;
+                    break;
+            }
         }
-        Bundle bundle = editorInfo.extras;
-        if (bundle == null) {
-            bundle = new Bundle();
-            editorInfo.extras = bundle;
+        if (i2 != -1 && i3 != -1 && i5 != -1) {
+            return new vx3(i, i2, i3, i4, i5, split.length);
         }
-        bundle.putStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
-        editorInfo.extras.putStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
-    }
-
-    public static void c(EditorInfo editorInfo, CharSequence charSequence, int i, int i2) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (editorInfo.extras == null) {
-            editorInfo.extras = new Bundle();
-        }
-        if (charSequence != null) {
-            spannableStringBuilder = new SpannableStringBuilder(charSequence);
-        } else {
-            spannableStringBuilder = null;
-        }
-        editorInfo.extras.putCharSequence("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SURROUNDING_TEXT", spannableStringBuilder);
-        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_HEAD", i);
-        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_END", i2);
+        return null;
     }
 }

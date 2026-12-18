@@ -1,98 +1,157 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class al0 implements Cloneable {
-    public static final int[] c = new int[0];
-    public int b = 0;
-    public int[] a = c;
+import android.app.KeyguardManager;
+import android.content.Context;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.fingerprint.FingerprintManager;
+import android.os.Build;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public final class al0 {
+    public final zk0 a;
+    public final BiometricManager b;
+    public final ah3 c;
 
-    public final void a(boolean z) {
-        c(this.b + 1);
-        if (z) {
-            int[] iArr = this.a;
-            int i = this.b;
-            int i2 = i / 32;
-            iArr[i2] = iArr[i2] | (1 << (i & 31));
+    public al0(zk0 zk0Var) {
+        BiometricManager biometricManager;
+        Context context = zk0Var.a;
+        this.a = zk0Var;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29) {
+            biometricManager = xk0.b(context);
+        } else {
+            biometricManager = null;
         }
-        this.b++;
+        this.b = biometricManager;
+        this.c = i <= 29 ? new ah3(context) : null;
     }
 
-    public final void b(int i, int i2) {
-        if (i2 >= 0 && i2 <= 32) {
-            int i3 = this.b;
-            c(i3 + i2);
-            for (int i4 = i2 - 1; i4 >= 0; i4--) {
-                if (((1 << i4) & i) != 0) {
-                    int[] iArr = this.a;
-                    int i5 = i3 / 32;
-                    iArr[i5] = iArr[i5] | (1 << (i3 & 31));
+    public final int a(int i) {
+        boolean b;
+        boolean b2;
+        BiometricPrompt.CryptoObject b3;
+        boolean b4;
+        int i2 = Build.VERSION.SDK_INT;
+        int i3 = 1;
+        if (i2 >= 30) {
+            BiometricManager biometricManager = this.b;
+            if (biometricManager == null) {
+                Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
+                return 1;
+            }
+            return yk0.a(biometricManager, i);
+        } else if (!bee.c(i)) {
+            return -2;
+        } else {
+            if (i != 0) {
+                zk0 zk0Var = this.a;
+                Context context = zk0Var.a;
+                if (m96.a(context) != null) {
+                    int i4 = 0;
+                    if (bee.b(i)) {
+                        KeyguardManager a = m96.a(context);
+                        if (a == null) {
+                            b4 = false;
+                        } else {
+                            b4 = m96.b(a);
+                        }
+                        if (b4) {
+                            return 0;
+                        }
+                        return 11;
+                    } else if (i2 == 29) {
+                        if ((i & 255) == 255) {
+                            BiometricManager biometricManager2 = this.b;
+                            if (biometricManager2 == null) {
+                                Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
+                                return 1;
+                            }
+                            return xk0.a(biometricManager2);
+                        }
+                        Method c = xk0.c();
+                        if (c != null && (b3 = b3f.b(b3f.a())) != null) {
+                            try {
+                                Object invoke = c.invoke(this.b, b3);
+                                if (invoke instanceof Integer) {
+                                    return ((Integer) invoke).intValue();
+                                }
+                                Log.w("BiometricManager", "Invalid return type for canAuthenticate(CryptoObject).");
+                            } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
+                                Log.w("BiometricManager", "Failed to invoke canAuthenticate(CryptoObject).", e);
+                            }
+                        }
+                        BiometricManager biometricManager3 = this.b;
+                        if (biometricManager3 == null) {
+                            Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
+                        } else {
+                            i3 = xk0.a(biometricManager3);
+                        }
+                        String str = Build.MODEL;
+                        if (Build.VERSION.SDK_INT < 30 && str != null) {
+                            for (String str2 : context.getResources().getStringArray(2130903041)) {
+                                if (str.equals(str2)) {
+                                    return i3;
+                                }
+                            }
+                        }
+                        if (i3 == 0) {
+                            KeyguardManager a2 = m96.a(zk0Var.a);
+                            if (a2 == null) {
+                                b2 = false;
+                            } else {
+                                b2 = m96.b(a2);
+                            }
+                            if (!b2) {
+                                i4 = b();
+                            } else if (b() != 0) {
+                                i4 = -1;
+                            }
+                            return i4;
+                        }
+                        return i3;
+                    } else if (i2 == 28) {
+                        if (context == null || context.getPackageManager() == null || !t98.a(context.getPackageManager())) {
+                            return 12;
+                        }
+                        KeyguardManager a3 = m96.a(zk0Var.a);
+                        if (a3 == null) {
+                            b = false;
+                        } else {
+                            b = m96.b(a3);
+                        }
+                        if (!b) {
+                            return b();
+                        }
+                        if (b() == 0) {
+                            return 0;
+                        }
+                        return -1;
+                    } else {
+                        return b();
+                    }
                 }
-                i3++;
             }
-            this.b = i3;
-            return;
-        }
-        ji6.j("Num bits must be between 0 and 32");
-    }
-
-    public final void c(int i) {
-        if (i > (this.a.length << 5)) {
-            int[] iArr = new int[(((int) Math.ceil(i / 0.75f)) + 31) / 32];
-            int[] iArr2 = this.a;
-            System.arraycopy(iArr2, 0, iArr, 0, iArr2.length);
-            this.a = iArr;
+            return 12;
         }
     }
 
-    public final Object clone() {
-        int i = this.b;
-        ?? obj = new Object();
-        obj.a = (int[]) this.a.clone();
-        obj.b = i;
-        return obj;
-    }
-
-    public final boolean d(int i) {
-        if ((this.a[i / 32] & (1 << (i & 31))) != 0) {
-            return true;
+    public final int b() {
+        ah3 ah3Var = this.c;
+        if (ah3Var == null) {
+            Log.e("BiometricManager", "Failure in canAuthenticate(). FingerprintManager was null.");
+            return 1;
         }
-        return false;
-    }
-
-    public final int e() {
-        return (this.b + 7) / 8;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof al0)) {
-            return false;
-        }
-        al0 al0Var = (al0) obj;
-        if (this.b != al0Var.b || !Arrays.equals(this.a, al0Var.a)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.a) + (this.b * 31);
-    }
-
-    public final String toString() {
-        char c2;
-        int i = this.b;
-        StringBuilder sb = new StringBuilder((i / 8) + i + 1);
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if ((i2 & 7) == 0) {
-                sb.append(' ');
+        Context context = (Context) ah3Var.a;
+        FingerprintManager c = up4.c(context);
+        if (c != null && up4.e(c)) {
+            FingerprintManager c2 = up4.c(context);
+            if (c2 != null && up4.d(c2)) {
+                return 0;
             }
-            if (d(i2)) {
-                c2 = 'X';
-            } else {
-                c2 = '.';
-            }
-            sb.append(c2);
+            return 11;
         }
-        return sb.toString();
+        return 12;
     }
 }

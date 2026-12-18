@@ -1,37 +1,25 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ak4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final gk4 b;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+public class ak4 implements gn2 {
+    public final File a;
+    public final spa b;
+    public final AtomicBoolean c;
 
-    public ak4(gk4 gk4Var, byte b) {
-        this.a = b;
-        this.b = gk4Var;
+    public ak4(File file, spa spaVar) {
+        spaVar.getClass();
+        this.a = file;
+        this.b = spaVar;
+        this.c = new AtomicBoolean(false);
+    }
+
+    public static java.lang.Object a(defpackage.ak4 r7, defpackage.w03 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ak4.a(ak4, w03):java.lang.Object");
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        gk4 gk4Var = this.b;
-        switch (b) {
-            case 0:
-                if (gk4Var.D0 == animator) {
-                    gk4Var.D0 = null;
-                    return;
-                }
-                return;
-            default:
-                gk4Var.W = gk4Var.e0;
-                gk4Var.d0 = gk4Var.h0;
-                gk4Var.a0 = gk4Var.f0;
-                gk4Var.b0 = gk4Var.g0;
-                gk4Var.e0 = -1;
-                gk4Var.f0 = -1;
-                gk4Var.g0 = -1;
-                gk4Var.h0 = -1;
-                return;
-        }
+    public final void close() {
+        this.c.set(true);
     }
 }

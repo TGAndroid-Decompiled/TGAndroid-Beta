@@ -1,11 +1,9 @@
 package defpackage;
 
-import androidx.datastore.core.NativeSharedCounter;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
 public final class koa {
-    public static final NativeSharedCounter b = new Object();
-    public final long a;
-
-    public koa(long j) {
-        this.a = j;
-    }
+    public volatile TLRPC.TL_photo a;
+    public volatile String b;
+    public CountDownLatch c;
 }

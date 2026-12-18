@@ -1,19 +1,43 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public abstract class dl6 {
-    public static dl6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            zk zkVar = new zk((byte) 0);
-            zkVar.b = simpleName;
-            return zkVar;
-        }
-        String simpleName2 = cls.getSimpleName();
-        zk zkVar2 = new zk((byte) 1);
-        zkVar2.b = Logger.getLogger(simpleName2);
-        return zkVar2;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+public final class dl6 extends LinearLayout {
+    public qhb a;
+    Path b;
+    public final hl6 c;
+
+    public dl6(hl6 hl6Var, Context context) {
+        super(context);
+        this.c = hl6Var;
+        this.b = new Path();
     }
 
-    public abstract void b(String str);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.c.a) {
+            this.b.rewind();
+            RectF rectF = cm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.b.addRoundRect(rectF, cm.M(13.0f), cm.M(13.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            qhb qhbVar = this.a;
+            if (qhbVar == null) {
+                qhbVar = new qhb(1, 250);
+                this.a = qhbVar;
+            }
+            qhbVar.f(0, 0, getWidth(), getHeight());
+            qhb qhbVar2 = this.a;
+            qhbVar2.h = 30.0f;
+            qhbVar2.d();
+            this.a.b(canvas, -1, 0.85f);
+            invalidate();
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
+    }
 }

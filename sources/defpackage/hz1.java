@@ -1,75 +1,55 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-public final class hz1 implements q15 {
-    public final byte a;
-    public final c b;
-    public final FrameLayout c;
+public final class hz1 extends ImageView {
+    public float a;
+    public final ChatActivityEnterView b;
 
-    public hz1(c cVar, FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.b = cVar;
-        this.c = frameLayout;
+    public hz1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void b(Canvas canvas) {
-        byte b = this.a;
-        es1 es1Var = null;
-        FrameLayout frameLayout = this.c;
-        c cVar = this.b;
-        cVar.getClass();
-        switch (b) {
-            case 0:
-                int[] iArr = new int[2];
-                int[] iArr2 = new int[2];
-                frameLayout.getLocationInWindow(iArr);
-                ChatActivityEnterView chatActivityEnterView = cVar.a;
-                pwa pwaVar = chatActivityEnterView.b2;
-                pwaVar.getLocationInWindow(iArr2);
-                canvas.save();
-                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                Drawable backgroundImage = pwaVar.getBackgroundImage();
-                if (backgroundImage != null) {
-                    backgroundImage.draw(canvas);
-                }
-                gw1 gw1Var = chatActivityEnterView.E3;
-                if (gw1Var != null) {
-                    es1Var = gw1Var.A0;
-                }
-                if (es1Var != null && es1Var.getWidth() > 0) {
-                    canvas.translate(es1Var.getX(), es1Var.getY());
-                    es1Var.draw(canvas);
-                }
-                canvas.restore();
-                return;
-            default:
-                int[] iArr3 = new int[2];
-                int[] iArr4 = new int[2];
-                frameLayout.getLocationInWindow(iArr3);
-                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
-                pwa pwaVar2 = chatActivityEnterView2.b2;
-                pwaVar2.getLocationInWindow(iArr4);
-                canvas.save();
-                canvas.translate(iArr4[0] - iArr3[0], iArr4[1] - iArr3[1]);
-                Drawable backgroundImage2 = pwaVar2.getBackgroundImage();
-                if (backgroundImage2 != null) {
-                    backgroundImage2.draw(canvas);
-                }
-                gw1 gw1Var2 = chatActivityEnterView2.E3;
-                if (gw1Var2 != null) {
-                    es1Var = gw1Var2.A0;
-                }
-                if (es1Var != null && es1Var.getWidth() > 0) {
-                    canvas.translate(es1Var.getX(), es1Var.getY());
-                    es1Var.draw(canvas);
-                }
-                canvas.restore();
-                return;
+    public final float getTranslationX() {
+        return this.a;
+    }
+
+    @Override
+    public final void setTranslationX(float f) {
+        float f2;
+        float alpha;
+        this.a = f;
+        float f3 = -44.0f;
+        float M = cm.M(-44.0f) + this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        float f4 = M + chatActivityEnterView.H + chatActivityEnterView.y;
+        zy1 zy1Var = chatActivityEnterView.C2;
+        float f5 = 0.0f;
+        if (zy1Var != null && zy1Var.getVisibility() == 0) {
+            f2 = -44.0f;
+        } else {
+            f2 = 0.0f;
         }
+        float M2 = cm.M(f2);
+        zy1 zy1Var2 = chatActivityEnterView.C2;
+        if (zy1Var2 == null) {
+            alpha = 0.0f;
+        } else {
+            alpha = zy1Var2.getAlpha();
+        }
+        float f6 = (M2 * alpha) + f4;
+        zy1 zy1Var3 = chatActivityEnterView.p2;
+        if (zy1Var3 == null || zy1Var3.getVisibility() != 0) {
+            f3 = 0.0f;
+        }
+        float M3 = cm.M(f3);
+        zy1 zy1Var4 = chatActivityEnterView.p2;
+        if (zy1Var4 != null) {
+            f5 = zy1Var4.getAlpha();
+        }
+        super.setTranslationX((M3 * f5) + f6);
     }
 }

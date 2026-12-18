@@ -1,25 +1,76 @@
 package defpackage;
 
-import android.util.Pair;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-public final class xsb extends ArrayList {
-    public final Class a;
-    public final Class b;
+import android.app.Activity;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
+public final class xsb extends e {
+    public final byte a;
+    public final qtb b;
 
-    public xsb(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
+    public xsb(qtb qtbVar, byte b) {
+        super(null);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = qtbVar;
+                super(null);
+                this.currentAccount = qtbVar.c;
+                return;
+            default:
+                this.b = qtbVar;
+                return;
+        }
     }
 
-    public final en9 h() {
-        int size = size();
-        Object[] objArr = (Object[]) Array.newInstance(this.a, size);
-        Object[] objArr2 = (Object[]) Array.newInstance(this.b, size);
-        for (int i = 0; i < size; i++) {
-            objArr[i] = ((Pair) get(i)).first;
-            objArr2[i] = ((Pair) get(i)).second;
+    @Override
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        qtb qtbVar = this.b;
+        switch (b) {
+            case 0:
+                return qtbVar.b;
+            default:
+                return qtbVar.b;
         }
-        return new en9(objArr, objArr2);
+    }
+
+    @Override
+    public final f6c getResourceProvider() {
+        byte b = this.a;
+        qtb qtbVar = this.b;
+        switch (b) {
+            case 0:
+                return new mw0(qtbVar.a, (byte) 8);
+            default:
+                return new mw0(qtbVar.a, (byte) 9);
+        }
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
+        }
+    }
+
+    @Override
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
+        }
     }
 }

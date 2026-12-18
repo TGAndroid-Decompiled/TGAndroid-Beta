@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class m3f {
-    public static z86 a(tv4 tv4Var) {
-        cm5 cm5Var = cm5.d;
-        ?? obj = new Object();
-        obj.a = tv4Var;
-        obj.b = cm5Var;
-        return obj;
+public final class m3f implements j58 {
+    public static final m3f a = new Object();
+
+    static {
+        cyb.w(cyb.n(i8e.class, new d6e(1)));
     }
 
-    public static arb b(tv4 tv4Var) {
-        tv4Var.getClass();
-        return new arb(tv4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,34 +1,41 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class x78 extends w78 {
-    public final y78 k0;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class x78 implements Runnable {
+    public final Context a;
+    public final int b;
+    public final TL_stars.TL_starGiftUnique c;
+    public final long d;
+    public final TLRPC.TL_textWithEntities e;
+    public final boolean f;
+    public final f6c h;
+    public final yvc n;
+    public final d51 r;
+    public final Runnable s;
+    public final Runnable w;
+    public final bb9 x;
+    public final h9b y;
 
-    public x78(y78 y78Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.k0 = y78Var;
+    public x78(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, f6c f6cVar, yvc yvcVar, d51 d51Var, Runnable runnable, Runnable runnable2, bb9 bb9Var, h9b h9bVar) {
+        this.a = context;
+        this.b = i;
+        this.c = tL_starGiftUnique;
+        this.d = j;
+        this.e = tL_textWithEntities;
+        this.f = z;
+        this.h = f6cVar;
+        this.n = yvcVar;
+        this.r = d51Var;
+        this.s = runnable;
+        this.w = runnable2;
+        this.x = bb9Var;
+        this.y = h9bVar;
     }
 
     @Override
-    public final void h(float f) {
-        LaunchActivity launchActivity = LaunchActivity.I1;
-        if (launchActivity == null) {
-            return;
-        }
-        du3 du3Var = launchActivity.y0;
-        du3Var.setScaleX(bm.U1(1.0f, 1.25f, f));
-        du3Var.setScaleY(bm.U1(1.0f, 1.25f, f));
-    }
-
-    @Override
-    public final void j() {
-        y78.a(this.k0);
-        LaunchActivity launchActivity = LaunchActivity.I1;
-        if (launchActivity == null) {
-            return;
-        }
-        du3 du3Var = launchActivity.y0;
-        du3Var.setScaleX(1.0f);
-        du3Var.setScaleY(1.0f);
+    public final void run() {
+        j88.d(this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y);
     }
 }

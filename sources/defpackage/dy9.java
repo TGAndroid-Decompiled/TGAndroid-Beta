@@ -1,11 +1,8 @@
 package defpackage;
-public enum dy9 {
-    FPS_30(30),
-    FPS_60(60);
-    
-    public final byte a;
+public final class dy9 {
+    public final ky9 a;
 
-    dy9(int i) {
-        this.a = i;
+    public dy9(ky9 ky9Var) {
+        this.a = ky9Var;
     }
 }

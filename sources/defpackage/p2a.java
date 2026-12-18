@@ -1,37 +1,69 @@
 package defpackage;
 
-import java.io.Closeable;
-public final class p2a implements x96, Closeable {
-    public final String a;
-    public final o2a b;
-    public boolean c;
+import java.util.Iterator;
+public final class p2a implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final q2a e;
 
-    public p2a(String str, o2a o2aVar) {
-        this.a = str;
-        this.b = o2aVar;
+    public p2a(q2a q2aVar) {
+        this.e = q2aVar;
+        this.c = q2aVar.d;
+        this.d = q2aVar.c;
     }
 
-    public final void a(op opVar, s96 s96Var) {
-        opVar.getClass();
-        s96Var.getClass();
-        if (!this.c) {
-            this.c = true;
-            s96Var.a(this);
-            opVar.f(this.a, this.b.e);
-            return;
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
         }
-        vrb.b("Already attached to lifecycleOwner");
+        q2a q2aVar = this.e;
+        Object[] objArr = q2aVar.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % q2aVar.b;
+        this.c = i - 1;
+        return true;
     }
 
     @Override
-    public final void b(aa6 aa6Var, q96 q96Var) {
-        if (q96Var == q96.ON_DESTROY) {
-            this.c = false;
-            aa6Var.m().b(this);
+    public final boolean hasNext() {
+        byte b = this.a;
+        if (b != 0) {
+            if (b == 1) {
+                return true;
+            }
+            if (b == 2) {
+                return false;
+            }
+            nn6.k("hasNext called when the iterator is in the FAILED state.");
+            return false;
+        }
+        return a();
+    }
+
+    @Override
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        } else if (b != 2 && a()) {
+            this.a = (byte) 0;
+            return this.b;
+        } else {
+            wd5.o();
+            return null;
         }
     }
 
     @Override
-    public final void close() {
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

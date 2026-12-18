@@ -1,145 +1,35 @@
 package defpackage;
 
-import j$.util.Map;
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class z54 implements Map, Serializable, j$.util.Map {
-    public static final z54 a = new Object();
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+public final class z54 extends ImageView {
+    public final i84 a;
 
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public z54(i84 i84Var, Context context) {
+        super(context);
+        this.a = i84Var;
     }
 
     @Override
-    public final Object compute(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$compute(this, obj, biFunction);
-    }
-
-    @Override
-    public final Object computeIfAbsent(Object obj, Function function) {
-        return Map.CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override
-    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override
-    public final boolean containsKey(Object obj) {
-        return false;
-    }
-
-    @Override
-    public final boolean containsValue(Object obj) {
-        return false;
-    }
-
-    @Override
-    public final Set entrySet() {
-        return b64.a;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if ((obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty()) {
-            return true;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        j74 j74Var;
+        int action = motionEvent.getAction();
+        i84 i84Var = this.a;
+        if (action == 0) {
+            i84Var.T1 = true;
+            i84Var.U1 = false;
+            cm.g3(new k43(i84Var, 350, (byte) 6), 350L);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            i84Var.T1 = false;
+            if (!i84Var.U1 && (j74Var = i84Var.x1) != null && j74Var.l()) {
+                try {
+                    i84Var.y.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final void forEach(BiConsumer biConsumer) {
-        Map.CC.$default$forEach(this, biConsumer);
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        return null;
-    }
-
-    @Override
-    public final Object getOrDefault(Object obj, Object obj2) {
-        return Map.CC.$default$getOrDefault(this, obj, obj2);
-    }
-
-    @Override
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override
-    public final boolean isEmpty() {
+        super.onTouchEvent(motionEvent);
         return true;
-    }
-
-    @Override
-    public final Set keySet() {
-        return b64.a;
-    }
-
-    @Override
-    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void putAll(java.util.Map map) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final Object putIfAbsent(Object obj, Object obj2) {
-        return Map.CC.$default$putIfAbsent(this, obj, obj2);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final Object replace(Object obj, Object obj2) {
-        return Map.CC.$default$replace(this, obj, obj2);
-    }
-
-    @Override
-    public final void replaceAll(BiFunction biFunction) {
-        Map.CC.$default$replaceAll(this, biFunction);
-    }
-
-    @Override
-    public final int size() {
-        return 0;
-    }
-
-    public final String toString() {
-        return "{}";
-    }
-
-    @Override
-    public final Collection values() {
-        return y54.a;
-    }
-
-    @Override
-    public final boolean replace(Object obj, Object obj2, Object obj3) {
-        return Map.CC.$default$replace(this, obj, obj2, obj3);
-    }
-
-    @Override
-    public final boolean remove(Object obj, Object obj2) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

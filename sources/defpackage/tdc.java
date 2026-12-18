@@ -1,20 +1,39 @@
 package defpackage;
-
-import android.content.Context;
-public final class tdc extends bec {
-    public final wrb P1;
-
-    public tdc(Context context, String str, String str2, CharSequence charSequence, wrb wrbVar) {
-        super(context, str, str2, charSequence, null, 0, false, null);
-        this.P1 = wrbVar;
+public enum tdc extends lfc {
+    public tdc() {
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        wrb wrbVar = this.P1;
-        if (wrbVar != null) {
-            wrbVar.run();
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        char d = qm1Var.d();
+        qdc qdcVar = lfc.V;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != '>') {
+                        if (d != 65535) {
+                            vccVar.f(d);
+                            vccVar.c = qdcVar;
+                            return;
+                        }
+                        vccVar.l(this);
+                        vccVar.c = lfc.a;
+                        return;
+                    }
+                    vccVar.f(d);
+                    vccVar.c = lfc.f;
+                    return;
+                }
+                vccVar.f(d);
+                vccVar.c = lfc.Y;
+                return;
+            }
+            vccVar.f(d);
+            return;
         }
+        vccVar.m(this);
+        vccVar.f((char) 65533);
+        vccVar.c = qdcVar;
     }
 }

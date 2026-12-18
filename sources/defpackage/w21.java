@@ -1,50 +1,51 @@
 package defpackage;
+public abstract class w21 {
+    private int flags;
 
-import android.content.Context;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class w21 extends FrameLayout {
-    public final x21 a;
-
-    public w21(x21 x21Var, Context context) {
-        super(context);
-        this.a = x21Var;
+    public final void addFlag(int i) {
+        this.flags |= i;
     }
 
-    @Override
-    public final void addView(View view) {
-        super.addView(view);
-        this.a.show();
+    public void clear() {
+        this.flags = 0;
     }
 
-    public WindowManager.LayoutParams getLayout() {
-        return this.a.b;
+    public final void clearFlag(int i) {
+        this.flags &= ~i;
     }
 
-    @Override
-    public final void removeView(View view) {
-        x21 x21Var = this.a;
-        super.removeView(view);
-        try {
-            x21Var.dismiss();
-        } catch (Exception unused) {
+    public final boolean getFlag(int i) {
+        if ((this.flags & i) == i) {
+            return true;
         }
-        e41.h(x21Var.a);
+        return false;
     }
 
-    public void setTouchable(boolean z) {
-        x21 x21Var = this.a;
-        WindowManager.LayoutParams layoutParams = x21Var.b;
-        if (layoutParams == null) {
-            return;
-        }
-        int i = layoutParams.flags;
-        if (!z) {
-            layoutParams.flags = i | 16;
-        } else {
-            layoutParams.flags = i & (-17);
-        }
-        x21Var.getWindow().setAttributes(layoutParams);
+    public final boolean hasSupplementalData() {
+        return getFlag(268435456);
+    }
+
+    public final boolean isEndOfStream() {
+        return getFlag(4);
+    }
+
+    public final boolean isFirstSample() {
+        return getFlag(134217728);
+    }
+
+    public final boolean isKeyFrame() {
+        return getFlag(1);
+    }
+
+    public final boolean isLastSample() {
+        return getFlag(536870912);
+    }
+
+    public final boolean notDependedOn() {
+        return getFlag(67108864);
+    }
+
+    public final void setFlags(int i) {
+        this.flags = i;
     }
 }

@@ -1,40 +1,33 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-public final class wt2 extends h2 {
-    public static final yl4 f;
-    public List e;
+import java.util.UUID;
+public final class wt2 implements vz4 {
+    public final byte a;
+    public final Object b;
 
-    static {
-        sb4 sb4Var = new sb4(wt2.class, "CompositionTimeToSample.java");
-        sb4Var.e(sb4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
-        f = sb4Var.e(sb4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
+    public wt2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = r6e.a(k1f.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new vt2(r6e.a(k1f.g(byteBuffer)), byteBuffer.getInt()));
+    public final Object invoke() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((fu2) obj).reportFullyDrawn();
+                return null;
+            case 1:
+                ((cr4) obj).a.await();
+                return fsc.a;
+            default:
+                ((ewc) obj).getClass();
+                UUID randomUUID = UUID.randomUUID();
+                randomUUID.getClass();
+                String uuid = randomUUID.toString();
+                uuid.getClass();
+                return uuid;
         }
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (vt2 vt2Var : this.e) {
-            byteBuffer.putInt(vt2Var.a);
-            byteBuffer.putInt(vt2Var.b);
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
     }
 }

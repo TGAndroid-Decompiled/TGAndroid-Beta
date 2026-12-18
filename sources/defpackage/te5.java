@@ -1,32 +1,26 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class te5 implements DialogInterface.OnShowListener {
+public final class te5 implements Runnable {
     public final byte a;
-    public final de b;
-    public final EditTextBoldCursor c;
-    public final Object d;
+    public final cd5 b;
+    public final String c;
 
-    public te5(Object obj, de deVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+    public te5(cd5 cd5Var, String str, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = deVar;
-        this.c = editTextBoldCursor;
+        this.b = cd5Var;
+        this.c = str;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        de deVar = this.b;
-        Object obj = this.d;
+        String str = this.c;
+        cd5 cd5Var = this.b;
         switch (b) {
             case 0:
-                ((ze5) obj).b.f1(null, deVar, editTextBoldCursor, true);
+                cd5Var.a(str);
                 return;
             default:
-                ((ue5) obj).n1.b.f1(null, deVar, editTextBoldCursor, true);
+                cd5Var.a(str);
                 return;
         }
     }

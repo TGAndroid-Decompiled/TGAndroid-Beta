@@ -1,38 +1,98 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.GestureDetector;
-import android.widget.FrameLayout;
-public final class u21 extends FrameLayout {
-    public final e41 E;
-    public final i31 a;
-    public final Rect b;
-    public final GestureDetector c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public final FrameLayout y;
+import java.util.Arrays;
+import java.util.List;
+public final class u21 extends v21 {
+    public static final List c = Arrays.asList(new u21((byte) 2), new u21((byte) 3), new u21((byte) 4), new u21((byte) 1), new u21((byte) 0));
+    public final byte b;
 
-    public u21(e41 e41Var, i31 i31Var, FrameLayout frameLayout) {
-        super(i31Var.getContext());
-        this.E = e41Var;
-        this.y = frameLayout;
-        this.b = new Rect();
-        this.a = i31Var;
-        GestureDetector gestureDetector = new GestureDetector(i31Var.getContext(), new t31(this, i31Var));
-        this.c = gestureDetector;
-        gestureDetector.setIsLongpressEnabled(false);
-        addView(i31Var);
+    public u21(byte b) {
+        this.b = b;
+    }
+
+    public static u21 o(int i) {
+        List list = c;
+        if (i >= 0 && i <= list.size()) {
+            return (u21) list.get(i);
+        }
+        wd5.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        return null;
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u21.onTouchEvent(android.view.MotionEvent):boolean");
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        switch (this.b) {
+            case 0:
+                return 2131232549;
+            case 1:
+                return 2131232267;
+            case 2:
+                return 2131232550;
+            case 3:
+                return 2131232555;
+            default:
+                return 2131232557;
+        }
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0 && i != 1) {
+            if (i != 2) {
+                return null;
+            }
+            return "brush";
+        }
+        return "shape";
+    }
+
+    public final int l() {
+        switch (this.b) {
+            case 0:
+                return 2131232549;
+            case 1:
+                return 2131232268;
+            case 2:
+                return 2131232551;
+            case 3:
+                return 2131232556;
+            default:
+                return 2131232558;
+        }
+    }
+
+    public final String m() {
+        switch (this.b) {
+            case 0:
+                return on6.M0(2131747282, null);
+            case 1:
+                return on6.M0(2131747280, null);
+            case 2:
+                return on6.M0(2131747279, null);
+            case 3:
+                return on6.M0(2131747268, null);
+            default:
+                return on6.M0(2131747267, null);
+        }
+    }
+
+    public final int n() {
+        switch (this.b) {
+            case 0:
+                return 4;
+            case 1:
+                return 3;
+            case 2:
+                return 0;
+            case 3:
+                return 1;
+            default:
+                return 2;
+        }
     }
 }

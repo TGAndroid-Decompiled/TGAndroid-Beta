@@ -1,40 +1,80 @@
 package defpackage;
 
+import android.util.Log;
 import j$.util.DesugarCollections;
 import j$.util.Objects;
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
-public final class j13 implements FilenameFilter {
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class j13 implements xz4 {
     public final byte a;
 
-    public j13(byte b) {
-        this.a = b;
+    public j13(yq5 yq5Var) {
+        this.a = (byte) 2;
     }
 
     @Override
-    public final boolean accept(File file, String str) {
+    public final Object invoke(Object obj) {
         switch (this.a) {
             case 0:
-                return str.startsWith("aqs.");
+                g13 g13Var = (g13) obj;
+                if (!(g13Var instanceof l13)) {
+                    return null;
+                }
+                return (l13) g13Var;
             case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
+                v13 v13Var = (v13) obj;
+                v13Var.getClass();
+                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", v13Var);
+                return en2.e;
             default:
-                if (!str.startsWith("event") || str.endsWith("_")) {
-                    return false;
+                fw7 fw7Var = (fw7) obj;
+                Map a = fw7Var.a();
+                LinkedHashMap linkedHashMap = fw7Var.a;
+                Iterator it = a.entrySet().iterator();
+                long j = 0;
+                while (true) {
+                    if (it.hasNext()) {
+                        Map.Entry entry = (Map.Entry) it.next();
+                        if (entry.getValue() instanceof Set) {
+                            nz8 nz8Var = (nz8) entry.getKey();
+                            String c = yq5.c(System.currentTimeMillis());
+                            if (((Set) entry.getValue()).contains(c)) {
+                                Object[] objArr = {c};
+                                HashSet hashSet = new HashSet(1);
+                                Object obj2 = objArr[0];
+                                Objects.requireNonNull(obj2);
+                                if (hashSet.add(obj2)) {
+                                    fw7Var.c(nz8Var, DesugarCollections.unmodifiableSet(hashSet));
+                                    j++;
+                                } else {
+                                    nn6.j(obj2, "duplicate element: ");
+                                }
+                            } else {
+                                nz8Var.getClass();
+                                fw7Var.b();
+                                linkedHashMap.remove(nz8Var);
+                            }
+                        }
+                    } else {
+                        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                        nz8 nz8Var2 = yq5.c;
+                        if (i == 0) {
+                            nz8Var2.getClass();
+                            fw7Var.b();
+                            linkedHashMap.remove(nz8Var2);
+                        } else {
+                            fw7Var.c(nz8Var2, Long.valueOf(j));
+                        }
+                    }
                 }
-                return true;
+                return null;
         }
+    }
+
+    public j13(byte b) {
+        this.a = b;
     }
 }

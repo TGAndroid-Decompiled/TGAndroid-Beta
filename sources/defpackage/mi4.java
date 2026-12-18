@@ -1,53 +1,37 @@
 package defpackage;
-
-import java.util.Comparator;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class mi4 implements Comparator {
+public final class mi4 implements Runnable {
     public final byte a;
-    public final LongSparseIntArray b;
+    public final ui4 b;
+    public final int c;
 
-    public mi4(LongSparseIntArray longSparseIntArray, byte b) {
+    public mi4(ui4 ui4Var, int i, byte b) {
         this.a = b;
-        this.b = longSparseIntArray;
+        this.b = ui4Var;
+        this.c = i;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        LongSparseIntArray longSparseIntArray = this.b;
-        Long l = (Long) obj;
-        Long l2 = (Long) obj2;
+        int i = this.c;
+        ui4 ui4Var = this.b;
         switch (b) {
             case 0:
-                int i = longSparseIntArray.get(l.longValue());
-                int i2 = longSparseIntArray.get(l2.longValue());
-                if (i > i2) {
-                    return 1;
+                ij4 ij4Var = ui4Var.g0;
+                if (ij4Var != null) {
+                    ij4Var.b(ui4Var, i);
                 }
-                if (i >= i2) {
-                    return 0;
-                }
-                return -1;
+                ui4Var.g();
+                return;
             case 1:
-                int i3 = longSparseIntArray.get(l.longValue());
-                int i4 = longSparseIntArray.get(l2.longValue());
-                if (i3 > i4) {
-                    return 1;
-                }
-                if (i3 >= i4) {
-                    return 0;
-                }
-                return -1;
+                ui4Var.F0.add(Integer.valueOf(i));
+                return;
+            case 2:
+                ui4Var.F0.remove(Integer.valueOf(i));
+                return;
             default:
-                int i5 = longSparseIntArray.get(l.longValue());
-                int i6 = longSparseIntArray.get(l2.longValue());
-                if (i5 < i6) {
-                    return 1;
-                }
-                if (i5 <= i6) {
-                    return 0;
-                }
-                return -1;
+                ui4Var.F0.remove(Integer.valueOf(i));
+                return;
         }
     }
 }

@@ -1,55 +1,28 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class su9 implements twb {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final TL_iv.pageTableCell e;
+import android.content.Context;
+import android.view.View;
+public final class su9 extends yqc {
+    public static final int b = 0;
 
-    public su9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = pagetablecell;
+    static {
+        yqc.h(new yqc());
     }
 
     @Override
-    public final Layout a() {
-        return this.a;
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ((tu9) view).h((mm0) zqcVar.H, (ey9) zqcVar.I);
     }
 
     @Override
-    public final Rect c() {
-        return null;
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        tu9 tu9Var = new tu9(i, f6cVar, context);
+        tu9Var.setBackground(new qw9(j6c.u0(j6c.X5, f6cVar)));
+        return tu9Var;
     }
 
     @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return this.d;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        return jtb.h(this.e);
-    }
-
-    @Override
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override
-    public final int getY() {
-        return this.c;
+    public final boolean f() {
+        return false;
     }
 }

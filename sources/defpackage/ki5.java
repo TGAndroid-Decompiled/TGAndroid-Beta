@@ -1,12 +1,17 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class ki5 extends pm {
+import androidx.recyclerview.widget.RecyclerView;
+public final class ki5 extends sn9 {
+    public final rk5 a;
+
+    public ki5(rk5 rk5Var) {
+        this.a = rk5Var;
+    }
+
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(bm.M(-2.0f), bm.M(0.0f));
-        super.draw(canvas);
-        canvas.restore();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        rk5 rk5Var = this.a;
+        rk5Var.b.invalidate();
+        rk5Var.S3.invalidate();
     }
 }

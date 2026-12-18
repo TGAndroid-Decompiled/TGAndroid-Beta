@@ -1,171 +1,26 @@
 package defpackage;
+public final class rr4 extends jr {
+    public static final rr4 e;
 
-import android.content.ContentUris;
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.content.pm.Signature;
-import android.content.res.Resources;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Trace;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-public abstract class rr4 {
-    public static final gp6 a = new gp6(2);
-    public static final v23 b = new v23((byte) 20);
-
-    public static ds4 a(Context context, List list) {
-        ds4 ds4Var;
-        adf.a("FontProvider.getFontFamilyResult");
-        try {
-            ArrayList arrayList = new ArrayList();
-            int i = 0;
-            while (true) {
-                if (i < list.size()) {
-                    sr4 sr4Var = (sr4) list.get(i);
-                    ProviderInfo b2 = b(context.getPackageManager(), sr4Var, context.getResources());
-                    if (b2 == null) {
-                        ds4Var = new ds4();
-                        break;
-                    }
-                    arrayList.add(c(context, sr4Var, b2.authority));
-                    i++;
-                } else {
-                    ds4Var = new ds4(arrayList);
-                    break;
-                }
-            }
-            return ds4Var;
-        } finally {
-            Trace.endSection();
+    static {
+        int[] iArr = new int[288];
+        int i = 0;
+        while (i < 144) {
+            iArr[i] = 8;
+            i++;
         }
-    }
-
-    public static ProviderInfo b(PackageManager packageManager, sr4 sr4Var, Resources resources) {
-        v23 v23Var = b;
-        gp6 gp6Var = a;
-        adf.a("FontProvider.getProvider");
-        try {
-            List list = sr4Var.d;
-            String str = sr4Var.a;
-            String str2 = sr4Var.b;
-            if (list == null) {
-                list = jye.b(resources, 0);
-            }
-            ?? obj = new Object();
-            obj.a = str;
-            obj.b = str2;
-            obj.c = list;
-            ProviderInfo providerInfo = (ProviderInfo) gp6Var.a(obj);
-            if (providerInfo == null) {
-                providerInfo = packageManager.resolveContentProvider(str, 0);
-                if (providerInfo != null) {
-                    if (providerInfo.packageName.equals(str2)) {
-                        Signature[] signatureArr = packageManager.getPackageInfo(providerInfo.packageName, 64).signatures;
-                        ArrayList arrayList = new ArrayList();
-                        for (Signature signature : signatureArr) {
-                            arrayList.add(signature.toByteArray());
-                        }
-                        Collections.sort(arrayList, v23Var);
-                        for (int i = 0; i < list.size(); i++) {
-                            ArrayList arrayList2 = new ArrayList((Collection) list.get(i));
-                            Collections.sort(arrayList2, v23Var);
-                            if (arrayList.size() == arrayList2.size()) {
-                                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                    if (!Arrays.equals((byte[]) arrayList.get(i2), (byte[]) arrayList2.get(i2))) {
-                                        break;
-                                    }
-                                }
-                                gp6Var.b(obj, providerInfo);
-                            }
-                        }
-                        Trace.endSection();
-                        return null;
-                    }
-                    throw new PackageManager.NameNotFoundException("Found content provider " + str + ", but package was not " + str2);
-                }
-                throw new PackageManager.NameNotFoundException("No package found for authority: " + str);
-            }
-            return providerInfo;
-        } finally {
-            Trace.endSection();
+        while (i < 256) {
+            iArr[i] = 9;
+            i++;
         }
-    }
-
-    public static es4[] c(Context context, sr4 sr4Var, String str) {
-        pr4 yl4Var;
-        int i;
-        int i2;
-        Uri withAppendedId;
-        int i3;
-        boolean z;
-        adf.a("FontProvider.query");
-        try {
-            ArrayList arrayList = new ArrayList();
-            Uri build = new Uri.Builder().scheme("content").authority(str).build();
-            Uri build2 = new Uri.Builder().scheme("content").authority(str).appendPath("file").build();
-            if (Build.VERSION.SDK_INT < 24) {
-                yl4Var = new xl4(context, build);
-            } else {
-                yl4Var = new yl4(context, build);
-            }
-            String[] strArr = {"_id", "file_id", "font_ttc_index", "font_variation_settings", "font_weight", "font_italic", "result_code"};
-            adf.a("ContentQueryWrapper.query");
-            try {
-                Cursor t = yl4Var.t(build, strArr, new String[]{sr4Var.c});
-                Trace.endSection();
-                if (t != null && t.getCount() > 0) {
-                    int columnIndex = t.getColumnIndex("result_code");
-                    ArrayList arrayList2 = new ArrayList();
-                    int columnIndex2 = t.getColumnIndex("_id");
-                    int columnIndex3 = t.getColumnIndex("file_id");
-                    int columnIndex4 = t.getColumnIndex("font_ttc_index");
-                    int columnIndex5 = t.getColumnIndex("font_weight");
-                    int columnIndex6 = t.getColumnIndex("font_italic");
-                    while (t.moveToNext()) {
-                        if (columnIndex != -1) {
-                            i = t.getInt(columnIndex);
-                        } else {
-                            i = 0;
-                        }
-                        if (columnIndex4 != -1) {
-                            i2 = t.getInt(columnIndex4);
-                        } else {
-                            i2 = 0;
-                        }
-                        if (columnIndex3 == -1) {
-                            withAppendedId = ContentUris.withAppendedId(build, t.getLong(columnIndex2));
-                        } else {
-                            withAppendedId = ContentUris.withAppendedId(build2, t.getLong(columnIndex3));
-                        }
-                        Uri uri = withAppendedId;
-                        if (columnIndex5 != -1) {
-                            i3 = t.getInt(columnIndex5);
-                        } else {
-                            i3 = 400;
-                        }
-                        if (columnIndex6 != -1 && t.getInt(columnIndex6) == 1) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        arrayList2.add(new es4(uri, i2, i3, z, i));
-                    }
-                    arrayList = arrayList2;
-                }
-                if (t != null) {
-                    t.close();
-                }
-                yl4Var.close();
-                return (es4[]) arrayList.toArray(new es4[0]);
-            } finally {
-            }
-        } finally {
+        while (i < 280) {
+            iArr[i] = 7;
+            i++;
         }
+        while (i < 288) {
+            iArr[i] = 8;
+            i++;
+        }
+        e = new jr(iArr);
     }
 }

@@ -20,7 +20,7 @@ public class RefCountDelegate implements RefCounted {
             }
             return;
         }
-        vrb.b("release() called on an object with refcount < 1");
+        wzb.b("release() called on an object with refcount < 1");
     }
 
     @Override
@@ -28,7 +28,7 @@ public class RefCountDelegate implements RefCounted {
         if (this.refCount.incrementAndGet() >= 2) {
             return;
         }
-        vrb.b("retain() called on an object with refcount < 1");
+        wzb.b("retain() called on an object with refcount < 1");
     }
 
     public boolean safeRetain() {

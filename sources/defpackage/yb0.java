@@ -1,57 +1,54 @@
 package defpackage;
-public final class yb0 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte e;
-    public final vj2 f;
 
-    public yb0(String str, String str2, String str3, String str4, int i, vj2 vj2Var) {
-        if (str != null) {
-            this.a = str;
-            if (str2 != null) {
-                this.b = str2;
-                if (str3 != null) {
-                    this.c = str3;
-                    if (str4 != null) {
-                        this.d = str4;
-                        this.e = i;
-                        this.f = vj2Var;
-                        return;
+import android.util.JsonReader;
+import android.util.JsonToken;
+import java.io.BufferedReader;
+import java.io.IOException;
+public final class yb0 {
+    public final long a;
+
+    public yb0(long j) {
+        this.a = j;
+    }
+
+    public static yb0 a(BufferedReader bufferedReader) {
+        yb0 yb0Var;
+        JsonReader jsonReader = new JsonReader(bufferedReader);
+        try {
+            jsonReader.beginObject();
+            while (jsonReader.hasNext()) {
+                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
+                    if (jsonReader.peek() == JsonToken.STRING) {
+                        yb0Var = new yb0(Long.parseLong(jsonReader.nextString()));
+                    } else {
+                        yb0Var = new yb0(jsonReader.nextLong());
                     }
-                    bbd.f("Null installUuid");
-                    throw null;
+                    return yb0Var;
                 }
-                bbd.f("Null versionName");
-                throw null;
+                jsonReader.skipValue();
             }
-            bbd.f("Null versionCode");
-            throw null;
+            throw new IOException("Response is missing nextRequestWaitMillis field.");
+        } finally {
+            jsonReader.close();
         }
-        bbd.f("Null appIdentifier");
-        throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof yb0) {
-            yb0 yb0Var = (yb0) obj;
-            if (this.a.equals(yb0Var.a) && this.b.equals(yb0Var.b) && this.c.equals(yb0Var.c) && this.d.equals(yb0Var.d) && this.e == yb0Var.e && this.f == yb0Var.f) {
-                return true;
-            }
-            return false;
+        if ((obj instanceof yb0) && this.a == ((yb0) obj).a) {
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
+        long j = this.a;
+        return 1000003 ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
+        return ny6.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

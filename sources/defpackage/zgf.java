@@ -1,47 +1,17 @@
 package defpackage;
-
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-public final class zgf {
-    public static evf j;
-    public static final uxf k;
-    public final String a;
-    public final String b;
-    public final qgf c;
-    public final ysa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
+public final class zgf implements j58 {
+    public static final zgf a = new Object();
 
     static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new uxf(objArr);
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
     }
 
-    public zgf(Context context, ysa ysaVar, qgf qgfVar) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = tp2.a(context);
-        this.d = ysaVar;
-        this.c = qgfVar;
-        cif.M3();
-        this.g = "vision-common";
-        aj9.O();
-        this.e = aj9.T(new ln7(this, (byte) 6));
-        aj9.O();
-        ysaVar.getClass();
-        this.f = aj9.T(new cdf(ysaVar, (byte) 1));
-        uxf uxfVar = k;
-        if (uxfVar.containsKey("vision-common")) {
-            i = wv3.d(context, (String) uxfVar.get("vision-common"), false);
-        } else {
-            i = -1;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        this.h = i;
+        throw new ClassCastException();
     }
 }

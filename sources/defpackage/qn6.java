@@ -1,27 +1,52 @@
 package defpackage;
 
-import java.util.TimerTask;
-public final class qn6 extends TimerTask {
-    public final byte a;
-    public final rn6 b;
+import android.os.Build;
+import java.util.Locale;
+public final class qn6 {
+    public static final qn6 b = a(new Locale[0]);
+    public final sn6 a;
 
-    public qn6(rn6 rn6Var, byte b) {
-        this.a = b;
-        this.b = rn6Var;
+    public qn6(sn6 sn6Var) {
+        this.a = sn6Var;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                bm.f3(new g76(this, (byte) 15));
-                return;
-            default:
-                if (this.b.U != null) {
-                    bm.f3(new g76(this, (byte) 16));
-                    return;
-                }
-                return;
+    public static qn6 a(Locale... localeArr) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new qn6(new tn6(gj0.e(localeArr)));
         }
+        return new qn6(new rn6(localeArr));
+    }
+
+    public static qn6 b(String str) {
+        if (str != null && !str.isEmpty()) {
+            String[] split = str.split(",", -1);
+            int length = split.length;
+            Locale[] localeArr = new Locale[length];
+            for (int i = 0; i < length; i++) {
+                String str2 = split[i];
+                int i2 = pn6.a;
+                localeArr[i] = Locale.forLanguageTag(str2);
+            }
+            return a(localeArr);
+        }
+        return b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof qn6) {
+            if (this.a.equals(((qn6) obj).a)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

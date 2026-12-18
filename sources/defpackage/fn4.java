@@ -1,55 +1,56 @@
 package defpackage;
-public final class fn4 extends fqb implements jw4 {
+
+import org.telegram.utils.twidget.z;
+public final class fn4 implements Runnable {
     public final byte a;
-    public byte b;
-    public Object c;
-    public final Object d;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Object e;
 
-    public fn4(Object obj, Object obj2, qz2 qz2Var, byte b) {
-        super(2, qz2Var);
+    public fn4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
+        this.e = obj;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
     }
 
     @Override
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
+    public final void run() {
+        hmd hmdVar;
+        mmd mmdVar;
+        switch (this.a) {
             case 0:
-                return new fn4((gn4) this.c, (ika) obj2, qz2Var, (byte) 0);
-            case 1:
-                return new fn4((lta) this.c, (wia) obj2, qz2Var, (byte) 1);
+                gn4 gn4Var = (gn4) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                boolean z3 = this.d;
+                if (z) {
+                    ln4 ln4Var = gn4Var.N;
+                    ln4Var.a = true;
+                    ln4Var.b = true;
+                }
+                if (z2) {
+                    gn4Var.y = true;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (z3 || Math.abs(gn4Var.e0 - currentTimeMillis) > 30) {
+                    gn4Var.e0 = currentTimeMillis;
+                    gn4Var.h0.run();
+                    return;
+                }
+                return;
             default:
-                return new fn4((cia) obj2, qz2Var);
+                z zVar = (z) this.e;
+                boolean z4 = this.b;
+                boolean z5 = this.c;
+                boolean z6 = this.d;
+                if (!zVar.A && (hmdVar = zVar.R) != null && (mmdVar = hmdVar.g) != null && mmdVar.w && !mmdVar.x) {
+                    mmdVar.l(z4, z5, z6);
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        qjc qjcVar = qjc.a;
-        l03 l03Var = (l03) obj;
-        qz2 qz2Var = (qz2) obj2;
-        switch (b) {
-            case 0:
-                return ((fn4) create(l03Var, qz2Var)).invokeSuspend(qjcVar);
-            case 1:
-                return ((fn4) create(l03Var, qz2Var)).invokeSuspend(qjcVar);
-            default:
-                return ((fn4) create(l03Var, qz2Var)).invokeSuspend(qjcVar);
-        }
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fn4.invokeSuspend(java.lang.Object):java.lang.Object");
-    }
-
-    public fn4(cia ciaVar, qz2 qz2Var) {
-        super(2, qz2Var);
-        this.a = (byte) 2;
-        this.d = ciaVar;
     }
 }

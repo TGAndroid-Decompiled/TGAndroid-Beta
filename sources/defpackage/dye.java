@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class dye {
-    public static final java.io.Serializable a(defpackage.kq4 r4, defpackage.lq4 r5, defpackage.qz2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dye.a(kq4, lq4, qz2):java.io.Serializable");
+public final class dye implements j58 {
+    public static final dye a = new Object();
+
+    static {
+        cyb.w(cyb.l(nxd.class, new mwd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

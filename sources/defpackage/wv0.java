@@ -1,40 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.c;
-public final class wv0 implements vmc {
+import org.json.JSONObject;
+public final class wv0 implements yvc {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final nx0 b;
+    public final kx0 c;
 
-    public wv0(f5d f5dVar, c cVar, TLRPC.User user, String str) {
-        this.a = (byte) 18;
-        this.b = f5dVar;
-        this.c = cVar;
-        this.e = user;
-        this.d = str;
+    public wv0(nx0 nx0Var, kx0 kx0Var, byte b) {
+        this.a = b;
+        this.b = nx0Var;
+        this.c = kx0Var;
     }
 
     @Override
-    public final void a(java.lang.Object r25, java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wv0.a(java.lang.Object, java.lang.Object):void");
-    }
-
-    public wv0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    public wv0(Object obj, String str, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = str;
-        this.c = obj2;
-        this.e = obj3;
+    public final void a(Object obj) {
+        byte b = this.a;
+        kx0 kx0Var = this.c;
+        nx0 nx0Var = this.b;
+        switch (b) {
+            case 0:
+                nx0Var.u(kx0Var, "location_requested", (JSONObject) obj);
+                return;
+            case 1:
+                nx0Var.u(kx0Var, "location_requested", (JSONObject) obj);
+                return;
+            default:
+                if (((Boolean) obj).booleanValue()) {
+                    nx0Var.u(kx0Var, "home_screen_added", null);
+                    return;
+                } else {
+                    nx0Var.u(kx0Var, "home_screen_failed", nx0.x("UNSUPPORTED", "error"));
+                    return;
+                }
+        }
     }
 }

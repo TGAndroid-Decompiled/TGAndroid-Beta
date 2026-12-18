@@ -1,79 +1,200 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
-import java.util.HashMap;
-public final class muf {
-    public static qtd k;
-    public static final iud l;
-    public final String a;
-    public final String b;
-    public final huf c;
-    public final ysa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+public final class muf extends v4g {
+    private static final muf zzb;
+    private int zzd;
+    private hwf zze;
+    private long zzf;
+    private int zzg;
+    private d5g zzh;
+    private d5g zzi;
+    private d5g zzj;
+    private d5g zzk;
 
     static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new iud(objArr);
+        muf mufVar = new muf();
+        zzb = mufVar;
+        v4g.e(muf.class, mufVar);
     }
 
-    public muf(Context context, ysa ysaVar, huf hufVar) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = tp2.a(context);
-        this.d = ysaVar;
-        this.c = hufVar;
-        wuf.S();
-        this.g = "subject-segmentation";
-        aj9.O();
-        this.e = aj9.T(new ln7(this, (byte) 9));
-        aj9.O();
-        ysaVar.getClass();
-        this.f = aj9.T(new cdf(ysaVar, (byte) 4));
-        iud iudVar = l;
-        if (iudVar.containsKey("subject-segmentation")) {
-            i = wv3.d(context, (String) iudVar.get("subject-segmentation"), false);
-        } else {
-            i = -1;
+    public muf() {
+        r6g r6gVar = r6g.d;
+        this.zzh = r6gVar;
+        this.zzi = r6gVar;
+        this.zzj = r6gVar;
+        this.zzk = r6gVar;
+    }
+
+    public static kuf l() {
+        return (kuf) zzb.j();
+    }
+
+    public static void m(muf mufVar, hwf hwfVar) {
+        mufVar.zze = hwfVar;
+        mufVar.zzd |= 1;
+    }
+
+    public static void n(muf mufVar, long j) {
+        mufVar.zzd |= 2;
+        mufVar.zzf = j;
+    }
+
+    public static void o(muf mufVar, ArrayList arrayList) {
+        d5g d5gVar = mufVar.zzh;
+        if (!((l3g) d5gVar).a) {
+            d5gVar = v4g.b(d5gVar);
+            mufVar.zzh = d5gVar;
         }
-        this.h = i;
-    }
-
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final void b(kuf kufVar, jlf jlfVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!d(jlfVar, elapsedRealtime)) {
-            return;
+        Charset charset = e5g.a;
+        if (d5gVar instanceof ArrayList) {
+            ((ArrayList) d5gVar).ensureCapacity(arrayList.size() + d5gVar.size());
         }
-        this.i.put(jlfVar, Long.valueOf(elapsedRealtime));
-        n4c.c(1, new re1(this, kufVar.zza(), jlfVar, c(), (byte) 5));
+        int size = d5gVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String p = nk4.p(d5gVar.size() - size, "Element at index ", " is null.");
+                int size3 = d5gVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        d5gVar.remove(size3);
+                    } else {
+                        ild.c(p);
+                        return;
+                    }
+                }
+            } else {
+                d5gVar.add(obj);
+            }
+        }
     }
 
-    public final String c() {
-        Task task = this.e;
-        if (task.isSuccessful()) {
-            return (String) task.getResult();
+    public static void p(muf mufVar, ArrayList arrayList) {
+        d5g d5gVar = mufVar.zzi;
+        if (!((l3g) d5gVar).a) {
+            d5gVar = v4g.b(d5gVar);
+            mufVar.zzi = d5gVar;
         }
-        return n96.c.a(this.g);
+        Charset charset = e5g.a;
+        if (d5gVar instanceof ArrayList) {
+            ((ArrayList) d5gVar).ensureCapacity(arrayList.size() + d5gVar.size());
+        }
+        int size = d5gVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String p = nk4.p(d5gVar.size() - size, "Element at index ", " is null.");
+                int size3 = d5gVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        d5gVar.remove(size3);
+                    } else {
+                        ild.c(p);
+                        return;
+                    }
+                }
+            } else {
+                d5gVar.add(obj);
+            }
+        }
     }
 
-    public final boolean d(jlf jlfVar, long j) {
-        HashMap hashMap = this.i;
-        if (hashMap.get(jlfVar) == null || j - ((Long) hashMap.get(jlfVar)).longValue() > 30000) {
-            return true;
+    public static void q(muf mufVar, ArrayList arrayList) {
+        d5g d5gVar = mufVar.zzj;
+        if (!((l3g) d5gVar).a) {
+            d5gVar = v4g.b(d5gVar);
+            mufVar.zzj = d5gVar;
         }
-        return false;
+        Charset charset = e5g.a;
+        if (d5gVar instanceof ArrayList) {
+            ((ArrayList) d5gVar).ensureCapacity(arrayList.size() + d5gVar.size());
+        }
+        int size = d5gVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String p = nk4.p(d5gVar.size() - size, "Element at index ", " is null.");
+                int size3 = d5gVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        d5gVar.remove(size3);
+                    } else {
+                        ild.c(p);
+                        return;
+                    }
+                }
+            } else {
+                d5gVar.add(obj);
+            }
+        }
+    }
+
+    public static void r(muf mufVar, ArrayList arrayList) {
+        d5g d5gVar = mufVar.zzk;
+        if (!((l3g) d5gVar).a) {
+            d5gVar = v4g.b(d5gVar);
+            mufVar.zzk = d5gVar;
+        }
+        Charset charset = e5g.a;
+        if (d5gVar instanceof ArrayList) {
+            ((ArrayList) d5gVar).ensureCapacity(arrayList.size() + d5gVar.size());
+        }
+        int size = d5gVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String p = nk4.p(d5gVar.size() - size, "Element at index ", " is null.");
+                int size3 = d5gVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        d5gVar.remove(size3);
+                    } else {
+                        ild.c(p);
+                        return;
+                    }
+                }
+            } else {
+                d5gVar.add(obj);
+            }
+        }
+    }
+
+    @Override
+    public final Object h(int i, v4g v4gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new u4g(zzb);
+                }
+                return new muf();
+            }
+            return new s6g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", e4g.y, "zzh", iuf.class, "zzi", euf.class, "zzj", vuf.class, "zzk", quf.class});
+        }
+        return (byte) 1;
     }
 }

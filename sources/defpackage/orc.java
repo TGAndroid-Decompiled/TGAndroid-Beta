@@ -1,21 +1,15 @@
 package defpackage;
+public final class orc implements Runnable {
+    public final byte a;
+    public final src b;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class orc {
-    public static rdd a(View view) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            return null;
-        }
-        rdd h = rdd.h(null, rootWindowInsets);
-        odd oddVar = h.a;
-        oddVar.r(h);
-        oddVar.d(view.getRootView());
-        return h;
+    public orc(src srcVar, byte b) {
+        this.a = b;
+        this.b = srcVar;
     }
 
-    public static void b(View view, int i, int i2) {
-        view.setScrollIndicators(i, i2);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.orc.run():void");
     }
 }

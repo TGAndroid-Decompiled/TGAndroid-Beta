@@ -1,57 +1,72 @@
 package defpackage;
 
-import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class t18 implements qv7 {
-    public final String a;
-    public final int b;
-    public final long c;
-    public final q18 d;
+import java.util.Collection;
+import java.util.HashSet;
+public final class t18 extends ArrayList {
+    public HashSet a;
 
-    public t18(String str, int i, long j, q18 q18Var) {
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = q18Var;
+    @Override
+    public final boolean add(Object obj) {
+        if (this.a.add(obj)) {
+            return super.add(obj);
+        }
+        return false;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        TLRPC.Message message;
-        if (i == 1 && objArr.length >= 2) {
-            Object obj = objArr[1];
-            if (obj instanceof ArrayList) {
-                ArrayList arrayList = (ArrayList) obj;
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    if ((obj2 instanceof db7) && (message = ((db7) obj2).k) != null) {
-                        TLRPC.MessageAction messageAction = message.action;
-                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                            TL_stars.StarGift starGift = ((TLRPC.TL_messageActionStarGiftUnique) messageAction).gift;
-                            if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                                String str = ((TL_stars.TL_starGiftUnique) starGift).slug;
-                                String str2 = this.a;
-                                if (TextUtils.equals(str2, str)) {
-                                    g7b v = g7b.v(this.b, false);
-                                    v.O(str2);
-                                    v.M(this.c);
-                                    this.d.run();
-                                    return;
-                                }
-                            } else {
-                                continue;
-                            }
-                        } else {
-                            continue;
-                        }
-                    }
-                }
+    public final boolean addAll(Collection collection) {
+        boolean z = false;
+        for (Object obj : collection) {
+            if (add(obj)) {
+                z = true;
             }
         }
+        return z;
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+        super.clear();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        if (this.a.remove(obj)) {
+            return super.remove(obj);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        if (this.a.add(obj)) {
+            super.add(i, obj);
+        }
+    }
+
+    @Override
+    public final Object remove(int i) {
+        Object remove = super.remove(i);
+        if (remove != null) {
+            this.a.remove(remove);
+        }
+        return remove;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 }

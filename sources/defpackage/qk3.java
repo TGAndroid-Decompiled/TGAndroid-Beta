@@ -1,56 +1,68 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.view.View;
-import java.util.ArrayList;
-public final class qk3 implements ij5, xf9 {
-    public final om3 a;
+import org.telegram.tgnet.TLRPC;
+public final class qk3 extends job {
+    public final yk3 S;
 
-    public qk3(om3 om3Var) {
-        this.a = om3Var;
+    public qk3(yk3 yk3Var) {
+        super(null, false);
+        this.S = yk3Var;
     }
 
     @Override
-    public final void a(jj5 jj5Var, long j) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(bm7.a(-j, 0L));
-        om3 om3Var = this.a;
-        im3 im3Var = om3Var.E2;
-        if (om3Var.D2) {
-            om3Var.removeSelfFromStack();
+    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
+        if (((chat != null && chat.linked_community_id != 0) || (user != null && user.linked_community_id != 0)) && !this.S.R0) {
+            return true;
         }
-        im3Var.r(om3Var, arrayList, null, true, om3Var.L2, om3Var.M2, om3Var.N2, null);
+        return false;
+    }
+
+    @Override
+    public final boolean d(long j) {
+        yk3 yk3Var = this.S;
+        bp3 bp3Var = yk3Var.G4;
+        if (bp3Var != null && !yk3Var.R0) {
+            int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            int i2 = yk3Var.I0;
+            if (i > 0) {
+                TLRPC.User X1 = ep7.s1(i2).X1(Long.valueOf(j));
+                if (X1 != null && X1.linked_community_id != 0) {
+                    bp3Var.showDialog(new ns2(bp3Var, X1.linked_community_id));
+                    return true;
+                }
+                return false;
+            }
+            TLRPC.Chat M0 = ep7.s1(i2).M0(Long.valueOf(-j));
+            if (M0 != null && M0.linked_community_id != 0) {
+                bp3Var.showDialog(new ns2(bp3Var, M0.linked_community_id));
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
     @Override
     public final void e() {
-        Point point = bm.q;
-        if (point.x > point.y) {
-            this.a.finishPreviewFragment();
+        yk3 yk3Var = this.S;
+        uk3 uk3Var = yk3Var.g0;
+        if (uk3Var == null) {
+            return;
         }
+        uk3Var.u(yk3Var);
     }
 
     @Override
-    public final boolean mo0g(float f, float f2, int i, View view) {
-        boolean z = view instanceof k49;
-        om3 om3Var = this.a;
-        if (z) {
-            k49 k49Var = (k49) view;
-            if (k49Var.o0) {
-                om3Var.j5(k49Var.getDialogId(), view);
-                return true;
-            }
+    public final void f(long j) {
+        yk3 yk3Var = this.S;
+        uk3 uk3Var = yk3Var.g0;
+        if (uk3Var == null) {
+            return;
         }
-        vl3 vl3Var = om3Var.D0;
-        zc9 zc9Var = vl3Var.b0;
-        return om3Var.E4(view, i, f, vl3Var.e0);
-    }
-
-    @Override
-    public final void h(float f) {
-        Point point = bm.q;
-        if (point.x > point.y) {
-            this.a.movePreviewFragment(f);
+        if (yk3Var.M0 != 0) {
+            uk3Var.r();
+        } else {
+            uk3Var.k(yk3Var);
         }
     }
 }

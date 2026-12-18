@@ -1,17 +1,54 @@
 package defpackage;
-public final class syd implements iz7 {
-    public static final syd a = new Object();
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
+import java.util.Iterator;
+import java.util.Map;
+public final class syd extends yxd {
+    public final transient mxd r;
+    public final transient Object[] s;
+    public final transient int w;
+
+    public syd(mxd mxdVar, Object[] objArr, int i) {
+        super((byte) 2);
+        this.r = mxdVar;
+        this.s = objArr;
+        this.w = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        ywd ywdVar = this.n;
+        if (ywdVar == null) {
+            ywdVar = new oyd(this);
+            this.n = ywdVar;
+        }
+        return ywdVar.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        ywd ywdVar = this.n;
+        if (ywdVar == null) {
+            ywdVar = new oyd(this);
+            this.n = ywdVar;
+        }
+        return ywdVar.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.w;
     }
 }

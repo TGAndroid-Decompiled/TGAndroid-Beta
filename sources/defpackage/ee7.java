@@ -1,50 +1,65 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-public final class ee7 implements Runnable {
-    public final byte a;
-    public final oj7 b;
-    public final m74 c;
-    public final ConcurrentHashMap d;
-    public final ConcurrentHashMap e;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.Window;
+public final class ee7 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, we7 {
+    public de7 a;
+    public fe b;
+    public jj6 c;
 
-    public ee7(oj7 oj7Var, m74 m74Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
-        this.a = b;
-        this.b = oj7Var;
-        this.c = m74Var;
-        this.d = concurrentHashMap;
-        this.e = concurrentHashMap2;
+    @Override
+    public final boolean P(de7 de7Var) {
+        return false;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ConcurrentHashMap concurrentHashMap = this.e;
-        ConcurrentHashMap concurrentHashMap2 = this.d;
-        m74 m74Var = this.c;
-        oj7 oj7Var = this.b;
-        switch (b) {
-            case 0:
-                m74Var.b(oj7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                bm.f3(new of7(oj7Var, m74Var, (byte) 0));
-                return;
-            case 1:
-                m74Var.b(oj7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                bm.f3(new of7(oj7Var, m74Var, (byte) 2));
-                return;
-            default:
-                oj7 oj7Var2 = this.b;
-                cm7 messagesStorage = oj7Var2.getMessagesStorage();
-                m74 m74Var2 = this.c;
-                ArrayList arrayList = m74Var2.a;
-                ee7 ee7Var = new ee7(oj7Var2, m74Var2, this.d, this.e, (byte) 1);
-                messagesStorage.getClass();
-                if (!arrayList.isEmpty()) {
-                    messagesStorage.J(new ly6(messagesStorage, arrayList, ee7Var, (byte) 3));
-                    return;
-                }
-                return;
+    public final void f(de7 de7Var, boolean z) {
+        fe feVar;
+        if ((z || de7Var == this.a) && (feVar = this.b) != null) {
+            feVar.dismiss();
         }
+    }
+
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        de7 de7Var = this.a;
+        jj6 jj6Var = this.c;
+        ij6 ij6Var = jj6Var.f;
+        if (ij6Var == null) {
+            ij6Var = new ij6(jj6Var);
+            jj6Var.f = ij6Var;
+        }
+        de7Var.q(ij6Var.getItem(i), null, 0);
+    }
+
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        this.c.f(this.a, true);
+    }
+
+    @Override
+    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+        Window window;
+        View decorView;
+        KeyEvent.DispatcherState keyDispatcherState;
+        View decorView2;
+        KeyEvent.DispatcherState keyDispatcherState2;
+        de7 de7Var = this.a;
+        if (i == 82 || i == 4) {
+            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+                Window window2 = this.b.getWindow();
+                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
+                    keyDispatcherState2.startTracking(keyEvent, this);
+                    return true;
+                }
+            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
+                de7Var.c(true);
+                dialogInterface.dismiss();
+                return true;
+            }
+        }
+        return de7Var.performShortcut(i, keyEvent, 0);
     }
 }

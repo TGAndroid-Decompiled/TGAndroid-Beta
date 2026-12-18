@@ -1,105 +1,127 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
 import android.view.View;
-public final class sgb {
-    public final int a;
-    public final gd b;
-    public final m75 c;
-    public int d;
-    public int e;
-    public final fm f;
-    public final fm g;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+public final class sgb extends FrameLayout {
+    public final f6c a;
+    public final Drawable b;
+    public final Drawable c;
+    public final TextView d;
+    public final ko e;
+    public SpannableString f;
     public boolean h;
-    public dj7 i;
-    public int j;
+    public int n;
+    public final hn r;
 
-    public sgb(View view) {
-        gd gdVar = new gd(view, (byte) 5);
-        this.a = ilc.t0;
-        this.b = gdVar;
-        f73 f73Var = f73.h;
-        this.f = new fm(gdVar, 350L, f73Var);
-        this.g = new fm(gdVar, 350L, f73Var);
-        m75 m75Var = new m75();
-        this.c = m75Var;
-        m75Var.a = true;
-        m75Var.b = true;
-        b(false);
-        float O = bm.O(2.0f);
-        Paint paint = m75Var.c;
-        paint.setStrokeWidth(O);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public sgb(Context context, f6c f6cVar) {
+        super(context);
+        int i;
+        this.r = new hn(this, 0L, 500L, i83.h);
+        this.a = f6cVar;
+        Drawable e = y40.e(context, 2131232791);
+        this.b = e;
+        m7c.x(this, e, j6c.b5, f6cVar, PorterDuff.Mode.SRC_IN);
+        this.c = y40.e(context, 2131232790);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.d = textView;
+        wz8.w(textView, 1, 15.0f);
+        m7c.X(textView, j6c.A6, f6cVar);
+        addView(textView, zdf.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
+        ko koVar = new ko(context, false, false, false);
+        this.e = koVar;
+        koVar.setTextSize(cm.M(15.0f));
+        m7c.U(koVar, j6c.t6, f6cVar);
+        if (on6.a0) {
+            i = 3;
+        } else {
+            i = 5;
+        }
+        koVar.setGravity(i);
+        addView(koVar, zdf.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
     }
 
-    public final Paint a(RectF rectF) {
-        int m;
-        int n;
-        int i = this.j;
-        int i2 = izb.b;
-        fm fmVar = this.g;
-        fm fmVar2 = this.f;
-        if (i != i2) {
-            this.j = i2;
-            try {
-                if (this.h) {
-                    m = gyb.v0(null, gyb.Qk, false);
-                    n = gyb.v0(null, gyb.Rk, false);
-                } else {
-                    dj7 dj7Var = this.i;
-                    if (dj7Var != null) {
-                        m = dj7Var.m(gyb.I.o());
-                        n = this.i.n(gyb.I.o());
-                    }
-                }
-                if (m != this.d || n != this.e) {
-                    this.d = m;
-                    this.e = n;
-                    fmVar2.a(m, true);
-                    fmVar.a(n, true);
-                }
-            } catch (Exception e) {
-                cg4.g(e, true);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float M;
+        float f2;
+        Paint paint;
+        int i;
+        super.onDraw(canvas);
+        float e = this.r.e(false, this.n);
+        if (on6.a0) {
+            f = -1.0f;
+        } else {
+            f = 1.0f;
+        }
+        float M2 = cm.M(24.0f);
+        float M3 = cm.M(24.0f);
+        float M4 = cm.M(2.5f);
+        if (on6.a0) {
+            M = (getWidth() - cm.M(19.0f)) - M2;
+        } else {
+            M = cm.M(19.0f);
+        }
+        int ceil = (int) Math.ceil(e);
+        while (true) {
+            ceil--;
+            f2 = 0.0f;
+            if (ceil < 0) {
+                break;
             }
+            float i2 = Utilities.i(e - ceil, 1.0f, 0.0f);
+            float f3 = (((ceil - 1) - (1.0f - i2)) * M4 * f) + M;
+            float measuredHeight = (getMeasuredHeight() - M3) / 2.0f;
+            int i3 = (int) f3;
+            int i4 = (int) measuredHeight;
+            int i5 = (int) (f3 + M2);
+            int i6 = (int) (measuredHeight + M3);
+            Drawable drawable = this.b;
+            drawable.setBounds(i3, i4, i5, i6);
+            int i7 = (int) (i2 * 255.0f);
+            drawable.setAlpha(i7);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i3, i4, i5, i6);
+            drawable2.setAlpha(i7);
+            drawable2.draw(canvas);
         }
-        int a = fmVar2.a(this.d, false);
-        int a2 = fmVar.a(this.e, false);
-        m75 m75Var = this.c;
-        m75Var.d(a, a2, 0, 0);
-        m75Var.b(rectF.left, rectF.top, rectF.right, rectF.bottom);
-        return m75Var.c;
+        if (this.h) {
+            f6c f6cVar = this.a;
+            if (f6cVar != null) {
+                paint = f6cVar.c("paintDivider");
+            } else {
+                paint = null;
+            }
+            if (paint == null) {
+                paint = j6c.h0;
+            }
+            Paint paint2 = paint;
+            if (!on6.a0) {
+                f2 = cm.M(22.0f);
+            }
+            float measuredHeight2 = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (on6.a0) {
+                i = cm.M(22.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawRect(f2, measuredHeight2, measuredWidth - i, getMeasuredHeight(), paint2);
+        }
     }
 
-    public final void b(boolean z) {
-        this.h = true;
-        this.i = null;
-        this.j = izb.b;
-        d(gyb.v0(null, gyb.Qk, false), gyb.v0(null, gyb.Rk, false), z);
-    }
-
-    public final void c(dj7 dj7Var, boolean z) {
-        this.i = dj7Var;
-        this.j = izb.b;
-        if (dj7Var != null) {
-            this.h = false;
-            d(dj7Var.m(gyb.I.o()), dj7Var.n(gyb.I.o()), z);
-            return;
-        }
-        b(z);
-    }
-
-    public final void d(int i, int i2, boolean z) {
-        this.d = i;
-        this.e = i2;
-        if (!z) {
-            this.f.a(i, true);
-            this.g.a(i2, true);
-        }
-        gd gdVar = this.b;
-        if (gdVar != null) {
-            gdVar.run();
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(48.0f), 1073741824));
     }
 }

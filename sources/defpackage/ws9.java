@@ -1,42 +1,33 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.PorterDuff;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ws9 extends jic {
-    public static final int b = 0;
+public final class ws9 extends c8 {
+    public final int e0;
+    public long f0;
+    public us9 g0;
 
-    static {
-        jic.h(new jic());
+    public ws9(int i, f6c f6cVar, Context context) {
+        super(0, f6cVar, context, false, false);
+        this.e0 = i;
+        setPadding(cm.M(18.0f), 0, cm.M(18.0f), 0);
+        int i2 = j6c.y8;
+        int i3 = j6c.z8;
+        c(i2, i3);
+        h(j6c.u0(i3, f6cVar), PorterDuff.Mode.SRC_IN);
+        this.c.setTranslationX(cm.M(2.0f));
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new jd(this, (byte) 16));
     }
 
     @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        xs9 xs9Var = (xs9) view;
-        xs9Var.set((TL_iv.RichMessage) kicVar.H);
-        xs9Var.setTranslationLoading(kicVar.e);
-    }
-
-    @Override
-    public final boolean c(kic kicVar, kic kicVar2) {
-        if (kicVar.d == kicVar2.d && kicVar.H == kicVar2.H && kicVar.e == kicVar2.e) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = cm.M(250.0f);
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        xs9 xs9Var = new xs9(i, cybVar, context);
-        xs9Var.setPadding(bm.M(20.0f), 0, bm.M(20.0f), bm.M(16.0f));
-        return xs9Var;
-    }
-
-    @Override
-    public final boolean e(kic kicVar, kic kicVar2) {
-        if (kicVar.d == kicVar2.d) {
-            return true;
-        }
-        return false;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

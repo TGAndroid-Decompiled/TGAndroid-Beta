@@ -1,17 +1,25 @@
 package defpackage;
-public final class xef implements iz7 {
-    public static final xef a = new Object();
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
+import java.util.Map;
+public abstract class xef {
+    public static int a(int i) {
+        if (i < 3) {
+            sje.b(i, "expectedSize");
+            return i + 1;
+        } else if (i < 1073741824) {
+            return (int) Math.ceil(i / 0.75d);
+        } else {
+            return Integer.MAX_VALUE;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public static boolean b(Map map, Object obj) {
+        if (map == obj) {
+            return true;
         }
-        throw new ClassCastException();
+        if (obj instanceof Map) {
+            return map.entrySet().equals(((Map) obj).entrySet());
+        }
+        return false;
     }
 }

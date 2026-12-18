@@ -1,10 +1,9 @@
 package defpackage;
-public final class qk0 {
-    public final rk0 a;
-    public final int b;
 
-    public qk0(rk0 rk0Var, int i) {
-        this.a = rk0Var;
-        this.b = i;
+import android.app.KeyguardManager;
+import android.content.Intent;
+public abstract class qk0 {
+    public static Intent a(KeyguardManager keyguardManager, CharSequence charSequence, CharSequence charSequence2) {
+        return keyguardManager.createConfirmDeviceCredentialIntent(charSequence, charSequence2);
     }
 }

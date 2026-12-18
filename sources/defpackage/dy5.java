@@ -1,136 +1,187 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import android.graphics.drawable.Drawable;
+import j$.util.Objects;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 public final class dy5 {
-    public final byte a;
+    public final py5 A;
+    public Runnable b;
+    public boolean c;
+    public String d;
+    public String e;
+    public String f;
+    public String g;
+    public dfa h;
+    public qy5 i;
+    public Object j;
+    public long k;
+    public byte l;
+    public int m;
+    public int n;
+    public int o;
+    public File p;
+    public File q;
+    public File r;
+    public cy5 s;
+    public ky5 t;
+    public ey5 u;
+    public boolean a = true;
+    public final ArrayList v = new ArrayList();
+    public final ArrayList w = new ArrayList();
+    public final ArrayList x = new ArrayList();
+    public final ArrayList y = new ArrayList();
+    public final ArrayList z = new ArrayList();
 
-    public dy5(byte b) {
-        this.a = b;
+    public dy5(py5 py5Var) {
+        this.A = py5Var;
     }
 
-    public final b65 a(Context context, Looper looper, hh4 hh4Var, Object obj, i65 i65Var, j65 j65Var) {
-        byte b = this.a;
-        switch (b) {
-            case 2:
-                nua nuaVar = (nua) obj;
-                Object obj2 = hh4Var.f;
-                Integer num = (Integer) hh4Var.h;
-                Bundle bundle = new Bundle();
-                bundle.putParcelable("com.google.android.gms.signin.internal.clientRequestedAccount", null);
-                if (num != null) {
-                    bundle.putInt("com.google.android.gms.common.internal.ClientSettings.sessionId", num.intValue());
+    public final void a(ImageReceiver imageReceiver, String str, String str2, int i, int i2) {
+        ArrayList arrayList = this.v;
+        int indexOf = arrayList.indexOf(imageReceiver);
+        ArrayList arrayList2 = this.w;
+        if (indexOf >= 0 && Objects.equals(((ImageReceiver) arrayList.get(indexOf)).U, str)) {
+            arrayList2.set(indexOf, Integer.valueOf(i2));
+            return;
+        }
+        arrayList.add(imageReceiver);
+        arrayList2.add(Integer.valueOf(i2));
+        this.x.add(str);
+        this.y.add(str2);
+        this.z.add(Integer.valueOf(i));
+        this.A.k.put(imageReceiver.z(i), this);
+    }
+
+    public final void b(ImageReceiver imageReceiver) {
+        ArrayList arrayList;
+        int i = this.m;
+        int i2 = 0;
+        while (true) {
+            int size = this.v.size();
+            arrayList = this.v;
+            if (i2 >= size) {
+                break;
+            }
+            ImageReceiver imageReceiver2 = (ImageReceiver) arrayList.get(i2);
+            if (imageReceiver2 == null || imageReceiver2 == imageReceiver) {
+                this.v.remove(i2);
+                this.w.remove(i2);
+                this.x.remove(i2);
+                this.y.remove(i2);
+                i = ((Integer) this.z.remove(i2)).intValue();
+                if (imageReceiver2 != null) {
+                    this.A.k.remove(imageReceiver2.z(i));
                 }
-                bundle.putBoolean("com.google.android.gms.signin.internal.offlineAccessRequested", false);
-                bundle.putBoolean("com.google.android.gms.signin.internal.idTokenRequested", false);
-                bundle.putString("com.google.android.gms.signin.internal.serverClientId", null);
-                bundle.putBoolean("com.google.android.gms.signin.internal.usePromptModeForAuthCode", true);
-                bundle.putBoolean("com.google.android.gms.signin.internal.forceCodeForRefreshToken", false);
-                bundle.putString("com.google.android.gms.signin.internal.hostedDomain", null);
-                bundle.putString("com.google.android.gms.signin.internal.logSessionId", null);
-                bundle.putBoolean("com.google.android.gms.signin.internal.waitForAccessTokenRefresh", false);
-                return new lua(context, looper, hh4Var, bundle, i65Var, j65Var);
-            case 3:
-                obj.getClass();
-                throw new ClassCastException();
-            case 4:
-            case 5:
-            case 6:
-            case 8:
-            case 11:
-            case 14:
-            case 15:
-            case 17:
-            case 19:
-            default:
-                switch (b) {
-                    case 0:
-                        context.getClass();
-                        looper.getClass();
-                        hh4Var.getClass();
-                        ((wo) obj).getClass();
-                        return new b65(352, hh4Var, i65Var, j65Var, context, looper);
-                    case 1:
-                        context.getClass();
-                        looper.getClass();
-                        hh4Var.getClass();
-                        ((wo) obj).getClass();
-                        return new b65(429, hh4Var, i65Var, j65Var, context, looper);
-                    case 2:
-                    case 3:
-                    case 7:
-                    case 9:
-                    case 10:
-                    case 12:
-                    case 13:
-                    case 16:
-                    case 18:
-                    default:
-                        throw new UnsupportedOperationException("buildClient must be implemented");
-                    case 4:
-                        wo woVar = (wo) obj;
-                        return new b65(308, hh4Var, i65Var, j65Var, context, looper);
-                    case 5:
-                        wo woVar2 = (wo) obj;
-                        return new b65(449, hh4Var, i65Var, j65Var, context, looper);
-                    case 6:
-                        return new djd(context, looper, hh4Var, (rub) obj, i65Var, j65Var);
-                    case 8:
-                        gkd gkdVar = (gkd) obj;
-                        return new njd(hh4Var, i65Var, j65Var, context, looper);
-                    case 11:
-                        wo woVar3 = (wo) obj;
-                        return new b65(126, hh4Var, i65Var, j65Var, context, looper);
-                    case 14:
-                        wo woVar4 = (wo) obj;
-                        return new m3e(hh4Var, i65Var, j65Var, context, looper);
-                    case 15:
-                        wo woVar5 = (wo) obj;
-                        return new b65(19, hh4Var, i65Var, j65Var, context, looper);
-                    case 17:
-                        wo woVar6 = (wo) obj;
-                        return new b65(457, hh4Var, i65Var, j65Var, context, looper);
-                    case 19:
-                        context.getClass();
-                        looper.getClass();
-                        hh4Var.getClass();
-                        ((wo) obj).getClass();
-                        return new b65(380, hh4Var, i65Var, j65Var, context, looper);
+                i2--;
+            }
+            i2++;
+        }
+        if (arrayList.isEmpty()) {
+            if (this.i != null && !this.A.w.containsKey(this.d)) {
+                qy5 qy5Var = this.i;
+                if (qy5Var.f != null) {
+                    kj4.H(this.o).e(null, null, null, this.i.f, this.g, null);
+                } else if (qy5Var.i != null) {
+                    kj4.H(this.o).g(this.i.i);
+                } else if (qy5Var.h != null) {
+                    kj4.H(this.o).e(null, this.i.h, null, null, null, null);
+                } else if (qy5Var.v != null) {
+                    kj4.H(this.o).e(null, null, this.i.v, null, null, null);
                 }
-            case 7:
-                return new ujd(context, looper, hh4Var, (tjd) obj, i65Var, j65Var);
-            case 9:
-                return new vjd(context, looper, hh4Var, (GoogleSignInOptions) obj, i65Var, j65Var);
-            case 10:
-                return new b65(40, hh4Var, i65Var, j65Var, context, looper);
-            case 12:
-                izc izcVar = (izc) obj;
-                if (izcVar == null) {
-                    izcVar = new izc(new l10());
+            }
+            ey5 ey5Var = this.u;
+            if (ey5Var != null) {
+                py5 py5Var = this.A;
+                if (i == 1) {
+                    py5Var.q.a(ey5Var);
+                } else {
+                    ((lu3) py5Var.p.b).remove(ey5Var);
+                    o03 o03Var = this.A.p;
+                    Runnable runnable = this.b;
+                    if (runnable == null) {
+                        o03Var.getClass();
+                    } else {
+                        ((lu3) o03Var.b).remove(runnable);
+                    }
                 }
-                return new rld(izcVar.a, hh4Var, i65Var, j65Var, context, looper);
-            case 13:
-                ue1 ue1Var = (ue1) obj;
-                n7f.i(ue1Var, "Setting the API options is required.");
-                return new fxf(context, looper, hh4Var, ue1Var.a, ue1Var.c, ue1Var.d, i65Var, j65Var);
-            case 16:
-                ue1 ue1Var2 = (ue1) obj;
-                n7f.i(ue1Var2, "Setting the API options is required.");
-                return new swf(context, looper, hh4Var, ue1Var2.a, ue1Var2.b, ue1Var2.c, i65Var, j65Var);
-            case 18:
-                s7d s7dVar = (s7d) obj;
-                return new d0f(hh4Var, i65Var, j65Var, context, looper);
-            case 20:
-                wo woVar7 = (wo) obj;
-                return new b65(161, hh4Var, i65Var, j65Var, context, looper);
-            case 21:
-                wo woVar8 = (wo) obj;
-                return new kmd(hh4Var, i65Var, j65Var, context, looper);
-            case 22:
-                wo woVar9 = (wo) obj;
-                return new b65(148, hh4Var, i65Var, j65Var, context, looper);
+                ey5 ey5Var2 = this.u;
+                synchronized (ey5Var2.b) {
+                    try {
+                        ey5Var2.d = true;
+                        Thread thread = ey5Var2.a;
+                        if (thread != null) {
+                            thread.interrupt();
+                        }
+                    } catch (Exception unused) {
+                    }
+                }
+                this.u = null;
+            }
+            ky5 ky5Var = this.t;
+            if (ky5Var != null) {
+                this.A.n.remove(ky5Var);
+                this.t.cancel(true);
+                this.t = null;
+            }
+            cy5 cy5Var = this.s;
+            if (cy5Var != null) {
+                this.A.o.remove(cy5Var);
+                this.s.cancel(true);
+                this.s = null;
+            }
+            String str = this.e;
+            if (str != null) {
+                this.A.g.remove(str);
+            }
+            String str2 = this.e;
+            if (str2 != null) {
+                this.A.h.remove(str2);
+            }
+            String str3 = this.d;
+            if (str3 != null) {
+                this.A.i.remove(str3);
+                this.A.j.remove(py5.j(this.d));
+            }
+        }
+    }
+
+    public final void c(Drawable drawable, String str) {
+        dy5 dy5Var;
+        py5 py5Var;
+        ArrayList arrayList = this.w;
+        ArrayList arrayList2 = this.v;
+        if (drawable != null) {
+            dy5Var = this;
+            cm.f3(new q65(dy5Var, drawable, new ArrayList(arrayList2), new ArrayList(arrayList), str, (byte) 8));
+        } else {
+            dy5Var = this;
+        }
+        int i = 0;
+        while (true) {
+            int size = arrayList2.size();
+            py5Var = dy5Var.A;
+            if (i >= size) {
+                break;
+            }
+            py5Var.k.remove(((ImageReceiver) arrayList2.get(i)).z(dy5Var.m));
+            i++;
+        }
+        arrayList2.clear();
+        arrayList.clear();
+        String str2 = dy5Var.e;
+        if (str2 != null) {
+            py5Var.g.remove(str2);
+        }
+        String str3 = dy5Var.e;
+        if (str3 != null) {
+            py5Var.h.remove(str3);
+        }
+        String str4 = dy5Var.d;
+        if (str4 != null) {
+            py5Var.i.remove(str4);
+            py5Var.j.remove(py5.j(dy5Var.d));
         }
     }
 }

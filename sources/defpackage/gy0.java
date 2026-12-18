@@ -1,60 +1,48 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
-import org.telegram.messenger.a;
-public enum gy0 {
-    IMPACT_LIGHT(new long[]{7}, new int[]{65}, new long[]{60}),
-    IMPACT_MEDIUM(new long[]{7}, new int[]{145}, new long[]{70}),
-    IMPACT_HEAVY(new long[]{7}, new int[]{255}, new long[]{80}),
-    IMPACT_RIGID(new long[]{3}, new int[]{225}, new long[]{50}),
-    IMPACT_SOFT(new long[]{10}, new int[]{175}, new long[]{55}),
-    NOTIFICATION_ERROR(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{200, 0, 200, 0, 255, 0, 145}, new long[]{40, 60, 40, 60, 65, 60, 40}),
-    NOTIFICATION_SUCCESS(new long[]{14, 65, 14}, new int[]{175, 0, 255}, new long[]{50, 60, 65}),
-    NOTIFICATION_WARNING(new long[]{14, 64, 14}, new int[]{225, 0, 175}, new long[]{65, 60, 40}),
-    SELECTION_CHANGE(new long[]{1}, new int[]{65}, new long[]{30}),
-    APP_ERROR(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
-    
-    public final long[] a;
-    public final int[] b;
-    public final long[] c;
-    public Object d;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.a;
+public final class gy0 implements ValueAnimator.AnimatorUpdateListener {
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final ty0 f;
 
-    gy0(long[] jArr, int[] iArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = iArr;
-        this.c = jArr2;
+    public gy0(ty0 ty0Var, boolean z, float f, float f2, float f3, float f4) {
+        this.f = ty0Var;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
-    public final void a() {
-        long[] jArr = this.c;
-        if (Build.VERSION.SDK_INT >= 26) {
-            Vibrator vibrator = bm.J;
-            if (vibrator == null) {
-                vibrator = (Vibrator) a.b.getSystemService("vibrator");
-                bm.J = vibrator;
-            }
-            Vibrator vibrator2 = vibrator;
-            if (this.d == null) {
-                if (vibrator2 == null) {
-                    vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
-                    bm.J = vibrator2;
-                }
-                if (!vibrator2.hasAmplitudeControl()) {
-                    this.d = VibrationEffect.createWaveform(jArr, -1);
-                } else {
-                    this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
-                }
-            }
-            vibrator.vibrate((VibrationEffect) this.d);
-            return;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        ty0 ty0Var = this.f;
+        ly0 ly0Var = ty0Var.H;
+        qy0 qy0Var = ty0Var.b0;
+        ky0 ky0Var = ty0Var.x;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ty0Var.l0 = floatValue;
+        if (!this.a) {
+            floatValue = 1.0f - floatValue;
         }
-        Vibrator vibrator3 = bm.J;
-        if (vibrator3 == null) {
-            vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
-            bm.J = vibrator3;
-        }
-        vibrator3.vibrate(jArr, -1);
+        ty0Var.k0 = floatValue;
+        qy0Var.setAlpha(1.0f - floatValue);
+        qy0Var.setTranslationY((-a.getCurrentActionBarHeight()) * ty0Var.k0);
+        float f = this.b;
+        float f2 = ty0Var.l0;
+        float f3 = this.c;
+        ky0Var.setTranslationY(cm.U1(f, f3, f2));
+        ky0Var.setTranslationX(cm.U1(this.d, 0.0f, ty0Var.l0));
+        ty0Var.q0.setTranslationX(cm.U1(this.e, 0.0f, ty0Var.l0));
+        ty0Var.r0.setAlpha(ty0Var.k0);
+        ty0Var.f.invalidate();
+        ly0Var.setViewPortHeightOffset(ky0Var.getTranslationY() - f3);
+        ly0Var.l(false, false);
+        ty0Var.H();
     }
 }

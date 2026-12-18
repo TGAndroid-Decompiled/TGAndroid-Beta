@@ -1,110 +1,61 @@
 package defpackage;
+public abstract class iue {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class iue extends AbstractList implements e5f {
-    public boolean a = true;
-
-    @Override
-    public boolean add(Object obj) {
-        h();
-        return super.add(obj);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
-    }
-
-    @Override
-    public void clear() {
-        h();
-        super.clear();
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        if (obj instanceof iue) {
+            byte[] bArr = ((cue) this).b;
+            int length = bArr.length << 3;
+            byte[] bArr2 = ((cue) ((iue) obj)).b;
+            if (length == (bArr2.length << 3)) {
+                if (bArr.length == bArr2.length) {
+                    z = true;
+                    for (int i = 0; i < bArr.length; i++) {
+                        if (bArr[i] == bArr2[i]) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        z &= z2;
+                    }
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    return true;
+                }
             }
         }
-        return true;
+        return false;
     }
 
-    public final void h() {
-        if (this.a) {
-            return;
+    public final int hashCode() {
+        byte[] bArr = ((cue) this).b;
+        if ((bArr.length << 3) >= 32) {
+            int length = bArr.length;
+            if (length >= 4) {
+                return (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16) | ((bArr[3] & 255) << 24);
+            }
+            wzb.b(jrf.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
+            return 0;
         }
-        bbd.b();
-    }
-
-    @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+        int i = bArr[0] & 255;
+        for (int i2 = 1; i2 < bArr.length; i2++) {
+            i |= (bArr[i2] & 255) << (i2 << 3);
         }
         return i;
     }
 
-    @Override
-    public abstract Object remove(int i);
-
-    @Override
-    public final boolean remove(Object obj) {
-        h();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
+    public final String toString() {
+        byte[] bArr = ((cue) this).b;
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        for (byte b : bArr) {
+            char[] cArr = a;
+            sb.append(cArr[(b >> 4) & 15]);
+            sb.append(cArr[b & 15]);
         }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public final boolean zza() {
-        return this.a;
-    }
-
-    @Override
-    public final void zzb() {
-        this.a = false;
-    }
-
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
+        return sb.toString();
     }
 }

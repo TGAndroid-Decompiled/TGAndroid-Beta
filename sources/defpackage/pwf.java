@@ -1,54 +1,47 @@
 package defpackage;
-
-import java.util.Iterator;
-import java.util.Map;
-public final class pwf extends nsf {
-    public final transient cnd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public pwf(cnd cndVar, Object[] objArr) {
-        super((byte) 2);
-        this.h = cndVar;
-        this.n = objArr;
-        this.r = true;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+public abstract class pwf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
+        }
+        if (i >= 0) {
+            if (i2 < 0) {
+                nn6.k(le9.l(i2, "negative size: "));
+                return;
             }
+            a = swf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = swf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
-        return false;
+        throw new IndexOutOfBoundsException(a);
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        zmf zmfVar = this.f;
-        if (zmfVar == null) {
-            zmfVar = new dwf(this);
-            this.f = zmfVar;
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
         }
-        return zmfVar.h(objArr);
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = swf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
     }
 
-    @Override
-    public final Iterator iterator() {
-        zmf zmfVar = this.f;
-        if (zmfVar == null) {
-            zmfVar = new dwf(this);
-            this.f = zmfVar;
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return swf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        return zmfVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+        if (i2 >= 0) {
+            return swf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        nn6.k(le9.l(i2, "negative size: "));
+        return null;
     }
 }

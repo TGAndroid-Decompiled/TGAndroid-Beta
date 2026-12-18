@@ -1,53 +1,59 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import java.io.Serializable;
-public final class yj1 implements gua, vd, anc {
-    public final vk1 a;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class yj1 extends an9 {
+    public final int c;
+    public final f6c d;
+    public final ak1 e;
 
-    public yj1(vk1 vk1Var) {
-        this.a = vk1Var;
+    public yj1(ak1 ak1Var, int i, f6c f6cVar) {
+        this.e = ak1Var;
+        this.c = i;
+        this.d = f6cVar;
+    }
+
+    @Override
+    public final boolean D(co9 co9Var) {
+        return true;
     }
 
     @Override
     public final int b() {
-        return this.a.R0;
+        return this.e.c.size();
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        vk1 vk1Var = this.a;
-        zj1 zj1Var = vk1Var.s1;
-        int i = vk1Var.o0;
-        long j = vk1Var.p0;
-        int i2 = ((kic) obj).d;
-        if (i2 == 1) {
-            if (vk1Var.r0 < oj7.s1(i).n4.c2.f()) {
-                if (vk1Var.q0 != null) {
-                    vbb vbbVar = vk1Var.m0;
-                    eb6 eb6Var = new eb6(30, vk1Var.o0, vk1Var.n0, vk1Var.getContext(), vbbVar);
-                    eb6Var.n1(j);
-                    eb6Var.l1(vk1Var.q0, true);
-                    oj7.s1(i).G0().b(j, vk1Var.q0, new y0(vk1Var, eb6Var, (byte) 17));
-                    return;
-                }
-                return;
+    public final void t(defpackage.co9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj1.t(co9, int):void");
+    }
+
+    @Override
+    public final co9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        return new co9(new q9c(this.c, 3, this.d, context));
+    }
+
+    @Override
+    public final void y(co9 co9Var) {
+        TLRPC.WallPaper wallPaper;
+        ak1 ak1Var = this.e;
+        ArrayList arrayList = ak1Var.c;
+        int b = co9Var.b();
+        View view = co9Var.a;
+        if (b >= 0 && b < arrayList.size()) {
+            xh2 xh2Var = (xh2) arrayList.get(b);
+            q9c q9cVar = (q9c) view;
+            q9cVar.h(xh2Var.d, false);
+            if (xh2Var.a.b) {
+                wallPaper = null;
+            } else {
+                wallPaper = ak1Var.w;
             }
-            vk1Var.j1 = !vk1Var.j1;
-            bm.r(zj1Var);
-            bm.g3(zj1Var, 1000L);
-            vk1Var.X0.h3.O(true);
-        } else if (i2 == 4) {
-            vk1Var.m0.presentFragment(new zh1(j));
+            q9cVar.setFallbackWallpaper(wallPaper);
         }
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        this.a.m0.presentFragment(new xhc(6, null));
     }
 }

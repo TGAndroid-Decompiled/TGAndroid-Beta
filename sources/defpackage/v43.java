@@ -1,4 +1,6 @@
 package defpackage;
-public final class v43 extends x43 {
-    public static final v43 b = new x43((byte) 0);
+public final class v43 extends t43 {
+    public v43(CharSequence charSequence) {
+        super(charSequence, "android.credentials.CreateCredentialException.TYPE_INTERRUPTED");
+    }
 }

@@ -1,250 +1,126 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-import java.util.Set;
-public final class u1e extends rzd {
-    public static final u1e y;
-    public final transient sxd x;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.Message;
+import android.text.TextUtils;
+import android.util.Log;
+public final class u1e extends yo9 {
+    public final di0 a;
 
-    static {
-        yvd yvdVar = sxd.n;
-        y = new u1e(k1e.w, y0e.b);
-    }
-
-    public u1e(sxd sxdVar, Comparator comparator) {
-        super(comparator);
-        this.x = sxdVar;
+    public u1e(di0 di0Var, Looper looper) {
+        super(looper, (byte) 4);
+        this.a = di0Var;
     }
 
     @Override
-    public final sxd A() {
-        return this.x;
-    }
-
-    public final int F(Object obj, boolean z) {
-        obj.getClass();
-        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
-        if (binarySearch >= 0) {
-            if (z) {
-                return binarySearch + 1;
+    public final void handleMessage(Message message) {
+        Boolean bool;
+        PendingIntent pendingIntent;
+        PendingIntent pendingIntent2;
+        xud xudVar;
+        di0 di0Var = this.a;
+        int i = di0Var.C.get();
+        int i2 = message.arg1;
+        int i3 = message.what;
+        if (i != i2) {
+            if ((i3 == 2 || i3 == 1 || i3 == 7) && (xudVar = (xud) message.obj) != null) {
+                xudVar.c();
             }
-            return binarySearch;
-        }
-        return ~binarySearch;
-    }
-
-    public final int G(Object obj, boolean z) {
-        obj.getClass();
-        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
-        if (binarySearch >= 0) {
-            if (z) {
-                return binarySearch;
-            }
-            return binarySearch + 1;
-        }
-        return ~binarySearch;
-    }
-
-    public final u1e H(int i, int i2) {
-        sxd sxdVar = this.x;
-        if (i == 0) {
-            if (i2 != sxdVar.size()) {
-                i = 0;
-            } else {
-                return this;
-            }
-        }
-        Comparator comparator = this.s;
-        if (i < i2) {
-            return new u1e(sxdVar.subList(i, i2), comparator);
-        }
-        return rzd.E(comparator);
-    }
-
-    @Override
-    public final Object ceiling(Object obj) {
-        int G = G(obj, true);
-        sxd sxdVar = this.x;
-        if (G == sxdVar.size()) {
-            return null;
-        }
-        return sxdVar.get(G);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            try {
-                if (Collections.binarySearch(this.x, obj, this.s) >= 0) {
-                    return true;
+        } else if ((i3 != 1 && i3 != 7 && i3 != 4 && i3 != 5) || di0Var.r()) {
+            int i4 = message.what;
+            if (i4 == 4) {
+                di0Var.z = new sw2(message.arg2, null, null);
+                if (!di0Var.A) {
+                    TextUtils.isEmpty(di0Var.l());
                 }
-            } catch (ClassCastException unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        if (collection instanceof x0e) {
-            collection = ((x0e) collection).zza();
-        }
-        Comparator comparator = this.s;
-        if (jhf.a(comparator, collection) && collection.size() > 1) {
-            yvd listIterator = this.x.listIterator(0);
-            Iterator it = collection.iterator();
-            if (listIterator.hasNext()) {
-                Object next = it.next();
-                Object next2 = listIterator.next();
-                while (true) {
-                    try {
-                        int compare = comparator.compare(next2, next);
-                        if (compare < 0) {
-                            if (!listIterator.hasNext()) {
-                                break;
-                            }
-                            next2 = listIterator.next();
-                        } else if (compare != 0) {
-                            break;
-                        } else if (!it.hasNext()) {
-                            return true;
-                        } else {
-                            next = it.next();
-                        }
-                    } catch (ClassCastException | NullPointerException unused) {
+                sw2 sw2Var = di0Var.z;
+                if (sw2Var == null) {
+                    sw2Var = new sw2(8, null, null);
+                }
+                di0Var.o.a(sw2Var);
+                di0Var.s(sw2Var);
+            } else if (i4 == 5) {
+                sw2 sw2Var2 = di0Var.z;
+                if (sw2Var2 == null) {
+                    sw2Var2 = new sw2(8, null, null);
+                }
+                di0Var.o.a(sw2Var2);
+                di0Var.s(sw2Var2);
+            } else if (i4 == 3) {
+                Object obj = message.obj;
+                if (obj instanceof PendingIntent) {
+                    pendingIntent2 = (PendingIntent) obj;
+                } else {
+                    pendingIntent2 = null;
+                }
+                sw2 sw2Var3 = new sw2(message.arg2, pendingIntent2, null);
+                di0Var.o.a(sw2Var3);
+                di0Var.s(sw2Var3);
+            } else if (i4 == 6) {
+                di0Var.A(5, null);
+                grd grdVar = di0Var.t;
+                if (grdVar != null) {
+                    ((wa5) grdVar.b).onConnectionSuspended(message.arg2);
+                }
+                di0Var.t(message.arg2);
+                di0Var.y(5, 1, null);
+            } else if (i4 == 2 && !di0Var.q()) {
+                xud xudVar2 = (xud) message.obj;
+                if (xudVar2 != null) {
+                    xudVar2.c();
+                }
+            } else {
+                int i5 = message.what;
+                if (i5 != 2 && i5 != 1 && i5 != 7) {
+                    StringBuilder sb = new StringBuilder(String.valueOf(i5).length() + 34);
+                    sb.append("Don't know how to handle message: ");
+                    sb.append(i5);
+                    Log.wtf("GmsClient", sb.toString(), new Exception());
+                    return;
+                }
+                xud xudVar3 = (xud) message.obj;
+                synchronized (xudVar3) {
+                    bool = xudVar3.a;
+                    if (xudVar3.b) {
+                        String obj2 = xudVar3.toString();
+                        StringBuilder sb2 = new StringBuilder(obj2.length() + 47);
+                        sb2.append("Callback proxy ");
+                        sb2.append(obj2);
+                        sb2.append(" being reused. This is not safe.");
+                        Log.w("GmsClient", sb2.toString());
                     }
                 }
-            }
-            return false;
-        }
-        return super.containsAll(collection);
-    }
-
-    @Override
-    public final Iterator descendingIterator() {
-        return this.x.y().listIterator(0);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof Set) {
-                Set set = (Set) obj;
-                sxd sxdVar = this.x;
-                if (sxdVar.size() == set.size()) {
-                    if (!isEmpty()) {
-                        Comparator comparator = this.s;
-                        if (jhf.a(comparator, set)) {
-                            Iterator it = set.iterator();
-                            try {
-                                yvd listIterator = sxdVar.listIterator(0);
-                                while (listIterator.hasNext()) {
-                                    Object next = listIterator.next();
-                                    Object next2 = it.next();
-                                    if (next2 != null) {
-                                        if (comparator.compare(next, next2) != 0) {
-                                        }
-                                    }
-                                }
-                                return true;
-                            } catch (ClassCastException | NoSuchElementException unused) {
-                            }
-                        } else {
-                            return containsAll(set);
+                if (bool != null) {
+                    di0 di0Var2 = xudVar3.f;
+                    int i6 = xudVar3.d;
+                    if (i6 == 0) {
+                        if (!xudVar3.a()) {
+                            di0Var2.A(1, null);
+                            xudVar3.b(new sw2(8, null, null));
                         }
                     } else {
-                        return true;
+                        di0Var2.A(1, null);
+                        Bundle bundle = xudVar3.e;
+                        if (bundle != null) {
+                            pendingIntent = (PendingIntent) bundle.getParcelable("pendingIntent");
+                        } else {
+                            pendingIntent = null;
+                        }
+                        xudVar3.b(new sw2(i6, pendingIntent, null));
                     }
                 }
+                synchronized (xudVar3) {
+                    xudVar3.b = true;
+                }
+                xudVar3.c();
             }
-            return false;
+        } else {
+            xud xudVar4 = (xud) message.obj;
+            if (xudVar4 != null) {
+                xudVar4.c();
+            }
         }
-        return true;
-    }
-
-    @Override
-    public final Object first() {
-        if (!isEmpty()) {
-            return this.x.get(0);
-        }
-        j95.p();
-        return null;
-    }
-
-    @Override
-    public final Object floor(Object obj) {
-        int F = F(obj, true) - 1;
-        if (F == -1) {
-            return null;
-        }
-        return this.x.get(F);
-    }
-
-    @Override
-    public final Object higher(Object obj) {
-        int G = G(obj, false);
-        sxd sxdVar = this.x;
-        if (G == sxdVar.size()) {
-            return null;
-        }
-        return sxdVar.get(G);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.x.listIterator(0);
-    }
-
-    @Override
-    public final Object last() {
-        if (!isEmpty()) {
-            sxd sxdVar = this.x;
-            return sxdVar.get(sxdVar.size() - 1);
-        }
-        j95.p();
-        return null;
-    }
-
-    @Override
-    public final Object lower(Object obj) {
-        int F = F(obj, false) - 1;
-        if (F == -1) {
-            return null;
-        }
-        return this.x.get(F);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.x.p(objArr);
-    }
-
-    @Override
-    public final int q() {
-        return this.x.q();
-    }
-
-    @Override
-    public final int s() {
-        return this.x.s();
-    }
-
-    @Override
-    public final int size() {
-        return this.x.size();
-    }
-
-    @Override
-    public final fkc u() {
-        return this.x.listIterator(0);
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.x.v();
     }
 }

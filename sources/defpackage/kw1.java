@@ -1,58 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class kw1 extends FrameLayout {
-    public final cyb a;
-    public jw1 b;
-    public v03 c;
-    public boolean d;
+import android.view.View;
+public final class kw1 extends ojf {
+    public ug7 a;
+    public int b = 0;
+    public boolean c = true;
+    public int d = 0;
+    public int e;
+    public boolean f;
+    public int g;
+    public final zw1 h;
 
-    public kw1(Context context, cyb cybVar) {
-        super(context);
-        this.a = cybVar;
-    }
-
-    public final void a(int i, boolean z) {
-        if (this.c == null) {
-            v03 v03Var = new v03(getContext(), this.a);
-            this.c = v03Var;
-            v03Var.setReverse(this.d);
-            addView(this.c, l3f.e(-1, 28, 48));
-        }
-        this.c.a.c(i, z);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        super.setEnabled(z);
-        this.b.e(z, z2);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        jw1 jw1Var = this.b;
-        if (jw1Var.d == null) {
-            if (!z) {
-                return;
-            }
-            nk2 nk2Var = new nk2(bm.M(18.0f), bm.M(1.7f), -9079435);
-            jw1Var.e = nk2Var;
-            nk2Var.f = 90.0f;
-            ImageView imageView = new ImageView(jw1Var.getContext());
-            jw1Var.d = imageView;
-            imageView.setBackground(jw1Var.e);
-            jw1Var.d.setVisibility(8);
-            jw1Var.addView(jw1Var.d, l3f.e(46, 46, 17));
-        }
-        on0 on0Var = jw1Var.a;
-        if (!on0Var.f && on0Var.e == 0.0f) {
-            jw1Var.e.c = -1L;
-        }
-        on0Var.a(z, z2);
+    public kw1(zw1 zw1Var) {
+        this.h = zw1Var;
     }
 
     @Override
-    public void setEnabled(boolean z) {
-        b(z, false);
+    public final void a() {
+        ug7 ug7Var = this.a;
+        zw1 zw1Var = this.h;
+        iv1 iv1Var = zw1Var.G0;
+        if (ug7Var != null) {
+            iv1Var.O();
+            int indexOf = zw1Var.P6.indexOf(this.a) + zw1Var.G0.N;
+            if (indexOf >= 0) {
+                zw1Var.F0.h1(indexOf, (int) ((this.e + this.g) - zw1Var.V9), this.f);
+            }
+        } else {
+            iv1Var.O();
+            zw1Var.F0.h1(this.b, this.d, this.c);
+        }
+        this.a = null;
+        zw1Var.E3 = true;
+        zw1Var.Od(false);
+        cm.f3(new fq1(this, (byte) 10));
+    }
+
+    @Override
+    public final void c() {
+        zw1 zw1Var = this.h;
+        zw1Var.oa = zw1Var.getNotificationCenter().p(zw1.Zd, zw1Var.oa, true);
+        wt1 wt1Var = zw1Var.cb;
+        if (wt1Var.n) {
+            wt1Var.e();
+        }
+    }
+
+    @Override
+    public final void d(View view) {
+        if (view instanceof bf2) {
+            bf2 bf2Var = (bf2) view;
+            bf2Var.setDelegate(null);
+            bf2Var.setResourcesProvider(null);
+        }
     }
 }

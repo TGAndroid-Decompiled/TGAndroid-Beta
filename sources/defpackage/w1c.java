@@ -1,40 +1,34 @@
 package defpackage;
-public final class w1c implements lm7 {
-    public final long a;
 
-    public w1c(long j) {
-        this.a = j;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class w1c extends ReplacementSpan {
+    public float a;
+    public final String b;
+    public final int c;
+    public final Paint d;
+
+    public w1c(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
     }
 
     @Override
-    public final is4 a() {
-        return null;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        paint.setColor(this.c);
+        float M = cm.M(19.0f) / 2.0f;
+        canvas.drawRoundRect(f, f2 - M, f + this.a + cm.M(11.33f), f2 + M, M, M, this.d);
+        canvas.drawText(this.b, cm.O(5.66f) + f, i5 - cm.M(6.0f), paint);
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && w1c.class == obj.getClass() && this.a == ((w1c) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return h4f.b(this.a) + 527;
-    }
-
-    public final String toString() {
-        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
-    }
-
-    @Override
-    public final void b(tz6 tz6Var) {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = cm.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

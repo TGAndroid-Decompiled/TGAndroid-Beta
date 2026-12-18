@@ -1,51 +1,33 @@
 package defpackage;
-public abstract class hwe {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        throw y68.a(str, null);
+
+import android.content.Context;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class hwe {
+    public static final jq6 i = new jq6("ClientCastAnalytics", null);
+    public static final boolean j = true;
+    public final gra a;
+    public final a4e b;
+    public final wwd c;
+    public Long e;
+    public hoc g;
+    public byte h = 1;
+    public final String d = UUID.randomUUID().toString();
+    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
+
+    public hwe(Context context, di4 di4Var, gra graVar, a4e a4eVar, wwd wwdVar) {
+        this.a = graVar;
+        this.b = a4eVar;
+        this.c = wwdVar;
     }
 
-    public static int b(int i) {
-        if (i != 20) {
-            if (i != 30) {
-                switch (i) {
-                    case 5:
-                        return 80000;
-                    case 6:
-                        return 768000;
-                    case 7:
-                        return 192000;
-                    case 8:
-                        return 2250000;
-                    case 9:
-                        return 40000;
-                    case 10:
-                        return 100000;
-                    case 11:
-                        return 16000;
-                    case 12:
-                        return 7000;
-                    default:
-                        switch (i) {
-                            case 14:
-                                return 3062500;
-                            case 15:
-                                return 8000;
-                            case 16:
-                                return 256000;
-                            case 17:
-                                return 336000;
-                            case 18:
-                                return 768000;
-                            default:
-                                return -2147483647;
-                        }
-                }
+    public final void a(final ztf ztfVar, final int i2) {
+        this.f.execute(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.yoe.run():void");
             }
-            return 2250000;
-        }
-        return 63750;
+        });
     }
 }

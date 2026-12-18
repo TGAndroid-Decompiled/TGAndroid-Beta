@@ -1,77 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-public abstract class dd6 extends yva {
-    public final fd6 O0;
-    public final Paint P0;
-    public jd6 Q0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class dd6 implements RequestDelegate {
+    public final byte a = 1;
+    public final boolean b;
+    public final int c;
+    public final long d;
+    public final Object e;
 
-    public dd6(Context context) {
-        super(context);
-        this.O0 = new fd6(this);
-        this.P0 = new Paint(1);
-    }
-
-    private int getLinkColor() {
-        return hp2.o(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
+    public dd6(int i, long j, yvc yvcVar, boolean z) {
+        this.b = z;
+        this.c = i;
+        this.d = j;
+        this.e = yvcVar;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        if (isClickable()) {
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
-            int linkColor = getLinkColor();
-            Paint paint = this.P0;
-            paint.setColor(linkColor);
-            canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
-        }
-        super.onDraw(canvas);
-        if (isClickable() && this.O0.g(canvas)) {
-            invalidate();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.G1;
+                cm.f3(new vs3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
+                return;
+            default:
+                cm.f3(new vs3(tL_error, this.b, this.c, this.d, (yvc) obj));
+                return;
         }
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!isClickable()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        fd6 fd6Var = this.O0;
-        if (fd6Var != null) {
-            if (motionEvent.getAction() == 0) {
-                jd6 jd6Var = new jd6(null, null, motionEvent.getX(), motionEvent.getY(), 0);
-                jd6Var.d(getLinkColor());
-                this.Q0 = jd6Var;
-                fd6Var.a(jd6Var, null);
-                yc6 b = this.Q0.b();
-                b.e(null, 0, 0.0f, 0.0f);
-                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
-                bm.g3(new d86(this, jd6Var, (byte) 7), ViewConfiguration.getLongPressTimeout());
-                return true;
-            } else if (motionEvent.getAction() == 1) {
-                fd6Var.e(true);
-                if (this.Q0 != null) {
-                    performClick();
-                }
-                this.Q0 = null;
-                return true;
-            } else if (motionEvent.getAction() == 3) {
-                fd6Var.e(true);
-                this.Q0 = null;
-                return true;
-            }
-        }
-        if (this.Q0 == null && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
+    public dd6(LaunchActivity launchActivity, int i, long j, boolean z) {
+        this.e = launchActivity;
+        this.c = i;
+        this.d = j;
+        this.b = z;
     }
 }

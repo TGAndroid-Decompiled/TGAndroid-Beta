@@ -1,10 +1,8 @@
 package defpackage;
-public final class u28 extends vd6 {
-    public int g;
-    public char h;
 
-    @Override
-    public final void a(n1e n1eVar) {
-        n1eVar.m(this);
+import android.app.Notification;
+public abstract class u28 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
+        return builder.setAllowGeneratedReplies(z);
     }
 }

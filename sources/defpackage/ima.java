@@ -1,139 +1,95 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class ima {
-    public static final ur3 m = new ur3("ShapeDetector", true);
-    public static final double n = 176.7766952966369d;
-    public int a;
-    public ArrayList b;
-    public ArrayList c;
-    public boolean d;
-    public bi3 e;
-    public Context f;
-    public SharedPreferences g;
-    public boolean h;
-    public ArrayList i;
-    public AtomicBoolean j;
-    public AtomicBoolean k;
-    public fma l;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class ima implements Runnable {
+    public final byte a;
+    public final CharSequence b;
+    public final k5 c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final int h;
+    public final int n;
 
-    public static f66 a(ArrayList arrayList) {
-        if (arrayList.size() <= 0) {
-            return null;
-        }
-        double d = ((gma) arrayList.get(0)).a;
-        double d2 = ((gma) arrayList.get(0)).b;
-        f66 f66Var = new f66((byte) 1);
-        f66Var.b = d;
-        f66Var.c = d2;
-        f66Var.d = d;
-        f66Var.e = d2;
-        for (int i = 1; i < arrayList.size(); i++) {
-            gma gmaVar = (gma) arrayList.get(i);
-            double d3 = gmaVar.a;
-            double d4 = gmaVar.b;
-            if (f66Var.b >= d3) {
-                f66Var.b = d3;
-            }
-            if (f66Var.c >= d4) {
-                f66Var.c = d4;
-            }
-            if (f66Var.d <= d3) {
-                f66Var.d = d3;
-            }
-            if (f66Var.e <= d4) {
-                f66Var.e = d4;
-            }
-        }
-        return f66Var;
+    public ima(CharSequence charSequence, k5 k5Var, long j, long j2, boolean z, int i, int i2, byte b) {
+        this.a = b;
+        this.b = charSequence;
+        this.c = k5Var;
+        this.d = j;
+        this.e = j2;
+        this.f = z;
+        this.h = i;
+        this.n = i2;
     }
 
-    public static gma b(ArrayList arrayList) {
-        gma gmaVar = new gma(0.0d, 0.0d);
-        for (int i = 0; i < arrayList.size(); i++) {
-            gma gmaVar2 = (gma) arrayList.get(i);
-            gmaVar.a += gmaVar2.a;
-            gmaVar.b += gmaVar2.b;
-        }
-        gmaVar.a /= arrayList.size();
-        gmaVar.b /= arrayList.size();
-        return gmaVar;
-    }
-
-    public static double d(ArrayList arrayList, gma gmaVar, ArrayList arrayList2, double d) {
-        gma gmaVar2 = gmaVar;
-        double cos = Math.cos(d);
-        double sin = Math.sin(d);
-        int min = Math.min(arrayList.size(), arrayList2.size());
-        double d2 = 0.0d;
-        int i = 0;
-        while (i < min) {
-            gma gmaVar3 = (gma) arrayList.get(i);
-            double d3 = gmaVar3.a;
-            double d4 = cos;
-            double d5 = gmaVar2.a;
-            double d6 = d3 - d5;
-            double d7 = gmaVar3.b;
-            double d8 = gmaVar2.b;
-            double d9 = d7 - d8;
-            d2 += ((gma) arrayList2.get(i)).a(((d6 * d4) - (d9 * sin)) + d5, (d9 * d4) + (d6 * sin) + d8);
-            i++;
-            gmaVar2 = gmaVar;
-            cos = d4;
-        }
-        return d2 / arrayList.size();
-    }
-
-    public static int e(int i, ArrayList arrayList) {
-        int max = Math.max(1, arrayList.size() / 4);
-        while (max < arrayList.size() - 1) {
-            gma gmaVar = (gma) arrayList.get(max - 1);
-            gma gmaVar2 = (gma) arrayList.get(max);
-            int i2 = max + 1;
-            gma gmaVar3 = (gma) arrayList.get(i2);
-            gmaVar.getClass();
-            double a = gmaVar.a(gmaVar2.a, gmaVar2.b);
-            double a2 = gmaVar.a(gmaVar3.a, gmaVar3.b);
-            double a3 = gmaVar2.a(gmaVar3.a, gmaVar3.b);
-            if ((Math.acos((((a2 * a2) + (a * a)) - (a3 * a3)) / ((a * 2.0d) * a2)) / 3.141592653589793d) * 180.0d > 18.0d) {
-                if (i > 0) {
-                    i--;
-                } else {
-                    return max;
+    @Override
+    public final void run() {
+        ug7 ug7Var;
+        TLRPC.TL_forumTopic f;
+        TLRPC.Message message;
+        switch (this.a) {
+            case 0:
+                CharSequence charSequence = this.b;
+                k5 k5Var = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                boolean z = this.f;
+                int i = this.h;
+                int i2 = this.n;
+                CharSequence G = noa.G(charSequence);
+                int i3 = k5Var.a;
+                int t1 = ep7.s1(i3).t1();
+                if (G != null && G.length() != 0) {
+                    int ceil = (int) Math.ceil(G.length() / t1);
+                    char c = 0;
+                    int i4 = 1;
+                    if (j != 0 && (f = ep7.s1(i3).m4.f(-j2, j)) != null && (message = f.topicStartMessage) != null) {
+                        ug7Var = new ug7(i3, message, false, false);
+                        ug7Var.p = true;
+                    } else {
+                        ug7Var = null;
+                    }
+                    int i5 = 0;
+                    while (i5 < ceil) {
+                        int i6 = i5 + 1;
+                        CharSequence[] charSequenceArr = new CharSequence[i4];
+                        charSequenceArr[c] = G.subSequence(i5 * t1, Math.min(i6 * t1, G.length()));
+                        ArrayList Y = l47.d0(i3).Y(charSequenceArr, i4, i4);
+                        int i7 = i;
+                        char c2 = c;
+                        boolean z2 = i4;
+                        int i8 = ceil;
+                        CharSequence charSequence2 = G;
+                        int i9 = i2;
+                        int i10 = t1;
+                        ug7 ug7Var2 = ug7Var;
+                        loa b = loa.b(charSequenceArr[c].toString(), j2, ug7Var2, ug7Var, null, true, null, null, null, z, i7, i9, null, false);
+                        b.w = Y;
+                        if (i5 == 0) {
+                            b.Q = 0L;
+                        }
+                        noa.B(i3).q0(b);
+                        G = charSequence2;
+                        ug7Var = ug7Var2;
+                        i = i7;
+                        i2 = i9;
+                        i5 = i6;
+                        t1 = i10;
+                        c = c2;
+                        i4 = z2;
+                        ceil = i8;
+                    }
+                    return;
                 }
-            }
-            max = i2;
-        }
-        return -1;
-    }
-
-    public static ArrayList f(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            gma gmaVar = (gma) arrayList.get(i);
-            arrayList2.add(new gma(gmaVar.a, gmaVar.b));
-        }
-        return arrayList2;
-    }
-
-    public final void c() {
-        ArrayList arrayList;
-        synchronized (this) {
-            this.b.clear();
-        }
-        m.cancelRunnable(this.l);
-        this.k.set(false);
-        this.d = false;
-        if (this.h && (arrayList = this.i) != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.f);
-            alertDialog$Builder.a.S = "Shape?";
-            alertDialog$Builder.e(new String[]{"Log all", "Circle", "Rectangle", "Star", "Bubble", "Arrow", "None"}, new ii((Object) this, arrayList, (byte) 12));
-            alertDialog$Builder.o();
-            this.i = null;
+                return;
+            case 1:
+                Utilities.d.b(new ima(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 2));
+                return;
+            default:
+                cm.f3(new ima(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+                return;
         }
     }
 }

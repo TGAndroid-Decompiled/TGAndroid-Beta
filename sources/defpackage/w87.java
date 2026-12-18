@@ -1,57 +1,32 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-public interface w87 {
-    boolean a();
+import java.util.List;
+public final class w87 {
+    public final uz5 a;
+    public final int b;
+    public final long c;
 
-    void b(nva nvaVar, t7 t7Var);
+    public w87(List list, int i, long j) {
+        this.a = uz5.q(list);
+        this.b = i;
+        this.c = j;
+    }
 
-    boolean c(t7 t7Var, RectF rectF);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof w87)) {
+            return false;
+        }
+        w87 w87Var = (w87) obj;
+        if (this.a.equals(w87Var.a) && this.b == w87Var.b && this.c == w87Var.c) {
+            return true;
+        }
+        return false;
+    }
 
-    boolean e();
-
-    boolean f(t7 t7Var);
-
-    boolean g();
-
-    int getButtonsGlassBackgroundColor();
-
-    jm0 getButtonsGlassColorProvider();
-
-    int getMenuAnchorTint();
-
-    int getMenuDimAlpha();
-
-    int getMenuExtraBelow();
-
-    jm0 getMenuGlassColorProvider();
-
-    View getMenuHostView();
-
-    int getMenuMaxHeight();
-
-    cyb getMenuResourcesProvider();
-
-    int getMenuRise();
-
-    int getMenuShiftX();
-
-    int getMenuShiftY();
-
-    View getMenuView();
-
-    nva getOpenMenuOverlay();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(t7 t7Var);
-
-    rm0 k(nva nvaVar);
-
-    boolean l();
-
-    void setMenuGlassFrostedProgress(float f);
+    public final int hashCode() {
+        return tef.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+    }
 }

@@ -1,52 +1,67 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class zdc extends View {
-    public final byte a;
-
-    public zdc(Context context, byte b) {
-        super(context);
-        this.a = b;
+public enum zdc extends lfc {
+    public zdc() {
+        super("BeforeAttributeValue", 36);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        switch (this.a) {
-            case 1:
-                if (ki6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = bm.M(20.0f);
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        char d = qm1Var.d();
+        dec decVar = lfc.g0;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"') {
+                    if (d != '`') {
+                        gdc gdcVar = lfc.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                if (d != '&') {
+                                    if (d != '\'') {
+                                        switch (d) {
+                                            case '<':
+                                            case '=':
+                                                break;
+                                            case '>':
+                                                vccVar.m(this);
+                                                vccVar.k();
+                                                vccVar.c = gdcVar;
+                                                return;
+                                            default:
+                                                qm1Var.q();
+                                                vccVar.c = decVar;
+                                                return;
+                                        }
+                                    } else {
+                                        vccVar.c = lfc.f0;
+                                        return;
+                                    }
+                                } else {
+                                    qm1Var.q();
+                                    vccVar.c = decVar;
+                                    return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            vccVar.l(this);
+                            vccVar.k();
+                            vccVar.c = gdcVar;
+                            return;
+                        }
+                    }
+                    vccVar.m(this);
+                    vccVar.i.v(d);
+                    vccVar.c = decVar;
+                    return;
                 }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (ki6.a0) {
-                    i = bm.M(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, gyb.h0);
+                vccVar.c = lfc.e0;
                 return;
-            default:
-                super.onDraw(canvas);
-                return;
+            }
+            return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (bm.q.y * 0.4f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+        vccVar.m(this);
+        vccVar.i.v((char) 65533);
+        vccVar.c = decVar;
     }
 }

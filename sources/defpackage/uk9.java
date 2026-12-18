@@ -1,157 +1,57 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-public class uk9 extends Fragment {
-    public static final int b = 0;
-    public nx8 a;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class uk9 extends tk9 {
+    public final wk9 g0;
 
-    public static final class a implements Application.ActivityLifecycleCallbacks {
-        public static final tk9 Companion = new Object();
-
-        public static final void registerIn(Activity activity) {
-            Companion.getClass();
-            tk9.a(activity);
-        }
-
-        @Override
-        public void onActivityCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityDestroyed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityPaused(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityPostCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_CREATE);
-        }
-
-        @Override
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_RESUME);
-        }
-
-        @Override
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_START);
-        }
-
-        @Override
-        public void onActivityPreDestroyed(Activity activity) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_DESTROY);
-        }
-
-        @Override
-        public void onActivityPrePaused(Activity activity) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_PAUSE);
-        }
-
-        @Override
-        public void onActivityPreStopped(Activity activity) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_STOP);
-        }
-
-        @Override
-        public void onActivityResumed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-            activity.getClass();
-            bundle.getClass();
-        }
-
-        @Override
-        public void onActivityStarted(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityStopped(Activity activity) {
-            activity.getClass();
-        }
-    }
-
-    public final void a(q96 q96Var) {
-        if (Build.VERSION.SDK_INT < 29) {
-            Activity activity = getActivity();
-            activity.getClass();
-            sk9.a(activity, q96Var);
-        }
+    public uk9(wk9 wk9Var, tk9 tk9Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(tk9Var, wk9Var.l, wk9Var.w, reactionCount, z, wk9Var.y);
+        this.g0 = wk9Var;
     }
 
     @Override
-    public final void onActivityCreated(Bundle bundle) {
-        super.onActivityCreated(bundle);
-        a(q96.ON_CREATE);
+    public final float j() {
+        return this.g0.a;
     }
 
     @Override
-    public final void onDestroy() {
-        super.onDestroy();
-        a(q96.ON_DESTROY);
-        this.a = null;
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
     }
 
     @Override
-    public final void onPause() {
-        super.onPause();
-        a(q96.ON_PAUSE);
+    public final xpa l() {
+        return this.g0.K;
     }
 
     @Override
-    public final void onResume() {
-        super.onResume();
-        nx8 nx8Var = this.a;
-        if (nx8Var != null) {
-            ((ox8) nx8Var.b).a();
-        }
-        a(q96.ON_RESUME);
+    public final boolean m() {
+        return this.g0.x.T3();
     }
 
     @Override
-    public final void onStart() {
-        super.onStart();
-        nx8 nx8Var = this.a;
-        if (nx8Var != null) {
-            ox8 ox8Var = (ox8) nx8Var.b;
-            int i = ox8Var.a + 1;
-            ox8Var.a = i;
-            if (i == 1 && ox8Var.d) {
-                ox8Var.f.e(q96.ON_START);
-                ox8Var.d = false;
+    public final boolean n() {
+        wk9 wk9Var = this.g0;
+        int f1 = wk9Var.x.f1();
+        long d1 = wk9Var.x.d1();
+        rk9 rk9Var = rk9.B;
+        if (rk9Var != null) {
+            int i = rk9Var.a;
+            if (i == 2 || i == 0) {
+                long j = rk9Var.o;
+                if (((j != 0 && d1 == j) || f1 == rk9Var.n) && rk9Var.p.equals(this.r)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        a(q96.ON_START);
+        return false;
     }
 
     @Override
-    public final void onStop() {
-        super.onStop();
-        a(q96.ON_STOP);
+    public final void o() {
+        this.g0.E.remove(this.r);
     }
 }

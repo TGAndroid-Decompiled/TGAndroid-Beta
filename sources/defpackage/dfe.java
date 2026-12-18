@@ -1,17 +1,16 @@
 package defpackage;
-public final class dfe implements iz7 {
-    public static final dfe a = new Object();
-
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)));
+public abstract class dfe {
+    public static boolean a(int i, int i2) {
+        if ((i & i2) != 0) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public static int b(int i, int i2, boolean z) {
+        if (z) {
+            return i | i2;
         }
-        throw new ClassCastException();
+        return i & (~i2);
     }
 }

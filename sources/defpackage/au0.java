@@ -1,105 +1,73 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import java.io.File;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class au0 implements RequestDelegate {
-    public final byte a;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+public final class au0 implements Runnable {
+    public final byte a = 0;
     public final long b;
-    public final boolean c;
+    public final int c;
     public final Object d;
     public final Object e;
-    public final Object f;
+    public final TLObject f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
+    public final Object s;
 
-    public au0(ju0 ju0Var, TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, long j) {
-        this.a = (byte) 0;
-        this.d = ju0Var;
-        this.e = twoStepVerificationActivity;
-        this.f = activity;
-        this.c = z;
+    public au0(ee eeVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, File[] fileArr, f6c f6cVar, yv0 yv0Var, o oVar) {
+        this.d = eeVar;
+        this.e = context;
+        this.c = i;
         this.b = j;
+        this.f = tL_messages_preparedInlineMessage;
+        this.h = fileArr;
+        this.n = f6cVar;
+        this.r = yv0Var;
+        this.s = oVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                bm.f3(new bu0((ju0) obj3, tL_error, (TwoStepVerificationActivity) obj2, (Activity) obj, this.c, this.b, tLObject));
-                return;
-            case 1:
-                bm.f3(new yg2((hh2) obj3, tLObject, this.b, this.c, (String) obj2, (vc) obj));
-                return;
-            case 2:
-                c77 c77Var = (c77) obj3;
-                c77Var.getClass();
-                bm.f3(new bu0(c77Var, tL_error, tLObject, (TLRPC.TL_chatInviteImporter) obj2, this.c, this.b, (e77) obj));
-                return;
-            case 3:
-                oj7 oj7Var = (oj7) obj3;
-                wo6 wo6Var = (wo6) obj2;
-                kj7 kj7Var = (kj7) obj;
-                TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers = null;
-                if (tLObject != null) {
-                    TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers2 = (TLRPC.TL_channels_sendAsPeers) tLObject;
-                    if (!tL_channels_sendAsPeers2.peers.isEmpty()) {
-                        bm.f3(new df7(oj7Var, tL_channels_sendAsPeers2, (byte) 6));
-                        tL_channels_sendAsPeers = tL_channels_sendAsPeers2;
-                    }
-                }
-                bm.f3(new du0(oj7Var, tL_channels_sendAsPeers, wo6Var, this.b, kj7Var, this.c, (byte) 4));
-                return;
-            case 4:
-                bm.f3(new du0((egb) obj3, tL_error, this.c, this.b, (cnc) obj2, (cyb) obj));
-                return;
-            case 5:
-                bm.f3(new du0((d9c) obj3, tLObject, this.c, this.b, (HashSet) obj2, (w40) obj));
-                return;
-            default:
-                bm.f3(new bu0((lfc) obj3, (hfc) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.au0.run():void");
     }
 
-    public au0(zg0 zg0Var, Object obj, boolean z, long j, Object obj2, byte b) {
-        this.a = b;
-        this.d = zg0Var;
-        this.e = obj;
-        this.c = z;
+    public au0(ee eeVar, TLObject tLObject, k5 k5Var, t76 t76Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
+        this.d = eeVar;
+        this.f = tLObject;
+        this.h = k5Var;
+        this.n = t76Var;
         this.b = j;
-        this.f = obj2;
+        this.e = context;
+        this.r = eVar;
+        this.c = i;
+        this.s = peer;
     }
 
-    public au0(hh2 hh2Var, long j, boolean z, String str, vc vcVar) {
-        this.a = (byte) 1;
-        this.d = hh2Var;
+    public au0(wf5 wf5Var, TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, pd5 pd5Var, String str, byte[] bArr, ai2 ai2Var, long j, int i) {
+        this.d = wf5Var;
+        this.e = tonconnectpending;
+        this.f = tonconnectrequest;
+        this.h = pd5Var;
+        this.n = str;
+        this.r = bArr;
+        this.s = ai2Var;
         this.b = j;
-        this.c = z;
-        this.e = str;
-        this.f = vcVar;
+        this.c = i;
     }
 
-    public au0(oj7 oj7Var, wo6 wo6Var, long j, kj7 kj7Var, boolean z) {
-        this.a = (byte) 3;
-        this.d = oj7Var;
-        this.e = wo6Var;
+    public au0(yvc yvcVar, TLObject tLObject, int i, Context context, f6c f6cVar, d51 d51Var, Boolean bool, long j, a88 a88Var) {
+        this.d = yvcVar;
+        this.f = tLObject;
+        this.c = i;
+        this.e = context;
+        this.n = f6cVar;
+        this.h = d51Var;
+        this.r = bool;
         this.b = j;
-        this.f = kj7Var;
-        this.c = z;
-    }
-
-    public au0(Object obj, boolean z, long j, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = z;
-        this.b = j;
-        this.e = obj2;
-        this.f = obj3;
+        this.s = a88Var;
     }
 }

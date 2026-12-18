@@ -1,22 +1,14 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.view.View;
-public final class pr7 extends View.BaseSavedState {
-    public static final Parcelable.Creator<pr7> CREATOR = new t37((byte) 4);
-    public int a;
+import org.telegram.tgnet.TLRPC;
+public final class pr7 {
+    public final long a;
+    public final TLRPC.TL_messageReactions b;
+    public final TLRPC.TL_messageReactions c;
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("HorizontalScrollView.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" scrollPosition=");
-        return ss9.k(sb, this.a, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.a);
+    public pr7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = ug7.T1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

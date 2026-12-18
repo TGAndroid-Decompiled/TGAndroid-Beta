@@ -1,100 +1,49 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class u71 implements cnc {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
+import android.os.Process;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.Date;
+import java.util.Locale;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
+public final class u71 {
+    public static final String b = yq2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
+    public static final AtomicLong c = new AtomicLong(0);
+    public final String a;
 
-    public u71(int i, c1 c1Var, qi7 qi7Var) {
-        this.a = (byte) 6;
-        this.b = i;
-        this.c = c1Var;
-        this.d = qi7Var;
+    public u71() {
+        long time = new Date().getTime();
+        ByteBuffer allocate = ByteBuffer.allocate(4);
+        allocate.putInt((int) (time / 1000));
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.position(0);
+        byte[] array = allocate.array();
+        byte b2 = array[0];
+        byte b3 = array[1];
+        byte b4 = array[2];
+        byte b5 = array[3];
+        byte[] a = a(time % 1000);
+        byte b6 = a[0];
+        byte b7 = a[1];
+        byte[] a2 = a(c.incrementAndGet());
+        byte b8 = a2[0];
+        byte b9 = a2[1];
+        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
+        String g = yq2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
+        Locale locale = Locale.US;
+        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
     }
 
-    @Override
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                float f = this.b;
-                ((p) this.c).a(Float.valueOf((q4f.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
-                return;
-            case 1:
-                e eVar = (e) this.c;
-                TLRPC.Chat chat = (TLRPC.Chat) this.d;
-                TLRPC.Chat chat2 = (TLRPC.Chat) obj;
-                eVar.showDialog(new vp2(eVar.getContext(), chat, -chat2.id, new kr2(eVar, this.b, chat2, chat, (byte) 0)));
-                return;
-            case 2:
-                nr4 nr4Var = (nr4) this.c;
-                int i = this.b;
-                nr4Var.r2 = ((Boolean) obj).booleanValue();
-                nr4Var.dismiss();
-                ((cnc) this.d).a(Integer.valueOf(i));
-                return;
-            case 3:
-                m39 m39Var = (m39) this.c;
-                int i2 = this.b;
-                ArrayList arrayList = (ArrayList) obj;
-                e eVar2 = m39Var.a;
-                w6b w6bVar = m39Var.e;
-                w6bVar.a(i2, arrayList);
-                ((i39) this.d).g(true);
-                m39Var.f(true);
-                m39Var.r();
-                TL_stars.TL_starGiftCollection c = w6bVar.c(i2);
-                if (c != null) {
-                    if (arrayList.size() > 1) {
-                        e41 R = m41.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), bm.V2(ki6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
-                        R.s = false;
-                        R.j();
-                        return;
-                    } else if (arrayList.size() == 1) {
-                        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
-                        e41 R2 = m41.b0(eVar2).R(savedStarGift.gift.getDocument(), bm.V2(ki6.a0(null, null, 2131750344, v4b.p1(savedStarGift.gift), c.title)));
-                        R2.s = false;
-                        R2.j();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            case 4:
-                bm.f3(new sla((TLRPC.UserFull) obj, (hv0) this.c, this.b, (TLRPC.User) this.d, (byte) 0));
-                return;
-            case 5:
-                Utilities.i.b(new de7((ldb) this.c, this.b, (List) obj, new ArrayList(), (xi8) this.d, (byte) 29));
-                return;
-            case 6:
-                bm.f3(new sla(this.b, (c1) this.c, (SparseIntArray) obj, (qi7) this.d, (byte) 13));
-                return;
-            default:
-                ((boolean[]) this.c)[this.b] = ((Boolean) obj).booleanValue();
-                ((Runnable) this.d).run();
-                return;
-        }
+    public static byte[] a(long j) {
+        ByteBuffer allocate = ByteBuffer.allocate(2);
+        allocate.putShort((short) j);
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.position(0);
+        return allocate.array();
     }
 
-    public u71(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-    }
-
-    public u71(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    public final String toString() {
+        return this.a;
     }
 }

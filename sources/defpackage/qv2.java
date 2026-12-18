@@ -1,47 +1,60 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
-public final class qv2 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+public final class qv2 extends uv2 {
+    public final boolean d;
+    public final int e;
+    public volatile boolean f;
 
-    public qv2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public qv2(int i, String str, boolean z) {
+        super(str);
+        this.d = z;
+        this.e = i;
+        this.f = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
-                return;
-            case 1:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
-                return;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.K1;
-                uv7.f(i2).k(159, Integer.valueOf(i));
-                return;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        boolean z;
+        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
+            return false;
         }
+        this.f = z;
+        editor.putBoolean(e(), z);
+        return true;
+    }
+
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e == 2) {
+            boolean z = this.f;
+            boolean z2 = this.d;
+            if (z != z2) {
+                this.f = z2;
+                editor.remove(e());
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = sharedPreferences.getBoolean(e(), this.d);
+        } catch (ClassCastException e) {
+            pj4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final boolean f() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

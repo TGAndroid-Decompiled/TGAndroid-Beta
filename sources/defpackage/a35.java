@@ -1,38 +1,38 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class a35 implements cnc {
+public final class a35 implements fg7 {
+    public static final a35 b = new a35((byte) 0);
     public final byte a;
-    public final e b;
 
-    public a35(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public a35(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
+    public final wi9 a(Class cls) {
+        switch (this.a) {
             case 0:
-                ?? obj2 = new Object();
-                obj2.a = true;
-                eVar.showAsSheet((e) obj, obj2);
-                return;
-            default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.b3(l.longValue()), true);
-                        return;
-                    } else {
-                        bm.f3(new nn6((byte) 17));
-                        return;
+                if (d35.class.isAssignableFrom(cls)) {
+                    try {
+                        return (wi9) d35.d(cls.asSubclass(d35.class)).c(3);
+                    } catch (Exception e) {
+                        nhc.k("Unable to get message info for ".concat(cls.getName()), e);
+                        return null;
                     }
                 }
-                return;
+                nn6.k("Unsupported message type: ".concat(cls.getName()));
+                return null;
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
+    }
+
+    @Override
+    public final boolean b(Class cls) {
+        switch (this.a) {
+            case 0:
+                return d35.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
     }
 }

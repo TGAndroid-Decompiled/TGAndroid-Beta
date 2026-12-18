@@ -1,33 +1,17 @@
 package defpackage;
+public final class e3f implements j58 {
+    public static final e3f a = new Object();
 
-import org.telegram.messenger.a;
-public abstract class e3f {
-    public static void a(String str, u56 u56Var, t56 t56Var) {
-        b(str, u56Var, t56Var, false);
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static void b(String str, u56 u56Var, t56 t56Var, boolean z) {
-        if (z) {
-            try {
-                cn7.d(a.b);
-            } catch (IllegalStateException e) {
-                if (!z) {
-                    b(str, u56Var, t56Var, true);
-                    return;
-                }
-                t56Var.k(e);
-                cg4.g(e, false);
-                return;
-            } catch (Exception e2) {
-                t56Var.k(e2);
-                cg4.g(e2, true);
-                return;
-            } catch (Throwable th) {
-                t56Var.k(null);
-                cg4.g(th, false);
-                return;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        f3f.a().c(str).addOnSuccessListener(new c65(u56Var, (byte) 20)).addOnFailureListener(new c65(t56Var, (byte) 21));
+        throw new ClassCastException();
     }
 }

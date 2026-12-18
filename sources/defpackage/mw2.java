@@ -1,63 +1,47 @@
 package defpackage;
 
-import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class mw2 implements Runnable {
-    public final byte a = 1;
+public final class mw2 extends kkd {
     public final byte b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
 
-    public mw2(tw2 tw2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = tw2Var;
-        this.d = fileLocation;
-        this.f = inputFile;
-        this.h = tLObject;
-        this.e = fileLocation2;
-        this.b = i;
+    public mw2(String str, ekd ekdVar, int i, byte b) {
+        super(str, ekdVar, i);
+        this.b = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
+    public final void a() {
+        byte b = this.b;
+        ekd ekdVar = this.a;
         switch (b) {
             case 0:
-                ((tw2) obj5).h0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
-                return;
-            default:
-                sy6 sy6Var = (sy6) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                Context context = (Context) obj2;
-                e eVar = (e) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        sy6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                try {
+                    ekdVar.b();
+                    return;
+                } catch (fkd e) {
+                    pp4 pp4Var = ekdVar.d;
+                    pp4Var.d(e);
+                    ArrayList arrayList = (ArrayList) pp4Var.r();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        oe5 oe5Var = (oe5) obj;
+                        try {
+                            try {
+                                cm.f3(new i17(oe5Var.c, (ekd) pp4Var.b, oe5Var.a, "connect error: ".concat(pe5.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
+                            }
+                        } catch (Throwable unused2) {
+                            oe5Var.getClass();
+                        }
                     }
                     return;
                 }
+            default:
+                ekdVar.d();
                 return;
         }
-    }
-
-    public mw2(sy6 sy6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = sy6Var;
-        this.d = zArr;
-        this.e = arrayList;
-        this.f = context;
-        this.h = eVar;
-        this.b = i;
     }
 }

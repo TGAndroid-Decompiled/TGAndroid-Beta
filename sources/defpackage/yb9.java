@@ -1,48 +1,47 @@
 package defpackage;
 
-import android.media.Rating;
-public abstract class yb9 {
-    public static float a(Rating rating) {
-        return rating.getPercentRating();
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class yb9 extends sw4 {
+    public final m9a b;
+    public final eu3 c;
+    public final AtomicBoolean d;
+
+    public yb9(m9a m9aVar) {
+        super(m9aVar);
+        this.b = m9aVar;
+        this.c = new eu3();
+        this.d = new AtomicBoolean(false);
     }
 
-    public static int b(Rating rating) {
-        return rating.getRatingStyle();
+    @Override
+    public final void a(long j, int i, int i2, int i3, qkc qkcVar) {
+        h().a(j, i, i2, i3, qkcVar);
     }
 
-    public static float c(Rating rating) {
-        return rating.getStarRating();
+    @Override
+    public final void b(jd8 jd8Var, int i, int i2) {
+        h().b(jd8Var, i, i2);
     }
 
-    public static boolean d(Rating rating) {
-        return rating.hasHeart();
+    @Override
+    public final int c(ab3 ab3Var, int i, boolean z) {
+        return h().c(ab3Var, i, z);
     }
 
-    public static boolean e(Rating rating) {
-        return rating.isRated();
+    @Override
+    public final void e(int i, jd8 jd8Var) {
+        h().e(i, jd8Var);
     }
 
-    public static boolean f(Rating rating) {
-        return rating.isThumbUp();
+    @Override
+    public final int f(ab3 ab3Var, int i, boolean z) {
+        return h().f(ab3Var, i, z);
     }
 
-    public static Rating g(boolean z) {
-        return Rating.newHeartRating(z);
-    }
-
-    public static Rating h(float f) {
-        return Rating.newPercentageRating(f);
-    }
-
-    public static Rating i(int i, float f) {
-        return Rating.newStarRating(i, f);
-    }
-
-    public static Rating j(boolean z) {
-        return Rating.newThumbRating(z);
-    }
-
-    public static Rating k(int i) {
-        return Rating.newUnratedRating(i);
+    public final rkc h() {
+        if (this.d.get()) {
+            return this.c;
+        }
+        return this.b;
     }
 }

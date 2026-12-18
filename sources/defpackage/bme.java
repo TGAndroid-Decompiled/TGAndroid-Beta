@@ -1,33 +1,17 @@
 package defpackage;
+public final class bme implements j58 {
+    public static final bme a = new Object();
 
-import android.content.Context;
-import java.util.UUID;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public final class bme {
-    public static final el6 i = new el6("ClientCastAnalytics", null);
-    public static final boolean j = true;
-    public final jja a;
-    public final utd b;
-    public final mmd c;
-    public Long e;
-    public sfc g;
-    public byte h = 1;
-    public final String d = UUID.randomUUID().toString();
-    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
-
-    public bme(Context context, qe4 qe4Var, jja jjaVar, utd utdVar, mmd mmdVar) {
-        this.a = jjaVar;
-        this.b = utdVar;
-        this.c = mmdVar;
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
     }
 
-    public final void a(final tjf tjfVar, final int i2) {
-        this.f.execute(new Runnable() {
-            @Override
-            public final void run() {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.see.run():void");
-            }
-        });
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,4 +1,7 @@
 package defpackage;
-public final class wu4 {
-    public static final wu4 a = new Object();
+public abstract class wu4 extends t2 implements o2 {
+    @Override
+    public final boolean isCancelled() {
+        return this.a instanceof h2;
+    }
 }

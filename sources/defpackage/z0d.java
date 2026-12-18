@@ -1,11 +1,9 @@
 package defpackage;
+public final class z0d extends Exception {
+    public final ew4 a;
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-public final class z0d extends ShapeDrawable.ShaderFactory {
-    @Override
-    public final Shader resize(int i, int i2) {
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, -765355, -2148011, Shader.TileMode.CLAMP);
+    public z0d(Throwable th, ew4 ew4Var) {
+        super(th);
+        this.a = ew4Var;
     }
 }

@@ -1,32 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-public final class cwc implements Runnable {
-    public final byte a;
-    public final TLObject b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final Runnable e;
+import android.text.TextUtils;
+import java.util.regex.Pattern;
+public final class cwc {
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static cwc c;
+    public final bt7 a;
 
-    public cwc(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = tLObject;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = runnable;
+    public cwc(bt7 bt7Var) {
+        this.a = bt7Var;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
-                return;
-            default:
-                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
-                return;
+    public final boolean a(cc0 cc0Var) {
+        if (!TextUtils.isEmpty(cc0Var.c)) {
+            this.a.getClass();
+            if (cc0Var.f + cc0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
+                return true;
+            }
+            return false;
         }
+        return true;
     }
 }

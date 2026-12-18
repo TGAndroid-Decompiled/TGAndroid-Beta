@@ -1,82 +1,66 @@
 package defpackage;
 
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class un2 extends VideoPlayerHolderBase {
-    public final byte a;
-    public final Object b;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import java.lang.reflect.Array;
+public class un2 extends SpannableString {
+    public static final int b = 0;
+    public volatile boolean a;
 
-    public un2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public un2(CharSequence charSequence) {
+        super(charSequence);
+        this.a = false;
+    }
+
+    public final int a(CharacterStyle characterStyle) {
+        return super.getSpanEnd(characterStyle);
+    }
+
+    public final int b(CharacterStyle characterStyle) {
+        return super.getSpanStart(characterStyle);
+    }
+
+    public final Object[] c(int i, int i2, Class cls) {
+        return super.getSpans(i, i2, cls);
     }
 
     @Override
-    public final boolean needRepeat() {
-        switch (this.a) {
-            case 0:
-                return !((vn2) this.b).p.o0;
-            default:
-                return super.needRepeat();
+    public int getSpanEnd(Object obj) {
+        if (!this.a) {
+            return -1;
         }
+        return super.getSpanEnd(obj);
     }
 
     @Override
-    public final void onRenderedFirstFrame() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                vn2 vn2Var = (vn2) obj;
-                vn2Var.f = true;
-                vn2Var.p.invalidate();
-                return;
-            default:
-                mqc mqcVar = (mqc) obj;
-                TextureView textureView = mqcVar.K;
-                if (textureView != null && !mqcVar.G) {
-                    textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new kcb(this, (byte) 24)).setDuration(200L);
-                    return;
-                }
-                return;
+    public int getSpanFlags(Object obj) {
+        if (!this.a) {
+            return 0;
         }
+        return super.getSpanFlags(obj);
     }
 
     @Override
-    public final void onStateChanged(boolean z, int i) {
-        switch (this.a) {
-            case 1:
-                mqc mqcVar = (mqc) this.b;
-                un2 un2Var = mqcVar.I;
-                if (un2Var != null) {
-                    if (i == 4) {
-                        un2Var.seekTo(0L);
-                        mqcVar.I.play();
-                        return;
-                    } else if (i == 1) {
-                        un2Var.play();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.onStateChanged(z, i);
-                return;
+    public int getSpanStart(Object obj) {
+        if (!this.a) {
+            return -1;
         }
+        return super.getSpanStart(obj);
     }
 
     @Override
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                bm.f3(new tn2(this, i, i2, i3, (byte) 0));
-                return;
-            default:
-                super.onVideoSizeChanged(i, i2, i3, f);
-                return;
+    public Object[] getSpans(int i, int i2, Class cls) {
+        if (!this.a) {
+            return (Object[]) Array.newInstance(cls, 0);
         }
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public int nextSpanTransition(int i, int i2, Class cls) {
+        if (!this.a) {
+            return i2;
+        }
+        return super.nextSpanTransition(i, i2, cls);
     }
 }

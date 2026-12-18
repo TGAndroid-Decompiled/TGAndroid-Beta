@@ -1,3 +1,12 @@
 package defpackage;
-public abstract class kr7 {
+public final class kr7 {
+    public int a;
+    public int b;
+    public final int c;
+
+    public kr7(int i, int i2, int i3) {
+        this.c = i;
+        this.a = i2;
+        this.b = i3;
+    }
 }

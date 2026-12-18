@@ -1,46 +1,75 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-public final class c77 extends zg0 {
-    public static final c77[] b = new c77[4];
-    public final LongSparseArray a;
+import android.content.IntentFilter;
+import android.os.Bundle;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class c77 {
+    public final Bundle a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public c77(int i) {
-        super(i);
-        this.a = new LongSparseArray();
-    }
-
-    public static c77 a(int i) {
-        c77 c77Var;
-        c77[] c77VarArr = b;
-        c77 c77Var2 = c77VarArr[i];
-        if (c77Var2 == null) {
-            synchronized (c77.class) {
-                c77Var = c77VarArr[i];
-                if (c77Var == null) {
-                    c77Var = new c77(i);
-                    c77VarArr[i] = c77Var;
-                }
+    public c77(String str, String str2) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        if (str != null) {
+            bundle.putString("id", str);
+            if (str2 != null) {
+                bundle.putString("name", str2);
+                return;
+            } else {
+                ild.c("name must not be null");
+                throw null;
             }
-            return c77Var;
         }
-        return c77Var2;
+        ild.c("id must not be null");
+        throw null;
     }
 
-    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
-        long j = -db7.C1(tL_updatePendingJoinRequests.peer);
-        this.a.put(j, null);
-        TLRPC.ChatFull N0 = getMessagesController().N0(j);
-        if (N0 != null) {
-            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
-            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
-            N0.flags |= 131072;
-            getMessagesStorage().S1(N0, false);
-            uv7 notificationCenter = getNotificationCenter();
-            Boolean bool = Boolean.FALSE;
-            notificationCenter.k(uv7.V, N0, 0, bool, bool);
+    public final void a(ArrayList arrayList) {
+        if (arrayList != null) {
+            if (!arrayList.isEmpty()) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    IntentFilter intentFilter = (IntentFilter) obj;
+                    if (intentFilter != null) {
+                        ArrayList arrayList2 = this.c;
+                        if (!arrayList2.contains(intentFilter)) {
+                            arrayList2.add(intentFilter);
+                        }
+                    }
+                }
+                return;
+            }
+            return;
         }
+        nn6.k("filters must not be null");
+    }
+
+    public final d77 b() {
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
+        Bundle bundle = this.a;
+        bundle.putParcelableArrayList("controlFilters", arrayList);
+        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
+        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
+        return new d77(bundle);
+    }
+
+    public c77(d77 d77Var) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        this.a = new Bundle(d77Var.a);
+        this.b = d77Var.c();
+        this.c = d77Var.b();
+        this.d = d77Var.a();
     }
 }

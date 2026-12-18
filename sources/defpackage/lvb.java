@@ -1,198 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public class lvb extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public boolean d;
-    public boolean e;
+import android.os.AsyncTask;
+import java.util.Locale;
+import org.telegram.ui.p;
+public final class lvb extends AsyncTask {
+    public final String a;
+    public final ef1 b;
+    public final hn4 c;
+    public final it8 d;
 
-    public lvb(Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        izb.X(textView, gyb.A6, null);
-        ft8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (ki6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        if (ki6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, l3f.d(-2, -2.0f, i2 | 48, 21.0f, 10.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        izb.X(textView2, gyb.t6, null);
-        textView2.setTextSize(1, 13.0f);
-        if (ki6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView2.setGravity(i3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        if (ki6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        addView(textView2, l3f.d(-2, -2.0f, i4 | 48, 21.0f, 35.0f, 21.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        izb.s(imageView, gyb.g6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setVisibility(8);
-        addView(imageView, l3f.d(52, 52.0f, (ki6.a0 ? 5 : 3) | 48, 8.0f, 6.0f, 8.0f, 0.0f));
-    }
-
-    public final void a(String str, String str2, boolean z) {
-        this.a.setText(str);
-        this.b.setText(str2);
-        this.d = z;
-        this.c.setVisibility(8);
-        setWillNotDraw(!z);
-    }
-
-    public final void b(int i, String str, String str2, boolean z) {
-        int M;
-        int i2;
-        int M2;
-        int i3;
-        int i4;
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        ImageView imageView = this.c;
-        imageView.setImageResource(i);
-        imageView.setVisibility(0);
-        if (ki6.a0) {
-            M = 0;
-        } else {
-            M = bm.M(50.0f);
-        }
-        if (ki6.a0) {
-            i2 = bm.M(50.0f);
-        } else {
-            i2 = 0;
-        }
-        textView.setPadding(M, 0, i2, 0);
-        if (ki6.a0) {
-            M2 = 0;
-        } else {
-            M2 = bm.M(50.0f);
-        }
-        if (ki6.a0) {
-            i3 = bm.M(50.0f);
-        } else {
-            i3 = 0;
-        }
-        if (this.e) {
-            i4 = bm.M(12.0f);
-        } else {
-            i4 = 0;
-        }
-        textView2.setPadding(M2, 0, i3, i4);
-        this.d = z;
-        setWillNotDraw(!z);
-    }
-
-    public TextView getTextView() {
-        return this.a;
-    }
-
-    public TextView getValueTextView() {
-        return this.b;
+    public lvb(it8 it8Var, String str, ef1 ef1Var, hn4 hn4Var) {
+        this.d = it8Var;
+        this.a = str;
+        this.b = ef1Var;
+        this.c = hn4Var;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
+    public final Object doInBackground(Object[] objArr) {
+        Void[] voidArr = (Void[]) objArr;
+        it8 it8Var = this.d;
+        try {
+            e29 c = ovb.c(mlf.a(this.b), new cv3(this.a, (byte) 2));
+            Object obj = it8Var.b;
+            return new mvb(c, null);
+        } catch (pvb e) {
+            Object obj2 = it8Var.b;
+            return new mvb(null, e);
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float M;
-        int i;
-        if (this.d && gyb.h0 != null) {
-            boolean z = ki6.a0;
-            float f2 = 20.0f;
-            ImageView imageView = this.c;
-            if (z) {
-                M = 0.0f;
-            } else {
-                if (imageView.getVisibility() == 0) {
-                    f = 71.0f;
-                } else {
-                    f = 20.0f;
-                }
-                M = bm.M(f);
+    public final void onPostExecute(Object obj) {
+        mvb mvbVar = (mvb) obj;
+        Object obj2 = this.d.b;
+        e29 e29Var = mvbVar.a;
+        hn4 hn4Var = this.c;
+        if (e29Var != null) {
+            p pVar = (p) hn4Var.b;
+            if (pVar.U0) {
+                return;
             }
-            float f3 = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ki6.a0) {
-                if (imageView.getVisibility() == 0) {
-                    f2 = 71.0f;
-                }
-                i = bm.M(f2);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, gyb.h0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (!this.e) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + (this.d ? 1 : 0), 1073741824));
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
-        }
-    }
-
-    public void setMultilineDetail(boolean z) {
-        this.e = z;
-        TextView textView = this.b;
-        if (z) {
-            textView.setLines(0);
-            textView.setMaxLines(0);
-            textView.setSingleLine(false);
-            textView.setPadding(0, 0, 0, bm.M(12.0f));
+            pVar.A0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) e29Var.c, (String) e29Var.b);
+            cm.f3(new p88(hn4Var, (byte) 13));
             return;
         }
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setPadding(0, 0, 0, 0);
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+        pvb pvbVar = mvbVar.b;
+        if (pvbVar != null) {
+            hn4Var.Q0(pvbVar);
+        } else {
+            hn4Var.Q0(new RuntimeException("Somehow got neither a token response or an error response"));
+        }
     }
 }

@@ -1,12 +1,12 @@
 package defpackage;
 public interface zv3 {
-    int a(int i);
+    void F(boolean z);
 
-    boolean b(int i);
+    void S(String str);
 
-    char charAt(int i);
+    int getObserverTag();
 
-    int length();
+    void i(long j, long j2);
 
-    CharSequence subSequence(int i, int i2);
+    void n(long j, long j2);
 }

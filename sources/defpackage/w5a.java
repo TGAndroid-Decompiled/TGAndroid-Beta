@@ -1,23 +1,27 @@
 package defpackage;
+public final class w5a {
+    public int e;
+    public final float[] a = new float[4];
+    public final v5a[] b = {new v5a(), new v5a()};
+    public final int[] c = new int[3];
+    public final float[] d = new float[3];
+    public final float[] f = new float[4];
+    public final float[] g = new float[4];
+    public final float[] h = new float[1];
+    public final float[] i = new float[2];
+    public final float[] j = new float[3];
+    public final float[] k = new float[3];
+    public final float[] l = new float[3];
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class w5a extends x1 {
-    public static final Parcelable.Creator<w5a> CREATOR = new w1((byte) 2);
-    public boolean c;
-
-    public w5a(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
-    }
-
-    public final String toString() {
-        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeValue(Boolean.valueOf(this.c));
+    public final void a(float f, int i) {
+        int i2;
+        if (f > 0.0f) {
+            v5a v5aVar = this.b[i];
+            if (v5aVar.g > 0.0f && v5aVar.c > v5aVar.a && v5aVar.d > v5aVar.b && (i2 = this.e) < 3) {
+                this.c[i2] = i;
+                this.d[i2] = Math.min(1.0f, f);
+                this.e++;
+            }
+        }
     }
 }

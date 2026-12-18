@@ -1,19 +1,51 @@
 package defpackage;
-public final class jx7 implements Runnable {
-    public final byte a;
-    public final sx7 b;
-    public final long c;
-    public final int d;
 
-    public jx7(sx7 sx7Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = sx7Var;
-        this.c = j;
-        this.d = i;
+import java.io.Serializable;
+public final class jx7 extends f98 implements Serializable {
+    public static final jx7 b = new jx7((byte) 0);
+    public static final jx7 c = new jx7((byte) 1);
+    public final byte a;
+
+    public jx7(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jx7.run():void");
+    public final f98 a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
+        }
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
     }
 }

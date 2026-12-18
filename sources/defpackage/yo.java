@@ -1,3 +1,4 @@
 package defpackage;
-public final class yo {
+public interface yo {
+    public static final xo g = new Object();
 }

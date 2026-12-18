@@ -1,46 +1,45 @@
 package defpackage;
-public final class cb5 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final eb5 c;
-    public final jr7 d;
 
-    public cb5(boolean[] zArr, eb5 eb5Var, jr7 jr7Var, byte b) {
+import android.location.Location;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+public final class cb5 implements OnCompleteListener {
+    public final byte a;
+    public final lx2 b;
+
+    public cb5(lx2 lx2Var, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = eb5Var;
-        this.d = jr7Var;
+        this.b = lx2Var;
     }
 
     @Override
-    public final void run() {
+    public final void onComplete(Task task) {
         byte b = this.a;
-        jr7 jr7Var = this.d;
-        eb5 eb5Var = this.c;
-        boolean[] zArr = this.b;
+        lx2 lx2Var = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    if (eb5Var.m) {
-                        bm.g3(this, 1000L);
-                        return;
-                    } else {
-                        jr7Var.dismiss();
-                        return;
-                    }
+                if (task.getException() == null) {
+                    lx2Var.accept((Location) task.getResult());
+                    return;
                 }
                 return;
             default:
-                if (!zArr[0]) {
-                    if (eb5Var.m) {
-                        bm.g3(this, 1000L);
-                        return;
-                    } else {
-                        jr7Var.dismiss();
+                try {
+                    task.getResult(cp.class);
+                    lx2Var.accept(0);
+                    return;
+                } catch (cp e) {
+                    int statusCode = e.getStatusCode();
+                    if (statusCode != 6) {
+                        if (statusCode == 8502) {
+                            lx2Var.accept(2);
+                            return;
+                        }
                         return;
                     }
+                    lx2Var.accept(1);
+                    return;
                 }
-                return;
         }
     }
 }

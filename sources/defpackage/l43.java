@@ -1,9 +1,19 @@
 package defpackage;
-public final class l43 extends o33 {
-    public static final int b = 0;
-    public static final int c = 0;
+public final class l43 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public l43(defpackage.i1 r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l43.<init>(i1, java.lang.String):void");
+    public l43(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l43.run():void");
     }
 }

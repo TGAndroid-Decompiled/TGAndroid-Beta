@@ -1,25 +1,48 @@
 package defpackage;
+public final class apb implements Runnable {
+    public final byte a;
+    public final ppb b;
+    public final re3 c;
 
-import android.content.Context;
-public final class apb extends yl5 {
-    public final jo r;
+    public apb(ppb ppbVar, re3 re3Var, byte b) {
+        this.a = b;
+        this.b = ppbVar;
+        this.c = re3Var;
+    }
 
-    public apb(Context context, cyb cybVar) {
-        super(context, cybVar);
-        int i;
-        jo joVar = new jo(context, true, true, true);
-        this.r = joVar;
-        joVar.b(0.45f, 240L, f73.h);
-        if (ki6.a0) {
-            i = 3;
-        } else {
-            i = 5;
+    @Override
+    public final void run() {
+        Runnable runnable;
+        byte b = this.a;
+        re3 re3Var = this.c;
+        ppb ppbVar = this.b;
+        switch (b) {
+            case 0:
+                if (!ppbVar.h) {
+                    ppbVar.f = re3Var;
+                    ppbVar.a();
+                    Runnable runnable2 = ppbVar.e;
+                    if (runnable2 != null) {
+                        runnable2.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (re3Var != null) {
+                    ppb.L = ppbVar.b;
+                    ppb.M = re3Var;
+                }
+                if (!ppbVar.h) {
+                    ppbVar.f = re3Var;
+                    if (re3Var != null && (runnable = ppbVar.e) != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        joVar.setGravity(i);
-        joVar.setTextSize(bm.M(15.0f));
-        joVar.setTypeface(bm.o());
-        izb.U(joVar, gyb.F6, cybVar);
-        addView(joVar, l3f.d(-2, 24.0f, (ki6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
-        izb.h(gyb.b5, cybVar, this);
     }
 }

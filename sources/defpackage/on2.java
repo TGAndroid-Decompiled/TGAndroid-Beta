@@ -1,121 +1,156 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Point;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class on2 extends lg9 {
-    public final byte c;
-    public final Context d;
-    public final Object e;
-    public final KeyEvent.Callback f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
+public abstract class on2 extends LinearLayout {
+    public final Paint a;
+    public final Paint b;
+    public float c;
+    public boolean d;
+    public boolean e;
+    public co2[] f;
 
-    public on2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
-        this.c = b;
-        this.f = callback;
-        this.d = context;
-        this.e = obj;
+    public on2(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        paint.setStyle(Paint.Style.STROKE);
+        setOrientation(0);
     }
 
-    @Override
-    public final int b() {
-        switch (this.c) {
-            case 0:
-                return mn2.a().size();
-            default:
-                return ((ed7) this.f).N.size();
+    public abstract void a();
+
+    public final void b(int r13, int r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.on2.b(int, int):void");
+    }
+
+    public final void c(String str, boolean z) {
+        if (this.f != null) {
+            int i = 0;
+            if (z) {
+                int i2 = 0;
+                while (true) {
+                    co2[] co2VarArr = this.f;
+                    if (i2 >= co2VarArr.length) {
+                        break;
+                    } else if (co2VarArr[i2].isFocused()) {
+                        i = i2;
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+            }
+            for (int i3 = i; i3 < Math.min(this.f.length, str.length() + i); i3++) {
+                this.f[i3].setText(Character.toString(str.charAt(i3 - i)));
+            }
         }
     }
 
     @Override
-    public final void t(hh9 hh9Var, int i) {
-        byte b = this.c;
-        boolean z = true;
-        KeyEvent.Callback callback = this.f;
-        int i2 = 0;
-        switch (b) {
-            case 0:
-                pn2 pn2Var = (pn2) hh9Var.a;
-                mn2 mn2Var = (mn2) mn2.a().get(i);
-                if (i != pn2Var.s) {
-                    z = false;
+    public final void dispatchDraw(Canvas canvas) {
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof co2) {
+                co2 co2Var = (co2) childAt;
+                if (!this.e) {
+                    if (childAt.isFocused()) {
+                        co2Var.C(1.0f);
+                    } else if (!childAt.isFocused()) {
+                        co2Var.C(0.0f);
+                    }
                 }
-                pn2Var.setDrawable(new nn2(mn2Var, false));
-                pn2Var.b(mn2Var.equals(((qn2) callback).b), z);
-                pn2Var.s = i;
-                return;
-            default:
-                ed7 ed7Var = (ed7) callback;
-                ArrayList arrayList = ed7Var.N;
-                db7 db7Var = (db7) arrayList.get((b() - 1) - i);
-                yd2 yd2Var = (yd2) hh9Var.a;
-                ya7 j = ed7Var.j(db7Var);
-                if (j == null) {
-                    z = false;
+                float successProgress = co2Var.getSuccessProgress();
+                int f = lq2.f(successProgress, lq2.f(co2Var.getErrorProgress(), lq2.f(co2Var.getFocusedProgress(), j6c.v0(null, j6c.e6, false), j6c.v0(null, j6c.f6, false)), j6c.v0(null, j6c.k7, false)), j6c.v0(null, j6c.c7, false));
+                Paint paint = this.a;
+                paint.setColor(f);
+                RectF rectF = cm.P;
+                rectF.set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
+                float f2 = this.c;
+                rectF.inset(f2, f2);
+                if (successProgress != 0.0f) {
+                    float f3 = -Math.max(0.0f, (co2Var.getSuccessScaleProgress() - 1.0f) * this.c);
+                    rectF.inset(f3, f3);
                 }
-                yd2Var.setInvalidatesParent(z);
-                yd2Var.B3(db7Var, j, false, false, false, false);
-                if (!ed7Var.P.i() && arrayList.size() >= 10) {
-                    i2 = arrayList.size() % 10;
-                }
-                if (i == i2 && !db7Var.r5()) {
-                    ed7Var.Q = yd2Var;
-                    Point point = bm.q;
-                    yd2Var.D3(point.x, point.y);
-                    ed7Var.R = db7Var.f1();
-                    return;
-                }
-                return;
+                canvas.drawRoundRect(rectF, cm.M(4.0f), cm.M(4.0f), paint);
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view instanceof co2) {
+            co2 co2Var = (co2) view;
+            canvas.save();
+            float f = co2Var.Z1;
+            RectF rectF = cm.P;
+            rectF.set(view.getX(), view.getY(), view.getX() + view.getMeasuredWidth(), view.getY() + view.getMeasuredHeight());
+            float f2 = this.c;
+            rectF.inset(f2, f2);
+            canvas.clipRect(rectF);
+            if (co2Var.b2) {
+                float f3 = (f * 0.5f) + 0.5f;
+                view.setAlpha(f);
+                canvas.scale(f3, f3, (co2Var.getMeasuredWidth() / 2.0f) + co2Var.getX(), (co2Var.getMeasuredHeight() / 2.0f) + co2Var.getY());
+            } else {
+                view.setAlpha(1.0f);
+                canvas.translate(0.0f, (1.0f - f) * view.getMeasuredHeight());
+            }
+            super.drawChild(canvas, view, j);
+            canvas.restore();
+            float f4 = co2Var.a2;
+            if (f4 < 1.0f) {
+                canvas.save();
+                float f5 = 1.0f - f4;
+                float f6 = (f5 * 0.5f) + 0.5f;
+                canvas.scale(f6, f6, (co2Var.getMeasuredWidth() / 2.0f) + co2Var.getX(), (co2Var.getMeasuredHeight() / 2.0f) + co2Var.getY());
+                Paint paint = this.b;
+                paint.setAlpha((int) (f5 * 255.0f));
+                canvas.drawBitmap(co2Var.c2, co2Var.getX(), co2Var.getY(), paint);
+                canvas.restore();
+                return true;
+            }
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public String getCode() {
+        if (this.f == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (true) {
+            co2[] co2VarArr = this.f;
+            if (i < co2VarArr.length) {
+                sb.append(om8.i(co2VarArr[i].getText().toString(), false));
+                i++;
+            } else {
+                return sb.toString();
+            }
         }
     }
 
     @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        byte b = this.c;
-        Context context = this.d;
-        switch (b) {
-            case 0:
-                z3c z3cVar = new z3c((Activity) context);
-                z3cVar.setLayoutParams(new tg9(bm.M(46.0f), bm.M(56.0f)));
-                z3cVar.setBackground(gyb.c0(553648127, 1, -1));
-                return new hh9(z3cVar);
-            default:
-                ed7 ed7Var = (ed7) this.f;
-                dd7 dd7Var = new dd7(ed7Var, context, ed7Var.c, (cyb) this.e);
-                dd7Var.setDelegate(new cm5((byte) 22));
-                return new hh9(dd7Var);
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float M = cm.M(1.5f);
+        this.c = M;
+        this.a.setStrokeWidth(M);
     }
 
-    @Override
-    public final void y(hh9 hh9Var) {
-        switch (this.c) {
-            case 0:
-                pn2 pn2Var = (pn2) hh9Var.a;
-                ((po4) this.e).a(pn2Var);
-                int i = pn2Var.s;
-                if (i >= 0 && i < mn2.a().size()) {
-                    mn2 mn2Var = (mn2) mn2.a().get(pn2Var.s);
-                    pn2Var.setDrawable(new nn2(mn2Var, false));
-                    pn2Var.b(mn2Var.equals(((qn2) this.f).b), false);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+    public void setCode(String str) {
+        this.f[0].setText(str);
     }
 
-    @Override
-    public final void z(hh9 hh9Var) {
-        switch (this.c) {
-            case 0:
-                ((po4) this.e).d.remove((pn2) hh9Var.a);
-                return;
-            default:
-                return;
-        }
+    public void setText(String str) {
+        c(str, false);
     }
 }

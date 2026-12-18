@@ -1,50 +1,30 @@
 package defpackage;
-public final class oyd implements k6e {
-    public static final oyd b = new oyd((byte) 0);
-    public final byte a;
 
-    public oyd(byte b2) {
-        this.a = b2;
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class oyd extends ywd {
+    public final syd r;
+
+    public oyd(syd sydVar) {
+        super((byte) 2);
+        this.r = sydVar;
     }
 
     @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return ryd.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
+    public final Object get(int i) {
+        syd sydVar = this.r;
+        qwf.a(i, sydVar.w);
+        Object[] objArr = sydVar.s;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
-    public final aae zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!ryd.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (aae) ryd.d(cls.asSubclass(ryd.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    public final int size() {
+        return this.r.w;
     }
 }

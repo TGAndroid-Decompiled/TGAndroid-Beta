@@ -1,17 +1,31 @@
 package defpackage;
-public final class n0e implements iz7 {
-    public static final n0e a = new Object();
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class n0e extends c4 {
+    public static final Parcelable.Creator<n0e> CREATOR = new pzd((byte) 7);
+    public final String a;
+
+    public n0e(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof n0e)) {
+            return false;
+        }
+        return ghf.a(this.a, ((n0e) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 1, this.a);
+        hkf.s(parcel, r);
     }
 }

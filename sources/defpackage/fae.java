@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class fae {
-    public static final Object a(Object obj) {
-        if (obj instanceof js2) {
-            return e9f.a(((js2) obj).a);
+public final class fae implements j58 {
+    public static final fae a = new Object();
+
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

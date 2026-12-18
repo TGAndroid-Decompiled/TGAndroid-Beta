@@ -1,70 +1,38 @@
 package defpackage;
+public final class k15 implements Runnable {
+    public final byte a;
+    public final l15 b;
 
-import android.graphics.Color;
-public final class k15 implements jm0 {
-    public float a;
-    public final Object b;
-
-    public k15(xm0 xm0Var) {
-        this.a = 1.0f;
-        this.b = xm0Var;
+    public k15(l15 l15Var, byte b) {
+        this.a = b;
+        this.b = l15Var;
     }
 
     @Override
-    public final int A0() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.d);
-    }
-
-    @Override
-    public final float J0() {
-        return ((xm0) this.b).r;
-    }
-
-    @Override
-    public final float K0() {
-        return ((xm0) this.b).n;
-    }
-
-    @Override
-    public final int K1() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.e);
-    }
-
-    @Override
-    public final int M() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.c);
-    }
-
-    @Override
-    public final float c1() {
-        return 0.0f;
-    }
-
-    @Override
-    public final int g1() {
-        return 0;
-    }
-
-    @Override
-    public final int h1() {
-        xm0 xm0Var = (xm0) this.b;
-        int a = xm0Var.a(xm0Var.b);
-        if (this.a >= 1.0f) {
-            return a;
+    public final void run() {
+        byte b = this.a;
+        l15 l15Var = this.b;
+        switch (b) {
+            case 0:
+                if (l15Var.d.N == l15Var) {
+                    l15Var.d.d0 = false;
+                    l15Var.d.e0 = null;
+                    l15Var.d.h();
+                    return;
+                }
+                return;
+            default:
+                if (l15Var.d.N == l15Var && !l15Var.b) {
+                    l15Var.d.d0 = true;
+                    Runnable runnable = l15Var.d.e0;
+                    l15Var.d.e0 = null;
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return hp2.o(a, Math.round(Math.max(0.0f, this.a) * Color.alpha(a)));
-    }
-
-    @Override
-    public final int j0() {
-        return 0;
-    }
-
-    public k15(mq5 mq5Var, float f) {
-        this.b = mq5Var;
-        this.a = f;
     }
 }

@@ -1,23 +1,39 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
-public final class j6d extends BitmapDrawable {
-    public final List a;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class j6d implements RequestDelegate {
+    public final byte a;
+    public final VoIPService b;
+    public final long c;
+    public final HashSet d;
+    public final AtomicInteger e;
+    public final int f;
+    public final String g;
 
-    public j6d(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
+    public j6d(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = j;
+        this.d = hashSet;
+        this.e = atomicInteger;
+        this.f = i;
+        this.g = str;
     }
 
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                return;
+            default:
+                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                return;
         }
-        if (list != null && !list.isEmpty()) {
-            return new j6d(bitmap, list);
-        }
-        return new BitmapDrawable(bitmap);
     }
 }

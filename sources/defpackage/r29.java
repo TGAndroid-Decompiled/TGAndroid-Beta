@@ -1,36 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class r29 implements cnc {
-    public final byte a;
-    public final m39 b;
+import java.util.Arrays;
+public final class r29 extends bx5 {
+    public final String b;
+    public final byte[] c;
 
-    public r29(m39 m39Var, byte b) {
-        this.a = b;
-        this.b = m39Var;
+    public r29(String str, byte[] bArr) {
+        super("PRIV");
+        this.b = str;
+        this.c = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && r29.class == obj.getClass()) {
+                r29 r29Var = (r29) obj;
+                if (this.b.equals(r29Var.b) && Arrays.equals(this.c, r29Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.c) + xv2.k(527, 31, this.b);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        m39 m39Var = this.b;
-        switch (b) {
-            case 0:
-                m39Var.f(true);
-                gtc gtcVar = m39Var.n;
-                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
-                gtcVar.f(i, m39Var.e.f(i) + 1);
-                e eVar = m39Var.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).v3(true);
-                }
-                m39Var.r();
-                return;
-            default:
-                m39Var.e.b(new r29(m39Var, (byte) 0), (String) obj);
-                return;
-        }
+    public final String toString() {
+        return this.a + ": owner=" + this.b;
     }
 }

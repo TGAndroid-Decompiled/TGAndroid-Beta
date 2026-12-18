@@ -1,24 +1,51 @@
 package defpackage;
-public final class cva implements Runnable {
-    public final byte a;
-    public final yva b;
 
-    public cva(yva yvaVar, byte b) {
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+public final class cva implements View.OnTouchListener {
+    public final byte a;
+    public final Rect b;
+    public final tva c;
+
+    public cva(tva tvaVar, byte b) {
         this.a = b;
-        this.b = yvaVar;
+        switch (b) {
+            case 1:
+                this.c = tvaVar;
+                this.b = new Rect();
+                return;
+            default:
+                this.c = tvaVar;
+                this.b = new Rect();
+                return;
+        }
     }
 
     @Override
-    public final void run() {
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        o8 o8Var;
+        o8 o8Var2;
         byte b = this.a;
-        yva yvaVar = this.b;
+        tva tvaVar = this.c;
+        Rect rect = this.b;
         switch (b) {
             case 0:
-                yvaVar.setVisibility(8);
-                return;
+                if (motionEvent.getActionMasked() == 0 && (o8Var = tvaVar.D2) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        tvaVar.D2.d(true);
+                    }
+                }
+                return false;
             default:
-                yvaVar.setVisibility(8);
-                return;
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = tvaVar.D2) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        tvaVar.D2.d(true);
+                    }
+                }
+                return false;
         }
     }
 }

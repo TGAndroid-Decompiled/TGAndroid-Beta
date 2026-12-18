@@ -1,15 +1,12 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
 public final class v0d {
-    public final TL_stars.TL_starGiftUnique a;
-    public final TL_wallet.nftItem b;
-    public final m1d c;
+    public final double a;
+    public final int b;
+    public final int c;
 
-    public v0d(m1d m1dVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
-        this.c = m1dVar;
-        this.a = tL_starGiftUnique;
-        this.b = nftitem;
+    public v0d(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
     }
 }

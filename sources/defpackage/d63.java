@@ -1,38 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class d63 extends w63 {
-    public final byte Q;
-    public final FrameLayout R;
+import android.os.CancellationSignal;
+public final class d63 implements xz4 {
+    public final byte a;
+    public final Object b;
 
-    public d63(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.Q = b;
-        this.R = frameLayout;
+    public d63(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final int getCurrentHeight() {
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        fsc fscVar = fsc.a;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                return g63.a((g63) frameLayout);
+                Throwable th = (Throwable) obj;
+                ((CancellationSignal) obj2).cancel();
+                return fscVar;
             default:
-                return l63.a((l63) frameLayout);
-        }
-    }
-
-    @Override
-    public final int getCurrentWidth() {
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
-        switch (b) {
-            case 0:
-                return g63.b((g63) frameLayout);
-            default:
-                return l63.b((l63) frameLayout);
+                Throwable th2 = (Throwable) obj;
+                ((ad1) obj2).resumeWith(fscVar);
+                return fscVar;
         }
     }
 }

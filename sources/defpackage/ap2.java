@@ -1,131 +1,63 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
 import android.view.View;
-public final class ap2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public final Drawable f;
-    public final float[] h;
-    public final fp2 n;
+import android.widget.FrameLayout;
+public final class ap2 extends FrameLayout {
+    public final ko a;
+    public final View b;
+    public final f6c c;
 
-    public ap2(fp2 fp2Var, Context context) {
+    public ap2(Context context, f6c f6cVar) {
         super(context);
-        this.n = fp2Var;
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.h = new float[3];
-        setPadding(bm.M(14.0f), bm.M(3.0f), bm.M(14.0f), bm.M(3.0f));
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(bm.M(3.0f));
-        this.f = context.getDrawable(2131231606);
-    }
-
-    public final void a(MotionEvent motionEvent) {
-        float f;
-        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
-        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
-        this.e = y;
-        float[] fArr = this.h;
-        fArr[0] = y * 360.0f;
-        float f2 = this.d;
-        float f3 = 1.0f;
-        if (f2 > 0.22f) {
-            if (f2 >= 0.78f) {
-                f = (f2 - 0.78f) / 0.22000003f;
-            } else {
-                fArr[1] = 1.0f;
-                fArr[2] = 1.0f;
-                int HSVToColor = Color.HSVToColor(fArr);
-                fp2 fp2Var = this.n;
-                fp2Var.l1 = HSVToColor;
-                fp2Var.z0(HSVToColor, 0);
-                invalidate();
-            }
+        int i;
+        this.c = f6cVar;
+        ko koVar = new ko(context, false, false, false);
+        this.a = koVar;
+        int i2 = j6c.A6;
+        m7c.U(koVar, i2, f6cVar);
+        koVar.setTextSize(cm.M(14.0f));
+        if (on6.a0) {
+            i = 5;
         } else {
-            f = 1.0f - (f2 / 0.22f);
+            i = 3;
         }
-        fArr[1] = bm.U1(1.0f, 0.0f, f);
-        float f4 = this.d;
-        if (f4 > 0.22f) {
-            f3 = bm.U1(1.0f, 0.0f, (f4 - 0.78f) / 0.22000003f);
-        }
-        fArr[2] = f3;
-        int HSVToColor2 = Color.HSVToColor(fArr);
-        fp2 fp2Var2 = this.n;
-        fp2Var2.l1 = HSVToColor2;
-        fp2Var2.z0(HSVToColor2, 0);
-        invalidate();
+        koVar.setGravity(i);
+        koVar.setImportantForAccessibility(2);
+        koVar.setOnWidthUpdatedListener(new og2(this, (byte) 8));
+        addView(koVar, zdf.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        View view = new View(context);
+        this.b = view;
+        Drawable mutate = getContext().getResources().getDrawable(2131230874).mutate();
+        m7c.x(this, mutate, i2, f6cVar, PorterDuff.Mode.MULTIPLY);
+        view.setBackground(mutate);
+        addView(view, zdf.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = bm.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.a);
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.b);
-        float M = bm.M(13.0f);
-        Paint paint = this.c;
-        float M2 = bm.M(16.0f);
-        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
-        float f = width;
-        float a = q4f.a(this.d * f, M2, f - M2) + getPaddingLeft();
-        float f2 = height;
-        float a2 = q4f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
-        Rect rect = bm.Q;
-        Drawable drawable = this.f;
-        drawable.getPadding(rect);
-        float f3 = rect.bottom;
-        drawable.setBounds((int) ((a - M) - rect.left), (int) ((a2 - M) - rect.top), (int) (a + M + f3), (int) (a2 + M + f3));
-        drawable.draw(canvas);
-        canvas.drawCircle(a, a2, M, paint);
-        v38.H1(a, a2, M - (paint.getStrokeWidth() / 2.0f), hp2.o(this.n.l1, 255), canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
-        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked == 3) {
-                        getParent().requestDisallowInterceptTouchEvent(false);
-                    }
-                } else {
-                    a(motionEvent);
-                }
-            } else {
-                getParent().requestDisallowInterceptTouchEvent(false);
-                a(motionEvent);
-            }
+    public final void a() {
+        float c = this.a.getDrawable().c() + cm.M(1.0f);
+        boolean z = on6.a0;
+        View view = this.b;
+        if (z) {
+            view.setTranslationX(-c);
         } else {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            a(motionEvent);
+            view.setTranslationX(c);
         }
-        return true;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(46.0f), 1073741824));
+        a();
+    }
+
+    public void setColor(int i) {
+        f6c f6cVar = this.c;
+        int u0 = j6c.u0(i, f6cVar);
+        m7c.U(this.a, i, f6cVar);
+        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
     }
 }

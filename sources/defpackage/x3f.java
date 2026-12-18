@@ -1,70 +1,28 @@
 package defpackage;
-public abstract class x3f {
-    public static int a(int r7, java.lang.CharSequence r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x3f.a(int, java.lang.CharSequence):int");
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class x3f extends c4 {
+    public static final Parcelable.Creator<x3f> CREATOR = new roe((byte) 28);
+    public final int a;
+    public final long b;
+    public final ArrayList c;
+
+    public x3f(int i, long j, ArrayList arrayList) {
+        this.a = i;
+        this.b = j;
+        this.c = arrayList;
     }
 
-    public static int b(int i, CharSequence charSequence) {
-        while (i < charSequence.length()) {
-            switch (charSequence.charAt(i)) {
-                case '[':
-                    return -1;
-                case '\\':
-                    int i2 = i + 1;
-                    if (!v6f.a(i2, charSequence)) {
-                        break;
-                    } else {
-                        i = i2;
-                        break;
-                    }
-                case ']':
-                    return i;
-            }
-            i++;
-        }
-        return charSequence.length();
-    }
-
-    public static int c(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
-            return -1;
-        }
-        char charAt = charSequence.charAt(i);
-        char c = '\"';
-        if (charAt != '\"') {
-            c = '\'';
-            if (charAt != '\'') {
-                if (charAt != '(') {
-                    return -1;
-                }
-                c = ')';
-            }
-        }
-        int d = d(charSequence, i + 1, c);
-        if (d == -1 || d >= charSequence.length() || charSequence.charAt(d) != c) {
-            return -1;
-        }
-        return d + 1;
-    }
-
-    public static int d(CharSequence charSequence, int i, char c) {
-        while (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            if (charAt == '\\') {
-                int i2 = i + 1;
-                if (v6f.a(i2, charSequence)) {
-                    i = i2;
-                    i++;
-                }
-            }
-            if (charAt == c) {
-                return i;
-            }
-            if (c == ')' && charAt == '(') {
-                return -1;
-            }
-            i++;
-        }
-        return charSequence.length();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        hkf.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        hkf.p(parcel, 4, this.c);
+        hkf.s(parcel, r);
     }
 }

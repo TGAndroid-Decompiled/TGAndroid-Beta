@@ -1,20 +1,23 @@
 package defpackage;
-public interface f3a {
-    cz4 a();
+public final class f3a {
+    public final byte a;
+    public final pf9 b;
 
-    void b(Object obj, Object obj2);
+    public f3a(pf9 pf9Var, byte b) {
+        this.a = b;
+        this.b = pf9Var;
+    }
 
-    void c(Object obj);
-
-    boolean d(Object obj);
-
-    boolean e(cz4 cz4Var, cz4 cz4Var2);
-
-    int f(cz4 cz4Var);
-
-    int g(cz4 cz4Var);
-
-    void h(Object obj, lg0 lg0Var, ua4 ua4Var);
-
-    void i(Object obj, aj9 aj9Var);
+    public final void a(Exception exc) {
+        byte b = this.a;
+        pf9 pf9Var = this.b;
+        switch (b) {
+            case 0:
+                ((r5a) pf9Var.b).i.post(new g5a(pf9Var, exc, (byte) 0));
+                return;
+            default:
+                ((r5a) pf9Var.b).i.post(new g5a(pf9Var, exc, (byte) 1));
+                return;
+        }
+    }
 }

@@ -1,91 +1,79 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class uz7 {
-    public final vz7 a = new vz7();
-    public final v68 b = new v68(0, new byte[65025]);
-    public int c = -1;
-    public int d;
-    public boolean e;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
+public final class uz7 extends yqc {
+    public static final int b = 0;
 
-    public final int a(int i) {
-        int i2;
-        int i3 = 0;
-        this.d = 0;
-        do {
-            int i4 = this.d;
-            int i5 = i + i4;
-            vz7 vz7Var = this.a;
-            if (i5 >= vz7Var.c) {
-                break;
-            }
-            int[] iArr = vz7Var.f;
-            this.d = i4 + 1;
-            i2 = iArr[i5];
-            i3 += i2;
-        } while (i2 == 255);
-        return i3;
+    static {
+        yqc.h(new yqc());
     }
 
-    public final boolean b(yd3 yd3Var) {
-        boolean z;
-        boolean z2;
+    @Override
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        String M0;
+        String str;
         int i;
-        if (yd3Var != null) {
-            z = true;
+        ov6 ov6Var = (ov6) view;
+        long j = zqcVar.y;
+        ov6Var.setDelegate(new o22((rvc) zqcVar.H, j, (byte) 11));
+        TLRPC.Chat M02 = ep7.s1(ztc.w0).M0(Long.valueOf(j));
+        if (M02 != null && (i = M02.participants_count) > 0) {
+            M0 = on6.H(',', "Subscribers", i);
         } else {
-            z = false;
+            M0 = on6.M0(2131752282, null);
         }
-        o7f.p(z);
-        boolean z3 = this.e;
-        v68 v68Var = this.b;
-        if (z3) {
-            this.e = false;
-            v68Var.K(0);
+        if (M02 != null) {
+            str = M02.title;
+        } else {
+            str = "";
         }
-        while (!this.e) {
-            int i2 = this.c;
-            vz7 vz7Var = this.a;
-            if (i2 < 0) {
-                if (vz7Var.b(yd3Var, -1L) && vz7Var.a(yd3Var, true)) {
-                    int i3 = vz7Var.d;
-                    if ((vz7Var.a & 1) == 1 && v68Var.c == 0) {
-                        i3 += a(0);
-                        i = this.d;
-                    } else {
-                        i = 0;
-                    }
-                    try {
-                        yd3Var.l(i3, false);
-                        this.c = i;
-                        i2 = i;
-                    } catch (EOFException unused) {
-                        return false;
-                    }
+        ov6Var.c(M02, str, M0, z);
+    }
+
+    @Override
+    public final boolean c(zqc zqcVar, zqc zqcVar2) {
+        if (zqcVar.y == zqcVar2.y) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        int i2;
+        ov6 ov6Var = new ov6(context, 6, 2, true, f6cVar);
+        for (int i3 = 0; i3 < ov6Var.getChildCount(); i3++) {
+            View childAt = ov6Var.getChildAt(i3);
+            if ((childAt instanceof ImageView) && on6.M0(2131754735, null).contentEquals(String.valueOf(childAt.getContentDescription()))) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                layoutParams.width = cm.M(50.0f);
+                childAt.setLayoutParams(layoutParams);
+                if (on6.a0) {
+                    i2 = cm.M(2.7f);
+                } else {
+                    i2 = -cm.M(2.7f);
                 }
-                return false;
+                childAt.setTranslationX(i2);
+                childAt.setBackground(j6c.c0(j6c.u0(j6c.c6, f6cVar), 1, -1));
             }
-            int a = a(i2);
-            int i4 = this.c + this.d;
-            if (a > 0) {
-                v68Var.c(v68Var.c + a);
-                try {
-                    yd3Var.d(v68Var.a, v68Var.c, a, false);
-                    v68Var.M(v68Var.c + a);
-                    if (vz7Var.f[i4 - 1] != 255) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    this.e = z2;
-                } catch (EOFException unused2) {
-                }
-            }
-            if (i4 == vz7Var.c) {
-                i4 = -1;
-            }
-            this.c = i4;
         }
+        return ov6Var;
+    }
+
+    @Override
+    public final boolean e(zqc zqcVar, zqc zqcVar2) {
+        if (zqcVar.y == zqcVar2.y) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
         return true;
     }
 }

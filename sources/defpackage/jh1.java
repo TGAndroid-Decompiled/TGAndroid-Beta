@@ -1,148 +1,67 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.profileinstaller.ProfileInstallerInitializer;
-import java.util.Random;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
-public final class jh1 implements Runnable {
+import j$.util.function.Function$CC;
+import java.util.List;
+import java.util.function.Function;
+import org.telegram.tgnet.TLRPC;
+public final class jh1 implements Function {
     public final byte a;
-    public final Context b;
+    public final Object b;
 
-    public jh1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
-        this.a = (byte) 6;
-        this.b = context;
+    public jh1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public final Function andThen(Function function) {
+        byte b = this.a;
+        return Function$CC.$default$andThen(this, function);
     }
 
     @Override
-    public final void run() {
-        Handler handler;
+    public final Object apply(Object obj) {
         byte b = this.a;
-        Context context = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                v11.u(context, ki6.M0(2131752475, null));
-                return;
-            case 1:
-                gyb.G(context, false);
-                return;
-            case 2:
-                new jk5(context).show();
-                return;
-            case 3:
-                fh5.k(context);
-                return;
-            case 4:
-                v11.u(context, ki6.M0(2131744526, null));
-                return;
-            case 5:
-                Activity X = bm.X(context);
-                if (X == null) {
-                    X = LaunchActivity.I1;
+                ci1 ci1Var = (ci1) obj2;
+                Long l = (Long) obj;
+                if (l.longValue() < 0) {
+                    TLRPC.Chat M0 = ci1Var.getMessagesController().M0(Long.valueOf(-l.longValue()));
+                    if (M0 == null) {
+                        return null;
+                    }
+                    return M0.title;
                 }
-                if (X != null && !X.isFinishing()) {
-                    X.moveTaskToBack(true);
-                    return;
-                }
-                return;
-            case 6:
-                if (Build.VERSION.SDK_INT >= 28) {
-                    handler = w39.a(Looper.getMainLooper());
-                } else {
-                    handler = new Handler(Looper.getMainLooper());
-                }
-                handler.postDelayed(new jh1(context, (byte) 7), new Random().nextInt(1000) + 5000);
-                return;
-            case 7:
-                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new jh1(context, (byte) 8));
-                return;
-            case 8:
-                gsd.b(context, new tc((byte) 1), gsd.a, false);
-                return;
-            case 9:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 10:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 11:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 12:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 13:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 14:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                return;
-            case 15:
-                new jk5(context).show();
-                return;
-            case 16:
-                v11.u(context, ki6.M0(2131744526, null));
-                return;
-            case 17:
-                v11.u(context, ki6.M0(2131744526, null));
-                return;
-            case 18:
-                v11.u(context, ki6.M0(2131747376, null));
-                return;
-            case 19:
-                v11.u(context, ki6.M0(2131744579, null));
-                return;
-            case 20:
-                v11.u(context, ki6.M0(2131744526, null));
-                return;
-            case 21:
-                v11.u(context, ki6.M0(2131744604, null));
-                return;
-            case 22:
-                Activity X2 = bm.X(context);
-                if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, eb6.g1(10)));
-                    return;
-                }
-                return;
-            case 23:
-                Activity X3 = bm.X(context);
-                if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, eb6.g1(9)));
-                    return;
-                }
-                return;
-            case 24:
-                new jk5(context).show();
-                return;
-            case 25:
-                v11.w(context, ki6.M0(2131743752, null), false);
-                return;
-            case 26:
-                v11.w(context, ki6.M0(2131743752, null), false);
-                return;
-            case 27:
-                new o1d(context.getApplicationContext(), 2131232846, 46, new vc((byte) 10));
-                return;
-            case 28:
-                v11.u(context, ki6.M0(2131742400, null));
-                return;
+                return muc.l(ci1Var.getMessagesController().X1(l));
             default:
-                z.d(context);
-                return;
+                na0 na0Var = (na0) obj2;
+                c33 c33Var = (c33) obj;
+                ma0 a = na0Var.a();
+                pa0 pa0Var = na0Var.c;
+                oa0 a2 = pa0Var.a();
+                qa0 qa0Var = pa0Var.a;
+                List list = qa0Var.a;
+                sa0 sa0Var = qa0Var.b;
+                x23 x23Var = qa0Var.c;
+                ta0 ta0Var = qa0Var.e;
+                List list2 = qa0Var.f;
+                if (list2 == null) {
+                    StringBuilder sb = new StringBuilder();
+                    if (list2 == null) {
+                        sb.append(" binaries");
+                    }
+                    wzb.b(xv2.o("Missing required properties:", sb));
+                    return null;
+                }
+                a2.a = new qa0(list, sa0Var, x23Var, c33Var, ta0Var, list2);
+                a.d = a2.a();
+                return a.a();
         }
     }
 
-    public jh1(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    public final Function compose(Function function) {
+        byte b = this.a;
+        return Function$CC.$default$compose(this, function);
     }
 }

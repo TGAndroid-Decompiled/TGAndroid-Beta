@@ -1,6 +1,5 @@
 package defpackage;
-public interface rv5 {
-    void a(int i);
 
-    void b(float f);
+import android.os.IInterface;
+public interface rv5 extends IInterface {
 }

@@ -1,28 +1,18 @@
 package defpackage;
 
-import android.view.Menu;
-public final class hwb implements u56, t56 {
-    public final vw3 a;
-    public final Menu b;
+import android.graphics.Bitmap;
+public final class hwb {
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    public hwb(vw3 vw3Var, Menu menu) {
-        this.a = vw3Var;
-        this.b = menu;
-    }
-
-    @Override
-    public final void a(String str) {
-        vw3 vw3Var = this.a;
-        vw3Var.b = str;
-        vw3Var.b(this.b);
-    }
-
-    @Override
-    public final void k(Exception exc) {
-        cg4.d("mlkit: failed to detect language in selection");
-        cg4.g(exc, true);
-        vw3 vw3Var = this.a;
-        vw3Var.b = null;
-        vw3Var.b(this.b);
+    public hwb(Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 }

@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class z0f {
-    public static final q0f a = new Object();
-    public static final q0f b;
+public final class z0f implements j58 {
+    public static final z0f a = new Object();
 
     static {
-        q0f q0fVar = null;
-        try {
-            q0fVar = (q0f) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        b = q0fVar;
+        throw new ClassCastException();
     }
 }

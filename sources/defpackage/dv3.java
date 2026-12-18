@@ -1,52 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-public final class dv3 extends qg0 {
-    public final yva s;
-    public TLObject w;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class dv3 extends ReplacementSpan {
+    public int b;
+    public final Paint a = new Paint(1);
+    public float c = 3.0f;
+    public float d = 3.0f;
 
-    public dv3(Context context, cyb cybVar) {
-        super(context, cybVar);
-        int i;
-        float f;
-        float f2;
-        this.c.setVisibility(8);
-        yva yvaVar = this.e;
-        int i2 = gyb.v6;
-        izb.W(yvaVar, i2, cybVar);
-        yva yvaVar2 = new yva(context);
-        this.s = yvaVar2;
-        yvaVar2.setTextSize(16);
-        izb.W(yvaVar2, i2, cybVar);
-        if (ki6.a0) {
-            i = 3;
-        } else {
-            i = 5;
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        if (color != 0) {
+            paint2.setColor(paint.getColor());
         }
-        yvaVar2.setGravity(i);
-        addView(yvaVar2);
-        boolean z = ki6.a0;
-        int i3 = (z ? 3 : 5) | 16;
-        if (z) {
-            f = 20.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (z) {
-            f2 = 0.0f;
-        } else {
-            f2 = 20.0f;
-        }
-        yvaVar2.setLayoutParams(l3f.d(-1, -2.0f, i3, f, 0.0f, f2, 0.0f));
+        canvas.drawCircle(f + (cm.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, cm.O(this.d) / 2.0f, paint2);
     }
 
     @Override
-    public final boolean b() {
-        return true;
-    }
-
-    public Object getGifCode() {
-        return this.w;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return cm.M(this.c);
     }
 }

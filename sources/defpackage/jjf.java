@@ -1,36 +1,45 @@
 package defpackage;
-public final class jjf extends puf {
-    private static final jjf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
 
-    static {
-        ?? pufVar = new puf();
-        zzb = pufVar;
-        puf.e(jjf.class, pufVar);
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class jjf {
+    public static bjf a(Object obj, Object obj2) {
+        bjf bjfVar = (bjf) obj;
+        bjf bjfVar2 = (bjf) obj2;
+        if (!bjfVar2.isEmpty()) {
+            if (!bjfVar.a) {
+                if (bjfVar.isEmpty()) {
+                    bjfVar = new bjf();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(bjfVar);
+                    linkedHashMap.a = true;
+                    bjfVar = linkedHashMap;
+                }
+            }
+            bjfVar.c();
+            if (!bjfVar2.isEmpty()) {
+                bjfVar.putAll(bjfVar2);
+            }
+        }
+        return bjfVar;
     }
 
-    @Override
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ouf(zzb);
+    public static void b(Object obj, Object obj2) {
+        bjf bjfVar = (bjf) obj;
+        if (obj2 == null) {
+            if (!bjfVar.isEmpty()) {
+                Iterator it = bjfVar.entrySet().iterator();
+                if (!it.hasNext()) {
+                    return;
                 }
-                return new puf();
+                Map.Entry entry = (Map.Entry) it.next();
+                entry.getKey();
+                entry.getValue();
+                throw new NoSuchMethodError();
             }
-            return new mwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", bm2.s, "zzh"});
+            return;
         }
-        return (byte) 1;
+        nhc.g();
     }
 }

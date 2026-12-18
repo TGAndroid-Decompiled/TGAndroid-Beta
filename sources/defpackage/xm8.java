@@ -1,10 +1,27 @@
 package defpackage;
 
-import android.view.TextureView;
-public interface xm8 {
-    void h(db7 db7Var);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class xm8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final an8 b;
 
-    TextureView m0();
+    public xm8(an8 an8Var, byte b) {
+        this.a = b;
+        this.b = an8Var;
+    }
 
-    void w0(db7 db7Var);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        an8 an8Var = this.b;
+        switch (b) {
+            case 0:
+                an8Var.v1 = null;
+                return;
+            default:
+                an8Var.w1 = null;
+                return;
+        }
+    }
 }

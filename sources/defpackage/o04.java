@@ -1,66 +1,59 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Selection;
-import android.text.Spannable;
-import android.widget.TextView;
-import java.lang.ref.WeakReference;
-public final class o04 extends f04 {
-    public final WeakReference a;
-    public final WeakReference b;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.view.inputmethod.EditorInfo;
+public abstract class o04 {
+    public static final String[] a = new String[0];
 
-    public o04(TextView textView, p04 p04Var) {
-        this.a = new WeakReference(textView);
-        this.b = new WeakReference(p04Var);
-    }
-
-    @Override
-    public final void a() {
-        InputFilter[] filters;
-        int length;
-        TextView textView = (TextView) this.a.get();
-        InputFilter inputFilter = (InputFilter) this.b.get();
-        if (inputFilter != null && textView != null && (filters = textView.getFilters()) != null) {
-            for (InputFilter inputFilter2 : filters) {
-                if (inputFilter2 == inputFilter) {
-                    if (textView.isAttachedToWindow()) {
-                        CharSequence text = textView.getText();
-                        i04 a = i04.a();
-                        if (text == null) {
-                            length = 0;
-                        } else {
-                            a.getClass();
-                            length = text.length();
-                        }
-                        CharSequence e = a.e(0, length, text);
-                        if (text != e) {
-                            int selectionStart = Selection.getSelectionStart(e);
-                            int selectionEnd = Selection.getSelectionEnd(e);
-                            textView.setText(e);
-                            if (e instanceof Spannable) {
-                                Spannable spannable = (Spannable) e;
-                                if (selectionStart >= 0) {
-                                    if (selectionEnd >= 0) {
-                                        Selection.setSelection(spannable, selectionStart, selectionEnd);
-                                        return;
-                                    } else {
-                                        Selection.setSelection(spannable, selectionStart);
-                                        return;
-                                    }
-                                } else if (selectionEnd >= 0) {
-                                    Selection.setSelection(spannable, selectionEnd);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
+    public static String[] a(EditorInfo editorInfo) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            String[] strArr = editorInfo.contentMimeTypes;
+            if (strArr != null) {
+                return strArr;
+            }
+        } else {
+            Bundle bundle = editorInfo.extras;
+            if (bundle != null) {
+                String[] stringArray = bundle.getStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
+                if (stringArray == null) {
+                    stringArray = editorInfo.extras.getStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
+                }
+                if (stringArray != null) {
+                    return stringArray;
                 }
             }
         }
+        return a;
+    }
+
+    public static void b(EditorInfo editorInfo, String[] strArr) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            editorInfo.contentMimeTypes = strArr;
+            return;
+        }
+        Bundle bundle = editorInfo.extras;
+        if (bundle == null) {
+            bundle = new Bundle();
+            editorInfo.extras = bundle;
+        }
+        bundle.putStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
+        editorInfo.extras.putStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
+    }
+
+    public static void c(EditorInfo editorInfo, CharSequence charSequence, int i, int i2) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (editorInfo.extras == null) {
+            editorInfo.extras = new Bundle();
+        }
+        if (charSequence != null) {
+            spannableStringBuilder = new SpannableStringBuilder(charSequence);
+        } else {
+            spannableStringBuilder = null;
+        }
+        editorInfo.extras.putCharSequence("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SURROUNDING_TEXT", spannableStringBuilder);
+        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_HEAD", i);
+        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_END", i2);
     }
 }

@@ -63,11 +63,11 @@ public class TLObject {
     }
 
     public static boolean hasFlag(int i, int i2) {
-        return n4e.a(i, i2);
+        return dfe.a(i, i2);
     }
 
     public static int setFlag(int i, int i2, boolean z) {
-        return n4e.b(i, i2, z);
+        return dfe.b(i, i2, z);
     }
 
     public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {

@@ -1,47 +1,79 @@
 package defpackage;
+public final class il2 implements o9a {
+    public final jl2 a;
+    public final m9a b;
+    public final int c;
+    public boolean d;
+    public final jl2 e;
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class il2 extends FrameLayout {
-    public final View a;
-    public final TextView b;
-
-    public il2(Activity activity) {
-        super(activity);
-        View view = new View(activity);
-        this.a = view;
-        int M = bm.M(4.0f);
-        int i = gyb.xi;
-        int v0 = gyb.v0(null, i, false);
-        int i2 = gyb.zi;
-        int v02 = gyb.v0(null, i2, false);
-        Drawable g0 = gyb.g0(M, M, M, M, v0, v02, v02);
-        ezb M2 = izb.M(i);
-        ezb M3 = izb.M(i2);
-        view.setBackground(g0);
-        izb.j(view, g0, M2, M3, null);
-        addView(view, l3f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(17);
-        zu2.s(textView, gyb.Bi, null, 1, 14.0f);
-        addView(textView, l3f.e(-2, -2, 17));
+    public il2(jl2 jl2Var, jl2 jl2Var2, m9a m9aVar, int i) {
+        this.e = jl2Var;
+        this.a = jl2Var2;
+        this.b = m9aVar;
+        this.c = i;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), 1073741824));
+    public final int a() {
+        return 0;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final int b(bb4 bb4Var, xd3 xd3Var, int i) {
+        jl2 jl2Var = this.e;
+        if (!jl2Var.A()) {
+            li0 li0Var = jl2Var.P;
+            m9a m9aVar = this.b;
+            if (li0Var != null && li0Var.d(this.c + 1) <= m9aVar.v()) {
+                return -3;
+            }
+            c();
+            return m9aVar.F(bb4Var, xd3Var, i, jl2Var.V);
+        }
+        return -3;
+    }
+
+    public final void c() {
+        if (!this.d) {
+            jl2 jl2Var = this.e;
+            lq lqVar = jl2Var.h;
+            int[] iArr = jl2Var.b;
+            int i = this.c;
+            lqVar.j(iArr[i], jl2Var.c[i], 0, null, jl2Var.N);
+            this.d = true;
+        }
+    }
+
+    @Override
+    public final boolean k() {
+        jl2 jl2Var = this.e;
+        if (!jl2Var.A() && this.b.A(jl2Var.V)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int p(long j) {
+        jl2 jl2Var = this.e;
+        if (jl2Var.A()) {
+            return 0;
+        }
+        boolean z = jl2Var.V;
+        m9a m9aVar = this.b;
+        int x = m9aVar.x(j, z);
+        li0 li0Var = jl2Var.P;
+        if (li0Var != null) {
+            x = Math.min(x, li0Var.d(this.c + 1) - m9aVar.v());
+        }
+        m9aVar.L(x);
+        if (x > 0) {
+            c();
+        }
+        return x;
+    }
+
+    @Override
+    public final void g() {
     }
 }

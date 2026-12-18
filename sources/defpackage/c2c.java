@@ -1,145 +1,74 @@
 package defpackage;
-public final class c2c implements f07, e07 {
-    public final f07 a;
-    public final long b;
-    public e07 c;
+public final class c2c {
+    public static final c2c d;
+    public static final c2c e;
+    public static final c2c f;
+    public static final c2c g;
+    public static final c2c h;
+    public static final c2c i;
+    public final float[] a;
+    public final float[] b;
+    public final float[] c;
 
-    public c2c(f07 f07Var, long j) {
-        this.a = f07Var;
-        this.b = j;
+    static {
+        c2c c2cVar = new c2c();
+        d = c2cVar;
+        float[] fArr = c2cVar.b;
+        fArr[0] = 0.55f;
+        fArr[1] = 0.74f;
+        float[] fArr2 = c2cVar.a;
+        fArr2[0] = 0.35f;
+        fArr2[1] = 1.0f;
+        c2c c2cVar2 = new c2c();
+        e = c2cVar2;
+        float[] fArr3 = c2cVar2.b;
+        fArr3[0] = 0.3f;
+        fArr3[1] = 0.5f;
+        fArr3[2] = 0.7f;
+        float[] fArr4 = c2cVar2.a;
+        fArr4[0] = 0.35f;
+        fArr4[1] = 1.0f;
+        c2c c2cVar3 = new c2c();
+        f = c2cVar3;
+        float[] fArr5 = c2cVar3.b;
+        fArr5[1] = 0.26f;
+        fArr5[2] = 0.45f;
+        float[] fArr6 = c2cVar3.a;
+        fArr6[0] = 0.35f;
+        fArr6[1] = 1.0f;
+        c2c c2cVar4 = new c2c();
+        g = c2cVar4;
+        float[] fArr7 = c2cVar4.b;
+        fArr7[0] = 0.55f;
+        fArr7[1] = 0.74f;
+        float[] fArr8 = c2cVar4.a;
+        fArr8[1] = 0.3f;
+        fArr8[2] = 0.4f;
+        c2c c2cVar5 = new c2c();
+        h = c2cVar5;
+        float[] fArr9 = c2cVar5.b;
+        fArr9[0] = 0.3f;
+        fArr9[1] = 0.5f;
+        fArr9[2] = 0.7f;
+        float[] fArr10 = c2cVar5.a;
+        fArr10[1] = 0.3f;
+        fArr10[2] = 0.4f;
+        c2c c2cVar6 = new c2c();
+        i = c2cVar6;
+        float[] fArr11 = c2cVar6.b;
+        fArr11[1] = 0.26f;
+        fArr11[2] = 0.45f;
+        float[] fArr12 = c2cVar6.a;
+        fArr12[1] = 0.3f;
+        fArr12[2] = 0.4f;
     }
 
-    @Override
-    public final void a(f07 f07Var) {
-        e07 e07Var = this.c;
-        e07Var.getClass();
-        e07Var.a(this);
-    }
-
-    @Override
-    public final void c(lha lhaVar) {
-        f07 f07Var = (f07) lhaVar;
-        e07 e07Var = this.c;
-        e07Var.getClass();
-        e07Var.c(this);
-    }
-
-    @Override
-    public final boolean d() {
-        return this.a.d();
-    }
-
-    @Override
-    public final long e(da4[] da4VarArr, boolean[] zArr, a2a[] a2aVarArr, boolean[] zArr2, long j) {
-        a2a[] a2aVarArr2 = new a2a[a2aVarArr.length];
-        int i = 0;
-        while (true) {
-            a2a a2aVar = null;
-            if (i >= a2aVarArr.length) {
-                break;
-            }
-            b2c b2cVar = (b2c) a2aVarArr[i];
-            if (b2cVar != null) {
-                a2aVar = b2cVar.a;
-            }
-            a2aVarArr2[i] = a2aVar;
-            i++;
-        }
-        f07 f07Var = this.a;
-        long j2 = this.b;
-        long e = f07Var.e(da4VarArr, zArr, a2aVarArr2, zArr2, j - j2);
-        for (int i2 = 0; i2 < a2aVarArr.length; i2++) {
-            a2a a2aVar2 = a2aVarArr2[i2];
-            if (a2aVar2 == null) {
-                a2aVarArr[i2] = null;
-            } else {
-                a2a a2aVar3 = a2aVarArr[i2];
-                if (a2aVar3 == null || ((b2c) a2aVar3).a != a2aVar2) {
-                    a2aVarArr[i2] = new b2c(a2aVar2, j2);
-                }
-            }
-        }
-        return e + j2;
-    }
-
-    @Override
-    public final void f() {
-        String str = smc.a;
-        this.a.f();
-    }
-
-    @Override
-    public final long g() {
-        long g = this.a.g();
-        if (g == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return g + this.b;
-    }
-
-    @Override
-    public final long h(long j, b8a b8aVar) {
-        long j2 = this.b;
-        return this.a.h(j - j2, b8aVar) + j2;
-    }
-
-    @Override
-    public final void k() {
-        this.a.k();
-    }
-
-    @Override
-    public final long m(long j) {
-        long j2 = this.b;
-        return this.a.m(j - j2) + j2;
-    }
-
-    @Override
-    public final void n(long j) {
-        this.a.n(j - this.b);
-    }
-
-    @Override
-    public final long p() {
-        long p = this.a.p();
-        if (p == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        return p + this.b;
-    }
-
-    @Override
-    public final void q(e07 e07Var, long j) {
-        this.c = e07Var;
-        this.a.q(this, j - this.b);
-    }
-
-    @Override
-    public final ecc s() {
-        return this.a.s();
-    }
-
-    @Override
-    public final boolean u(sh6 sh6Var) {
-        ?? obj = new Object();
-        long j = sh6Var.a;
-        obj.b = sh6Var.b;
-        obj.c = sh6Var.c;
-        obj.a = j - this.b;
-        return this.a.u(new sh6(obj));
-    }
-
-    @Override
-    public final long v() {
-        long v = this.a.v();
-        if (v == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return v + this.b;
-    }
-
-    @Override
-    public final void w(long j) {
-        this.a.w(j - this.b);
+    public c2c() {
+        this.a = r1;
+        this.b = r2;
+        this.c = r0;
+        float[] fArr = {0.0f, 0.5f, 1.0f};
+        float[] fArr2 = {0.0f, 0.5f, 1.0f};
+        float[] fArr3 = {0.24f, 0.52f, 0.24f};
     }
 }

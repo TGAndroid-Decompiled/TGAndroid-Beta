@@ -1,131 +1,200 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.text.SpannableString;
 import android.view.KeyEvent;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class f92 implements vmc {
-    public final byte a = 0;
-    public final boolean[] b;
-    public final o61 c;
-    public final boolean d;
-    public final cyb e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
-    public final Object i;
-    public final KeyEvent.Callback j;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class f92 implements j74 {
+    public final y92 a;
 
-    public f92(String str, String[] strArr, ImageView imageView, cyb cybVar, boolean z, int[] iArr, o61 o61Var, HorizontalScrollView horizontalScrollView, boolean[] zArr) {
-        this.f = str;
-        this.g = strArr;
-        this.h = imageView;
-        this.e = cybVar;
-        this.d = z;
-        this.i = iArr;
-        this.c = o61Var;
-        this.j = horizontalScrollView;
-        this.b = zArr;
+    public f92(y92 y92Var) {
+        this.a = y92Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        int i;
-        CharSequence V;
-        byte b = this.a;
-        cyb cybVar = this.e;
-        KeyEvent.Callback callback = this.j;
-        Object obj3 = this.i;
-        Object obj4 = this.h;
-        boolean z = this.d;
-        o61 o61Var = this.c;
-        Object obj5 = this.g;
-        Object obj6 = this.f;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                ImageView imageView = (ImageView) obj4;
-                int[] iArr = (int[]) obj3;
-                HorizontalScrollView horizontalScrollView = (HorizontalScrollView) callback;
-                Bitmap bitmap = (Bitmap) obj;
-                Boolean bool = (Boolean) obj2;
-                if (TextUtils.equals((String) obj6, ((String[]) obj5)[0])) {
-                    if (bool.booleanValue()) {
-                        izb.s(imageView, gyb.k7, cybVar, PorterDuff.Mode.SRC_IN);
-                        if (!z) {
-                            int i2 = -iArr[0];
-                            iArr[0] = i2;
-                            bm.D3(i2, imageView, null);
-                        }
-                    } else {
-                        izb.s(imageView, gyb.A6, cybVar, PorterDuff.Mode.SRC_IN);
-                    }
-                    if (bitmap != null) {
-                        imageView.setImageBitmap(bitmap);
-                    }
-                    o61Var.setEnabled(!bool.booleanValue());
-                    if (bitmap != null) {
-                        i = 0;
-                    } else {
-                        i = 8;
-                    }
-                    horizontalScrollView.setVisibility(i);
-                    zArr[0] = bool.booleanValue();
-                    return;
-                }
-                return;
-            default:
-                eb5 eb5Var = (eb5) obj6;
-                boolean[] zArr2 = (boolean[]) obj5;
-                c cVar = (c) obj4;
-                TextView textView = (TextView) obj3;
-                jr7 jr7Var = (jr7) callback;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                String str = (String) obj2;
-                if (!zArr[0] && !eb5Var.m && !eb5Var.n) {
-                    boolean z2 = eb5Var.p;
-                    zArr2[0] = z2;
-                    o61Var.setEnabled(z2);
-                    if (zArr2[0]) {
-                        if (!z) {
-                            SpannableStringBuilder r = c.r(wallettransaction.fee, true);
-                            CharSequence q = cVar.q(wallettransaction.fee, true);
-                            if (TextUtils.isEmpty(q)) {
-                                V = ki6.V(null, null, 2131742672, r);
-                            } else {
-                                V = ki6.V(null, null, 2131742671, r, q);
-                            }
-                            textView.setText(V);
-                            return;
-                        }
-                        return;
-                    }
-                    if (str == null) {
-                        str = ki6.M0(2131742457, null);
-                        ib5.m("preview", str);
-                    }
-                    m41.d0(str, jr7Var.E, cybVar);
-                    return;
-                }
-                return;
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final void j(int i) {
+        boolean z;
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        y92 y92Var = this.a;
+        y92Var.w1 = z;
+        y92Var.d.B2.requestLayout();
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        EditTextBoldCursor editField;
+        nx8 nx8Var = this.a.v1;
+        if (nx8Var == null || (editField = nx8Var.getEditField()) == null) {
+            return false;
+        }
+        editField.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override
+    public final void m(String str) {
+        EditTextBoldCursor editField;
+        nx8 nx8Var = this.a.v1;
+        if (nx8Var == null || (editField = nx8Var.getEditField()) == null) {
+            return;
+        }
+        int selectionEnd = editField.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = m14.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
+            editField.setText(editField.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editField.setSelection(length, length);
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
     }
 
-    public f92(boolean[] zArr, eb5 eb5Var, boolean[] zArr2, o61 o61Var, boolean z, c cVar, TextView textView, jr7 jr7Var, cyb cybVar) {
-        this.b = zArr;
-        this.f = eb5Var;
-        this.g = zArr2;
-        this.c = o61Var;
-        this.d = z;
-        this.h = cVar;
-        this.i = textView;
-        this.j = jr7Var;
-        this.e = cybVar;
+    @Override
+    public final void n() {
+        y92 y92Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, y92Var.c, y92Var.getContext());
+        String M0 = on6.M0(2131752027, null);
+        ee eeVar = alertDialog$Builder.a;
+        eeVar.V = M0;
+        eeVar.X = on6.M0(2131752028, null);
+        alertDialog$Builder.j(on6.M0(2131752058, null), new wf1(this, (byte) 18));
+        alertDialog$Builder.g(on6.M0(2131752564, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        EditTextBoldCursor editField;
+        cn cnVar;
+        nx8 nx8Var = this.a.v1;
+        if (nx8Var == null || (editField = nx8Var.getEditField()) == null) {
+            return;
+        }
+        int selectionEnd = editField.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            if (document != null) {
+                cnVar = new cn(document, editField.getPaint().getFontMetricsInt());
+            } else {
+                cnVar = new cn(j, editField.getPaint().getFontMetricsInt());
+            }
+            cnVar.cacheType = 3;
+            spannableString.setSpan(cnVar, 0, spannableString.length(), 33);
+            editField.setText(editField.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editField.setSelection(length, length);
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a.w1;
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void g(epc epcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, qg7 qg7Var, boolean z, int i) {
     }
 }

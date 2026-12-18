@@ -1,13 +1,13 @@
 package defpackage;
+
+import org.telegram.ui.Components.ChatActivityEnterView;
 public final class ox1 implements Runnable {
     public final byte a;
-    public final byte b;
-    public final Object c;
+    public final ChatActivityEnterView b;
 
-    public ox1(Object obj, int i, byte b) {
+    public ox1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.b = chatActivityEnterView;
     }
 
     @Override

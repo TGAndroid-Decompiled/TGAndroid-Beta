@@ -1,54 +1,83 @@
 package defpackage;
-public final class jh implements ny7 {
-    public final byte a;
-    public final int[] b;
 
-    public jh(int[] iArr, byte b) {
+import android.content.Context;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.p;
+public final class jh implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+
+    public jh(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = iArr;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
     @Override
-    public final String c(int i) {
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
         byte b = this.a;
-        int[] iArr = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                int i2 = iArr[i];
-                if (i2 == 0) {
-                    return ki6.M0(2131753835, null);
+                Context context = (Context) obj3;
+                y93 y93Var = (y93) obj2;
+                ih ihVar = (ih) obj;
+                int i3 = ((int[]) obj4)[i];
+                if (i3 == 100) {
+                    new sj(context, i3, y93Var, ihVar).show();
+                    return;
+                } else {
+                    ihVar.a(Integer.valueOf(i3), "");
+                    return;
                 }
-                if (i2 < 10080) {
-                    return ki6.G(i2 / 1440, "Days", new Object[0]);
-                }
-                if (i2 < 44640) {
-                    return ki6.G(i2 / 10080, "Weeks", new Object[0]);
-                }
-                if (i2 < 525600) {
-                    return ki6.G(i2 / 44640, "Months", new Object[0]);
-                }
-                return ki6.G(i2 / 525600, "Years", new Object[0]);
             default:
-                int i3 = iArr[i];
-                if (i3 == 0) {
-                    return ki6.M0(2131748018, null);
+                p pVar = (p) obj4;
+                ArrayList arrayList = (ArrayList) obj2;
+                ArrayList arrayList2 = (ArrayList) obj;
+                ai8 ai8Var = new ai8(pVar, (Runnable) obj3);
+                TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard = pVar.C0;
+                if (tL_paymentSavedCredentialsCard == null && pVar.B0 == null) {
+                    i2 = 0;
+                } else {
+                    i2 = 1;
                 }
-                if (i3 < 60) {
-                    return ki6.G(i3, "Minutes", new Object[0]);
+                if ((tL_paymentSavedCredentialsCard == null && pVar.B0 == null) || i != 0) {
+                    if (i >= i2 && i < arrayList.size() + i2) {
+                        TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard2 = (TLRPC.TL_paymentSavedCredentialsCard) arrayList.get(i - i2);
+                        pVar.C0 = tL_paymentSavedCredentialsCard2;
+                        ai8Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
+                        return;
+                    } else if (i < arrayList2.size() - 1) {
+                        p pVar2 = new p(pVar.f1, pVar.G0, pVar.R0, pVar.S0, 2, pVar.I0, pVar.K0, pVar.L0, null, pVar.B0, pVar.M0, pVar.Y0, null, pVar.v0, pVar.a1);
+                        pVar2.g1 = pVar.g1;
+                        pVar2.h1 = pVar.h1;
+                        pVar2.J0 = pVar.G0.additional_methods.get((i - arrayList.size()) - i2);
+                        pVar2.X = ai8Var;
+                        pVar.presentFragment(pVar2);
+                        return;
+                    } else if (i == arrayList2.size() - 1) {
+                        p pVar3 = new p(pVar.f1, pVar.G0, pVar.R0, pVar.S0, 2, pVar.I0, pVar.K0, pVar.L0, null, pVar.B0, pVar.M0, pVar.Y0, null, pVar.v0, pVar.a1);
+                        pVar3.g1 = pVar.g1;
+                        pVar3.h1 = pVar.h1;
+                        pVar3.X = ai8Var;
+                        pVar.presentFragment(pVar3);
+                        return;
+                    } else {
+                        return;
+                    }
                 }
-                if (i3 < 1440) {
-                    return ki6.G(i3 / 60, "Hours", new Object[0]);
-                }
-                if (i3 < 10080) {
-                    return ki6.G(i3 / 1440, "Days", new Object[0]);
-                }
-                if (i3 < 44640) {
-                    return ki6.G(i3 / 10080, "Weeks", new Object[0]);
-                }
-                if (i3 < 525600) {
-                    return ki6.G(i3 / 44640, "Months", new Object[0]);
-                }
-                return ki6.G(i3 / 525600, "Years", new Object[0]);
+                return;
         }
     }
 }

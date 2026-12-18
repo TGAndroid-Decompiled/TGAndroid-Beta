@@ -1,87 +1,69 @@
 package defpackage;
+public final class mb6 implements x04 {
+    public final String a;
+    public final int b;
+    public final jd8 c;
+    public final eg1 d;
+    public rkc e;
+    public String f;
+    public ew4 g;
+    public byte h;
+    public int i;
+    public int j;
+    public short k;
+    public long l;
+    public boolean m;
+    public int n;
+    public int o;
+    public int p;
+    public boolean q;
+    public long r;
+    public int s;
+    public long t;
+    public int u;
+    public String v;
 
-import android.view.View;
-public final class mb6 {
-    public lu2 a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
-
-    public final void a() {
-        int j;
-        boolean z = this.d;
-        lu2 lu2Var = this.a;
-        if (z) {
-            j = lu2Var.f();
-        } else {
-            j = lu2Var.j();
-        }
-        this.c = j;
-    }
-
-    public final void b(int i, View view) {
-        int k;
-        lu2 lu2Var = this.a;
-        int i2 = 0;
-        if (Integer.MIN_VALUE == lu2Var.a) {
-            k = 0;
-        } else {
-            k = lu2Var.k() - lu2Var.a;
-        }
-        if (k >= 0) {
-            boolean z = this.d;
-            lu2 lu2Var2 = this.a;
-            if (z) {
-                int a = lu2Var2.a(view);
-                lu2 lu2Var3 = this.a;
-                if (Integer.MIN_VALUE != lu2Var3.a) {
-                    i2 = lu2Var3.k() - lu2Var3.a;
-                }
-                this.c = i2 + a;
-            } else {
-                this.c = lu2Var2.d(view);
-            }
-            this.b = i;
-            return;
-        }
+    public mb6(String str, int i) {
+        this.a = str;
         this.b = i;
-        boolean z2 = this.d;
-        lu2 lu2Var4 = this.a;
-        if (z2) {
-            int f = (lu2Var4.f() - k) - this.a.a(view);
-            this.c = this.a.f() - f;
-            if (f > 0) {
-                int b = this.c - this.a.b(view);
-                int j = this.a.j();
-                int min = b - (Math.min(this.a.d(view) - j, 0) + j);
-                if (min < 0) {
-                    this.c = Math.min(f, -min) + this.c;
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        int d = lu2Var4.d(view);
-        int j2 = d - this.a.j();
-        this.c = d;
-        if (j2 > 0) {
-            int f2 = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
-            if (f2 < 0) {
-                this.c -= Math.min(j2, -f2);
-            }
-        }
+        jd8 jd8Var = new jd8(1024);
+        this.c = jd8Var;
+        byte[] bArr = jd8Var.a;
+        this.d = new eg1(bArr.length, bArr);
+        this.l = -9223372036854775807L;
     }
 
-    public final void c() {
-        this.b = -1;
-        this.c = Integer.MIN_VALUE;
-        this.d = false;
-        this.e = false;
+    @Override
+    public final void b(defpackage.jd8 r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mb6.b(jd8):void");
     }
 
-    public final String toString() {
-        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
+    @Override
+    public final void d() {
+        this.h = (byte) 0;
+        this.l = -9223372036854775807L;
+        this.m = false;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.l = j;
+    }
+
+    @Override
+    public final void h(re4 re4Var, mpc mpcVar) {
+        mpcVar.a();
+        mpcVar.b();
+        this.e = re4Var.I1(mpcVar.d, 1);
+        mpcVar.b();
+        this.f = mpcVar.e;
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void f() {
     }
 }

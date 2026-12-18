@@ -1,40 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class hq2 extends FrameLayout implements zxb {
-    public final mf0 a;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import java.util.regex.Pattern;
+public final class hq2 implements TextWatcher {
+    public final byte a;
+    public final Object b;
+    public Object c;
+    public final ViewGroup d;
 
-    public hq2(Context context) {
-        super(context);
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        mf0Var.setRoundRadius(bm.M(20.0f));
-        addView(mf0Var, l3f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+    public hq2(iq2 iq2Var) {
+        this.a = (byte) 0;
+        this.d = iq2Var;
+        this.b = Pattern.compile("^[0-9a-fA-F]*$");
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Drawable drawable = gyb.P0;
-        mf0 mf0Var = this.a;
-        bu3.a(canvas, drawable, (mf0Var.getWidth() / 2.0f) + mf0Var.getLeft(), (mf0Var.getHeight() / 2.0f) + mf0Var.getTop(), mf0Var.getHeight());
+    public final void afterTextChanged(android.text.Editable r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hq2.afterTextChanged(android.text.Editable):void");
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(136.0f), 1073741824));
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.c = charSequence.toString();
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override
-    public final void updateColors() {
+    public hq2(ImageView imageView, o27 o27Var, bo3 bo3Var) {
+        this.a = (byte) 1;
+        this.b = imageView;
+        this.c = o27Var;
+        this.d = bo3Var;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

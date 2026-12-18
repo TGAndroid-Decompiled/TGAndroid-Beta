@@ -1,227 +1,311 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.provider.Settings;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.b0;
-import org.telegram.ui.v;
-import org.telegram.ui.z;
-public final class il8 implements Runnable {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.net.Uri;
+import android.os.Bundle;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
+import android.view.View;
+import java.net.URLDecoder;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class il8 extends zob {
+    public final kub A0;
+    public final y93 B0;
+    public final xl8 C0;
 
-    public il8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public il8(xl8 xl8Var, Context context, y93 y93Var, kub kubVar, y93 y93Var2) {
+        super(context, y93Var);
+        this.C0 = xl8Var;
+        this.A0 = kubVar;
+        this.B0 = y93Var2;
     }
 
     @Override
-    public final void run() {
-        int i;
-        boolean z;
-        byte b = this.a;
-        int i2 = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = ((v) ((e48) obj).b).r;
-                photoViewer.r7.e();
-                Runnable runnable = photoViewer.o4;
-                if (runnable != null) {
-                    runnable.run();
-                    photoViewer.o4 = null;
+    public final void F(cn cnVar) {
+        if (cnVar != null) {
+            xl8 xl8Var = this.C0;
+            if (xl8Var.u1 != null) {
+                TLRPC.Document document = cnVar.document;
+                if (document == null) {
+                    document = rm.e(xl8Var.g2, cnVar.documentId);
                 }
-                photoViewer.H1(true);
-                return;
-            case 1:
-                PhotoViewer photoViewer2 = ((qk8) obj).b;
-                Runnable runnable2 = photoViewer2.o4;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    photoViewer2.o4 = null;
-                    return;
-                }
-                return;
-            case 2:
-                ((rl8) obj).y.e(true);
-                return;
-            case 3:
-                ((vl8) obj).d = true;
-                return;
-            case 4:
-                z zVar = (z) obj;
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) zVar.a.O0.getLayoutParams();
-                ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
-                int E = ft8.E(34.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
-                PhotoViewer photoViewer3 = zVar.a;
-                if (!photoViewer3.s) {
-                    i = bm.m;
-                } else {
-                    i = 0;
-                }
-                int i3 = E + i;
-                if (i3 != layoutParams.topMargin) {
-                    layoutParams.topMargin = i3;
-                    photoViewer3.O0.setLayoutParams(layoutParams);
-                }
-                FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) zVar.a.P0.getLayoutParams();
-                int E2 = ft8.E(40.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
-                PhotoViewer photoViewer4 = zVar.a;
-                if (!photoViewer4.s) {
-                    i2 = bm.m;
-                }
-                int i4 = E2 + i2;
-                if (layoutParams2.topMargin != i4) {
-                    layoutParams2.topMargin = i4;
-                    photoViewer4.P0.setLayoutParams(layoutParams2);
-                    return;
-                }
-                return;
-            case 5:
-                ((hm8) obj).h = null;
-                return;
-            case 6:
-                hm8 hm8Var = (hm8) ((yt4) obj).c;
-                hm8Var.d.p0(hm8Var.e, false);
-                return;
-            case 7:
-                jl8 jl8Var = (jl8) obj;
-                if (jl8Var.y) {
-                    jl8Var.h("pollPosition();");
-                }
-                if (jl8Var.H) {
-                    bm.g3(jl8Var.M, 500L);
-                    return;
-                }
-                return;
-            case 8:
-                bf3 bf3Var = (bf3) obj;
-                ArrayList arrayList = (ArrayList) bf3Var.c;
-                for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    jn8 jn8Var = (jn8) arrayList.get(i5);
-                    up4 up4Var = jn8Var.e;
-                    if (up4Var != null && jn8Var.c == 1 && up4Var.h && !up4Var.N) {
-                        if (!up4Var.d && up4Var.b.S() && Settings.canDrawOverlays(up4Var.c)) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (z != up4Var.g) {
-                            up4Var.m();
-                            up4Var.a();
-                        }
+                if (document != null) {
+                    el8 el8Var = xl8Var.G0;
+                    y93 y93Var = this.B0;
+                    w41 h = new d51(el8Var, y93Var).h(document, 2, new a08(this, this.A0, y93Var, (byte) 2));
+                    if (h != null) {
+                        h.a = 1;
+                        h.k(true);
                     }
                 }
-                bf3Var.d();
-                return;
-            case 9:
-                ((gn8) obj).v1();
-                return;
-            case 10:
-                jn8 jn8Var2 = (jn8) obj;
-                if (jn8Var2.c == 1) {
-                    jn8Var2.a.O1();
-                    return;
-                }
-                return;
-            case 11:
-                ((uo8) obj).m--;
-                return;
-            case 12:
-                ((mp8) obj).f();
-                return;
-            case 13:
-                bm.H3(((up8) obj).a);
-                return;
-            case 14:
-                jb9 jb9Var = ((lt8) obj).G;
-                jb9Var.getAnimatedDrawable().J(0, true, false);
-                jb9Var.d();
-                return;
-            case 15:
-                ((ut8) ((rt8) obj).c).y0();
-                return;
-            case 16:
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) obj).c;
-                premiumPreviewFragment.showDialog(new jk5(premiumPreviewFragment.getParentActivity(), premiumPreviewFragment.getResourceProvider(), (y0) null));
-                return;
-            case 17:
-                cv8 cv8Var = (cv8) obj;
-                int size = 1073741823 - (1073741823 % cv8Var.g3.size());
-                qb6 qb6Var = cv8Var.h3;
-                cv8Var.u3 = size;
-                qb6Var.g1(size, (cv8Var.getMeasuredHeight() - cv8Var.getChildAt(0).getMeasuredHeight()) >> 1);
-                cv8Var.G1(null, false);
-                return;
-            case 18:
-                ((olb) obj).r();
-                return;
-            case 19:
-                ox8 ox8Var = (ox8) obj;
-                ca6 ca6Var = ox8Var.f;
-                if (ox8Var.b == 0) {
-                    ox8Var.c = true;
-                    ca6Var.e(q96.ON_PAUSE);
-                }
-                if (ox8Var.a == 0 && ox8Var.c) {
-                    ca6Var.e(q96.ON_STOP);
-                    ox8Var.d = true;
-                    return;
-                }
-                return;
-            case 20:
-                RectF rectF = ProfileActivity.s7;
-                ((ay8) obj).a(0);
-                return;
-            case 21:
-                zy8 zy8Var = (zy8) obj;
-                zy8Var.X0(zy8Var.getTabProgress());
-                return;
-            case 22:
-                cz8 cz8Var = (cz8) obj;
-                cz8Var.G.getNotificationCenter().j(cz8Var.F);
-                return;
-            case 23:
-                ProfileActivity profileActivity = (ProfileActivity) ((p7a) obj).c;
-                if (profileActivity.t5 != 1.0f) {
-                    lz8 lz8Var = profileActivity.o0;
-                    while (lz8Var.E0.k(i2) != lz8Var.getRealCount() - 1) {
-                        i2++;
-                    }
-                    lz8Var.x(i2, true);
-                    return;
-                }
-                return;
-            case 24:
-                ProfileActivity profileActivity2 = ((i09) obj).b;
-                RectF rectF2 = ProfileActivity.s7;
-                profileActivity2.getMessagesController().s5(profileActivity2.e1, 0, true, new zq2(profileActivity2, true, (byte) 1));
-                return;
-            case 25:
-                ((e19) obj).c();
-                return;
-            case 26:
-                ((v19) obj).a();
-                return;
-            case 27:
-                s19 s19Var = (s19) obj;
-                s19Var.f.add(s19Var.c);
-                s19Var.a();
-                return;
-            case 28:
-                Runnable[] runnableArr = (Runnable[]) obj;
-                runnableArr[0].run();
-                runnableArr[0] = null;
-                return;
-            default:
-                ((i49) obj).invalidate();
-                return;
+            }
         }
+    }
+
+    @Override
+    public final void G(CharacterStyle characterStyle, View view) {
+        kub kubVar = this.A0;
+        e eVar = kubVar.f;
+        boolean z = characterStyle instanceof grc;
+        xl8 xl8Var = this.C0;
+        if (z) {
+            TLRPC.User X1 = ep7.s1(xl8Var.g2).X1(Utilities.A(((grc) characterStyle).getURL()));
+            if (X1 != null) {
+                ep7.s1(xl8Var.g2).J3(X1, null, eVar, 0);
+            }
+        } else if (characterStyle instanceof drc) {
+            String url = ((drc) characterStyle).getURL();
+            if (url != null && (url.startsWith("#") || url.startsWith("$"))) {
+                if (url.contains("@")) {
+                    kubVar.L(new yp5(url, null));
+                    return;
+                }
+                Bundle bundle = new Bundle();
+                bundle.putInt("type", 3);
+                bundle.putString("hashtag", url);
+                kubVar.L(new uy6(bundle, null));
+                return;
+            }
+            String c = l21.c(url);
+            if (c != null) {
+                String lowerCase = c.toLowerCase();
+                if (url.startsWith("@")) {
+                    ep7.s1(xl8Var.g2).I3(lowerCase, eVar, 0, null);
+                    return;
+                } else {
+                    M(0, url, characterStyle, false);
+                    return;
+                }
+            }
+            M(0, url, characterStyle, false);
+        } else if (characterStyle instanceof URLSpan) {
+            M(2, ((URLSpan) characterStyle).getURL(), characterStyle, characterStyle instanceof frc);
+        } else if (characterStyle instanceof crc) {
+            ((crc) characterStyle).a();
+            new d51(xl8Var.G0, this.B0).i(on6.M0(2131743714, null)).j();
+        } else if (characterStyle instanceof ClickableSpan) {
+            ((ClickableSpan) characterStyle).onClick(view);
+        }
+    }
+
+    @Override
+    public final void H(final URLSpan uRLSpan, final View view, ibb ibbVar) {
+        String str;
+        final String url = uRLSpan.getURL();
+        String url2 = uRLSpan.getURL();
+        try {
+            try {
+                Uri parse = Uri.parse(url2);
+                url2 = l21.x(parse, null, null, l21.a(parse.getHost()), null);
+            } catch (Exception e) {
+                pj4.g(e, false);
+            }
+            str = URLDecoder.decode(url2.replaceAll("\\+", "%2b"), "UTF-8");
+        } catch (Exception e2) {
+            pj4.g(e2, true);
+            str = url2;
+        }
+        try {
+            performHapticFeedback(0, 1);
+        } catch (Exception unused) {
+        }
+        Context context = getContext();
+        final y93 y93Var = this.B0;
+        jz0 jz0Var = new jz0(1, (f6c) y93Var, context, false);
+        jz0Var.D();
+        jz0Var.R = str;
+        jz0Var.S = false;
+        jz0Var.T = true;
+        xl8 xl8Var = this.C0;
+        wl8 wl8Var = xl8Var.s1;
+        CharSequence[] charSequenceArr = (wl8Var == null || wl8Var.a()) ? new CharSequence[]{on6.M0(2131747423, null), on6.M0(2131751726, null)} : new CharSequence[]{on6.M0(2131747423, null)};
+        DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() {
+            @Override
+            public final void onClick(DialogInterface dialogInterface, int i) {
+                il8 il8Var = il8.this;
+                if (i == 0) {
+                    il8Var.G(uRLSpan, view);
+                } else if (i == 1) {
+                    cm.g(url);
+                    new d51(il8Var.C0.G0, y93Var).k(false).j();
+                }
+            }
+        };
+        jz0Var.O = charSequenceArr;
+        jz0Var.N = onClickListener;
+        jz0Var.J0 = new n1(ibbVar, (byte) 29);
+        jz0Var.E(j6c.u0(j6c.b5, y93Var));
+        ((bub) xl8Var.u1).h(jz0Var);
+    }
+
+    @Override
+    public final void I(uob uobVar) {
+        if (uobVar == null) {
+            return;
+        }
+        final TLRPC.Document document = uobVar.g;
+        xl8 xl8Var = this.C0;
+        kub kubVar = this.A0;
+        final y93 y93Var = this.B0;
+        if (document != null) {
+            y56 I = y56.I(kubVar.w, y93Var, xl8Var.o0);
+            I.i = (byte) 3;
+            I.d0(-cm.M(8.0f), 0.0f);
+            I.l(2131232365, on6.M0(2131744246, null), new Runnable(this) {
+                public final il8 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    TL_stories.StoryItem storyItem;
+                    byte b = r4;
+                    y93 y93Var2 = y93Var;
+                    TLRPC.Document document2 = document;
+                    il8 il8Var = this.b;
+                    switch (b) {
+                        case 0:
+                            xl8 xl8Var2 = il8Var.C0;
+                            noa B = noa.B(xl8Var2.g2);
+                            TLRPC.TL_document tL_document = (TLRPC.TL_document) document2;
+                            long e = ztc.h(xl8Var2.g2).e();
+                            wl8 wl8Var = xl8Var2.s1;
+                            if (wl8Var != null) {
+                                storyItem = wl8Var.a;
+                            } else {
+                                storyItem = null;
+                            }
+                            B.q0(loa.f(tL_document, null, null, e, null, null, null, null, null, null, false, 0, 0, 0, storyItem, null, false));
+                            new d51(xl8Var2.G0, y93Var2).Q(2131624201, 36, cm.Q2(on6.M0(2131744245, null), -1, 2, new vc((byte) 15), null)).k(true);
+                            return;
+                        default:
+                            xl8 xl8Var3 = il8Var.C0;
+                            TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
+                            TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                            tL_account_saveMusic.id = tL_inputDocument;
+                            tL_inputDocument.id = document2.id;
+                            tL_inputDocument.access_hash = document2.access_hash;
+                            tL_inputDocument.file_reference = document2.file_reference;
+                            if (MediaController.x().U0 != null && MediaController.x().U0.b == ztc.h(xl8Var3.g2).e()) {
+                                zo7 zo7Var = MediaController.x().U0;
+                                zo7Var.c.add(0, zo7Var.d(document2));
+                                zo7Var.e();
+                            }
+                            ConnectionsManager.getInstance(xl8Var3.g2).sendRequest(tL_account_saveMusic, null);
+                            new d51(xl8Var3.G0, y93Var2).Q(2131624073, 36, on6.M0(2131744247, null)).k(true);
+                            return;
+                    }
+                }
+            }, document instanceof TLRPC.TL_document);
+            I.b(2131232415, on6.M0(2131744248, null), new Runnable(this) {
+                public final il8 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    TL_stories.StoryItem storyItem;
+                    byte b = r4;
+                    y93 y93Var2 = y93Var;
+                    TLRPC.Document document2 = document;
+                    il8 il8Var = this.b;
+                    switch (b) {
+                        case 0:
+                            xl8 xl8Var2 = il8Var.C0;
+                            noa B = noa.B(xl8Var2.g2);
+                            TLRPC.TL_document tL_document = (TLRPC.TL_document) document2;
+                            long e = ztc.h(xl8Var2.g2).e();
+                            wl8 wl8Var = xl8Var2.s1;
+                            if (wl8Var != null) {
+                                storyItem = wl8Var.a;
+                            } else {
+                                storyItem = null;
+                            }
+                            B.q0(loa.f(tL_document, null, null, e, null, null, null, null, null, null, false, 0, 0, 0, storyItem, null, false));
+                            new d51(xl8Var2.G0, y93Var2).Q(2131624201, 36, cm.Q2(on6.M0(2131744245, null), -1, 2, new vc((byte) 15), null)).k(true);
+                            return;
+                        default:
+                            xl8 xl8Var3 = il8Var.C0;
+                            TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
+                            TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                            tL_account_saveMusic.id = tL_inputDocument;
+                            tL_inputDocument.id = document2.id;
+                            tL_inputDocument.access_hash = document2.access_hash;
+                            tL_inputDocument.file_reference = document2.file_reference;
+                            if (MediaController.x().U0 != null && MediaController.x().U0.b == ztc.h(xl8Var3.g2).e()) {
+                                zo7 zo7Var = MediaController.x().U0;
+                                zo7Var.c.add(0, zo7Var.d(document2));
+                                zo7Var.e();
+                            }
+                            ConnectionsManager.getInstance(xl8Var3.g2).sendRequest(tL_account_saveMusic, null);
+                            new d51(xl8Var3.G0, y93Var2).Q(2131624073, 36, on6.M0(2131744247, null)).k(true);
+                            return;
+                    }
+                }
+            }, false);
+            I.c0();
+        } else if (uobVar.e && uobVar.b != null && uobVar.d != null) {
+            Bundle bundle = new Bundle();
+            int i = (uobVar.b.longValue() > 0L ? 1 : (uobVar.b.longValue() == 0L ? 0 : -1));
+            Long l = uobVar.b;
+            if (i >= 0) {
+                bundle.putLong("user_id", l.longValue());
+            } else {
+                bundle.putLong("chat_id", -l.longValue());
+            }
+            bundle.putInt("message_id", uobVar.d.intValue());
+            kubVar.L(new zw1(bundle));
+        } else if (uobVar.b != null && uobVar.c != null) {
+            ep7.s1(xl8Var.g2).O1().f0(uobVar.c.intValue(), uobVar.b.longValue(), new hw0(this, uobVar, kubVar, y93Var, (byte) 15));
+        } else {
+            w41 Q = new d51(xl8Var.G0, y93Var).Q(2131624012, 36, on6.M0(2131744185, null));
+            Q.a = 3;
+            Q.k(true);
+        }
+    }
+
+    public final void M(int i, String str, CharacterStyle characterStyle, boolean z) {
+        boolean z2;
+        a5c a5cVar;
+        if (!z && !cm.G3(str)) {
+            if (i == 0) {
+                l21.s(getContext(), Uri.parse(str), true, true, null);
+                return;
+            } else if (i == 1) {
+                l21.s(getContext(), Uri.parse(str), false, false, null);
+                return;
+            } else if (i == 2) {
+                l21.s(getContext(), Uri.parse(str), false, true, null);
+                return;
+            } else {
+                return;
+            }
+        }
+        y93 y93Var = this.B0;
+        kub kubVar = this.A0;
+        if (i != 0 && i != 2) {
+            if (i == 1) {
+                ek.o0(kubVar.f, str, true, true, false, false, null, null, y93Var);
+                return;
+            }
+            return;
+        }
+        if ((characterStyle instanceof frc) && (a5cVar = ((frc) characterStyle).a) != null && (a5cVar.a & 1024) != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        ek.o0(kubVar.f, str, true, true, true, z2, null, null, y93Var);
     }
 }

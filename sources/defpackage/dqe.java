@@ -1,12 +1,17 @@
 package defpackage;
+public final class dqe implements j58 {
+    public static final dqe a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class dqe {
-    public static final dqe c = new dqe();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final pv2 a = new pv2((byte) 1);
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
+    }
 
-    public final defpackage.vqe a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dqe.a(java.lang.Class):vqe");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

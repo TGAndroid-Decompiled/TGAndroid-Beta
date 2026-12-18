@@ -1,223 +1,73 @@
 package defpackage;
 
-import android.media.AudioDescriptor;
-import android.os.SystemClock;
-import android.view.View;
-public final class g10 implements ue6, vd, fzb, gzb, wm0, ny7 {
-    public final byte a;
+import android.os.Build;
+import j$.util.Objects;
+import java.util.Set;
+public final class g10 {
+    public static final g10 d;
+    public final int a;
+    public final int b;
+    public final g06 c;
 
-    public g10(byte b) {
-        this.a = b;
-    }
-
-    public static AudioDescriptor a(Object obj) {
-        return (AudioDescriptor) obj;
-    }
-
-    @Override
-    public final String c(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override
-    public final void e(int i, View view) {
-        ((c8) view).d(i, i);
-    }
-
-    @Override
-    public final int g(View view) {
-        c8 c8Var = (c8) view;
-        if (c8Var.getTextView() != null) {
-            return c8Var.getTextView().getCurrentTextColor();
+    static {
+        g10 g10Var;
+        if (Build.VERSION.SDK_INT >= 33) {
+            ?? nz5Var = new nz5(4);
+            for (int i = 1; i <= 10; i++) {
+                nz5Var.c(Integer.valueOf(ovc.v(i)));
+            }
+            g10Var = new g10(2, nz5Var.h());
+        } else {
+            g10Var = new g10(2, 10);
         }
-        return 0;
+        d = g10Var;
     }
 
-    @Override
-    public final void invoke(Object obj) {
-        long j;
-        d50 d50Var;
-        switch (this.a) {
-            case 2:
-                cd3 cd3Var = (cd3) obj;
-                ed3 ed3Var = cd3Var.a;
-                if (cd3Var == ed3Var.j && ed3Var.n != null) {
-                    yj2 yj2Var = ed3Var.p;
-                    int i = yj2Var.b;
-                    if (i != -1) {
-                        long j2 = ((z10) yj2Var.e).f / i;
-                        t50 t50Var = ed3Var.t;
-                        t50Var.getClass();
-                        j = smc.Z(t50Var.a.getSampleRate(), j2);
-                    } else {
-                        j = -9223372036854775807L;
-                    }
-                    ed3Var.n.x2(smc.i0(j), ((z10) ed3Var.p.e).f, SystemClock.elapsedRealtime() - ed3Var.Z);
-                    return;
-                }
-                return;
-            case 3:
-                d50 d50Var2 = ((cd3) obj).a.n;
-                if (d50Var2 != null) {
-                    d50Var2.C(new cm5((byte) 14));
-                    return;
-                }
-                return;
-            case 4:
-                cd3 cd3Var2 = (cd3) obj;
-                ed3 ed3Var2 = cd3Var2.a;
-                if (cd3Var2 == ed3Var2.j && (d50Var = ed3Var2.n) != null && ed3Var2.R) {
-                    d50Var.n2();
-                    return;
-                }
-                return;
-            case 5:
-                cd3 cd3Var3 = (cd3) obj;
-                ed3 ed3Var3 = cd3Var3.a;
-                if (cd3Var3 == ed3Var3.j && ed3Var3.P) {
-                    ed3Var3.Q = true;
-                    return;
-                }
-                return;
-            default:
-                d50 d50Var3 = ((bd3) obj).a.n;
-                if (d50Var3 != null) {
-                    d50Var3.h1();
-                    return;
-                }
-                return;
+    public g10(int i, Set set) {
+        this.a = i;
+        g06 q = g06.q(set);
+        this.c = q;
+        xsc n = q.n();
+        int i2 = 0;
+        while (n.hasNext()) {
+            i2 = Math.max(i2, Integer.bitCount(((Integer) n.next()).intValue()));
         }
+        this.b = i2;
     }
 
-    @Override
-    public final int m(cyb cybVar, boolean z) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        float f9;
-        float f10;
-        float f11;
-        float f12;
-        switch (this.a) {
-            case 10:
-                if (bf6.e(262144)) {
-                    f = 0.85f;
-                } else {
-                    f = 0.8f;
-                }
-                return u4e.m(f, gyb.u0(gyb.U6, cybVar), gyb.u0(gyb.X5, cybVar));
-            case 11:
-                bf6.e(262144);
-                return 0;
-            case 12:
-                if (bf6.e(262144)) {
-                    f2 = 0.85f;
-                } else {
-                    f2 = 0.76f;
-                }
-                return gyb.p1(f2, gyb.u0(gyb.X5, cybVar));
-            case 13:
-                if (!bf6.e(256)) {
-                    return gyb.v0(null, gyb.A8, false);
-                }
-                int v0 = gyb.v0(null, gyb.A8, false);
-                if (z) {
-                    f3 = 0.85f;
-                } else {
-                    f3 = 0.825f;
-                }
-                return gyb.p1(f3, v0);
-            case 14:
-                if (bf6.e(262144)) {
-                    f4 = 0.85f;
-                } else {
-                    f4 = 0.76f;
-                }
-                return u4e.m(f4, gyb.u0(gyb.X5, cybVar), gyb.u0(gyb.De, cybVar));
-            case 15:
-                if (bf6.e(262144)) {
-                    f5 = 0.85f;
-                } else {
-                    f5 = 0.76f;
-                }
-                return u4e.m(f5, gyb.u0(gyb.X5, cybVar), gyb.u0(gyb.Il, cybVar));
-            case 16:
-                if (bf6.e(262144)) {
-                    f6 = 0.85f;
-                } else {
-                    f6 = 0.76f;
-                }
-                return u4e.m(f6, gyb.u0(gyb.X5, cybVar), gyb.u0(gyb.Il, cybVar));
-            case 17:
-                return 855638016;
-            case 18:
-                return 1073741824;
-            case 19:
-                return gyb.p1(0.88f, gyb.u0(gyb.X5, cybVar));
-            case 20:
-                if (bf6.e(262144)) {
-                    f7 = 0.82f;
-                } else {
-                    f7 = 0.76f;
-                }
-                int u0 = gyb.u0(gyb.X5, cybVar);
-                if (z) {
-                    return gyb.p1(0.9f, -15658735);
-                }
-                return u4e.m(f7, u0, -14145496);
-            case 21:
-                int u02 = gyb.u0(gyb.b5, cybVar);
-                if (z) {
-                    f8 = 0.82f;
-                } else {
-                    f8 = 0.78f;
-                }
-                return gyb.p1(f8, u02);
-            case 22:
-                return gyb.p1(0.075f, -16777216);
-            case 23:
-                if (bf6.e(262144)) {
-                    f9 = 0.85f;
-                } else {
-                    f9 = 0.76f;
-                }
-                return gyb.p1(f9, gyb.u0(gyb.oj, cybVar));
-            case 24:
-                int u03 = gyb.u0(gyb.A8, cybVar);
-                if (z) {
-                    f10 = 0.85f;
-                } else {
-                    f10 = 0.825f;
-                }
-                return gyb.p1(f10, u03);
-            case 25:
-                if (bf6.e(262144)) {
-                    f11 = 0.85f;
-                } else {
-                    f11 = 0.76f;
-                }
-                return u4e.m(f11, gyb.u0(gyb.X5, cybVar), gyb.u0(gyb.Hl, cybVar));
-            case 26:
-                if (bf6.e(262144)) {
-                    f12 = 0.85f;
-                } else {
-                    f12 = 0.76f;
-                }
-                return gyb.p1(f12, gyb.u0(gyb.X5, cybVar));
-            case 27:
-                return gyb.p1(0.78f, gyb.u0(gyb.b5, cybVar));
-            default:
-                return gyb.p1(0.7f, gyb.u0(gyb.X5, cybVar));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof g10)) {
+            return false;
+        }
+        g10 g10Var = (g10) obj;
+        if (this.a == g10Var.a && this.b == g10Var.b && Objects.equals(this.c, g10Var.c)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void o(de deVar, int i) {
-        deVar.dismiss();
+    public final int hashCode() {
+        int hashCode;
+        int i = ((this.a * 31) + this.b) * 31;
+        g06 g06Var = this.c;
+        if (g06Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = g06Var.hashCode();
+        }
+        return i + hashCode;
+    }
+
+    public final String toString() {
+        return "AudioProfile[format=" + this.a + ", maxChannelCount=" + this.b + ", channelMasks=" + this.c + "]";
+    }
+
+    public g10(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = null;
     }
 }

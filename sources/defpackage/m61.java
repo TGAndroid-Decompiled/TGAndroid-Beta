@@ -1,42 +1,21 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class m61 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final o61 b;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_account;
+public final class m61 {
+    public TL_account.TL_businessChatLink a;
 
-    public m61(o61 o61Var, byte b) {
-        this.a = b;
-        this.b = o61Var;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        o61 o61Var = this.b;
-        switch (b) {
-            case 0:
-                o61Var.U = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                o61Var.invalidate();
-                return;
-            case 1:
-                o61Var.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o61Var.invalidate();
-                return;
-            case 2:
-                o61Var.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o61Var.invalidate();
-                return;
-            case 3:
-                o61Var.getClass();
-                o61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o61Var.invalidate();
-                return;
-            default:
-                o61Var.getClass();
-                o61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o61Var.invalidate();
-                return;
+    public final boolean equals(Object obj) {
+        TL_account.TL_businessChatLink tL_businessChatLink = this.a;
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && m61.class == obj.getClass()) {
+            TL_account.TL_businessChatLink tL_businessChatLink2 = ((m61) obj).a;
+            if (tL_businessChatLink.views == tL_businessChatLink2.views && TextUtils.equals(tL_businessChatLink.link, tL_businessChatLink2.link) && TextUtils.equals(tL_businessChatLink.title, tL_businessChatLink2.title) && TextUtils.equals(tL_businessChatLink.message, tL_businessChatLink2.message) && l47.M(tL_businessChatLink.entities, tL_businessChatLink2.entities)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

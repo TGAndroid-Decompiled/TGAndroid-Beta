@@ -1,85 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
-public abstract class gh1 extends pwa {
-    public final ih1 U;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class gh1 implements lr7 {
+    public final byte a;
+    public final Object b;
 
-    public gh1(ih1 ih1Var, Context context) {
-        super(context, null);
-        this.U = ih1Var;
+    public gh1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void R(Canvas canvas, RectF rectF) {
-        boolean z;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        ih1 ih1Var = this.U;
-        if (ih1Var.w.e1()) {
-            canvas.save();
-            canvas.clipRect(rectF);
-            drawChild(canvas, ih1Var.w, uptimeMillis);
-            canvas.restore();
-            return;
-        }
-        canvas.save();
-        canvas.clipRect(rectF);
-        canvas.translate(0.0f, ih1Var.w.getY());
-        ih1Var.w.getClass();
-        int i = 0;
-        while (true) {
-            int childCount = ih1Var.w.getChildCount();
-            cv cvVar = ih1Var.w;
-            if (i < childCount) {
-                View childAt = cvVar.getChildAt(i);
-                RectF rectF2 = ih1Var.Q0;
-                if (rectF != null && ih1Var.w != null && childAt != null) {
-                    rectF2.set(childAt.getX(), ih1Var.w.getY() + childAt.getY(), childAt.getX() + childAt.getWidth(), ih1Var.w.getY() + childAt.getY() + childAt.getHeight());
-                    z = !rectF2.intersect(rectF);
-                } else {
-                    z = false;
-                }
-                if (!z) {
-                    if (childAt instanceof yd2) {
-                        canvas.save();
-                        canvas.translate(childAt.getX(), childAt.getY());
-                        yd2 yd2Var = (yd2) childAt;
-                        if (yd2Var.K0()) {
-                            canvas.save();
-                            canvas.translate(0.0f, yd2Var.W);
-                            yd2Var.L0(canvas, true, false);
-                            canvas.restore();
-                        }
-                        canvas.restore();
-                        ih1Var.w.drawChild(canvas, childAt, uptimeMillis);
-                        if (yd2Var.m2()) {
-                            canvas.save();
-                            canvas.translate(yd2Var.getX(), yd2Var.getY());
-                            yd2Var.h1(canvas);
-                            canvas.restore();
-                        }
-                    } else {
-                        boolean z2 = childAt instanceof lm1;
-                        cv cvVar2 = ih1Var.w;
-                        if (z2) {
-                            cvVar2.drawChild(canvas, childAt, uptimeMillis);
-                            canvas.save();
-                            canvas.translate(childAt.getX(), childAt.getY());
-                            ((lm1) childAt).L(canvas);
-                            canvas.restore();
-                        } else {
-                            cvVar2.drawChild(canvas, childAt, uptimeMillis);
-                        }
-                    }
-                }
-                i++;
-            } else {
-                cvVar.getClass();
-                canvas.restore();
+    @Override
+    public final void a(int i) {
+        ls8 ls8Var;
+        byte b = this.a;
+        kk kkVar = kk.b;
+        kk kkVar2 = kk.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ci1) obj).f1(true);
                 return;
-            }
+            case 1:
+                k72 k72Var = (k72) obj;
+                d42 d42Var = k72Var.d;
+                ek.X(d42Var.Q2, d42Var.j0(), d42Var.e0() + 1, new is0(k72Var, i, (byte) 1));
+                return;
+            case 2:
+                l65 l65Var = (l65) obj;
+                if (i == 0) {
+                    kkVar = kkVar2;
+                }
+                l65Var.y0(jk.j(0L, kkVar), true, false, true);
+                l65Var.q1.setText("");
+                return;
+            case 3:
+                ((NotificationsCustomSettingsActivity) obj).x0(true);
+                return;
+            case 4:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                if (photoViewer.H != null && (ls8Var = photoViewer.i0) != null && i > 0) {
+                    d51.F(ls8Var, true).j();
+                    return;
+                }
+                return;
+            case 5:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                RectF rectF = ProfileActivity.v7;
+                if (i == 1) {
+                    profileActivity.getNotificationCenter().n(profileActivity, 4);
+                    profileActivity.getNotificationCenter().k(4, new Object[0]);
+                    profileActivity.M1 = (byte) 0;
+                    profileActivity.finishFragment();
+                    return;
+                }
+                profileActivity.getNotificationCenter().k(82, Long.valueOf(profileActivity.h1));
+                return;
+            case 6:
+                ubb ubbVar = (ubb) obj;
+                if (i == 0) {
+                    kkVar = kkVar2;
+                }
+                ubbVar.t = kkVar;
+                ubbVar.a(true);
+                return;
+            default:
+                lic licVar = ((shc) obj).a;
+                if (i == 0) {
+                    licVar.a1(false);
+                    return;
+                } else {
+                    licVar.finishFragment();
+                    return;
+                }
         }
     }
 }

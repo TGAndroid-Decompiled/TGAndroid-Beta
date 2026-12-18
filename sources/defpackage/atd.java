@@ -1,118 +1,56 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Iterator;
-public final class atd implements Serializable, Iterable {
-    public static final atd c = new atd(azd.b);
-    public static final nsd d;
-    public int a = 0;
-    public final byte[] b;
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.common.api.GoogleApiActivity;
+public final class atd implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final Intent b;
+    public final Object c;
 
-    static {
-        ?? r0;
-        if (hqd.a()) {
-            r0 = new Object();
-        } else {
-            r0 = new Object();
-        }
-        d = r0;
+    public atd(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
     }
 
-    public atd(byte[] bArr) {
-        this.b = bArr;
-    }
-
-    public static atd i(int i, int i2, byte[] bArr) {
-        return new atd(d.c(i, i2, bArr));
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if ((obj instanceof atd) && size() == ((atd) obj).size()) {
-                if (size() != 0) {
-                    if (obj instanceof atd) {
-                        atd atdVar = (atd) obj;
-                        int i = this.a;
-                        int i2 = atdVar.a;
-                        if (i == 0 || i2 == 0 || i == i2) {
-                            int size = size();
-                            if (size <= atdVar.size()) {
-                                if (size <= atdVar.size()) {
-                                    byte[] bArr = atdVar.b;
-                                    int h = h() + size;
-                                    int h2 = h();
-                                    int h3 = atdVar.h();
-                                    while (h2 < h) {
-                                        if (this.b[h2] != bArr[h3]) {
-                                            return false;
-                                        }
-                                        h2++;
-                                        h3++;
-                                    }
-                                    return true;
-                                }
-                                int size2 = atdVar.size();
-                                StringBuilder sb = new StringBuilder(59);
-                                sb.append("Ran off end of other: 0, ");
-                                sb.append(size);
-                                sb.append(", ");
-                                sb.append(size2);
-                                throw new IllegalArgumentException(sb.toString());
-                            }
-                            int size3 = size();
-                            StringBuilder sb2 = new StringBuilder(40);
-                            sb2.append("Length too large: ");
-                            sb2.append(size);
-                            sb2.append(size3);
-                            throw new IllegalArgumentException(sb2.toString());
-                        }
-                        return false;
-                    }
-                    return obj.equals(this);
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    return;
                 }
-                return true;
-            }
-            return false;
+                return;
+            default:
+                if (intent != null) {
+                    ((cf6) obj).startActivityForResult(intent, 2);
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    public final int h() {
-        return 0;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i == 0) {
-            int size = size();
-            int h = h();
-            int i2 = size;
-            for (int i3 = h; i3 < h + size; i3++) {
-                i2 = (i2 * 31) + this.b[i3];
-            }
-            if (i2 == 0) {
-                i2 = 1;
-            }
-            this.a = i2;
-            return i2;
-        }
-        return i;
     }
 
     @Override
-    public final Iterator iterator() {
-        return new w61(this);
-    }
-
-    public final byte j(int i) {
-        return this.b[i];
-    }
-
-    public final int size() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        try {
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                String str = "Failed to start resolution intent.";
+                if (true == Build.FINGERPRINT.contains("generic")) {
+                    str = "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store.";
+                }
+                Log.e("DialogRedirect", str, e);
+            }
+        } finally {
+            dialogInterface.dismiss();
+        }
     }
 }

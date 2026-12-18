@@ -1,46 +1,36 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class sl1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
+import android.view.View;
+public final class sl1 extends v61 {
+    public final byte k;
+    public final Object l;
 
-    public sl1(char c, char c2) {
-        boolean z;
-        this.a = c2;
-        if (gy5.b(c, c2) <= 0) {
-            z = true;
-        } else {
-            z = false;
+    public sl1(f89 f89Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = f89Var;
+    }
+
+    @Override
+    public final void b() {
+        byte b = this.k;
+        Object obj = this.l;
+        switch (b) {
+            case 0:
+                ((bf2) obj).t2();
+                return;
+            case 1:
+                ((bf2) obj).t2();
+                return;
+            default:
+                ((f89) obj).invalidateSelf();
+                return;
         }
-        this.b = z;
-        this.c = z ? c : c2;
     }
 
-    @Override
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override
-    public final Object next() {
-        int i = this.c;
-        if (i == this.a) {
-            if (this.b) {
-                this.b = false;
-            } else {
-                j95.p();
-                return null;
-            }
-        } else {
-            this.c = i + 1;
-        }
-        return Character.valueOf((char) i);
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public sl1(bf2 bf2Var, bf2 bf2Var2, byte b) {
+        super(bf2Var);
+        this.k = b;
+        this.l = bf2Var2;
     }
 }

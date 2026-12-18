@@ -1,22 +1,36 @@
 package defpackage;
-public final class b06 extends y16 {
-    public static final long f = cy.a.objectFieldOffset(b06.class.getDeclaredField("_invoked$volatile"));
-    private volatile int _invoked$volatile = 0;
-    public final vv4 e;
 
-    public b06(vv4 vv4Var) {
-        this.e = vv4Var;
+import j$.util.Objects;
+public final class b06 extends xsc {
+    public int b;
+    public Object c;
+    public final xsc d;
+
+    public b06(xsc xscVar) {
+        super((byte) 0);
+        this.d = xscVar;
     }
 
     @Override
-    public final boolean k() {
+    public final boolean hasNext() {
+        if (this.b <= 0 && !this.d.hasNext()) {
+            return false;
+        }
         return true;
     }
 
     @Override
-    public final void l(Throwable th) {
-        if (cy.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            f58 f58Var = (f58) this.d.next();
+            this.c = f58Var.a;
+            i = f58Var.a();
+            this.b = i;
         }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

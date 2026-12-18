@@ -1,64 +1,80 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class djd extends b65 {
-    public final rub F;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class djd {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e;
+    public boolean f;
+    public boolean g;
+    public TLRPC.WebPage h;
+    public boolean i;
+    public TLRPC.TL_webPage j;
+    public int k;
+    public ro1 l;
+    public final ArrayList m = new ArrayList();
 
-    public djd(Context context, Looper looper, hh4 hh4Var, rub rubVar, i65 i65Var, j65 j65Var) {
-        super(270, hh4Var, i65Var, j65Var, context, looper);
-        this.F = rubVar;
+    public djd(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a() {
+        ro1 ro1Var;
+        if (!this.c) {
+            this.c = true;
+            if (!this.g) {
+                ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+            }
+            if (!this.i && (ro1Var = this.l) != null) {
+                ro1Var.run();
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        if (queryLocalInterface instanceof uid) {
-            return (uid) queryLocalInterface;
+    }
+
+    public final TLRPC.WebPage b() {
+        TLRPC.WebPage webPage;
+        if (!hwa.s0 && (webPage = this.h) != null) {
+            return webPage;
         }
-        return new yed(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
-    }
-
-    @Override
-    public final yb4[] f() {
-        return wtd.c;
-    }
-
-    @Override
-    public final Bundle h() {
-        rub rubVar = this.F;
-        rubVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = rubVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            return tL_webPage;
         }
-        return bundle;
+        return null;
     }
 
-    @Override
-    public final int i() {
-        return 203400000;
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
     }
 
-    @Override
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
+    public final void d(ix0 ix0Var) {
+        if (this.c) {
+            return;
+        }
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            fjd.o(tL_webPage);
+            this.j = null;
+        }
+        this.i = false;
+        this.d = ix0Var.getUrl();
+        this.e = ix0Var.getProgress();
+        this.f = ix0Var.b;
+        ro1 ro1Var = this.l;
+        if (ro1Var != null) {
+            ro1Var.run();
+        }
+        this.l = fjd.e(ix0Var, new bjd(this, (byte) 1));
     }
 }

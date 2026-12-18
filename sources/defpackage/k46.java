@@ -1,85 +1,42 @@
 package defpackage;
 
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashMap;
-import java.util.Map;
-public final class k46 {
-    public final HashMap a = new HashMap();
-    public final short b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class k46 implements sh6 {
+    public final l46 a;
 
-    public k46(int i) {
-        this.b = i;
+    public k46(l46 l46Var) {
+        this.a = l46Var;
     }
 
-    public static String b(int i, String str) {
-        if (str != null) {
-            str = str.trim();
-            if (str.length() > i) {
-                return str.substring(0, i);
+    @Override
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        int i;
+        sh1 sh1Var = this.a.a.c.c2;
+        if (sh1Var != null) {
+            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
+            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
+            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
+            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
+            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
+            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
+            ci1 ci1Var = sh1Var.a;
+            tL_channelAdminLogEvent.user_id = ztc.h(ci1Var.getAccountInstance().a).n;
+            i = ((e) ci1Var).currentAccount;
+            if (new ug7(i, tL_channelAdminLogEvent, ci1Var.s0, ci1Var.r0, ci1Var.f, ci1Var.X, true).U != ed2.y) {
+                ci1Var.W0();
+                ci1Var.I.f();
+                ci1Var.g1();
             }
         }
-        return str;
     }
 
-    public final synchronized Map a() {
-        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
+    @Override
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
     }
 
-    public final synchronized boolean c(String str, String str2) {
-        boolean equals;
-        String b = b(this.b, str);
-        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
-            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
-            return false;
-        }
-        String b2 = b(this.b, str2);
-        String str3 = (String) this.a.get(b);
-        if (str3 == null) {
-            if (b2 == null) {
-                equals = true;
-            } else {
-                equals = false;
-            }
-        } else {
-            equals = str3.equals(b2);
-        }
-        if (equals) {
-            return false;
-        }
-        HashMap hashMap = this.a;
-        if (str2 == null) {
-            b2 = "";
-        }
-        hashMap.put(b, b2);
-        return true;
-    }
-
-    public final synchronized void d(Map map) {
-        String b;
-        int i = 0;
-        for (Map.Entry entry : map.entrySet()) {
-            String str = (String) entry.getKey();
-            if (str != null) {
-                String b2 = b(this.b, str);
-                if (this.a.size() >= 64 && !this.a.containsKey(b2)) {
-                    i++;
-                } else {
-                    String str2 = (String) entry.getValue();
-                    HashMap hashMap = this.a;
-                    if (str2 == null) {
-                        b = "";
-                    } else {
-                        b = b(this.b, str2);
-                    }
-                    hashMap.put(b2, b);
-                }
-            } else {
-                throw new IllegalArgumentException("Custom attribute key must not be null.");
-            }
-        }
-        if (i > 0) {
-            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
-        }
+    @Override
+    public final void c(TLObject tLObject) {
     }
 }

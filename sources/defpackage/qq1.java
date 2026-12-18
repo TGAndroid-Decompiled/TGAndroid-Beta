@@ -1,19 +1,34 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class qq1 extends m14 {
-    public final rq1 M1;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qq1 implements RequestDelegate {
+    public final byte a;
+    public final zw1 b;
+    public final TLRPC.TL_attachMenuBot c;
+    public final TLRPC.User d;
 
-    public qq1(rq1 rq1Var, e eVar, Activity activity, cyb cybVar, ArrayList arrayList) {
-        super(eVar, activity, cybVar, arrayList);
-        this.M1 = rq1Var;
+    public qq1(zw1 zw1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = zw1Var;
+        this.c = tL_attachMenuBot;
+        this.d = user;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.M1.p.x6(false, true, 0.0f);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        TLRPC.User user = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        zw1 zw1Var = this.b;
+        switch (b) {
+            case 0:
+                cm.f3(new vq1(zw1Var, tL_error, tL_attachMenuBot, user));
+                return;
+            default:
+                cm.f3(new vq1(zw1Var, tL_attachMenuBot, tL_error, user));
+                return;
+        }
     }
 }

@@ -1,37 +1,38 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.Resources;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.ui.Dictation.DictationAsr;
 public abstract class w4f {
-    public static int a(Context context) {
-        boolean z;
-        int i;
-        float fraction;
-        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-        if (displayMetrics.widthPixels < displayMetrics.heightPixels) {
-            z = true;
-        } else {
-            z = false;
+    public static boolean a(Context context) {
+        if (context != null && DictationAsr.P()) {
+            ArrayList arrayList = new ArrayList();
+            ArrayList h = ts3.h(context);
+            int size = h.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = h.get(i);
+                i++;
+                String language = Locale.forLanguageTag((String) obj).getLanguage();
+                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
+                    arrayList.add(language);
+                }
+            }
+            if (arrayList.size() > 1) {
+                arrayList.remove("en");
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                if (DictationAsr.Z((String) obj2) != null) {
+                    return true;
+                }
+            }
         }
-        TypedValue typedValue = new TypedValue();
-        Resources resources = context.getResources();
-        if (z) {
-            i = 2131165335;
-        } else {
-            i = 2131165334;
-        }
-        resources.getValue(i, typedValue, true);
-        int i2 = typedValue.type;
-        if (i2 == 5) {
-            fraction = typedValue.getDimension(displayMetrics);
-        } else if (i2 == 6) {
-            int i3 = displayMetrics.widthPixels;
-            fraction = typedValue.getFraction(i3, i3);
-        } else {
-            return -2;
-        }
-        return (int) fraction;
+        return false;
     }
 }

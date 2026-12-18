@@ -1,19 +1,13 @@
 package defpackage;
+public final class q50 extends Exception {
+    public final int a;
+    public final boolean b;
+    public final ew4 c;
 
-import android.os.Handler;
-import java.util.concurrent.Executor;
-public final class q50 implements Executor {
-    public final byte a;
-    public final Handler b;
-
-    public q50(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
+    public q50(int i, ew4 ew4Var, boolean z) {
+        super(le9.l(i, "AudioTrack write failed: "));
+        this.b = z;
+        this.a = i;
+        this.c = ew4Var;
     }
 }

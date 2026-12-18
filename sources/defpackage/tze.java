@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class tze {
-    public static boolean a(defpackage.yd3 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tze.a(yd3, boolean):boolean");
+public final class tze implements j58 {
+    public static final tze a = new Object();
+
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

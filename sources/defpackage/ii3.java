@@ -1,31 +1,48 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class ii3 extends ReplacementSpan {
-    public final int a;
+import android.opengl.EGLDisplay;
+public final class ii3 implements oyc {
+    public final byte a;
+    public final mi3 b;
 
-    public ii3(int i) {
-        this.a = i;
+    public ii3(mi3 mi3Var, byte b) {
+        this.a = b;
+        this.b = mi3Var;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt == null) {
-            fontMetricsInt = paint.getFontMetricsInt();
+    public final void run() {
+        byte b = this.a;
+        mi3 mi3Var = this.b;
+        switch (b) {
+            case 0:
+                mi3Var.getClass();
+                try {
+                    re3 re3Var = mi3Var.d;
+                    re3Var.getClass();
+                    try {
+                        ag0 ag0Var = (ag0) re3Var.d;
+                        if (ag0Var != null) {
+                            ag0Var.c();
+                        }
+                    } catch (n85 e) {
+                        v0e.e("CompositorGlProgram", "Error releasing GL Program", e);
+                    }
+                    mi3Var.h.b();
+                    c0e.l(mi3Var.m, mi3Var.n);
+                    return;
+                } catch (n85 e2) {
+                    v0e.e("DefaultVideoCompositor", "Error releasing GL resources", e2);
+                    return;
+                }
+            case 1:
+                mi3Var.c();
+                return;
+            default:
+                EGLDisplay p = c0e.p();
+                mi3Var.m = p;
+                mi3Var.n = c0e.i(mi3Var.c.b(p, 2, c0e.a), mi3Var.m);
+                return;
         }
-        if (fontMetricsInt != null) {
-            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
-            fontMetricsInt.descent = i3;
-            fontMetricsInt.bottom = i3;
-            fontMetricsInt.ascent = -1;
-            fontMetricsInt.top = -1;
-        }
-        return this.a;
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

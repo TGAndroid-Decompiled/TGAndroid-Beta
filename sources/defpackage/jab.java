@@ -1,121 +1,49 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReference;
-import sun.misc.Unsafe;
-public final class jab implements kq4, ww4, lq4 {
-    public static final long e = cy.a.objectFieldOffset(jab.class.getDeclaredField("_state$volatile"));
-    private volatile Object _state$volatile;
-    public kab[] a;
-    public int b;
-    public int c;
-    public int d;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class jab implements Runnable {
+    public final byte a;
+    public final pcb b;
 
-    public jab(Object obj) {
-        this._state$volatile = obj;
-    }
-
-    public final void a(kab kabVar) {
-        synchronized (this) {
-            int i = this.b - 1;
-            this.b = i;
-            if (i == 0) {
-                this.c = 0;
-            }
-            kabVar.getClass();
-            kabVar.a.set(null);
-        }
-    }
-
-    public final void b(Object obj) {
-        if (obj == null) {
-            obj = prd.a;
-        }
-        d(null, obj);
+    public jab(pcb pcbVar, byte b) {
+        this.a = b;
+        this.b = pcbVar;
     }
 
     @Override
-    public final Object c(Object obj, qz2 qz2Var) {
-        b(obj);
-        return qjc.a;
-    }
-
-    public final boolean d(Object obj, Object obj2) {
-        int i;
-        kab[] kabVarArr;
-        bl9 bl9Var;
-        synchronized (this) {
-            Unsafe unsafe = cy.a;
-            long j = e;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (obj != null && !gy5.a(objectVolatile, obj)) {
-                return false;
-            }
-            if (gy5.a(objectVolatile, obj2)) {
-                return true;
-            }
-            unsafe.putObjectVolatile(this, j, obj2);
-            int i2 = this.d;
-            if ((i2 & 1) == 0) {
-                int i3 = i2 + 1;
-                this.d = i3;
-                kab[] kabVarArr2 = this.a;
-                while (true) {
-                    if (kabVarArr2 != null) {
-                        for (kab kabVar : kabVarArr2) {
-                            if (kabVar != null) {
-                                AtomicReference atomicReference = kabVar.a;
-                                while (true) {
-                                    Object obj3 = atomicReference.get();
-                                    if (obj3 != null && obj3 != (bl9Var = htd.b)) {
-                                        bl9 bl9Var2 = htd.a;
-                                        if (obj3 == bl9Var2) {
-                                            while (!atomicReference.compareAndSet(obj3, bl9Var)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                        } else {
-                                            while (!atomicReference.compareAndSet(obj3, bl9Var2)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                            ((jc1) obj3).resumeWith(qjc.a);
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    synchronized (this) {
-                        i = this.d;
-                        if (i == i3) {
-                            this.d = i3 + 1;
-                            return true;
-                        }
-                        kabVarArr = this.a;
-                    }
-                    kabVarArr2 = kabVarArr;
-                    i3 = i;
+    public final void run() {
+        byte b = this.a;
+        pcb pcbVar = this.b;
+        switch (b) {
+            case 0:
+                pcbVar.dismiss();
+                e S = LaunchActivity.S();
+                TL_stars.TL_starGiftUnique y1 = pcbVar.y1();
+                if (S != null && y1 != null) {
+                    bp3 bp3Var = new bp3(nk4.k(4, "onlySelect", "dialogsType", true));
+                    bp3Var.H2 = new xj8(pcbVar, y1, bp3Var, (byte) 14);
+                    S.presentFragment(bp3Var);
+                    return;
                 }
-            } else {
-                this.d = i2 + 2;
-                return true;
-            }
+                return;
+            case 1:
+                pcbVar.Y1();
+                return;
+            case 2:
+                pcbVar.onBackPressed();
+                return;
+            case 3:
+                az0 az0Var = pcbVar.c;
+                w41.a(az0Var, new vab(pcbVar, az0Var));
+                w41 Q = new d51(az0Var, pcbVar.K0).Q(2131624304, 24, on6.M0(2131749684, null));
+                obb.a(Q);
+                Q.j();
+                return;
+            default:
+                new pd4(pcbVar.getContext()).show();
+                return;
         }
-    }
-
-    @Override
-    public final java.lang.Object g(defpackage.lq4 r14, defpackage.qz2 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jab.g(lq4, qz2):java.lang.Object");
-    }
-
-    @Override
-    public final kq4 m(int i, g21 g21Var) {
-        if ((((i >= 0 && i < 2) || i == -2) && g21Var == g21.b) || ((i == 0 || i == -3) && g21Var == g21.a)) {
-            return this;
-        }
-        return new vj1(this, v54.a, i, g21Var, (byte) 1);
     }
 }

@@ -1,88 +1,148 @@
 package defpackage;
 
-import android.os.Parcelable;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.SignInAccount;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.common.data.DataHolder;
-import com.google.android.gms.fido.common.Transport;
-import com.google.android.gms.maps.model.CameraPosition;
-public final class vgd implements Parcelable.Creator {
-    public final byte a;
+import android.content.Context;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class vgd implements r18 {
+    public static final ju3 e = new ju3("wallpaperMaskQueue", true);
+    public static final vgd[] f = new vgd[32];
+    public final int a;
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
 
-    public vgd(byte b) {
-        this.a = b;
+    public vgd(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vgd.createFromParcel(android.os.Parcel):java.lang.Object");
-    }
-
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new qub[i];
-            case 1:
-                return new on7[i];
-            case 2:
-                return new ugd[i];
-            case 3:
-                return new GoogleSignInAccount[i];
-            case 4:
-                return new hhd[i];
-            case 5:
-                return new pn7[i];
-            case 6:
-                return new fp[i];
-            case 7:
-                return new DataHolder[i];
-            case 8:
-                return new GoogleSignInOptions[i];
-            case 9:
-                return new q8d[i];
-            case 10:
-                return new oid[i];
-            case 11:
-                return new qid[i];
-            case 12:
-                return new wid[i];
-            case 13:
-                return new um7[i];
-            case 14:
-                return new fjd[i];
-            case 15:
-                return new hjd[i];
-            case 16:
-                return new SignInAccount[i];
-            case 17:
-                return new ri0[i];
-            case 18:
-                return new si0[i];
-            case 19:
-                return new ni0[i];
-            case 20:
-                return new oi0[i];
-            case 21:
-                return new pi0[i];
-            case 22:
-                return new qi0[i];
-            case 23:
-                return new SignInConfiguration[i];
-            case 24:
-                return new mua[i];
-            case 25:
-                return new Transport[i];
-            case 26:
-                return new lz[i];
-            case 27:
-                return new ca[i];
-            case 28:
-                return new xe1[i];
-            default:
-                return new CameraPosition[i];
+    public static String b(TLRPC.WallPaper wallPaper) {
+        if (!TextUtils.isEmpty(wallPaper.slug)) {
+            return wallPaper.slug;
         }
+        return "id" + wallPaper.id;
+    }
+
+    public final void a(ugd ugdVar, jgd jgdVar) {
+        tt5 tt5Var = ugdVar.a;
+        ArrayList arrayList = ugdVar.d;
+        String a = tt5Var.a();
+        HashMap hashMap = this.d;
+        if (jgdVar == null) {
+            hashMap.put(a, Long.valueOf(SystemClock.elapsedRealtime()));
+        } else {
+            hashMap.remove(a);
+        }
+        this.b.remove(a);
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            ((yvc) arrayList.get(i)).a(jgdVar);
+        }
+    }
+
+    public final void c(ugd ugdVar) {
+        int i = this.a;
+        kj4.H(i);
+        File L = kj4.L(ugdVar.e, null, true, true);
+        if (L.exists()) {
+            e.postRunnable(new i4d(this, ugdVar, L, (byte) 15));
+            return;
+        }
+        String s = kj4.s(null, ugdVar.e);
+        HashMap hashMap = this.c;
+        if (hashMap.isEmpty()) {
+            v18.f(i).a(this, v18.a2);
+            v18.f(i).a(this, v18.b2);
+        }
+        hashMap.put(s, ugdVar);
+        kj4 H = kj4.H(i);
+        qy5 b = qy5.b(ugdVar.e);
+        Object obj = ugdVar.f;
+        if (obj == null) {
+            obj = "wallpaper";
+        }
+        H.X(b, obj, null, 1, 1);
+    }
+
+    public final void d(String str, boolean z, TLRPC.Document document, Object obj, yvc yvcVar) {
+        tt5 c = tt5.c(str);
+        String a = c.a();
+        Long l = (Long) this.d.get(a);
+        String str2 = null;
+        if (l != null && SystemClock.elapsedRealtime() - l.longValue() < 60000) {
+            yvcVar.a(null);
+            return;
+        }
+        HashMap hashMap = this.b;
+        ugd ugdVar = (ugd) hashMap.get(a);
+        if (ugdVar != null) {
+            ugdVar.d.add(yvcVar);
+            return;
+        }
+        ugd ugdVar2 = new ugd(c, str);
+        if (z) {
+            str2 = str;
+        }
+        ugdVar2.c = str2;
+        ugdVar2.e = document;
+        ugdVar2.f = obj;
+        ugdVar2.d.add(yvcVar);
+        hashMap.put(a, ugdVar2);
+        e.postRunnable(new u6d(this, str, c, ugdVar2, (byte) 7));
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = v18.b2;
+        int i4 = v18.a2;
+        if (i == i4 || i == i3) {
+            HashMap hashMap = this.c;
+            ugd ugdVar = (ugd) hashMap.remove((String) objArr[0]);
+            if (ugdVar == null) {
+                return;
+            }
+            if (hashMap.isEmpty()) {
+                v18.f(i2).n(this, i4);
+                v18.f(i2).n(this, i3);
+            }
+            if (i == i4) {
+                kj4.H(i2);
+                e.postRunnable(new i4d(this, ugdVar, kj4.L(ugdVar.e, null, true, true), (byte) 15));
+                return;
+            }
+            e(ugdVar);
+        }
+    }
+
+    public final void e(ugd ugdVar) {
+        String str;
+        boolean z = ugdVar.g;
+        String str2 = ugdVar.b;
+        if (!z && str2.equals(ugdVar.c)) {
+            boolean isTestBackend = ConnectionsManager.getInstance(this.a).isTestBackend();
+            Context context = a.b;
+            if (isTestBackend) {
+                str = "wallpaper_patterns_test";
+            } else {
+                str = "wallpaper_patterns";
+            }
+            long j = context.getSharedPreferences(str, 0).getLong("rejected_".concat(str2), 0L);
+            if (j == 0 || Math.abs(System.currentTimeMillis() - j) >= 86400000) {
+                ugdVar.g = true;
+                TL_account.getWallPaper getwallpaper = new TL_account.getWallPaper();
+                TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
+                tL_inputWallPaperSlug.slug = str2;
+                getwallpaper.wallpaper = tL_inputWallPaperSlug;
+                ConnectionsManager.getInstance(this.a).sendRequest(getwallpaper, new x9b(this, ugdVar, (byte) 27));
+                return;
+            }
+        }
+        a(ugdVar, null);
     }
 }

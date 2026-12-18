@@ -1,48 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class cy8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ProfileActivity b;
+import java.util.Arrays;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class cy8 implements Comparator {
+    public final jy8 a;
 
-    public cy8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public cy8(jy8 jy8Var) {
+        this.a = jy8Var;
+    }
+
+    public final int a(iy8 iy8Var) {
+        TLRPC.Poll poll = this.a.r1;
+        int size = poll.answers.size();
+        for (int i = 0; i < size; i++) {
+            if (Arrays.equals(poll.answers.get(i).option, iy8Var.d)) {
+                return i;
+            }
+        }
+        return 0;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.s7;
-                profileActivity.z3(valueAnimator.getAnimatedFraction());
-                return;
-            case 1:
-                RectF rectF2 = ProfileActivity.s7;
-                View view = profileActivity.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                }
-                profileActivity.t4(true);
-                return;
-            case 2:
-                RectF rectF3 = ProfileActivity.s7;
-                profileActivity.t4(true);
-                return;
-            case 3:
-                RectF rectF4 = ProfileActivity.s7;
-                profileActivity.K5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                profileActivity.E1();
-                return;
-            default:
-                RectF rectF5 = ProfileActivity.s7;
-                profileActivity.y0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
-                return;
+    public final int compare(Object obj, Object obj2) {
+        int a = a((iy8) obj);
+        int a2 = a((iy8) obj2);
+        if (a > a2) {
+            return 1;
         }
+        if (a < a2) {
+            return -1;
+        }
+        return 0;
     }
 }

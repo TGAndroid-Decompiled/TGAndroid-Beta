@@ -1,18 +1,37 @@
 package defpackage;
+public abstract class te6 {
+    public static final int[] a;
 
-import android.os.Looper;
-public final class te6 {
-    public final zk5 a;
-    public volatile re6 b;
-
-    public te6(Looper looper, Object obj, String str) {
-        this.a = new zk5(looper);
-        n7f.i(obj, "Listener must not be null");
-        n7f.f(str);
-        this.b = new re6(obj, str);
-    }
-
-    public final void a(se6 se6Var) {
-        this.a.execute(new yw4(this, se6Var, (byte) 15));
+    static {
+        int[] iArr = new int[ue6.values().length];
+        try {
+            iArr[ue6.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[ue6.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[ue6.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[ue6.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[ue6.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[ue6.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[ue6.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

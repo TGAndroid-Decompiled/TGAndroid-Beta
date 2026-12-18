@@ -1,17 +1,10 @@
 package defpackage;
-public final class b9f implements iz7 {
-    public static final b9f a = new Object();
-
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)));
+public abstract class b9f {
+    public static final java.lang.Object a(defpackage.du4 r5, defpackage.w03 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b9f.a(du4, w03):java.lang.Object");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final java.lang.Object b(defpackage.du4 r4, defpackage.w03 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b9f.b(du4, w03):java.lang.Object");
     }
 }

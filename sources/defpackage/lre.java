@@ -1,17 +1,18 @@
 package defpackage;
-public final class lre implements iz7 {
-    public static final lre a = new Object();
+public enum lre implements cef {
+    MODE_UNKNOWN(0),
+    MODE_ACCURATE(1),
+    MODE_FAST(2),
+    MODE_SELFIE(3);
+    
+    public final byte a;
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)));
+    lre(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + lre.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

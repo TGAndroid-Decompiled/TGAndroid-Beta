@@ -1,57 +1,26 @@
 package defpackage;
-
-import java.io.File;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
 public final class su7 implements Runnable {
     public final byte a;
-    public final tu7 b;
+    public final zu7 b;
 
-    public su7(tu7 tu7Var, byte b) {
+    public su7(zu7 zu7Var, byte b) {
         this.a = b;
-        this.b = tu7Var;
+        this.b = zu7Var;
     }
 
     @Override
     public final void run() {
-        int i;
         byte b = this.a;
-        tu7 tu7Var = this.b;
+        zu7 zu7Var = this.b;
         switch (b) {
             case 0:
-                tu7Var.f = null;
-                Utilities.e.b(new il7(tu7Var, new ArrayList(tu7Var.b.entrySet()), (byte) 18));
+                zu7Var.dismiss();
+                return;
+            case 1:
+                zu7Var.W0(true, false);
                 return;
             default:
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                try {
-                    File a = tu7Var.a();
-                    if (a.exists()) {
-                        SerializedData serializedData = new SerializedData(a);
-                        if (serializedData.readInt32(false) == 1) {
-                            i = serializedData.readInt32(false);
-                        } else {
-                            i = 0;
-                        }
-                        for (int i2 = 0; i2 < i; i2++) {
-                            String readString = serializedData.readString(false);
-                            ?? obj = new Object();
-                            obj.a = serializedData.readString(false);
-                            TLRPC.TL_textWithEntities TLdeserialize = TLRPC.TL_textWithEntities.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                            obj.b = TLdeserialize;
-                            if (readString != null && TLdeserialize != null) {
-                                linkedHashMap.put(readString, obj);
-                            }
-                        }
-                        serializedData.cleanup();
-                    }
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                }
-                bm.f3(new il7(tu7Var, linkedHashMap, (byte) 19));
+                zu7Var.W0(true, false);
                 return;
         }
     }

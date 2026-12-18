@@ -1,101 +1,111 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class xt1 implements qu1 {
-    public final gw1 a;
-    public final gw1 b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.TextureView;
+import android.view.View;
+import org.telegram.messenger.MediaController;
+public final class xt1 implements nt8, rk1 {
+    public final zw1 a;
 
-    public xt1(gw1 gw1Var, gw1 gw1Var2) {
-        this.b = gw1Var;
-        this.a = gw1Var2;
+    public xt1(zw1 zw1Var) {
+        this.a = zw1Var;
     }
 
     @Override
-    public final void l(boolean z, boolean z2) {
-        int a7;
-        l31 l31Var;
-        int i;
-        gw1 gw1Var = this.b;
-        if (z) {
-            ArrayList arrayList = new ArrayList(gw1Var.V4);
-            ArrayList arrayList2 = new ArrayList(gw1Var.X4.values());
-            e41 e41Var = null;
-            if (z2) {
-                i = ((e) gw1Var).currentAccount;
-                SharedPreferences sharedPreferences = oj7.s1(i).Z3;
-                if (gw1Var.V4.isEmpty()) {
-                    SharedPreferences.Editor edit = sharedPreferences.edit();
-                    edit.remove("pin_" + gw1Var.l6).commit();
-                } else {
-                    SharedPreferences.Editor edit2 = sharedPreferences.edit();
-                    edit2.putInt("pin_" + gw1Var.l6, ((Integer) gw1Var.V4.get(0)).intValue()).commit();
-                }
-                gw1Var.hd(0, true);
-            } else {
-                gw1Var.getNotificationCenter().k(uv7.v0, Long.valueOf(gw1Var.l6), arrayList, Boolean.FALSE, 0, 0, 0, 0, Boolean.TRUE);
-            }
-            e41 e41Var2 = gw1Var.P3;
-            if (e41Var2 != null) {
-                e41Var2.b();
-            }
-            gw1Var.Q3 = true;
-            int i2 = gw1Var.R3 + 1;
-            gw1Var.R3 = i2;
-            boolean z3 = gw1Var.x4;
-            gw1 gw1Var2 = this.a;
-            if (z3) {
-                a7 = gw1Var2.a7();
-            } else {
-                a7 = gw1Var.a7();
-            }
-            int i3 = a7;
-            if (!gw1Var.x4) {
-                gw1Var2 = gw1Var;
-            }
-            ArrayList arrayList3 = new ArrayList(gw1Var2.V4);
-            mea meaVar = new mea(this, z2, arrayList, arrayList2, i3, i2);
-            wt1 wt1Var = new wt1(this, z2, arrayList3, i2);
-            ew1 ew1Var = gw1Var.Ga;
-            if (gw1Var.getParentActivity() == null) {
-                wt1Var.run();
-            } else {
-                if (z2) {
-                    b41 b41Var = new b41(gw1Var.getParentActivity(), ew1Var);
-                    b41Var.g(2131624062, 28, 28, "Pin", "Line");
-                    b41Var.b.setText(ki6.M0(2131746866, null));
-                    b41Var.c.setText(ki6.M0(2131746865, null));
-                    l31Var = b41Var;
-                } else {
-                    l31 l31Var2 = new l31(gw1Var.getParentActivity(), ew1Var);
-                    l31Var2.g(2131624062, 28, 28, "Pin", "Line");
-                    l31Var2.b.setText(ki6.G(i3, "MessagesUnpinned", new Object[0]));
-                    l31Var = l31Var2;
-                }
-                c41 c41Var = new c41(ew1Var, gw1Var.getParentActivity(), true);
-                c41Var.b = meaVar;
-                c41Var.c = wt1Var;
-                l31Var.setButton(c41Var);
-                e41Var = e41.g(gw1Var, l31Var, 5000);
-            }
-            gw1Var.P3 = e41Var;
+    public final void D(boolean z) {
+        dd2 dd2Var = this.a.X;
+        dd2Var.e = !z;
+        dd2Var.invalidate();
+    }
+
+    @Override
+    public final void J(RectF rectF) {
+        rectF.set(this.a.X.r.W.m);
+    }
+
+    @Override
+    public final View L() {
+        return this.a.X;
+    }
+
+    @Override
+    public final TextureView N() {
+        return this.a.R8;
+    }
+
+    @Override
+    public final void i0(ug7 ug7Var) {
+        zw1 zw1Var;
+        Bitmap bitmap;
+        if (ug7Var == null) {
             return;
         }
-        db7 db7Var = (db7) gw1Var.X4.get(Integer.valueOf(gw1Var.Z4));
-        if (db7Var == null) {
-            db7Var = (db7) gw1Var.G6[0].get(gw1Var.Z4);
+        if (MediaController.x().H(ug7Var)) {
+            int i = 0;
+            while (true) {
+                int childCount = this.a.D0.getChildCount();
+                zw1Var = this.a;
+                if (i >= childCount) {
+                    break;
+                }
+                if (zw1Var.D0.getChildAt(i) instanceof bf2) {
+                    bf2 bf2Var = (bf2) this.a.D0.getChildAt(i);
+                    if (bf2Var.getMessageObject() != null && bf2Var.getMessageObject().f1() == ug7Var.f1()) {
+                        gn l = bf2Var.getPhotoImage().l();
+                        if (l.f0) {
+                            l.stop();
+                        }
+                        Bitmap m = l.m();
+                        if (m != null) {
+                            try {
+                                wt1 wt1Var = this.a.cb;
+                                int width = m.getWidth();
+                                int height = m.getHeight();
+                                pt8 pt8Var = wt1Var.d;
+                                if (pt8Var == null) {
+                                    bitmap = null;
+                                } else {
+                                    bitmap = pt8Var.b.getBitmap(width, height);
+                                }
+                                new Canvas(m).drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+                                bitmap.recycle();
+                            } catch (Throwable th) {
+                                pj4.g(th, true);
+                            }
+                        }
+                    }
+                }
+                i++;
+            }
+            zw1Var.k6(true);
+            MediaController x = MediaController.x();
+            zw1 zw1Var2 = this.a;
+            x.o0(zw1Var2.R8, zw1Var2.P8, zw1Var2.N8, true);
         }
-        gw1Var.Ic(db7Var);
+        this.a.D0.invalidate();
     }
 
     @Override
-    public final void o(String str) {
-        this.b.pa(str, false);
-    }
-
-    @Override
-    public final void r(int i) {
-        this.b.k(i, 0, true, 0, true, 0);
+    public final void l(ug7 ug7Var) {
+        zw1 zw1Var = this.a;
+        zw1Var.D0.O0(true);
+        zw1Var.D0.I0();
+        if (MediaController.x().H(ug7Var)) {
+            zw1Var.p1.removeView(zw1Var.N8);
+            zw1Var.N8 = null;
+            zw1Var.R8 = null;
+            zw1Var.P8 = null;
+        }
+        for (int i = 0; i < zw1Var.D0.getChildCount(); i++) {
+            if (zw1Var.D0.getChildAt(i) instanceof bf2) {
+                bf2 bf2Var = (bf2) zw1Var.D0.getChildAt(i);
+                if (bf2Var.getMessageObject() != null && bf2Var.getMessageObject().f1() == ug7Var.f1()) {
+                    bf2Var.getPhotoImage().u0(false, true);
+                }
+            }
+        }
     }
 }

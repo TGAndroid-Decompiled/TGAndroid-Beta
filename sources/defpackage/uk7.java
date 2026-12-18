@@ -1,41 +1,39 @@
 package defpackage;
+
+import org.telegram.tgnet.tl.TL_account;
 public final class uk7 implements Runnable {
     public final byte a;
-    public final cm7 b;
-    public final long c;
-    public final long d;
-    public final int e;
+    public final ep7 b;
+    public final TL_account.TL_webBrowserSettings c;
 
-    public uk7(cm7 cm7Var, long j, int i, long j2) {
-        this.a = (byte) 2;
-        this.b = cm7Var;
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uk7.a():void");
+    public uk7(ep7 ep7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
+        this.a = b;
+        this.b = ep7Var;
+        this.c = tL_webBrowserSettings;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uk7.run():void");
-    }
-
-    public uk7(cm7 cm7Var, int i, long j, long j2, byte b) {
-        this.a = b;
-        this.b = cm7Var;
-        this.e = i;
-        this.c = j;
-        this.d = j2;
-    }
-
-    public uk7(cm7 cm7Var, long j, long j2, int i, byte b) {
-        this.a = b;
-        this.b = cm7Var;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
+        byte b = this.a;
+        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
+        ep7 ep7Var = this.b;
+        switch (b) {
+            case 0:
+                qk7 qk7Var = ep7Var.u5;
+                if (tL_webBrowserSettings != null) {
+                    ep7Var.v5 = tL_webBrowserSettings;
+                    ep7Var.getNotificationCenter().k(352, new Object[0]);
+                }
+                cm.r(qk7Var);
+                cm.g3(qk7Var, 3600010L);
+                return;
+            default:
+                if (tL_webBrowserSettings != null) {
+                    ep7Var.v5 = tL_webBrowserSettings;
+                    ep7Var.getNotificationCenter().k(352, new Object[0]);
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,48 +1,50 @@
 package defpackage;
-public final class mxf extends dvf {
-    public static final mxf r = new mxf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public mxf(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
+import android.os.Parcel;
+public final class mxf extends kpd {
+    public final ew5 Z(l58 l58Var, String str, int i) {
+        Parcel R = R();
+        o6e.b(R, l58Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 2);
+        ew5 T = l58.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override
-    public final Object get(int i) {
-        njf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public final ew5 a0(l58 l58Var, String str, int i) {
+        Parcel R = R();
+        o6e.b(R, l58Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 4);
+        ew5 T = l58.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final ew5 b0(l58 l58Var, String str, boolean z, long j) {
+        Parcel R = R();
+        o6e.b(R, l58Var);
+        R.writeString(str);
+        R.writeInt(z ? 1 : 0);
+        R.writeLong(j);
+        Parcel P = P(R, 7);
+        ew5 T = l58.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final ew5 c0(l58 l58Var, String str, int i, l58 l58Var2) {
+        Parcel R = R();
+        o6e.b(R, l58Var);
+        R.writeString(str);
+        R.writeInt(i);
+        o6e.b(R, l58Var2);
+        Parcel P = P(R, 8);
+        ew5 T = l58.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

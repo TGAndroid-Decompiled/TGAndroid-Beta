@@ -1,58 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class xl9 extends jic {
-    public static final int b = 0;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+public final class xl9 implements bf6 {
+    public final byte a;
+    public final Object b;
 
-    static {
-        jic.h(new jic());
+    public xl9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        yl9 yl9Var = (yl9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) kicVar.H;
-        int i = kicVar.A;
-        String str = (String) kicVar.m;
-        boolean z2 = kicVar.e;
-        cyb cybVar = yl9Var.P;
-        jb9 jb9Var = yl9Var.c;
-        wl9 wl9Var = yl9Var.d0;
-        if (wl9Var == null || yl9Var.c0 != stargiftattributepattern.document.id) {
-            yl9Var.c0 = stargiftattributepattern.document.id;
-            if (wl9Var != null) {
-                wl9Var.o(jb9Var);
-            }
-            ?? qmVar = new qm(3, yl9Var.b0, stargiftattributepattern.document);
-            yl9Var.d0 = qmVar;
-            izb.x(yl9Var, qmVar, gyb.y8, cybVar, PorterDuff.Mode.SRC_IN);
+    public final void b(ef6 ef6Var, ue6 ue6Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                kaa kaaVar = (kaa) obj;
+                if (ue6Var == ue6.ON_CREATE) {
+                    ef6Var.m().b(this);
+                    Bundle c = kaaVar.g().c("androidx.savedstate.Restarter");
+                    if (c != null) {
+                        ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
+                        if (stringArrayList != null) {
+                            int size = stringArrayList.size();
+                            int i = 0;
+                            while (i < size) {
+                                String str = stringArrayList.get(i);
+                                i++;
+                                String str2 = str;
+                                try {
+                                    Class<? extends U> asSubclass = Class.forName(str2, false, xl9.class.getClassLoader()).asSubclass(iaa.class);
+                                    asSubclass.getClass();
+                                    try {
+                                        Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
+                                        declaredConstructor.setAccessible(true);
+                                        try {
+                                            Object newInstance = declaredConstructor.newInstance(null);
+                                            newInstance.getClass();
+                                            iaa iaaVar = (iaa) newInstance;
+                                            if (kaaVar instanceof n2d) {
+                                                m2d f = ((n2d) kaaVar).f();
+                                                pp g = kaaVar.g();
+                                                f.getClass();
+                                                LinkedHashMap linkedHashMap = f.a;
+                                                Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
+                                                while (it.hasNext()) {
+                                                    String str3 = (String) it.next();
+                                                    str3.getClass();
+                                                    h2d h2dVar = (h2d) linkedHashMap.get(str3);
+                                                    h2dVar.getClass();
+                                                    eef.a(h2dVar, g, kaaVar.m());
+                                                }
+                                                if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
+                                                    g.g();
+                                                }
+                                            } else {
+                                                wzb.b("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
+                                                return;
+                                            }
+                                        } catch (Exception e) {
+                                            nhc.k(y40.i("Failed to instantiate ", str2), e);
+                                            return;
+                                        }
+                                    } catch (NoSuchMethodException e2) {
+                                        throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
+                                    }
+                                } catch (ClassNotFoundException e3) {
+                                    nhc.k(ny6.m("Class ", str2, " wasn't found"), e3);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                        wzb.b("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
+                        return;
+                    }
+                    return;
+                }
+                tr7.i("Next event must be ON_CREATE");
+                return;
+            case 1:
+                z25[] z25VarArr = (z25[]) obj;
+                if (z25VarArr.length <= 0) {
+                    if (z25VarArr.length <= 0) {
+                        return;
+                    }
+                    z25 z25Var = z25VarArr[0];
+                    throw null;
+                }
+                z25 z25Var2 = z25VarArr[0];
+                throw null;
+            default:
+                if (ue6Var == ue6.ON_CREATE) {
+                    ef6Var.m().b(this);
+                    ((faa) obj).a();
+                    return;
+                }
+                throw new IllegalStateException(("Next event must be ON_CREATE, it was " + ue6Var).toString());
         }
-        if (jb9Var.isAttachedToWindow()) {
-            yl9Var.d0.b(jb9Var);
-        }
-        SpannableStringBuilder spannableStringBuilder = stargiftattributepattern.name;
-        if (!TextUtils.isEmpty(str)) {
-            spannableStringBuilder = bm.x1(spannableStringBuilder, str, cybVar);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new hic(bm.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        yl9Var.k(spannableStringBuilder, 0, yl9Var.d0);
-        yl9Var.setChecked(z2);
-    }
-
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new yl9(i, cybVar, context);
     }
 }

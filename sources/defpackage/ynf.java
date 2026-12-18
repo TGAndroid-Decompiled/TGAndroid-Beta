@@ -1,34 +1,16 @@
 package defpackage;
-public final class ynf extends puf {
-    private static final ynf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-
-    static {
-        ynf ynfVar = new ynf();
-        zzb = ynfVar;
-        puf.e(ynf.class, ynfVar);
-    }
-
-    @Override
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ouf(zzb);
-                }
-                return new ynf();
+public abstract class ynf {
+    public static long a(jd8 jd8Var, int i, int i2) {
+        jd8Var.N(i);
+        if (jd8Var.a() >= 5) {
+            int m = jd8Var.m();
+            if ((8388608 & m) == 0 && ((2096896 & m) >> 8) == i2 && (m & 32) != 0 && jd8Var.A() >= 7 && jd8Var.a() >= 7 && (jd8Var.A() & 16) == 16) {
+                byte[] bArr = new byte[6];
+                jd8Var.k(0, 6, bArr);
+                return ((bArr[0] & 255) << 25) | ((bArr[1] & 255) << 17) | ((bArr[2] & 255) << 9) | ((bArr[3] & 255) << 1) | ((bArr[4] & 255) >> 7);
             }
-            return new mwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            return -9223372036854775807L;
         }
-        return (byte) 1;
+        return -9223372036854775807L;
     }
 }

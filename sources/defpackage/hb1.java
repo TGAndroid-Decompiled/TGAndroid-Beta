@@ -1,33 +1,41 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class hb1 {
-    public Serializable a;
-    public jb1 b;
-    public pm9 c;
-    public boolean d;
+import android.os.Bundle;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+public final class hb1 extends xn5 {
+    public final e A0;
+    public final int z0;
 
-    public final void a() {
-        this.d = true;
-        jb1 jb1Var = this.b;
-        if (jb1Var != null && jb1Var.b.k(null)) {
-            this.a = null;
-            this.b = null;
-            this.c = null;
-        }
+    public hb1(Bundle bundle, int i, e eVar) {
+        super(bundle);
+        this.z0 = i;
+        this.A0 = eVar;
     }
 
-    public final void finalize() {
-        pm9 pm9Var;
-        jb1 jb1Var = this.b;
-        if (jb1Var != null) {
-            ib1 ib1Var = jb1Var.b;
-            if (!ib1Var.isDone()) {
-                ib1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
+    @Override
+    public final void y0(HashSet hashSet) {
+        int size = hashSet.size();
+        int i = this.z0;
+        if (size == 1) {
+            TLRPC.User X1 = ep7.s1(i).X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = ep7.s1(i).Y1(X1.id);
+            if (Y1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = ep7.s1(i).o1(X1.id);
+                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new qn7(this, i, X1, (byte) 2));
+                return;
             }
+            u5d.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new qn7(i, hashSet, this.A0, (byte) 3));
         }
-        if (!this.d && (pm9Var = this.c) != null) {
-            pm9Var.k(null);
-        }
+        finishFragment();
     }
 }

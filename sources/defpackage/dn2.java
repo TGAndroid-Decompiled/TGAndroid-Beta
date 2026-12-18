@@ -1,72 +1,16 @@
 package defpackage;
 
-import android.util.Pair;
-import j$.util.Objects;
-import java.util.Locale;
 import java.util.regex.Pattern;
-public abstract class dn2 {
-    public static final byte[] a = {0, 0, 0, 1};
-    public static final String[] b = {"", "A", "B", "C"};
-    public static final Pattern c = Pattern.compile("^\\D?(\\d+)$");
-    public static final byte[] d = {-75, 0, -112, 0, 1};
+public final class dn2 extends d16 {
+    public static final Pattern e = vx6.n;
 
-    public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        char c2;
-        String str = b[i];
-        Integer valueOf = Integer.valueOf(i2);
-        Integer valueOf2 = Integer.valueOf(i3);
-        if (z) {
-            c2 = 'H';
-        } else {
-            c2 = 'L';
-        }
-        Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
-        String str2 = smc.a;
-        StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
-        int length = iArr.length;
-        while (length > 0 && iArr[length - 1] == 0) {
-            length--;
-        }
-        for (int i5 = 0; i5 < length; i5++) {
-            sb.append(String.format(".%02X", Integer.valueOf(iArr[i5])));
-        }
-        return sb.toString();
+    @Override
+    public final defpackage.bv6 b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dn2.b():bv6");
     }
 
-    public static Pair b(is4 is4Var) {
-        boolean z;
-        cn2 d2 = d(is4Var);
-        if (d2 != null && (z = d2.c)) {
-            o7f.p(z);
-            Integer valueOf = Integer.valueOf(d2.a);
-            o7f.p(z);
-            return new Pair(valueOf, Integer.valueOf(d2.b));
-        }
-        return null;
-    }
-
-    public static defpackage.cn2 c(java.lang.String r12, java.lang.String[] r13, defpackage.no2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dn2.c(java.lang.String, java.lang.String[], no2):cn2");
-    }
-
-    public static defpackage.cn2 d(defpackage.is4 r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dn2.d(is4):cn2");
-    }
-
-    public static boolean e(is4 is4Var) {
-        if (Objects.equals(is4Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : is4Var.w) {
-                int length = bArr.length;
-                byte[] bArr2 = d;
-                if (length >= bArr2.length) {
-                    for (int i = 0; i < bArr2.length; i++) {
-                        if (bArr[i] == bArr2[i]) {
-                        }
-                    }
-                    return true;
-                }
-            }
-        }
-        return false;
+    @Override
+    public final char c() {
+        return ']';
     }
 }

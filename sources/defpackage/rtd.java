@@ -1,47 +1,64 @@
 package defpackage;
 
-import org.xmlpull.v1.XmlPullParser;
-public abstract class rtd {
-    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
-    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
-    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class rtd extends oa5 {
+    public final q2c F;
 
-    public static defpackage.jj2 a(java.lang.String r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rtd.a(java.lang.String):jj2");
+    public rtd(Context context, Looper looper, wk4 wk4Var, q2c q2cVar, wa5 wa5Var, xa5 xa5Var) {
+        super(270, wk4Var, wa5Var, xa5Var, context, looper);
+        this.F = q2cVar;
     }
 
-    public static li9 b(XmlPullParser xmlPullParser, String str, String str2) {
-        long j;
-        yu5 p = bv5.p();
-        String concat = str.concat(":Item");
-        String concat2 = str.concat(":Directory");
-        do {
-            xmlPullParser.next();
-            if (wef.c(xmlPullParser, concat)) {
-                String concat3 = str2.concat(":Mime");
-                String concat4 = str2.concat(":Semantic");
-                String concat5 = str2.concat(":Length");
-                String concat6 = str2.concat(":Padding");
-                String a2 = wef.a(xmlPullParser, concat3);
-                String a3 = wef.a(xmlPullParser, concat4);
-                String a4 = wef.a(xmlPullParser, concat5);
-                String a5 = wef.a(xmlPullParser, concat6);
-                if (a2 != null && a3 != null) {
-                    long j2 = 0;
-                    if (a4 != null) {
-                        j = Long.parseLong(a4);
-                    } else {
-                        j = 0;
-                    }
-                    if (a5 != null) {
-                        j2 = Long.parseLong(a5);
-                    }
-                    p.c(new bo7(a2, a3, j, j2));
-                } else {
-                    return li9.e;
-                }
-            }
-        } while (!wef.b(xmlPullParser, concat2));
-        return p.f();
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        if (queryLocalInterface instanceof htd) {
+            return (htd) queryLocalInterface;
+        }
+        return new kpd(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override
+    public final lf4[] f() {
+        return d4e.c;
+    }
+
+    @Override
+    public final Bundle h() {
+        q2c q2cVar = this.F;
+        q2cVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = q2cVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
+        }
+        return bundle;
+    }
+
+    @Override
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
     }
 }

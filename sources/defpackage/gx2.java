@@ -1,94 +1,41 @@
 package defpackage;
+public final class gx2 {
+    public final float a;
+    public final double b;
+    public final int c;
+    public final long d;
+    public int e;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gx2 implements RequestDelegate {
-    public final byte a;
-    public final by2 b;
-
-    public gx2(by2 by2Var, byte b) {
-        this.a = b;
-        this.b = by2Var;
+    public gx2(float f, int i, long j) {
+        boolean z;
+        boolean z2;
+        if (j > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        nif.f(z);
+        if (f > 0.0f) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        nif.f(z2);
+        nif.f(0 < j);
+        this.d = j;
+        this.a = f;
+        this.c = Math.max(Math.round((((float) j) / 1000000.0f) * f), 1);
+        this.b = 1000000.0f / f;
     }
 
-    @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final by2 by2Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        by2 by2Var2 = by2Var;
-                        switch (b2) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    by2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    by2Var2.H = (byte) 2;
-                                } else {
-                                    by2Var2.H = (byte) 0;
-                                }
-                                by2Var2.getNotificationCenter().k(50, new Object[0]);
-                                return;
-                            default:
-                                if (tL_error2 == null) {
-                                    by2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    by2Var2.G = (byte) 2;
-                                } else {
-                                    by2Var2.G = (byte) 0;
-                                }
-                                by2Var2.getNotificationCenter().k(50, new Object[0]);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                if (tLObject != null) {
-                    TLRPC.TL_help_inviteText tL_help_inviteText = (TLRPC.TL_help_inviteText) tLObject;
-                    if (tL_help_inviteText.message.length() != 0) {
-                        bm.f3(new ch2(by2Var, tL_help_inviteText, (byte) 1));
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        by2 by2Var2 = by2Var;
-                        switch (b2) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    by2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    by2Var2.H = (byte) 2;
-                                } else {
-                                    by2Var2.H = (byte) 0;
-                                }
-                                by2Var2.getNotificationCenter().k(50, new Object[0]);
-                                return;
-                            default:
-                                if (tL_error2 == null) {
-                                    by2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    by2Var2.G = (byte) 2;
-                                } else {
-                                    by2Var2.G = (byte) 0;
-                                }
-                                by2Var2.getNotificationCenter().k(50, new Object[0]);
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final gx2 a() {
+        return new gx2(this.a, 0, this.d);
+    }
+
+    public final boolean b() {
+        if (this.e < this.c) {
+            return true;
         }
+        return false;
     }
 }

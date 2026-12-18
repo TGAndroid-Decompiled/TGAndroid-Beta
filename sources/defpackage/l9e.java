@@ -1,17 +1,20 @@
 package defpackage;
-public final class l9e implements iz7 {
-    public static final l9e a = new Object();
+public final class l9e implements Runnable {
+    public final tee a;
+    public final zce b;
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
+    public l9e(tee teeVar, zce zceVar) {
+        this.a = teeVar;
+        this.b = zceVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final void run() {
+        if (this.a.a == this) {
+            zce zceVar = this.b;
+            if (cae.h.f(this.a, this, tee.h(zceVar))) {
+                tee.j(this.a);
+            }
         }
-        throw new ClassCastException();
     }
 }

@@ -1,81 +1,63 @@
 package defpackage;
+public final class zs1 extends fe2 {
+    public Runnable W;
+    public final zw1 X;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class zs1 extends FrameLayout {
-    public final byte a;
-    public final gw1 b;
-
-    public zs1(gw1 gw1Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = gw1Var;
+    public zs1(zw1 zw1Var, zw1 zw1Var2, xs1 xs1Var, f6c f6cVar) {
+        super(zw1Var2, xs1Var, f6cVar);
+        this.X = zw1Var;
     }
 
     @Override
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        int i5;
-        switch (this.a) {
-            case 1:
-                gw1 gw1Var = this.b;
-                if (view == gw1Var.j3) {
-                    ImageView imageView = gw1Var.h3;
-                    if (imageView != null && imageView.getVisibility() != 8) {
-                        i5 = 66;
-                    } else {
-                        i5 = 18;
-                    }
-                    ImageView imageView2 = gw1Var.i3;
-                    if (imageView2 != null && imageView2.getVisibility() != 8) {
-                        i5 += 48;
-                    }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = bm.M(i5);
-                }
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                return;
-            default:
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                return;
+    public final void F() {
+        zw1 zw1Var = this.X;
+        if (zw1Var.na == -1) {
+            zw1Var.na = zw1Var.getNotificationCenter().p(zw1.Zd, zw1Var.na, false);
         }
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 2:
-                super.setTranslationY(f);
-                this.b.m1.invalidate();
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cm.r(runnable);
+            this.W = null;
         }
+        ys1 ys1Var = new ys1(this, (byte) 1);
+        this.W = ys1Var;
+        cm.f3(ys1Var);
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                cwf cwfVar = this.b.Jd;
-                boolean z2 = false;
-                if (i == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (getMeasuredWidth() > 0) {
-                    z2 = true;
-                }
-                cwfVar.s(2, z, z2);
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+    public final void V() {
+        zw1 zw1Var = this.X;
+        zw1Var.na = zw1Var.getNotificationCenter().p(zw1.Zd, zw1Var.na, false);
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cm.r(runnable);
+            this.W = null;
         }
+        if (g31.a) {
+            pj4.b("chatItemAnimator disable notifications");
+        }
+        o1 o1Var = zw1Var.d0.getAdjustPanLayoutHelper().h;
+        cm.r(o1Var);
+        o1Var.run();
+        iz1 iz1Var = zw1Var.d0.P4;
+        cm.r(iz1Var);
+        iz1Var.run();
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cm.r(runnable);
+        }
+        ys1 ys1Var = new ys1(this, (byte) 0);
+        this.W = ys1Var;
+        cm.f3(ys1Var);
     }
 }

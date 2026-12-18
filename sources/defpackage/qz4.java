@@ -1,25 +1,27 @@
 package defpackage;
-public final class qz4 extends rz4 {
-    public qz4(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
-                return;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                return;
-            default:
-                return;
+
+import android.os.Build;
+import java.util.UUID;
+public final class qz4 {
+    public static final boolean c;
+    public final UUID a;
+    public final byte[] b;
+
+    static {
+        boolean z;
+        if ("Amazon".equals(Build.MANUFACTURER)) {
+            String str = Build.MODEL;
+            if ("AFTM".equals(str) || "AFTB".equals(str)) {
+                z = true;
+                c = z;
+            }
         }
+        z = false;
+        c = z;
     }
 
-    public qz4(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
-        }
-        ji6.j("type must not be empty");
-        throw null;
+    public qz4(UUID uuid, byte[] bArr) {
+        this.a = uuid;
+        this.b = bArr;
     }
 }

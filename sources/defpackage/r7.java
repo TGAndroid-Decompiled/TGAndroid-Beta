@@ -6,14 +6,14 @@ public final class r7 {
     public final byte a;
     public byte b;
     public int c;
-    public gb9 d;
+    public bi9 d;
     public CharSequence e;
     public boolean f;
     public View g;
-    public eq1 h;
+    public ar1 h;
     public byte i;
     public View j;
-    public bq1 k;
+    public xq1 k;
     public byte l = 0;
     public byte m = 0;
     public Integer n;
@@ -45,11 +45,11 @@ public final class r7 {
         }
     }
 
-    public final void c(bq1 bq1Var) {
-        this.k = bq1Var;
+    public final void c(xq1 xq1Var) {
+        this.k = xq1Var;
         View view = this.j;
         if (view != null) {
-            view.setOnClickListener(bq1Var);
+            view.setOnClickListener(xq1Var);
         }
     }
 

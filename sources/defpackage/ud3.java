@@ -1,26 +1,44 @@
 package defpackage;
 
-import java.util.ArrayDeque;
+import java.util.Locale;
 public final class ud3 {
-    public final byte[] a = new byte[8];
-    public final ArrayDeque b = new ArrayDeque();
-    public final pnc c = new pnc();
-    public pd3 d;
-    public byte e;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
     public int f;
-    public long g;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public long k;
+    public int l;
 
-    public final boolean a(defpackage.yd3 r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ud3.a(yd3):boolean");
-    }
-
-    public final long b(yd3 yd3Var, int i) {
-        byte[] bArr = this.a;
-        yd3Var.d(bArr, 0, i, false);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 8) | (bArr[i2] & 255);
-        }
-        return j;
+    public final String toString() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        int i4 = this.d;
+        int i5 = this.e;
+        int i6 = this.f;
+        int i7 = this.g;
+        int i8 = this.h;
+        int i9 = this.i;
+        int i10 = this.j;
+        long j = this.k;
+        int i11 = this.l;
+        String str = ovc.a;
+        Locale locale = Locale.US;
+        StringBuilder p = xv2.p("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
+        xv2.w(p, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");
+        xv2.w(p, i5, "\n skippedOutputBuffers=", i6, "\n droppedBuffers=");
+        xv2.w(p, i7, "\n droppedInputBuffers=", i8, "\n maxConsecutiveDroppedBuffers=");
+        xv2.w(p, i9, "\n droppedToKeyframeEvents=", i10, "\n totalVideoFrameProcessingOffsetUs=");
+        p.append(j);
+        p.append("\n videoFrameProcessingOffsetCount=");
+        p.append(i11);
+        p.append("\n}");
+        return p.toString();
     }
 }

@@ -1,29 +1,24 @@
 package defpackage;
 
-import android.os.StrictMode;
-import java.util.Locale;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicLong;
-public final class l83 implements ThreadFactory {
-    public static final ThreadFactory e = Executors.defaultThreadFactory();
-    public final AtomicLong a = new AtomicLong();
-    public final String b;
-    public final byte c;
-    public final StrictMode.ThreadPolicy d;
+import java.util.List;
+public final class l83 {
+    public static final g71 c = new g71(new p51((byte) 2), jx7.b);
+    public static final l83 d;
+    public static final String e;
+    public static final String f;
+    public final hp9 a;
+    public final long b;
 
-    public l83(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
-        this.b = str;
-        this.c = i;
-        this.d = threadPolicy;
+    static {
+        xu4 xu4Var = uz5.b;
+        d = new l83(0L, hp9.e);
+        String str = ovc.a;
+        e = "0";
+        f = "1";
     }
 
-    @Override
-    public final Thread newThread(Runnable runnable) {
-        Thread newThread = e.newThread(new ty2(this, runnable, (byte) 22));
-        Locale locale = Locale.ROOT;
-        long andIncrement = this.a.getAndIncrement();
-        newThread.setName(this.b + " Thread #" + andIncrement);
-        return newThread;
+    public l83(long j, List list) {
+        this.a = uz5.x(c, list);
+        this.b = j;
     }
 }

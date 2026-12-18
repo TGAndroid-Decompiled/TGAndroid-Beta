@@ -1,135 +1,63 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.os.Bundle;
-import android.util.SparseArray;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class vu1 extends kwb {
-    public gw1 w0;
+import org.telegram.tgnet.TLRPC;
+public final class vu1 extends js8 {
+    public final ug7 a;
+    public final p07 b;
+    public final zw1 c;
+
+    public vu1(zw1 zw1Var, ug7 ug7Var, p07 p07Var) {
+        this.c = zw1Var;
+        this.a = ug7Var;
+        this.b = p07Var;
+    }
 
     @Override
-    public final void H(int i, int i2, db7 db7Var) {
-        a aVar;
-        a aVar2;
-        ya7 S6;
-        gw1 gw1Var = this.w0;
-        if (gw1Var != null) {
-            int min = Math.min(i2, gw1Var.getMessagesController().n4.W1.f() + i);
-            if (db7Var.d1() != 0 && (S6 = this.w0.S6(db7Var.d1())) != null && !S6.i) {
-                db7Var = S6.h;
-            }
-            if (db7Var != null) {
-                vv1 b = vv1.b(i, min, db7Var);
-                if (b.i != null) {
-                    ws1 ws1Var = this.w0.a0;
-                    boolean z = false;
-                    if (ws1Var != null && ws1Var.getVisibility() == 0) {
-                        aVar = ((e) this.w0).actionBar;
-                        if (aVar != null) {
-                            aVar2 = ((e) this.w0).actionBar;
-                            if (aVar2.C()) {
-                                this.w0.K5(false);
-                            }
-                        }
-                        this.w0.dc(db7Var, b);
-                        ws1 ws1Var2 = this.w0.a0;
-                        if (ws1Var2 != null) {
-                            ws1Var2.n1();
-                            return;
-                        }
-                        return;
-                    }
-                    gw1 gw1Var2 = this.w0;
-                    gw1Var2.D5 = b;
-                    gw1Var2.F5 = db7Var;
-                    if (gw1Var2.h != null) {
-                        z = true;
-                    }
-                    gw1Var2.x5 = new hb7(z, gw1Var2.W7(), bf2.p0(this.w0.e));
-                    gw1 gw1Var3 = this.w0;
-                    gw1Var3.x5.f(gw1Var3.F5, gw1Var3.S6(db7Var.d1()), this.w0.a(), this.w0.D5);
-                    Bundle j = jo4.j(3, "onlySelect", "dialogsType", true);
-                    j.putBoolean("quote", true);
-                    j.putInt("messagesCount", 1);
-                    j.putBoolean("canSelectTopics", true);
-                    om3 om3Var = new om3(j);
-                    gw1 gw1Var4 = this.w0;
-                    om3Var.E2 = gw1Var4;
-                    gw1Var4.presentFragment(om3Var);
-                }
-            }
+    public final void L(int i, byc bycVar, boolean z, int i2, int i3, boolean z2) {
+        zw1 zw1Var = this.c;
+        if (zw1Var.K5 != this.a) {
+            return;
+        }
+        p07 p07Var = this.b;
+        if (!p07Var.w && !p07Var.v && !p07Var.u && bycVar == null) {
+            zw1Var.d0.v0();
+        } else {
+            zw1Var.K(p07Var, bycVar, z, i2, z2, 0L);
         }
     }
 
     @Override
-    public final boolean a() {
-        gw1 gw1Var;
-        gw1 gw1Var2 = this.w0;
-        if ((gw1Var2 == null || gw1Var2.a() != 489000) && (gw1Var = this.w0) != null) {
-            if (si3.B(gw1Var.a()) || !this.w0.W7()) {
-                qwb qwbVar = this.W;
-                if (qwbVar != null && ((yd2) qwbVar).getMessageObject() != null && ((yd2) this.W).getMessageObject().k != null && ((yd2) this.W).getMessageObject().k.noforwards) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final void c0(gw1 gw1Var) {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.p0;
-            if (i < sparseArray.size()) {
-                ((Animator) sparseArray.get(sparseArray.keyAt(i))).cancel();
-                i++;
-            } else {
-                sparseArray.clear();
-                e(false);
-                this.C = null;
-                this.w0 = gw1Var;
-                return;
-            }
-        }
+    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.i7(this.a, null, i, z, true);
     }
 
     @Override
-    public final boolean d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vu1.d():boolean");
-    }
-
-    @Override
-    public final int n() {
-        gw1 gw1Var = this.w0;
-        if (gw1Var == null) {
-            return 0;
+    public final boolean P() {
+        zw1 zw1Var = this.c;
+        if (zw1Var.d0 != null && zw1Var.b8()) {
+            zw1Var.d0.V();
+            return true;
         }
-        return gw1Var.db;
+        return false;
     }
 
     @Override
-    public final int o() {
-        gw1 gw1Var = this.w0;
-        if (gw1Var == null) {
-            return 0;
-        }
-        return (int) gw1Var.R9;
-    }
-
-    @Override
-    public final cyb p() {
-        gw1 gw1Var = this.w0;
-        if (gw1Var != null) {
-            return gw1Var.Ga;
+    public final ug7 V() {
+        ug7 ug7Var = this.c.K5;
+        ug7 ug7Var2 = this.a;
+        if (ug7Var == ug7Var2) {
+            return ug7Var2;
         }
         return null;
     }
 
     @Override
-    public final int s(int i) {
-        return gyb.u0(i, this.w0.Ga);
+    public final void f(CharSequence charSequence) {
+        this.c.d0.S1(charSequence, false);
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
     }
 }

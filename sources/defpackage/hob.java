@@ -1,18 +1,23 @@
 package defpackage;
+public final class hob implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.graphics.Bitmap;
-public final class hob {
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+    public hob(Runnable[] runnableArr, kx0 kx0Var) {
+        this.a = (byte) 1;
+        this.c = runnableArr;
+        this.b = kx0Var;
+    }
 
-    public hob(Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hob.run():void");
+    }
+
+    public hob(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

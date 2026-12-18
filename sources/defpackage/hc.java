@@ -8,10 +8,10 @@ import android.graphics.Paint;
 import android.graphics.RuntimeShader;
 import android.graphics.Shader;
 import android.os.Build;
-public abstract class hc implements u6d {
+public abstract class hc implements chd {
     public final Paint a;
     public final RuntimeShader b;
-    public final ama c;
+    public final yta c;
     public final float[] d;
     public final Matrix e;
     public final Matrix f;
@@ -20,7 +20,7 @@ public abstract class hc implements u6d {
     public hc(String str) {
         Paint paint = new Paint();
         this.a = paint;
-        this.c = new ama(Shader.TileMode.REPEAT);
+        this.c = new yta(Shader.TileMode.REPEAT);
         this.d = new float[4];
         this.e = new Matrix();
         this.f = new Matrix();
@@ -29,59 +29,59 @@ public abstract class hc implements u6d {
         paint.setShader(b);
     }
 
-    public final void a(Canvas canvas, i6d i6dVar) {
-        int i = i6dVar.a;
+    public final void a(Canvas canvas, qgd qgdVar) {
+        int i = qgdVar.a;
         Paint paint = this.a;
         if (i >= 255) {
             paint.setXfermode(nc.a);
             paint.setAlpha(255);
         } else {
             paint.setXfermode(null);
-            paint.setAlpha(i6dVar.a);
+            paint.setAlpha(qgdVar.a);
         }
-        canvas.drawRect(i6dVar.b, paint);
+        canvas.drawRect(qgdVar.b, paint);
     }
 
-    public final boolean b(i6d i6dVar) {
+    public final boolean b(qgd qgdVar) {
         boolean z = this.h;
         Matrix matrix = this.f;
-        if (z && matrix.equals(i6dVar.c)) {
+        if (z && matrix.equals(qgdVar.c)) {
             return false;
         }
         this.h = true;
-        matrix.set(i6dVar.c);
+        matrix.set(qgdVar.c);
         return true;
     }
 
-    public final void c(String str, ama amaVar, Bitmap bitmap, Matrix matrix, boolean z) {
-        if (!amaVar.c(bitmap) && !z) {
+    public final void c(String str, yta ytaVar, Bitmap bitmap, Matrix matrix, boolean z) {
+        if (!ytaVar.c(bitmap) && !z) {
             return;
         }
-        amaVar.d.setLocalMatrix(matrix);
-        this.b.setInputBuffer(str, amaVar.d);
+        ytaVar.d.setLocalMatrix(matrix);
+        this.b.setInputBuffer(str, ytaVar.d);
     }
 
-    public final void d(i6d i6dVar) {
-        Bitmap bitmap = i6dVar.k;
-        Matrix matrix = i6dVar.d;
-        ama amaVar = this.c;
-        boolean c = amaVar.c(bitmap);
+    public final void d(qgd qgdVar) {
+        Bitmap bitmap = qgdVar.k;
+        Matrix matrix = qgdVar.d;
+        yta ytaVar = this.c;
+        boolean c = ytaVar.c(bitmap);
         Matrix matrix2 = this.e;
         if (!c && matrix2.equals(matrix)) {
             return;
         }
         matrix2.set(matrix);
-        amaVar.d.setLocalMatrix(matrix);
+        ytaVar.d.setLocalMatrix(matrix);
         float[] fArr = this.d;
-        ama.d(matrix, fArr);
+        yta.d(matrix, fArr);
         boolean z = false;
         int i = 1;
-        if (ama.a(fArr[0]) && ama.a(fArr[1])) {
+        if (yta.a(fArr[0]) && yta.a(fArr[1])) {
             z = true;
         }
-        if (amaVar.c != z) {
-            amaVar.c = z;
-            BitmapShader bitmapShader = amaVar.d;
+        if (ytaVar.c != z) {
+            ytaVar.c = z;
+            BitmapShader bitmapShader = ytaVar.d;
             if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
                 if (!z) {
                     i = 2;
@@ -89,6 +89,6 @@ public abstract class hc implements u6d {
                 bitmapShader.setFilterMode(i);
             }
         }
-        this.b.setInputBuffer("shaderPattern", amaVar.d);
+        this.b.setInputBuffer("shaderPattern", ytaVar.d);
     }
 }

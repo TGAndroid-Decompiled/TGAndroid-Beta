@@ -1,61 +1,40 @@
 package defpackage;
-public final class tb0 extends aw9 {
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final long f;
+public final class tb0 {
+    public final String a;
+    public final long b;
+    public final long c;
 
-    public tb0(String str, String str2, String str3, String str4, long j) {
-        if (str != null) {
-            this.b = str;
-            if (str2 != null) {
-                this.c = str2;
-                this.d = str3;
-                if (str4 != null) {
-                    this.e = str4;
-                    this.f = j;
-                    return;
-                }
-                bbd.f("Null variantId");
-                throw null;
-            }
-            bbd.f("Null parameterKey");
-            throw null;
-        }
-        bbd.f("Null rolloutId");
-        throw null;
+    public tb0(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof aw9) {
-                tb0 tb0Var = (tb0) ((aw9) obj);
-                if (this.b.equals(tb0Var.b) && this.c.equals(tb0Var.c) && this.d.equals(tb0Var.d) && this.e.equals(tb0Var.e) && this.f == tb0Var.f) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof tb0) {
+            tb0 tb0Var = (tb0) obj;
+            if (this.a.equals(tb0Var.a) && this.b == tb0Var.b && this.c == tb0Var.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.f;
-        return ((((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+        long j = this.b;
+        long j2 = this.c;
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
+        sb.append(this.a);
+        sb.append(", tokenExpirationTimestamp=");
         sb.append(this.b);
-        sb.append(", parameterKey=");
-        sb.append(this.c);
-        sb.append(", parameterValue=");
-        sb.append(this.d);
-        sb.append(", variantId=");
-        sb.append(this.e);
-        sb.append(", templateVersion=");
-        return g37.p(sb, this.f, "}");
+        sb.append(", tokenCreationTimestamp=");
+        return ny6.p(sb, this.c, "}");
     }
 }

@@ -1,31 +1,17 @@
 package defpackage;
+public final class t6f implements j58 {
+    public static final t6f a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class t6f {
-    public static final d7f a = new Object();
-    public static final r7f b = new Object();
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
 
-    public abstract void a(h3f h3fVar, h3f h3fVar2, long j);
-
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) dgf.l(obj, j);
-        if (list instanceof y6f) {
-            unmodifiableList = ((y6f) list).zze();
-        } else if (!d7f.c.isAssignableFrom(list.getClass())) {
-            if ((list instanceof sbf) && (list instanceof e5f)) {
-                e5f e5fVar = (e5f) list;
-                if (e5fVar.zza()) {
-                    e5fVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        } else {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        dgf.d(j, obj, unmodifiableList);
+        throw new ClassCastException();
     }
 }

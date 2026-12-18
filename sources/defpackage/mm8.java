@@ -1,232 +1,220 @@
 package defpackage;
+public final class mm8 implements npc {
+    public final x04 a;
+    public final eg1 b = new eg1(10, new byte[10]);
+    public byte c = 0;
+    public int d;
+    public pbc e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int j;
+    public boolean k;
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.webkit.WebView;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
-public abstract class mm8 extends FrameLayout {
-    public TLRPC.WebPage E;
-    public float F;
-    public boolean G;
-    public boolean H;
-    public int I;
-    public int J;
-    public float K;
-    public boolean L;
-    public il8 M;
-    public int a;
-    public PhotoViewer b;
-    public LinearLayout c;
-    public TextView d;
-    public TextView e;
-    public gy3 f;
-    public wb h;
-    public RadialProgressView n;
-    public c8 r;
-    public String s;
-    public ArrayList w;
-    public String x;
-    public boolean y;
+    public mm8(x04 x04Var) {
+        this.a = x04Var;
+    }
 
-    public final void a(boolean z) {
-        il8 il8Var = this.M;
-        boolean z2 = this.H;
-        if (!z) {
-            if (z2) {
-                bm.g3(il8Var, 500L);
+    @Override
+    public final void a(int i, jd8 jd8Var) {
+        int i2;
+        byte b;
+        byte b2;
+        int i3;
+        long j;
+        this.e.getClass();
+        int i4 = i & 1;
+        int i5 = -1;
+        byte b3 = 2;
+        int i6 = 0;
+        byte b4 = 3;
+        x04 x04Var = this.a;
+        if (i4 != 0) {
+            byte b5 = this.c;
+            if (b5 != 0 && b5 != 1) {
+                if (b5 != 2) {
+                    if (b5 == 3) {
+                        if (this.j != -1) {
+                            v0e.g("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
+                        }
+                        x04Var.e();
+                    } else {
+                        wzb.a();
+                        return;
+                    }
+                } else {
+                    v0e.g("PesReader", "Unexpected start indicator reading extended header");
+                }
             }
-        } else if (!z2) {
-            bm.r(il8Var);
+            if (jd8Var.c == 0) {
+                x04Var.f();
+            }
+            this.c = (byte) 1;
+            this.d = 0;
+        }
+        int i7 = i;
+        while (jd8Var.a() > 0) {
+            byte b6 = this.c;
+            if (b6 != 0) {
+                eg1 eg1Var = this.b;
+                if (b6 != 1) {
+                    if (b6 != b3) {
+                        if (b6 == b4) {
+                            int a = jd8Var.a();
+                            int i8 = this.j;
+                            if (i8 == i5) {
+                                i3 = i6;
+                            } else {
+                                i3 = a - i8;
+                            }
+                            if (i3 > 0) {
+                                a -= i3;
+                                jd8Var.M(jd8Var.b + a);
+                            }
+                            x04Var.b(jd8Var);
+                            int i9 = this.j;
+                            if (i9 != i5) {
+                                int i10 = i9 - a;
+                                this.j = i10;
+                                if (i10 == 0) {
+                                    x04Var.e();
+                                    this.c = (byte) 1;
+                                    this.d = i6;
+                                }
+                            }
+                            i2 = i6;
+                            b = b4;
+                        } else {
+                            wzb.a();
+                            return;
+                        }
+                    } else {
+                        if (b(jd8Var, eg1Var.b, Math.min(10, this.i)) && b(jd8Var, null, this.i)) {
+                            eg1Var.l(i6);
+                            int i11 = 4;
+                            if (this.f) {
+                                eg1Var.n(4);
+                                eg1Var.n(1);
+                                eg1Var.n(1);
+                                long f = (eg1Var.f(b4) << 30) | (eg1Var.f(15) << 15) | eg1Var.f(15);
+                                eg1Var.n(1);
+                                if (!this.h && this.g) {
+                                    eg1Var.n(4);
+                                    eg1Var.n(1);
+                                    eg1Var.n(1);
+                                    eg1Var.n(1);
+                                    this.e.b((eg1Var.f(b4) << 30) | (eg1Var.f(15) << 15) | eg1Var.f(15));
+                                    this.h = true;
+                                }
+                                j = this.e.b(f);
+                            } else {
+                                j = -9223372036854775807L;
+                            }
+                            if (!this.k) {
+                                i11 = 0;
+                            }
+                            i7 |= i11;
+                            x04Var.g(i7, j);
+                            this.c = (byte) 3;
+                            this.d = 0;
+                            b4 = 3;
+                            i5 = -1;
+                            b3 = 2;
+                            i6 = 0;
+                        } else {
+                            b = b4;
+                            i2 = i6;
+                        }
+                    }
+                } else {
+                    b = b4;
+                    if (b(jd8Var, eg1Var.b, 9)) {
+                        if (e()) {
+                            b2 = 2;
+                        } else {
+                            b2 = 0;
+                        }
+                        this.c = b2;
+                        i2 = 0;
+                        this.d = 0;
+                    } else {
+                        i2 = 0;
+                    }
+                }
+            } else {
+                i2 = i6;
+                b = b4;
+                jd8Var.O(jd8Var.a());
+            }
+            b4 = b;
+            i6 = i2;
+            i5 = -1;
+            b3 = 2;
         }
     }
 
-    public final java.lang.String b(int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm8.b(int):java.lang.String");
-    }
-
-    public final boolean c() {
-        if (this.y && "inapp".equals(oj7.s1(this.a).n4.R0.f)) {
+    public final boolean b(jd8 jd8Var, byte[] bArr, int i) {
+        int min = Math.min(jd8Var.a(), i - this.d);
+        if (min <= 0) {
+            return true;
+        }
+        if (bArr == null) {
+            jd8Var.O(min);
+        } else {
+            jd8Var.k(this.d, min, bArr);
+        }
+        int i2 = this.d + min;
+        this.d = i2;
+        if (i2 == i) {
             return true;
         }
         return false;
     }
 
-    public final boolean d() {
-        if (this.n.getVisibility() != 0) {
-            jn8 a = bf3.c().a();
-            if (a != null) {
-                a.b();
-                bm.g3(new im8(this, (byte) 0), 300L);
-                return true;
-            }
-            this.h.setVisibility(0);
-            PhotoViewer photoViewer = this.b;
-            if (photoViewer.E != null && photoViewer.g0 != null) {
-                photoViewer.W();
-                photoViewer.W8.i(photoViewer.E, null, true);
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final void c(pbc pbcVar, re4 re4Var, mpc mpcVar) {
+        this.e = pbcVar;
+        this.a.h(re4Var, mpcVar);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.L) {
+    public final void d() {
+        this.c = (byte) 0;
+        this.d = 0;
+        this.h = false;
+        this.a.d();
+    }
+
+    public final boolean e() {
+        eg1 eg1Var = this.b;
+        eg1Var.l(0);
+        int f = eg1Var.f(24);
+        if (f != 1) {
+            wz8.q(f, "Unexpected start code prefix: ", "PesReader");
+            this.j = -1;
             return false;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public final void e() {
-        if (this.H && this.y) {
-            h("pauseVideo();");
-            this.H = false;
-            a(true);
+        eg1Var.n(8);
+        int f2 = eg1Var.f(16);
+        eg1Var.n(5);
+        this.k = eg1Var.e();
+        eg1Var.n(2);
+        this.f = eg1Var.e();
+        this.g = eg1Var.e();
+        eg1Var.n(6);
+        int f3 = eg1Var.f(8);
+        this.i = f3;
+        if (f2 == 0) {
+            this.j = -1;
+            return true;
         }
-    }
-
-    public final void f() {
-        if (!this.H && this.y) {
-            h("playVideo();");
-            this.H = true;
-            a(false);
+        int i = (f2 - 3) - f3;
+        this.j = i;
+        if (i < 0) {
+            v0e.g("PesReader", "Found negative packet payload size: " + this.j);
+            this.j = -1;
         }
-    }
-
-    public final void g(String str) {
-        String str2;
-        double ceil;
-        int videoDuration = getVideoDuration() / 1000;
-        ArrayList arrayList = this.w;
-        arrayList.clear();
-        if (videoDuration > 15) {
-            String[] split = str.split("\\|");
-            String l = o40.l(new StringBuilder(), split[0].split("\\$")[0], "2/");
-            String str3 = split[0].split("\\$N")[1];
-            if (split.length == 3) {
-                str2 = split[2].split("M#")[1];
-            } else if (split.length == 2) {
-                str2 = split[1].split("t#")[1];
-            } else {
-                str2 = split[3].split("M#")[1];
-            }
-            if (videoDuration <= 100) {
-                ceil = Math.ceil(videoDuration / 25.0f);
-            } else if (videoDuration <= 250) {
-                ceil = Math.ceil((videoDuration / 2.0f) / 25.0f);
-            } else if (videoDuration <= 500) {
-                ceil = Math.ceil((videoDuration / 4.0f) / 25.0f);
-            } else if (videoDuration <= 1000) {
-                ceil = Math.ceil((videoDuration / 5.0f) / 25.0f);
-            } else {
-                ceil = Math.ceil((videoDuration / 10.0f) / 25.0f);
-            }
-            int i = (int) ceil;
-            for (int i2 = 0; i2 < i; i2++) {
-                Locale locale = Locale.ROOT;
-                arrayList.add(l + "M" + i2 + str3 + "&sigh=" + str2);
-            }
-        }
-    }
-
-    public float getBufferedPosition() {
-        return this.K;
-    }
-
-    public int getCurrentPosition() {
-        return this.J;
-    }
-
-    public int getEmbedHeight() {
-        TLRPC.WebPage webPage = this.E;
-        if (webPage != null) {
-            return webPage.embed_height;
-        }
-        return 0;
-    }
-
-    public int getEmbedWidth() {
-        TLRPC.WebPage webPage = this.E;
-        if (webPage != null) {
-            return webPage.embed_width;
-        }
-        return 0;
-    }
-
-    public int getVideoDuration() {
-        return this.I;
-    }
-
-    public WebView getWebView() {
-        return this.f;
-    }
-
-    public final void h(String str) {
-        this.f.evaluateJavascript(str, null);
-    }
-
-    public final void i(long j) {
-        boolean z = this.H;
-        this.J = (int) j;
-        if (z) {
-            e();
-            bm.g3(new hu(this, j, (byte) 25), 100L);
-            return;
-        }
-        h("seekTo(" + Math.round(((float) j) / 1000.0f) + ", true);");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        gy3 gy3Var = this.f;
-        if (gy3Var.getParent() == this) {
-            TLRPC.WebPage webPage = this.E;
-            int i3 = webPage.embed_width;
-            int i4 = 100;
-            if (i3 == 0) {
-                i3 = 100;
-            }
-            int i5 = webPage.embed_height;
-            if (i5 != 0) {
-                i4 = i5;
-            }
-            int size = View.MeasureSpec.getSize(i);
-            int size2 = View.MeasureSpec.getSize(i2);
-            float f = i3;
-            float f2 = i4;
-            float min = Math.min(size / f, size2 / f2);
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) gy3Var.getLayoutParams();
-            int i6 = (int) (f * min);
-            layoutParams.width = i6;
-            int i7 = (int) (f2 * min);
-            layoutParams.height = i7;
-            layoutParams.topMargin = (size2 - i7) / 2;
-            layoutParams.leftMargin = (size - i6) / 2;
-        }
-        super.onMeasure(i, i2);
-    }
-
-    public void setPlaybackSpeed(float f) {
-        this.F = f;
-        if (this.n.getVisibility() != 0) {
-            if (this.y) {
-                h("setPlaybackSpeed(" + f + ");");
-                return;
-            }
-            return;
-        }
-        this.G = true;
-    }
-
-    public void setTouchDisabled(boolean z) {
-        this.L = z;
+        return true;
     }
 }

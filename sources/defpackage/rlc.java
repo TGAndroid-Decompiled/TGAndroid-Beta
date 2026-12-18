@@ -1,28 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public final class rlc implements Runnable {
-    public final slc a;
+import java.util.Iterator;
+import java.util.Map;
+public abstract class rlc implements Iterator {
+    public final Iterator a;
 
-    public rlc(slc slcVar) {
-        this.a = slcVar;
+    public rlc(Iterator it) {
+        it.getClass();
+        this.a = it;
+    }
+
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
     }
 
     @Override
-    public final void run() {
-        slc slcVar = this.a;
-        int i = slcVar.a;
-        ArrayList arrayList = slcVar.d;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            arrayList.clear();
-            TL_stories.TL_stories_getPeerMaxIDs tL_stories_getPeerMaxIDs = new TL_stories.TL_stories_getPeerMaxIDs();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                tL_stories_getPeerMaxIDs.id.add(oj7.s1(i).j1(((Long) arrayList2.get(i2)).longValue()));
-            }
-            ConnectionsManager.getInstance(i).sendRequestTyped(tL_stories_getPeerMaxIDs, new tc((byte) 0), new eh7(this, arrayList2, (byte) 18));
-        }
+    public final boolean hasNext() {
+        return this.a.hasNext();
+    }
+
+    @Override
+    public final Object next() {
+        return a(this.a.next());
+    }
+
+    @Override
+    public final void remove() {
+        this.a.remove();
     }
 }

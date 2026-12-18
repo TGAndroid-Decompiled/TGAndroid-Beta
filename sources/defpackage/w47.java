@@ -1,4 +1,4 @@
 package defpackage;
-public interface w47 {
-    void a(d37 d37Var);
+public final class w47 extends v47 {
+    public static final w47 r = new v47(new u47());
 }

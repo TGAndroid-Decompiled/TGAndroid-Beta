@@ -1,59 +1,107 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.TextUtils;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class e3d extends jic {
-    public static final int b = 0;
+public final class e3d extends AnimatorListenerAdapter {
+    public final byte a;
+    public final p3d b;
 
-    static {
-        jic.h(new jic());
+    public e3d(p3d p3dVar, byte b) {
+        this.a = b;
+        this.b = p3dVar;
     }
 
     @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        f3d f3dVar = (f3d) view;
-        r3d r3dVar = f3dVar.z0;
-        if (r3dVar != null) {
-            r3dVar.h.remove(f3dVar);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        p3d p3dVar = this.b;
+        switch (b) {
+            case 0:
+                View[] viewArr = p3dVar.e;
+                View[] viewArr2 = p3dVar.e;
+                if (viewArr[1] != null) {
+                    p3dVar.G();
+                    p3dVar.h.put(p3dVar.f[1], viewArr2[1]);
+                    p3dVar.removeView(viewArr2[1]);
+                    p3dVar.F(viewArr2[0], 0.0f);
+                    viewArr2[1] = null;
+                }
+                p3dVar.W = null;
+                p3dVar.x(true);
+                f3d f3dVar = p3dVar.Q;
+                if (f3dVar != null) {
+                    f3dVar.w.invalidate();
+                    p3dVar.Q.w.m1();
+                    p3dVar.Q.invalidate();
+                }
+                p3dVar.u();
+                p3dVar.N.e();
+                return;
+            case 1:
+                p3dVar.x = null;
+                View[] viewArr3 = p3dVar.e;
+                if (viewArr3[1] != null) {
+                    if (!p3dVar.J) {
+                        p3dVar.G();
+                    }
+                    p3dVar.h.put(p3dVar.f[1], viewArr3[1]);
+                    p3dVar.removeView(viewArr3[1]);
+                    viewArr3[1].setVisibility(8);
+                    viewArr3[1] = null;
+                }
+                p3dVar.y = false;
+                p3dVar.M = false;
+                f3d f3dVar2 = p3dVar.Q;
+                if (f3dVar2 != null) {
+                    f3dVar2.setEnabled(true);
+                }
+                p3dVar.x(false);
+                p3dVar.u();
+                p3dVar.N.e();
+                return;
+            case 2:
+                p3dVar.x = null;
+                View[] viewArr4 = p3dVar.e;
+                View view = viewArr4[1];
+                if (view != null) {
+                    p3dVar.removeView(view);
+                    viewArr4[1] = null;
+                }
+                p3dVar.y = false;
+                f3d f3dVar3 = p3dVar.Q;
+                if (f3dVar3 != null) {
+                    f3dVar3.setEnabled(true);
+                    f3d f3dVar4 = p3dVar.Q;
+                    f3dVar4.N = false;
+                    f3dVar4.a = 1.0f;
+                    f3dVar4.w.m1();
+                    p3dVar.Q.invalidate();
+                    return;
+                }
+                return;
+            default:
+                p3dVar.x = null;
+                View[] viewArr5 = p3dVar.e;
+                if (viewArr5[1] != null) {
+                    if (!p3dVar.J) {
+                        p3dVar.G();
+                    }
+                    p3dVar.h.put(p3dVar.f[1], viewArr5[1]);
+                    p3dVar.removeView(viewArr5[1]);
+                    viewArr5[1].setVisibility(8);
+                    viewArr5[1] = null;
+                }
+                p3dVar.y = false;
+                p3dVar.M = false;
+                f3d f3dVar5 = p3dVar.Q;
+                if (f3dVar5 != null) {
+                    f3dVar5.setEnabled(true);
+                }
+                p3dVar.x(false);
+                p3dVar.u();
+                p3dVar.N.e();
+                return;
         }
-        ValueAnimator valueAnimator = f3dVar.C0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        f3dVar.A0 = 1.0f;
-        f3dVar.E.setAlpha(1.0f);
-        f3dVar.y0 = (TL_wallet.nftItem) kicVar.H;
-        f3dVar.z0 = (r3d) kicVar.I;
-        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
-        savedStarGift.gift = f3dVar.y0.gift;
-        f3dVar.k(false, true, 0.0f);
-        f3dVar.i(savedStarGift, true, false);
-        r3d r3dVar2 = f3dVar.z0;
-        if (r3dVar2 != null) {
-            r3dVar2.i(f3dVar);
-        }
-    }
-
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        ?? m35Var = new m35(i, cybVar, context);
-        m35Var.A0 = 1.0f;
-        m35Var.setStateListAnimator(null);
-        m35Var.setWillNotDraw(false);
-        return m35Var;
-    }
-
-    @Override
-    public final boolean e(kic kicVar, kic kicVar2) {
-        return TextUtils.equals(((TL_wallet.nftItem) kicVar.H).address, ((TL_wallet.nftItem) kicVar2.H).address);
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
     }
 }

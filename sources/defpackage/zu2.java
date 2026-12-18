@@ -1,213 +1,141 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.SQLite.SQLiteDatabase;
-public abstract class zu2 {
-    public static float A(float f, float f2, float f3, float f4) {
-        return f4 - ((f + f2) / f3);
+import java.util.List;
+public final class zu2 implements ipa {
+    public final hp9 a;
+    public long b;
+
+    public zu2(List list, List list2) {
+        boolean z;
+        sz5 p = uz5.p();
+        if (list.size() == list2.size()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        nif.f(z);
+        for (int i = 0; i < list.size(); i++) {
+            p.c(new yu2((ipa) list.get(i), (List) list2.get(i)));
+        }
+        this.a = p.g();
+        this.b = -9223372036854775807L;
     }
 
-    public static float B(float f, float f2, float f3, float f4) {
-        return Math.max(f4, (f - f2) / f3);
-    }
-
-    public static void C(ju3 ju3Var, ju3 ju3Var2) {
-        if (ju3Var != ju3Var2) {
-            if (ju3Var2 != null) {
-                ju3Var2.d(null);
+    @Override
+    public final boolean f() {
+        int i = 0;
+        while (true) {
+            hp9 hp9Var = this.a;
+            if (i >= hp9Var.d) {
+                return false;
             }
-            if (ju3Var != null) {
-                ju3Var.c(null);
+            if (((yu2) hp9Var.get(i)).a.f()) {
+                return true;
             }
+            i++;
         }
     }
 
-    public static boolean a(int i, int i2, int i3) {
-        switch (i) {
-            case 1:
-                if (((i2 + i3) & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if ((i2 & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (i3 % 3 == 0) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if ((i2 + i3) % 3 == 0) {
-                    return true;
-                }
-                return false;
-            case 5:
-                if ((((i3 / 3) + (i2 / 2)) & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 6:
-                if ((i2 * i3) % 6 == 0) {
-                    return true;
-                }
-                return false;
-            case 7:
-                if ((i2 * i3) % 6 < 3) {
-                    return true;
-                }
-                return false;
-            default:
-                if (((((i2 * i3) % 3) + i2 + i3) & 1) == 0) {
-                    return true;
-                }
-                return false;
+    @Override
+    public final long i() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (true) {
+            hp9 hp9Var = this.a;
+            if (i >= hp9Var.d) {
+                break;
+            }
+            long i2 = ((yu2) hp9Var.get(i)).a.i();
+            if (i2 != Long.MIN_VALUE) {
+                j = Math.min(j, i2);
+            }
+            i++;
         }
+        if (j == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return j;
     }
 
-    public static wu2 b() {
-        return new lu2();
-    }
-
-    public static dv2 c() {
-        return new lu2();
-    }
-
-    public static wu2 d() {
-        ?? lu2Var = new lu2();
-        lu2Var.d = Collections.EMPTY_SET;
-        return lu2Var;
-    }
-
-    public static byte e(int i) {
-        byte b = 1;
-        if (i != 1) {
-            b = 2;
-            if (i != 2) {
-                b = 3;
-                if (i != 3) {
-                    if (i == 4) {
-                        return (byte) 4;
+    @Override
+    public final boolean u(wm6 wm6Var) {
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        do {
+            long i = i();
+            if (i == Long.MIN_VALUE) {
+                return z3;
+            }
+            int i2 = 0;
+            z = false;
+            while (true) {
+                hp9 hp9Var = this.a;
+                if (i2 < hp9Var.d) {
+                    long i3 = ((yu2) hp9Var.get(i2)).a.i();
+                    if (i3 != Long.MIN_VALUE && i3 <= wm6Var.a) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
                     }
-                    throw null;
+                    if (i3 == i || z2) {
+                        z |= ((yu2) hp9Var.get(i2)).a.u(wm6Var);
+                    }
+                    i2++;
+                } else {
+                    z3 |= z;
                 }
             }
+        } while (z);
+        return z3;
+    }
+
+    @Override
+    public final long v() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        long j2 = Long.MAX_VALUE;
+        while (true) {
+            hp9 hp9Var = this.a;
+            if (i >= hp9Var.d) {
+                break;
+            }
+            yu2 yu2Var = (yu2) hp9Var.get(i);
+            long v = yu2Var.a.v();
+            uz5 uz5Var = yu2Var.b;
+            if ((uz5Var.contains(1) || uz5Var.contains(2) || uz5Var.contains(4)) && v != Long.MIN_VALUE) {
+                j = Math.min(j, v);
+            }
+            if (v != Long.MIN_VALUE) {
+                j2 = Math.min(j2, v);
+            }
+            i++;
         }
-        return b;
-    }
-
-    public static float f(float f, float f2, float f3, float f4) {
-        return (f * f2) + f3 + f4;
-    }
-
-    public static float g(float f, float f2, float f3, float f4, float f5) {
-        return Math.max(f5, Math.min(f4, (f - f2) / f3));
-    }
-
-    public static int h(int i, int i2, String str) {
-        return (str.hashCode() + i) * i2;
-    }
-
-    public static int i(int i, int i2, ArrayList arrayList) {
-        return i2 - (arrayList.size() + i);
-    }
-
-    public static Bundle j(String str, boolean z) {
-        Bundle bundle = new Bundle();
-        bundle.putBoolean(str, z);
-        return bundle;
-    }
-
-    public static LinearLayout k(Activity activity, int i) {
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(i);
-        return linearLayout;
-    }
-
-    public static String l(int i, int i2, String str) {
-        return str.substring(i2, str.length() - i);
-    }
-
-    public static String m(String str, StringBuilder sb) {
-        return str + ((Object) sb);
-    }
-
-    public static StringBuilder n(String str, int i, String str2, int i2, String str3) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        sb.append(i2);
-        sb.append(str3);
-        return sb;
-    }
-
-    public static void o() {
-    }
-
-    public static void p(float f, int i, int i2, TextView textView, String str) {
-        textView.setTextSize(i, f);
-        textView.setText(ki6.M0(i2, str));
-    }
-
-    public static void q(ym3 ym3Var, int i, ArrayList arrayList) {
-        arrayList.add(new wm3(ym3Var, i));
-    }
-
-    public static void r(TextView textView, int i, float f) {
-        textView.setTextSize(i, f);
-        textView.setTypeface(bm.o());
-    }
-
-    public static void s(TextView textView, int i, cyb cybVar, int i2, float f) {
-        izb.X(textView, i, cybVar);
-        textView.setTextSize(i2, f);
-        textView.setTypeface(bm.o());
-    }
-
-    public static void t(Object obj) {
-        if (obj == null) {
-            return;
+        if (j != Long.MAX_VALUE) {
+            this.b = j;
+            return j;
+        } else if (j2 == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        } else {
+            long j3 = this.b;
+            if (j3 != -9223372036854775807L) {
+                return j3;
+            }
+            return j2;
         }
-        rfc.e();
     }
 
-    public static void u(String str, int i, m41 m41Var, int i2, int i3) {
-        m41Var.Q(i2, i3, ki6.M0(i, str)).j();
-    }
-
-    public static void v(StringBuilder sb, int i, String str, int i2, String str2) {
-        sb.append(i);
-        sb.append(str);
-        sb.append(i2);
-        sb.append(str2);
-    }
-
-    public static void w(SQLiteDatabase sQLiteDatabase, String str) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-    }
-
-    public static void x(SQLiteDatabase sQLiteDatabase, String str, String str2) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-    }
-
-    public static void y(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
-    }
-
-    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
-        sQLiteDatabase.executeFast(str4).stepThis().dispose();
+    @Override
+    public final void w(long j) {
+        int i = 0;
+        while (true) {
+            hp9 hp9Var = this.a;
+            if (i < hp9Var.d) {
+                ((yu2) hp9Var.get(i)).w(j);
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

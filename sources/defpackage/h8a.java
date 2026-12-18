@@ -1,10 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class h8a {
-    public static final rq4 d = new rq4(new u89(new ol1(':', (byte) 0), (byte) 13));
-    public static final rq4 e = new rq4(new u89(new ol1('*', (byte) 0), (byte) 13));
-    public final ArrayList a = new ArrayList();
-    public byte b = 0;
-    public int c;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+public final class h8a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final List a;
+
+    public h8a(List list) {
+        this.a = list;
+    }
+
+    @Override
+    public final Object call(long j) {
+        return RtpTransceiver.d(j, this.a);
+    }
+
+    @Override
+    public final void run(long j) {
+        RtpSender.c(j, this.a);
+    }
 }

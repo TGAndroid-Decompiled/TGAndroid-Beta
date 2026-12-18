@@ -1,17 +1,20 @@
 package defpackage;
-public final class k85 implements zmc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public k85(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
+import java.util.concurrent.Executor;
+public interface k85 {
+    void b();
 
-    @Override
-    public final void a(java.lang.Object r19, java.lang.Object r20, java.lang.Object r21, java.lang.Object r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k85.a(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object):void");
-    }
+    void c(e85 e85Var, l85 l85Var, long j);
+
+    void d(l85 l85Var);
+
+    void e(Executor executor, ni3 ni3Var);
+
+    void f(p97 p97Var);
+
+    void flush();
+
+    void g(i85 i85Var);
+
+    void release();
 }

@@ -1,32 +1,70 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class oid extends c4 implements gn9 {
-    public static final Parcelable.Creator<oid> CREATOR = new vgd((byte) 10);
-    public final ArrayList a;
-    public final String b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+public abstract class oid extends Drawable {
+    private final Path a = new Path();
+    public final Paint b;
+    public final hn c;
 
-    public oid(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    public oid() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.c = new hn(new m6d(this, (byte) 20), 350L, i83.h, 0);
     }
 
     @Override
-    public final Status a() {
-        if (this.b != null) {
-            return Status.e;
-        }
-        return Status.r;
+    public final void draw(Canvas canvas) {
+        float d = this.c.d(true);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float width = getBounds().width();
+        float f = 0.57f * width;
+        this.a.rewind();
+        float f2 = f / 2.0f;
+        this.a.moveTo(centerX - cm.U1(f2, (-f) / 2.0f, d), centerY);
+        float f3 = f2 + centerX;
+        this.a.lineTo(f3, centerY);
+        float f4 = f3 - (0.27f * width);
+        float f5 = (0.54f * width) / 2.0f;
+        this.a.moveTo(f4, centerY - f5);
+        this.a.lineTo(f3, centerY);
+        this.a.lineTo(f4, f5 + centerY);
+        canvas.save();
+        Paint paint = this.b;
+        paint.setStrokeWidth(cm.M(2.0f));
+        canvas.translate(0.0f, (-width) * 0.1f * d);
+        canvas.rotate(d * 90.0f, centerX, centerY);
+        canvas.drawPath(this.a, paint);
+        canvas.restore();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.n(parcel, 1, this.a);
-        q9f.l(parcel, 2, this.b);
-        q9f.s(parcel, r);
+    public final int getIntrinsicHeight() {
+        return cm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return cm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

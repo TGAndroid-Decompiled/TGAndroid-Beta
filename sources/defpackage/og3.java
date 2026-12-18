@@ -1,3 +1,16 @@
 package defpackage;
-public final class og3 extends c2 implements ng3 {
+public class og3 {
+    public final co9 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+
+    public og3(co9 co9Var, int i, int i2, int i3, int i4) {
+        this.a = co9Var;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+    }
 }

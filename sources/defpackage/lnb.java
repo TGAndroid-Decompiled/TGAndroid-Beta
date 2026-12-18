@@ -1,22 +1,33 @@
 package defpackage;
-public abstract class lnb {
-    public static void a(StringBuilder sb, Object obj, vv4 vv4Var) {
-        boolean z;
-        if (vv4Var != null) {
-            sb.append((CharSequence) vv4Var.invoke(obj));
-            return;
-        }
-        if (obj == null) {
-            z = true;
-        } else {
-            z = obj instanceof CharSequence;
-        }
-        if (z) {
-            sb.append((CharSequence) obj);
-        } else if (obj instanceof Character) {
-            sb.append(((Character) obj).charValue());
-        } else {
-            sb.append((CharSequence) obj.toString());
+public final class lnb implements Runnable {
+    public final byte a;
+    public final onb b;
+
+    public lnb(onb onbVar, byte b) {
+        this.a = b;
+        this.b = onbVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        onb onbVar = this.b;
+        switch (b) {
+            case 0:
+                onbVar.u = false;
+                onbVar.w = true;
+                v18.f(onbVar.c).k(332, onbVar, Boolean.FALSE);
+                return;
+            case 1:
+                onbVar.z = false;
+                return;
+            case 2:
+                onbVar.k.clear();
+                onbVar.d(true);
+                return;
+            default:
+                v18.f(onbVar.c).k(332, onbVar);
+                return;
         }
     }
 }

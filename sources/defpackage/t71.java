@@ -1,28 +1,54 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-public final class t71 implements Runnable {
-    public final byte a;
-    public final l81 b;
-    public final p c;
-    public final b81 d;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+public final class t71 {
+    public static final String c;
+    public static final Set d;
+    public static final t71 e;
+    public static final t71 f;
+    public final String a;
+    public final String b;
 
-    public t71(l81 l81Var, p pVar, b81 b81Var, byte b) {
-        this.a = b;
-        this.b = l81Var;
-        this.c = pVar;
-        this.d = b81Var;
+    static {
+        String a = ilf.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
+        c = a;
+        String a2 = ilf.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
+        String a3 = ilf.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
+        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new k94("proto"), new k94("json"))));
+        e = new t71(a, null);
+        f = new t71(a2, a3);
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Utilities.e.b(new t71(this.b, this.c, this.d, (byte) 1));
-                return;
-            default:
-                this.b.h0(this.c, this.d);
-                return;
+    public t71(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public static t71 a(byte[] bArr) {
+        String str = new String(bArr, Charset.forName("UTF-8"));
+        String str2 = null;
+        if (str.startsWith("1$")) {
+            String[] split = str.substring(2).split("\\Q\\\\E", 2);
+            if (split.length == 2) {
+                String str3 = split[0];
+                if (!str3.isEmpty()) {
+                    String str4 = split[1];
+                    if (!str4.isEmpty()) {
+                        str2 = str4;
+                    }
+                    return new t71(str3, str2);
+                }
+                nn6.k("Missing endpoint in CCTDestination extras");
+                return null;
+            }
+            nn6.k("Extra is not a valid encoded LegacyFlgDestination");
+            return null;
         }
+        nn6.k("Version marker missing from extras");
+        return null;
     }
 }

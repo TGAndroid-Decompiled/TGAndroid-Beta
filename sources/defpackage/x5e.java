@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class x5e {
-    public static final w36 a(w36 w36Var) {
-        w36Var.getClass();
-        if (w36Var.d().c()) {
-            return w36Var;
+public final class x5e implements j58 {
+    public static final x5e a = new Object();
+
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return new ly7(w36Var);
+        throw new ClassCastException();
     }
 }

@@ -1,9 +1,5 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.List;
-public interface ew5 {
-    List a();
-
-    Object b(Context context);
+import android.os.IInterface;
+public interface ew5 extends IInterface {
 }

@@ -1,70 +1,54 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
-public final class ti7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+import android.content.Context;
+public final class ti7 extends bf2 {
+    public int qe;
+    public int re;
+    public int se;
+    public final ui7 te;
 
-    public ti7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    public ti7(ui7 ui7Var, Context context, int i, f6c f6cVar) {
+        super(context, i, true, null, f6cVar);
+        this.te = ui7Var;
+        this.qe = Integer.MAX_VALUE;
+        this.re = Integer.MAX_VALUE;
+        this.se = -1;
     }
 
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) oj7.s1(k5Var.a).T.f(j);
-        if (dialog == null) {
-            return false;
-        }
-        return b(k5Var, j, dialog, false);
+    @Override
+    public final a7b b3() {
+        return a7b.d(1, this, this.te.I);
     }
 
-    public final boolean b(defpackage.k5 r10, long r11, org.telegram.tgnet.TLRPC.Dialog r13, boolean r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ti7.b(k5, long, org.telegram.tgnet.TLRPC$Dialog, boolean):boolean");
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = oj7.w5;
-        if ((i & 512) > 0) {
-            return true;
-        }
+    @Override
+    public final boolean isPressed() {
         return false;
     }
 
-    public final boolean d() {
-        if (this.a == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (c()) {
-            int i = this.g;
-            int i2 = oj7.w5;
-            if ((i & 1024) > 0) {
-                return true;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int f1;
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.Hb.x0 && i2 != 0 && this.qe != Integer.MAX_VALUE && i4 != 0 && this.re != Integer.MAX_VALUE) {
+            int i5 = this.se;
+            int i6 = 0;
+            if (getMessageObject() == null) {
+                f1 = 0;
+            } else {
+                f1 = getMessageObject().f1();
             }
-            return false;
+            if (i5 == f1) {
+                if (!this.te.D0) {
+                    setTranslationY(-(i2 - this.qe));
+                    animate().translationY(0.0f).setDuration(320L).setInterpolator(i83.h).start();
+                }
+                this.qe = getTop();
+                this.re = getBottom();
+                if (getMessageObject() != null) {
+                    i6 = getMessageObject().f1();
+                }
+                this.se = i6;
+            }
         }
-        return false;
     }
 }

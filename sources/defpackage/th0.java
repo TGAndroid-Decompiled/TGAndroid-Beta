@@ -1,23 +1,84 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public abstract class th0 extends BasePendingResult implements uh0 {
-    public final yo o;
-    public final ap p;
+import org.telegram.ui.ActionBar.e;
+public final class th0 implements s31 {
+    public final byte a;
+    public final e b;
 
-    public th0(ap apVar, rhd rhdVar) {
-        super(rhdVar);
-        n7f.i(rhdVar, "GoogleApiClient must not be null");
-        n7f.i(apVar, "Api must not be null");
-        this.o = apVar.b;
-        this.p = apVar;
+    public th0(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    public abstract void n(b65 b65Var);
+    @Override
+    public final boolean a() {
+        byte b = this.a;
+        return true;
+    }
 
-    public final void o(Status status) {
-        n7f.a("Failed result must not be success", !status.b());
-        a(d(status));
+    @Override
+    public final void b(float f) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void c(w41 w41Var) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override
+    public final int e(int i) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                if (eVar.isSupportEdgeToEdge()) {
+                    return cm.n;
+                }
+                return 0;
+            default:
+                return eVar.getBottomInset();
+        }
+    }
+
+    @Override
+    public final boolean f(int i) {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override
+    public final void g(w41 w41Var) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final int h(int i) {
+        byte b = this.a;
+        return 0;
+    }
+
+    private final void i(float f) {
+    }
+
+    private final void j(float f) {
+    }
+
+    private final void k(w41 w41Var) {
+    }
+
+    private final void l(w41 w41Var) {
+    }
+
+    private final void m(w41 w41Var) {
+    }
+
+    private final void n(w41 w41Var) {
     }
 }

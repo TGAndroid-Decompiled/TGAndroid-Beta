@@ -1,171 +1,673 @@
 package defpackage;
 
-import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class yn extends View {
-    public final byte a;
-    public final byte b;
-    public final byte c;
-    public int d;
-    public final ArrayList e;
-    public float f;
-    public float h;
-    public Integer n;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class yn extends Drawable implements Drawable.Callback {
+    public static final int N = 0;
+    public boolean H;
+    public vn I;
+    public dce J;
+    public boolean M;
+    public vn a;
+    public Rect b;
+    public Drawable c;
+    public Drawable d;
+    public boolean f;
+    public boolean n;
+    public o1 r;
+    public long s;
+    public long w;
+    public lo x;
+    public vn y;
+    public int e = 255;
+    public int h = -1;
+    public int K = -1;
+    public int L = -1;
 
-    public yn(Context context) {
-        super(context);
-        this.e = new ArrayList();
-        this.a = (byte) 20;
-        this.b = (byte) 60;
-        this.c = (byte) 60;
+    public yn(vn vnVar, Resources resources) {
+        i(new vn(vnVar, this, resources));
+        onStateChange(getState());
+        jumpToCurrentState();
     }
 
-    public final void a(ae9 ae9Var) {
-        TLRPC.TL_availableReaction tL_availableReaction;
-        TLRPC.TL_availableReaction tL_availableReaction2;
-        TLRPC.Document document;
-        qm l;
-        String V;
-        if (ae9Var.f != null) {
-            tL_availableReaction = (TLRPC.TL_availableReaction) sy6.d0(ilc.t0).r.get(ae9Var.f);
-        } else {
-            tL_availableReaction = null;
-        }
-        if (tL_availableReaction == null) {
-            document = qm.e(ilc.t0, ae9Var.g);
-            if (document != null && (V = db7.V(document, null, null)) != null) {
-                tL_availableReaction = (TLRPC.TL_availableReaction) sy6.d0(ilc.t0).r.get(V);
-            }
-            tL_availableReaction2 = tL_availableReaction;
-        } else {
-            tL_availableReaction2 = tL_availableReaction;
-            document = null;
-        }
-        ArrayList arrayList = this.e;
-        if (document == null) {
-            if (tL_availableReaction2 != null) {
-                ImageReceiver imageReceiver = new ImageReceiver(null);
-                imageReceiver.p0(this);
-                int i = this.d;
-                this.d = i + 1;
-                imageReceiver.w1 = Integer.toString(i);
-                vt5 b = vt5.b(tL_availableReaction2.around_animation);
-                StringBuilder sb = new StringBuilder();
-                byte b2 = this.b;
-                sb.append((int) b2);
-                sb.append("_");
-                sb.append((int) b2);
-                sb.append("_nolimit");
-                imageReceiver.d0(b, sb.toString(), null, "tgs", tL_availableReaction2, 1);
-                imageReceiver.M(0);
-                imageReceiver.I();
-                arrayList.add(imageReceiver);
-                invalidate();
-                return;
-            }
-            l = qm.m(2, ae9Var.g, null, ilc.t0);
-        } else {
-            l = qm.l(2, ilc.t0, document);
-        }
-        if (this.n != null) {
-            l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));
-        }
-        sm a = sm.a(l, false, !l.c());
-        a.f(this);
-        arrayList.add(a);
-        invalidate();
+    public static defpackage.yn c(android.content.Context r24, android.content.res.Resources r25, android.content.res.XmlResourceParser r26, android.util.AttributeSet r27, android.content.res.Resources.Theme r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yn.c(android.content.Context, android.content.res.Resources, android.content.res.XmlResourceParser, android.util.AttributeSet, android.content.res.Resources$Theme):yn");
     }
 
-    public final void b(float f, float f2) {
-        setTranslationX(f - (getMeasuredWidth() / 2.0f));
-        float measuredHeight = f2 - (getMeasuredHeight() / 2.0f);
-        this.f = measuredHeight;
-        setTranslationY(measuredHeight + this.h);
+    public final void a(boolean r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yn.a(boolean):void");
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = bm.M(this.c);
-        int M2 = bm.M(this.b);
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                Object obj = arrayList.get(i);
-                if (obj instanceof ImageReceiver) {
-                    ImageReceiver imageReceiver = (ImageReceiver) obj;
-                    float f = M2;
-                    imageReceiver.i0((getMeasuredWidth() - M2) / 2.0f, (getMeasuredHeight() - M2) / 2.0f, f, f);
-                    imageReceiver.h(canvas, null);
-                } else if (obj instanceof sm) {
-                    sm smVar = (sm) obj;
-                    smVar.e((int) ((getMeasuredWidth() - M) / 2.0f), (int) ((getMeasuredHeight() - M) / 2.0f), (int) ((getMeasuredWidth() + M) / 2.0f), (int) ((getMeasuredHeight() + M) / 2.0f));
-                    smVar.b(canvas);
-                    if (smVar.c()) {
-                        smVar.d(this);
-                        arrayList.remove(smVar);
+    public final void applyTheme(Resources.Theme theme) {
+        b(theme);
+        onStateChange(getState());
+    }
+
+    public final void b(Resources.Theme theme) {
+        vn vnVar = this.a;
+        if (theme != null) {
+            vnVar.c();
+            int i = vnVar.h;
+            Drawable[] drawableArr = vnVar.g;
+            for (int i2 = 0; i2 < i; i2++) {
+                Drawable drawable = drawableArr[i2];
+                if (drawable != null && drawable.canApplyTheme()) {
+                    drawableArr[i2].applyTheme(theme);
+                    vnVar.e |= drawableArr[i2].getChangingConfigurations();
+                }
+            }
+            Resources resources = theme.getResources();
+            if (resources != null) {
+                vnVar.b = resources;
+                int i3 = resources.getDisplayMetrics().densityDpi;
+                if (i3 == 0) {
+                    i3 = 160;
+                }
+                int i4 = vnVar.c;
+                vnVar.c = i3;
+                if (i4 != i3) {
+                    vnVar.m = false;
+                    vnVar.j = false;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        vnVar.getClass();
+    }
+
+    @Override
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
+    }
+
+    public final void d(Drawable drawable) {
+        lo loVar = this.x;
+        if (loVar == null) {
+            loVar = new lo();
+            this.x = loVar;
+        }
+        loVar.b = drawable.getCallback();
+        drawable.setCallback(loVar);
+        try {
+            if (this.a.y <= 0 && this.f) {
+                drawable.setAlpha(this.e);
+            }
+            vn vnVar = this.a;
+            if (vnVar.C) {
+                drawable.setColorFilter(vnVar.B);
+            } else {
+                if (vnVar.F) {
+                    drawable.setTintList(vnVar.D);
+                }
+                vn vnVar2 = this.a;
+                if (vnVar2.G) {
+                    drawable.setTintMode(vnVar2.E);
+                }
+            }
+            drawable.setVisible(isVisible(), true);
+            drawable.setDither(this.a.w);
+            drawable.setState(getState());
+            drawable.setLevel(getLevel());
+            drawable.setBounds(getBounds());
+            drawable.setLayoutDirection(getLayoutDirection());
+            drawable.setAutoMirrored(this.a.A);
+            Rect rect = this.b;
+            if (rect != null) {
+                drawable.setHotspotBounds(rect.left, rect.top, rect.right, rect.bottom);
+            }
+        } finally {
+            lo loVar2 = this.x;
+            loVar2.b = null;
+            drawable.setCallback((Drawable.Callback) loVar2.b);
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            drawable.draw(canvas);
+        }
+        Drawable drawable2 = this.d;
+        if (drawable2 != null) {
+            drawable2.draw(canvas);
+        }
+    }
+
+    public final void e() {
+        boolean z;
+        Drawable drawable = this.d;
+        boolean z2 = true;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
+            this.d = null;
+            z = true;
+        } else {
+            z = false;
+        }
+        Drawable drawable2 = this.c;
+        if (drawable2 != null) {
+            drawable2.jumpToCurrentState();
+            if (this.f) {
+                this.c.setAlpha(this.e);
+            }
+        }
+        if (this.w != 0) {
+            this.w = 0L;
+            z = true;
+        }
+        if (this.s != 0) {
+            this.s = 0L;
+        } else {
+            z2 = z;
+        }
+        if (z2) {
+            invalidateSelf();
+        }
+    }
+
+    public final Drawable f() {
+        if (!this.n && super.mutate() == this) {
+            vn vnVar = new vn(this.I, this, null);
+            vnVar.I = vnVar.I.clone();
+            vnVar.J = vnVar.J.clone();
+            i(vnVar);
+            this.n = true;
+        }
+        return this;
+    }
+
+    public final Drawable g() {
+        if (!this.H) {
+            f();
+            vn vnVar = this.y;
+            vnVar.I = vnVar.I.clone();
+            vnVar.J = vnVar.J.clone();
+            this.H = true;
+        }
+        return this;
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.e;
+    }
+
+    @Override
+    public final int getChangingConfigurations() {
+        return super.getChangingConfigurations() | this.a.getChangingConfigurations();
+    }
+
+    @Override
+    public final Drawable.ConstantState getConstantState() {
+        boolean z;
+        vn vnVar = this.a;
+        if (vnVar.u) {
+            z = vnVar.v;
+        } else {
+            vnVar.c();
+            vnVar.u = true;
+            int i = vnVar.h;
+            Drawable[] drawableArr = vnVar.g;
+            int i2 = 0;
+            while (true) {
+                if (i2 < i) {
+                    if (drawableArr[i2].getConstantState() == null) {
+                        vnVar.v = false;
+                        z = false;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    vnVar.v = true;
+                    z = true;
+                    break;
+                }
+            }
+        }
+        if (z) {
+            this.a.d = getChangingConfigurations();
+            return this.a;
+        }
+        return null;
+    }
+
+    @Override
+    public final Drawable getCurrent() {
+        return this.c;
+    }
+
+    @Override
+    public final void getHotspotBounds(Rect rect) {
+        Rect rect2 = this.b;
+        if (rect2 != null) {
+            rect.set(rect2);
+        } else {
+            super.getHotspotBounds(rect);
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        vn vnVar = this.a;
+        if (vnVar.l) {
+            if (!vnVar.m) {
+                vnVar.b();
+            }
+            return vnVar.o;
+        }
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            return drawable.getIntrinsicHeight();
+        }
+        return -1;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        vn vnVar = this.a;
+        if (vnVar.l) {
+            if (!vnVar.m) {
+                vnVar.b();
+            }
+            return vnVar.n;
+        }
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            return drawable.getIntrinsicWidth();
+        }
+        return -1;
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        vn vnVar = this.a;
+        if (vnVar.l) {
+            if (!vnVar.m) {
+                vnVar.b();
+            }
+            return vnVar.q;
+        }
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            return drawable.getMinimumHeight();
+        }
+        return 0;
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        vn vnVar = this.a;
+        if (vnVar.l) {
+            if (!vnVar.m) {
+                vnVar.b();
+            }
+            return vnVar.p;
+        }
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            return drawable.getMinimumWidth();
+        }
+        return 0;
+    }
+
+    @Override
+    public final int getOpacity() {
+        Drawable drawable = this.c;
+        int i = -2;
+        if (drawable != null && drawable.isVisible()) {
+            vn vnVar = this.a;
+            if (vnVar.r) {
+                return vnVar.s;
+            }
+            vnVar.c();
+            int i2 = vnVar.h;
+            Drawable[] drawableArr = vnVar.g;
+            if (i2 > 0) {
+                i = drawableArr[0].getOpacity();
+            }
+            for (int i3 = 1; i3 < i2; i3++) {
+                i = Drawable.resolveOpacity(i, drawableArr[i3].getOpacity());
+            }
+            vnVar.s = i;
+            vnVar.r = true;
+        }
+        return i;
+    }
+
+    @Override
+    public final void getOutline(Outline outline) {
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            drawable.getOutline(outline);
+        }
+    }
+
+    @Override
+    public final boolean getPadding(Rect rect) {
+        vn vnVar = this.a;
+        Rect rect2 = null;
+        boolean z = false;
+        if (!vnVar.i) {
+            Rect rect3 = vnVar.k;
+            if (rect3 == null && !vnVar.j) {
+                vnVar.c();
+                Rect rect4 = new Rect();
+                int i = vnVar.h;
+                Drawable[] drawableArr = vnVar.g;
+                for (int i2 = 0; i2 < i; i2++) {
+                    if (drawableArr[i2].getPadding(rect4)) {
+                        if (rect2 == null) {
+                            rect2 = new Rect(0, 0, 0, 0);
+                        }
+                        int i3 = rect4.left;
+                        if (i3 > rect2.left) {
+                            rect2.left = i3;
+                        }
+                        int i4 = rect4.top;
+                        if (i4 > rect2.top) {
+                            rect2.top = i4;
+                        }
+                        int i5 = rect4.right;
+                        if (i5 > rect2.right) {
+                            rect2.right = i5;
+                        }
+                        int i6 = rect4.bottom;
+                        if (i6 > rect2.bottom) {
+                            rect2.bottom = i6;
+                        }
                     }
                 }
-                i++;
+                vnVar.j = true;
+                vnVar.k = rect2;
             } else {
-                return;
+                rect2 = rect3;
+            }
+        }
+        if (rect2 != null) {
+            rect.set(rect2);
+            if ((rect2.left | rect2.top | rect2.bottom | rect2.right) != 0) {
+                z = true;
+            }
+        } else {
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                z = drawable.getPadding(rect);
+            } else {
+                z = super.getPadding(rect);
+            }
+        }
+        if (this.a.A && getLayoutDirection() == 1) {
+            int i7 = rect.left;
+            rect.left = rect.right;
+            rect.right = i7;
+        }
+        return z;
+    }
+
+    public final boolean h(int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yn.h(int):boolean");
+    }
+
+    public final void i(vn vnVar) {
+        this.a = vnVar;
+        int i = this.h;
+        if (i >= 0) {
+            Drawable d = vnVar.d(i);
+            this.c = d;
+            if (d != null) {
+                d(d);
+            }
+        }
+        this.d = null;
+        this.y = vnVar;
+        this.I = vnVar;
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        vn vnVar = this.a;
+        if (vnVar != null) {
+            vnVar.r = false;
+            vnVar.t = false;
+        }
+        if (drawable == this.c && getCallback() != null) {
+            getCallback().invalidateDrawable(this);
+        }
+    }
+
+    @Override
+    public final boolean isAutoMirrored() {
+        return this.a.A;
+    }
+
+    @Override
+    public final boolean isStateful() {
+        return true;
+    }
+
+    public final boolean j(boolean z, boolean z2) {
+        boolean visible = super.setVisible(z, z2);
+        Drawable drawable = this.d;
+        if (drawable != null) {
+            drawable.setVisible(z, z2);
+        }
+        Drawable drawable2 = this.c;
+        if (drawable2 != null) {
+            drawable2.setVisible(z, z2);
+        }
+        return visible;
+    }
+
+    @Override
+    public final void jumpToCurrentState() {
+        e();
+        dce dceVar = this.J;
+        if (dceVar != null) {
+            dceVar.d();
+            this.J = null;
+            h(this.K);
+            this.K = -1;
+            this.L = -1;
+        }
+    }
+
+    @Override
+    public final Drawable mutate() {
+        if (!this.M) {
+            g();
+            vn vnVar = this.I;
+            vnVar.I = vnVar.I.clone();
+            vnVar.J = vnVar.J.clone();
+            this.M = true;
+        }
+        return this;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        Drawable drawable = this.d;
+        if (drawable != null) {
+            drawable.setBounds(rect);
+        }
+        Drawable drawable2 = this.c;
+        if (drawable2 != null) {
+            drawable2.setBounds(rect);
+        }
+    }
+
+    @Override
+    public final boolean onLayoutDirectionChanged(int i) {
+        vn vnVar = this.a;
+        int i2 = this.h;
+        int i3 = vnVar.h;
+        Drawable[] drawableArr = vnVar.g;
+        boolean z = false;
+        for (int i4 = 0; i4 < i3; i4++) {
+            Drawable drawable = drawableArr[i4];
+            if (drawable != null) {
+                boolean layoutDirection = drawable.setLayoutDirection(i);
+                if (i4 == i2) {
+                    z = layoutDirection;
+                }
+            }
+        }
+        vnVar.x = i;
+        return z;
+    }
+
+    @Override
+    public final boolean onLevelChange(int i) {
+        Drawable drawable = this.d;
+        if (drawable != null) {
+            return drawable.setLevel(i);
+        }
+        Drawable drawable2 = this.c;
+        if (drawable2 != null) {
+            return drawable2.setLevel(i);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onStateChange(int[] r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yn.onStateChange(int[]):boolean");
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        if (drawable == this.c && getCallback() != null) {
+            getCallback().scheduleDrawable(this, runnable, j);
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        if (!this.f || this.e != i) {
+            this.f = true;
+            this.e = i;
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                if (this.s == 0) {
+                    drawable.setAlpha(i);
+                } else {
+                    a(false);
+                }
             }
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (obj instanceof ImageReceiver) {
-                    ((ImageReceiver) obj).K();
-                } else if (obj instanceof sm) {
-                    ((sm) obj).d(this);
-                }
+    public final void setAutoMirrored(boolean z) {
+        vn vnVar = this.a;
+        if (vnVar.A != z) {
+            vnVar.A = z;
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                drawable.setAutoMirrored(z);
             }
         }
-        arrayList.clear();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        byte b2 = this.b;
-        int max = Math.max((int) b, (int) b2);
-        byte b3 = this.c;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(Math.max((int) b3, max)), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(Math.max((int) b3, Math.max((int) b, (int) b2))), 1073741824));
+    public final void setColorFilter(ColorFilter colorFilter) {
+        vn vnVar = this.a;
+        vnVar.C = true;
+        if (vnVar.B != colorFilter) {
+            vnVar.B = colorFilter;
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                drawable.setColorFilter(colorFilter);
+            }
+        }
     }
 
-    public void setColor(int i) {
-        this.n = Integer.valueOf(i);
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
-        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 < arrayList.size()) {
-                Object obj = arrayList.get(i2);
-                if (obj instanceof ImageReceiver) {
-                    ((ImageReceiver) obj).p1 = porterDuffColorFilter;
-                } else if (obj instanceof sm) {
-                    ((sm) obj).a.setColorFilter(porterDuffColorFilter2);
-                }
-                i2++;
-            } else {
-                return;
+    @Override
+    public final void setDither(boolean z) {
+        vn vnVar = this.a;
+        if (vnVar.w != z) {
+            vnVar.w = z;
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                drawable.setDither(z);
             }
+        }
+    }
+
+    @Override
+    public final void setHotspot(float f, float f2) {
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            drawable.setHotspot(f, f2);
+        }
+    }
+
+    @Override
+    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
+        Rect rect = this.b;
+        if (rect == null) {
+            this.b = new Rect(i, i2, i3, i4);
+        } else {
+            rect.set(i, i2, i3, i4);
+        }
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            drawable.setHotspotBounds(i, i2, i3, i4);
+        }
+    }
+
+    @Override
+    public final void setTint(int i) {
+        setTintList(ColorStateList.valueOf(i));
+    }
+
+    @Override
+    public final void setTintList(ColorStateList colorStateList) {
+        vn vnVar = this.a;
+        vnVar.F = true;
+        if (vnVar.D != colorStateList) {
+            vnVar.D = colorStateList;
+            this.c.setTintList(colorStateList);
+        }
+    }
+
+    @Override
+    public final void setTintMode(PorterDuff.Mode mode) {
+        vn vnVar = this.a;
+        vnVar.G = true;
+        if (vnVar.E != mode) {
+            vnVar.E = mode;
+            this.c.setTintMode(mode);
+        }
+    }
+
+    @Override
+    public final boolean setVisible(boolean z, boolean z2) {
+        boolean j = j(z, z2);
+        dce dceVar = this.J;
+        if (dceVar != null && (j || z2)) {
+            if (z) {
+                dceVar.c();
+                return j;
+            }
+            jumpToCurrentState();
+        }
+        return j;
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        if (drawable == this.c && getCallback() != null) {
+            getCallback().unscheduleDrawable(this, runnable);
         }
     }
 }

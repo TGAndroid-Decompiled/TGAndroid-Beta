@@ -1,38 +1,34 @@
 package defpackage;
-public final class mnf extends puf {
-    private static final mnf zzb;
-    private int zzd;
-    private xuf zze = lwf.d;
-    private boolean zzf;
-    private boolean zzg;
-    private long zzh;
-    private long zzi;
-    private long zzj;
-
-    static {
-        mnf mnfVar = new mnf();
-        zzb = mnfVar;
-        puf.e(mnf.class, mnfVar);
-    }
-
-    @Override
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ouf(zzb);
-                }
-                return new mnf();
-            }
-            return new mwf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", pmf.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
+public abstract class mnf {
+    public static boolean a(String str) {
+        if (str == null || str.length() == 0) {
+            return false;
         }
-        return (byte) 1;
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
+                switch (charAt) {
+                    case ':':
+                    case ';':
+                    case '<':
+                    case '=':
+                    case '>':
+                    case '?':
+                    case '@':
+                        break;
+                    default:
+                        switch (charAt) {
+                            case '[':
+                            case '\\':
+                            case ']':
+                                break;
+                            default:
+                        }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 }

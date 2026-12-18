@@ -1,32 +1,28 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class w73 extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final z73 d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class w73 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final z73 e;
 
-    public w73(z73 z73Var) {
-        this.d = z73Var;
+    public w73(z73 z73Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.e = z73Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        z73 z73Var = this.d;
-        float U1 = bm.U1(z73Var.e, bm.M(8.0f), z73Var.j);
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, view.getMeasuredWidth(), view.getMeasuredHeight());
-        RectF rectF2 = z73Var.f;
-        float f = z73Var.j;
-        RectF rectF3 = this.c;
-        bm.Y1(f, rectF2, rectF, rectF3);
-        Rect rect = this.a;
-        rectF3.round(rect);
-        outline.setRoundRect(rect, U1);
+    public final void onAnimationEnd(Animator animator) {
+        z73 z73Var = this.e;
+        z73Var.J = false;
+        if (!this.a) {
+            z73Var.d(this.b, this.c, this.d, true);
+        }
     }
 }

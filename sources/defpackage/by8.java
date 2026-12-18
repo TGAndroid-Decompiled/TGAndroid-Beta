@@ -1,93 +1,132 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Intent;
-import android.graphics.RectF;
-import android.net.Uri;
-import org.telegram.messenger.a;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class by8 implements Runnable {
-    public final byte a;
-    public final ProfileActivity b;
-    public final TLRPC.User c;
-
-    public by8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = user;
+public abstract class by8 {
+    public static int a(ug7 ug7Var) {
+        TLRPC.MessageMedia messageMedia;
+        long B0;
+        int i;
+        int i2 = 0;
+        if (ug7Var.D == 17) {
+            TLRPC.Message message = ug7Var.k;
+            int i3 = ug7Var.K1;
+            TLRPC.MessageMedia o1 = ug7.o1(message);
+            if (TLRPC.TL_messageMediaPoll.class.isInstance(o1)) {
+                messageMedia = (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(o1);
+            } else {
+                messageMedia = null;
+            }
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) messageMedia;
+            if (tL_messageMediaPoll != null) {
+                TLRPC.Poll poll = tL_messageMediaPoll.poll;
+                if (poll.closed) {
+                    i2 = 8;
+                }
+                if (poll.subscribers_only) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    if (messageFwdHeader != null) {
+                        B0 = gl3.n(messageFwdHeader.from_id);
+                    } else {
+                        B0 = ug7.B0(ug7Var.k);
+                    }
+                    TLRPC.Chat M0 = ep7.s1(i3).M0(Long.valueOf(-B0));
+                    if (M0 != null) {
+                        if (M0.left || M0.kicked) {
+                            i2 |= 1;
+                        }
+                        TLRPC.MessageFwdHeader messageFwdHeader2 = message.fwd_from;
+                        if (messageFwdHeader2 != null) {
+                            i = messageFwdHeader2.date;
+                        } else {
+                            i = message.date;
+                        }
+                        if (i - M0.date < 86400) {
+                            i2 |= 2;
+                        }
+                    }
+                }
+                ArrayList<String> arrayList = tL_messageMediaPoll.poll.countries_iso2;
+                if (arrayList != null && !arrayList.isEmpty()) {
+                    if (!tL_messageMediaPoll.poll.countries_iso2.contains(ep7.s1(i3).q4.c0.f)) {
+                        return i2 | 4;
+                    }
+                    return i2;
+                }
+                return i2;
+            }
+        }
+        return 0;
     }
 
-    @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                ProfileActivity profileActivity = this.b;
-                TLRPC.User user = this.c;
-                RectF rectF = ProfileActivity.s7;
-                profileActivity.presentFragment(gw1.da(user.id));
-                return;
-            case 1:
-                ProfileActivity profileActivity2 = this.b;
-                TLRPC.User user2 = this.c;
-                RectF rectF2 = ProfileActivity.s7;
-                if (profileActivity2.getParentActivity() != null) {
-                    TLRPC.UserFull userFull = profileActivity2.w2;
-                    if (userFull != null && userFull.video_calls_available) {
-                        z = true;
+    public static SpannableStringBuilder b(int i, ug7 ug7Var) {
+        TLRPC.MessageMedia messageMedia;
+        long B0;
+        int i2;
+        int i3;
+        if (ug7Var.D == 17) {
+            TLRPC.Message message = ug7Var.k;
+            int i4 = ug7Var.K1;
+            TLRPC.MessageMedia o1 = ug7.o1(message);
+            if (TLRPC.TL_messageMediaPoll.class.isInstance(o1)) {
+                messageMedia = (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(o1);
+            } else {
+                messageMedia = null;
+            }
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) messageMedia;
+            if (tL_messageMediaPoll != null) {
+                if (dfe.a(i, 4)) {
+                    ArrayList arrayList = new ArrayList(tL_messageMediaPoll.poll.countries_iso2.size());
+                    ArrayList<String> arrayList2 = tL_messageMediaPoll.poll.countries_iso2;
+                    int size = arrayList2.size();
+                    int i5 = 0;
+                    while (i5 < size) {
+                        String str = arrayList2.get(i5);
+                        i5++;
+                        String str2 = str;
+                        String i0 = on6.i0(2131750475, str2);
+                        if (!TextUtils.isEmpty(i0)) {
+                            str2 = i0;
+                        }
+                        arrayList.add(str2);
+                    }
+                    boolean z = tL_messageMediaPoll.poll.subscribers_only;
+                    if (arrayList.size() == 1) {
+                        if (z) {
+                            i3 = 2131746723;
+                        } else {
+                            i3 = 2131746720;
+                        }
+                        return cm.V2(on6.a0(null, null, i3, arrayList.get(0)));
+                    }
+                    StringBuffer stringBuffer = new StringBuffer();
+                    for (int i6 = 0; i6 < arrayList.size() - 1; i6++) {
+                        if (stringBuffer.length() > 0) {
+                            stringBuffer.append(", ");
+                        }
+                        stringBuffer.append((String) arrayList.get(i6));
+                    }
+                    if (z) {
+                        i2 = 2131746722;
                     } else {
-                        z = false;
+                        i2 = 2131746719;
                     }
-                    lvc.m(user2, false, z, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
-                    return;
-                }
-                return;
-            case 2:
-                ProfileActivity profileActivity3 = this.b;
-                TLRPC.User user3 = this.c;
-                RectF rectF3 = ProfileActivity.s7;
-                if (profileActivity3.getParentActivity() != null) {
-                    TLRPC.UserFull userFull2 = profileActivity3.w2;
-                    if (userFull2 != null && userFull2.video_calls_available) {
-                        z2 = true;
+                    return cm.V2(on6.a0(null, null, i2, stringBuffer, y40.g(1, arrayList)));
+                } else if (dfe.a(i, 1)) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    if (messageFwdHeader != null) {
+                        B0 = gl3.n(messageFwdHeader.from_id);
                     } else {
-                        z2 = false;
+                        B0 = ug7.B0(ug7Var.k);
                     }
-                    lvc.m(user3, true, z2, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
-                    return;
+                    return cm.V2(on6.a0(null, null, 2131746724, gl3.t(ep7.s1(i4).M0(Long.valueOf(-B0)))));
+                } else if (dfe.a(i, 2)) {
+                    return cm.V2(on6.M0(2131746721, null));
                 }
-                return;
-            case 3:
-                ProfileActivity profileActivity4 = this.b;
-                TLRPC.User user4 = this.c;
-                RectF rectF4 = ProfileActivity.s7;
-                try {
-                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
-                    intent.addFlags(268435456);
-                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
-                    return;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            default:
-                ProfileActivity profileActivity5 = this.b;
-                TLRPC.User user5 = this.c;
-                RectF rectF5 = ProfileActivity.s7;
-                try {
-                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
-                    if (bm.F3()) {
-                        m41.b0(profileActivity5).i(ki6.M0(2131746937, null)).j();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    return;
-                }
+            }
         }
+        return null;
     }
 }

@@ -1,10 +1,11 @@
 package defpackage;
-public abstract class fg9 extends lg9 {
-    public boolean D(hh9 hh9Var) {
-        int i = hh9Var.f;
-        if (i != 0 && i != 2) {
-            return false;
-        }
-        return true;
-    }
+public final class fg9 {
+    public byte a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 }

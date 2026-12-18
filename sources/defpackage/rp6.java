@@ -1,14 +1,40 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public final class rp6 extends o10 {
-    public static final Logger r = Logger.getLogger(rp6.class.getName());
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rp6 extends c4 {
+    public static final Parcelable.Creator<rp6> CREATOR = new evd((byte) 8);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
 
-    public rp6(java.io.BufferedInputStream r28, long r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rp6.<init>(java.io.BufferedInputStream, long):void");
+    public rp6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
+        this.f = z6;
     }
 
-    public static long b(defpackage.sp6 r28, long r29, defpackage.e31 r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rp6.b(sp6, long, e31):long");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        hkf.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        hkf.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        hkf.s(parcel, r);
     }
 }

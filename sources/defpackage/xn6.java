@@ -1,236 +1,118 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
 import android.os.Bundle;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.Space;
-import android.widget.TextView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public final class xn6 extends vwa {
-    public final ImageView a;
-    public final o61 b;
-    public final ja4[] c;
-    public Bundle d;
-    public String e;
-    public boolean f;
-    public String h;
-    public String n;
-    public long r;
-    public int s;
-    public final no6 w;
+import org.telegram.ui.ProfileActivity;
+public final class xn6 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final Object c;
+    public final Object d;
 
-    public xn6(no6 no6Var, Context context) {
-        super(context);
-        cyb cybVar;
-        cyb cybVar2;
-        cyb cybVar3;
-        cyb cybVar4;
-        this.w = no6Var;
-        this.c = r3;
-        this.s = -1;
-        setOrientation(1);
-        setClipChildren(false);
-        setClipToPadding(false);
-        setPadding(0, 0, 0, bm.M(16.0f));
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setClipChildren(false);
-        frameLayout.setClipToPadding(false);
-        addView(frameLayout, l3f.o(-1, 200));
-        yb ybVar = new yb(context, (byte) 4);
-        frameLayout.addView(ybVar, l3f.e(-1, 200, 119));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setImageResource(2131231250);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i = gyb.A6;
-        cybVar = ((e) no6Var).resourceProvider;
-        izb.s(imageView, i, cybVar, PorterDuff.Mode.SRC_IN);
-        int i2 = gyb.c6;
-        zv9 c0 = gyb.c0(gyb.v0(null, i2, false), 1, -1);
-        ezb M = izb.M(i2);
-        imageView.setBackground(c0);
-        izb.j(imageView, c0, null, M, null);
-        frameLayout.addView(imageView, l3f.d(32, 32.0f, 53, 0.0f, 16.0f, -2.0f, 0.0f));
-        gc4 gc4Var = new gc4(context, 1, 1, (byte) 2);
-        gc4Var.setStarParticlesView(ybVar);
-        Bitmap createBitmap = Bitmap.createBitmap(50, 50, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        int i3 = gyb.vk;
-        canvas.drawColor(hp2.f(0.5f, gyb.v0(null, i3, false), gyb.v0(null, gyb.b5, false)));
-        gc4Var.setBackgroundBitmap(createBitmap);
-        zw4 zw4Var = gc4Var.b;
-        zw4Var.z = i3;
-        zw4Var.A = gyb.uk;
-        zw4Var.b();
-        frameLayout.addView(gc4Var, l3f.e(160, 160, 1));
-        TextView textView = new TextView(context);
-        textView.setText(ki6.M0(2131745606, null));
-        zu2.s(textView, i, null, 1, 20.0f);
-        textView.setGravity(17);
-        frameLayout.addView(textView, l3f.d(-1, -2.0f, 49, 16.0f, 152.0f, 16.0f, 0.0f));
-        cybVar2 = ((e) no6Var).resourceProvider;
-        ja4 ja4Var = new ja4(1, cybVar2, context);
-        ja4Var.a(2131231841, ki6.M0(2131745620, null), ki6.M0(2131745622, null));
-        addView(r3[0], l3f.t(-1, -2, 55, 0, 0, 0, 6));
-        cybVar3 = ((e) no6Var).resourceProvider;
-        ja4 ja4Var2 = new ja4(1, cybVar3, context);
-        ja4Var2.a(2131231804, ki6.M0(2131745618, null), ki6.M0(2131745619, null));
-        addView(r3[1], l3f.t(-1, -2, 55, 0, 0, 0, 6));
-        cybVar4 = ((e) no6Var).resourceProvider;
-        ja4 ja4Var3 = new ja4(1, cybVar4, context);
-        ja4[] ja4VarArr = {ja4Var, ja4Var2, ja4Var3};
-        ja4Var3.a(2131231810, bm.H2(bm.Q2(ki6.M0(2131745613, null), -1, 0, new sn6(this, (byte) 1), null), true, bm.M(2.6666667f), bm.M(1.0f)), ki6.M0(2131745617, null));
-        addView(ja4VarArr[2], l3f.t(-1, -2, 55, 0, 0, 0, 6));
-        addView(new Space(context), l3f.p(0, 0, 1.0f, 119));
-        o61 i4 = n4c.i(24, null, context, true);
-        this.b = i4;
-        i4.setLoading(true);
-        addView(i4, l3f.t(-1, 48, 7, 0, 16, 0, 16));
+    public xn6(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
     }
 
-    @Override
-    public final void g() {
-        int i;
-        if (this.s >= 0) {
-            i = ((e) this.w).currentAccount;
-            ConnectionsManager.getInstance(i).cancelRequest(this.s, true);
-            this.s = -1;
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn6.a():void");
+    }
+
+    private final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn6.b():void");
+    }
+
+    private final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn6.c():void");
+    }
+
+    private final void d() {
+        xx8 xx8Var = (xx8) this.c;
+        e eVar = (e) this.d;
+        Bundle bundle = new Bundle();
+        long j = this.b;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
         }
-        this.f = false;
-        this.b.setLoading(false);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
+        xx8Var.b(false);
     }
 
-    @Override
-    public final void m(Bundle bundle, boolean z) {
-        String string;
-        String string2;
-        int i;
-        String str;
-        String str2;
-        String str3;
-        String str4;
+    private final void e() {
         long j;
-        String str5;
-        String str6;
-        boolean z2;
-        String H;
-        String H2;
-        this.d = bundle;
-        if (bundle == null) {
-            string = null;
+        w3a w3aVar = (w3a) this.c;
+        long j2 = this.b;
+        z5a R1 = ((ug7) this.d).R1(y5a.a(j2));
+        long[] jArr = (long[]) y5a.a.get(Long.valueOf(j2));
+        if (jArr != null) {
+            j = jArr[1];
         } else {
-            string = bundle.getString("country");
-        }
-        String i0 = ki6.i0(2131750475, string);
-        if (bundle == null) {
-            str = i0;
-            str2 = null;
-            str4 = null;
-            string2 = null;
-            str3 = null;
-            str6 = null;
-            str5 = null;
-            i = 0;
             j = 0;
-        } else {
-            String string3 = bundle.getString("product");
-            string2 = bundle.getString("phoneFormated");
-            String string4 = bundle.getString("phoneHash");
-            String string5 = bundle.getString("support_email_email");
-            String string6 = bundle.getString("support_email_subject");
-            String string7 = bundle.getString("currency");
-            long j2 = bundle.getLong("amount");
-            i = bundle.getInt("premium_days");
-            str = i0;
-            str2 = string5;
-            str3 = string3;
-            str4 = string6;
-            j = j2;
-            str5 = string7;
-            str6 = string4;
         }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        ja4[] ja4VarArr = this.c;
-        if (isEmpty) {
-            ja4VarArr[0].c.setText(ki6.M0(2131745622, null));
-            z2 = false;
-        } else {
-            z2 = false;
-            ja4VarArr[0].c.setText(ki6.a0(null, null, 2131745621, str));
+        if (R1 != null) {
+            w3aVar.a = R1;
         }
-        ja4 ja4Var = ja4VarArr[2];
-        if (i == 7) {
-            H = ki6.M0(2131745617, null);
-        } else {
-            H = ki6.H(',', "SMSFee3TextDays", i);
+        if (j > 0 && w3aVar.b > 0) {
+            w3aVar.b = j;
         }
-        ja4Var.setSubtitle(H);
-        this.a.setOnClickListener(new wg(this, str2, str4, string2, (byte) 12));
-        o61 o61Var = this.b;
-        o61Var.setEnabled(true);
-        o61Var.setOnClickListener(null);
-        if (o21.b()) {
-            if (!TextUtils.isEmpty(str5) && j > 0) {
-                boolean z3 = z2;
-                o61Var.setVisibility(z3 ? 1 : 0);
-                o61Var.setLoading(z3);
-                Object[] objArr = new Object[1];
-                objArr[z3 ? 1 : 0] = mj0.h().e(j, str5);
-                o61Var.i(ki6.a0(null, null, 2131745607, objArr), z3, true);
-                if (i == 7) {
-                    H2 = ki6.M0(2131745611, null);
-                } else {
-                    H2 = ki6.H(',', "SMSFeePurchaseTextDays", i);
+    }
+
+    private final void f() {
+        g4a g4aVar = (g4a) this.c;
+        g4aVar.G1 = this.b;
+        ((Runnable) this.d).run();
+        g4aVar.G1 = 0L;
+    }
+
+    private final void g() {
+        long j;
+        Bitmap bitmap = (Bitmap) this.d;
+        r5a r5aVar = (r5a) ((pf9) this.c).b;
+        ArrayList arrayList = r5aVar.P;
+        ArrayList arrayList2 = r5aVar.Q;
+        int size = arrayList2.size() - 1;
+        if (!r5aVar.K && !r5aVar.q()) {
+            long j2 = this.b;
+            if (size < 0 || j2 >= ((Long) arrayList2.get(size)).longValue() + r5aVar.R) {
+                arrayList.add(bitmap);
+                arrayList2.add(Long.valueOf(j2));
+                if (arrayList.size() > 48) {
+                    for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                        if (size2 % 2 == 1) {
+                            ((Bitmap) arrayList.remove(size2)).recycle();
+                            arrayList2.remove(size2);
+                        }
+                    }
+                    long j3 = r5aVar.R;
+                    if (j3 == 0) {
+                        j = 500000;
+                    } else {
+                        j = j3 << 1;
+                    }
+                    r5aVar.R = j;
+                    return;
                 }
-                o61Var.g(H2, z3);
-                o61Var.setOnClickListener(new ht0(this, str5, j, str6, string2, i));
                 return;
             }
-            boolean z4 = z2;
-            o61Var.setVisibility(z4 ? 1 : 0);
-            o61Var.setLoading(z4);
-            o61Var.setEnabled(z4);
-            o61Var.i(ki6.M0(2131743471, null), z4, true);
-            return;
         }
-        int i2 = z2;
-        int i3 = i;
-        String str7 = str6;
-        if (TextUtils.isEmpty(str3)) {
-            o61Var.setVisibility(8);
-            return;
-        }
-        o61Var.setVisibility(i2);
-        o61Var.setLoading(true);
-        de7 de7Var = new de7(this, str3, str7, string2, i3, (byte) 21);
-        if (!mj0.h().j()) {
-            mj0.h().i.add(de7Var);
-        } else {
-            de7Var.run();
-        }
+        bitmap.recycle();
     }
 
-    public final void n(java.lang.String r12, java.lang.String r13, java.lang.String r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn6.n(java.lang.String, java.lang.String, java.lang.String):void");
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn6.run():void");
     }
 
-    public final void o() {
-        int i;
-        if (!this.f) {
-            return;
-        }
-        TLRPC.TL_checkPaidAuth tL_checkPaidAuth = new TLRPC.TL_checkPaidAuth();
-        tL_checkPaidAuth.form_id = this.r;
-        tL_checkPaidAuth.phone_number = this.h;
-        tL_checkPaidAuth.phone_code_hash = this.n;
-        i = ((e) this.w).currentAccount;
-        this.s = ConnectionsManager.getInstance(i).sendRequest(tL_checkPaidAuth, new u75(this, (byte) 9), 1096);
+    public xn6(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

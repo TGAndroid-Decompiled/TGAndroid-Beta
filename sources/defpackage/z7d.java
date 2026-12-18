@@ -1,15 +1,29 @@
 package defpackage;
 
-import java.util.TimeZone;
-public abstract class z7d {
-    public static String a;
-    public static y7d b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class z7d extends AnimatorListenerAdapter {
+    public final byte a;
+    public final b8d b;
 
-    public static boolean a() {
-        String id = TimeZone.getDefault().getID();
-        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
-            return true;
+    public z7d(b8d b8dVar, byte b) {
+        this.a = b;
+        this.b = b8dVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        b8d b8dVar = this.b;
+        switch (b) {
+            case 0:
+                b8dVar.r = 0;
+                b8dVar.invalidate();
+                return;
+            default:
+                b8dVar.s = 0;
+                b8dVar.invalidate();
+                return;
         }
-        return false;
     }
 }

@@ -1,25 +1,22 @@
 package defpackage;
 
-import android.security.keystore.KeyGenParameterSpec;
-import javax.crypto.KeyGenerator;
-public abstract class c73 {
-    public static KeyGenParameterSpec a(KeyGenParameterSpec.Builder builder) {
-        return builder.build();
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class c73 extends c4 {
+    public static final Parcelable.Creator<c73> CREATOR = new g51((byte) 14);
+    public final Bundle a;
+
+    public c73(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
-    public static KeyGenParameterSpec.Builder b(String str, int i) {
-        return new KeyGenParameterSpec.Builder(str, i);
-    }
-
-    public static void c(KeyGenerator keyGenerator, KeyGenParameterSpec keyGenParameterSpec) {
-        keyGenerator.init(keyGenParameterSpec);
-    }
-
-    public static void d(KeyGenParameterSpec.Builder builder) {
-        builder.setBlockModes("CBC");
-    }
-
-    public static void e(KeyGenParameterSpec.Builder builder) {
-        builder.setEncryptionPaddings("PKCS7Padding");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = hkf.r(parcel, 20293);
+        hkf.b(parcel, 1, this.a);
+        hkf.s(parcel, r);
     }
 }

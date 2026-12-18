@@ -1,24 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class ac6 extends sd0 {
-    public final p91 e;
+import org.telegram.ui.LaunchActivity;
+public final class ac6 implements yvc {
+    public final byte a;
+    public final nla b;
 
-    public ac6(p91 p91Var, Context context) {
-        super(context, false);
-        this.e = p91Var;
+    public ac6(nla nlaVar, byte b) {
+        this.a = b;
+        this.b = nlaVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int l;
-        int min = Math.min(3, ((cc6) this.e.d).x);
-        if (min == 0) {
-            l = 0;
-        } else {
-            l = ds1.l(min, 1, 20, 32);
+    public final void a(Object obj) {
+        byte b = this.a;
+        nla nlaVar = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.G1;
+                if (nlaVar != null && "paid".equals(str)) {
+                    nlaVar.run();
+                    return;
+                }
+                return;
+            default:
+                if (nlaVar != null && "paid".equals(str)) {
+                    nlaVar.run();
+                    return;
+                }
+                return;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(l), 1073741824), i2);
     }
 }

@@ -1,34 +1,50 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class mv5 extends tu5 {
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.session.PlaybackStateCompat;
+public final class mv5 implements ov5 {
+    public IBinder a;
+
     @Override
-    public final uu5 a(Object obj) {
-        f(obj);
-        return this;
-    }
-
-    public final void f(Object obj) {
-        obj.getClass();
-        c(obj);
-    }
-
-    public final nv5 g() {
-        int i = this.b;
-        if (i != 0) {
-            Object[] objArr = this.a;
-            if (i != 1) {
-                nv5 p = nv5.p(i, objArr);
-                this.b = p.size();
-                this.c = true;
-                return p;
-            }
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            int i2 = nv5.c;
-            return new iwa(obj);
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(1);
+            playbackStateCompat.writeToParcel(obtain, 0);
+            this.a.transact(3, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        int i3 = nv5.c;
-        return si9.s;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
+
+    @Override
+    public final void g(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(9, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override
+    public final void i(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(12, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 }

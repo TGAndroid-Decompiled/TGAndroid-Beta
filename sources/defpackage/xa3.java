@@ -1,21 +1,23 @@
 package defpackage;
-public final class xa3 extends rz2 {
-    public Object a;
-    public jb3 b;
-    public gs2 c;
-    public Object d;
-    public final jb3 e;
-    public int f;
 
-    public xa3(jb3 jb3Var, rz2 rz2Var) {
-        super(rz2Var);
-        this.e = jb3Var;
+import java.io.Serializable;
+import java.util.Iterator;
+public final class xa3 extends w03 {
+    public Serializable a;
+    public Iterator b;
+    public Object c;
+    public final ewe d;
+    public int e;
+
+    public xa3(ewe eweVar, w03 w03Var) {
+        super(w03Var);
+        this.d = eweVar;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.d(null, this);
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.l(null, null, this);
     }
 }

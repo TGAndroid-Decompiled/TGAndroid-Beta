@@ -1,44 +1,32 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public abstract class adf {
-    public static long a;
-    public static Method b;
-
-    public static void a(String str) {
-        if (str.length() > 127) {
-            str = str.substring(0, 127);
+import android.os.IBinder;
+import android.os.IInterface;
+public final class adf extends oa5 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        Trace.beginSection(str);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        if (queryLocalInterface instanceof kvf) {
+            return (kvf) queryLocalInterface;
+        }
+        return new kvf(iBinder);
     }
 
-    public static boolean b() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return wbc.a();
-        }
-        try {
-            Method method = b;
-            if (method == null) {
-                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
-                b = method;
-            }
-            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
-        } catch (Exception e) {
-            if (e instanceof InvocationTargetException) {
-                Throwable cause = e.getCause();
-                if (!(cause instanceof RuntimeException)) {
-                    vrb.c(cause);
-                    return false;
-                }
-                throw ((RuntimeException) cause);
-            }
-            Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
-            return false;
-        }
+    @Override
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

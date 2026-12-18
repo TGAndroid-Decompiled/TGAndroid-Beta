@@ -1,32 +1,48 @@
 package defpackage;
+public final class mwd implements nxd {
+    public final byte a;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class mwd {
-    public static final int a = 0;
-
-    static {
-        mwd.class.getClassLoader();
+    public mwd(int i) {
+        this.a = i;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final Class annotationType() {
+        return nxd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof nxd) {
+                nxd nxdVar = (nxd) obj;
+                if (this.a == nxdVar.zza() && fxd.a.equals(nxdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        return true;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(ss9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (fxd.a.hashCode() ^ 2041407134);
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        parcel.writeStrongBinder(iInterface.asBinder());
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + fxd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final fxd zzb() {
+        return fxd.a;
     }
 }

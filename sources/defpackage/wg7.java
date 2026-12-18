@@ -1,75 +1,69 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class wg7 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.util.LongSparseArray;
+import android.util.SparseBooleanArray;
+import java.util.ArrayList;
+public final class wg7 {
+    public final Boolean a;
+    public final byte b;
+    public final long c;
+    public final ArrayList e;
+    public final SparseBooleanArray g;
+    public final boolean i;
+    public final boolean j;
+    public final yg7 k;
+    public final LongSparseArray d = new LongSparseArray();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public wg7(e7b e7bVar, TLObject tLObject, oj7 oj7Var, TLRPC.TL_error tL_error, long j) {
-        this.a = (byte) 20;
-        this.e = e7bVar;
-        this.c = tLObject;
-        this.d = oj7Var;
-        this.f = tL_error;
-        this.b = j;
+    public wg7(defpackage.yg7 r21, java.lang.Boolean r22, int r23, java.util.ArrayList r24, long r25, android.util.SparseBooleanArray r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wg7.<init>(yg7, java.lang.Boolean, int, java.util.ArrayList, long, android.util.SparseBooleanArray):void");
     }
 
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wg7.a():void");
+    public final wg7 a(ArrayList arrayList) {
+        ArrayList arrayList2 = this.e;
+        if (arrayList2 != null && arrayList2.size() <= 1 && arrayList != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList2.size(); i++) {
+                ug7 ug7Var = (ug7) arrayList2.get(i);
+                if (ug7Var != null) {
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= arrayList.size()) {
+                            break;
+                        }
+                        ug7 ug7Var2 = (ug7) arrayList.get(i2);
+                        if (ug7Var2 != null && ug7Var.f1() == ug7Var2.f1() && ug7.B0(ug7Var.k) == ug7.B0(ug7Var2.k)) {
+                            arrayList2.set(i, ug7Var2);
+                            z = true;
+                            break;
+                        }
+                        i2++;
+                    }
+                }
+            }
+            if (z) {
+                return new wg7(this.k, this.a, this.b, arrayList2, this.c, null);
+            }
+            return null;
+        }
+        return null;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wg7.run():void");
-    }
-
-    public wg7(tu0 tu0Var, de deVar, TLObject tLObject, long j, cnc cncVar) {
-        this.a = (byte) 1;
-        this.d = tu0Var;
-        this.e = deVar;
-        this.f = tLObject;
-        this.b = j;
-        this.c = cncVar;
-    }
-
-    public wg7(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.e = obj2;
-        this.c = obj3;
-        this.f = obj4;
-    }
-
-    public wg7(Object obj, Object obj2, long j, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = j;
-        this.c = obj3;
-        this.f = obj4;
-    }
-
-    public wg7(Object obj, Object obj2, Object obj3, long j, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = obj3;
-        this.b = j;
-        this.f = obj4;
-    }
-
-    public wg7(Object obj, Object obj2, Object obj3, Object obj4, long j, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = obj3;
-        this.f = obj4;
-        this.b = j;
+    public final void b(ArrayList arrayList) {
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i < arrayList2.size()) {
+                ug7 ug7Var = (ug7) arrayList2.get(i);
+                if (this.g.get(ug7Var.f1(), false)) {
+                    arrayList.add(ug7Var);
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

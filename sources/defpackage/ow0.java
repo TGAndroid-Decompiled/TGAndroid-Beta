@@ -1,38 +1,26 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.webkit.JsResult;
-public final class ow0 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final boolean[] b;
-    public final JsResult c;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+public final class ow0 extends zw1 {
+    public boolean ce;
+    public final TLRPC.User de;
+    public final long ee;
+    public final nx0 fe;
 
-    public ow0(boolean[] zArr, JsResult jsResult, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
+    public ow0(nx0 nx0Var, Bundle bundle, TLRPC.User user, long j) {
+        super(bundle);
+        this.fe = nx0Var;
+        this.de = user;
+        this.ee = j;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    return;
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    return;
-                }
-                return;
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.ce) {
+            this.ce = true;
+            d51.b0(this).I(2131623990, on6.a0(null, null, 2131751698, muc.r(this.de)), cm.Q2(on6.a0(null, null, 2131751699, muc.r(this.fe.b0)), -1, 0, new ju(this, this.ee, (byte) 3), null)).j();
         }
     }
 }

@@ -1,128 +1,205 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.PorterDuff;
 import android.text.TextUtils;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class y12 extends mx3 {
-    public boolean d0;
-    public int e0;
-    public int f0;
-    public ValueAnimator g0;
-    public final b32 h0;
+public final class y12 {
+    public final e a;
+    public final TLRPC.Chat b;
+    public final int c;
+    public FrameLayout d;
+    public v12 e;
+    public LinearLayout f;
+    public TextView g;
+    public ImageView h;
+    public w12 i;
+    public TLRPC.ChatFull j;
+    public int k;
+    public int l = -1;
+    public x12 m;
 
-    public y12(b32 b32Var, Context context, k22 k22Var, cyb cybVar) {
-        super(context, k22Var, null, 1, true, cybVar);
-        this.h0 = b32Var;
+    public y12(e eVar, TLRPC.Chat chat) {
+        this.a = eVar;
+        this.b = chat;
+        this.c = eVar.getCurrentAccount();
     }
 
-    @Override
-    public final void c() {
-        this.h0.M1.invalidate();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d0) {
-            yw3 editText = this.h0.N1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new fl(this, editText, (byte) 8));
-            ValueAnimator valueAnimator = this.g0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.g0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(f73.f);
-            ofFloat.start();
-            this.d0 = false;
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void f() {
-        super/*hz*/.dismiss();
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        p54 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.h0.T.e);
-        }
-    }
-
-    @Override
-    public final void j(ActionMode actionMode, Menu menu) {
-        e eVar = this.h0.k1;
-        if (eVar instanceof gw1) {
-            gw1.D6(menu, ((gw1) eVar).h, true, true, true, true);
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        b32 b32Var = this.h0;
-        y12 y12Var = b32Var.N1;
-        if (!b32Var.A2) {
-            if (motionEvent.getX() > y12Var.getEditText().getLeft() && motionEvent.getX() < y12Var.getEditText().getRight() && motionEvent.getY() > y12Var.getEditText().getTop() && motionEvent.getY() < y12Var.getEditText().getBottom()) {
-                b32Var.A0(y12Var.getEditText(), true);
-            } else {
-                b32Var.A0(y12Var.getEditText(), false);
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.h0.l1();
-    }
-
-    @Override
-    public final void r() {
-        this.h0.i1();
-    }
-
-    @Override
-    public final void t(int i, int i2) {
-        b32 b32Var = this.h0;
-        v12 v12Var = b32Var.M1;
-        boolean z = false;
-        if (!TextUtils.isEmpty(getEditText().getText())) {
-            this.d0 = true;
-            this.e0 = getEditText().getMeasuredHeight();
-            this.f0 = getEditText().getScrollY();
-            invalidate();
+    public final void a(boolean z, boolean z2) {
+        boolean z3;
+        if (this.d.getVisibility() == 0) {
+            z3 = true;
         } else {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.d0 = false;
+            z3 = false;
         }
-        if (!b32Var.h1) {
-            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
-                z = true;
+        if (z != z3) {
+            if (z) {
+                int i = this.l;
+                e eVar = this.a;
+                TLRPC.Chat chat = this.b;
+                if (i == -1 && chat != null) {
+                    ep7 messagesController = eVar.getMessagesController();
+                    long j = chat.id;
+                    i = messagesController.d4.getInt("chatPendingRequests" + j, 0);
+                    this.l = i;
+                }
+                if (this.k != i) {
+                    if (i != 0 && chat != null) {
+                        eVar.getMessagesController().S4(0, chat.id);
+                    }
+                } else {
+                    return;
+                }
             }
-            b32Var.Z0(z);
+            x12 x12Var = this.m;
+            if (x12Var != null) {
+                x12Var.g(z, z2);
+            }
         }
-        b32Var.a3 = v12Var.getTop() + b32Var.o3.a + b32Var.Z2;
-        v12Var.invalidate();
-        b32Var.l1();
     }
 
-    @Override
-    public final void x() {
-        this.h0.q3 = true;
+    public final FrameLayout b() {
+        if (this.d == null) {
+            e eVar = this.a;
+            FrameLayout frameLayout = new FrameLayout(eVar.getParentActivity());
+            this.d = frameLayout;
+            frameLayout.setBackground(j6c.K0(false));
+            this.d.setOnClickListener(new View.OnClickListener(this) {
+                public final y12 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onClick(View view) {
+                    byte b = r2;
+                    y12 y12Var = this.b;
+                    switch (b) {
+                        case 0:
+                            e eVar2 = y12Var.a;
+                            w12 w12Var = y12Var.i;
+                            if (w12Var == null) {
+                                w12Var = new w12(y12Var, eVar2, y12Var.b.id);
+                                y12Var.i = w12Var;
+                            }
+                            eVar2.showDialog(w12Var);
+                            return;
+                        default:
+                            y12Var.a.getMessagesController().S4(y12Var.k, y12Var.b.id);
+                            y12Var.l = y12Var.k;
+                            y12Var.a(false, true);
+                            return;
+                    }
+                }
+            });
+            LinearLayout linearLayout = new LinearLayout(eVar.getParentActivity());
+            this.f = linearLayout;
+            linearLayout.setOrientation(0);
+            this.d.addView(this.f, zdf.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
+            v12 v12Var = new v12((byte) 0, eVar.getParentActivity(), false);
+            this.e = v12Var;
+            v12Var.setAvatarsTextSize(cm.M(18.0f));
+            ce0 ce0Var = this.e.a;
+            for (int i = 0; i < ce0Var.c.length; i++) {
+                ce0Var.j(0, 0, null);
+            }
+            this.f.addView(this.e, zdf.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
+            TextView textView = new TextView(eVar.getParentActivity());
+            this.g = textView;
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            this.g.setGravity(16);
+            this.g.setSingleLine();
+            this.g.setText((CharSequence) null);
+            m7c.X(this.g, j6c.Qe, eVar.getResourceProvider());
+            this.g.setTypeface(cm.o());
+            this.f.addView(this.g, zdf.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.h = new ImageView(eVar.getParentActivity());
+            int i2 = j6c.r7;
+            int themedColor = eVar.getThemedColor(i2);
+            w2a c0 = j6c.c0(436207615 & themedColor, 1, cm.M(14.0f));
+            int i3 = themedColor >>> 24;
+            ImageView imageView = this.h;
+            if (i3 == 255) {
+                m7c.R(imageView, c0, null, m7c.g(i2, 25), eVar.getResourceProvider());
+            } else {
+                imageView.setBackground(c0);
+            }
+            m7c.s(this.h, j6c.Oe, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+            this.h.setContentDescription(on6.M0(2131752000, null));
+            this.h.setImageResource(2131231996);
+            this.h.setScaleType(ImageView.ScaleType.CENTER);
+            this.h.setOnClickListener(new View.OnClickListener(this) {
+                public final y12 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onClick(View view) {
+                    byte b = r2;
+                    y12 y12Var = this.b;
+                    switch (b) {
+                        case 0:
+                            e eVar2 = y12Var.a;
+                            w12 w12Var = y12Var.i;
+                            if (w12Var == null) {
+                                w12Var = new w12(y12Var, eVar2, y12Var.b.id);
+                                y12Var.i = w12Var;
+                            }
+                            eVar2.showDialog(w12Var);
+                            return;
+                        default:
+                            y12Var.a.getMessagesController().S4(y12Var.k, y12Var.b.id);
+                            y12Var.l = y12Var.k;
+                            y12Var.a(false, true);
+                            return;
+                    }
+                }
+            });
+            this.d.addView(this.h, zdf.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
+            TLRPC.ChatFull chatFull = this.j;
+            if (chatFull != null) {
+                c(chatFull.requests_pending, chatFull.recent_requesters, false);
+            }
+        }
+        return this.d;
+    }
+
+    public final void c(int i, List list, boolean z) {
+        if (this.d != null) {
+            e eVar = this.a;
+            if (i <= 0) {
+                TLRPC.Chat chat = this.b;
+                if (chat != null) {
+                    eVar.getMessagesController().S4(0, chat.id);
+                    this.l = 0;
+                }
+                a(false, z);
+                this.k = 0;
+            } else if (this.k != i) {
+                this.k = i;
+                this.g.setText(on6.G(i, "JoinUsersRequests", new Object[0]));
+                a(true, z);
+                if (list != null && !list.isEmpty()) {
+                    int min = Math.min(3, list.size());
+                    for (int i2 = 0; i2 < min; i2++) {
+                        TLRPC.User X1 = eVar.getMessagesController().X1((Long) list.get(i2));
+                        if (X1 != null) {
+                            this.e.b(i2, this.c, X1);
+                        }
+                    }
+                    this.e.setCount(min);
+                    this.e.a(true);
+                }
+            }
+        }
     }
 }

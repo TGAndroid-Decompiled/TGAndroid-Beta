@@ -1,250 +1,211 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.Context;
-import android.content.DialogInterface;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-public class pi3 extends et4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
-    public Handler l0;
-    public boolean u0;
-    public Dialog w0;
-    public boolean x0;
-    public boolean y0;
-    public boolean z0;
-    public final p1 m0 = new p1(this, (byte) 22);
-    public final mi3 n0 = new mi3(this);
-    public final ni3 o0 = new ni3(this, (byte) 0);
-    public int p0 = 0;
-    public int q0 = 0;
-    public boolean r0 = true;
-    public boolean s0 = true;
-    public int t0 = -1;
-    public final pv2 v0 = new pv2(this);
-    public boolean A0 = false;
+import android.view.Choreographer;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.EglBase;
+import org.webrtc.EglBase10Impl;
+import org.webrtc.EglBase14Impl;
+import org.webrtc.EglRenderer;
+public final class pi3 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    @Override
-    public final void B() {
-        this.V = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            this.x0 = true;
-            dialog.setOnDismissListener(null);
-            this.w0.dismiss();
-            if (!this.y0) {
-                onDismiss(this.w0);
-            }
-            this.w0 = null;
-            this.A0 = false;
-        }
+    public pi3(wi3 wi3Var, vi3 vi3Var) {
+        this.a = (byte) 0;
+        this.b = wi3Var;
     }
 
     @Override
-    public final void C() {
-        this.V = true;
-        if (!this.z0 && !this.y0) {
-            this.y0 = true;
-        }
-        this.f0.h(this.v0);
-    }
-
-    @Override
-    public final android.view.LayoutInflater D(android.os.Bundle r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pi3.D(android.os.Bundle):android.view.LayoutInflater");
-    }
-
-    @Override
-    public final void G(Bundle bundle) {
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            Bundle onSaveInstanceState = dialog.onSaveInstanceState();
-            onSaveInstanceState.putBoolean("android:dialogShowing", false);
-            bundle.putBundle("android:savedDialogState", onSaveInstanceState);
-        }
-        int i = this.p0;
-        if (i != 0) {
-            bundle.putInt("android:style", i);
-        }
-        int i2 = this.q0;
-        if (i2 != 0) {
-            bundle.putInt("android:theme", i2);
-        }
-        boolean z = this.r0;
-        if (!z) {
-            bundle.putBoolean("android:cancelable", z);
-        }
-        boolean z2 = this.s0;
-        if (!z2) {
-            bundle.putBoolean("android:showsDialog", z2);
-        }
-        int i3 = this.t0;
-        if (i3 != -1) {
-            bundle.putInt("android:backStackId", i3);
-        }
-    }
-
-    @Override
-    public final void H() {
-        this.V = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            this.x0 = false;
-            dialog.show();
-            View decorView = this.w0.getWindow().getDecorView();
-            decorView.getClass();
-            decorView.setTag(2131296731, this);
-            decorView.setTag(2131296734, this);
-            decorView.setTag(2131296733, this);
-        }
-    }
-
-    @Override
-    public void I() {
-        this.V = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.hide();
-        }
-    }
-
-    @Override
-    public final void J(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        Bundle bundle2;
-        super.J(layoutInflater, viewGroup, bundle);
-        if (this.w0 != null && bundle != null && (bundle2 = bundle.getBundle("android:savedDialogState")) != null) {
-            this.w0.onRestoreInstanceState(bundle2);
-        }
-    }
-
-    public final void O(boolean z) {
-        if (this.y0) {
-            return;
-        }
-        this.y0 = true;
-        this.z0 = false;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setOnDismissListener(null);
-            this.w0.dismiss();
-            if (!z) {
-                if (Looper.myLooper() == this.l0.getLooper()) {
-                    onDismiss(this.w0);
-                } else {
-                    this.l0.post(this.m0);
+    public final void run() {
+        int i;
+        fo0 fo0Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((wi3) obj).h.Z();
+                return;
+            case 1:
+                ((syc) obj).g0();
+                return;
+            case 2:
+                ((zi3) obj).i.l0();
+                return;
+            case 3:
+                jz0[] jz0VarArr = (jz0[]) obj;
+                jz0 jz0Var = jz0VarArr[0];
+                if (jz0Var != null) {
+                    jz0Var.dismiss();
+                    jz0VarArr[0] = null;
+                    return;
                 }
-            }
-        }
-        this.x0 = true;
-        if (this.t0 >= 0) {
-            iu4 p = p();
-            int i = this.t0;
-            if (i >= 0) {
-                p.y(new gu4(p, i), true);
-                this.t0 = -1;
                 return;
-            }
-            ji6.j(ss9.j(i, "Bad id: "));
-            return;
-        }
-        te0 te0Var = new te0(p());
-        te0Var.o = true;
-        te0Var.h(this);
-        te0Var.e(true, true);
-    }
-
-    public Dialog P() {
-        if (iu4.K(3)) {
-            Log.d("FragmentManager", "onCreateDialog called for DialogFragment " + this);
-        }
-        return new ct2(K(), this.q0);
-    }
-
-    @Override
-    public final qye h() {
-        return new oi3(this, new oi3(this));
-    }
-
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        if (!this.x0) {
-            if (iu4.K(3)) {
-                Log.d("FragmentManager", "onDismiss called for DialogFragment " + this);
-            }
-            O(true);
-        }
-    }
-
-    @Override
-    public final void w() {
-        this.V = true;
-    }
-
-    @Override
-    public final void y(Context context) {
-        Object obj;
-        super.y(context);
-        fq7 fq7Var = this.f0;
-        fq7Var.getClass();
-        fq7.a("observeForever");
-        pv2 pv2Var = this.v0;
-        ng6 ng6Var = new ng6(fq7Var, pv2Var);
-        o1a o1aVar = fq7Var.b;
-        l1a h = o1aVar.h(pv2Var);
-        if (h != null) {
-            obj = h.b;
-        } else {
-            l1a l1aVar = new l1a(pv2Var, ng6Var);
-            o1aVar.d++;
-            l1a l1aVar2 = o1aVar.b;
-            if (l1aVar2 == null) {
-                o1aVar.a = l1aVar;
-                o1aVar.b = l1aVar;
-            } else {
-                l1aVar2.c = l1aVar;
-                l1aVar.d = l1aVar2;
-                o1aVar.b = l1aVar;
-            }
-            obj = null;
-        }
-        ng6 ng6Var2 = (ng6) obj;
-        if (!(ng6Var2 instanceof mg6)) {
-            if (ng6Var2 == null) {
-                ng6Var.a(true);
-            }
-            if (!this.z0) {
-                this.y0 = false;
+            case 4:
+                bw3 q = bw3.q(((k5) obj).a);
+                q.getMessagesStorage().a.b(new xv3(q, (byte) 0));
                 return;
-            }
-            return;
+            case 5:
+                ((aq3) obj).updateColors();
+                return;
+            case 6:
+                ((vrc) obj).updateColors();
+                return;
+            case 7:
+                ((o9) obj).updateColors();
+                return;
+            case 8:
+                ((bp3) ((xj2) obj).b).j0.setAlpha(1.0f);
+                return;
+            case 9:
+                Bundle bundle = new Bundle();
+                bp3 bp3Var = ((mo3) obj).a;
+                i = ((e) bp3Var).currentAccount;
+                bundle.putLong("user_id", ztc.h(i).e());
+                bundle.putBoolean("my_profile", true);
+                bp3Var.presentFragment(new ProfileActivity(bundle, null));
+                return;
+            case 10:
+                bp3 bp3Var2 = ((po3) obj).L0;
+                bp3Var2.showDialog(new m09((e) bp3Var2, 9, true));
+                bp3Var2.D0.setIsEditing(false);
+                bp3Var2.l5(false);
+                return;
+            case 11:
+                bp3 bp3Var3 = ((so3) obj).b;
+                bp3Var3.D0.setIsEditing(true);
+                bp3Var3.l5(true);
+                return;
+            case 12:
+                cp3 cp3Var = (cp3) obj;
+                cp3Var.a.a(!fo0Var.f, true);
+                cm.g3(cp3Var.f, 3000L);
+                return;
+            case 13:
+                ((yda) obj).W(false);
+                return;
+            case 14:
+                gr3 gr3Var = ((er3) obj).d;
+                gr3Var.s = false;
+                gr3Var.w = null;
+                Choreographer.getInstance().removeFrameCallback(gr3Var);
+                gr3Var.J = 0L;
+                zcd zcdVar = (zcd) gr3Var;
+                add addVar = zcdVar.P;
+                if (addVar.d == zcdVar) {
+                    addVar.h();
+                    return;
+                }
+                return;
+            case 15:
+                ((ir3) obj).d(null, null);
+                return;
+            case 16:
+                cm.H3((yz1) obj);
+                return;
+            case 17:
+                ((lw3) obj).a(false);
+                return;
+            case 18:
+                ((vy3) obj).a();
+                return;
+            case 19:
+                cm.w1(((rla) obj).b.getEditText());
+                return;
+            case 20:
+                ((yz3) obj).e();
+                return;
+            case 21:
+                ((h04) obj).removeSelfFromStack();
+                return;
+            case 22:
+                ((EglBase10Impl.EglConnection) obj).lambda$new$0();
+                return;
+            case 23:
+                EglBase14Impl.EglConnection.a((EglBase14Impl.EglConnection) obj);
+                return;
+            case 24:
+                EglRenderer.h((EglRenderer) obj);
+                return;
+            case 25:
+                ((EglBase.EglConnection) obj).release();
+                return;
+            case 26:
+                l21.u(((f14) ((rv) obj).b).getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                return;
+            case 27:
+                f14 f14Var = ((e14) obj).a;
+                f14Var.q1.setVisibility(4);
+                f14Var.p1.setVisibility(4);
+                ImageView imageView = f14Var.v1;
+                imageView.setEnabled(true);
+                imageView.setAlpha(1.0f);
+                return;
+            case 28:
+                q14 q14Var = (q14) obj;
+                ArrayList arrayList = q14Var.y;
+                ArrayList arrayList2 = q14Var.x;
+                if (q14Var.r != 0) {
+                    TLRPC.TL_sendMessageEmojiInteraction tL_sendMessageEmojiInteraction = new TLRPC.TL_sendMessageEmojiInteraction();
+                    tL_sendMessageEmojiInteraction.msg_id = q14Var.r;
+                    tL_sendMessageEmojiInteraction.emoticon = q14Var.w;
+                    tL_sendMessageEmojiInteraction.interaction = new TLRPC.TL_dataJSON();
+                    JSONObject jSONObject = new JSONObject();
+                    try {
+                        jSONObject.put("v", 1);
+                        JSONArray jSONArray = new JSONArray();
+                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                            JSONObject jSONObject2 = new JSONObject();
+                            jSONObject2.put("i", ((Integer) arrayList.get(i2)).intValue() + 1);
+                            jSONObject2.put("t", ((float) ((Long) arrayList2.get(i2)).longValue()) / 1000.0f);
+                            jSONArray.put(i2, jSONObject2);
+                        }
+                        jSONObject.put("a", jSONArray);
+                        tL_sendMessageEmojiInteraction.interaction.data = jSONObject.toString();
+                        TLRPC.TL_messages_setTyping tL_messages_setTyping = new TLRPC.TL_messages_setTyping();
+                        long j = q14Var.N;
+                        if (j != 0) {
+                            tL_messages_setTyping.top_msg_id = (int) j;
+                            tL_messages_setTyping.flags |= 1;
+                        }
+                        tL_messages_setTyping.action = tL_sendMessageEmojiInteraction;
+                        tL_messages_setTyping.peer = ep7.s1(q14Var.b).j1(q14Var.M);
+                        ConnectionsManager.getInstance(q14Var.b).sendRequest(tL_messages_setTyping, null);
+                        q14Var.r = 0;
+                        q14Var.w = null;
+                        q14Var.s = 0L;
+                        arrayList2.clear();
+                        arrayList.clear();
+                    } catch (JSONException e) {
+                        q14Var.r = 0;
+                        q14Var.w = null;
+                        q14Var.s = 0L;
+                        arrayList2.clear();
+                        arrayList.clear();
+                        pj4.g(e, true);
+                    }
+                }
+                q14Var.H = null;
+                return;
+            default:
+                w41.e();
+                m09 m09Var = new m09((e) new nw0((xb8) obj), 14, false);
+                m09Var.setOnDismissListener(new h5((byte) 6));
+                m09Var.show();
+                return;
         }
-        ji6.j("Cannot add the same observer with different lifecycles");
     }
 
-    @Override
-    public void z(Bundle bundle) {
-        boolean z;
-        super.z(bundle);
-        this.l0 = new Handler();
-        if (this.P == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.s0 = z;
-        if (bundle != null) {
-            this.p0 = bundle.getInt("android:style", 0);
-            this.q0 = bundle.getInt("android:theme", 0);
-            this.r0 = bundle.getBoolean("android:cancelable", true);
-            this.s0 = bundle.getBoolean("android:showsDialog", this.s0);
-            this.t0 = bundle.getInt("android:backStackId", -1);
-        }
-    }
-
-    public void onCancel(DialogInterface dialogInterface) {
+    public pi3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

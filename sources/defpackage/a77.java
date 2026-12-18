@@ -1,251 +1,517 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.media.MediaMetadata;
+import android.media.session.PlaybackState;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.support.v4.media.session.a;
+import android.util.Log;
+import android.view.KeyEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityManager;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.AnimationSet;
+import android.view.animation.Interpolator;
+import android.view.animation.TranslateAnimation;
+import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.RelativeLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class a77 extends FrameLayout {
-    public final ad0 a;
-    public final mf0 b;
-    public final yva c;
-    public final yva d;
-    public TLRPC.TL_chatInviteImporter e;
-    public boolean f;
+import androidx.mediarouter.app.MediaRouteExpandCollapseButton;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import androidx.mediarouter.app.OverlayListView;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+public final class a77 extends fe {
+    public static final short J0;
+    public boolean A0;
+    public int B0;
+    public int C0;
+    public int D0;
+    public Interpolator E0;
+    public final Interpolator F0;
+    public final Interpolator G0;
+    public Button H;
+    public final AccessibilityManager H0;
+    public Button I;
+    public final rz3 I0;
+    public ImageButton J;
+    public MediaRouteExpandCollapseButton K;
+    public FrameLayout L;
+    public LinearLayout M;
+    public FrameLayout N;
+    public ImageView O;
+    public TextView P;
+    public TextView Q;
+    public TextView R;
+    public final boolean S;
+    public final boolean T;
+    public LinearLayout U;
+    public RelativeLayout V;
+    public LinearLayout W;
+    public View X;
+    public OverlayListView Y;
+    public z67 Z;
+    public ArrayList a0;
+    public HashSet b0;
+    public HashSet c0;
+    public HashSet d0;
+    public SeekBar e0;
+    public y67 f0;
+    public h87 g0;
+    public final j87 h;
+    public int h0;
+    public int i0;
+    public int j0;
+    public final int k0;
+    public HashMap l0;
+    public bb4 m0;
+    public final l67 n;
+    public final x67 n0;
+    public PlaybackStateCompat o0;
+    public MediaDescriptionCompat p0;
+    public w67 q0;
+    public final h87 r;
+    public Bitmap r0;
+    public final Context s;
+    public Uri s0;
+    public boolean t0;
+    public Bitmap u0;
+    public int v0;
+    public boolean w;
+    public boolean w0;
+    public boolean x;
+    public boolean x0;
+    public int y;
+    public boolean y0;
+    public boolean z0;
 
-    public a77(Context context, final z67 z67Var, boolean z) {
-        super(context);
-        int i;
-        int i2;
-        float f;
-        float f2;
-        int i3;
-        float f3;
-        float f4;
-        int i4;
-        int i5;
-        int i6;
-        float f5;
-        float f6;
-        int i7;
-        int M;
-        this.a = new ad0((cyb) null);
-        mf0 mf0Var = new mf0(getContext());
-        this.b = mf0Var;
-        yva yvaVar = new yva(getContext());
-        this.c = yvaVar;
-        yva yvaVar2 = new yva(getContext());
-        this.d = yvaVar2;
-        mf0Var.setRoundRadius(bm.M(23.0f));
-        if (ki6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+    static {
+        Log.isLoggable("MediaRouteCtrlDialog", 3);
+        J0 = (short) 30000;
+    }
+
+    public a77(android.content.Context r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a77.<init>(android.content.Context):void");
+    }
+
+    public static void o(int i, View view) {
+        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+        layoutParams.height = i;
+        view.setLayoutParams(layoutParams);
+    }
+
+    public final void f(int i, View view) {
+        t67 t67Var = new t67(view.getLayoutParams().height, i, view, (byte) 0);
+        t67Var.setDuration(this.B0);
+        t67Var.setInterpolator(this.E0);
+        view.startAnimation(t67Var);
+    }
+
+    public final boolean h() {
+        if (this.p0 == null && this.o0 == null) {
+            return false;
         }
-        addView(mf0Var, l3f.d(46, 46.0f, i, 12.0f, 8.0f, 12.0f, 0.0f));
-        if (ki6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
+        return true;
+    }
+
+    public final void i(boolean z) {
+        OverlayListView overlayListView;
+        HashSet hashSet;
+        int firstVisiblePosition = this.Y.getFirstVisiblePosition();
+        int i = 0;
+        while (true) {
+            int childCount = this.Y.getChildCount();
+            overlayListView = this.Y;
+            if (i >= childCount) {
+                break;
+            }
+            View childAt = overlayListView.getChildAt(i);
+            h87 h87Var = (h87) this.Z.getItem(firstVisiblePosition + i);
+            if (!z || (hashSet = this.b0) == null || !hashSet.contains(h87Var)) {
+                ((LinearLayout) childAt.findViewById(2131296736)).setVisibility(0);
+                AnimationSet animationSet = new AnimationSet(true);
+                AlphaAnimation alphaAnimation = new AlphaAnimation(1.0f, 1.0f);
+                alphaAnimation.setDuration(0L);
+                animationSet.addAnimation(alphaAnimation);
+                new TranslateAnimation(0.0f, 0.0f, 0.0f, 0.0f).setDuration(0L);
+                animationSet.setFillAfter(true);
+                animationSet.setFillEnabled(true);
+                childAt.clearAnimation();
+                childAt.startAnimation(animationSet);
+            }
+            i++;
         }
-        yvaVar.setGravity(i2);
-        yvaVar.setMaxLines(1);
-        izb.W(yvaVar, gyb.A6, null);
-        yvaVar.setTextSize(17);
-        yvaVar.setTypeface(bm.o());
-        boolean z2 = ki6.a0;
-        if (z2) {
-            f = 12.0f;
-        } else {
-            f = 74.0f;
+        ArrayList arrayList = overlayListView.a;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            n98 n98Var = (n98) obj;
+            n98Var.j = true;
+            n98Var.k = true;
+            bb4 bb4Var = n98Var.l;
+            if (bb4Var != null) {
+                a77 a77Var = (a77) bb4Var.c;
+                a77Var.d0.remove((h87) bb4Var.b);
+                a77Var.Z.notifyDataSetChanged();
+            }
         }
-        if (z2) {
-            f2 = 74.0f;
-        } else {
-            f2 = 12.0f;
+        if (!z) {
+            j(false);
         }
-        addView(yvaVar, l3f.d(-1, -2.0f, 48, f, 12.0f, f2, 0.0f));
-        if (ki6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
+    }
+
+    public final void j(boolean z) {
+        this.b0 = null;
+        this.c0 = null;
+        this.z0 = false;
+        if (this.A0) {
+            this.A0 = false;
+            t(z);
         }
-        yvaVar2.setGravity(i3);
-        yvaVar2.setMaxLines(1);
-        izb.W(yvaVar2, gyb.s6, null);
-        yvaVar2.setTextSize(14);
-        boolean z3 = ki6.a0;
-        if (z3) {
-            f3 = 12.0f;
+        this.Y.setEnabled(true);
+    }
+
+    public final int k(int i, int i2) {
+        float b;
+        float f = this.y;
+        if (i >= i2) {
+            b = ((f * i2) / i) + 0.5f;
         } else {
-            f3 = 74.0f;
+            b = ny6.b(f, 9.0f, 16.0f, 0.5f);
         }
-        if (z3) {
-            f4 = 74.0f;
-        } else {
-            f4 = 12.0f;
+        return (int) b;
+    }
+
+    public final int l(boolean z) {
+        if (!z && this.W.getVisibility() != 0) {
+            return 0;
         }
-        addView(yvaVar2, l3f.d(-1, -2.0f, 48, f3, 36.0f, f4, 0.0f));
-        int M2 = bm.M(17.0f);
-        TextView textView = new TextView(getContext());
-        textView.setBackground(yxb.f(gyb.xi, 16.0f));
-        if (ki6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        textView.setGravity(i4 | 16);
-        textView.setMaxLines(1);
-        textView.setPadding(M2, 0, M2, 0);
+        int paddingBottom = this.U.getPaddingBottom() + this.U.getPaddingTop();
         if (z) {
-            i5 = 2131754371;
-        } else {
-            i5 = 2131754366;
+            paddingBottom += this.V.getMeasuredHeight();
         }
-        textView.setText(ki6.M0(i5, null));
-        izb.X(textView, gyb.Bi, null);
-        textView.setTextSize(14.0f);
-        textView.setTypeface(bm.o());
-        textView.setOnClickListener(new View.OnClickListener(this) {
-            public final a77 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                z67 z67Var2 = z67Var;
-                a77 a77Var = this.b;
-                switch (b) {
-                    case 0:
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = a77Var.e;
-                        if (tL_chatInviteImporter != null) {
-                            ((m77) z67Var2).d(tL_chatInviteImporter, true);
-                            return;
-                        }
-                        return;
-                    default:
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = a77Var.e;
-                        if (tL_chatInviteImporter2 != null) {
-                            ((m77) z67Var2).d(tL_chatInviteImporter2, false);
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        boolean z4 = ki6.a0;
-        if (z4) {
-            i6 = 5;
-            f5 = 0.0f;
-        } else {
-            i6 = 3;
-            f5 = 73.0f;
+        if (this.W.getVisibility() == 0) {
+            paddingBottom += this.W.getMeasuredHeight();
         }
-        if (z4) {
-            f6 = 73.0f;
-        } else {
-            f6 = 0.0f;
+        if (z && this.W.getVisibility() == 0) {
+            return this.X.getMeasuredHeight() + paddingBottom;
         }
-        addView(textView, l3f.d(-2, 32.0f, i6, f5, 62.0f, f6, 0.0f));
-        float measureText = textView.getPaint().measureText(textView.getText().toString()) + (M2 << 1);
-        TextView textView2 = new TextView(getContext());
-        int M3 = bm.M(16.0f);
-        textView2.setBackground(gyb.g0(M3, M3, M3, M3, 0, gyb.v0(null, gyb.c6, false), -16777216));
-        if (ki6.a0) {
-            i7 = 5;
-        } else {
-            i7 = 3;
-        }
-        textView2.setGravity(i7 | 16);
-        textView2.setMaxLines(1);
-        textView2.setPadding(M2, 0, M2, 0);
-        textView2.setText(ki6.M0(2131751328, null));
-        izb.X(textView2, gyb.h6, null);
-        textView2.setTextSize(14.0f);
-        textView2.setTypeface(bm.o());
-        textView2.setOnClickListener(new View.OnClickListener(this) {
-            public final a77 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                z67 z67Var2 = z67Var;
-                a77 a77Var = this.b;
-                switch (b) {
-                    case 0:
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = a77Var.e;
-                        if (tL_chatInviteImporter != null) {
-                            ((m77) z67Var2).d(tL_chatInviteImporter, true);
-                            return;
-                        }
-                        return;
-                    default:
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = a77Var.e;
-                        if (tL_chatInviteImporter2 != null) {
-                            ((m77) z67Var2).d(tL_chatInviteImporter2, false);
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, bm.M(32.0f), ki6.a0 ? 5 : 3);
-        layoutParams.topMargin = bm.M(62.0f);
-        if (ki6.a0) {
-            M = 0;
-        } else {
-            M = (int) (bm.M(79.0f) + measureText);
-        }
-        layoutParams.leftMargin = M;
-        layoutParams.rightMargin = ki6.a0 ? (int) (measureText + bm.M(79.0f)) : 0;
-        addView(textView2, layoutParams);
+        return paddingBottom;
     }
 
-    public mf0 getAvatarImageView() {
-        return this.b;
-    }
-
-    public TLRPC.TL_chatInviteImporter getImporter() {
-        return this.e;
-    }
-
-    public String getStatus() {
-        return this.d.getText().toString();
+    public final boolean n() {
+        h87 h87Var = this.r;
+        if (h87Var.e() && DesugarCollections.unmodifiableList(h87Var.v).size() > 1) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.x = true;
+        this.h.a(b87.c, this.n, 2);
+        p(j87.e());
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        Interpolator interpolator;
+        super.onCreate(bundle);
+        getWindow().setBackgroundDrawableResource(17170445);
+        setContentView(2131492930);
+        findViewById(16908315).setVisibility(8);
+        v67 v67Var = new v67(this, (byte) 0);
+        FrameLayout frameLayout = (FrameLayout) findViewById(2131296562);
+        this.L = frameLayout;
+        frameLayout.setOnClickListener(new v67(this, (byte) 1));
+        LinearLayout linearLayout = (LinearLayout) findViewById(2131296561);
+        this.M = linearLayout;
+        linearLayout.setOnClickListener(new Object());
+        Context context = this.s;
+        int f = nff.f(context, 2130968731);
+        if (lq2.g(f, nff.f(context, 16842801)) < 3.0d) {
+            f = nff.f(context, 2130968724);
+        }
+        Button button = (Button) findViewById(16908314);
+        this.H = button;
+        button.setText(2131689654);
+        this.H.setTextColor(f);
+        this.H.setOnClickListener(v67Var);
+        Button button2 = (Button) findViewById(16908313);
+        this.I = button2;
+        button2.setText(2131689661);
+        this.I.setTextColor(f);
+        this.I.setOnClickListener(v67Var);
+        this.R = (TextView) findViewById(2131296566);
+        ((ImageButton) findViewById(2131296553)).setOnClickListener(v67Var);
+        FrameLayout frameLayout2 = (FrameLayout) findViewById(2131296559);
+        this.N = (FrameLayout) findViewById(2131296560);
+        v67 v67Var2 = new v67(this, (byte) 2);
+        ImageView imageView = (ImageView) findViewById(2131296518);
+        this.O = imageView;
+        imageView.setOnClickListener(v67Var2);
+        findViewById(2131296558).setOnClickListener(v67Var2);
+        this.U = (LinearLayout) findViewById(2131296565);
+        this.X = findViewById(2131296554);
+        this.V = (RelativeLayout) findViewById(2131296573);
+        this.P = (TextView) findViewById(2131296557);
+        this.Q = (TextView) findViewById(2131296556);
+        ImageButton imageButton = (ImageButton) findViewById(2131296555);
+        this.J = imageButton;
+        imageButton.setOnClickListener(v67Var);
+        LinearLayout linearLayout2 = (LinearLayout) findViewById(2131296575);
+        this.W = linearLayout2;
+        linearLayout2.setVisibility(8);
+        SeekBar seekBar = (SeekBar) findViewById(2131296578);
+        this.e0 = seekBar;
+        h87 h87Var = this.r;
+        seekBar.setTag(h87Var);
+        y67 y67Var = new y67(this);
+        this.f0 = y67Var;
+        this.e0.setOnSeekBarChangeListener(y67Var);
+        this.Y = (OverlayListView) findViewById(2131296576);
+        this.a0 = new ArrayList();
+        z67 z67Var = new z67(this, this.Y.getContext(), this.a0);
+        this.Z = z67Var;
+        this.Y.setAdapter((ListAdapter) z67Var);
+        this.d0 = new HashSet();
+        LinearLayout linearLayout3 = this.U;
+        OverlayListView overlayListView = this.Y;
+        boolean n = n();
+        int f2 = nff.f(context, 2130968731);
+        int f3 = nff.f(context, 2130968732);
+        if (n && nff.b(context) == -570425344) {
+            f3 = f2;
+            f2 = -1;
+        }
+        linearLayout3.setBackgroundColor(f2);
+        overlayListView.setBackgroundColor(f3);
+        linearLayout3.setTag(Integer.valueOf(f2));
+        overlayListView.setTag(Integer.valueOf(f3));
+        MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) this.e0;
+        LinearLayout linearLayout4 = this.U;
+        int b = nff.b(context);
+        if (Color.alpha(b) != 255) {
+            b = lq2.k(b, ((Integer) linearLayout4.getTag()).intValue());
+        }
+        mediaRouteVolumeSlider.a(b, b);
+        HashMap hashMap = new HashMap();
+        this.l0 = hashMap;
+        hashMap.put(h87Var, this.e0);
+        MediaRouteExpandCollapseButton mediaRouteExpandCollapseButton = (MediaRouteExpandCollapseButton) findViewById(2131296563);
+        this.K = mediaRouteExpandCollapseButton;
+        mediaRouteExpandCollapseButton.r = new v67(this, (byte) 3);
+        if (this.y0) {
+            interpolator = this.F0;
+        } else {
+            interpolator = this.G0;
+        }
+        this.E0 = interpolator;
+        this.B0 = context.getResources().getInteger(2131361804);
+        this.C0 = context.getResources().getInteger(2131361805);
+        this.D0 = context.getResources().getInteger(2131361806);
+        this.w = true;
+        s();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.h.h(this.n);
+        p(null);
+        this.x = false;
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        int i2;
+        if (i != 25 && i != 24) {
+            return super.onKeyDown(i, keyEvent);
+        }
+        if (this.T || !this.y0) {
+            if (i == 25) {
+                i2 = -1;
+            } else {
+                i2 = 1;
+            }
+            this.r.k(i2);
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean onKeyUp(int i, KeyEvent keyEvent) {
+        if (i != 25 && i != 24) {
+            return super.onKeyUp(i, keyEvent);
+        }
+        return true;
+    }
+
+    public final void p(MediaSessionCompat$Token mediaSessionCompat$Token) {
+        MediaMetadataCompat mediaMetadataCompat;
+        MediaDescriptionCompat a;
+        PlaybackStateCompat h;
+        bb4 bb4Var = this.m0;
+        x67 x67Var = this.n0;
+        PlaybackStateCompat playbackStateCompat = null;
+        if (bb4Var != null) {
+            bb4Var.I(x67Var);
+            this.m0 = null;
+        }
+        if (mediaSessionCompat$Token == null || !this.x) {
+            return;
+        }
+        bb4 bb4Var2 = new bb4(this.s, mediaSessionCompat$Token);
+        this.m0 = bb4Var2;
+        bb4Var2.z(x67Var);
+        MediaMetadata metadata = ((a) this.m0.b).a.getMetadata();
+        if (metadata != null) {
+            rt rtVar = MediaMetadataCompat.d;
+            Parcel obtain = Parcel.obtain();
+            metadata.writeToParcel(obtain, 0);
+            obtain.setDataPosition(0);
+            mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
+            obtain.recycle();
+            mediaMetadataCompat.b = metadata;
+        } else {
+            mediaMetadataCompat = null;
+        }
+        if (mediaMetadataCompat == null) {
+            a = null;
+        } else {
+            a = mediaMetadataCompat.a();
+        }
+        this.p0 = a;
+        a aVar = (a) this.m0.b;
+        MediaSessionCompat$Token mediaSessionCompat$Token2 = aVar.e;
+        if (mediaSessionCompat$Token2.a() != null) {
+            try {
+                h = mediaSessionCompat$Token2.a().h();
+            } catch (RemoteException e) {
+                Log.e("MediaControllerCompat", "Dead object in getPlaybackState.", e);
+            }
+            this.o0 = h;
+            r();
+            q(false);
+        }
+        PlaybackState playbackState = aVar.a.getPlaybackState();
+        if (playbackState != null) {
+            playbackStateCompat = PlaybackStateCompat.a(playbackState);
+        }
+        h = playbackStateCompat;
+        this.o0 = h;
+        r();
+        q(false);
+    }
+
+    public final void q(boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a77.q(boolean):void");
+    }
+
+    public final void r() {
+        Bitmap bitmap;
+        Uri uri;
+        Uri uri2;
+        Bitmap bitmap2;
+        MediaDescriptionCompat mediaDescriptionCompat = this.p0;
+        if (mediaDescriptionCompat == null) {
+            uri = null;
+            bitmap = null;
+        } else {
+            bitmap = mediaDescriptionCompat.e;
+            uri = mediaDescriptionCompat.f;
+        }
+        w67 w67Var = this.q0;
+        if (w67Var == null) {
+            bitmap2 = this.r0;
+            uri2 = this.s0;
+        } else {
+            Bitmap bitmap3 = w67Var.a;
+            uri2 = w67Var.b;
+            bitmap2 = bitmap3;
+        }
+        if (bitmap2 == bitmap) {
+            if (bitmap2 == null) {
+                if (uri2 != null) {
+                    if (uri2.equals(uri)) {
+                        return;
+                    }
+                } else if (uri == null) {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        if (!n() || this.T) {
+            w67 w67Var2 = this.q0;
+            if (w67Var2 != null) {
+                w67Var2.cancel(true);
+            }
+            w67 w67Var3 = new w67(this);
+            this.q0 = w67Var3;
+            w67Var3.execute(new Void[0]);
+        }
+    }
+
+    public final void s() {
+        Context context = this.s;
+        int a = mff.a(context);
+        getWindow().setLayout(a, -2);
+        View decorView = getWindow().getDecorView();
+        this.y = (a - decorView.getPaddingLeft()) - decorView.getPaddingRight();
+        Resources resources = context.getResources();
+        this.h0 = resources.getDimensionPixelSize(2131165330);
+        this.i0 = resources.getDimensionPixelSize(2131165329);
+        this.j0 = resources.getDimensionPixelSize(2131165331);
+        this.r0 = null;
+        this.s0 = null;
+        r();
+        q(false);
+    }
+
+    public final void t(boolean z) {
+        this.N.requestLayout();
+        this.N.getViewTreeObserver().addOnGlobalLayoutListener(new s67(this, z));
+    }
+
+    public final void u(boolean z) {
         int i;
-        super.onDraw(canvas);
-        if (this.f) {
-            if (ki6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(72.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ki6.a0) {
-                i = bm.M(72.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, gyb.h0);
+        View view = this.X;
+        int i2 = 0;
+        if (this.W.getVisibility() == 0 && z) {
+            i = 0;
+        } else {
+            i = 8;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(107.0f), 1073741824));
+        view.setVisibility(i);
+        LinearLayout linearLayout = this.U;
+        if (this.W.getVisibility() == 8 && !z) {
+            i2 = 8;
+        }
+        linearLayout.setVisibility(i2);
     }
 }

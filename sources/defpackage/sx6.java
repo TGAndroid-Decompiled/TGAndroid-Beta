@@ -1,17 +1,63 @@
 package defpackage;
-public final class sx6 implements Runnable {
-    public final byte a;
-    public final sy6 b;
-    public final boolean c;
 
-    public sx6(sy6 sy6Var, boolean z, byte b) {
-        this.a = b;
-        this.b = sy6Var;
-        this.c = z;
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class sx6 {
+    public final svd a;
+
+    public sx6(svd svdVar) {
+        mif.h(svdVar);
+        this.a = svdVar;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sx6.run():void");
+    public final void a(pl0 pl0Var) {
+        svd svdVar = this.a;
+        try {
+            ew5 ew5Var = pl0Var.a;
+            r7g r7gVar = (r7g) svdVar;
+            Parcel R = r7gVar.R();
+            u6e.c(R, ew5Var);
+            r7gVar.V(R, 18);
+        } catch (RemoteException e) {
+            hpd.i(e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (!(obj instanceof sx6)) {
+            return false;
+        }
+        try {
+            svd svdVar = this.a;
+            svd svdVar2 = ((sx6) obj).a;
+            r7g r7gVar = (r7g) svdVar;
+            Parcel R = r7gVar.R();
+            u6e.c(R, svdVar2);
+            Parcel Q = r7gVar.Q(R, 16);
+            if (Q.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            hpd.i(e);
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        try {
+            r7g r7gVar = (r7g) this.a;
+            Parcel Q = r7gVar.Q(r7gVar.R(), 17);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            hpd.i(e);
+            return 0;
+        }
     }
 }

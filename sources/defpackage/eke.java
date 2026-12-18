@@ -1,17 +1,32 @@
 package defpackage;
-public final class eke implements iz7 {
-    public static final eke a = new Object();
+public final class eke extends ale {
+    public final int d;
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+    public eke(int i, byte[] bArr) {
+        super(bArr);
+        ale.k(0, i, bArr.length);
+        this.d = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final byte f(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(le9.l(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(y40.h(i, i2, "Index > length: ", ", "));
         }
-        throw new ClassCastException();
+        return this.b[i];
+    }
+
+    @Override
+    public final byte g(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int j() {
+        return this.d;
     }
 }

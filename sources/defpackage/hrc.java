@@ -1,14 +1,3 @@
 package defpackage;
-
-import android.view.View;
-public interface hrc {
-    View C1(int i);
-
-    int L(View view);
-
-    int O0();
-
-    int U1(View view);
-
-    int h0();
+public final class hrc extends lb3 {
 }

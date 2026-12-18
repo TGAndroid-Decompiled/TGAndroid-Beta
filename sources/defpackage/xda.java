@@ -1,9 +1,13 @@
 package defpackage;
+public final class xda extends pg3 {
+    public final io3 F;
 
-import android.view.View;
-public final class xda extends ve3 {
+    public xda(io3 io3Var) {
+        this.F = io3Var;
+    }
+
     @Override
-    public final float A(View view) {
-        return 0.3f;
+    public final void P(co9 co9Var) {
+        this.F.invalidate();
     }
 }

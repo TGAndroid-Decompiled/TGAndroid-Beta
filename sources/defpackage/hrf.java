@@ -1,22 +1,11 @@
 package defpackage;
-public final class hrf {
-    public static final hrf c;
-    public static final hrf d;
-    public final boolean a;
-    public final RuntimeException b;
-
-    static {
-        if (prf.d) {
-            d = null;
-            c = null;
-            return;
+public abstract class hrf {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                ild.c(le9.l(i2, "at index "));
+                return;
+            }
         }
-        d = new hrf(false, null);
-        c = new hrf(true, null);
-    }
-
-    public hrf(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
     }
 }

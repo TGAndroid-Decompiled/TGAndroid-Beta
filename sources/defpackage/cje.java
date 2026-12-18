@@ -1,17 +1,14 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class cje {
-    public static final Charset a;
-    public static final byte[] b;
+import android.os.IInterface;
+public interface cje extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-    }
+    int getIntFlagValue(String str, int i, int i2);
+
+    long getLongFlagValue(String str, long j, int i);
+
+    String getStringFlagValue(String str, String str2, int i);
+
+    void init(ew5 ew5Var);
 }

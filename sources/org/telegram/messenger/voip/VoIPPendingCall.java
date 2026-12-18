@@ -10,29 +10,29 @@ public final class VoIPPendingCall {
     private k5 accountInstance;
     private final Activity activity;
     private Handler handler;
-    private uv7 notificationCenter;
-    private final qv7 observer;
+    private v18 notificationCenter;
+    private final r18 observer;
     private final Runnable releaseRunnable;
     private boolean released;
     private final long userId;
     private final boolean video;
 
     private VoIPPendingCall(Activity activity, long j, boolean z, long j2, k5 k5Var) {
-        dy2 dy2Var = new dy2(this, (byte) 5);
-        this.observer = dy2Var;
-        tlc tlcVar = new tlc(this, (byte) 17);
-        this.releaseRunnable = tlcVar;
+        iz2 iz2Var = new iz2(this, (byte) 5);
+        this.observer = iz2Var;
+        noc nocVar = new noc(this, (byte) 28);
+        this.releaseRunnable = nocVar;
         this.activity = activity;
         this.userId = j;
         this.video = z;
         this.accountInstance = k5Var;
         if (!onConnectionStateUpdated(false)) {
-            uv7 f = uv7.f(ilc.t0);
+            v18 f = v18.f(ztc.w0);
             this.notificationCenter = f;
-            f.a(dy2Var, uv7.V1);
+            f.a(iz2Var, v18.V1);
             Handler handler = new Handler(Looper.myLooper());
             this.handler = handler;
-            handler.postDelayed(tlcVar, j2);
+            handler.postDelayed(nocVar, j2);
         }
     }
 
@@ -51,7 +51,7 @@ public final class VoIPPendingCall {
     }
 
     public void lambda$new$0(int i, int i2, Object[] objArr) {
-        if (i == uv7.V1) {
+        if (i == v18.V1) {
             onConnectionStateUpdated(false);
         }
     }
@@ -65,7 +65,7 @@ public final class VoIPPendingCall {
         if (this.released || (!z && !isConnected(this.accountInstance) && !isAirplaneMode())) {
             return false;
         }
-        oj7 s1 = oj7.s1(this.accountInstance.a);
+        ep7 s1 = ep7.s1(this.accountInstance.a);
         TLRPC.User X1 = s1.X1(Long.valueOf(this.userId));
         if (X1 != null) {
             TLRPC.UserFull Y1 = s1.Y1(X1.id);
@@ -75,9 +75,9 @@ public final class VoIPPendingCall {
             } else {
                 z2 = false;
             }
-            lvc.m(X1, z3, z2, this.activity, Y1, this.accountInstance);
+            u5d.m(X1, z3, z2, this.activity, Y1, this.accountInstance);
         } else if (isAirplaneMode()) {
-            lvc.m(null, this.video, false, this.activity, null, this.accountInstance);
+            u5d.m(null, this.video, false, this.activity, null, this.accountInstance);
         }
         release();
         return true;
@@ -89,9 +89,9 @@ public final class VoIPPendingCall {
 
     public void release() {
         if (!this.released) {
-            uv7 uv7Var = this.notificationCenter;
-            if (uv7Var != null) {
-                uv7Var.n(this.observer, uv7.V1);
+            v18 v18Var = this.notificationCenter;
+            if (v18Var != null) {
+                v18Var.n(this.observer, v18.V1);
             }
             Handler handler = this.handler;
             if (handler != null) {

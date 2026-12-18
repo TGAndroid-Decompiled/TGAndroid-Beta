@@ -1,3 +1,14 @@
 package defpackage;
-public final class g1 extends xnb {
+public final class g1 {
+    public int a;
+    public int b;
+    public String c;
+
+    public final bk0 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        return obj;
+    }
 }

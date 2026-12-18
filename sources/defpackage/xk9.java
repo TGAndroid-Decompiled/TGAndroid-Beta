@@ -1,37 +1,43 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-public final class xk9 extends yk9 {
-    public final sb9 f;
-    public final lv8 h;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class xk9 implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final e c;
 
-    public xk9(is4 is4Var, bv5 bv5Var, n8a n8aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(is4Var, bv5Var, n8aVar, arrayList, arrayList2, arrayList3);
-        sb9 sb9Var;
-        Uri.parse(((gi0) bv5Var.get(0)).a);
-        long j = n8aVar.e;
-        if (j <= 0) {
-            sb9Var = null;
-        } else {
-            sb9Var = new sb9(n8aVar.d, j, null);
+    public xk9(long j, e eVar) {
+        this.b = j;
+        this.c = eVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(njb.l0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
+                return;
+            default:
+                Bundle bundle = new Bundle();
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                bundle.putBoolean("my_profile", true);
+                bundle.putBoolean("open_gifts", true);
+                eVar.presentFragment(new ProfileActivity(bundle, null));
+                return;
         }
-        this.f = sb9Var;
-        this.h = sb9Var == null ? new lv8(new sb9(0L, -1L, null), (byte) 16) : null;
     }
 
-    @Override
-    public final String a() {
-        return null;
-    }
-
-    @Override
-    public final e93 b() {
-        return this.h;
-    }
-
-    @Override
-    public final sb9 d() {
-        return this.f;
+    public xk9(e eVar, long j) {
+        this.c = eVar;
+        this.b = j;
     }
 }

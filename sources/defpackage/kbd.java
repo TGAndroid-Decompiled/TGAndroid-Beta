@@ -1,31 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public abstract class kbd {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class kbd extends FrameLayout {
+    public View a;
+    public float b;
+    public int c;
+    public final od d;
+    public final vbd e;
 
-    public kbd(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public kbd(vbd vbdVar, Context context) {
+        super(context);
+        this.e = vbdVar;
+        this.d = new od(this, (byte) 11);
     }
 
-    public abstract Canvas a();
-
-    public abstract void b();
-
-    public abstract void c(Canvas canvas, float f);
-
-    public abstract void d();
-
-    public boolean e() {
-        return true;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
     }
 
-    public void f() {
+    @Override
+    public final void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.j1();
     }
 }

@@ -1,17 +1,14 @@
 package defpackage;
-public final class n3e implements iz7 {
-    public static final n3e a = new Object();
+public abstract class n3e {
+    public static final Object a = new Object();
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public static final Object a(z5b z5bVar, int i) {
+        Object obj;
+        z5bVar.getClass();
+        int a2 = fw3.a(z5bVar.c, i, z5bVar.a);
+        if (a2 >= 0 && (obj = z5bVar.b[a2]) != a) {
+            return obj;
         }
-        throw new ClassCastException();
+        return null;
     }
 }

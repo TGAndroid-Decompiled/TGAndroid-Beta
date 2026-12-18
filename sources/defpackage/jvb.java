@@ -1,37 +1,53 @@
 package defpackage;
-
-import android.content.Context;
-public final class jvb extends id6 {
-    public final byte M;
-    public final kvb N;
-
-    public jvb(kvb kvbVar, Context context, cyb cybVar, byte b) {
-        super(context, cybVar);
-        this.M = b;
-        this.N = kvbVar;
-    }
-
-    @Override
-    public final int c() {
-        byte b = this.M;
-        kvb kvbVar = this.N;
-        switch (b) {
-            case 0:
-                return kvbVar.a(super.c());
-            default:
-                return kvbVar.a(super.c());
+public abstract class jvb extends ivb {
+    public static Integer b(String str) {
+        boolean z;
+        int i;
+        int i2;
+        str.getClass();
+        int length = str.length();
+        if (length != 0) {
+            int i3 = 0;
+            char charAt = str.charAt(0);
+            int i4 = -2147483647;
+            if (j36.b(charAt, 48) < 0) {
+                i = 1;
+                if (length != 1) {
+                    if (charAt != '+') {
+                        if (charAt == '-') {
+                            i4 = Integer.MIN_VALUE;
+                            z = true;
+                        } else {
+                            return null;
+                        }
+                    } else {
+                        z = false;
+                    }
+                } else {
+                    return null;
+                }
+            } else {
+                z = false;
+                i = 0;
+            }
+            int i5 = -59652323;
+            while (i < length) {
+                int digit = Character.digit((int) str.charAt(i), 10);
+                if (digit >= 0) {
+                    if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
+                        return null;
+                    }
+                    i3 = i2 - digit;
+                    i++;
+                } else {
+                    return null;
+                }
+            }
+            if (z) {
+                return Integer.valueOf(i3);
+            }
+            return Integer.valueOf(-i3);
         }
-    }
-
-    @Override
-    public final int d(int i) {
-        byte b = this.M;
-        kvb kvbVar = this.N;
-        switch (b) {
-            case 0:
-                return kvbVar.a(i);
-            default:
-                return kvbVar.a(i);
-        }
+        return null;
     }
 }

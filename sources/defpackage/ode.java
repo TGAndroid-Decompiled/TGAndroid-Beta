@@ -1,17 +1,16 @@
 package defpackage;
-public final class ode implements iz7 {
-    public static final ode a = new Object();
+public final class ode extends jpd {
+    public di0 b;
+    public final int c;
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)));
+    public ode(di0 di0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = di0Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ode.d(int, android.os.Parcel, android.os.Parcel):boolean");
     }
 }

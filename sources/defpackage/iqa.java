@@ -1,17 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-public final class iqa extends zcb {
-    public final tsa L;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
+public final class iqa implements View.OnClickListener {
+    public final k12 a;
+    public final TLRPC.TL_authorization b;
+    public final kqa c;
 
-    public iqa(tsa tsaVar, Context context, gqa gqaVar, cyb cybVar) {
-        super(context, gqaVar, 1, cybVar);
-        this.L = tsaVar;
+    public iqa(kqa kqaVar, k12 k12Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = kqaVar;
+        this.a = k12Var;
+        this.b = tL_authorization;
     }
 
     @Override
-    public final void a() {
-        invalidate();
-        this.L.O0();
+    public final void onClick(View view) {
+        Switch r3 = (Switch) this.a.f;
+        r3.c(!r3.h, true);
+        this.b.call_requests_disabled = !r3.h;
+        this.c.y0();
     }
 }

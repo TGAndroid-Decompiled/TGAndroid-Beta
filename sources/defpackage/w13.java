@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class w13 {
+public interface w13 {
+    void n(long j);
 }

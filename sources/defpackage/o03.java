@@ -1,23 +1,47 @@
 package defpackage;
-public final class o03 {
-    public static final o03 a;
-    public static final o03 b;
-    public static final o03[] c;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        Enum r1 = new Enum("LAZY", 1);
-        ?? r3 = new Enum("ATOMIC", 2);
-        b = r3;
-        c = new o03[]{r0, r1, r3, new Enum("UNDISPATCHED", 3)};
+import java.util.concurrent.CopyOnWriteArraySet;
+public final class o03 implements spe {
+    public final byte a;
+    public Object b;
+    public volatile Object c;
+
+    public o03() {
+        this.a = (byte) 0;
+        this.b = new CopyOnWriteArraySet();
     }
 
-    public static o03 valueOf(String str) {
-        return (o03) Enum.valueOf(o03.class, str);
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                Object obj = (spe) this.c;
+                if (obj == bt7.e) {
+                    obj = ny6.m("<supplier that returned ", String.valueOf(this.b), ">");
+                }
+                return ny6.m("Suppliers.memoize(", String.valueOf(obj), ")");
+            default:
+                return super.toString();
+        }
     }
 
-    public static o03[] values() {
-        return (o03[]) c.clone();
+    @Override
+    public final Object zza() {
+        spe speVar = (spe) this.c;
+        bt7 bt7Var = bt7.e;
+        if (speVar != bt7Var) {
+            synchronized (this) {
+                if (((spe) this.c) != bt7Var) {
+                    Object zza = ((spe) this.c).zza();
+                    this.b = zza;
+                    this.c = bt7Var;
+                    return zza;
+                }
+            }
+        }
+        return this.b;
+    }
+
+    public o03(byte b) {
+        this.a = b;
     }
 }

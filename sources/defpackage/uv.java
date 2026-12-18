@@ -2,293 +2,161 @@ package defpackage;
 
 import android.app.Activity;
 import android.graphics.Canvas;
+import android.text.Layout;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.o;
-public final class uv extends ViewGroup implements iwb, ax {
-    public CheckBoxBase E;
-    public final jp5 a;
-    public final ay b;
-    public yw c;
-    public qf9 d;
+public final class uv extends View implements j4c, cx {
+    public final bu5 a;
+    public final dy b;
+    public ax c;
+    public int d;
     public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public boolean s;
-    public int w;
-    public sx x;
-    public boolean y;
+    public TL_iv.PageBlock f;
 
-    public uv(Activity activity, jp5 jp5Var, ay ayVar) {
+    public uv(Activity activity, bu5 bu5Var, dy dyVar) {
         super(activity);
-        this.a = jp5Var;
-        this.b = ayVar;
-        setWillNotDraw(false);
-    }
-
-    public final int a() {
-        yw ywVar;
-        sx sxVar = this.x;
-        if (sxVar != null) {
-            ywVar = sxVar.i;
-        } else {
-            ywVar = null;
-        }
-        if (ywVar == null) {
-            return 0;
-        }
-        jp5 jp5Var = this.a;
-        ay ayVar = this.b;
-        if (ayVar != null && ayVar.H) {
-            int h = ft8.h(jp5Var, 15.0f, getMeasuredWidth());
-            tx txVar = this.x.c;
-            return (h - txVar.c) - (bm.M(12.0f) * txVar.f);
-        }
-        jp5Var.getClass();
-        return ss9.x(12.0f, this.x.c.f, (bm.M(15.0f) + this.x.c.c) - ((int) Math.ceil(ywVar.d.getLineWidth(0))));
+        this.a = bu5Var;
+        this.b = dyVar;
     }
 
     @Override
     public int getBoundLeft() {
-        int i;
-        int boundLeft;
-        this.a.getClass();
-        int M = bm.M(18.0f);
-        if (this.E != null) {
-            i = Math.min(Integer.MAX_VALUE, (this.e - bm.M(26.0f)) - M);
-        } else {
-            i = Integer.MAX_VALUE;
-        }
-        sx sxVar = this.x;
-        if (sxVar != null && sxVar.i != null) {
-            i = Math.min(i, (this.x.i.m() + a()) - M);
-        }
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            i = Math.min(i, (ywVar.m() + ywVar.s) - M);
-        }
-        qf9 qf9Var = this.d;
-        if (qf9Var != null) {
-            View view = qf9Var.a;
-            if ((view instanceof ax) && (boundLeft = ((ax) view).getBoundLeft()) != -1) {
-                i = Math.min(i, this.n + boundLeft);
-            }
-        }
-        if (i == Integer.MAX_VALUE) {
+        ax axVar = this.c;
+        if (axVar == null) {
             return -1;
         }
-        return i;
+        int i = this.d;
+        return wz8.h(this.a, 18.0f, axVar.m() + i);
     }
 
     @Override
     public int getBoundRight() {
-        int i;
-        int boundRight;
-        this.a.getClass();
-        int M = bm.M(18.0f);
-        sx sxVar = this.x;
-        if (sxVar != null && sxVar.i != null) {
-            i = Math.max(Integer.MIN_VALUE, this.x.i.n() + a() + M);
-        } else {
-            i = Integer.MIN_VALUE;
-        }
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            i = Math.max(i, ywVar.n() + ywVar.s + M);
-        }
-        qf9 qf9Var = this.d;
-        if (qf9Var != null) {
-            View view = qf9Var.a;
-            if ((view instanceof ax) && (boundRight = ((ax) view).getBoundRight()) != -1) {
-                i = Math.max(i, this.n + boundRight);
-            }
-        }
-        if (i == Integer.MIN_VALUE) {
+        ax axVar = this.c;
+        if (axVar == null) {
             return -1;
         }
-        return i;
+        int i = this.d;
+        return wz8.D(this.a, 18.0f, axVar.n() + i);
     }
 
     @Override
     public int getLastLineBoundRight() {
-        int lastLineBoundRight;
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            return ft8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
+        ax axVar = this.c;
+        if (axVar == null) {
+            return -1;
         }
-        qf9 qf9Var = this.d;
-        if (qf9Var != null) {
-            View view = qf9Var.a;
-            if ((view instanceof ax) && (lastLineBoundRight = ((ax) view).getLastLineBoundRight()) != -1) {
-                return this.n + lastLineBoundRight;
-            }
-        }
-        return -1;
+        int i = this.d;
+        return wz8.D(this.a, 18.0f, axVar.o() + i);
     }
 
     public int getMinWidth() {
-        return ft8.a(this);
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        qf9 qf9Var = this.d;
-        if (qf9Var != null) {
-            qf9Var.a.invalidate();
-        }
+        return wz8.a(this);
     }
 
     @Override
     public final void j(ArrayList arrayList) {
-        qf9 qf9Var = this.d;
-        if (qf9Var != null) {
-            View view = qf9Var.a;
-            if (view instanceof iwb) {
-                ((iwb) view).j(arrayList);
-            }
-        }
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
+        ax axVar = this.c;
+        if (axVar != null) {
+            arrayList.add(axVar);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.k(this);
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.h(this);
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        sx sxVar;
-        int i;
-        int i2;
-        if (this.x != null) {
-            int measuredWidth = getMeasuredWidth();
-            yw ywVar = this.x.i;
-            jp5 jp5Var = this.a;
-            if (ywVar != null) {
-                canvas.save();
-                ay ayVar = this.b;
-                if (ayVar != null && ayVar.H) {
-                    int h = ft8.h(jp5Var, 15.0f, measuredWidth);
-                    tx txVar = this.x.c;
-                    float M = (h - txVar.c) - (bm.M(12.0f) * txVar.f);
-                    int i3 = this.f + this.h;
-                    if (this.y) {
-                        i2 = bm.M(1.0f);
-                    } else {
-                        i2 = 0;
-                    }
-                    canvas.translate(M, i3 - i2);
-                } else {
-                    jp5Var.getClass();
-                    float x = ss9.x(12.0f, this.x.c.f, (bm.M(15.0f) + this.x.c.c) - ((int) Math.ceil(sxVar.i.d.getLineWidth(0))));
-                    int i4 = this.f + this.h;
-                    if (this.y) {
-                        i = bm.M(1.0f);
-                    } else {
-                        i = 0;
-                    }
-                    canvas.translate(x, i4 - i);
-                }
-                this.x.i.d(canvas, this);
-                canvas.restore();
-            }
-            CheckBoxBase checkBoxBase = this.E;
-            if (checkBoxBase != null) {
-                checkBoxBase.e(this.e - bm.M(26.0f), this.f, bm.M(20.0f), bm.M(20.0f));
-                this.E.a(canvas);
-            }
-            if (this.c != null) {
-                canvas.save();
-                canvas.translate(this.e, this.f);
-                o.s(jp5Var, canvas, this, 0);
-                this.c.d(canvas, this);
-                canvas.restore();
-            }
+        if (this.f != null && this.c != null) {
+            canvas.save();
+            canvas.translate(this.d, this.e);
+            o.s(this.a, canvas, this, 0);
+            this.c.d(canvas, this);
+            canvas.restore();
         }
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
-        yw ywVar = this.c;
-        if (ywVar == null) {
+        ax axVar = this.c;
+        if (axVar == null) {
             return;
         }
-        accessibilityNodeInfo.setText(o.g(this.a, this.b, ywVar));
+        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, axVar)));
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        qf9 qf9Var = this.d;
-        if (qf9Var != null) {
-            View view = qf9Var.a;
-            int i5 = this.n;
-            view.layout(i5, this.r, view.getMeasuredWidth() + i5, this.d.a.getMeasuredHeight() + this.r);
+    public final void onMeasure(int i, int i2) {
+        uv uvVar;
+        int i3;
+        Layout.Alignment alignment;
+        int size = View.MeasureSpec.getSize(i);
+        bu5 bu5Var = this.a;
+        bu5Var.getClass();
+        this.d = cm.M(18.0f);
+        bu5Var.getClass();
+        this.e = cm.M(8.0f);
+        TL_iv.PageBlock pageBlock = this.f;
+        if (pageBlock != null) {
+            TL_iv.RichText richText = pageBlock.text;
+            bu5 bu5Var2 = this.a;
+            int h = wz8.h(bu5Var2, 36.0f, size);
+            TL_iv.PageBlock pageBlock2 = this.f;
+            dy dyVar = this.b;
+            if (dyVar != null && dyVar.K) {
+                alignment = gib.a();
+            } else {
+                alignment = Layout.Alignment.ALIGN_NORMAL;
+            }
+            uvVar = this;
+            ax n = o.n(bu5Var2, uvVar, null, richText, h, 0, pageBlock2, alignment, 0, this.b);
+            uvVar.c = n;
+            if (n != null) {
+                bu5Var.getClass();
+                i3 = uvVar.c.d.getHeight() + cm.M(16.0f);
+                ax axVar = uvVar.c;
+                axVar.s = uvVar.d;
+                axVar.w = uvVar.e;
+            } else {
+                i3 = 0;
+            }
+        } else {
+            uvVar = this;
+            i3 = 1;
         }
-    }
-
-    @Override
-    public final void onMeasure(int r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uv.onMeasure(int, int):void");
+        uvVar.setMeasuredDimension(size, i3);
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (o.i(this.a, this.b, motionEvent, this, this.c, this.e, this.f)) {
-            return true;
+        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
+            return false;
         }
-        return super.onTouchEvent(motionEvent);
+        return true;
     }
 
-    public void setBlock(sx sxVar) {
-        sx sxVar2 = this.x;
-        ay ayVar = this.b;
-        if (sxVar2 != sxVar) {
-            this.x = sxVar;
-            qf9 qf9Var = this.d;
-            if (qf9Var != null) {
-                removeView(qf9Var.a);
-                this.d = null;
-            }
-            TL_iv.PageBlock pageBlock = this.x.d;
-            if (pageBlock != null && ayVar != null) {
-                int I = ay.I(pageBlock);
-                this.w = I;
-                hh9 x = ayVar.x(this, I);
-                this.d = (qf9) x;
-                addView(x.a);
-            }
-        }
-        TL_iv.PageBlock pageBlock2 = this.x.d;
-        if (pageBlock2 != null && ayVar != null) {
-            ayVar.H(this.w, this.d, pageBlock2, 0, 0, false);
-        }
+    public void setBlock(TL_iv.PageBlock pageBlock) {
+        this.f = pageBlock;
         requestLayout();
     }
 }

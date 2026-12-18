@@ -1,18 +1,38 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class si extends oic {
-    public final AlertDialog$Builder e;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.NumberTextView;
+public final class si implements TextWatcher {
+    public final short a;
+    public final NumberTextView b;
 
-    public si(String str, AlertDialog$Builder alertDialog$Builder) {
-        super(str, (zwb) null);
-        this.e = alertDialog$Builder;
+    public si(int i, NumberTextView numberTextView) {
+        this.a = i;
+        this.b = numberTextView;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.e.a.J0.run();
-        super.onClick(view);
+    public final void afterTextChanged(Editable editable) {
+        boolean z = false;
+        int codePointCount = this.a - Character.codePointCount(editable, 0, editable.length());
+        NumberTextView numberTextView = this.b;
+        if (codePointCount < 30) {
+            if (numberTextView.getVisibility() == 0) {
+                z = true;
+            }
+            numberTextView.a(codePointCount, z);
+            cm.U3(numberTextView, true);
+            return;
+        }
+        cm.U3(numberTextView, false);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

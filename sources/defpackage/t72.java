@@ -1,149 +1,132 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class t72 {
-    public long i;
-    public p72 k;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public xub u;
-    public long v;
-    public final ca7 x;
-    public final ba7 y;
-    public final u72 z;
-    public float a = 0.0f;
-    public int b = 0;
-    public long c = 0;
-    public float d = 0.0f;
-    public float e = 0.0f;
-    public float f = 0.0f;
-    public float g = 0.0f;
-    public final ArrayList h = new ArrayList();
-    public final f73 j = f73.j;
-    public final int l = bm.M(4.0f);
-    public final int m = bm.M(2.0f) / 2;
-    public final RectF t = new RectF();
-    public final Paint w = new Paint(1);
+import android.text.Editable;
+import java.io.File;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
+public final class t72 implements Runnable {
+    public final byte a = 0;
+    public final int b;
+    public final byte c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public t72(u72 u72Var) {
-        Drawable drawable;
-        this.z = u72Var;
-        cyb cybVar = u72Var.Q.J;
-        if (cybVar != null) {
-            drawable = cybVar.getDrawable("drawableMsgOutMedia");
-        } else {
-            drawable = null;
-        }
-        this.x = (ca7) (drawable == null ? gyb.P0("drawableMsgOutMedia") : drawable);
-        this.y = new ba7();
+    public t72(zx5 zx5Var, File file, String str, int i, Object obj, int i2) {
+        this.d = zx5Var;
+        this.e = file;
+        this.f = str;
+        this.b = i;
+        this.h = obj;
+        this.c = i2;
     }
 
-    public final float a() {
-        v72 v72Var = this.z.Q;
-        float e0 = v72.e0(v72Var);
-        float f = this.g;
-        float f2 = this.e;
-        float min = Math.min(1.0f, ((float) (SystemClock.elapsedRealtime() - this.c)) / 200.0f);
-        return v72Var.getPreviewScale() * bm.U1(f, f2, this.j.getInterpolation(min)) * e0;
-    }
-
-    public final void b(p72 p72Var, boolean z) {
-        long j;
-        ArrayList arrayList;
-        this.k = p72Var;
-        if (p72Var == null) {
-            return;
-        }
-        HashMap hashMap = (HashMap) p72Var.g;
-        p72Var.a();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = elapsedRealtime - this.c;
-        long j3 = 200;
-        if (j2 < 200) {
-            float f = ((float) j2) / 200.0f;
-            this.g = bm.U1(this.g, this.e, f);
-            this.f = bm.U1(this.f, this.d, f);
-        } else {
-            this.g = this.e;
-            this.f = this.d;
-        }
-        this.d = p72Var.b / 1000.0f;
-        this.e = p72Var.a;
-        if (z) {
-            j = elapsedRealtime;
-        } else {
-            j = 0;
-        }
-        this.c = j;
-        this.i = 0L;
-        ArrayList arrayList2 = new ArrayList(hashMap.keySet());
-        int size = arrayList2.size();
-        int i = 0;
-        while (true) {
-            s72 s72Var = null;
-            arrayList = this.h;
-            if (i >= size) {
-                break;
-            }
-            wu6 wu6Var = (wu6) arrayList2.get(i);
-            va7 va7Var = (va7) hashMap.get(wu6Var);
-            long j4 = j3;
-            int i2 = i;
-            this.i = Math.max(this.i, wu6Var.N);
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                if (i3 >= size2) {
-                    break;
-                }
-                s72 s72Var2 = (s72) arrayList.get(i3);
-                if (s72Var2.b == wu6Var) {
-                    s72Var = s72Var2;
-                    break;
-                }
-                i3++;
-            }
-            if (s72Var == null) {
-                s72 s72Var3 = new s72(this);
-                s72Var3.f(wu6Var);
-                s72Var3.d(p72Var, va7Var, z);
-                arrayList.add(s72Var3);
-            } else {
-                s72Var.d(p72Var, va7Var, z);
-            }
-            i = i2 + 1;
-            j3 = j4;
-        }
-        long j5 = j3;
-        int size3 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size3) {
-            s72 s72Var4 = (s72) arrayList.get(i4);
-            if (!hashMap.containsKey(s72Var4.b)) {
-                if (s72Var4.k <= 0.0f && s72Var4.h + j5 <= elapsedRealtime) {
-                    eza ezaVar = s72Var4.s;
-                    if (ezaVar != null) {
-                        ezaVar.b(s72Var4.O.z);
-                        s72Var4.s = null;
-                    }
-                    arrayList.remove(i4);
-                    i4--;
-                    size3--;
+    @Override
+    public final void run() {
+        byte b;
+        zw1 zw1Var;
+        boolean z;
+        wj4 F;
+        int i;
+        byte b2 = this.a;
+        ug7 ug7Var = null;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        switch (b2) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj4;
+                e eVar = (e) obj3;
+                List list = (List) obj2;
+                zw1 zw1Var2 = (zw1) obj;
+                boolean z2 = ChatAttachAlertPhotoLayout.T1;
+                d42 d42Var = chatAttachAlertPhotoLayout.d;
+                if (d42Var.J0 && !d42Var.K0) {
+                    PhotoViewer.q0().T1(null, eVar, null);
+                    PhotoViewer q0 = PhotoViewer.q0();
+                    q0.h = 0;
+                    q0.n = false;
+                    b = 3;
                 } else {
-                    s72Var4.d(null, null, z);
+                    b = this.c;
                 }
-            }
-            i4++;
+                if (d42Var.L0) {
+                    b = 13;
+                }
+                byte b3 = b;
+                PhotoViewer q02 = PhotoViewer.q0();
+                d82 d82Var = chatAttachAlertPhotoLayout.F1;
+                if (d42Var.L0) {
+                    zw1Var = null;
+                } else {
+                    zw1Var = zw1Var2;
+                }
+                q02.o1(list, this.b, b3, false, d82Var, zw1Var);
+                PhotoViewer.q0().G1(d42Var.U0);
+                if (d42Var.J0 && !d42Var.K0) {
+                    PhotoViewer.q0().S = false;
+                } else if (d42Var.c2 != 0) {
+                    PhotoViewer.q0().S = true;
+                    PhotoViewer q03 = PhotoViewer.q0();
+                    if (d42Var.d2 != null) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    q03.T = z;
+                }
+                if (d42Var.K0) {
+                    PhotoViewer.q0().U(null, null, false, d42Var.N0);
+                }
+                if (ChatAttachAlertPhotoLayout.j0()) {
+                    PhotoViewer q04 = PhotoViewer.q0();
+                    Editable text = d42Var.i0().getText();
+                    q04.z7 = true;
+                    q04.A7 = text;
+                    q04.J1(null, text, false, false);
+                    q04.E2(null);
+                    return;
+                }
+                return;
+            default:
+                zx5 zx5Var = (zx5) obj4;
+                File file = (File) obj3;
+                String str = (String) obj2;
+                zx5Var.getClass();
+                int i2 = this.b;
+                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = kj4.F(obj)) != null)) {
+                    if (obj instanceof ug7) {
+                        ug7Var = (ug7) obj;
+                    }
+                    long j = F.a;
+                    if (j >= 0) {
+                        i = 1;
+                    } else if (dg2.V(ep7.s1(i2).M0(Long.valueOf(-j)))) {
+                        i = 4;
+                    } else {
+                        i = 2;
+                    }
+                    if (kkf.d(i, F, ug7Var, i2)) {
+                        cm.e(file.toString());
+                    }
+                }
+                v18.f(i2).k(145, str, file);
+                py5 py5Var = zx5Var.b;
+                py5Var.s.b(new wy2(py5Var, str, this.c, file, (byte) 1));
+                return;
         }
-        this.z.invalidate();
+    }
+
+    public t72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, int i, e eVar, List list, int i2, zw1 zw1Var) {
+        this.d = chatAttachAlertPhotoLayout;
+        this.c = i;
+        this.e = eVar;
+        this.f = list;
+        this.b = i2;
+        this.h = zw1Var;
     }
 }

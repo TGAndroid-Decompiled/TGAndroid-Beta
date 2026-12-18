@@ -326,36 +326,36 @@ public class MrzRecognizer {
         return c - '0';
     }
 
-    public static void f(String str, uo7 uo7Var) {
+    public static void f(String str, pu7 pu7Var) {
         int i;
         try {
             int parseInt = Integer.parseInt(str.substring(0, 2));
-            uo7Var.i = parseInt;
+            pu7Var.i = parseInt;
             int i2 = (Calendar.getInstance().get(1) % 100) - 5;
-            int i3 = uo7Var.i;
+            int i3 = pu7Var.i;
             if (parseInt < i2) {
                 i = i3 + 2000;
             } else {
                 i = i3 + 1900;
             }
-            uo7Var.i = i;
-            uo7Var.j = Integer.parseInt(str.substring(2, 4));
-            uo7Var.k = Integer.parseInt(str.substring(4));
+            pu7Var.i = i;
+            pu7Var.j = Integer.parseInt(str.substring(2, 4));
+            pu7Var.k = Integer.parseInt(str.substring(4));
         } catch (NumberFormatException unused) {
         }
     }
 
     private static native int[] findCornerPoints(Bitmap bitmap);
 
-    public static void g(String str, uo7 uo7Var) {
+    public static void g(String str, pu7 pu7Var) {
         try {
             if ("<<<<<<".equals(str)) {
-                uo7Var.o = true;
+                pu7Var.o = true;
                 return;
             }
-            uo7Var.f = Integer.parseInt(str.substring(0, 2)) + 2000;
-            uo7Var.g = Integer.parseInt(str.substring(2, 4));
-            uo7Var.h = Integer.parseInt(str.substring(4));
+            pu7Var.f = Integer.parseInt(str.substring(0, 2)) + 2000;
+            pu7Var.g = Integer.parseInt(str.substring(2, 4));
+            pu7Var.h = Integer.parseInt(str.substring(4));
         } catch (NumberFormatException unused) {
         }
     }
@@ -370,37 +370,37 @@ public class MrzRecognizer {
         return 2;
     }
 
-    public static uo7 i(Bitmap bitmap) {
-        ag0 ag0Var;
+    public static pu7 i(Bitmap bitmap) {
+        lg0 lg0Var;
         byte b;
-        jg0 jg0Var = new jg0(new hrd(a.b, (t7f) new Object()));
+        ug0 ug0Var = new ug0(new p1e(a.b, (aif) new Object()));
         if (bitmap.getWidth() > 1500 || bitmap.getHeight() > 1500) {
             float max = 1500.0f / Math.max(bitmap.getWidth(), bitmap.getHeight());
             bitmap = Bitmap.createScaledBitmap(bitmap, Math.round(bitmap.getWidth() * max), Math.round(bitmap.getHeight() * max), true);
         }
-        int i = 4;
-        lp3 lp3Var = new lp3((byte) 4);
+        re3 re3Var = new re3((byte) 8);
         int width = bitmap.getWidth();
         int height = bitmap.getHeight();
-        lp3Var.d = bitmap;
-        ae0 ae0Var = (ae0) lp3Var.b;
-        ae0Var.a = width;
-        ae0Var.b = height;
-        SparseArray h = jg0Var.h(lp3Var);
-        int i2 = 0;
-        for (int i3 = 0; i3 < h.size(); i3++) {
-            ig0 ig0Var = (ig0) h.valueAt(i3);
-            int i4 = ig0Var.d;
-            int i5 = 6;
-            if (i4 == 12 && (ag0Var = ig0Var.E) != null) {
+        re3Var.d = bitmap;
+        le0 le0Var = (le0) re3Var.b;
+        le0Var.a = width;
+        le0Var.b = height;
+        SparseArray h = ug0Var.h(re3Var);
+        int i = 0;
+        for (int i2 = 0; i2 < h.size(); i2++) {
+            tg0 tg0Var = (tg0) h.valueAt(i2);
+            int i3 = tg0Var.d;
+            int i4 = 6;
+            int i5 = 4;
+            if (i3 == 12 && (lg0Var = tg0Var.H) != null) {
                 ?? obj = new Object();
-                if ("ID".equals(ag0Var.a)) {
+                if ("ID".equals(lg0Var.a)) {
                     b = 2;
                 } else {
                     b = 4;
                 }
                 obj.a = b;
-                String str = ig0Var.E.E;
+                String str = tg0Var.H.H;
                 str.getClass();
                 if (!str.equals("CAN")) {
                     if (str.equals("USA")) {
@@ -411,12 +411,12 @@ public class MrzRecognizer {
                     obj.l = "CA";
                     obj.m = "CA";
                 }
-                obj.b = a(ig0Var.E.b);
-                obj.c = a(ig0Var.E.d);
-                obj.d = a(ig0Var.E.c);
-                ag0 ag0Var2 = ig0Var.E;
-                obj.e = ag0Var2.s;
-                String str2 = ag0Var2.e;
+                obj.b = a(tg0Var.H.b);
+                obj.c = a(tg0Var.H.d);
+                obj.d = a(tg0Var.H.c);
+                lg0 lg0Var2 = tg0Var.H;
+                obj.e = lg0Var2.s;
+                String str2 = lg0Var2.e;
                 if (str2 != null) {
                     if (!str2.equals("1")) {
                         if (str2.equals("2")) {
@@ -427,31 +427,30 @@ public class MrzRecognizer {
                     }
                 }
                 if ("USA".equals(obj.l)) {
-                    i5 = 2;
-                } else {
-                    i = 0;
-                    i2 = 4;
+                    i5 = 0;
+                    i = 4;
+                    i4 = 2;
                 }
                 try {
-                    String str3 = ig0Var.E.y;
+                    String str3 = tg0Var.H.y;
                     if (str3 != null && str3.length() == 8) {
-                        obj.i = Integer.parseInt(ig0Var.E.y.substring(i, i + 4));
-                        obj.j = Integer.parseInt(ig0Var.E.y.substring(i2, i2 + 2));
-                        obj.k = Integer.parseInt(ig0Var.E.y.substring(i5, i5 + 2));
+                        obj.i = Integer.parseInt(tg0Var.H.y.substring(i, i + 4));
+                        obj.j = Integer.parseInt(tg0Var.H.y.substring(i5, i5 + 2));
+                        obj.k = Integer.parseInt(tg0Var.H.y.substring(i4, i4 + 2));
                     }
-                    String str4 = ig0Var.E.x;
+                    String str4 = tg0Var.H.x;
                     if (str4 != null && str4.length() == 8) {
-                        obj.f = Integer.parseInt(ig0Var.E.x.substring(i, i + 4));
-                        obj.g = Integer.parseInt(ig0Var.E.x.substring(i2, i2 + 2));
-                        obj.h = Integer.parseInt(ig0Var.E.x.substring(i5, i5 + 2));
+                        obj.f = Integer.parseInt(tg0Var.H.x.substring(i, i + 4));
+                        obj.g = Integer.parseInt(tg0Var.H.x.substring(i5, i5 + 2));
+                        obj.h = Integer.parseInt(tg0Var.H.x.substring(i4, i4 + 2));
                     }
                 } catch (NumberFormatException unused) {
                 }
                 return obj;
             }
-            if (i4 == 7 && ig0Var.a == 2048 && ig0Var.b.matches("^[A-Za-z0-9=]+$")) {
+            if (i3 == 7 && tg0Var.a == 2048 && tg0Var.b.matches("^[A-Za-z0-9=]+$")) {
                 try {
-                    String[] split = new String(Base64.decode(ig0Var.b, 0), "windows-1251").split("\\|");
+                    String[] split = new String(Base64.decode(tg0Var.b, 0), "windows-1251").split("\\|");
                     if (split.length >= 10) {
                         ?? obj2 = new Object();
                         obj2.a = (byte) 4;
@@ -478,8 +477,8 @@ public class MrzRecognizer {
         return null;
     }
 
-    public static defpackage.uo7 j(android.graphics.Bitmap r34) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MrzRecognizer.j(android.graphics.Bitmap):uo7");
+    public static defpackage.pu7 j(android.graphics.Bitmap r34) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MrzRecognizer.j(android.graphics.Bitmap):pu7");
     }
 
     public static String k(String str) {

@@ -1,3 +1,4 @@
 package defpackage;
-public interface so2 {
+public final class so2 extends hcc {
+    public int s;
 }

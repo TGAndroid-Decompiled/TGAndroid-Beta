@@ -1,24 +1,41 @@
 package defpackage;
-public final class dp4 implements Runnable {
-    public final byte a;
-    public final fyb b;
 
-    public dp4(fyb fybVar, byte b) {
-        this.a = b;
-        this.b = fybVar;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class dp4 extends pg3 {
+    @Override
+    public final void D(co9 co9Var) {
+        View view = co9Var.a;
+        ViewPropertyAnimator animate = view.animate();
+        this.A.add(co9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new i32(this, co9Var, animate, view, (byte) 3)).start();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        fyb fybVar = this.b;
-        switch (b) {
-            case 0:
-                uv7.e().k(276, fybVar, Boolean.TRUE, null, -1);
-                return;
-            default:
-                fybVar.r();
-                return;
-        }
+    public final long K(long j, long j2, long j3) {
+        return 0L;
+    }
+
+    @Override
+    public final long L() {
+        return 0L;
+    }
+
+    @Override
+    public final long h() {
+        return 220L;
+    }
+
+    @Override
+    public final long j() {
+        return 220L;
+    }
+
+    @Override
+    public final void p(co9 co9Var) {
+        super.p(co9Var);
+        View view = co9Var.a;
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
     }
 }

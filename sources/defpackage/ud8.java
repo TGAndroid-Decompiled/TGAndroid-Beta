@@ -1,44 +1,74 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class ud8 implements cnc {
-    public final byte a;
-    public final hf8 b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+public final class ud8 extends l4b {
+    public final FrameLayout a0;
+    public final PasscodeActivity b0;
 
-    public ud8(hf8 hf8Var, byte b) {
-        this.a = b;
-        this.b = hf8Var;
+    public ud8(PasscodeActivity passcodeActivity, Context context, FrameLayout frameLayout) {
+        super(context, null);
+        this.b0 = passcodeActivity;
+        this.a0 = frameLayout;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        hf8 hf8Var = this.b;
-        switch (b) {
-            case 0:
-                hf8Var.getClass();
-                hf8Var.l3 = ((Long) obj).longValue();
-                ae8 ae8Var = hf8Var.C1;
-                if (ae8Var != null) {
-                    ae8Var.Q(true);
-                    hf8Var.C1.H2();
-                }
-                hf8Var.b0(true);
-                return;
-            default:
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus == null) {
-                    smb smbVar = hf8Var.k0;
-                    if (smbVar != null) {
-                        smbVar.k1 = false;
-                        smbVar.U();
-                        return;
-                    }
-                    return;
-                }
-                hf8Var.j3 = tL_premium_boostsStatus;
-                oj7.s1(hf8Var.d2).G0().b(hf8Var.c1, tL_premium_boostsStatus, new o85(hf8Var, tL_premium_boostsStatus, (byte) 21));
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        z2b z2bVar;
+        PasscodeActivity passcodeActivity = this.b0;
+        int visibility = passcodeActivity.w.getVisibility();
+        FrameLayout frameLayout = this.a0;
+        if (visibility != 8 && J() >= cm.M(20.0f)) {
+            if (passcodeActivity.v0()) {
+                int measuredWidth = getMeasuredWidth();
+                measuredHeight = J() + (getMeasuredHeight() - cm.M(230.0f));
+                frameLayout.layout(0, 0, measuredWidth, measuredHeight);
+            } else {
+                int measuredWidth2 = getMeasuredWidth();
+                measuredHeight = getMeasuredHeight();
+                frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
+            }
+        } else if (passcodeActivity.w.getVisibility() != 8) {
+            int measuredWidth3 = getMeasuredWidth();
+            measuredHeight = getMeasuredHeight() - cm.M(230.0f);
+            frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
+        } else {
+            int measuredWidth4 = getMeasuredWidth();
+            measuredHeight = getMeasuredHeight();
+            frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
+        }
+        z2bVar = ((e) passcodeActivity).simpleActionBar;
+        View view = z2bVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+        if (view != null && view.getParent() == this) {
+            view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+        }
+        passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), cm.M(230.0f) + measuredHeight);
+        K();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        z2b z2bVar;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        PasscodeActivity passcodeActivity = this.b0;
+        if (passcodeActivity.w.getVisibility() != 8 && J() < cm.M(20.0f)) {
+            i3 = size2 - cm.M(230.0f);
+        } else {
+            i3 = size2;
+        }
+        this.a0.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+        passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(230.0f), 1073741824));
+        z2bVar = ((e) passcodeActivity).simpleActionBar;
+        View view = z2bVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+        if (view != null && view.getParent() == this) {
+            view.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
         }
     }
 }

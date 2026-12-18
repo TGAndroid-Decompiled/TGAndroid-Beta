@@ -1,92 +1,33 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
-public final class ku6 implements vpc {
-    public final int a;
-    public final db7 b;
-    public final int[] c;
-    public final boolean d;
-    public final MediaController e;
-
-    public ku6(MediaController mediaController, int i, db7 db7Var, int[] iArr, boolean z) {
-        this.e = mediaController;
-        this.a = i;
-        this.b = db7Var;
-        this.c = iArr;
-        this.d = z;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ku6 extends c4 {
+    public static final Parcelable.Creator<ku6> CREATOR = new s7f((byte) 3);
+    public int a;
+    public String b;
+    public double c;
+    public String d;
+    public long e;
+    public int f;
 
     @Override
-    public final void onError(xpc xpcVar, Exception exc) {
-        cg4.g(exc, true);
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        ConcurrentHashMap concurrentHashMap = MediaController.K1;
-        MediaController mediaController = this.e;
-        mediaController.E();
-        gy gyVar = mediaController.M0;
-        if (gyVar != null && !gyVar.d) {
-            mediaController.N0 = true;
-            gyVar.setDrawingReady(true);
-            mediaController.O0.setTag(1);
-        }
-        if (mediaController.F0 != null && gp.w()) {
-            mediaController.F0.s0(true);
-        }
-    }
-
-    @Override
-    public final void onStateChanged(boolean z, int i) {
-        MediaController mediaController = this.e;
-        if (this.a != mediaController.n0) {
-            return;
-        }
-        mediaController.F0(this.b, this.c, this.d, z, i);
-    }
-
-    @Override
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        if (this.e.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
-            return false;
-        }
-        PhotoViewer.r0().T2 = surfaceTexture;
-        return true;
-    }
-
-    @Override
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        float f2;
-        if (i2 == 0) {
-            f2 = 1.0f;
-        } else {
-            f2 = (i * f) / i2;
-        }
-        MediaController mediaController = this.e;
-        mediaController.P0 = f2;
-        gy gyVar = mediaController.M0;
-        if (gyVar != null) {
-            gyVar.a(f2, 0);
-        }
-    }
-
-    @Override
-    public final void onSeekFinished(ok okVar) {
-    }
-
-    @Override
-    public final void onSeekStarted(ok okVar) {
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-    }
-
-    @Override
-    public final void onRenderedFirstFrame(ok okVar) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        int i2 = this.a;
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        hkf.l(parcel, 3, this.b);
+        double d = this.c;
+        hkf.q(parcel, 4, 8);
+        parcel.writeDouble(d);
+        hkf.l(parcel, 5, this.d);
+        long j = this.e;
+        hkf.q(parcel, 6, 8);
+        parcel.writeLong(j);
+        int i3 = this.f;
+        hkf.q(parcel, 7, 4);
+        parcel.writeInt(i3);
+        hkf.s(parcel, r);
     }
 }

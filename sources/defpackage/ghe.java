@@ -1,56 +1,45 @@
 package defpackage;
-public final class ghe extends h3f {
-    private static final ghe zzj;
-    private static volatile xbf zzk;
-    private int zzc;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private float zzi;
+public final class ghe extends nhe {
+    public final transient int c;
+    public final transient int d;
+    public final nhe e;
 
-    static {
-        ?? h3fVar = new h3f();
-        zzj = h3fVar;
-        h3f.g(ghe.class, h3fVar);
+    public ghe(nhe nheVar, int i, int i2) {
+        this.e = nheVar;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final Object d(int i) {
-        xbf xbfVar;
-        switch (gie.a[i - 1]) {
-            case 1:
-                return new h3f();
-            case 2:
-                return new d3f(zzj);
-            case 3:
-                return new mcf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဌ\u0002\u0004ဇ\u0003\u0005ဇ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", wie.f, "zze", wie.e, "zzf", wie.d, "zzg", "zzh", "zzi"});
-            case 4:
-                return zzj;
-            case 5:
-                xbf xbfVar2 = zzk;
-                if (xbfVar2 == null) {
-                    synchronized (ghe.class) {
-                        xbf xbfVar3 = zzk;
-                        xbfVar = xbfVar3;
-                        if (xbfVar3 == null) {
-                            ?? obj = new Object();
-                            zzk = obj;
-                            xbfVar = obj;
-                        }
-                    }
-                    return xbfVar;
-                }
-                return xbfVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                bbd.b();
-                break;
-        }
-        return null;
+    public final int g() {
+        return this.e.j() + this.c + this.d;
+    }
+
+    @Override
+    public final Object get(int i) {
+        bsf.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override
+    public final int j() {
+        return this.e.j() + this.c;
+    }
+
+    @Override
+    public final Object[] l() {
+        return this.e.l();
+    }
+
+    @Override
+    public final nhe subList(int i, int i2) {
+        bsf.b(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

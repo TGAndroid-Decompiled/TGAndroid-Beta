@@ -1,56 +1,31 @@
 package defpackage;
-public final class fmb implements a31 {
-    public final float[] a = new float[2];
-    public final gmb b;
 
-    public fmb(gmb gmbVar) {
-        this.b = gmbVar;
-    }
-
-    @Override
-    public final boolean a() {
-        return true;
-    }
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class fmb extends FrameLayout implements c6c {
+    public f6c a;
+    public ShapeDrawable b;
+    public View c;
 
     @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        gmb gmbVar = this.b;
-        smb smbVar = gmbVar.j0;
-        hf8 w = smbVar.w();
-        if (w == null) {
-            return 0;
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                j6c.A1(j6c.p1(0.12f, j6c.u0(j6c.yf, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        ne8 ne8Var = w.D0;
-        gmb gmbVar2 = smbVar.s;
-        float[] fArr = this.a;
-        bm.s1(ne8Var, gmbVar2, fArr);
-        return (int) (gmbVar.getMeasuredHeight() - (fArr[1] + ne8Var.getMeasuredHeight()));
     }
 
     @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(e41 e41Var) {
-    }
-
-    @Override
-    public final void g(e41 e41Var) {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

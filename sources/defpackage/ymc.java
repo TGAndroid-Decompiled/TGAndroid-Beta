@@ -1,6 +1,13 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface ymc {
-    void h(Object obj, TLRPC.Document document, Boolean bool);
+import android.graphics.Canvas;
+public final class ymc extends h7b {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getPaddingLeft(), getPaddingTop());
+        l7b.a(canvas, getLayout());
+        canvas.restore();
+    }
 }

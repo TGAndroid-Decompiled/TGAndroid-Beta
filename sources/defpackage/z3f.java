@@ -1,44 +1,15 @@
 package defpackage;
-public final class z3f extends xhe {
-    private static final z3f zzb;
-    private int zzd;
-    private vie zze = jqe.e;
-    private String zzf = "";
-    private boolean zzg;
 
-    static {
-        z3f z3fVar = new z3f();
-        zzb = z3fVar;
-        xhe.k(z3f.class, z3fVar);
-    }
-
-    public static void n(z3f z3fVar, boolean z) {
-        z3fVar.zzd |= 2;
-        z3fVar.zzg = z;
-    }
-
-    public static z3f o() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new zfe(zzb);
-                }
-                return new z3f();
+import java.util.Calendar;
+import java.util.Locale;
+public abstract class z3f {
+    public static int a(int i) {
+        if (i < 100 && i >= 0) {
+            if (c5g.I == null) {
+                c5g.I = new c5g((byte) 15);
             }
-            return new pqe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", p3f.class, "zzf", "zzg"});
+            return Integer.parseInt(String.format(Locale.US, "%s%02d", xv2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
         }
-        return (byte) 1;
+        return i;
     }
 }

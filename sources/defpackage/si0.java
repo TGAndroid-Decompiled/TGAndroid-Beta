@@ -1,21 +1,34 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class si0 extends c4 {
-    public static final Parcelable.Creator<si0> CREATOR = new vgd((byte) 18);
-    public final PendingIntent a;
+import j$.util.Objects;
+public final class si0 {
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
 
-    public si0(PendingIntent pendingIntent) {
-        n7f.h(pendingIntent);
-        this.a = pendingIntent;
+    public si0(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.k(parcel, 1, this.a, i);
-        q9f.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof si0)) {
+            return false;
+        }
+        si0 si0Var = (si0) obj;
+        if (this.c == si0Var.c && this.d == si0Var.d && Objects.equals(this.a, si0Var.a) && Objects.equals(this.b, si0Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, Integer.valueOf(this.c), Integer.valueOf(this.d));
     }
 }

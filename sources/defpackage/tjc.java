@@ -1,19 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class tjc extends View {
-    public int a;
+import androidx.recyclerview.widget.RecyclerView;
+public final class tjc extends sn9 {
+    public final byte a;
+    public final ekc b;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public tjc(ekc ekcVar, byte b) {
+        this.a = b;
+        this.b = ekcVar;
     }
 
-    public void setHeight(int i) {
-        if (this.a == i) {
-            return;
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        ekc ekcVar = this.b;
+        switch (b) {
+            case 0:
+                if (ekcVar.i()) {
+                    ekcVar.j();
+                    return;
+                }
+                return;
+            default:
+                if (ekcVar.i()) {
+                    ekcVar.j();
+                    return;
+                }
+                return;
         }
-        this.a = i;
-        requestLayout();
     }
 }

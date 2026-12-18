@@ -1,314 +1,74 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_aicompose;
-public final class s0 extends wz0 {
-    public final FrameLayout O1;
-    public final FrameLayout P1;
-    public final mf0 Q1;
-    public final ax3 R1;
-    public final ax3 S1;
-    public final FrameLayout T1;
-    public final yi2 U1;
-    public final FrameLayout V1;
-    public final FrameLayout W1;
-    public final o61 X1;
-    public Long Y1;
-    public r0 Z1;
-    public TL_aicompose.TL_aiComposeTone a2;
-    public h b2;
-    public h c2;
-    public int d2;
-    public vjc e2;
-    public int f2;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+import org.telegram.messenger.Utilities;
+public final class s0 extends ReplacementSpan {
+    public static final int d = 0;
+    public final byte a = 0;
+    public final Paint b = new Paint(1);
+    public final y2c c;
 
-    public s0(Context context, cyb cybVar) {
-        super(context, null, true, false, 2, cybVar);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131231275);
-        int i = gyb.A6;
-        izb.s(imageView, i, cybVar, PorterDuff.Mode.SRC_ATOP);
-        zv9 c0 = gyb.c0(gyb.p1(0.1f, gyb.u0(i, this.H0)), 1, -1);
-        ezb K = izb.K(0.1f, i);
-        imageView.setBackground(c0);
-        izb.j(imageView, c0, null, K, cybVar);
-        this.k1.addView(imageView, l3f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
-        v9f.b(imageView, 0.1f, 1.5f);
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final s0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                s0 s0Var = this.b;
-                switch (b) {
-                    case 0:
-                        s0Var.dismiss();
-                        return;
-                    case 1:
-                        s0Var.T0();
-                        return;
-                    default:
-                        yi2 yi2Var = s0Var.U1;
-                        yi2Var.a(!yi2Var.a.q, true);
-                        return;
-                }
-            }
-        });
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.O1 = frameLayout;
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.P1 = frameLayout2;
-        int M = bm.M(100.0f);
-        int i2 = gyb.X5;
-        ShapeDrawable H = gyb.H(M, gyb.u0(i2, cybVar));
-        ezb M2 = izb.M(i2);
-        frameLayout2.setBackground(H);
-        izb.j(frameLayout2, H, M2, null, cybVar);
-        v9f.a(frameLayout2);
-        frameLayout.addView(frameLayout2, l3f.e(100, 100, 17));
-        mf0 mf0Var = new mf0(context);
-        this.Q1 = mf0Var;
-        V0();
-        frameLayout2.addView(mf0Var, l3f.e(64, 64, 17));
-        frameLayout2.setOnClickListener(new View.OnClickListener(this) {
-            public final s0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                s0 s0Var = this.b;
-                switch (b) {
-                    case 0:
-                        s0Var.dismiss();
-                        return;
-                    case 1:
-                        s0Var.T0();
-                        return;
-                    default:
-                        yi2 yi2Var = s0Var.U1;
-                        yi2Var.a(!yi2Var.a.q, true);
-                        return;
-                }
-            }
-        });
-        ax3 ax3Var = new ax3(context, ki6.M0(2131754962, null), false, false, oj7.s1(this.a).n4.d0.f(), cybVar);
-        this.R1 = ax3Var;
-        ax3Var.d.addTextChangedListener(new o0(this, (byte) 0));
-        ax3 ax3Var2 = new ax3(context, ki6.M0(2131754969, null), true, false, oj7.s1(this.a).n4.e0.f(), cybVar);
-        this.S1 = ax3Var2;
-        ax3Var2.setShowLimitWhenNear(Math.max(100, oj7.s1(this.a).n4.e0.f() / 2));
-        ax3Var2.d.addTextChangedListener(new o0(this, (byte) 1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(12.0f), bm.M(8.0f));
-        linearLayout.setClipToPadding(false);
-        linearLayout.setOrientation(0);
-        int i3 = gyb.c6;
-        zv9 V = gyb.V(gyb.u0(i3, cybVar), 24, 24);
-        ezb M3 = izb.M(i3);
-        linearLayout.setBackground(V);
-        izb.j(linearLayout, V, null, M3, cybVar);
-        yi2 yi2Var = new yi2(24, cybVar, context);
-        this.U1 = yi2Var;
-        yi2Var.b(gyb.b7, gyb.d7, gyb.e7);
-        yi2Var.setDrawUnchecked(true);
-        yi2Var.a(false, false);
-        yi2Var.setDrawBackgroundAsArc(10);
-        linearLayout.addView(yi2Var, l3f.t(26, 26, 16, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        izb.X(textView, gyb.k5, cybVar);
-        zu2.p(14.0f, 1, 2131754979, textView, null);
-        linearLayout.addView(textView, l3f.t(-2, -2, 16, 9, 0, 0, 0));
-        linearLayout.setOnClickListener(new View.OnClickListener(this) {
-            public final s0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                s0 s0Var = this.b;
-                switch (b) {
-                    case 0:
-                        s0Var.dismiss();
-                        return;
-                    case 1:
-                        s0Var.T0();
-                        return;
-                    default:
-                        yi2 yi2Var2 = s0Var.U1;
-                        yi2Var2.a(!yi2Var2.a.q, true);
-                        return;
-                }
-            }
-        });
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        this.T1 = frameLayout3;
-        frameLayout3.addView(linearLayout, l3f.d(-2, -2.0f, 17, 2.0f, 2.0f, 2.0f, 2.0f));
-        int i4 = gyb.U6;
-        this.a0 = i4;
-        o0(gyb.u0(i4, this.H0));
-        gg9 gg9Var = this.j1;
-        int i5 = this.s0;
-        gg9Var.setPadding(i5, 0, i5, bm.M(66.0f));
-        this.j1.setClipToPadding(false);
-        this.j1.y1();
-        this.j1.setOnItemClickListener(new l0(this, cybVar, (byte) 0));
-        this.B1 = false;
-        this.A1 = bm.M(12.0f);
-        this.q1 = 0.35f;
-        this.O0 = true;
-        this.E1 = true;
-        p0 p0Var = new p0(this);
-        p0Var.m = false;
-        p0Var.C = false;
-        p0Var.o(f73.h);
-        p0Var.n(350L);
-        this.j1.setItemAnimator(p0Var);
-        FrameLayout frameLayout4 = new FrameLayout(context);
-        this.V1 = frameLayout4;
-        frameLayout4.setPadding(bm.M(12.0f), bm.M(6.0f), bm.M(12.0f), bm.M(12.0f));
-        frameLayout4.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{gyb.p1(0.0f, gyb.u0(i4, this.H0)), gyb.u0(i4, this.H0), gyb.u0(i4, this.H0)}));
-        FrameLayout.LayoutParams e = l3f.e(-1, -2, 80);
-        int i6 = e.leftMargin;
-        int i7 = this.s0;
-        e.leftMargin = i6 + i7;
-        e.rightMargin += i7;
-        this.b.addView(frameLayout4, e);
-        FrameLayout frameLayout5 = new FrameLayout(context);
-        this.W1 = frameLayout5;
-        FrameLayout.LayoutParams d = l3f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 60.0f);
-        int i8 = d.leftMargin;
-        int i9 = this.s0;
-        d.leftMargin = i8 + i9;
-        d.rightMargin += i9;
-        this.b.addView(frameLayout5, d);
-        o61 i10 = n4c.i(24, cybVar, context, true);
-        this.X1 = i10;
-        i10.setText(ki6.M0(2131754978, null));
-        i10.setOnClickListener(new t(this, cybVar, (byte) 1));
-        frameLayout4.addView(i10, l3f.e(-1, 48, 119));
-        U0();
-        this.e2.O(false);
+    public s0() {
+        y2c y2cVar = new y2c("x50", 13.0f, cm.q1("fonts/num.otf"));
+        this.c = y2cVar;
+        y2cVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final fg9 B0(gg9 gg9Var) {
-        vjc vjcVar = new vjc(gg9Var, getContext(), this.a, 0, true, new c(this, (byte) 2), this.H0);
-        this.e2 = vjcVar;
-        vjcVar.r = false;
-        return vjcVar;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Paint paint2 = this.b;
+        y2c y2cVar = this.c;
+        switch (b) {
+            case 0:
+                float f2 = (i3 + i5) / 2.0f;
+                RectF rectF = cm.P;
+                rectF.set(f, f2 - cm.M(7.66f), y2cVar.c + f + cm.M(6.66f), cm.M(7.66f) + f2);
+                canvas.saveLayerAlpha(rectF, 255, 31);
+                paint2.setColor(paint.getColor());
+                canvas.drawRoundRect(rectF, cm.M(5.0f), cm.M(5.0f), paint2);
+                this.c.c(f + cm.M(3.33f), f2, 1.0f, -1, canvas);
+                canvas.restore();
+                return;
+            default:
+                float O = cm.O(14.66f);
+                float f3 = (i3 + i5) / 2.0f;
+                RectF rectF2 = cm.P;
+                float f4 = O / 2.0f;
+                rectF2.set(f, f3 - f4, ((int) (y2cVar.c + cm.M(10.0f))) + f, f4 + f3);
+                int i6 = j6c.t6;
+                paint2.setColor(j6c.p1(0.15f, j6c.v0(null, i6, false)));
+                canvas.drawRoundRect(rectF2, cm.M(4.0f), cm.M(4.0f), paint2);
+                int v0 = j6c.v0(null, i6, false);
+                float i7 = Utilities.i((paint.getAlpha() << 1) / 255.0f, 1.0f, 0.0f);
+                this.c.c(f + cm.M(5.0f), f3, i7, v0, canvas);
+                return;
+        }
     }
 
     @Override
-    public final CharSequence E0() {
-        int i;
-        if (this.a2 != null) {
-            i = 2131754993;
-        } else {
-            i = 2131754985;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float f;
+        int M;
+        switch (this.a) {
+            case 0:
+                f = this.c.c;
+                M = cm.M(6.66f);
+                break;
+            default:
+                f = this.c.c;
+                M = cm.M(10.0f);
+                break;
         }
-        return ki6.M0(i, null);
+        return (int) (f + M);
     }
 
-    public final void T0() {
-        if (this.Z1 != null) {
-            return;
-        }
-        q0 q0Var = new q0(this, getContext(), Integer.valueOf(bm.M(150.0f)), this.H0, r6);
-        q0Var.setSelected(this.Y1);
-        q0Var.setSaveState(1);
-        r0 r0Var = new r0(this, q0Var);
-        this.Z1 = r0Var;
-        eaa[] eaaVarArr = {r0Var};
-        r0Var.showAsDropDown(this.P1, bm.M(150.0f), -bm.M(390.0f), 80);
-        eaaVarArr[0].a();
-    }
-
-    public final void U0() {
-        boolean z;
-        if (this.Y1 != null && this.R1.getText().length() > 0 && this.S1.getText().length() > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.X1.setEnabled(z);
-    }
-
-    public final void V0() {
-        this.d2 = 0;
-        Long l = this.Y1;
-        mf0 mf0Var = this.Q1;
-        if (l == null) {
-            mf0Var.setImageResource(2131231895);
-            mf0Var.setColorFilter(new PorterDuffColorFilter(gyb.u0(gyb.Q5, this.H0), PorterDuff.Mode.SRC_IN));
-            return;
-        }
-        mf0Var.setAnimatedEmojiDrawable(new qm(4, this.a, this.Y1.longValue()));
-        mf0Var.setColorFilter(null);
-        mf0Var.setEmojiColorFilter(new PorterDuffColorFilter(gyb.u0(gyb.d5, this.H0), PorterDuff.Mode.SRC_IN));
-    }
-
-    @Override
-    public final void j0(float f) {
-        super.j0(f);
-        this.V1.setTranslationY(f);
-    }
-
-    @Override
-    public final void l0() {
-        int i;
-        try {
-            super.l0();
-            int u0 = gyb.u0(gyb.U6, this.H0);
-            if (u0 != this.f2) {
-                this.f2 = u0;
-                o0(u0);
-                this.V1.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{gyb.p1(0.0f, u0), u0, u0}));
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-        mf0 mf0Var = this.Q1;
-        if (mf0Var != null) {
-            try {
-                if (this.Y1 == null) {
-                    i = gyb.Q5;
-                } else {
-                    i = gyb.d5;
-                }
-                int u02 = gyb.u0(i, this.H0);
-                if (u02 != this.d2) {
-                    this.d2 = u02;
-                    if (this.Y1 == null) {
-                        mf0Var.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
-                    } else {
-                        mf0Var.setEmojiColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
-                    }
-                }
-            } catch (Exception e2) {
-                cg4.g(e2, true);
-            }
-        }
+    public s0(int i) {
+        this.c = new y2c(on6.G(i, "BusinessRepliesMore", new Object[0]), 9.33f, cm.o());
     }
 }

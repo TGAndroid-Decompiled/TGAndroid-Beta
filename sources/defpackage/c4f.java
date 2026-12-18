@@ -1,23 +1,17 @@
 package defpackage;
+public final class c4f implements j58 {
+    public static final c4f a = new Object();
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class c4f {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        w7e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(j1f.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
     }
 
-    public static AbstractList b(List list, fw4 fw4Var) {
-        if (list instanceof RandomAccess) {
-            return new ze6(list, fw4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return new af6(list, fw4Var);
+        throw new ClassCastException();
     }
 }

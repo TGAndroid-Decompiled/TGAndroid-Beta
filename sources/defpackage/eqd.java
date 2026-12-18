@@ -1,5 +1,29 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface eqd extends IInterface {
+import android.os.BadParcelableException;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class eqd {
+    public static final int a = 0;
+
+    static {
+        eqd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(le9.l(dataAvail, "Parcel data not fully consumed, unread size: "));
+    }
 }

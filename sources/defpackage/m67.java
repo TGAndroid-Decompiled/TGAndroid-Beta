@@ -1,130 +1,57 @@
 package defpackage;
 
-import android.util.Pair;
-import java.io.IOException;
-public final class m67 implements g67, nu3 {
-    public final o67 a;
-    public final p67 b;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import java.util.ArrayList;
+public final class m67 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    public m67(p67 p67Var, o67 o67Var) {
-        this.b = p67Var;
-        this.a = o67Var;
+    public m67(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
+        this.b = tce.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = tce.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = tce.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = tce.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
     @Override
-    public final void I(int i, c67 c67Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new l67(this, b, (byte) 0));
-        }
+    public final boolean areAllItemsEnabled() {
+        return false;
     }
 
     @Override
-    public final void N(int i, c67 c67Var, bm2 bm2Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new wn6(this, b, bm2Var, (byte) 14));
-        }
+    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m67.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
     }
 
     @Override
-    public final void O(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var, int i2) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new de7(this, b, eh6Var, rz6Var, i2, (byte) 22));
-        }
+    public final boolean isEnabled(int i) {
+        return ((h87) getItem(i)).g;
     }
 
     @Override
-    public final void a(int i, c67 c67Var, Exception exc) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new wn6(this, b, exc, (byte) 15));
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        h87 h87Var = (h87) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(2131296543);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
         }
-    }
-
-    public final Pair b(int i, c67 c67Var) {
-        c67 c67Var2;
-        o67 o67Var = this.a;
-        c67 c67Var3 = null;
-        if (c67Var != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < o67Var.c.size()) {
-                    if (((c67) o67Var.c.get(i2)).d == c67Var.d) {
-                        Object obj = c67Var.a;
-                        Object obj2 = o67Var.b;
-                        int i3 = op8.n;
-                        c67Var2 = c67Var.a(Pair.create(obj2, obj));
-                        break;
-                    }
-                    i2++;
-                } else {
-                    c67Var2 = null;
-                    break;
-                }
-            }
-            if (c67Var2 == null) {
-                return null;
-            }
-            c67Var3 = c67Var2;
-        }
-        return Pair.create(Integer.valueOf(i + o67Var.d), c67Var3);
-    }
-
-    @Override
-    public final void i(int i, c67 c67Var, rz6 rz6Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new j67(this, b, rz6Var, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void k(int i, c67 c67Var, rz6 rz6Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new j67(this, b, rz6Var, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void n(int i, c67 c67Var, int i2) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new sf4(this, b, i2, (byte) 9));
-        }
-    }
-
-    @Override
-    public final void s(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new k67(this, b, eh6Var, rz6Var, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void u(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new k67(this, b, eh6Var, rz6Var, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void w(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var, IOException iOException, boolean z) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new aga(this, b, eh6Var, rz6Var, iOException, z, (byte) 10));
-        }
-    }
-
-    @Override
-    public final void y(int i, c67 c67Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new l67(this, b, (byte) 1));
-        }
+        h87Var.l();
     }
 }

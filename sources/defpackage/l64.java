@@ -1,45 +1,26 @@
 package defpackage;
+public final class l64 extends zp {
+    public final i84 c;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-public abstract class l64 {
-    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
-    public static final Charset b = StandardCharsets.ISO_8859_1;
-
-    public static void a(java.lang.String r8, defpackage.in7 r9, defpackage.al0 r10, java.nio.charset.Charset r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l64.a(java.lang.String, in7, al0, java.nio.charset.Charset):void");
+    public l64(i84 i84Var) {
+        this.c = i84Var;
     }
 
-    public static defpackage.ncc b(java.lang.String r27, defpackage.r74 r28, java.util.AbstractMap r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l64.b(java.lang.String, r74, java.util.AbstractMap):ncc");
-    }
-
-    public static boolean c(String str) {
-        byte[] bytes = str.getBytes(inb.b);
-        int length = bytes.length;
-        if (length % 2 != 0) {
-            return false;
-        }
-        for (int i = 0; i < length; i += 2) {
-            int i2 = bytes[i] & 255;
-            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
-                return false;
+    @Override
+    public final int i(int i) {
+        i84 i84Var = this.c;
+        t64 t64Var = i84Var.V;
+        k64 k64Var = i84Var.U;
+        gn9 adapter = i84Var.T.getAdapter();
+        i74 i74Var = i84Var.W;
+        if (adapter == i74Var) {
+            int d = i74Var.d(i);
+            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
+                return k64Var.J;
             }
+        } else if ((i84Var.h0 && i == 0) || i == t64Var.d || i == t64Var.c || i == t64Var.f || t64Var.r.indexOfKey(i) >= 0 || t64Var.w.indexOfKey(i) >= 0) {
+            return k64Var.J;
         }
-        return true;
-    }
-
-    public static boolean d(int i, koc kocVar, r74 r74Var) {
-        int i2 = kocVar.d;
-        oj0 oj0Var = kocVar.c[r74Var.ordinal()];
-        byte b2 = oj0Var.a;
-        int i3 = 0;
-        for (joc jocVar : (joc[]) oj0Var.b) {
-            i3 += jocVar.a;
-        }
-        if (i2 - (i3 * b2) < (i + 7) / 8) {
-            return false;
-        }
-        return true;
+        return 1;
     }
 }

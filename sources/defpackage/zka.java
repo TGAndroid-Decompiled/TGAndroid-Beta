@@ -1,104 +1,87 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class zka extends LinearLayout implements zxb {
-    public final cyb a;
-    public final ac7 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public boolean n;
-    public boolean r;
+public final class zka extends FrameLayout implements vx7 {
+    public final mg9 a;
+    public final bla b;
 
-    public zka(Context context, cyb cybVar) {
+    public zka(bla blaVar, Context context) {
         super(context);
-        this.n = true;
-        this.a = cybVar;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        ac7 ac7Var = new ac7((byte) 1);
-        this.b = ac7Var;
-        frameLayout.setBackground(ac7Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, l3f.e(24, 24, 17));
-        LinearLayout i = ss9.i(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = ft8.m(i, textView, l3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = m;
-        m.setTextSize(1, 13.0f);
-        TextView m2 = ft8.m(i, m, l3f.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
-        this.h = m2;
-        m2.setTextSize(1, 16.0f);
-        if (ki6.a0) {
-            addView(m2, l3f.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(i, l3f.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
-            addView(frameLayout, l3f.t(28, 28, 21, 0, 0, 18, 0));
-        } else {
-            addView(frameLayout, l3f.t(28, 28, 19, 18, 0, 0, 0));
-            addView(i, l3f.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
-            addView(m2, l3f.t(-2, -2, 16, 0, 0, 20, 0));
-        }
-        updateColors();
+        this.b = blaVar;
+        this.a = new mg9((byte) 3);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.A6));
-        hashSet.add(Integer.valueOf(gyb.s6));
-        hashSet.add(Integer.valueOf(gyb.h6));
+    public final void k(int i, View view) {
+        this.a.b = 0;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.r) {
-            f = 60.0f;
-        } else {
-            f = 50.0f;
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        bla blaVar = this.b;
+        kub kubVar = blaVar.r;
+        if (blaVar.y <= 0 && i4 != 0 && i2 == 0) {
+            float f = kubVar.i0;
+            float f2 = i4 + f;
+            if (f2 <= f) {
+                f = f2;
+            }
+            blaVar.setOffset(f);
+            kubVar.i0 = f;
+            xl8 currentPeerView = kubVar.r0.getCurrentPeerView();
+            if (currentPeerView != null) {
+                currentPeerView.invalidate();
+            }
+            ztb ztbVar = kubVar.w;
+            if (ztbVar != null) {
+                ztbVar.invalidate();
+            }
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(bm.M(f), 1073741824));
-    }
-
-    public void setValue(CharSequence charSequence) {
-        int i;
-        if (!TextUtils.isEmpty(charSequence)) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        TextView textView = this.h;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
     }
 
     @Override
-    public final void updateColors() {
-        boolean z;
-        int i = gyb.A6;
-        cyb cybVar = this.a;
-        this.e.setTextColor(gyb.u0(i, cybVar));
-        this.f.setTextColor(gyb.u0(gyb.s6, cybVar));
-        this.h.setTextColor(gyb.u0(gyb.h6, cybVar));
-        if (this.n && (cybVar == null ? gyb.I.o() : cybVar.a())) {
-            z = true;
-        } else {
-            z = false;
+    public final boolean n(View view, View view2, int i, int i2) {
+        if (this.b.y <= 0 && i == 2) {
+            return true;
         }
-        this.b.b = z;
+        return false;
+    }
+
+    @Override
+    public final void q(View view, View view2, int i, int i2) {
+        this.a.b = i;
+    }
+
+    @Override
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        bla blaVar = this.b;
+        kub kubVar = blaVar.r;
+        if (blaVar.y <= 0) {
+            float f = kubVar.i0;
+            float f2 = blaVar.c;
+            if (f < f2 && i2 > 0) {
+                float f3 = f + i2;
+                iArr[1] = i2;
+                if (f3 <= f2) {
+                    f2 = f3;
+                }
+                blaVar.setOffset(f2);
+                kubVar.i0 = f2;
+                xl8 currentPeerView = kubVar.r0.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                }
+                ztb ztbVar = kubVar.w;
+                if (ztbVar != null) {
+                    ztbVar.invalidate();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

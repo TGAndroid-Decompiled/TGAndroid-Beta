@@ -1,57 +1,46 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class c28 implements TextWatcher {
-    public final d28 a;
+import android.app.Notification;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
+public final class c28 extends r28 {
+    public IconCompat e;
+    public IconCompat f;
+    public boolean g;
 
-    public c28(d28 d28Var) {
-        this.a = d28Var;
+    @Override
+    public final void b(q51 q51Var) {
+        Context context = (Context) q51Var.b;
+        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle((Notification.Builder) q51Var.c).setBigContentTitle(this.b);
+        IconCompat iconCompat = this.e;
+        if (iconCompat != null) {
+            if (Build.VERSION.SDK_INT >= 31) {
+                b28.a(bigContentTitle, kbf.a(iconCompat, context));
+            } else if (iconCompat.i() == 1) {
+                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
+            }
+        }
+        if (this.g) {
+            IconCompat iconCompat2 = this.f;
+            if (iconCompat2 == null) {
+                bigContentTitle.bigLargeIcon((Bitmap) null);
+            } else {
+                a28.a(bigContentTitle, kbf.a(iconCompat2, context));
+            }
+        }
+        if (this.d) {
+            bigContentTitle.setSummaryText(this.c);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            b28.c(bigContentTitle, false);
+            b28.b(bigContentTitle, null);
+        }
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String obj;
-        boolean z;
-        ik i;
-        long j;
-        if (editable == null) {
-            obj = "";
-        } else {
-            obj = editable.toString();
-        }
-        int indexOf = obj.indexOf(46);
-        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-            return;
-        }
-        if (!obj.isEmpty() && !".".equals(obj)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (z) {
-            i = null;
-        } else {
-            i = ik.i(obj, jk.b);
-        }
-        if (!z && i == null) {
-            editable.delete(obj.length() - 1, obj.length());
-            return;
-        }
-        if (z) {
-            j = 0;
-        } else {
-            j = i.b;
-        }
-        this.a.z0(j);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$BigPictureStyle";
     }
 }

@@ -1,6 +1,4 @@
 package defpackage;
-public final class m58 extends wdb {
-    @Override
-    public final void q(gb9 gb9Var) {
-    }
+public interface m58 {
+    void b1(Object obj);
 }

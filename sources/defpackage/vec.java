@@ -1,24 +1,35 @@
 package defpackage;
-public final class vec implements u56, t56 {
-    public final lfc a;
-    public final db7 b;
-    public final long c;
-    public final int d;
-
-    public vec(lfc lfcVar, db7 db7Var, long j, int i) {
-        this.a = lfcVar;
-        this.b = db7Var;
-        this.c = j;
-        this.d = i;
+public enum vec extends lfc {
+    public vec() {
+        super("DoctypePublicIdentifier_doubleQuoted", 56);
     }
 
     @Override
-    public final void a(String str) {
-        bm.f3(new rec(this.a, str, this.b, this.c, this.d, (byte) 1));
-    }
-
-    @Override
-    public final void k(Exception exc) {
-        bm.f3(new je7(this.a, this.b, this.c, this.d, (byte) 20));
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        mcc mccVar = vccVar.m;
+        char d = qm1Var.d();
+        if (d != 0) {
+            if (d != '\"') {
+                gdc gdcVar = lfc.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        mccVar.f.append(d);
+                        return;
+                    }
+                    vccVar.l(this);
+                    vccVar.j();
+                    vccVar.c = gdcVar;
+                    return;
+                }
+                vccVar.m(this);
+                vccVar.j();
+                vccVar.c = gdcVar;
+                return;
+            }
+            vccVar.c = lfc.z0;
+            return;
+        }
+        vccVar.m(this);
+        mccVar.f.append((char) 65533);
     }
 }

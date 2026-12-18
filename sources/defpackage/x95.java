@@ -1,145 +1,132 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.app.KeyguardManager;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.ui.LaunchActivity;
-public final class x95 {
-    public final CountDownLatch a = new CountDownLatch(1);
-    public volatile boolean b;
-    public String c;
-    public String d;
-    public LaunchActivity e;
-    public boolean f;
-    public int g;
-    public CancellationSignal h;
-    public AlertDialog i;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+public final class x95 implements ba5 {
+    public static final cq4 x = new cq4((byte) 26);
+    public final Paint a;
+    public final v95 b;
+    public final mk2 c;
+    public w95 d;
+    public BitmapShader e;
+    public Bitmap f;
+    public int h;
+    public int n;
+    private final Path r;
+    public final float[] s;
+    public Bitmap w;
 
-    public final void a() {
-        if (!this.f && f()) {
-            this.f = true;
-            e();
-            try {
-                KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
-                Intent intent = null;
-                if (keyguardManager != null) {
-                    intent = keyguardManager.createConfirmDeviceCredentialIntent(ki6.M0(2131742441, null), null);
-                }
-                if (intent == null) {
-                    c("AUTH_UNAVAILABLE");
-                    return;
-                }
-                int i = mze.a;
-                int i2 = i + 1;
-                mze.a = i2;
-                this.g = i;
-                if (i2 > 22399) {
-                    mze.a = 22336;
-                }
-                this.e.startActivityForResult(intent, i);
-            } catch (Exception e) {
-                cg4.g(e, true);
-                c("AUTH_UNAVAILABLE");
+    public x95() {
+        Paint paint = new Paint(3);
+        this.a = paint;
+        this.b = new v95();
+        this.c = new mk2((byte) 3);
+        this.d = x;
+        this.r = new Path();
+        this.s = new float[8];
+        paint.setFilterBitmap(true);
+    }
+
+    public final void a(float f, float f2, float f3, Canvas canvas, RectF rectF) {
+        BitmapShader bitmapShader;
+        Bitmap bitmap = this.f;
+        if (bitmap != null && !bitmap.isRecycled() && (bitmapShader = this.e) != null && f3 > 0.0f) {
+            bitmapShader.setLocalMatrix(b());
+            int round = Math.round(Math.min(1.0f, f3) * 255.0f);
+            Paint paint = this.a;
+            paint.setAlpha(round);
+            if (f <= 0.0f && f2 <= 0.0f) {
+                canvas.drawRect(rectF, paint);
+            } else if (f == f2) {
+                canvas.drawRoundRect(rectF, f, f, paint);
+            } else {
+                float[] fArr = this.s;
+                fArr[3] = f;
+                fArr[2] = f;
+                fArr[1] = f;
+                fArr[0] = f;
+                fArr[7] = f2;
+                fArr[6] = f2;
+                fArr[5] = f2;
+                fArr[4] = f2;
+                this.r.rewind();
+                this.r.addRoundRect(rectF, fArr, Path.Direction.CW);
+                canvas.drawPath(this.r, paint);
+            }
+            paint.setAlpha(255);
+        }
+    }
+
+    public final Matrix b() {
+        Bitmap bitmap = this.f;
+        v95 v95Var = this.b;
+        Matrix matrix = v95Var.a;
+        if (bitmap == null) {
+            matrix.reset();
+            return matrix;
+        }
+        return v95Var.a(this.d, bitmap, this.h, this.n);
+    }
+
+    public final void c(Bitmap bitmap) {
+        if (this.f != bitmap) {
+            this.f = bitmap;
+            Paint paint = this.a;
+            paint.setShader(null);
+            this.e = null;
+            if (bitmap != null) {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                this.e = bitmapShader;
+                paint.setShader(bitmapShader);
             }
         }
     }
 
-    public final void b() {
-        FingerprintManager fingerprintManager = (FingerprintManager) this.e.getSystemService("fingerprint");
-        if (fingerprintManager != null && fingerprintManager.isHardwareDetected() && fingerprintManager.hasEnrolledFingerprints()) {
-            this.h = new CancellationSignal();
-            this.i = new AlertDialog.Builder(this.e).setTitle(ki6.M0(2131742441, null)).setMessage(ki6.M0(2131742460, null)).setNegativeButton(ki6.M0(2131752564, null), new DialogInterface.OnClickListener(this) {
-                public final x95 b;
+    public final void d(Matrix matrix) {
+        mk2 mk2Var = this.c;
+        ((Matrix) mk2Var.c).set(matrix);
+        mk2Var.b++;
+        this.d = mk2Var;
+    }
 
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    x95 x95Var = this.b;
-                    switch (b) {
-                        case 0:
-                            x95Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            x95Var.a();
-                            return;
-                    }
-                }
-            }).setPositiveButton(ki6.M0(2131742422, null), new DialogInterface.OnClickListener(this) {
-                public final x95 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    x95 x95Var = this.b;
-                    switch (b) {
-                        case 0:
-                            x95Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            x95Var.a();
-                            return;
-                    }
-                }
-            }).setOnCancelListener(new lt0(this, (byte) 10)).show();
-            fingerprintManager.authenticate(null, this.h, 0, new w95(this), new Handler(Looper.getMainLooper()));
+    @Override
+    public final void s(Paint paint, float f, float f2, float f3, float f4, float f5) {
+        u95 u95Var;
+        Bitmap bitmap = this.f;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            if ((paint.getShader() instanceof u95) && ((u95) paint.getShader()).a == this.f) {
+                u95Var = (u95) paint.getShader();
+            } else {
+                u95Var = new u95(this.f);
+            }
+            Matrix matrix = u95Var.c;
+            matrix.set(u95Var.b.a(this.d, this.f, f, f2));
+            matrix.postTranslate(-f3, -f4);
+            u95Var.setLocalMatrix(matrix);
+            paint.setShader(u95Var);
+            paint.setFilterBitmap(true);
+            paint.setColor(-16777216);
+            paint.setAlpha(nk4.f(f5, 255));
             return;
         }
-        a();
+        paint.setShader(null);
+        paint.setColor(0);
     }
 
-    public final void c(String str) {
-        CountDownLatch countDownLatch = this.a;
-        if (countDownLatch.getCount() == 0) {
-            return;
+    @Override
+    public final void t(float f, float f2, float f3, float f4, Canvas canvas) {
+        BitmapShader bitmapShader;
+        Bitmap bitmap = this.f;
+        if (bitmap != null && !bitmap.isRecycled() && (bitmapShader = this.e) != null) {
+            bitmapShader.setLocalMatrix(b());
+            canvas.drawRect(f, f2, f3, f4, this.a);
         }
-        this.c = str;
-        countDownLatch.countDown();
-    }
-
-    public final void d() {
-        this.h = new CancellationSignal();
-        new BiometricPrompt.Builder(this.e).setTitle(ki6.M0(2131742441, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new v95(this));
-    }
-
-    public final void e() {
-        try {
-            CancellationSignal cancellationSignal = this.h;
-            if (cancellationSignal != null) {
-                cancellationSignal.cancel();
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-        try {
-            AlertDialog alertDialog = this.i;
-            if (alertDialog != null) {
-                alertDialog.dismiss();
-            }
-        } catch (Exception e2) {
-            cg4.g(e2, true);
-        }
-        this.i = null;
-    }
-
-    public final boolean f() {
-        if (!this.b && this.a.getCount() != 0) {
-            return true;
-        }
-        return false;
     }
 }

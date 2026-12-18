@@ -1,40 +1,32 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class zwd implements OnCompleteListener, Runnable {
-    public static final di9 d = new Handler(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public c3e b;
-    public Task c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class zwd extends c4 {
+    public static final Parcelable.Creator<zwd> CREATOR = new evd((byte) 18);
+    public final String a;
 
-    public final void a() {
-        if (this.c != null && this.b != null) {
-            e.delete(this.a);
-            d.removeCallbacks(this);
-            c3e c3eVar = this.b;
-            if (c3eVar != null) {
-                Task task = this.c;
-                int i = c3e.d;
-                c3eVar.a(task);
-            }
+    public zwd(String str) {
+        mif.h(str);
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof zwd)) {
+            return false;
         }
+        return this.a.equals(((zwd) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
-    }
-
-    @Override
-    public final void run() {
-        e.delete(this.a);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 1, this.a);
+        hkf.s(parcel, r);
     }
 }

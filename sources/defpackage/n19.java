@@ -1,94 +1,85 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class n19 extends Drawable {
-    public final io a;
-    public final Paint b;
-    public int c;
-    public float d;
-    public float e;
-    public final wk1 f;
-    public lm1 g;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class n19 extends z09 {
+    public static n19 M2;
+    public final p8 K2;
+    public final String L2;
 
-    public n19(String str) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.d = 1.0f;
-        this.e = 1.0f;
-        this.f = new wk1(this);
-        io ioVar = new io(false, false, false);
-        this.a = ioVar;
-        ioVar.setCallback(new ko(this, (byte) 7));
-        ioVar.t(str, true, true);
-        ioVar.w(bm.M(11.0f));
-        ioVar.b = 17;
-        paint.setColor(520093696);
-    }
-
-    public final void a(int i) {
-        Paint paint = this.b;
-        if (paint.getColor() != i) {
-            paint.setColor(i);
-            invalidateSelf();
+    public n19(e eVar, int i, TLRPC.User user, m65 m65Var, String str, boolean z, f6c f6cVar) {
+        super(eVar, i, user, m65Var, null, f6cVar);
+        this.L2 = str;
+        w41.a((FrameLayout) this.b, new f00((byte) 12));
+        if (!z) {
+            bn9 bn9Var = this.m1;
+            int i2 = this.v0;
+            bn9Var.setPadding(i2, 0, i2, cm.M(68.0f));
+            p8 p8Var = new p8(getContext(), this.K0);
+            this.K2 = p8Var;
+            p8Var.setOnClickListener(new b19(this, (byte) 1));
+            p8 p8Var2 = this.K2;
+            p8Var2.e = true;
+            f71 f71Var = p8Var2.a;
+            f71Var.setEnabled(true);
+            f71Var.i(on6.M0(2131749407, null), false, true);
+            m7c.h(j6c.b5, p8Var2.c, p8Var2.b);
+            this.b.addView(this.K2, zdf.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         }
+        D();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float f = this.d * this.e;
-        if (f <= 0.0f) {
-            return;
+    public final void C() {
+        super.C();
+        M2 = null;
+    }
+
+    @Override
+    public final int V0() {
+        return 6;
+    }
+
+    @Override
+    public final void W0(View view) {
+        ((ih6) view).setSlug(this.L2);
+    }
+
+    @Override
+    public final View X0(Context context, int i) {
+        if (i == 6) {
+            ih6 ih6Var = new ih6(context, this.K0);
+            ih6Var.setPadding(0, 0, 0, cm.M(8.0f));
+            return ih6Var;
         }
-        RectF rectF = bm.P;
-        rectF.set(getBounds());
-        canvas.save();
-        float a = this.f.a(0.1f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Paint paint = this.b;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f));
-        canvas.drawRoundRect(rectF, bm.M(20.0f), bm.M(20.0f), paint);
-        paint.setAlpha(alpha);
-        int i = this.c;
-        io ioVar = this.a;
-        ioVar.u(i);
-        ioVar.C = (int) (f * 255.0f);
-        ioVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        ioVar.draw(canvas);
-        canvas.restore();
+        return null;
     }
 
     @Override
-    public final int getAlpha() {
-        return (int) (this.d * 255.0f);
+    public final void Z0(boolean z) {
+        super.Z0(z);
+        this.J2.setLineSpacing(cm.M(2.0f), 1.0f);
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).bottomMargin = cm.M(14.0f);
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).topMargin = cm.M(12.0f);
+        this.J2.setText(cm.J2(cm.Q2(on6.M0(2131749411, "GiftPremiumAboutThisLink"), j6c.Rc, 0, new l19(this, (byte) 0), null), cm.V2(on6.M0(2131749410, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(17.33f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return (int) (this.a.d + bm.M(11.0f));
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void a1() {
+        int i = this.Z1;
+        this.a2 = i;
+        this.b2 = i + 1;
+        int i2 = i + 2;
+        this.Z1 = i2;
+        this.c2 = i2;
+        this.d2 = i2;
+        int size = this.R1.size() + i2;
+        this.e2 = size;
+        this.Z1 = size + 1;
+        this.f2 = size;
     }
 }

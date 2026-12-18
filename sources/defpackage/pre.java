@@ -1,65 +1,79 @@
 package defpackage;
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.os.Build;
-import android.security.identity.IdentityCredential;
-import android.security.keystore.KeyGenParameterSpec;
-import android.util.Log;
-import java.io.IOException;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
-import java.security.KeyStore;
-import java.security.KeyStoreException;
-import java.security.NoSuchAlgorithmException;
-import java.security.NoSuchProviderException;
-import java.security.Signature;
-import java.security.UnrecoverableKeyException;
-import java.security.cert.CertificateException;
-import javax.crypto.Cipher;
-import javax.crypto.KeyGenerator;
-import javax.crypto.Mac;
-import javax.crypto.NoSuchPaddingException;
-import javax.crypto.SecretKey;
-public abstract class pre {
-    public static rk0 a() {
-        try {
-            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
-            keyStore.load(null);
-            KeyGenParameterSpec.Builder b = c73.b("androidxBiometric", 3);
-            c73.d(b);
-            c73.e(b);
-            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
-            c73.c(keyGenerator, c73.a(b));
-            keyGenerator.generateKey();
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
-            cipher.init(1, (SecretKey) keyStore.getKey("androidxBiometric", null));
-            return new rk0(cipher);
-        } catch (IOException | InvalidAlgorithmParameterException | InvalidKeyException | KeyStoreException | NoSuchAlgorithmException | NoSuchProviderException | UnrecoverableKeyException | CertificateException | NoSuchPaddingException e) {
-            Log.w("CryptoObjectUtils", "Failed to create fake crypto object.", e);
-            return null;
-        }
+import java.util.ArrayList;
+public final class pre extends odf {
+    private static final pre zzg;
+    private static volatile dmf zzh;
+    private int zzc;
+    private sre zzd;
+    private ure zze;
+    private lff zzf = umf.d;
+
+    static {
+        pre preVar = new pre();
+        zzg = preVar;
+        odf.g(pre.class, preVar);
     }
 
-    public static BiometricPrompt.CryptoObject b(rk0 rk0Var) {
-        IdentityCredential identityCredential;
-        if (rk0Var == null) {
-            return null;
+    public static ore l() {
+        return (ore) ((kdf) zzg.d(5));
+    }
+
+    @Override
+    public final Object d(int i) {
+        dmf dmfVar;
+        switch (mse.a[i - 1]) {
+            case 1:
+                return new pre();
+            case 2:
+                return new kdf(zzg);
+            case 3:
+                return new smf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", ire.class});
+            case 4:
+                return zzg;
+            case 5:
+                dmf dmfVar2 = zzh;
+                if (dmfVar2 == null) {
+                    synchronized (pre.class) {
+                        dmf dmfVar3 = zzh;
+                        dmfVar = dmfVar3;
+                        if (dmfVar3 == null) {
+                            ?? obj = new Object();
+                            zzh = obj;
+                            dmfVar = obj;
+                        }
+                    }
+                    return dmfVar;
+                }
+                return dmfVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                hpd.a();
+                break;
         }
-        Cipher cipher = rk0Var.b;
-        if (cipher != null) {
-            return d73.b(cipher);
+        return null;
+    }
+
+    public final void j(sre sreVar) {
+        this.zzd = sreVar;
+        this.zzc |= 1;
+    }
+
+    public final void k(ArrayList arrayList) {
+        int i;
+        lff lffVar = this.zzf;
+        if (!lffVar.zza()) {
+            int size = lffVar.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            this.zzf = lffVar.zza(i);
         }
-        Signature signature = rk0Var.a;
-        if (signature != null) {
-            return d73.a(signature);
-        }
-        Mac mac = rk0Var.c;
-        if (mac != null) {
-            return d73.c(mac);
-        }
-        if (Build.VERSION.SDK_INT < 30 || (identityCredential = rk0Var.d) == null) {
-            return null;
-        }
-        return e73.a(identityCredential);
+        r3f.a(arrayList, this.zzf);
     }
 }

@@ -1,17 +1,12 @@
 package defpackage;
-public final class nze implements iz7 {
-    public static final nze a = new Object();
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class nze {
+    public static qn6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new qn6(new tn6(gj0.j(configuration)));
         }
-        throw new ClassCastException();
+        return qn6.a(configuration.locale);
     }
 }

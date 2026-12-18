@@ -1,41 +1,64 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.AsyncTask;
-import java.net.HttpURLConnection;
-public final class ht5 extends AsyncTask {
-    public final it5 a;
-    public boolean b = true;
-    public HttpURLConnection c;
-    public final boolean d;
-    public final ut5 e;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public abstract class ht5 {
+    public static final Map a;
+    public static final Pattern b;
 
-    public ht5(ut5 ut5Var, it5 it5Var) {
-        this.e = ut5Var;
-        this.a = it5Var;
-        this.d = Uri.parse(it5Var.i.g).getQueryParameter("s") != null;
-    }
-
-    @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ht5.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onCancelled() {
-        this.e.s.b(new gt5(this, (byte) 0));
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        ut5 ut5Var = this.e;
-        tr3 tr3Var = ut5Var.s;
-        if (str != null) {
-            tr3Var.b(new uj5(this, str, (byte) 10));
-        } else if (this.b) {
-            tr3Var.b(new ys5(ut5Var, this.a.e, (byte) 1));
+    static {
+        HashMap hashMap = new HashMap();
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(ht5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
+            while (true) {
+                String readLine = bufferedReader.readLine();
+                if (readLine != null) {
+                    if (readLine.length() != 0) {
+                        int indexOf = readLine.indexOf("=");
+                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
+                    }
+                } else {
+                    bufferedReader.close();
+                    hashMap.put("NewLine", "\n");
+                    a = hashMap;
+                    b = Pattern.compile("^&#[Xx]?");
+                    return;
+                }
+            }
+        } catch (IOException e) {
+            au3.f("Failed reading data for HTML named character references", e);
         }
-        tr3Var.b(new gt5(this, (byte) 1));
+    }
+
+    public static String a(String str) {
+        int i;
+        Matcher matcher = b.matcher(str);
+        if (matcher.find()) {
+            if (matcher.end() == 2) {
+                i = 10;
+            } else {
+                i = 16;
+            }
+            try {
+                int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), i);
+                if (parseInt == 0) {
+                    return "�";
+                }
+                return new String(Character.toChars(parseInt));
+            } catch (IllegalArgumentException unused) {
+                return "�";
+            }
+        }
+        String str2 = (String) a.get(xv2.n(1, 1, str));
+        if (str2 != null) {
+            return str2;
+        }
+        return str;
     }
 }

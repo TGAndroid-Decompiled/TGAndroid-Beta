@@ -1,60 +1,33 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public abstract class oka extends AbstractSet {
+import android.content.Context;
+import android.view.View;
+public final class oka extends View {
     public final byte a;
+    public final qka b;
 
-    @Override
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                if (collection instanceof lv5) {
-                    ri9 ri9Var = (ri9) ((lv5) collection);
-                    kv5 kv5Var = ri9Var.h;
-                    if (kv5Var == null) {
-                        kv5Var = new kv5(ri9Var, (byte) 1);
-                        ri9Var.h = kv5Var;
-                    }
-                    collection = kv5Var;
-                }
-                boolean z = false;
-                if ((collection instanceof Set) && collection.size() > size()) {
-                    Iterator<E> it = iterator();
-                    while (it.hasNext()) {
-                        if (collection.contains(it.next())) {
-                            it.remove();
-                            z = true;
-                        }
-                    }
-                } else {
-                    for (Object obj : collection) {
-                        z |= remove(obj);
-                    }
-                }
-                return z;
-            case 1:
-                return sgf.a(this, collection);
-            default:
-                return ahf.a(this, collection);
-        }
+    public oka(qka qkaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = qkaVar;
     }
 
     @Override
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        qka qkaVar = this.b;
+        switch (b) {
             case 0:
-                collection.getClass();
-                return super.retainAll(collection);
-            case 1:
-                collection.getClass();
-                return super.retainAll(collection);
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(qkaVar.d.e), 1073741824));
+                return;
             default:
-                collection.getClass();
-                return super.retainAll(collection);
+                uka ukaVar = qkaVar.d;
+                int i3 = ukaVar.y.J;
+                if (i3 >= ukaVar.r.getPaddingTop() && !ukaVar.V) {
+                    i3 = 0;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+                return;
         }
     }
 }

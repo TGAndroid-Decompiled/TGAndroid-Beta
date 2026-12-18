@@ -1,27 +1,22 @@
 package defpackage;
-public final class p3c implements Runnable {
-    public final byte a;
-    public final w3c b;
+public final class p3c {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public p3c(w3c w3cVar, byte b) {
-        this.a = b;
-        this.b = w3cVar;
+    static {
+        String str = ovc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        w3c w3cVar = this.b;
-        switch (b) {
-            case 0:
-                w3cVar.b(false);
-                return;
-            case 1:
-                w3cVar.c();
-                return;
-            default:
-                w3cVar.b(false);
-                return;
-        }
+    public p3c(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

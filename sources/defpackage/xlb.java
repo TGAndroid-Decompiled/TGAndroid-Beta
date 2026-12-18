@@ -1,52 +1,35 @@
 package defpackage;
+public final class xlb implements Runnable {
+    public final byte a;
+    public final lmb b;
 
-import android.view.ScaleGestureDetector;
-import org.telegram.messenger.Utilities;
-public final class xlb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
-    public final ylb a;
-
-    public xlb(ylb ylbVar) {
-        this.a = ylbVar;
+    public xlb(lmb lmbVar, byte b) {
+        this.a = b;
+        this.b = lmbVar;
     }
 
     @Override
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        elb elbVar;
-        ylb ylbVar = this.a;
-        zlb zlbVar = ylbVar.f0;
-        if (!ylbVar.b0 || (elbVar = zlbVar.C0) == null || zlbVar.g0 != 0 || elbVar.s || zlbVar.B0.getFilledProgress() >= 1.0f) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        lmb lmbVar = this.b;
+        switch (b) {
+            case 0:
+                lmbVar.m1.f();
+                return;
+            case 1:
+                lmbVar.m1.f();
+                return;
+            case 2:
+                lmbVar.dismiss();
+                l47.d0(lmbVar.a).i2(lmbVar.getContext(), lmbVar.L1, 1, lmbVar.E1, false, false);
+                return;
+            case 3:
+                ep7.s1(lmbVar.a).I3("stickers", lmbVar.E1, 1, null);
+                return;
+            default:
+                lmbVar.dismiss();
+                l47.d0(lmbVar.a).i2(lmbVar.getContext(), lmbVar.L1, 1, lmbVar.E1, false, false);
+                return;
         }
-        float scaleFactor = zlbVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
-        zlbVar.U1 = scaleFactor;
-        zlbVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
-        zlbVar.C0.setZoom(zlbVar.U1);
-        ued uedVar = zlbVar.W0;
-        if (uedVar != null) {
-            uedVar.b(false, zlbVar.U1);
-        }
-        zlbVar.j0(true);
-        return true;
-    }
-
-    @Override
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        ylb ylbVar = this.a;
-        zlb zlbVar = ylbVar.f0;
-        if (zlbVar.C0 != null && zlbVar.g0 == 0 && !zlbVar.L0) {
-            ylbVar.b0 = true;
-            return super.onScaleBegin(scaleGestureDetector);
-        }
-        return false;
-    }
-
-    @Override
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        ylb ylbVar = this.a;
-        ylbVar.b0 = false;
-        zlb zlbVar = ylbVar.f0;
-        zlbVar.d(false);
-        zlbVar.c();
-        super.onScaleEnd(scaleGestureDetector);
     }
 }

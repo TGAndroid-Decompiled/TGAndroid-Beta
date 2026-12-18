@@ -1,36 +1,39 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public abstract class bdd {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class bdd implements Runnable {
+    public final byte a;
+    public final WalletEngine2 b;
+    public final rvc c;
+    public final TL_wallet.sendTransfer d;
+    public final String e;
 
-    public bdd(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+    public bdd(WalletEngine2 walletEngine2, rvc rvcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = rvcVar;
+        this.d = sendtransfer;
+        this.e = str;
     }
 
-    public long a() {
-        return this.d;
-    }
-
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        if (interpolator != null) {
-            return interpolator.getInterpolation(f);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.e;
+        TL_wallet.sendTransfer sendtransfer = this.d;
+        rvc rvcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$prepareTonConnectTransfer$4(rvcVar, sendtransfer, str);
+                return;
+            case 1:
+                walletEngine2.lambda$prepareTonConnectTransferPair$7(rvcVar, sendtransfer, str);
+                return;
+            default:
+                walletEngine2.lambda$prepareSendNFT$28(rvcVar, sendtransfer, str);
+                return;
         }
-        return f;
-    }
-
-    public int c() {
-        return this.a;
-    }
-
-    public void d(float f) {
-        this.b = f;
     }
 }

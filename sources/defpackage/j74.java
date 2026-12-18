@@ -1,90 +1,60 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class j74 extends z2 implements i74, Serializable {
-    public final Enum[] a;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public interface j74 {
+    boolean A();
 
-    public j74(Enum[] enumArr) {
-        enumArr.getClass();
-        this.a = enumArr;
-    }
+    long a();
 
-    @Override
-    public final boolean contains(Object obj) {
-        Enum r2;
-        if (obj instanceof Enum) {
-            Enum r3 = (Enum) obj;
-            int ordinal = r3.ordinal();
-            Enum[] enumArr = this.a;
-            enumArr.getClass();
-            if (ordinal >= 0 && ordinal < enumArr.length) {
-                r2 = enumArr[ordinal];
-            } else {
-                r2 = null;
-            }
-            if (r2 == r3) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
+    boolean b();
 
-    @Override
-    public final Object get(int i) {
-        Enum[] enumArr = this.a;
-        int length = enumArr.length;
-        if (i >= 0 && i < length) {
-            return enumArr[i];
-        }
-        wu3.g(o40.i(i, length, "index: ", ", size: "));
-        return null;
-    }
+    void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
 
-    @Override
-    public final int h() {
-        return this.a.length;
-    }
+    boolean d();
 
-    @Override
-    public final int indexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
-    }
+    void e(Object obj, Object obj2);
 
-    @Override
-    public final int lastIndexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
-    }
+    int f();
+
+    void g(epc epcVar);
+
+    boolean h();
+
+    void i(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void j(int i);
+
+    boolean k();
+
+    boolean l();
+
+    void m(String str);
+
+    void n();
+
+    float o();
+
+    void p();
+
+    void q(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void r(int i);
+
+    void s(ArrayList arrayList);
+
+    void t();
+
+    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
+
+    void v();
+
+    void w(long j, TLRPC.Document document, String str, boolean z);
+
+    void x(View view, TLRPC.Document document, String str, Object obj, qg7 qg7Var, boolean z, int i);
+
+    void y(long j);
+
+    boolean z();
 }

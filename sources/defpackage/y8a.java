@@ -1,39 +1,62 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLRPC;
-public final class y8a implements cnc {
-    public final byte a;
-    public final LinkedHashSet b;
-    public final Runnable c;
+import java.util.Iterator;
+public final class y8a extends z8a implements Iterator {
+    public x8a a;
+    public boolean b = true;
+    public final a9a c;
 
-    public y8a(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = linkedHashSet;
-        this.c = runnable;
+    public y8a(a9a a9aVar) {
+        this.c = a9aVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        LinkedHashSet linkedHashSet = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                if (arrayList != null) {
-                    linkedHashSet.addAll(arrayList);
-                }
-                runnable.run();
-                return;
-            default:
-                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
-                if (tL_emojiList != null) {
-                    linkedHashSet.addAll(tL_emojiList.document_id);
-                }
-                runnable.run();
-                return;
+    public final void a(x8a x8aVar) {
+        boolean z;
+        x8a x8aVar2 = this.a;
+        if (x8aVar == x8aVar2) {
+            x8a x8aVar3 = x8aVar2.d;
+            this.a = x8aVar3;
+            if (x8aVar3 == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.b = z;
         }
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.b) {
+            if (this.c.a != null) {
+                return true;
+            }
+            return false;
+        }
+        x8a x8aVar = this.a;
+        if (x8aVar != null && x8aVar.c != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        x8a x8aVar;
+        if (this.b) {
+            this.b = false;
+            x8a x8aVar2 = this.c.a;
+            this.a = x8aVar2;
+            return x8aVar2;
+        }
+        x8a x8aVar3 = this.a;
+        if (x8aVar3 != null) {
+            x8aVar = x8aVar3.c;
+        } else {
+            x8aVar = null;
+        }
+        this.a = x8aVar;
+        return x8aVar;
     }
 }

@@ -1,44 +1,39 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class cx2 implements TextWatcher {
-    public final EditTextBoldCursor a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class cx2 implements Runnable {
+    public final byte a;
+    public final rvc b;
+    public final TLObject c;
+    public final TLRPC.TL_error d;
 
-    public cx2(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    public cx2(rvc rvcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = rvcVar;
+        this.c = tLObject;
+        this.d = tL_error;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        try {
-            String obj = editable.toString();
-            if (!obj.isEmpty()) {
-                int intValue = Utilities.z(obj).intValue();
-                EditTextBoldCursor editTextBoldCursor = this.a;
-                if (intValue < 0) {
-                    editTextBoldCursor.setText("0");
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                } else if (intValue > 300) {
-                    editTextBoldCursor.setText("300");
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                } else if (!obj.equals(String.valueOf(intValue))) {
-                    editTextBoldCursor.setText(String.valueOf(intValue));
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+    public final void run() {
+        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.d;
+        TLObject tLObject = this.c;
+        rvc rvcVar = this.b;
+        switch (b) {
+            case 0:
+                rvcVar.a(tLObject, tL_error);
+                return;
+            default:
+                if (tLObject instanceof TLRPC.TL_payments_starsRevenueStats) {
+                    tL_starsRevenueStatus = ((TLRPC.TL_payments_starsRevenueStats) tLObject).status;
+                } else {
+                    tL_starsRevenueStatus = null;
                 }
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
+                rvcVar.a(tL_starsRevenueStatus, tL_error);
+                return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

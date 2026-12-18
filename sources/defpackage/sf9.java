@@ -1,76 +1,32 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.graphics.Outline;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class sf9 extends rg9 implements kp5 {
-    public final dnc a;
-    public final gg9 b;
-    public final int c;
-    public final boolean d;
+import android.view.ViewOutlineProvider;
+public final class sf9 extends ViewOutlineProvider {
+    public final byte a;
+    public final tf9 b;
 
-    public sf9(gg9 gg9Var, dnc dncVar, int i, boolean z) {
-        this.b = gg9Var;
-        this.a = dncVar;
-        this.c = i;
-        this.d = z;
+    public sf9(tf9 tf9Var, byte b) {
+        this.a = b;
+        this.b = tf9Var;
     }
 
     @Override
-    public final void a(xob xobVar, RectF rectF) {
-        xobVar.b = true;
-    }
-
-    @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, eh9 eh9Var) {
-        int b;
-        boolean z;
-        int M;
-        if (((Boolean) this.a.a(view)).booleanValue()) {
-            int i = this.c;
-            rect.right = i;
-            rect.left = i;
-            hh9 V = recyclerView.V(view);
-            lg9 adapter = recyclerView.getAdapter();
-            if (V != null && adapter != null && (b = V.b()) != -1) {
-                boolean z2 = false;
-                if (b == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (b == adapter.b() - 1) {
-                    z2 = true;
-                }
-                if (z) {
-                    if (this.d) {
-                        M = i;
-                    } else {
-                        M = bm.M(4.0f);
-                    }
-                    rect.top = M;
-                }
-                if (z2) {
-                    rect.bottom = i;
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void e(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        this.b.W0(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        if (recyclerView instanceof gg9) {
-            ((gg9) recyclerView).W0(canvas);
+    public final void getOutline(View view, Outline outline) {
+        byte b = this.a;
+        tf9 tf9Var = this.b;
+        switch (b) {
+            case 0:
+                float translationY = view.getTranslationY() + view.getTop();
+                float translationX = view.getTranslationX() + view.getLeft();
+                outline.setRoundRect(Math.round(tf9Var.n - translationX), Math.round(tf9Var.r - translationY), Math.round(tf9Var.s - translationX), Math.round(tf9Var.w - translationY), tf9Var.x);
+                return;
+            default:
+                int height = view.getHeight();
+                int i = tf9Var.f0;
+                outline.setRoundRect(tf9Var.e0, i, view.getWidth() - tf9Var.e0, view.getHeight() - tf9Var.g0, ((height - i) - tf9Var.g0) / 2.0f);
+                return;
         }
     }
 }

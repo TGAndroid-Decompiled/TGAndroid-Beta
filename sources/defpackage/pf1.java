@@ -1,26 +1,58 @@
 package defpackage;
-public final class pf1 extends uob implements Comparable {
-    public long s;
+
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import androidx.mediarouter.app.MediaRouteButton;
+import java.lang.reflect.Field;
+public abstract class pf1 extends MediaRouteButton {
+    public boolean a;
+
+    public final void a() {
+        boolean b = b();
+        if (this.a != b) {
+            this.a = b;
+            c(b);
+        }
+    }
+
+    public final boolean b() {
+        Field declaredField;
+        try {
+            declaredField = MediaRouteButton.class.getDeclaredField("mConnectionState");
+            declaredField.setAccessible(true);
+        } catch (Exception unused) {
+        }
+        if (((Integer) declaredField.get(this)).intValue() <= 0) {
+            return false;
+        }
+        return true;
+    }
+
+    public abstract void c(boolean z);
 
     @Override
-    public final int compareTo(Object obj) {
-        pf1 pf1Var = (pf1) obj;
-        if (isEndOfStream() != pf1Var.isEndOfStream()) {
-            if (isEndOfStream()) {
-                return 1;
-            }
-            return -1;
-        }
-        long j = this.e - pf1Var.e;
-        if (j == 0) {
-            j = this.s - pf1Var.s;
-            if (j == 0) {
-                return 0;
-            }
-        }
-        if (j > 0) {
-            return 1;
-        }
-        return -1;
+    public final void dispatchDraw(Canvas canvas) {
+        a();
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        a();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        a();
+    }
+
+    @Override
+    public void setBackground(Drawable drawable) {
     }
 }

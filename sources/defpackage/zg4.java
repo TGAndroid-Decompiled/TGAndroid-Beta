@@ -1,44 +1,52 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class zg4 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final String c;
-    public final db7 d;
-    public final String e;
-    public boolean f;
-    public boolean g;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
+public final class zg4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
+    public final float a;
 
-    public zg4(int i, db7 db7Var, TLRPC.Document document, String str) {
-        this.a = i;
-        this.d = db7Var;
-        this.b = document;
-        this.c = str;
-        this.e = TextUtils.isEmpty(str) ? xf4.s(null, document) : str;
-        a();
+    public zg4(float f) {
+        this.a = f;
     }
 
-    public final void a() {
-        boolean z;
-        boolean z2 = false;
-        String str = this.c;
-        if (str != null) {
-            z = ds1.u(str);
-        } else {
-            z = false;
+    @Override
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            if (i <= spanned.getSpanStart(this)) {
+                fontMetricsInt.ascent -= cm.M(10.0f);
+                fontMetricsInt.top -= cm.M(10.0f);
+            }
+            if (i2 >= spanned.getSpanEnd(this)) {
+                fontMetricsInt.descent = cm.M(10.0f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = cm.M(10.0f) + fontMetricsInt.bottom;
+            }
         }
-        int i = this.a;
-        if (!z) {
-            xf4.H(i);
-            z = xf4.K(this.b).exists();
-        }
-        this.f = z;
-        String str2 = this.e;
-        if (!TextUtils.isEmpty(str2) && xf4.H(i).U(str2)) {
-            z2 = true;
-        }
-        this.g = z2;
+    }
+
+    @Override
+    public final int getLeadingMargin(boolean z) {
+        return cm.M(2.0f);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
+        textPaint.setTextScaleX(1.0f);
+    }
+
+    @Override
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

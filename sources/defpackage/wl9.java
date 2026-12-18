@@ -1,12 +1,19 @@
 package defpackage;
-public final class wl9 extends qm {
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+public final class wl9 implements jaa {
+    public final LinkedHashSet a = new LinkedHashSet();
+
+    public wl9(pp ppVar) {
+        ppVar.f("androidx.savedstate.Restarter", this);
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.a));
+        return bundle;
     }
 }

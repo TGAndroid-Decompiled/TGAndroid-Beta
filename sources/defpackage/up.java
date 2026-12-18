@@ -1,61 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-public final class up implements OnBackInvokedCallback {
-    public final byte a;
-    public final Object b;
-
-    public up(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.content.res.Configuration;
+import android.os.LocaleList;
+public abstract class up {
+    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
+        LocaleList locales = configuration.getLocales();
+        LocaleList locales2 = configuration2.getLocales();
+        if (!locales.equals(locales2)) {
+            configuration3.setLocales(locales2);
+            configuration3.locale = configuration2.locale;
+        }
     }
 
-    public final void onBackInvoked() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((bq) obj).r();
-                return;
-            case 1:
-                ((tv4) obj).invoke();
-                return;
-            case 2:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                Activity activity = photoViewer.E;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).onBackPressed();
-                    return;
-                } else if (photoViewer.V0()) {
-                    photoViewer.A(true, false);
-                    return;
-                } else {
-                    return;
-                }
-            case 3:
-                ((zlb) obj).L();
-                return;
-            case 4:
-                smb smbVar = (smb) obj;
-                LaunchActivity launchActivity = LaunchActivity.I1;
-                if (launchActivity != null) {
-                    launchActivity.onBackPressed();
-                    return;
-                } else {
-                    smbVar.p();
-                    return;
-                }
-            case 5:
-                ((Runnable) obj).run();
-                return;
-            default:
-                ((luc) obj).run();
-                return;
-        }
+    public static qn6 b(Configuration configuration) {
+        return qn6.b(configuration.getLocales().toLanguageTags());
+    }
+
+    public static void c(qn6 qn6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(qn6Var.a.a()));
+    }
+
+    public static void d(Configuration configuration, qn6 qn6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(qn6Var.a.a()));
     }
 }

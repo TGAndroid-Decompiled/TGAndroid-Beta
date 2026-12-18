@@ -1,100 +1,141 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Map;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
 public final class af3 {
-    public static final li9 q;
-    public final k2c a;
-    public final i2c b;
-    public final lg0 c;
-    public final long d;
-    public final long e;
+    public final qm6 a;
+    public final zpa b;
+    public final int[] c;
+    public final int d;
+    public final ib3 e;
     public final long f;
-    public final long g;
-    public final long h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final boolean l;
-    public final long m;
-    public final fv5 n;
-    public final ConcurrentHashMap o;
-    public long p;
+    public final tv8 g;
+    public final ye3[] h;
+    public id4 i;
+    public aa3 j;
+    public int k;
+    public fj0 l;
+    public boolean m;
 
-    static {
-        zu5 zu5Var = bv5.b;
-        Object[] objArr = {"file", "content", "data", "android.resource", "rawresource", "asset"};
-        f6f.a(6, objArr);
-        q = bv5.o(6, objArr);
-    }
-
-    public af3(lg0 lg0Var, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z, Map map) {
-        a(i5, 0, "bufferForPlaybackMs", "0");
-        a(i6, 0, "bufferForPlaybackForLocalPlaybackMs", "0");
-        a(i7, 0, "bufferForPlaybackAfterRebufferMs", "0");
-        a(i8, 0, "bufferForPlaybackAfterRebufferForLocalPlaybackMs", "0");
-        a(i, i5, "minBufferMs", "bufferForPlaybackMs");
-        a(i2, i6, "minBufferForLocalPlaybackMs", "bufferForPlaybackForLocalPlaybackMs");
-        a(i, i7, "minBufferMs", "bufferForPlaybackAfterRebufferMs");
-        a(i2, i8, "minBufferForLocalPlaybackMs", "bufferForPlaybackAfterRebufferForLocalPlaybackMs");
-        a(i3, i, "maxBufferMs", "minBufferMs");
-        a(i4, i2, "maxBufferForLocalPlaybackMs", "minBufferForLocalPlaybackMs");
-        a(0, 0, "backBufferDurationMs", "0");
-        this.a = new k2c();
-        this.b = new i2c();
-        this.c = lg0Var;
-        this.d = smc.T(i);
-        this.e = smc.T(i2);
-        this.f = smc.T(i3);
-        this.g = smc.T(i4);
-        this.h = smc.T(i5);
-        this.i = smc.T(i6);
-        this.j = smc.T(i7);
-        this.k = smc.T(i8);
-        this.l = z;
-        this.m = smc.T(0L);
-        this.o = new ConcurrentHashMap();
-        this.n = fv5.b(map);
-        this.p = -1L;
-    }
-
-    public static void a(int i, int i2, String str, String str2) {
-        boolean z;
-        if (i >= i2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        o7f.i(z, "%s cannot be less than %s", str, str2);
-    }
-
-    public final int b(fp8 fp8Var) {
-        int i;
-        ze3 ze3Var = (ze3) this.o.get(fp8Var);
-        ze3Var.getClass();
-        synchronized (ze3Var) {
-            i = ze3Var.d;
-        }
-        return i << 16;
-    }
-
-    public final boolean c(defpackage.ah6 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.af3.c(ah6):boolean");
-    }
-
-    public final void d() {
-        boolean isEmpty = this.o.isEmpty();
-        lg0 lg0Var = this.c;
-        int i = 0;
-        if (isEmpty) {
-            synchronized (lg0Var) {
-                lg0Var.C(0);
+    public af3(n51 n51Var, qm6 qm6Var, aa3 aa3Var, zpa zpaVar, int i, int[] iArr, id4 id4Var, int i2, ib3 ib3Var, long j, boolean z, hp9 hp9Var, tv8 tv8Var) {
+        int i3;
+        vr9 vr9Var;
+        ye3[] ye3VarArr;
+        pe4 iz4Var;
+        ew4 ew4Var;
+        int i4;
+        o51 o51Var;
+        this.a = qm6Var;
+        this.j = aa3Var;
+        this.b = zpaVar;
+        this.c = iArr;
+        this.i = id4Var;
+        this.d = i2;
+        this.e = ib3Var;
+        this.k = i;
+        this.f = j;
+        tv8 tv8Var2 = tv8Var;
+        this.g = tv8Var2;
+        long d = aa3Var.d(i);
+        ArrayList a = a();
+        this.h = new ye3[id4Var.length()];
+        int i5 = 0;
+        int i6 = 0;
+        while (i6 < this.h.length) {
+            vr9 vr9Var2 = (vr9) a.get(id4Var.j(i6));
+            si0 b0 = zpaVar.b0(vr9Var2.b);
+            ye3[] ye3VarArr2 = this.h;
+            si0 si0Var = b0 == null ? (si0) vr9Var2.b.get(i5) : b0;
+            ew4 ew4Var2 = vr9Var2.a;
+            String str = ew4Var2.s;
+            if (ns7.l(str)) {
+                if (!n51Var.b) {
+                    o51Var = null;
+                    vr9Var = vr9Var2;
+                    ye3VarArr = ye3VarArr2;
+                    o51 o51Var2 = o51Var;
+                    long j2 = d;
+                    int i7 = i6;
+                    ye3VarArr[i7] = new ye3(j2, vr9Var, si0Var, o51Var2, 0L, vr9Var.b());
+                    i6 = i7 + 1;
+                    tv8Var2 = tv8Var;
+                    d = j2;
+                    i5 = 0;
+                } else {
+                    iz4Var = new twb(((jsf) n51Var.c).M(ew4Var2), ew4Var2);
+                }
+            } else {
+                if (str == null || (!str.startsWith("video/webm") && !str.startsWith("audio/webm") && !str.startsWith("application/webm") && !str.startsWith("video/x-matroska") && !str.startsWith("audio/x-matroska") && !str.startsWith("application/x-matroska"))) {
+                    if (Objects.equals(str, "image/jpeg")) {
+                        iz4Var = new br5(1, (byte) 1);
+                    } else if (Objects.equals(str, "image/png")) {
+                        iz4Var = new zn0((byte) 1);
+                    } else {
+                        if (z) {
+                            i3 = 4;
+                        } else {
+                            i3 = 0;
+                        }
+                        vr9Var = vr9Var2;
+                        ye3VarArr = ye3VarArr2;
+                        iz4Var = new iz4((jsf) n51Var.c, (n51Var.b ? i3 : i3 | 32) | iz4.g(3), null, hp9Var, tv8Var2);
+                        ew4Var = ew4Var2;
+                    }
+                } else {
+                    vr9Var = vr9Var2;
+                    ew4Var = ew4Var2;
+                    ye3VarArr = ye3VarArr2;
+                    if (!n51Var.b) {
+                        i4 = 3;
+                    } else {
+                        i4 = 1;
+                    }
+                    iz4Var = new ly6((jsf) n51Var.c, i4);
+                }
+                o51Var = new o51(iz4Var, i2, ew4Var);
+                o51 o51Var22 = o51Var;
+                long j22 = d;
+                int i72 = i6;
+                ye3VarArr[i72] = new ye3(j22, vr9Var, si0Var, o51Var22, 0L, vr9Var.b());
+                i6 = i72 + 1;
+                tv8Var2 = tv8Var;
+                d = j22;
+                i5 = 0;
             }
-            return;
+            vr9Var = vr9Var2;
+            ew4Var = ew4Var2;
+            ye3VarArr = ye3VarArr2;
+            o51Var = new o51(iz4Var, i2, ew4Var);
+            o51 o51Var222 = o51Var;
+            long j222 = d;
+            int i722 = i6;
+            ye3VarArr[i722] = new ye3(j222, vr9Var, si0Var, o51Var222, 0L, vr9Var.b());
+            i6 = i722 + 1;
+            tv8Var2 = tv8Var;
+            d = j222;
+            i5 = 0;
         }
-        for (ze3 ze3Var : this.o.values()) {
-            i += ze3Var.c;
+    }
+
+    public final ArrayList a() {
+        List list = this.j.b(this.k).c;
+        ArrayList arrayList = new ArrayList();
+        for (int i : this.c) {
+            arrayList.addAll(((ia) list.get(i)).c);
         }
-        lg0Var.C(i);
+        return arrayList;
+    }
+
+    public final ye3 b(int i) {
+        ye3[] ye3VarArr = this.h;
+        ye3 ye3Var = ye3VarArr[i];
+        si0 b0 = this.b.b0(ye3Var.b.b);
+        if (b0 != null && !b0.equals(ye3Var.c)) {
+            ye3 ye3Var2 = new ye3(ye3Var.e, ye3Var.b, b0, ye3Var.a, ye3Var.f, ye3Var.d);
+            ye3VarArr[i] = ye3Var2;
+            return ye3Var2;
+        }
+        return ye3Var;
     }
 }

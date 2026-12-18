@@ -1,20 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class oee extends c4 {
-    public static final Parcelable.Creator<oee> CREATOR = new lee((byte) 11);
-    public final int a;
-
-    public oee(int i) {
-        this.a = i;
+import android.util.Base64;
+public abstract class oee {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        return Base64.decode(str, 11);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.s(parcel, r);
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
+        }
+        return Base64.encodeToString(bArr, 11);
     }
 }

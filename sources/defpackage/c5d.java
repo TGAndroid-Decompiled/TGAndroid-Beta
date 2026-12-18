@@ -1,25 +1,19 @@
 package defpackage;
-public final class c5d implements Runnable {
-    public final byte a;
-    public final f5d b;
 
-    public c5d(f5d f5dVar, byte b) {
-        this.a = b;
-        this.b = f5dVar;
+import android.content.Context;
+public final class c5d extends w39 {
+    public final i5d c0;
+
+    public c5d(i5d i5dVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.c0 = i5dVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        f5d f5dVar = this.b;
-        switch (b) {
-            case 0:
-                f5dVar.e0 = null;
-                return;
-            default:
-                f5dVar.getClass();
-                m41.b0(f5dVar).N(ki6.M0(2131745501, null), ki6.M0(2131751064, null)).j();
-                return;
-        }
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        i5d i5dVar = this.c0;
+        i5dVar.c0.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], i5dVar.c0.getMeasuredWidth()};
     }
 }

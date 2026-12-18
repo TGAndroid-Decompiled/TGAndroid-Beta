@@ -1,48 +1,33 @@
 package defpackage;
+public final class e5a implements Runnable {
+    public final byte a;
+    public final r5a b;
+    public final Exception c;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class e5a extends FrameLayout implements zxb {
-    private final Path a;
-    public rm0 b;
-
-    public e5a(Activity activity) {
-        super(activity);
-        this.a = new Path();
+    public e5a(r5a r5aVar, Exception exc, byte b) {
+        this.a = b;
+        this.b = r5aVar;
+        this.c = exc;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.rewind();
-        this.a.addRoundRect(bm.M(9.0f), bm.M(9.0f), i - bm.M(9.0f), i2 - bm.M(9.0f), bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(rm0 rm0Var) {
-        this.b = rm0Var;
-        setBackground(rm0Var);
-    }
-
-    @Override
-    public final void updateColors() {
-        rm0 rm0Var = this.b;
-        if (rm0Var != null) {
-            rm0Var.updateColors();
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        r5a r5aVar = this.b;
+        switch (b) {
+            case 0:
+                r5aVar.k(exc);
+                return;
+            case 1:
+                r5aVar.k(exc);
+                return;
+            case 2:
+                r5aVar.k(exc);
+                return;
+            default:
+                r5aVar.k(exc);
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

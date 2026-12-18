@@ -1,56 +1,31 @@
 package defpackage;
+public final class l19 implements Runnable {
+    public final byte a;
+    public final n19 b;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class l19 {
-    public final String a;
-    public final Runnable b;
-    public final String c;
-    public final String[] d;
-    public final int e;
-    public final short f;
-    public int g;
-    public String h;
+    public l19(n19 n19Var, byte b) {
+        this.a = b;
+        this.b = n19Var;
+    }
 
-    public l19(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
-        this.f = i;
-        this.a = str;
-        this.c = str2;
-        this.b = runnable;
-        this.e = i2;
-        if (str3 != null) {
-            if (str4 != null) {
-                this.d = new String[]{str3, str4};
-            } else {
-                this.d = new String[]{str3};
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        n19 n19Var = this.b;
+        switch (b) {
+            case 0:
+                bp3 bp3Var = new bp3(nk4.k(3, "onlySelect", "dialogsType", true));
+                bp3Var.H2 = new kk8(n19Var, "https://t.me/giftcode/" + n19Var.L2, (byte) 12);
+                n19Var.q1.presentFragment(bp3Var);
+                n19Var.dismiss();
+                return;
+            default:
+                z09 z09Var = new z09(n19Var.q1, ztc.w0, null, null, null, n19Var.K0);
+                z09Var.D2 = true;
+                z09Var.E2 = true;
+                z09Var.W1 = true;
+                n19Var.q1.showDialog(z09Var);
+                return;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof l19) && this.f == ((l19) obj).f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.g);
-        serializedData.writeInt32(1);
-        serializedData.writeInt32(this.f);
-        return Utilities.f(serializedData.toByteArray());
-    }
-
-    public l19(int i, String str, String str2, int i2, Runnable runnable) {
-        this(i, str, null, str2, null, i2, runnable);
-    }
-
-    public l19(int i, String str, String str2, String str3, int i2, Runnable runnable) {
-        this(i, str, str2, str3, null, i2, runnable);
-    }
-
-    public l19(int i, String str, int i2, Runnable runnable) {
-        this(i, str, null, null, null, i2, runnable);
     }
 }

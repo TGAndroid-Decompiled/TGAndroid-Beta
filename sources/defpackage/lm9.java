@@ -1,3 +1,3 @@
 package defpackage;
-public final class lm9 extends Exception {
+public final class lm9 extends co9 {
 }

@@ -1,29 +1,73 @@
 package defpackage;
 
-import android.view.View;
-public final class t17 implements View.OnClickListener {
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public final class t17 implements Runnable {
     public final byte a;
-    public final d27 b;
+    public final l47 b;
+    public final String c;
+    public final boolean d;
 
-    public t17(d27 d27Var, byte b) {
+    public t17(l47 l47Var, String str, boolean z, byte b) {
         this.a = b;
-        this.b = d27Var;
+        this.b = l47Var;
+        this.c = str;
+        this.d = z;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        d27 d27Var = this.b;
-        switch (b) {
+    public final void run() {
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
+        SQLiteCursor queryFinalized;
+        int i = 0;
+        switch (this.a) {
             case 0:
-                d27Var.dismiss();
+                this.b.e1(this.c, this.d, false);
                 return;
             default:
-                if (d27Var.r.g()) {
-                    d27Var.f.getClass();
-                    r27.j(2);
+                l47 l47Var = this.b;
+                String str = this.c;
+                SQLiteCursor sQLiteCursor = null;
+                r5 = null;
+                r5 = null;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
+                try {
+                    queryFinalized = l47Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
+                } catch (Throwable th) {
+                    th = th;
+                    tL_messages_stickerSet = null;
                 }
-                d27Var.dismiss();
+                try {
+                    if (queryFinalized.next()) {
+                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                        if (byteBufferValue != null) {
+                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            byteBufferValue.reuse();
+                        }
+                        i = queryFinalized.intValue(1);
+                    }
+                    queryFinalized.dispose();
+                } catch (Throwable th2) {
+                    th = th2;
+                    tL_messages_stickerSet = tL_messages_stickerSet2;
+                    sQLiteCursor = queryFinalized;
+                    try {
+                        pj4.g(th, true);
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        tL_messages_stickerSet2 = tL_messages_stickerSet;
+                        l47Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
+                        return;
+                    } catch (Throwable th3) {
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th3;
+                    }
+                }
+                l47Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
                 return;
         }
     }

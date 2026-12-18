@@ -1,25 +1,37 @@
 package defpackage;
-public final class ab1 implements Runnable {
-    public final byte a;
-    public final cb1 b;
 
-    public ab1(cb1 cb1Var, byte b) {
-        this.a = b;
-        this.b = cb1Var;
+import android.view.View;
+import java.io.Serializable;
+public final class ab1 implements wvc, xvc, i68 {
+    public final nb1 a;
+
+    public ab1(nb1 nb1Var) {
+        this.a = nb1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        cb1 cb1Var = this.b;
-        switch (b) {
-            case 0:
-                cb1Var.x = false;
-                cb1Var.c();
-                return;
-            default:
-                cb1Var.a.setVisibility(4);
-                return;
+    public final cod J0(View view, cod codVar) {
+        return this.a.onInsetsInternal(view, codVar);
+    }
+
+    @Override
+    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
+        boolean z;
+        Object obj = zqcVar.H;
+        if (obj instanceof kb1) {
+            this.a.h0(((kb1) obj).c, (jb1) view);
+            z = true;
+        } else {
+            z = false;
         }
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.q0((zqc) obj, (View) obj2);
     }
 }

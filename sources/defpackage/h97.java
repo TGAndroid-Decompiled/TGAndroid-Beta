@@ -1,20 +1,11 @@
 package defpackage;
 
 import android.content.Context;
-public interface h97 {
-    boolean b(gob gobVar);
-
-    boolean c();
-
-    void e(n87 n87Var, boolean z);
-
-    boolean g(r87 r87Var);
-
-    void h(g97 g97Var);
-
-    boolean i(r87 r87Var);
-
-    void j();
-
-    void k(Context context, n87 n87Var);
+import android.media.session.MediaSession;
+import android.os.Bundle;
+public class h97 extends f97 {
+    @Override
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return bx1.f(context, str, bundle);
+    }
 }

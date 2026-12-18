@@ -1,17 +1,15 @@
 package defpackage;
-public final class jde implements iz7 {
-    public static final jde a = new Object();
 
-    static {
-        n4c.y(n4c.o(fod.class, new ymd(1)));
-    }
+import java.lang.ref.PhantomReference;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+public final class jde extends PhantomReference {
+    public final Set a;
+    public final rw b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public jde(cm2 cm2Var, ReferenceQueue referenceQueue, Set set, rw rwVar) {
+        super(cm2Var, referenceQueue);
+        this.a = set;
+        this.b = rwVar;
     }
 }

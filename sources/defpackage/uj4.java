@@ -1,53 +1,23 @@
 package defpackage;
+public final class uj4 implements Runnable {
+    public final xj4 a;
+    public final long b;
+    public final int c;
+    public final byte d;
+    public final String e;
+    public final boolean f;
 
-import android.graphics.PointF;
-import java.nio.ByteBuffer;
-public interface uj4 {
-    boolean G();
+    public uj4(xj4 xj4Var, long j, int i, int i2, String str, int i3) {
+        this.a = xj4Var;
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+        this.e = str;
+        this.f = i3;
+    }
 
-    boolean K();
-
-    float getBlurAngle();
-
-    float getBlurExcludeBlurSize();
-
-    PointF getBlurExcludePoint();
-
-    float getBlurExcludeSize();
-
-    int getBlurType();
-
-    float getContrastValue();
-
-    float getEnhanceValue();
-
-    float getExposureValue();
-
-    float getFadeValue();
-
-    float getGrainValue();
-
-    float getHighlightsValue();
-
-    float getSaturationValue();
-
-    float getShadowsValue();
-
-    float getSharpenValue();
-
-    float getSoftenSkinValue();
-
-    int getTintHighlightsColor();
-
-    float getTintHighlightsIntensityValue();
-
-    int getTintShadowsColor();
-
-    float getTintShadowsIntensityValue();
-
-    float getVignetteValue();
-
-    float getWarmthValue();
-
-    ByteBuffer j();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uj4.run():void");
+    }
 }

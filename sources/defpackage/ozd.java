@@ -1,71 +1,79 @@
 package defpackage;
-public final class ozd extends chf {
-    @Override
-    public final izd a(o4e o4eVar) {
-        izd izdVar;
-        izd izdVar2 = izd.d;
-        synchronized (o4eVar) {
-            izdVar = o4eVar.b;
-            if (izdVar != izdVar2) {
-                o4eVar.b = izdVar2;
+
+import java.util.Map;
+public final class ozd extends n3 {
+    public final Object b;
+    public int c;
+    public final bt2 d;
+
+    public ozd(bt2 bt2Var, int i) {
+        super((byte) 1, false);
+        this.d = bt2Var;
+        Object[] objArr = bt2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
+    }
+
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        bt2 bt2Var = this.d;
+        if (i != -1 && i < bt2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = bt2Var.d;
+            objArr.getClass();
+            if (gwf.a(obj, objArr[i2])) {
+                return;
             }
         }
-        return izdVar;
+        Object obj2 = bt2.w;
+        this.c = bt2Var.x(obj);
     }
 
     @Override
-    public final qzd b(o4e o4eVar) {
-        qzd qzdVar;
-        qzd qzdVar2 = qzd.c;
-        synchronized (o4eVar) {
-            qzdVar = o4eVar.c;
-            if (qzdVar != qzdVar2) {
-                o4eVar.c = qzdVar2;
-            }
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override
+    public final Object getValue() {
+        bt2 bt2Var = this.d;
+        Map n = bt2Var.n();
+        if (n != null) {
+            return n.get(this.b);
         }
-        return qzdVar;
-    }
-
-    @Override
-    public final void c(qzd qzdVar, qzd qzdVar2) {
-        qzdVar.b = qzdVar2;
-    }
-
-    @Override
-    public final void d(qzd qzdVar, Thread thread) {
-        qzdVar.a = thread;
-    }
-
-    @Override
-    public final boolean e(o4e o4eVar, izd izdVar, izd izdVar2) {
-        synchronized (o4eVar) {
-            if (o4eVar.b == izdVar) {
-                o4eVar.b = izdVar2;
-                return true;
-            }
-            return false;
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
         }
+        Object[] objArr = bt2Var.e;
+        objArr.getClass();
+        return objArr[i];
     }
 
     @Override
-    public final boolean f(wzd wzdVar, Object obj, Object obj2) {
-        synchronized (wzdVar) {
-            if (wzdVar.a == obj) {
-                wzdVar.a = obj2;
-                return true;
-            }
-            return false;
+    public final Object setValue(Object obj) {
+        bt2 bt2Var = this.d;
+        Map n = bt2Var.n();
+        Object obj2 = this.b;
+        if (n != null) {
+            return n.put(obj2, obj);
         }
-    }
-
-    @Override
-    public final boolean g(wzd wzdVar, qzd qzdVar, qzd qzdVar2) {
-        synchronized (wzdVar) {
-            if (wzdVar.c == qzdVar) {
-                wzdVar.c = qzdVar2;
-                return true;
-            }
-            return false;
+        a();
+        int i = this.c;
+        if (i == -1) {
+            bt2Var.put(obj2, obj);
+            return null;
         }
+        Object[] objArr = bt2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        int i2 = this.c;
+        Object[] objArr2 = bt2Var.e;
+        objArr2.getClass();
+        objArr2[i2] = obj;
+        return obj3;
     }
 }

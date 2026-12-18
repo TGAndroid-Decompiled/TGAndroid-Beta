@@ -1,121 +1,17 @@
 package defpackage;
+public final class tue implements j58 {
+    public static final tue a = new Object();
 
-import sun.misc.Unsafe;
-public final class tue extends mkc {
-    public final byte b;
-
-    public tue(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
     }
 
     @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (hve.g) {
-                    hve.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    hve.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (hve.g) {
-                    hve.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    hve.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (hve.g) {
-                    hve.c(obj, j, b);
-                    return;
-                } else {
-                    hve.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (hve.g) {
-                    hve.c(obj, j, b);
-                    return;
-                } else {
-                    hve.d(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (hve.g) {
-                    return hve.j(obj, j);
-                }
-                return hve.k(obj, j);
-            default:
-                if (hve.g) {
-                    return hve.j(obj, j);
-                }
-                return hve.k(obj, j);
-        }
+        throw new ClassCastException();
     }
 }

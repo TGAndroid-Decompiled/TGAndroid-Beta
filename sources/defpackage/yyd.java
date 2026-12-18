@@ -1,48 +1,28 @@
 package defpackage;
-public final class yyd implements g0e {
-    public final byte a;
 
-    public yyd(int i) {
-        this.a = i;
+import j$.util.Objects;
+public final class yyd extends ywd {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
+
+    public yyd(int i, int i2, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
     @Override
-    public final Class annotationType() {
-        return g0e.class;
+    public final Object get(int i) {
+        qwf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof g0e) {
-                g0e g0eVar = (g0e) obj;
-                if (this.a == g0eVar.zza() && a0e.a.equals(g0eVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (a0e.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + a0e.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final a0e zzb() {
-        return a0e.a;
+    public final int size() {
+        return this.w;
     }
 }

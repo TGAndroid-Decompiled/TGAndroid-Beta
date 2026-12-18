@@ -1,27 +1,37 @@
 package defpackage;
-public final class z16 extends jc1 {
-    public final i26 r;
 
-    public z16(qz2 qz2Var, i26 i26Var) {
-        super(1, qz2Var);
-        this.r = i26Var;
+import org.telegram.ui.Components.s;
+public final class z16 implements Runnable {
+    public final byte a;
+    public final s b;
+    public final int c;
+
+    public z16(s sVar, int i, byte b) {
+        this.a = b;
+        this.b = sVar;
+        this.c = i;
     }
 
     @Override
-    public final Throwable p(i26 i26Var) {
-        Throwable c;
-        Object v = this.r.v();
-        if ((v instanceof b26) && (c = ((b26) v).c()) != null) {
-            return c;
+    public final void run() {
+        m26 m26Var;
+        byte b = this.a;
+        int i = this.c;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                if (i == sVar.G1 && (m26Var = sVar.a) != null) {
+                    ((jn1) m26Var).b.Hd.a(false, true);
+                    return;
+                }
+                return;
+            default:
+                if (i == sVar.G1) {
+                    sVar.v();
+                    sVar.setVisibility(4);
+                    return;
+                }
+                return;
         }
-        if (v instanceof js2) {
-            return ((js2) v).a;
-        }
-        return i26Var.getCancellationException();
-    }
-
-    @Override
-    public final String y() {
-        return "AwaitContinuation";
     }
 }

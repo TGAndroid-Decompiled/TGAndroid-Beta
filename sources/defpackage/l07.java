@@ -1,151 +1,189 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.app.DownloadManager;
+import android.content.ContentValues;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.text.TextUtils;
-import j$.util.DesugarCollections;
+import android.webkit.MimeTypeMap;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class l07 extends c4 {
-    public static final Parcelable.Creator<l07> CREATOR = new dwd((byte) 14);
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public k07 e;
-    public int f;
-    public ArrayList h;
+import java.util.HashMap;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class l07 implements r18 {
+    public final k5 a;
+    public final ee b;
+    public final ArrayList c;
+    public float e;
+    public boolean f;
+    public boolean h;
     public int n;
-    public long r;
-    public boolean s;
+    public CountDownLatch r;
+    public final lr7 s;
+    public final boolean w;
+    public final HashMap d = new HashMap();
+    public final AtomicBoolean x = new AtomicBoolean();
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            if (!TextUtils.isEmpty(this.a)) {
-                jSONObject.put("id", this.a);
-            }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("entity", this.b);
-            }
-            switch (this.c) {
-                case 1:
-                    jSONObject.put("queueType", "ALBUM");
-                    break;
-                case 2:
-                    jSONObject.put("queueType", "PLAYLIST");
-                    break;
-                case 3:
-                    jSONObject.put("queueType", "AUDIOBOOK");
-                    break;
-                case 4:
-                    jSONObject.put("queueType", "RADIO_STATION");
-                    break;
-                case 5:
-                    jSONObject.put("queueType", "PODCAST_SERIES");
-                    break;
-                case 6:
-                    jSONObject.put("queueType", "TV_SERIES");
-                    break;
-                case 7:
-                    jSONObject.put("queueType", "VIDEO_PLAYLIST");
-                    break;
-                case 8:
-                    jSONObject.put("queueType", "LIVE_TV");
-                    break;
-                case 9:
-                    jSONObject.put("queueType", "MOVIE");
-                    break;
-            }
-            if (!TextUtils.isEmpty(this.d)) {
-                jSONObject.put("name", this.d);
-            }
-            k07 k07Var = this.e;
-            if (k07Var != null) {
-                jSONObject.put("containerMetadata", k07Var.b());
-            }
-            String b = u4f.b(Integer.valueOf(this.f));
-            if (b != null) {
-                jSONObject.put("repeatMode", b);
-            }
-            ArrayList arrayList = this.h;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.h;
-                int size = arrayList2.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray.put(((m07) obj).c());
-                }
-                jSONObject.put("items", jSONArray);
-            }
-            jSONObject.put("startIndex", this.n);
-            long j = this.r;
-            if (j != -1) {
-                Pattern pattern = ef1.a;
-                jSONObject.put("startTime", j / 1000.0d);
-            }
-            jSONObject.put("shuffle", this.s);
-        } catch (JSONException unused) {
+    public l07(Context context, k5 k5Var, ArrayList arrayList, lr7 lr7Var) {
+        y93 y93Var;
+        this.a = k5Var;
+        this.c = arrayList;
+        this.s = lr7Var;
+        this.w = ((ug7) arrayList.get(0)).N3();
+        v18.f(k5Var.a).a(this, v18.a2);
+        int i = k5Var.a;
+        v18.f(i).a(this, v18.Z1);
+        v18.f(i).a(this, v18.b2);
+        if (PhotoViewer.q0().V0()) {
+            y93Var = new y93();
+        } else {
+            y93Var = null;
         }
-        return jSONObject;
+        ee eeVar = new ee(2, y93Var, context);
+        this.b = eeVar;
+        eeVar.n(on6.M0(2131748461, null));
+        eeVar.setCancelable(true);
+        eeVar.L = true;
+        eeVar.setOnCancelListener(new zt0(this, (byte) 14));
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof l07) {
-                l07 l07Var = (l07) obj;
-                if (TextUtils.equals(this.a, l07Var.a) && TextUtils.equals(this.b, l07Var.b) && this.c == l07Var.c && TextUtils.equals(this.d, l07Var.d) && l6f.a(this.e, l07Var.e) && this.f == l07Var.f && l6f.a(this.h, l07Var.h) && this.n == l07Var.n && this.r == l07Var.r && this.s == l07Var.s) {
-                    return true;
-                }
-                return false;
-            }
+    public final void a(java.io.File r28, java.io.File r29, java.lang.String r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l07.a(java.io.File, java.io.File, java.lang.String):void");
+    }
+
+    public final boolean b(ug7 ug7Var) {
+        TLRPC.MessageMedia o1;
+        TLRPC.Photo photo;
+        TLRPC.PhotoSize x;
+        ?? r2;
+        ?? r6;
+        boolean z = false;
+        if (!ug7Var.I3() || (o1 = ug7.o1(ug7Var.k)) == null || (photo = o1.photo) == null || o1.document == null || (x = kj4.x(photo.sizes, cm.a1(true), false, null, true)) == null) {
             return false;
+        }
+        kj4.H(this.a.a);
+        File L = kj4.L(x, null, false, true);
+        File L2 = kj4.L(o1.document, null, false, true);
+        if (L != null && L.exists()) {
+            r2 = 0;
+        } else {
+            r2 = 1;
+        }
+        if (L2 != null && L2.exists()) {
+            r6 = 0;
+        } else {
+            r6 = 1;
+        }
+        int i = r2 + r6;
+        if (i > 0) {
+            this.r = new CountDownLatch(i);
+            cm.f3(new e37(this, (boolean) r2, x, ug7Var, o1.photo, (boolean) r6, o1.document));
+            this.r.await();
+        }
+        if (!this.f) {
+            if (L == null || !L.exists()) {
+                L = kj4.L(x, null, true, true);
+            }
+            if (L2 == null || !L2.exists()) {
+                L2 = kj4.L(o1.document, null, true, true);
+            }
+            if (L != null && L.exists() && L2 != null && L2.exists()) {
+                String E = kj4.E(L);
+                if (TextUtils.isEmpty(E)) {
+                    E = "jpg";
+                }
+                String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(E.toLowerCase());
+                if (TextUtils.isEmpty(mimeTypeFromExtension)) {
+                    mimeTypeFromExtension = "image/jpeg";
+                }
+                String q0 = cm.q0(0, E);
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues contentValues = new ContentValues();
+                    Uri contentUri = MediaStore.Downloads.getContentUri("external_primary");
+                    contentValues.put("relative_path", new File(Environment.DIRECTORY_DOWNLOADS, "Telegram") + File.separator);
+                    contentValues.put("_display_name", q0);
+                    contentValues.put("mime_type", mimeTypeFromExtension);
+                    Uri insert = a.b.getContentResolver().insert(contentUri, contentValues);
+                    if (insert != null) {
+                        OutputStream openOutputStream = a.b.getContentResolver().openOutputStream(insert);
+                        if (openOutputStream != null) {
+                            try {
+                                MediaController.G0(L, L2, openOutputStream, null);
+                                z = !this.f;
+                                openOutputStream.close();
+                            } catch (Throwable th) {
+                                try {
+                                    openOutputStream.close();
+                                } catch (Throwable th2) {
+                                    th.addSuppressed(th2);
+                                }
+                                throw th;
+                            }
+                        }
+                        if (z) {
+                            this.n++;
+                        } else {
+                            try {
+                                a.b.getContentResolver().delete(insert, null, null);
+                            } catch (Exception unused) {
+                            }
+                        }
+                    }
+                } else {
+                    File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Telegram");
+                    file.mkdirs();
+                    File file2 = new File(file, q0);
+                    if (!file2.exists()) {
+                        file2.createNewFile();
+                    }
+                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                    try {
+                        MediaController.G0(L, L2, fileOutputStream, null);
+                        fileOutputStream.close();
+                        if (this.f) {
+                            file2.delete();
+                        } else {
+                            ((DownloadManager) a.b.getSystemService("download")).addCompletedDownload(file2.getName(), file2.getName(), false, mimeTypeFromExtension, file2.getAbsolutePath(), file2.length(), true);
+                            this.n++;
+                        }
+                    } catch (Throwable th3) {
+                        try {
+                            fileOutputStream.close();
+                        } catch (Throwable th4) {
+                            th3.addSuppressed(th4);
+                        }
+                        throw th3;
+                    }
+                }
+                float size = (100.0f / this.c.size()) + this.e;
+                this.e = size;
+                cm.f3(new j07(this, (int) size, (byte) 4));
+                return true;
+            }
         }
         return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c), this.d, this.e, Integer.valueOf(this.f), this.h, Integer.valueOf(this.n), Long.valueOf(this.r), Boolean.valueOf(this.s)});
-    }
-
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        List unmodifiableList;
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 2, this.a);
-        q9f.l(parcel, 3, this.b);
-        int i2 = this.c;
-        q9f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        q9f.l(parcel, 5, this.d);
-        q9f.k(parcel, 6, this.e, i);
-        int i3 = this.f;
-        q9f.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        ArrayList arrayList = this.h;
-        if (arrayList == null) {
-            unmodifiableList = null;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = v18.a2;
+        HashMap hashMap = this.d;
+        if (i != i3 && i != v18.b2) {
+            if (i == v18.Z1 && hashMap.containsKey((String) objArr[0])) {
+                cm.f3(new j07(this, (int) y40.B(((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue()), this.c.size(), 100.0f, this.e), (byte) 0));
+            }
+        } else if (hashMap.remove((String) objArr[0]) != null) {
+            this.r.countDown();
         }
-        q9f.p(parcel, 8, unmodifiableList);
-        int i4 = this.n;
-        q9f.q(parcel, 9, 4);
-        parcel.writeInt(i4);
-        long j = this.r;
-        q9f.q(parcel, 10, 8);
-        parcel.writeLong(j);
-        boolean z = this.s;
-        q9f.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        q9f.s(parcel, r);
     }
 }

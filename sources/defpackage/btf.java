@@ -1,28 +1,37 @@
 package defpackage;
+public final class btf extends v4g {
+    private static final btf zzb;
+    private int zzd;
+    private int zze;
+    private double zzf;
+    private double zzg;
+    private double zzh;
+    private double zzi;
 
-import android.content.Context;
-import j$.util.Objects;
-public final class btf {
-    public static final sod b = sod.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
-    public final String a;
+    static {
+        ?? v4gVar = new v4g();
+        zzb = v4gVar;
+        v4g.e(btf.class, v4gVar);
+    }
 
-    public btf(Context context, ysa ysaVar) {
-        context.getPackageName();
-        tp2.a(context);
-        synchronized (ytf.class) {
-            if (ytf.b == null) {
-                ytf.b = new ytf((byte) 0);
+    @Override
+    public final Object h(int i, v4g v4gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new u4g(zzb);
+                }
+                return new v4g();
             }
+            return new s6g(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
         }
-        this.a = "common";
-        aj9.O();
-        aj9.T(new ln7(this, (byte) 8));
-        aj9.O();
-        Objects.requireNonNull(ysaVar);
-        aj9.T(new cdf(ysaVar, (byte) 3));
-        sod sodVar = b;
-        if (sodVar.containsKey("common")) {
-            wv3.d(context, (String) sodVar.get("common"), false);
-        }
+        return (byte) 1;
     }
 }

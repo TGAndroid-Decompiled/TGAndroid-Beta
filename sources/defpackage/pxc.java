@@ -1,35 +1,25 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class pxc implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.messenger.video.VideoAds;
+public final class pxc implements Runnable {
     public final byte a;
-    public final sxc b;
+    public final VideoAds b;
 
-    public pxc(sxc sxcVar, byte b) {
+    public pxc(VideoAds videoAds, byte b) {
         this.a = b;
-        this.b = sxcVar;
+        this.b = videoAds;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        sxc sxcVar = this.b;
+        VideoAds videoAds = this.b;
         switch (b) {
             case 0:
-                sxcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sxcVar.invalidate();
-                return;
-            case 1:
-                sxcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                sxcVar.invalidate();
-                return;
-            case 2:
-                sxcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                sxcVar.invalidate();
+                VideoAds.k(videoAds);
                 return;
             default:
-                sxcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                sxcVar.invalidate();
+                VideoAds.n(videoAds);
                 return;
         }
     }

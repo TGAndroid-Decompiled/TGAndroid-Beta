@@ -1,131 +1,72 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class di8 extends FrameLayout {
-    public final byte a = 1;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.p;
+public final class di8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final p c;
 
-    public di8(fi8 fi8Var, Context context) {
-        super(context);
-        this.f = fi8Var;
-        View mf0Var = new mf0(context);
-        this.b = mf0Var;
-        addView(mf0Var, l3f.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setBackgroundResource(2131230870);
-        addView(linearLayout, l3f.e(-1, 60, 83));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 13.0f);
-        textView.setTextColor(-1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setMaxLines(1);
-        textView.setGravity(80);
-        TextView m = ft8.m(linearLayout, textView, l3f.m(1.0f, 0, -1, 8, 0, 5), context);
-        this.d = m;
-        m.setTextSize(1, 13.0f);
-        m.setTextColor(-1);
-        m.setSingleLine(true);
-        m.setEllipsize(truncateAt);
-        m.setMaxLines(1);
-        m.setGravity(80);
-        linearLayout.addView(m, l3f.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
-        View view = new View(context);
-        this.e = view;
-        view.setBackgroundDrawable(gyb.K0(false));
-        addView(view, l3f.c(-1.0f, -1));
+    public di8(p pVar, boolean z, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                Paint paint = (Paint) this.e;
-                Paint paint2 = (Paint) this.d;
-                RectF rectF = bm.P;
-                rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-                float M = bm.M(8.0f);
-                Paint paint3 = (Paint) this.c;
-                paint3.setColor(0);
-                float O = bm.O(1.0f);
-                float O2 = bm.O(0.33f);
-                a1c a1cVar = (a1c) this.f;
-                paint3.setShadowLayer(O, 0.0f, O2, hp2.o(-16777216, (int) (a1cVar.T1.getAlpha() * 27.0f)));
-                canvas.drawRoundRect(rectF, M, M, paint3);
-                q0c q0cVar = a1cVar.z0;
-                aia aiaVar = (aia) this.b;
-                gyb.G1(this, q0cVar, aiaVar);
-                canvas.drawRoundRect(rectF, M, M, aiaVar.b(a1cVar.T1.getAlpha(), 1));
-                if (a1cVar.O1) {
-                    float f = a1cVar.p1;
-                    if (f > 0.0f) {
-                        paint.setColor(hp2.o(-16777216, (int) (f * 255.0f * a1cVar.q1)));
-                        canvas.drawRoundRect(rectF, M, M, paint);
-                    }
-                }
-                paint2.setColor(520093695);
-                paint2.setAlpha((int) (a1cVar.T1.getAlpha() * 30.0f));
-                canvas.drawRoundRect(rectF, M, M, paint2);
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
             case 0:
-                Paint paint = ((fi8) this.f).e;
-                mf0 mf0Var = (mf0) this.b;
-                if (!mf0Var.getImageReceiver().E() || mf0Var.getImageReceiver().i1 != 1.0f) {
-                    paint.setColor(gyb.v0(null, gyb.R9, false));
-                    canvas.drawRect(0.0f, 0.0f, mf0Var.getMeasuredWidth(), mf0Var.getMeasuredHeight(), paint);
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    pVar.w = null;
                     return;
                 }
                 return;
             default:
-                super.onDraw(canvas);
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    pVar.w = null;
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        p pVar = this.c;
+        switch (b) {
             case 0:
-                ((View) this.e).drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-                return super.onTouchEvent(motionEvent);
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        pVar.r.setVisibility(4);
+                        return;
+                    } else {
+                        pVar.n.getContentView().setVisibility(4);
+                        return;
+                    }
+                }
+                return;
             default:
-                return super.onTouchEvent(motionEvent);
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        pVar.s.setVisibility(4);
+                        return;
+                    } else {
+                        pVar.Y.setVisibility(4);
+                        return;
+                    }
+                }
+                return;
         }
-    }
-
-    public di8(a1c a1cVar, Activity activity) {
-        super(activity);
-        this.f = a1cVar;
-        this.b = new aia(a1cVar.a);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Paint(1);
     }
 }

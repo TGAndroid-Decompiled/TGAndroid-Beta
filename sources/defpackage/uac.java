@@ -1,85 +1,243 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class uac extends FrameLayout {
-    public final mf0 a;
-    public final Paint b;
-    public final RectF c;
-    public final gn d;
-    public tac e;
-    public String f;
-    public qm h;
-    public int n;
-    public boolean r;
-    public final wac s;
+import android.util.Pair;
+public abstract class uac {
+    public static final qac a = new Object();
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    public uac(wac wacVar, Context context) {
-        super(context);
-        this.s = wacVar;
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new gn(this, 0L, 260L, f73.h);
-        setWillNotDraw(false);
-        v9f.a(this);
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        addView(mf0Var, l3f.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+    static {
+        String str = ovc.a;
+        b = "0";
+        c = "1";
+        d = "2";
     }
 
-    public final void a(boolean r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uac.a(boolean):void");
+    public int a(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        return 0;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        wac wacVar = this.s;
-        TextPaint textPaint = wacVar.l0;
-        cyb cybVar = wacVar.e;
-        if (this.r) {
-            f = 1.0f;
+    public int b(Object obj) {
+        if (obj == zx6.h) {
+            return 0;
+        }
+        return -1;
+    }
+
+    public int c(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        return o() - 1;
+    }
+
+    public final int d(int i, rac racVar, tac tacVar, int i2, boolean z) {
+        int i3 = f(i, racVar, false).c;
+        if (m(i3, tacVar, 0L).n == i) {
+            int e = e(i3, i2, z);
+            if (e == -1) {
+                return -1;
+            }
+            return m(e, tacVar, 0L).m;
+        }
+        return i + 1;
+    }
+
+    public int e(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    if (i == c(z)) {
+                        return a(z);
+                    }
+                } else {
+                    wzb.a();
+                    return 0;
+                }
+            } else {
+                return i;
+            }
+        } else if (i == c(z)) {
+            return -1;
+        }
+        return i + 1;
+    }
+
+    public final boolean equals(Object obj) {
+        int c2;
+        if (this != obj) {
+            if (obj instanceof uac) {
+                uac uacVar = (uac) obj;
+                if (uacVar.o() == o() && uacVar.h() == h()) {
+                    tac tacVar = new tac();
+                    rac racVar = new rac();
+                    tac tacVar2 = new tac();
+                    rac racVar2 = new rac();
+                    int i = 0;
+                    while (true) {
+                        if (i < o()) {
+                            if (!m(i, tacVar, 0L).equals(uacVar.m(i, tacVar2, 0L))) {
+                                break;
+                            }
+                            i++;
+                        } else {
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 < h()) {
+                                    if (!f(i2, racVar, true).equals(uacVar.f(i2, racVar2, true))) {
+                                        break;
+                                    }
+                                    i2++;
+                                } else {
+                                    int a2 = a(true);
+                                    if (a2 == uacVar.a(true) && (c2 = c(true)) == uacVar.c(true)) {
+                                        while (a2 != c2) {
+                                            int e = e(a2, 0, true);
+                                            if (e == uacVar.e(a2, 0, true)) {
+                                                a2 = e;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public rac f(int i, rac racVar, boolean z) {
+        Integer num;
+        Object obj;
+        if (z) {
+            num = 0;
+            obj = zx6.h;
         } else {
-            f = 0.0f;
+            num = null;
+            obj = null;
         }
-        float e = this.d.e(false, f);
-        int u0 = gyb.u0(gyb.lk, cybVar);
-        float width = getWidth() - bm.M(3.0f);
-        int height = getHeight();
-        RectF rectF = this.c;
-        rectF.set(bm.M(3.0f), (getHeight() - bm.M(28.0f)) / 2.0f, width, (bm.M(28.0f) + height) / 2.0f);
-        int f2 = hp2.f(e, gyb.u0(gyb.I5, cybVar), u0);
-        Paint paint = this.b;
-        paint.setColor(f2);
-        canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), paint);
-        int f3 = hp2.f(e, gyb.u0(gyb.A6, cybVar), gyb.u0(gyb.ok, cybVar));
-        qm qmVar = this.h;
-        if (qmVar != null && this.n != f3) {
-            this.n = f3;
-            qmVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
-        }
-        if (this.f != null) {
-            textPaint.setColor(f3);
-            canvas.drawText(this.f, bm.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
-        }
+        ha haVar = ha.c;
+        racVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
+        return racVar;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        if (this.f == null) {
-            M = bm.M(44.0f);
-        } else {
-            M = bm.M(15.0f) + bm.M(15.0f) + ((int) Math.ceil(this.s.l0.measureText(this.f)));
+    public rac g(Object obj, rac racVar) {
+        return f(b(obj), racVar, true);
+    }
+
+    public int h() {
+        return 1;
+    }
+
+    public final int hashCode() {
+        int i;
+        tac tacVar = new tac();
+        rac racVar = new rac();
+        int o = o() + 217;
+        int i2 = 0;
+        while (true) {
+            i = o * 31;
+            if (i2 >= o()) {
+                break;
+            }
+            o = i + m(i2, tacVar, 0L).hashCode();
+            i2++;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), i2);
+        int h = h() + i;
+        for (int i3 = 0; i3 < h(); i3++) {
+            h = (h * 31) + f(i3, racVar, true).hashCode();
+        }
+        int a2 = a(true);
+        while (a2 != -1) {
+            h = (h * 31) + a2;
+            a2 = e(a2, 0, true);
+        }
+        return h;
+    }
+
+    public final Pair i(tac tacVar, rac racVar, int i, long j) {
+        Pair j2 = j(tacVar, racVar, i, j, 0L);
+        j2.getClass();
+        return j2;
+    }
+
+    public final Pair j(tac tacVar, rac racVar, int i, long j, long j2) {
+        nif.j(i, o());
+        m(i, tacVar, j2);
+        if (j == -9223372036854775807L) {
+            j = tacVar.k;
+            if (j == -9223372036854775807L) {
+                return null;
+            }
+        }
+        int i2 = tacVar.m;
+        f(i2, racVar, false);
+        while (i2 < tacVar.n && racVar.e != j) {
+            int i3 = i2 + 1;
+            if (f(i3, racVar, false).e > j) {
+                break;
+            }
+            i2 = i3;
+        }
+        f(i2, racVar, true);
+        long j3 = j - racVar.e;
+        long j4 = racVar.d;
+        if (j4 != -9223372036854775807L) {
+            j3 = Math.min(j3, j4 - 1);
+        }
+        long max = Math.max(0L, j3);
+        Object obj = racVar.b;
+        obj.getClass();
+        return Pair.create(obj, Long.valueOf(max));
+    }
+
+    public int k(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    if (i == a(z)) {
+                        return c(z);
+                    }
+                } else {
+                    wzb.a();
+                    return 0;
+                }
+            } else {
+                return i;
+            }
+        } else if (i == a(z)) {
+            return -1;
+        }
+        return i - 1;
+    }
+
+    public Object l(int i) {
+        return zx6.h;
+    }
+
+    public tac m(int i, tac tacVar, long j) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final void n(int i, tac tacVar) {
+        m(i, tacVar, 0L);
+    }
+
+    public int o() {
+        return 1;
+    }
+
+    public final boolean p() {
+        if (o() == 0) {
+            return true;
+        }
+        return false;
     }
 }

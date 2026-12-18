@@ -1,3 +1,3 @@
 package defpackage;
-public final class yqe extends pyd {
+public final class yqe extends kdf {
 }

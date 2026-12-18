@@ -60,7 +60,7 @@ public class DefaultTeXFont implements TeXFont {
                 return;
             }
         }
-        yc3.b("DefaultTeXFont.xml", "GeneralSettings", "mufontid", "contains an unknown font id!");
+        ie3.b("DefaultTeXFont.xml", "GeneralSettings", "mufontid", "contains an unknown font id!");
     }
 
     public DefaultTeXFont(float f) {
@@ -513,11 +513,11 @@ public class DefaultTeXFont implements TeXFont {
     }
 
     public static void addAlphabet(Character.UnicodeBlock unicodeBlock, String str) {
-        String k = o40.k("fonts/", str, "/language_", str, ".xml");
-        String k2 = o40.k("fonts/", str, "/symbols_", str, ".xml");
-        String k3 = o40.k("fonts/", str, "/mappings_", str, ".xml");
+        String j = y40.j("fonts/", str, "/language_", str, ".xml");
+        String j2 = y40.j("fonts/", str, "/symbols_", str, ".xml");
+        String j3 = y40.j("fonts/", str, "/mappings_", str, ".xml");
         try {
-            addAlphabet(unicodeBlock, JLatexMathAndroid.getResourceAsStream(k), k, JLatexMathAndroid.getResourceAsStream(k2), k2, JLatexMathAndroid.getResourceAsStream(k3), k3);
+            addAlphabet(unicodeBlock, JLatexMathAndroid.getResourceAsStream(j), j, JLatexMathAndroid.getResourceAsStream(j2), j2, JLatexMathAndroid.getResourceAsStream(j3), j3);
         } catch (FontAlreadyLoadedException unused) {
         }
     }

@@ -1,32 +1,33 @@
 package defpackage;
+public final class bra extends gyb implements l05 {
+    public w16 a;
+    public dra b;
+    public ara c;
+    public aq4 d;
+    public xqa e;
+    public gsa f;
+    public byte h;
+    public final dra n;
+    public final xqa r;
 
-import android.content.Context;
-public final class bra extends qsa {
-    public final tsa H;
-
-    public bra(tsa tsaVar, Context context) {
-        super(tsaVar, context, 0, false);
-        this.H = tsaVar;
+    public bra(dra draVar, xqa xqaVar, v03 v03Var) {
+        super(2, v03Var);
+        this.n = draVar;
+        this.r = xqaVar;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        tsa tsaVar = this.H;
-        nra R = tsaVar.R(8);
-        if (R != null && R.n.getVisibility() == 0) {
-            tsaVar.g0.f();
-        }
-        if (R != null) {
-            iqa iqaVar = R.w;
-            xfb xfbVar = this.s;
-            if (xfbVar != null && (xfbVar.k() || (tsaVar.f0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            iqaVar.e(z, true);
-        }
+    public final v03 create(Object obj, v03 v03Var) {
+        return new bra(this.n, this.r, v03Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((bra) create((q13) obj, (v03) obj2)).invokeSuspend(fsc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bra.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

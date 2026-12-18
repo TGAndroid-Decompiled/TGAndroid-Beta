@@ -1,112 +1,67 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.ArrayList;
-public final class at5 extends ir {
-    public final byte e;
-    public final ut5 f;
+import android.text.TextUtils;
+public final class at5 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public at5(ut5 ut5Var) {
-        super(10485760);
-        this.e = (byte) 2;
-        this.f = ut5Var;
+    public at5(int i, String str, int i2, String str2, String str3, String str4) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
     }
 
-    @Override
-    public final void h(Object obj, Object obj2, String str) {
-        byte b = this.e;
-        ut5 ut5Var = this.f;
-        switch (b) {
-            case 0:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj2;
-                String str2 = ut5Var.F;
-                if (str2 == null || !str2.equals(str)) {
-                    Integer num = (Integer) ut5Var.a.get(str);
-                    if (num == null || num.intValue() == 0) {
-                        Bitmap bitmap = bitmapDrawable.getBitmap();
-                        if (!bitmap.isRecycled()) {
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(bitmap);
-                            bm.A2(arrayList);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
-                BitmapDrawable bitmapDrawable4 = (BitmapDrawable) obj2;
-                String str3 = ut5Var.F;
-                if (str3 == null || !str3.equals(str)) {
-                    Integer num2 = (Integer) ut5Var.a.get(str);
-                    if (num2 == null || num2.intValue() == 0) {
-                        Bitmap bitmap2 = bitmapDrawable3.getBitmap();
-                        if (!bitmap2.isRecycled()) {
-                            ArrayList arrayList2 = new ArrayList();
-                            arrayList2.add(bitmap2);
-                            bm.A2(arrayList2);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                BitmapDrawable bitmapDrawable5 = (BitmapDrawable) obj;
-                BitmapDrawable bitmapDrawable6 = (BitmapDrawable) obj2;
-                Integer num3 = (Integer) ut5Var.a.get(str);
-                boolean z = bitmapDrawable5 instanceof fn;
-                if (z) {
-                    ut5Var.f.remove((fn) bitmapDrawable5);
-                }
-                if (num3 == null || num3.intValue() == 0) {
-                    if (z) {
-                        ((fn) bitmapDrawable5).u();
-                    }
-                    if (bitmapDrawable5 instanceof gb9) {
-                        ((gb9) bitmapDrawable5).y(false);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final Object o(String str, Object obj) {
-        switch (this.e) {
-            case 2:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                if (bitmapDrawable instanceof fn) {
-                    this.f.f.add((fn) bitmapDrawable);
-                }
-                return (BitmapDrawable) super.o(str, bitmapDrawable);
-            default:
-                return super.o(str, obj);
+        if (obj != null && at5.class == obj.getClass()) {
+            at5 at5Var = (at5) obj;
+            if (this.a == at5Var.a && this.b == at5Var.b && TextUtils.equals(this.c, at5Var.c) && TextUtils.equals(this.d, at5Var.d) && TextUtils.equals(this.e, at5Var.e) && TextUtils.equals(this.f, at5Var.f)) {
+                return true;
+            }
         }
+        return false;
     }
 
-    @Override
-    public final int t(Object obj) {
-        switch (this.e) {
-            case 0:
-                return ut5.a0((BitmapDrawable) obj);
-            case 1:
-                return ut5.a0((BitmapDrawable) obj);
-            default:
-                return ut5.a0((BitmapDrawable) obj);
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4 = ((this.a * 31) + this.b) * 31;
+        int i5 = 0;
+        String str = this.c;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
         }
-    }
-
-    public at5(ut5 ut5Var, int i, byte b) {
-        super(i);
-        this.e = b;
-        this.f = ut5Var;
+        int i6 = (i4 + i) * 31;
+        String str2 = this.d;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        String str3 = this.e;
+        if (str3 != null) {
+            i3 = str3.hashCode();
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        String str4 = this.f;
+        if (str4 != null) {
+            i5 = str4.hashCode();
+        }
+        return i8 + i5;
     }
 }

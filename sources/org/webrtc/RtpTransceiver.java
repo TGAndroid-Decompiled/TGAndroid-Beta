@@ -55,7 +55,7 @@ public class RtpTransceiver {
                     return rtpTransceiverDirection;
                 }
             }
-            ji6.j(ss9.j(i, "Uknown native RtpTransceiverDirection type"));
+            nn6.k(le9.l(i, "Uknown native RtpTransceiverDirection type"));
             return null;
         }
 
@@ -117,23 +117,23 @@ public class RtpTransceiver {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new wn9(this, (byte) 20));
+        this.lifecycleLock.dispose(new dp9(this, (byte) 22));
     }
 
     public RtpTransceiverDirection getCurrentDirection() {
-        return (RtpTransceiverDirection) this.lifecycleLock.call(new jy9((byte) 10));
+        return (RtpTransceiverDirection) this.lifecycleLock.call(new xt9((byte) 15));
     }
 
     public RtpTransceiverDirection getDirection() {
-        return (RtpTransceiverDirection) this.lifecycleLock.call(new jy9((byte) 15));
+        return (RtpTransceiverDirection) this.lifecycleLock.call(new xt9((byte) 20));
     }
 
     public MediaStreamTrack.MediaType getMediaType() {
-        return (MediaStreamTrack.MediaType) this.lifecycleLock.call(new jy9((byte) 17));
+        return (MediaStreamTrack.MediaType) this.lifecycleLock.call(new xt9((byte) 22));
     }
 
     public String getMid() {
-        return (String) this.lifecycleLock.call(new jy9((byte) 12));
+        return (String) this.lifecycleLock.call(new xt9((byte) 17));
     }
 
     public RtpReceiver getReceiver() {
@@ -145,27 +145,27 @@ public class RtpTransceiver {
     }
 
     public boolean isStopped() {
-        return ((Boolean) this.lifecycleLock.call(new jy9((byte) 13))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new xt9((byte) 18))).booleanValue();
     }
 
     public RtcError setCodecPreferences(List<RtpCapabilities.CodecCapability> list) {
-        return (RtcError) this.lifecycleLock.call(new u0a(list));
+        return (RtcError) this.lifecycleLock.call(new h8a(list));
     }
 
     public boolean setDirection(RtpTransceiverDirection rtpTransceiverDirection) {
-        return ((Boolean) this.lifecycleLock.call(new wn9(rtpTransceiverDirection, (byte) 19))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new dp9(rtpTransceiverDirection, (byte) 21))).booleanValue();
     }
 
     public void stop() {
-        this.lifecycleLock.run(new jy9((byte) 11));
+        this.lifecycleLock.run(new xt9((byte) 16));
     }
 
     public void stopInternal() {
-        this.lifecycleLock.run(new jy9((byte) 14));
+        this.lifecycleLock.run(new xt9((byte) 19));
     }
 
     public void stopStandard() {
-        this.lifecycleLock.run(new jy9((byte) 16));
+        this.lifecycleLock.run(new xt9((byte) 21));
     }
 
     public static final class RtpTransceiverInit {

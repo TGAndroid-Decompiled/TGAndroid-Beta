@@ -1,36 +1,22 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class mdc extends gg9 {
-    public final bec g3;
-
-    public mdc(bec becVar, Context context) {
-        super(context, null);
-        this.g3 = becVar;
+public enum mdc extends lfc {
+    public mdc() {
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            bec becVar = this.g3;
-            if (y < becVar.B0(true) - getTop()) {
-                becVar.dismiss();
-                return true;
-            }
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        if (qm1Var.o()) {
+            vccVar.e();
+            vccVar.h.append(qm1Var.i());
+            vccVar.h("<" + qm1Var.i());
+            vccVar.a(lfc.U);
+        } else if (qm1Var.m('/')) {
+            vccVar.e();
+            vccVar.a(lfc.S);
+        } else {
+            vccVar.f('<');
+            vccVar.c = lfc.O;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        return true;
-    }
-
-    @Override
-    public final void requestChildFocus(View view, View view2) {
     }
 }

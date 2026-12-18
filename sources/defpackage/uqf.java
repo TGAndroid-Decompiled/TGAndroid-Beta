@@ -1,5 +1,12 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public final class uqf extends m3 implements RandomAccess {
+public abstract class uqf {
+    public static int a(Object obj) {
+        int hashCode;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+    }
 }

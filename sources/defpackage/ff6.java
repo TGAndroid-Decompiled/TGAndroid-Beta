@@ -1,163 +1,17 @@
 package defpackage;
+public final class ff6 {
+    public ve6 a;
+    public bf6 b;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class ff6 extends t7a {
-    public final byte d;
-    public final View e;
-
-    public ff6(View view, byte b) {
-        this.d = b;
-        this.e = view;
-    }
-
-    @Override
-    public final boolean a() {
-        if (i() > 0) {
-            return true;
+    public final void a(ef6 ef6Var, ue6 ue6Var) {
+        ve6 a = ue6Var.a();
+        ve6 ve6Var = this.a;
+        ve6Var.getClass();
+        if (a.compareTo(ve6Var) < 0) {
+            ve6Var = a;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean b() {
-        if (i() < h()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void c(boolean z) {
-        int i;
-        int max;
-        switch (this.d) {
-            case 0:
-                i = 5;
-                break;
-            default:
-                i = 1;
-                break;
-        }
-        if (z) {
-            i *= -1;
-        }
-        int min = Math.min(h(), Math.max(0, i() + i));
-        switch (this.d) {
-            case 0:
-                v7a v7aVar = ((hf6) this.e).h;
-                float f = min / 100.0f;
-                v7aVar.y.k(true, f);
-                v7aVar.setProgress(f);
-                return;
-            case 1:
-                if (((cm8) this.e).s.g8 > 0 && (max = Math.max(0, Math.min(((cm8) this.e).s.g8 - 1, min))) != ((cm8) this.e).s.f8) {
-                    cm8 cm8Var = (cm8) this.e;
-                    cm8Var.r = cm8Var.s.f8;
-                    ((cm8) this.e).s.f8 = max;
-                    ((cm8) this.e).s.O();
-                    ((cm8) this.e).invalidate();
-                    int i2 = ((cm8) this.e).s.f8;
-                    cm8 cm8Var2 = (cm8) this.e;
-                    if (i2 != cm8Var2.r) {
-                        cm8Var2.s.x1(1);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ((swa) this.e).setOption(min);
-                return;
-        }
-    }
-
-    @Override
-    public final CharSequence d() {
-        switch (this.d) {
-            case 1:
-                StringBuilder sb = new StringBuilder(ki6.M0(2131754730, "AccDescrVideoQuality"));
-                if (((cm8) this.e).s.g8 > 0) {
-                    sb.append(", ");
-                    sb.append(((cm8) this.e).s.f8 + 1);
-                    sb.append(" / ");
-                    sb.append(((cm8) this.e).s.g8);
-                }
-                sb.append(", ");
-                sb.append(((cm8) this.e).h);
-                sb.append(" – ");
-                sb.append(((cm8) this.e).n);
-                return sb.toString();
-            case 2:
-                swa swaVar = (swa) this.e;
-                int i = swaVar.J;
-                String[] strArr = swaVar.G;
-                if (i < strArr.length) {
-                    return strArr[i];
-                }
-                return null;
-            default:
-                return super.d();
-        }
-    }
-
-    @Override
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.d) {
-            case 0:
-                super.e(view, accessibilityNodeInfo);
-                accessibilityNodeInfo.setEnabled(true);
-                return;
-            default:
-                super.e(view, accessibilityNodeInfo);
-                return;
-        }
-    }
-
-    public final int h() {
-        switch (this.d) {
-            case 0:
-                return 100;
-            case 1:
-                return Math.max(0, ((cm8) this.e).s.g8 - 1);
-            default:
-                return ((swa) this.e).G.length - 1;
-        }
-    }
-
-    public final int i() {
-        switch (this.d) {
-            case 0:
-                return bf6.c();
-            case 1:
-                return ((cm8) this.e).s.f8;
-            default:
-                return ((swa) this.e).J;
-        }
-    }
-
-    @Override
-    public final void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
-        switch (this.d) {
-            case 0:
-                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
-                StringBuilder sb = new StringBuilder(ki6.M0(2131748586, null));
-                sb.append(", ");
-                int c = bf6.c();
-                if (c <= 0) {
-                    sb.append(ki6.M0(2131748594, null));
-                } else if (c >= 100) {
-                    sb.append(ki6.M0(2131748593, null));
-                } else {
-                    sb.append(ki6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
-                }
-                accessibilityEvent.setContentDescription(sb);
-                ((hf6) this.e).setContentDescription(sb);
-                return;
-            default:
-                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
-                return;
-        }
+        this.a = ve6Var;
+        this.b.b(ef6Var, ue6Var);
+        this.a = a;
     }
 }

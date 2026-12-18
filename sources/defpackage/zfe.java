@@ -1,53 +1,17 @@
 package defpackage;
-public abstract class zfe implements Cloneable {
-    public final xhe a;
-    public xhe b;
+public final class zfe implements j58 {
+    public static final zfe a = new Object();
 
-    public zfe(xhe xheVar) {
-        this.a = xheVar;
-        if (!xheVar.m()) {
-            this.b = (xhe) xheVar.d(4);
-        } else {
-            ji6.j("Default instance must be immutable.");
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
             throw null;
         }
-    }
-
-    public final xhe a() {
-        boolean m = this.b.m();
-        xhe xheVar = this.b;
-        if (m) {
-            xheVar.getClass();
-            dqe.c.a(xheVar.getClass()).zzf(xheVar);
-            xheVar.j();
-            xheVar = this.b;
-        }
-        xheVar.getClass();
-        if (xhe.c(xheVar, true)) {
-            return xheVar;
-        }
-        throw new pte();
-    }
-
-    public final void b() {
-        if (!this.b.m()) {
-            xhe xheVar = (xhe) this.a.d(4);
-            dqe.c.a(xheVar.getClass()).zzg(xheVar, this.b);
-            this.b = xheVar;
-        }
-    }
-
-    public final Object clone() {
-        zfe zfeVar = (zfe) this.a.d(5);
-        boolean m = this.b.m();
-        xhe xheVar = this.b;
-        if (m) {
-            xheVar.getClass();
-            dqe.c.a(xheVar.getClass()).zzf(xheVar);
-            xheVar.j();
-            xheVar = this.b;
-        }
-        zfeVar.b = xheVar;
-        return zfeVar;
+        throw new ClassCastException();
     }
 }

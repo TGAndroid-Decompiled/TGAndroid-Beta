@@ -1,83 +1,62 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.View;
-public final class uf5 extends Drawable {
-    public long b;
-    public boolean d;
-    public final View e;
-    public final Paint a = new Paint(1);
-    public float c = 1.0f;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class uf5 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final long e;
+    public final boolean f;
 
-    public uf5(View view) {
-        this.e = view;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int M;
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        View view = this.e;
-        if (view instanceof yva) {
-            M = bm.M(1.0f) + centerY;
-            centerX -= bm.M(3.0f);
-        } else {
-            M = bm.M(2.0f) + centerY;
-        }
-        Paint paint = this.a;
-        paint.setColor(-1147527);
-        paint.setAlpha((int) (this.c * 255.0f));
-        canvas.drawCircle(centerX, M, bm.M(4.0f), paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.b;
-        if (j > 17) {
-            j = 17;
-        }
-        this.b = elapsedRealtime;
-        boolean z = this.d;
-        if (!z) {
-            float f = (((float) j) / 2000.0f) + this.c;
-            this.c = f;
-            if (f >= 1.0f) {
-                this.c = 1.0f;
-                this.d = true;
+    public uf5(JSONObject jSONObject) {
+        String str;
+        String str2;
+        String string = jSONObject.getString("address");
+        this.a = string;
+        if (!string.contains(":") && WalletEngine2.isValidAddress(string)) {
+            this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
+            Object obj = jSONObject.get("amount");
+            if (obj instanceof String) {
+                String str3 = (String) obj;
+                if (str3.matches("[0-9]+")) {
+                    long parseLong = Long.parseLong(str3);
+                    this.e = parseLong;
+                    if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
+                        nn6.k("Extra currencies are not supported");
+                        throw null;
+                    } else if (parseLong >= 0) {
+                        if (jSONObject.has("payload")) {
+                            str = jSONObject.getString("payload");
+                        } else {
+                            str = null;
+                        }
+                        this.b = str;
+                        if (jSONObject.has("stateInit")) {
+                            str2 = jSONObject.getString("stateInit");
+                        } else {
+                            str2 = null;
+                        }
+                        this.c = str2;
+                        if ((str != null && !WalletEngine2.isValidCellBoc(str)) || (str2 != null && !WalletEngine2.isValidCellBoc(str2))) {
+                            nn6.k("Invalid transaction cell");
+                            throw null;
+                        } else {
+                            this.d = WalletEngine2.textCommentFromBody(str);
+                            return;
+                        }
+                    } else {
+                        nn6.k("Transfer amount must not be negative");
+                        throw null;
+                    }
+                }
             }
-        } else if (z) {
-            float f2 = this.c - (((float) j) / 2000.0f);
-            this.c = f2;
-            if (f2 < 0.5f) {
-                this.c = 0.5f;
-                this.d = false;
-            }
+            nn6.k("Invalid transfer amount");
+            throw null;
         }
-        view.invalidate();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        nn6.k("Expected a friendly destination address");
+        throw null;
     }
 }

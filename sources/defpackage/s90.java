@@ -1,41 +1,28 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class s90 extends u13 {
-    public final String a;
-    public final byte[] b;
+import java.util.ArrayList;
+public final class s90 extends wi0 {
+    public final ArrayList a;
 
-    public s90(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
+    public s90(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof u13) {
-                u13 u13Var = (u13) obj;
-                s90 s90Var = (s90) u13Var;
-                if (this.a.equals(s90Var.a)) {
-                    if (u13Var instanceof s90) {
-                        s90Var = (s90) u13Var;
-                    }
-                    if (Arrays.equals(this.b, s90Var.b)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof wi0) {
+            return this.a.equals(((s90) ((wi0) obj)).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
+        return "BatchedLogRequest{logRequests=" + this.a + "}";
     }
 }

@@ -1,20 +1,33 @@
 package defpackage;
+public final class zqa {
+    public final fra a;
+    public final ss b;
 
-import android.content.Context;
-import android.os.Bundle;
-public final class zqa extends pw1 {
-    public final tsa f;
-
-    public zqa(tsa tsaVar, Context context, ir5 ir5Var, Bundle bundle) {
-        super(context, ir5Var, bundle);
-        this.f = tsaVar;
+    public zqa(fra fraVar, ss ssVar) {
+        this.a = fraVar;
+        this.b = ssVar;
     }
 
-    @Override
-    public final void b(boolean z) {
-        t7 t7Var = this.f.q0;
-        if (t7Var != null) {
-            t7Var.setShowSearchProgress(z);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof zqa) {
+                zqa zqaVar = (zqa) obj;
+                if (!this.a.equals(zqaVar.a) || !this.b.equals(zqaVar.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode();
+        return this.b.hashCode() + ((hashCode + (fb4.SESSION_START.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + fb4.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

@@ -1,54 +1,59 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class iy0 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class iy0 extends AnimatorListenerAdapter {
     public final byte a;
-    public final vy0 b;
+    public final int b;
+    public final int c;
+    public final Object d;
 
-    public iy0(vy0 vy0Var, byte b) {
+    public iy0(Object obj, int i, int i2, byte b) {
         this.a = b;
-        this.b = vy0Var;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        vy0 vy0Var = this.b;
+        Object obj = this.d;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                my0 my0Var = vy0Var.c;
-                bm.E2(my0Var);
-                vy0Var.f1.getLayoutContainer().addView(my0Var);
+                ty0 ty0Var = (ty0) obj;
+                ty0Var.W = lq2.f(1.0f, i2, i);
+                ty0Var.h();
                 return;
             case 1:
-                vy0Var.dismiss();
+                wk5 wk5Var = (wk5) obj;
+                wk5Var.P = i2;
+                wk5Var.Q = i;
+                wk5Var.J.setColorFilter(new PorterDuffColorFilter(wk5Var.P, PorterDuff.Mode.MULTIPLY));
+                wk5Var.I.setColor(wk5Var.P);
+                wk5Var.r.setColor(wk5Var.Q);
+                wk5Var.N.d(lq2.o(wk5Var.Q, 38));
                 return;
             case 2:
-                try {
-                    vy0Var.F();
-                    return;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            case 3:
-                vy0Var.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
+                rl5 rl5Var = (rl5) obj;
+                rl5Var.E0 = i2;
+                rl5Var.F0 = i2;
+                rl5Var.G0 = i;
+                rl5Var.W.setColor(i);
+                if (rl5Var.V > 0.0f) {
+                    rl5Var.invalidate();
                     return;
                 }
-                return;
-            case 4:
-                vy0Var.dismiss();
-                uv7.f(ilc.t0).k(193, new Object[0]);
-                bm.g3(new nn6((byte) 18), 220L);
                 return;
             default:
-                vy0Var.b0 = true;
-                vy0Var.c0 = true;
+                if (i2 != i) {
+                    ((qtb) obj).Q(i2, i);
+                    return;
+                }
                 return;
         }
     }

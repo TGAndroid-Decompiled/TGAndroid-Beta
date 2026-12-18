@@ -1,46 +1,91 @@
 package defpackage;
 
-import j$.util.function.Predicate$CC;
-import java.util.HashSet;
-import java.util.function.Predicate;
-public final class uu0 implements Predicate {
-    public final byte a;
-    public final HashSet b;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class uu0 extends EditTextBoldCursor {
+    public final byte Q1;
 
-    public uu0(HashSet hashSet, byte b) {
-        this.a = b;
-        this.b = hashSet;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+    public uu0(tca tcaVar, Context context) {
+        super(context);
+        this.Q1 = (byte) 5;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        boolean contains;
-        byte b = this.a;
-        HashSet hashSet = this.b;
-        wu0 wu0Var = (wu0) obj;
-        switch (b) {
-            case 0:
-                contains = hashSet.contains(Long.valueOf(wu0Var.b));
-                break;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.Q1) {
+            case 4:
+                return false;
             default:
-                contains = hashSet.contains(Long.valueOf(wu0Var.b));
-                break;
+                return super.dispatchTouchEvent(motionEvent);
         }
-        return !contains;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.Q1) {
+            case 0:
+                super.onDetachedFromWindow();
+                cm.w1(this);
+                return;
+            case 1:
+                super.onDetachedFromWindow();
+                cm.w1(this);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.Q1) {
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(64.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.Q1) {
+            case 2:
+                if (!isEnabled()) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            case 3:
+            case 4:
+            default:
+                return super.onTouchEvent(motionEvent);
+            case 5:
+                if (!isEnabled()) {
+                    return false;
+                }
+                motionEvent.getAction();
+                return super.onTouchEvent(motionEvent);
+            case 6:
+                if (motionEvent.getAction() == 0 && !cm.H3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                return super.onTouchEvent(motionEvent);
+            case 7:
+                if (motionEvent.getAction() == 0 && !cm.H3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    public uu0(Context context, byte b) {
+        super(context);
+        this.Q1 = b;
     }
 }

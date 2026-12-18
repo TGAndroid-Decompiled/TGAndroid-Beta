@@ -1,36 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.widget.TextView;
-public final class na1 extends TextView {
-    public final Paint a;
-    public final cyb b;
-
-    public na1(Context context, cyb cybVar) {
-        super(context);
-        this.b = cybVar;
-        this.a = new Paint(1);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = gyb.p1(0.8f, gyb.u0(gyb.t6, this.b));
-        Paint paint = this.a;
-        paint.setColor(p1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        Layout layout = getLayout();
-        int i = 0;
-        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
-            i = Math.max(i, (int) layout.getLineWidth(i2));
-        }
-        float f = i / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - bm.M(8.0f), height, paint);
-        canvas.drawLine((getWidth() / 2.0f) + f + bm.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
-    }
+import java.util.ArrayList;
+public final class na1 {
+    public ug7 a;
+    public ArrayList b;
+    public int c;
+    public boolean f;
+    public int h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float d = 1.0f;
+    public float e = 1.0f;
+    public boolean g = true;
 }

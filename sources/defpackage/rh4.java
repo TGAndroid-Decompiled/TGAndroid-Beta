@@ -1,65 +1,45 @@
 package defpackage;
+public final class rh4 {
+    public final Long a;
+    public final int b;
+    public final String c;
 
-import android.os.Environment;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.FilesMigrationService;
-import org.telegram.messenger.a;
-public final class rh4 extends Thread {
-    public final byte a = 0;
-    public final Object b;
-
-    public rh4(sva svaVar) {
-        super("ExoPlayer:SimpleDecoder");
-        this.b = svaVar;
+    public rh4(Long l, int i, String str) {
+        this.a = l;
+        this.b = i;
+        this.c = str;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
-                File externalStorageDirectory = Environment.getExternalStorageDirectory();
-                if (!TextUtils.isEmpty(joa.d0)) {
-                    ArrayList f1 = bm.f1();
-                    int size = f1.size();
-                    int i = 0;
-                    while (true) {
-                        if (i < size) {
-                            File file = (File) f1.get(i);
-                            if (file.getAbsolutePath().startsWith(joa.d0)) {
-                                externalStorageDirectory = file;
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
-                File file3 = new File(externalStorageDirectory, "Telegram");
-                filesMigrationService.a = FilesMigrationService.b(file3);
-                long currentTimeMillis = System.currentTimeMillis();
-                if (file3.canRead() && file3.canWrite()) {
-                    filesMigrationService.c(file3, file2);
-                }
-                cg4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
-                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
-                bm.f3(new wy3(this, (byte) 22));
-                return;
-            default:
-                do {
-                    try {
-                    } catch (InterruptedException e) {
-                        mja.l(e);
-                        return;
-                    }
-                } while (((sva) this.b).j());
-                return;
+    public final boolean equals(Object obj) {
+        if ((obj instanceof rh4) && obj.toString().equals(toString())) {
+            return true;
         }
+        return false;
     }
 
-    public rh4(FilesMigrationService filesMigrationService) {
-        this.b = filesMigrationService;
+    public final int hashCode() {
+        return toString().hashCode();
+    }
+
+    public final String toString() {
+        String l;
+        StringBuilder sb = new StringBuilder();
+        String str = "-";
+        Long l2 = this.a;
+        if (l2 == null) {
+            l = "-";
+        } else {
+            l = l2.toString();
+        }
+        sb.append(l);
+        sb.append("#");
+        sb.append(this.b);
+        sb.append(" ");
+        String str2 = this.c;
+        if (str2 != null) {
+            str = str2;
+        }
+        sb.append(str);
+        return sb.toString();
     }
 }

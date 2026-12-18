@@ -1,17 +1,23 @@
 package defpackage;
-public final class zje implements iz7 {
-    public static final zje a = new Object();
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zje extends c4 {
+    public static final Parcelable.Creator<zje> CREATOR = new rfe((byte) 20);
+    public final int a;
+    public final String b;
+
+    public zje(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        hkf.l(parcel, 3, this.b);
+        hkf.s(parcel, r);
     }
 }

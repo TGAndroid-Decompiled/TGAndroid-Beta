@@ -1,111 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.Handler;
-import android.os.HandlerThread;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class j2d {
-    public final Context a;
-    public final Handler b;
-    public final int c;
-    public final byte d;
-    public final ArrayList e = new ArrayList();
-    public volatile l2d[] f = new l2d[0];
-    public final AtomicBoolean g = new AtomicBoolean();
-    public final int[] h = new int[2];
-    public EGLDisplay i = EGL14.EGL_NO_DISPLAY;
-    public EGLContext j = EGL14.EGL_NO_CONTEXT;
-    public EGLSurface k = EGL14.EGL_NO_SURFACE;
-    public EGLConfig l;
-    public mo3 m;
-    public mo3 n;
-    public mo3 o;
-    public long p;
-    public long q;
-    public int r;
+import android.app.Application;
+import java.lang.reflect.InvocationTargetException;
+public final class j2d extends l2d {
+    public static j2d d;
+    public static final c5g e = new c5g((byte) 29);
+    public final Application c;
 
-    public j2d(Context context, int i) {
-        this.a = context;
-        this.d = i;
-        this.c = Math.max(1, Math.min(192, Math.round(context.getResources().getDisplayMetrics().density * 42.0f)));
-        HandlerThread handlerThread = new HandlerThread("WalletDiamondTextures");
-        handlerThread.start();
-        this.b = new Handler(handlerThread.getLooper());
+    public j2d(Application application) {
+        super((byte) 0);
+        this.c = application;
     }
 
-    public final void a() {
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        this.i = eglGetDisplay;
-        int[] iArr = new int[2];
-        if (EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
-            EGLConfig[] eGLConfigArr = new EGLConfig[1];
-            int[] iArr2 = new int[1];
-            if (EGL14.eglChooseConfig(this.i, new int[]{12352, 64, 12339, 5, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
-                EGLConfig eGLConfig = eGLConfigArr[0];
-                this.l = eGLConfig;
-                this.j = EGL14.eglCreateContext(this.i, eGLConfig, EGL14.EGL_NO_CONTEXT, new int[]{12440, 3, 12344}, 0);
-                EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.i, this.l, new int[]{12375, 1, 12374, 1, 12344}, 0);
-                this.k = eglCreatePbufferSurface;
-                if (EGL14.eglMakeCurrent(this.i, eglCreatePbufferSurface, eglCreatePbufferSurface, this.j)) {
-                    Context context = this.a;
-                    mo3 mo3Var = new mo3(context, 2);
-                    byte b = this.d;
-                    mo3Var.C = b;
-                    this.m = mo3Var;
-                    mo3 mo3Var2 = new mo3(context, 2);
-                    mo3Var2.C = b;
-                    this.n = mo3Var2;
-                    this.q = 0L;
-                    this.p = 0L;
-                    this.r = 0;
-                    return;
-                }
-                vrb.b("Wallet EGL context failed");
-                return;
+    @Override
+    public final h2d a(Class cls) {
+        Application application = this.c;
+        if (application != null) {
+            return b(cls, application);
+        }
+        nhc.i("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
+        return null;
+    }
+
+    public final h2d b(Class cls, Application application) {
+        if (dm.class.isAssignableFrom(cls)) {
+            try {
+                h2d h2dVar = (h2d) cls.getConstructor(Application.class).newInstance(application);
+                h2dVar.getClass();
+                return h2dVar;
+            } catch (IllegalAccessException e2) {
+                xt9.c("Cannot create an instance of ", cls, e2);
+                return null;
+            } catch (InstantiationException e3) {
+                xt9.c("Cannot create an instance of ", cls, e3);
+                return null;
+            } catch (NoSuchMethodException e4) {
+                xt9.c("Cannot create an instance of ", cls, e4);
+                return null;
+            } catch (InvocationTargetException e5) {
+                xt9.c("Cannot create an instance of ", cls, e5);
+                return null;
             }
-            vrb.b("Wallet EGL config failed");
-            return;
         }
-        vrb.b("Wallet EGL initialize failed");
+        return mdf.a(cls);
     }
 
-    public final void b() {
-        mo3 mo3Var = this.m;
-        if (mo3Var != null) {
-            mo3Var.b();
+    @Override
+    public final h2d n(Class cls, b63 b63Var) {
+        b63Var.getClass();
+        if (this.c != null) {
+            return a(cls);
         }
-        mo3 mo3Var2 = this.n;
-        if (mo3Var2 != null) {
-            mo3Var2.b();
+        Application application = (Application) b63Var.b(e);
+        if (application != null) {
+            return b(cls, application);
         }
-        mo3 mo3Var3 = this.o;
-        if (mo3Var3 != null) {
-            mo3Var3.b();
+        if (!dm.class.isAssignableFrom(cls)) {
+            return mdf.a(cls);
         }
-        this.o = null;
-        this.n = null;
-        this.m = null;
-        EGLDisplay eGLDisplay = this.i;
-        EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
-        EGL14.eglDestroySurface(this.i, this.k);
-        EGL14.eglDestroyContext(this.i, this.j);
-        EGL14.eglTerminate(this.i);
-        EGL14.eglReleaseThread();
-        this.i = EGL14.EGL_NO_DISPLAY;
-        this.j = EGL14.EGL_NO_CONTEXT;
-        this.k = EGL14.EGL_NO_SURFACE;
-    }
-
-    public final void c() {
-        if (this.g.compareAndSet(false, true)) {
-            this.b.post(new tlc(this, (byte) 29));
-        }
+        nn6.k("CreationExtras must have an application by `APPLICATION_KEY`");
+        return null;
     }
 }

@@ -1,8 +1,17 @@
 package defpackage;
 
-import android.view.View;
-public final class g34 implements View.OnClickListener {
+import android.text.Editable;
+public final class g34 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile g34 b;
+    public static Class c;
+
     @Override
-    public final void onClick(View view) {
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        if (cls != null) {
+            return new y5b(cls, charSequence);
+        }
+        return super.newEditable(charSequence);
     }
 }

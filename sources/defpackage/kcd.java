@@ -1,10 +1,13 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class kcd {
+    public boolean a;
+    public float b;
     public float c;
-    public float a = Float.MAX_VALUE;
-    public float b = -3.4028235E38f;
-    public final StringBuilder d = new StringBuilder();
-    public final ArrayList e = new ArrayList();
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public long h;
+    public long i;
+    public long j;
 }

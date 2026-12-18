@@ -1,49 +1,41 @@
 package defpackage;
+public final class gw0 implements Runnable {
+    public final byte a;
+    public final nx0 b;
+    public final String c;
 
-import android.view.View;
-import android.webkit.WebView;
-public final class gw0 implements View.OnLongClickListener {
-    public final uw0 a;
-
-    public gw0(uw0 uw0Var) {
-        this.a = uw0Var;
+    public gw0(nx0 nx0Var, String str, byte b) {
+        this.a = b;
+        this.b = nx0Var;
+        this.c = str;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
-        WebView.HitTestResult hitTestResult = this.a.getHitTestResult();
-        if (hitTestResult.getType() == 7) {
-            final String extra = hitTestResult.getExtra();
-            bm.f3(new Runnable(this) {
-                public final gw0 b;
-
-                {
-                    this.b = this;
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        nx0 nx0Var = this.b;
+        switch (b) {
+            case 0:
+                ix0 ix0Var = nx0Var.a;
+                if (ix0Var != null) {
+                    ix0Var.c(str);
+                    return;
                 }
-
-                @Override
-                public final void run() {
-                    throw new UnsupportedOperationException("Method not decompiled: defpackage.ew0.run():void");
+                return;
+            default:
+                nx0Var.R = false;
+                nx0Var.T = 0L;
+                nx0Var.a0 = false;
+                nx0Var.b = str;
+                nx0Var.a();
+                ix0 ix0Var2 = nx0Var.a;
+                if (ix0Var2 != null) {
+                    ix0Var2.onResume();
+                    nx0Var.a.loadUrl(str);
+                    return;
                 }
-            });
-            return true;
-        } else if (hitTestResult.getType() != 5) {
-            return false;
-        } else {
-            final String extra2 = hitTestResult.getExtra();
-            bm.f3(new Runnable(this) {
-                public final gw0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    throw new UnsupportedOperationException("Method not decompiled: defpackage.ew0.run():void");
-                }
-            });
-            return true;
+                return;
         }
     }
 }

@@ -1,37 +1,19 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class v54 implements d03, Serializable {
-    public static final v54 a = new Object();
+import android.content.Context;
+public final class v54 extends w74 {
+    public final i84 L;
 
-    @Override
-    public final b03 get(c03 c03Var) {
-        c03Var.getClass();
-        return null;
-    }
-
-    public final int hashCode() {
-        return 0;
+    public v54(i84 i84Var, Context context) {
+        super(i84Var, context, 0);
+        this.L = i84Var;
     }
 
     @Override
-    public final d03 minusKey(c03 c03Var) {
-        c03Var.getClass();
-        return this;
-    }
-
-    @Override
-    public final d03 plus(d03 d03Var) {
-        d03Var.getClass();
-        return d03Var;
-    }
-
-    public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override
-    public final Object fold(Object obj, jw4 jw4Var) {
-        return obj;
+    public final void setTranslationY(float f) {
+        if (f != getTranslationY()) {
+            super.setTranslationY(f);
+            this.L.B0.invalidate();
+        }
     }
 }

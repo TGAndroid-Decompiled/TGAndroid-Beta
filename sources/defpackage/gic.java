@@ -1,64 +1,124 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.style.ReplacementSpan;
-public final class gic extends ReplacementSpan {
-    public final r04 b;
-    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
-    public float c = 1.0f;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class gic extends an9 {
+    public final hic c;
 
-    public gic(r04 r04Var) {
-        b8f.a(r04Var, "metadata cannot be null");
-        this.b = r04Var;
+    public gic(hic hicVar) {
+        this.c = hicVar;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        i04.a().getClass();
-        r04 r04Var = this.b;
-        s9d s9dVar = r04Var.b;
-        Typeface typeface = paint.getTypeface();
-        paint.setTypeface((Typeface) s9dVar.d);
-        int i6 = r04Var.a << 1;
-        canvas.drawText((char[]) s9dVar.b, i6, 2, f, i4, paint);
-        paint.setTypeface(typeface);
+    public final boolean D(co9 co9Var) {
+        int i = co9Var.f;
+        if (i != 3 && i != 2) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        short s;
-        Paint.FontMetricsInt fontMetricsInt2 = this.a;
-        paint.getFontMetricsInt(fontMetricsInt2);
-        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
-        r04 r04Var = this.b;
-        qm7 b = r04Var.b();
-        int a = b.a(14);
-        short s2 = 0;
-        if (a != 0) {
-            s = b.b.getShort(a + b.a);
+    public final int b() {
+        hic hicVar = this.c;
+        if (hicVar.r0) {
+            return 0;
+        }
+        return hicVar.q0;
+    }
+
+    @Override
+    public final int d(int i) {
+        hic hicVar = this.c;
+        if (i != hicVar.n0 && i != hicVar.k0) {
+            if (i >= hicVar.l0 && i < hicVar.m0) {
+                return 2;
+            }
+            if (i >= hicVar.o0 && i < hicVar.p0) {
+                return 3;
+            }
+            return 0;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void t(co9 co9Var, int i) {
+        boolean z;
+        int i2;
+        boolean z2;
+        View view = co9Var.a;
+        hic hicVar = this.c;
+        lic licVar = hicVar.z0;
+        if (d(i) == 1) {
+            og5 og5Var = (og5) view;
+            if (i == hicVar.k0) {
+                og5Var.setText(on6.M0(2131743518, null));
+            }
+            if (i == hicVar.n0) {
+                og5Var.setText(on6.M0(2131745360, null));
+            }
+        }
+        if (d(i) == 2) {
+            tgc tgcVar = (tgc) view;
+            tgcVar.setTopic((TLRPC.TL_forumTopic) hicVar.i0.get(i - hicVar.l0));
+            if (i != hicVar.m0 - 1) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            tgcVar.d = z2;
+        }
+        if (d(i) == 3) {
+            ug7 ug7Var = (ug7) hicVar.j0.get(i - hicVar.o0);
+            iic iicVar = (iic) view;
+            if (i != hicVar.p0 - 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            iicVar.d5 = z;
+            i2 = ((e) licVar).currentAccount;
+            long e2 = ug7.e2(i2, ug7Var.k, true, false);
+            if (e2 == 0) {
+                e2 = 1;
+            }
+            TLRPC.TL_forumTopic f = licVar.s.f(licVar.a, e2);
+            if (f == null) {
+                pj4.b("cant find topic " + e2);
+                return;
+            }
+            iicVar.e0(f, ug7.B0(ug7Var.k), ug7Var, false, false);
+            iicVar.setTopicIcon(f);
+        }
+    }
+
+    @Override
+    public final co9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        boolean z;
+        lic licVar = this.c.z0;
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3) {
+                    ?? iicVar = new iic(licVar, viewGroup.getContext(), true);
+                    z = ((e) licVar).inPreviewMode;
+                    iicVar.n0 = z;
+                    frameLayout = iicVar;
+                } else {
+                    cq4.i("unsupported view type");
+                    return null;
+                }
+            } else {
+                frameLayout = new tgc(viewGroup.getContext());
+            }
         } else {
-            s = 0;
+            frameLayout = new og5(viewGroup.getContext(), null);
         }
-        this.c = abs / s;
-        qm7 b2 = r04Var.b();
-        int a2 = b2.a(14);
-        if (a2 != 0) {
-            b2.b.getShort(a2 + b2.a);
-        }
-        qm7 b3 = r04Var.b();
-        int a3 = b3.a(12);
-        if (a3 != 0) {
-            s2 = b3.b.getShort(a3 + b3.a);
-        }
-        short s3 = (short) (s2 * this.c);
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
-        }
-        return s3;
+        frameLayout.setLayoutParams(new on9(-1, -2));
+        return new co9(frameLayout);
     }
 }

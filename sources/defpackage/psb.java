@@ -1,25 +1,41 @@
 package defpackage;
-public final class psb {
-    public static final psb a;
-    public static final psb b;
-    public static final psb c;
-    public static final psb[] d;
 
-    static {
-        ?? r0 = new Enum("LEFT", 0);
-        a = r0;
-        ?? r1 = new Enum("CENTER", 1);
-        b = r1;
-        ?? r3 = new Enum("RIGHT", 2);
-        c = r3;
-        d = new psb[]{r0, r1, r3};
+import org.telegram.messenger.camera.CameraController;
+public final class psb implements Runnable {
+    public final byte a;
+    public final rsb b;
+
+    public psb(rsb rsbVar, byte b) {
+        this.a = b;
+        this.b = rsbVar;
     }
 
-    public static psb valueOf(String str) {
-        return (psb) Enum.valueOf(psb.class, str);
-    }
-
-    public static psb[] values() {
-        return (psb[]) d.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        rsb rsbVar = this.b;
+        switch (b) {
+            case 0:
+                qtb qtbVar = rsbVar.a;
+                le1 le1Var = qtbVar.G0;
+                if (le1Var != null) {
+                    le1Var.h(false);
+                }
+                if (qtbVar.U1 && qtbVar.V1 && qtbVar.F0 != null) {
+                    qtbVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(qtbVar.F0.getCameraSessionRecording(), false, false);
+                    return;
+                }
+                return;
+            case 1:
+                rsbVar.a.J(1, true);
+                return;
+            case 2:
+                rsbVar.a.J(1, true);
+                return;
+            default:
+                rsbVar.a.J(1, true);
+                return;
+        }
     }
 }

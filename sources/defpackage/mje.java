@@ -1,17 +1,16 @@
 package defpackage;
-public final class mje implements iz7 {
-    public static final mje a = new Object();
+public final class mje extends b63 {
+    public final ts7 b;
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)), 5)));
+    public mje(ts7 ts7Var) {
+        super((byte) 4);
+        this.b = ts7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object a(Object obj) {
+        s4g b = a5g.b();
+        ts7 ts7Var = this.b;
+        return new wcf(ts7Var, (kwb) obj, b, new jzf(ts7Var.b()));
     }
 }

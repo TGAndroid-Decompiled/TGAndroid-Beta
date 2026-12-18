@@ -1,42 +1,76 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class nm9 {
-    private volatile AtomicReferenceArray<Object> array;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class nm9 extends mn9 implements cu5 {
+    public final zvc a;
+    public final bn9 b;
+    public final int c;
+    public final boolean d;
 
-    public nm9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
+    public nm9(bn9 bn9Var, zvc zvcVar, int i, boolean z) {
+        this.b = bn9Var;
+        this.a = zvcVar;
+        this.c = i;
+        this.d = z;
     }
 
-    public final int a() {
-        return this.array.length();
+    @Override
+    public final void a(xwb xwbVar, RectF rectF) {
+        xwbVar.b = true;
     }
 
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
+    @Override
+    public final void d(Rect rect, View view, RecyclerView recyclerView, zn9 zn9Var) {
+        int b;
+        boolean z;
+        int M;
+        if (((Boolean) this.a.a(view)).booleanValue()) {
+            int i = this.c;
+            rect.right = i;
+            rect.left = i;
+            co9 W = recyclerView.W(view);
+            gn9 adapter = recyclerView.getAdapter();
+            if (W != null && adapter != null && (b = W.b()) != -1) {
+                boolean z2 = false;
+                if (b == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (b == adapter.b() - 1) {
+                    z2 = true;
+                }
+                if (z) {
+                    if (this.d) {
+                        M = i;
+                    } else {
+                        M = cm.M(4.0f);
+                    }
+                    rect.top = M;
+                }
+                if (z2) {
+                    rect.bottom = i;
+                }
+            }
         }
-        return null;
     }
 
-    public final void c(int i, i03 i03Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, i03Var);
-            return;
+    @Override
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.save();
+        canvas.clipRect(rectF);
+        this.b.W0(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        if (recyclerView instanceof bn9) {
+            ((bn9) recyclerView).W0(canvas);
         }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, i03Var);
-        this.array = atomicReferenceArray2;
     }
 }

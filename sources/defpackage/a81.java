@@ -1,127 +1,126 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public class a81 extends FrameLayout implements zxb {
-    public final kd a;
-    public final io b;
-    public final io c;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+public final class a81 {
+    public float A;
+    public float B;
+    public float C;
+    public float D;
+    public final c81 E;
+    public final Paint a;
+    public Bitmap b;
+    public float c;
+    public float d;
+    public final hn e;
+    public final hn f;
+    public float g;
+    public final hn h;
+    public float i;
+    public final hn j;
+    public final jo k;
+    public float l;
+    public final hn m;
+    public boolean n;
+    public final hn o;
+    Path p;
+    public final Paint q;
+    public final RectF r;
+    public final Paint s;
+    public final Paint t;
+    public final RectF u;
+    public RadialGradient v;
+    public Matrix w;
+    public float x;
+    public float y;
+    public float z;
 
-    public a81(Context context) {
-        super(context);
-        kd kdVar = new kd((byte) 6, context, this);
-        this.a = kdVar;
-        int i = gyb.xi;
-        kdVar.setBackground(yxb.f(i, 24.0f));
-        kdVar.setImportantForAccessibility(1);
-        v9f.b(kdVar, 0.02f, 1.2f);
-        if (ki6.a0) {
-            TextView textView = new TextView(context);
-            textView.setText(ki6.M0(2131752057, null));
-            textView.setGravity(17);
-            zu2.r(textView, 1, 14.0f);
-            izb.X(textView, gyb.Bi, null);
-            kdVar.addView(textView, l3f.e(-2, -1, 17));
-        }
-        io ioVar = new io(true, true, true);
-        this.b = ioVar;
-        f73 f73Var = f73.h;
-        ioVar.n(0.25f, 300L, f73Var);
-        ioVar.setCallback(kdVar);
-        ioVar.w(bm.M(14.0f));
-        ioVar.t(ki6.M0(2131752057, null), true, true);
-        ioVar.b = 5;
-        ioVar.x(bm.o());
-        int i2 = gyb.Bi;
-        ioVar.u(gyb.v0(null, i2, false));
-        io ioVar2 = new io(true, true, true);
-        this.c = ioVar2;
-        ioVar2.n(0.25f, 300L, f73Var);
-        ioVar2.setCallback(kdVar);
-        ioVar2.w(bm.M(14.0f));
-        ioVar2.x(bm.o());
-        ioVar2.u(gyb.s(gyb.v0(null, i, false), gyb.p1(0.7f, gyb.v0(null, i2, false))));
-        ioVar2.t("", true, true);
-        kdVar.setContentDescription(TextUtils.concat(ioVar.i, "\t", ioVar2.i));
-        addView(kdVar, l3f.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
+    public a81(c81 c81Var) {
+        this.E = c81Var;
+        Paint paint = new Paint(3);
+        this.a = paint;
+        paint.setColor(-1);
+        i83 i83Var = i83.h;
+        this.e = new hn(650L, c81Var, i83Var);
+        this.f = new hn(650L, c81Var, i83Var);
+        i83 i83Var2 = i83.g;
+        this.h = new hn(c81Var, 0L, 150L, i83Var2);
+        this.i = 1.0f;
+        this.j = new hn(c81Var, 0L, 150L, i83Var2);
+        jo joVar = new jo(false, true, true);
+        this.k = joVar;
+        this.m = new hn(c81Var, 0L, 150L, i83Var2);
+        this.o = new hn(c81Var, 0L, 200L, i83Var);
+        joVar.u(-1);
+        joVar.n(0.35f, 200L, i83Var);
+        joVar.x(cm.o());
+        joVar.w(cm.M(15.0f));
+        joVar.b = 17;
+        this.p = new Path();
+        Paint paint2 = new Paint(1);
+        this.q = paint2;
+        this.r = new RectF();
+        this.s = new Paint(1);
+        Paint paint3 = new Paint(1);
+        this.t = paint3;
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+        this.u = new RectF();
     }
 
-    public final void a(long j, boolean z) {
-        String M0;
-        String j0;
-        boolean z2;
-        if (z) {
-            M0 = ki6.M0(2131752057, null);
-        } else {
-            M0 = ki6.M0(2131752009, null);
-        }
-        io ioVar = this.b;
-        ioVar.t(M0, true, true);
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        if (i <= 0) {
-            j0 = "";
-        } else {
-            j0 = bm.j0(j, false, false);
-        }
-        io ioVar2 = this.c;
-        ioVar2.t(j0, true, true);
-        if (i <= 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        setDisabled(z2);
-        kd kdVar = this.a;
-        kdVar.invalidate();
-        kdVar.setContentDescription(TextUtils.concat(ioVar.i, "\t", ioVar2.i));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.xi));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setDisabled(boolean z) {
-        float f;
-        kd kdVar = this.a;
-        kdVar.animate().cancel();
-        ViewPropertyAnimator animate = kdVar.animate();
-        if (z) {
-            f = 0.65f;
-        } else {
-            f = 1.0f;
-        }
-        animate.alpha(f).start();
-        kdVar.setClickable(!z);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            io ioVar = this.b;
-            if (ioVar != null) {
-                ioVar.u(gyb.v0(null, gyb.Bi, false));
+    public final void a(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10) {
+        double d;
+        if (f10 > 0.0f && fk6.e(360928)) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = c81.f0;
+            if (j < 0) {
+                c81.f0 = currentTimeMillis;
+                j = currentTimeMillis;
             }
-            io ioVar2 = this.c;
-            if (ioVar2 != null) {
-                ioVar2.u(gyb.s(gyb.v0(null, gyb.xi, false), gyb.p1(0.7f, gyb.v0(null, gyb.Bi, false))));
+            float f11 = ((float) (currentTimeMillis - j)) / 10000.0f;
+            Bitmap bitmap = this.b;
+            if (bitmap != null) {
+                int width = bitmap.getWidth();
+                float f12 = width;
+                float O = cm.O(15.0f) / f12;
+                float f13 = 7.0f;
+                int floor = (int) Math.floor((f5 % 360.0f) / 7.0f);
+                int ceil = (int) Math.ceil((f6 % 360.0f) / 7.0f);
+                while (floor <= ceil) {
+                    float f14 = floor * f13;
+                    float sin = (float) (((((Math.sin(2000.0f * f14) + 1.0d) * 0.25d) + 1.0d) * (100.0f + f11)) % 1.0d);
+                    float f15 = 1.4142135f * f12;
+                    float f16 = f11;
+                    double U1 = cm.U1(f7 - f15, f8 + f15, sin);
+                    float d2 = (float) wz8.d(c81.f(f14), U1, f);
+                    float sin2 = (float) ((Math.sin(c81.f(f14)) * U1) + f2);
+                    float A = cyb.A((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10);
+                    int i = width;
+                    float f17 = O;
+                    Paint paint = this.a;
+                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, cm.U1(1.0f, Math.min(cff.a(d2, sin2, f3, f4) / cm.O(64.0f), 1.0f), f9) * A)) * 255.0f));
+                    float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * cyb.A((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
+                    canvas.save();
+                    canvas.translate(d2, sin2);
+                    canvas.scale(sin3, sin3);
+                    float f18 = -(i >> 1);
+                    canvas.drawBitmap(this.b, f18, f18, paint);
+                    canvas.restore();
+                    floor++;
+                    O = f17;
+                    width = i;
+                    f11 = f16;
+                    f13 = 7.0f;
+                }
             }
-            kd kdVar = this.a;
-            if (kdVar != null) {
-                kdVar.invalidate();
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
         }
     }
 }

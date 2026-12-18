@@ -1,22 +1,28 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class pmb {
-    public View a;
-    public ImageReceiver b;
-    public ImageReceiver c;
-    public lb9 d;
-    public nmb e;
-    public mmb f;
-    public View g;
-    public float h;
-    public float i;
-    public Paint j;
-    public float k;
-    public ImageReceiver l;
-    public rgb m;
-    public boolean n;
-    public int o;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.NumberTextView;
+public final class pmb implements TextWatcher {
+    public final NumberTextView a;
+    public final omb b;
+
+    public pmb(NumberTextView numberTextView, omb ombVar) {
+        this.a = numberTextView;
+        this.b = ombVar;
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
+        this.b.setErrorText(null);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
 }

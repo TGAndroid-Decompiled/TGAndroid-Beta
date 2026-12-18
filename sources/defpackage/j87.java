@@ -1,499 +1,265 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.util.Log;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public abstract class j87 extends FrameLayout implements qv7 {
-    public final Rect E;
-    private Path F;
-    public Paint G;
-    public Integer H;
-    public boolean I;
-    public boolean J;
-    public boolean K;
-    public final g76 L;
-    public pza M;
-    public boolean N;
-    public float O;
-    public boolean P;
-    public int Q;
-    public ArrayList R;
-    public final f87 S;
-    public rm0 T;
-    private final Path U;
-    public final RectF V;
-    public final cyb a;
-    public final i87 b;
-    public final wh2 c;
-    public final c87 d;
-    public final j38 e;
-    public final z77 f;
-    public final e h;
-    public float n;
-    public float r;
-    public float s;
-    public float w;
-    public l0 x;
-    public g87 y;
+public final class j87 {
+    public static la5 c;
+    public final Context a;
+    public final ArrayList b = new ArrayList();
 
-    public j87(Context context, long j, long j2, e eVar, cyb cybVar) {
-        super(context);
-        this.E = new Rect();
-        this.I = false;
-        this.J = false;
-        this.K = false;
-        this.L = new g76(this, (byte) 29);
-        this.N = false;
-        this.O = 0.0f;
-        this.P = false;
-        this.S = new f87(this);
-        this.U = new Path();
-        this.V = new RectF();
-        this.h = eVar;
-        this.a = cybVar;
-        setVisibility(8);
-        setWillNotDraw(false);
-        setClipToOutline(true);
-        this.w = (int) Math.min(bm.M(126.0f), bm.q.y * 0.22f);
-        i87 i87Var = new i87(this, context, cybVar);
-        this.b = i87Var;
-        wh2 wh2Var = new wh2((byte) 3, this, false);
-        this.c = wh2Var;
-        wh2Var.i1(1);
-        c87 c87Var = new c87(this);
-        this.d = c87Var;
-        c87Var.O = new d87(this);
-        ve3 ve3Var = new ve3();
-        ve3Var.c = (short) 150;
-        ve3Var.e = (short) 150;
-        ve3Var.f = (short) 150;
-        ve3Var.g = (short) 150;
-        ve3Var.d = (short) 150;
-        ve3Var.o = f73.f;
-        ve3Var.C = false;
-        i87Var.setItemAnimator(ve3Var);
-        i87Var.setClipToPadding(false);
-        i87Var.setLayoutManager(wh2Var);
-        z77 z77Var = new z77(context, j, j2, new e87(this, eVar), cybVar, h());
-        this.f = z77Var;
-        ?? lg9Var = new lg9();
-        lg9Var.d = null;
-        lg9Var.f = false;
-        hc5 hc5Var = new hc5(lg9Var, (byte) 1);
-        lg9Var.c = z77Var;
-        z77Var.B(hc5Var);
-        this.e = lg9Var;
-        i87Var.setAdapter(lg9Var);
-        i87Var.setTranslationY(bm.M(6.0f));
-        addView(i87Var, l3f.c(-1.0f, -1));
-        setReversed(false);
+    static {
+        Log.isLoggable("AxMediaRouter", 3);
     }
 
-    public boolean a() {
-        return true;
+    public j87(Context context) {
+        this.a = context;
     }
 
-    public final void b() {
-        int i;
-        c87 c87Var;
-        z77 z77Var;
-        int height;
-        i87 i87Var = this.b;
-        if (i87Var != null && this.c != null) {
-            boolean g = g();
-            this.s = 0.0f;
-            j38 j38Var = this.e;
-            if (g) {
-                if (j38Var.f) {
-                    height = j38Var.e.getTop();
-                } else {
-                    height = getHeight();
-                }
-                float min = Math.min(Math.max(0.0f, i87Var.getTranslationY() + height) + this.s, (1.0f - this.O) * getHeight());
-                this.n = 0.0f;
-                this.r = min;
-            } else {
-                if (j38Var.f) {
-                    i = j38Var.e.getBottom();
-                } else {
-                    i = 0;
-                }
-                this.n = Math.max(Math.max(0.0f, i87Var.getTranslationY() + i) - this.s, this.O * getHeight());
-                this.r = getMeasuredHeight();
+    public static void b() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            return;
+        }
+        wzb.b("The media router service must only be accessed on the application's main thread.");
+    }
+
+    public static la5 c() {
+        la5 la5Var = c;
+        if (la5Var != null) {
+            return la5Var;
+        }
+        wzb.b("getGlobalRouter cannot be called when sGlobal is null");
+        return null;
+    }
+
+    public static j87 d(Context context) {
+        if (context != null) {
+            b();
+            la5 la5Var = c;
+            if (la5Var == null) {
+                la5Var = new la5(context.getApplicationContext());
+                c = la5Var;
             }
-            rm0 rm0Var = this.T;
-            if (rm0Var != null) {
-                rm0Var.setBounds(0, ((int) this.n) - bm.M(5.0f), getMeasuredWidth(), bm.M(5.0f) + ((int) this.r));
-                this.U.rewind();
-                Rect rect = this.T.T.m;
-                RectF rectF = this.V;
-                rectF.set(rect);
-                if (i87Var != null && (c87Var = this.d) != null && i87Var.getLayoutManager() == c87Var && (z77Var = this.f) != null && z77Var.S != null) {
-                    rectF.inset(bm.M(2.0f), bm.M(2.0f));
-                    this.U.addRoundRect(rectF, bm.M(20.0f), bm.M(20.0f), Path.Direction.CW);
+            ArrayList arrayList = la5Var.i;
+            int size = arrayList.size();
+            while (true) {
+                size--;
+                if (size >= 0) {
+                    j87 j87Var = (j87) ((WeakReference) arrayList.get(size)).get();
+                    if (j87Var == null) {
+                        arrayList.remove(size);
+                    } else if (j87Var.a == context) {
+                        return j87Var;
+                    }
                 } else {
-                    this.U.addRoundRect(rectF, bm.M(22.0f), bm.M(22.0f), Path.Direction.CW);
+                    j87 j87Var2 = new j87(context);
+                    arrayList.add(new WeakReference(j87Var2));
+                    return j87Var2;
                 }
-                this.U.close();
-                invalidate();
             }
+        } else {
+            nn6.k("context must not be null");
+            return null;
         }
     }
 
-    public final void c() {
+    public static MediaSessionCompat$Token e() {
+        la5 la5Var = c;
+        if (la5Var != null) {
+            re3 re3Var = la5Var.C;
+            if (re3Var != null) {
+                p97 p97Var = (p97) re3Var.b;
+                if (p97Var != null) {
+                    return ((c97) p97Var.b).c;
+                }
+                return null;
+            }
+            p97 p97Var2 = la5Var.D;
+            if (p97Var2 != null) {
+                return ((c97) p97Var2.b).c;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public static h87 f() {
+        b();
+        return c().e();
+    }
+
+    public static boolean g() {
+        Bundle bundle;
+        if (c == null) {
+            return false;
+        }
+        l87 l87Var = c().u;
+        if (l87Var != null && (bundle = l87Var.e) != null && !bundle.getBoolean("androidx.mediarouter.media.MediaRouterParams.ENABLE_GROUP_VOLUME_UX", true)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static void i(l87 l87Var) {
         boolean z;
-        float f;
-        int i;
-        c87 c87Var;
-        z77 z77Var;
-        i87 i87Var = this.b;
-        if (i87Var != null && this.c != null) {
-            int i2 = 0;
-            if (i87Var != null && (c87Var = this.d) != null && i87Var.getLayoutManager() == c87Var && (z77Var = this.f) != null && z77Var.S != null) {
+        b();
+        la5 c2 = c();
+        l87 l87Var2 = c2.u;
+        ia5 ia5Var = c2.a;
+        c2.u = l87Var;
+        boolean f = c2.f();
+        j67 j67Var = c2.r;
+        if (f) {
+            if (j67Var == null) {
+                j67 j67Var2 = new j67(c2.h, new br4(c2, (byte) 4));
+                c2.r = j67Var2;
+                c2.a(j67Var2, true);
+                c2.k();
+                hk3 hk3Var = c2.c;
+                ((Handler) hk3Var.d).post((zi7) hk3Var.h);
+            }
+            if (l87Var2 != null && l87Var2.d) {
                 z = true;
             } else {
                 z = false;
             }
-            if (this.T == null) {
-                i87Var.setPadding(0, 0, 0, 0);
+            if (z != l87Var.d) {
+                j67 j67Var3 = c2.r;
+                j67Var3.h = c2.A;
+                if (!j67Var3.b) {
+                    j67Var3.b = true;
+                    ((c1) j67Var3.e).sendEmptyMessage(2);
+                }
+            }
+        } else if (j67Var != null) {
+            g87 d = c2.d(j67Var);
+            if (d != null) {
+                b();
+                j67Var.f = null;
+                j67Var.h(null);
+                c2.m(d, null);
+                ia5Var.b(514, d);
+                c2.l.remove(d);
+            }
+            c2.r = null;
+            hk3 hk3Var2 = c2.c;
+            ((Handler) hk3Var2.d).post((zi7) hk3Var2.h);
+        }
+        ia5Var.b(769, l87Var);
+    }
+
+    public static void j(int i) {
+        if (i >= 0 && i <= 3) {
+            b();
+            la5 c2 = c();
+            h87 c3 = c2.c();
+            if (c2.e() != c3) {
+                c2.i(c3, i);
                 return;
             }
-            float f2 = 5.0f;
-            if (z) {
-                f = 7.0f;
-            } else {
-                f = 5.0f;
-            }
-            int M = bm.M(f);
-            if (z) {
-                i = bm.M(2.0f);
-                f2 = 7.0f;
-            } else {
-                i = 0;
-            }
-            int M2 = bm.M(f2);
-            if (z) {
-                i2 = bm.M(2.0f);
-            }
-            i87Var.setPadding(M, i, M2, i2);
-        }
-    }
-
-    public final float d() {
-        if (getVisibility() != 0 || g()) {
-            return 0.0f;
-        }
-        return getMeasuredHeight() - this.n;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == uv7.n4) {
-            bm.e0(this.b, new jn0((byte) 17));
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        int i2;
-        float min;
-        int u0;
-        int height;
-        rm0 rm0Var = this.T;
-        if (rm0Var != null) {
-            rm0Var.draw(canvas);
-            canvas.save();
-            canvas.clipPath(this.U);
-            super.dispatchDraw(canvas);
-            canvas.restore();
             return;
         }
-        boolean g = g();
-        z77 z77Var = this.f;
-        if ((z77Var.N() || z77Var.S != null) && ((z77Var.y0 || z77Var.B0 != null) && z77Var.I() == null && z77Var.V == null)) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        this.s = bm.M(i + 2);
-        canvas.save();
-        float M = bm.M(6.0f);
-        float f = this.n;
-        j38 j38Var = this.e;
-        i87 i87Var = this.b;
-        Rect rect = this.E;
-        if (g) {
-            if (j38Var.f) {
-                height = j38Var.e.getTop();
-            } else {
-                height = getHeight();
-            }
-            float min2 = Math.min(Math.max(0.0f, i87Var.getTranslationY() + height) + this.s, (1.0f - this.O) * getHeight());
-            this.n = 0.0f;
-            int measuredWidth = getMeasuredWidth();
-            this.r = min2;
-            rect.set(0, 0, measuredWidth, (int) min2);
-            min = Math.min(M, Math.abs(getMeasuredHeight() - this.r));
-            if (min > 0.0f) {
-                canvas.clipRect(0, 0, getWidth(), getHeight());
-                rect.top -= (int) min;
-            }
-        } else {
-            if (i87Var.getLayoutManager() == this.d) {
-                this.s += bm.M(2.0f);
-                M += bm.M(2.0f);
-            }
-            if (j38Var.f) {
-                i2 = j38Var.e.getBottom();
-            } else {
-                i2 = 0;
-            }
-            float max = Math.max(0.0f, i87Var.getTranslationY() + i2) - this.s;
-            this.n = max;
-            float max2 = Math.max(max, this.O * getHeight());
-            this.n = max2;
-            int measuredWidth2 = getMeasuredWidth();
-            float measuredHeight = getMeasuredHeight();
-            this.r = measuredHeight;
-            rect.set(0, (int) max2, measuredWidth2, (int) measuredHeight);
-            min = Math.min(M, Math.abs(this.n));
-            if (min > 0.0f) {
-                canvas.clipRect(0, 0, getWidth(), getHeight());
-                rect.bottom += (int) min;
-            }
-        }
-        if (Math.abs(f - this.n) > 0.1f) {
-            i();
-        }
-        if (this.G == null) {
-            Paint paint = new Paint(1);
-            this.G = paint;
-            paint.setShadowLayer(bm.M(4.0f), 0.0f, 0.0f, 503316480);
-        }
-        Paint paint2 = this.G;
-        Integer num = this.H;
-        if (num != null) {
-            u0 = num.intValue();
-        } else {
-            u0 = gyb.u0(gyb.De, this.a);
-        }
-        paint2.setColor(u0);
-        f(canvas, rect, min);
-        canvas.clipRect(rect);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        nn6.k("Unsupported reason to unselect route");
     }
 
-    public final float e() {
-        if (getVisibility() == 0 && g()) {
-            return this.r;
-        }
-        return 0.0f;
-    }
-
-    public void f(Canvas canvas, Rect rect, float f) {
-        RectF rectF = bm.P;
-        rectF.set(rect);
-        canvas.drawRoundRect(rectF, f, f, this.G);
-    }
-
-    public final boolean g() {
-        sg9 layoutManager = this.b.getLayoutManager();
-        wh2 wh2Var = this.c;
-        if (layoutManager == wh2Var && wh2Var.t) {
-            return true;
-        }
-        return false;
-    }
-
-    public z77 getAdapter() {
-        return this.f;
-    }
-
-    public qb6 getCurrentLayoutManager() {
-        sg9 layoutManager = this.b.getLayoutManager();
-        wh2 wh2Var = this.c;
-        if (layoutManager == wh2Var) {
-            return wh2Var;
-        }
-        return this.d;
-    }
-
-    public i87 getListView() {
-        return this.b;
-    }
-
-    public qb6 getNeededLayoutManager() {
-        z77 z77Var = this.f;
-        if ((!z77Var.N() && z77Var.S == null) || (!z77Var.y0 && z77Var.B0 == null)) {
-            return this.c;
-        }
-        return this.d;
-    }
-
-    public boolean h() {
-        return this instanceof ce8;
-    }
-
-    public final void o(boolean z) {
-        long j;
-        float computeVerticalScrollOffset;
-        int i;
-        if (z) {
-            boolean g = g();
-            if (!this.K) {
-                this.J = true;
-                i87 i87Var = this.b;
-                sg9 layoutManager = i87Var.getLayoutManager();
-                wh2 wh2Var = this.c;
-                if (layoutManager == wh2Var) {
-                    if (g) {
-                        i = -100000;
+    public final void a(b87 b87Var, c87 c87Var, int i) {
+        d87 d87Var;
+        if (b87Var != null) {
+            if (c87Var != null) {
+                b();
+                ArrayList arrayList = this.b;
+                int size = arrayList.size();
+                boolean z = false;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        if (((d87) arrayList.get(i2)).b == c87Var) {
+                            break;
+                        }
+                        i2++;
                     } else {
-                        i = 100000;
+                        i2 = -1;
+                        break;
                     }
-                    wh2Var.g1(0, i);
                 }
-                if (getVisibility() == 8) {
-                    this.O = 1.0f;
-                    if (g) {
-                        computeVerticalScrollOffset = -(this.w + bm.M(12.0f));
+                if (i2 < 0) {
+                    d87Var = new d87(this, c87Var);
+                    arrayList.add(d87Var);
+                } else {
+                    d87Var = (d87) arrayList.get(i2);
+                }
+                boolean z2 = true;
+                if (i != d87Var.d) {
+                    d87Var.d = i;
+                    z = true;
+                }
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if ((i & 1) != 0) {
+                    z = true;
+                }
+                d87Var.e = elapsedRealtime;
+                b87 b87Var2 = d87Var.c;
+                b87Var2.a();
+                b87Var.a();
+                if (!b87Var2.b.containsAll(b87Var.b)) {
+                    b87 b87Var3 = d87Var.c;
+                    ?? obj = new Object();
+                    if (b87Var3 != null) {
+                        b87Var3.a();
+                        if (!b87Var3.b.isEmpty()) {
+                            obj.a = new ArrayList(b87Var3.b);
+                        }
+                        obj.k(b87Var.c());
+                        d87Var.c = obj.m();
                     } else {
-                        computeVerticalScrollOffset = i87Var.computeVerticalScrollOffset() + this.w;
+                        nn6.k("selector must not be null");
+                        return;
                     }
-                    i87Var.setTranslationY(computeVerticalScrollOffset);
+                } else {
+                    z2 = z;
                 }
+                if (z2) {
+                    c().k();
+                    return;
+                }
+                return;
             }
-            setVisibility(0);
-        } else {
-            this.J = false;
-        }
-        this.K = z;
-        g76 g76Var = this.L;
-        bm.r(g76Var);
-        pza pzaVar = this.M;
-        if (pzaVar != null) {
-            pzaVar.d();
-        }
-        e eVar = this.h;
-        if (eVar != null && eVar.getFragmentBeginToShow()) {
-            j = 0;
-        } else {
-            j = 100;
-        }
-        bm.g3(g76Var, j);
-        if (z) {
-            m();
-        } else {
-            j();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        uv7.e().b(this, uv7.n4);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        uv7.e().n(this, uv7.n4);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        c();
-        super.onMeasure(i, i2);
-    }
-
-    public final void p(g87 g87Var) {
-        this.y = g87Var;
-        i87 listView = getListView();
-        l0 l0Var = new l0(this, g87Var, (byte) 16);
-        this.x = l0Var;
-        listView.setOnItemClickListener(l0Var);
-        getListView().setOnTouchListener(new c7(this, (byte) 10));
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.I) {
+            nn6.k("callback must not be null");
             return;
         }
-        super.requestLayout();
+        nn6.k("selector must not be null");
     }
 
-    public void setBackgroundDrawable(rm0 rm0Var) {
-        this.T = rm0Var;
-        rm0Var.s(bm.M(22.0f));
-        this.T.r(bm.M(5.0f));
-        c();
-    }
-
-    public void setDialogId(long j) {
-        z77 z77Var = this.f;
-        if (z77Var.n != j) {
-            z77Var.n = j;
-        }
-    }
-
-    public void setIgnoreLayout(boolean z) {
-        this.I = z;
-    }
-
-    public void setOverrideColor(int i) {
-        this.H = Integer.valueOf(i);
-        invalidate();
-    }
-
-    public void setReversed(boolean z) {
-        if (z != g()) {
-            this.J = true;
-            this.c.j1(z);
-            z77 z77Var = this.f;
-            if (z77Var.M0 != z) {
-                z77Var.M0 = z;
-                int i = z77Var.N0;
-                if (i > 0) {
-                    z77Var.g(0);
-                }
-                if (i > 1) {
-                    z77Var.g(i - 1);
+    public final void h(c87 c87Var) {
+        if (c87Var != null) {
+            b();
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i = 0;
+            while (true) {
+                if (i < size) {
+                    if (((d87) arrayList.get(i)).b == c87Var) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
                 }
             }
+            if (i >= 0) {
+                arrayList.remove(i);
+                c().k();
+                return;
+            }
+            return;
         }
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void k(TLRPC.BotInlineResult botInlineResult) {
-    }
-
-    public void l(boolean z) {
-    }
-
-    public void m() {
-    }
-
-    public void n(boolean z) {
+        nn6.k("callback must not be null");
     }
 }

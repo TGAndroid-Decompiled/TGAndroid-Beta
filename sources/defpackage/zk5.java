@@ -1,36 +1,100 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-public final class zk5 implements Executor {
-    public final byte a;
-    public final Object b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public abstract class zk5 extends FrameLayout implements c6c {
+    public xf0 a;
+    public t3b b;
+    public t3b c;
+    public ImageView d;
+    public ld0 e;
+    public TLRPC.User f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public zk5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new di9(looper, (byte) 4);
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        j6c.F1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((di9) obj).post(runnable);
-                return;
-            case 1:
-                ((ExecutorService) obj).execute(new p1a(runnable, (byte) 0));
-                return;
-            default:
-                ((di9) obj).post(runnable);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M;
+        int i;
+        if (this.r) {
+            if (on6.a0) {
+                M = 0.0f;
+            } else {
+                M = cm.M(68.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (on6.a0) {
+                i = cm.M(68.0f);
+            } else {
+                i = 0;
+            }
+            canvas2 = canvas;
+            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+    }
+
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public TLRPC.User getUser() {
+        return this.f;
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(58.0f), 1073741824));
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        int v0;
+        try {
+            this.h.setColor(j6c.v0(null, j6c.Pg, false));
+            if (this.d != null && this.c != null && (v0 = j6c.v0(null, this.n, false)) != this.s) {
+                this.s = v0;
+                a(this.n, v0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
     }
 
-    public zk5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

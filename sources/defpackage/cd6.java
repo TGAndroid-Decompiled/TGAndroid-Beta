@@ -1,39 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class cd6 {
-    public StringBuilder d;
-    public String e;
-    public String f;
-    public char g;
-    public StringBuilder h;
-    public int a = 1;
-    public final StringBuilder b = new StringBuilder();
-    public final ArrayList c = new ArrayList();
-    public boolean i = false;
+import android.animation.ValueAnimator;
+import org.telegram.ui.LaunchActivity;
+public final class cd6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final LaunchActivity b;
 
-    public final void a() {
-        String str;
-        if (!this.i) {
-            return;
+    public cd6(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.G1;
+                launchActivity.y0.invalidate();
+                return;
+            default:
+                String str2 = LaunchActivity.G1;
+                launchActivity.getClass();
+                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                return;
         }
-        String a = u74.a(this.f);
-        StringBuilder sb = this.h;
-        if (sb != null) {
-            str = u74.a(sb.toString());
-        } else {
-            str = null;
-        }
-        String str2 = this.e;
-        ?? up6Var = new up6();
-        up6Var.g = str2;
-        up6Var.h = a;
-        up6Var.i = str;
-        this.c.add(up6Var);
-        this.d = null;
-        this.i = false;
-        this.e = null;
-        this.f = null;
-        this.h = null;
     }
 }

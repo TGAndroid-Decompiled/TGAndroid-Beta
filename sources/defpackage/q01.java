@@ -1,54 +1,123 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class q01 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final int c;
-    public final int d;
-    public final Object e;
-    public final Object f;
+import android.os.SystemClock;
+public final class q01 implements g68 {
+    public long a;
+    public long b;
+    public Object c;
+    public Object d;
 
-    public q01(int i, TLRPC.User user, TLRPC.Document document, int i2, hv0 hv0Var) {
-        this.a = (byte) 9;
-        this.c = i;
-        this.b = user;
-        this.f = document;
-        this.d = i2;
-        this.e = hv0Var;
+    public q01(long j, int i) {
+        boolean z;
+        if (((ik) this.c) == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        nif.q(z);
+        this.a = j;
+        this.b = j + i;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q01.run():void");
+    public final sfa N() {
+        boolean z;
+        if (this.a != -1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        nif.q(z);
+        return new ke0((wr4) this.c, this.a, (byte) 1);
     }
 
-    public q01(g11 g11Var, int i, Object obj, int i2, x01 x01Var, byte b) {
-        this.a = b;
-        this.b = g11Var;
-        this.c = i;
-        this.f = obj;
-        this.d = i2;
-        this.e = x01Var;
+    public final rh4 a(int i, long j) {
+        boolean z;
+        String str;
+        boolean z2;
+        if (j != 0 && j == this.a) {
+            z = true;
+        } else {
+            z = false;
+        }
+        for (int i2 : (int[]) this.d) {
+            if (i2 == i) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            z |= z2;
+        }
+        rh4 rh4Var = (rh4) this.c;
+        if (z) {
+            str = "opened";
+        } else {
+            str = "neighbour";
+        }
+        return new rh4(rh4Var.a, rh4Var.b, str);
     }
 
-    public q01(Object obj, Object obj2, int i, Object obj3, int i2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.f = obj2;
-        this.c = i;
-        this.e = obj3;
-        this.d = i2;
+    public final void b(Exception exc) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (((Exception) this.c) == null) {
+            this.c = exc;
+        }
+        if (this.a == -9223372036854775807L) {
+            ((g60) ((te3) this.d).r).getClass();
+            synchronized (e60.s) {
+                if (e60.u > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            if (!z) {
+                this.a = 200 + elapsedRealtime;
+            }
+        }
+        long j = this.a;
+        if (j != -9223372036854775807L && elapsedRealtime >= j) {
+            Exception exc2 = (Exception) this.c;
+            if (exc2 != exc) {
+                exc2.addSuppressed(exc);
+            }
+            Exception exc3 = (Exception) this.c;
+            this.c = null;
+            this.a = -9223372036854775807L;
+            this.b = -9223372036854775807L;
+            throw exc3;
+        }
+        this.b = elapsedRealtime + 50;
     }
 
-    public q01(MediaController mediaController, int i, TLRPC.TL_error tL_error, TLObject tLObject, int i2) {
-        this.a = (byte) 2;
-        this.b = mediaController;
-        this.c = i;
-        this.f = tL_error;
-        this.e = tLObject;
-        this.d = i2;
+    @Override
+    public final void m1(long j) {
+        long[] jArr = (long[]) ((o97) this.d).a;
+        this.b = jArr[ovc.f(jArr, j, true)];
+    }
+
+    @Override
+    public final long u(tf3 tf3Var) {
+        long j = this.b;
+        if (j < 0) {
+            return -1L;
+        }
+        long j2 = -(j + 2);
+        this.b = -1L;
+        return j2;
+    }
+
+    public q01(Object obj, Object obj2, long j, long j2) {
+        this.c = obj;
+        this.d = obj2;
+        this.a = j;
+        this.b = j2;
+    }
+
+    public q01(te3 te3Var) {
+        this.d = te3Var;
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 }

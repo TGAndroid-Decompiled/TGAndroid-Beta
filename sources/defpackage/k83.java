@@ -1,106 +1,204 @@
 package defpackage;
 
-import android.os.Binder;
+import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import com.google.android.gms.common.api.Status;
-public final class k83 extends Binder implements IInterface {
-    public final byte a = 1;
-    public final Object b;
+import android.os.Parcelable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.SpannedString;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class k83 {
+    public static final String A;
+    public static final String B;
+    public static final String C;
+    public static final String D;
+    public static final String E;
+    public static final String F;
+    public static final String G;
+    public static final String H;
+    public static final String I;
+    public static final String J;
+    public static final String K;
+    public static final String L;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public static final String z;
+    public final CharSequence a;
+    public final Layout.Alignment b;
+    public final Layout.Alignment c;
+    public final Bitmap d;
+    public final float e;
+    public final int f;
+    public final int g;
+    public final float h;
+    public final int i;
+    public final float j;
+    public final float k;
+    public final boolean l;
+    public final int m;
+    public final int n;
+    public final float o;
+    public final int p;
+    public final float q;
+    public final int r;
 
-    public k83(cff cffVar) {
-        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
-        this.b = new Handler(Looper.getMainLooper());
+    static {
+        new k83("", null, null, null, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
+        String str = ovc.a;
+        s = "0";
+        t = "h";
+        u = "1";
+        v = "2";
+        w = "3";
+        x = "i";
+        y = "4";
+        z = "5";
+        A = "6";
+        B = "7";
+        C = "8";
+        D = "9";
+        E = "a";
+        F = "b";
+        G = "c";
+        H = "d";
+        I = "e";
+        J = "f";
+        K = "g";
+        L = "j";
     }
 
-    @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
+    public k83(CharSequence charSequence, Layout.Alignment alignment, Layout.Alignment alignment2, Bitmap bitmap, float f, int i, int i2, float f2, int i3, int i4, float f3, float f4, float f5, boolean z2, int i5, int i6, float f6, int i7) {
+        boolean z3;
+        if (charSequence == null) {
+            bitmap.getClass();
+        } else {
+            if (bitmap == null) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            nif.f(z3);
+        }
+        if (charSequence instanceof Spanned) {
+            this.a = SpannedString.valueOf(charSequence);
+        } else if (charSequence != null) {
+            this.a = charSequence.toString();
+        } else {
+            this.a = null;
+        }
+        this.b = alignment;
+        this.c = alignment2;
+        this.d = bitmap;
+        this.e = f;
+        this.f = i;
+        this.g = i2;
+        this.h = f2;
+        this.i = i3;
+        this.j = f4;
+        this.k = f5;
+        this.l = z2;
+        this.m = i5;
+        this.n = i4;
+        this.o = f3;
+        this.p = i6;
+        this.q = f6;
+        this.r = i7;
     }
 
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        switch (this.a) {
-            case 0:
-                Handler handler = (Handler) this.b;
-                Bundle bundle = null;
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            if (i != 5) {
-                                if (i != 1598968902) {
-                                    return super.onTransact(i, parcel, parcel2, i2);
-                                }
-                                parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
-                                return true;
-                            }
-                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                            String readString = parcel.readString();
-                            if (parcel.readInt() != 0) {
-                                bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                            }
-                            handler.post(new pw(this, readString, bundle, (byte) 5));
-                            parcel2.writeNoException();
-                            return true;
-                        }
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        if (parcel.readInt() != 0) {
-                            bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                        }
-                        handler.post(new pw(this, bundle, (byte) 4));
-                        parcel2.writeNoException();
-                        return true;
-                    }
-                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                    String readString2 = parcel.readString();
-                    if (parcel.readInt() != 0) {
-                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                    }
-                    handler.post(new pw(this, readString2, bundle, (byte) 3));
-                    parcel2.writeNoException();
-                    return true;
+    public final Bundle a() {
+        i8a[] i8aVarArr;
+        p3c[] p3cVarArr;
+        a9d[] a9dVarArr;
+        Bundle bundle = new Bundle();
+        CharSequence charSequence = this.a;
+        if (charSequence != null) {
+            bundle.putCharSequence(s, charSequence);
+            if (charSequence instanceof Spanned) {
+                Spanned spanned = (Spanned) charSequence;
+                String str = m93.a;
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (i8a i8aVar : (i8a[]) spanned.getSpans(0, spanned.length(), i8a.class)) {
+                    i8aVar.getClass();
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putString(i8a.c, i8aVar.a);
+                    bundle2.putInt(i8a.d, i8aVar.b);
+                    arrayList.add(m93.a(spanned, i8aVar, 1, bundle2));
                 }
-                parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                int readInt = parcel.readInt();
-                if (parcel.readInt() != 0) {
-                    bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                for (p3c p3cVar : (p3c[]) spanned.getSpans(0, spanned.length(), p3c.class)) {
+                    p3cVar.getClass();
+                    Bundle bundle3 = new Bundle();
+                    bundle3.putInt(p3c.d, p3cVar.a);
+                    bundle3.putInt(p3c.e, p3cVar.b);
+                    bundle3.putInt(p3c.f, p3cVar.c);
+                    arrayList.add(m93.a(spanned, p3cVar, 2, bundle3));
                 }
-                handler.post(new pw(this, readInt, bundle));
-                parcel2.writeNoException();
-                return true;
-            default:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
+                for (et5 et5Var : (et5[]) spanned.getSpans(0, spanned.length(), et5.class)) {
+                    arrayList.add(m93.a(spanned, et5Var, 3, null));
                 }
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 4) {
+                for (a9d a9dVar : (a9d[]) spanned.getSpans(0, spanned.length(), a9d.class)) {
+                    a9dVar.getClass();
+                    Bundle bundle4 = new Bundle();
+                    bundle4.putString(a9d.b, a9dVar.a);
+                    arrayList.add(m93.a(spanned, a9dVar, 4, bundle4));
+                }
+                if (!arrayList.isEmpty()) {
+                    bundle.putParcelableArrayList(t, arrayList);
+                }
+            }
+        }
+        bundle.putSerializable(u, this.b);
+        bundle.putSerializable(v, this.c);
+        bundle.putFloat(y, this.e);
+        bundle.putInt(z, this.f);
+        bundle.putInt(A, this.g);
+        bundle.putFloat(B, this.h);
+        bundle.putInt(C, this.i);
+        bundle.putInt(D, this.n);
+        bundle.putFloat(E, this.o);
+        bundle.putFloat(F, this.j);
+        bundle.putFloat(G, this.k);
+        bundle.putBoolean(I, this.l);
+        bundle.putInt(H, this.m);
+        bundle.putInt(J, this.p);
+        bundle.putFloat(K, this.q);
+        bundle.putInt(L, this.r);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && k83.class == obj.getClass()) {
+                k83 k83Var = (k83) obj;
+                if (TextUtils.equals(this.a, k83Var.a) && this.b == k83Var.b && this.c == k83Var.c) {
+                    Bitmap bitmap = k83Var.d;
+                    Bitmap bitmap2 = this.d;
+                    if (bitmap2 == null) {
+                        if (bitmap != null) {
                             return false;
                         }
-                        qkf qkfVar = (qkf) kwd.a(parcel, qkf.CREATOR);
+                    } else if (bitmap == null || !bitmap2.sameAs(bitmap)) {
+                        return false;
+                    }
+                    if (this.e == k83Var.e && this.f == k83Var.f && this.g == k83Var.g && this.h == k83Var.h && this.i == k83Var.i && this.j == k83Var.j && this.k == k83Var.k && this.l == k83Var.l && this.m == k83Var.m && this.n == k83Var.n && this.o == k83Var.o && this.p == k83Var.p && this.q == k83Var.q && this.r == k83Var.r) {
                         return true;
                     }
-                    Status status = (Status) kwd.a(parcel, Status.CREATOR);
-                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) kwd.a(parcel, ParcelFileDescriptor.CREATOR);
-                    return true;
+                    return false;
                 }
-                ((bpf) this.b).a((Status) kwd.a(parcel, Status.CREATOR));
-                return true;
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    public k83(bpf bpfVar) {
-        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = bpfVar;
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d, Float.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.g), Float.valueOf(this.h), Integer.valueOf(this.i), Float.valueOf(this.j), Float.valueOf(this.k), Boolean.valueOf(this.l), Integer.valueOf(this.m), Integer.valueOf(this.n), Float.valueOf(this.o), Integer.valueOf(this.p), Float.valueOf(this.q), Integer.valueOf(this.r));
     }
 }

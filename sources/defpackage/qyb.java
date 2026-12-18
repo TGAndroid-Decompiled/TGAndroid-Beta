@@ -1,15 +1,16 @@
 package defpackage;
+public final class qyb {
+    public int a;
+    public float b;
+    public float c;
 
-import org.telegram.ui.ThemeActivity;
-public final class qyb extends d6 {
-    public final ThemeActivity a;
-
-    public qyb(ThemeActivity themeActivity) {
-        this.a = themeActivity;
+    public qyb(float f, float f2, int i) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override
-    public final void b(int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qyb.b(int):void");
+    public final Object clone() {
+        return new qyb(this.b, this.c, this.a);
     }
 }

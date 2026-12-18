@@ -9,8 +9,8 @@ public class CustomTabsCopyReceiver extends BroadcastReceiver {
     public final void onReceive(Context context, Intent intent) {
         String dataString = intent.getDataString();
         if (dataString != null) {
-            bm.g(dataString);
-            Toast.makeText(context, ki6.M0(2131748639, null), 0).show();
+            cm.g(dataString);
+            Toast.makeText(context, on6.M0(2131748603, null), 0).show();
         }
     }
 }

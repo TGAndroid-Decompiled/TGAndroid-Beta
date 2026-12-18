@@ -1,86 +1,92 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.HashMap;
-import java.util.WeakHashMap;
-public abstract class t7a extends View.AccessibilityDelegate {
-    public static final String c = "android.widget.SeekBar";
-    public final HashMap a = new HashMap(4);
-    public final id b = new id(this, (byte) 17);
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import java.nio.ByteBuffer;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.webrtc.JavaI420Buffer;
+import org.webrtc.VideoFrame;
+public final class t7a {
+    public final ImageReceiver a;
+    public VideoFrame b;
 
-    public boolean a() {
-        return true;
+    public t7a() {
+        TLRPC.Chat chat;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.a = imageReceiver;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            chat = sharedInstance.getChat();
+        } else {
+            chat = null;
+        }
+        ld0 ld0Var = new ld0((f6c) null);
+        if (chat != null) {
+            sharedInstance.getAccount();
+            ld0Var.p(chat);
+            imageReceiver.d = sharedInstance.getAccount();
+        }
+        imageReceiver.p0(60);
+        imageReceiver.k1 = new dp9(this, (byte) 15);
+        imageReceiver.H();
+        imageReceiver.c0(chat != null ? qy5.a(1, chat) : null, "100_100", ld0Var, null, chat, 0);
+        a();
     }
 
-    public boolean b() {
-        return true;
-    }
-
-    public abstract void c(boolean z);
-
-    public CharSequence d() {
-        return null;
-    }
-
-    public void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        accessibilityNodeInfo.setClassName(c);
-        CharSequence d = d();
-        if (!TextUtils.isEmpty(d)) {
-            accessibilityNodeInfo.setText(d);
-        }
-        if (a()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
-        }
-        if (b()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
-        }
-    }
-
-    public final void f(AccessibilityNodeInfo accessibilityNodeInfo) {
-        e(null, accessibilityNodeInfo);
-    }
-
-    public boolean g(View view, int i, Bundle bundle) {
-        boolean z = false;
-        if (i != 4096 && i != 8192) {
-            return false;
-        }
-        if (i == 8192) {
-            z = true;
-        }
-        c(z);
-        if (view != null) {
-            WeakHashMap weakHashMap = vrc.a;
-            if (view.isAttachedToWindow()) {
-                HashMap hashMap = this.a;
-                Runnable runnable = (Runnable) hashMap.get(view);
-                if (runnable == null) {
-                    runnable = new wy9(this, view, (byte) 13);
-                    hashMap.put(view, runnable);
-                    view.addOnAttachStateChangeListener(this.b);
+    public final void a() {
+        ByteBuffer byteBuffer;
+        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(-14999773);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.h0(260.0f, 120.0f, 120.0f, 120.0f);
+        imageReceiver.g(canvas);
+        int width = createBitmap.getWidth();
+        int height = createBitmap.getHeight();
+        int[] iArr = new int[width * height];
+        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
+        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
+        ByteBuffer dataY = allocate.getDataY();
+        ByteBuffer dataU = allocate.getDataU();
+        ByteBuffer dataV = allocate.getDataV();
+        int strideY = allocate.getStrideY();
+        int strideU = allocate.getStrideU();
+        int strideV = allocate.getStrideV();
+        for (int i = 0; i < height; i++) {
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = iArr[(i * width) + i2];
+                Bitmap bitmap = createBitmap;
+                int i4 = (i3 >> 16) & 255;
+                int i5 = (i3 >> 8) & 255;
+                int i6 = i3 & 255;
+                int[] iArr2 = iArr;
+                int i7 = width;
+                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * 129) + (i4 * 66))) + 128) >> 8) + 16));
+                if ((i & 1) == 0 && (i2 & 1) == 0) {
+                    int i8 = i >> 1;
+                    int i9 = i2 >> 1;
+                    byteBuffer = dataY;
+                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * 112) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
+                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * 112) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
                 } else {
-                    view.removeCallbacks(runnable);
+                    byteBuffer = dataY;
                 }
-                view.postDelayed(runnable, 400L);
+                i2++;
+                createBitmap = bitmap;
+                iArr = iArr2;
+                width = i7;
+                dataY = byteBuffer;
             }
         }
-        return true;
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-        e(view, accessibilityNodeInfo);
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
-        if (super.performAccessibilityAction(view, i, bundle)) {
-            return true;
+        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
+        createBitmap.recycle();
+        VideoFrame videoFrame2 = this.b;
+        if (videoFrame2 != null) {
+            videoFrame2.release();
         }
-        return g(view, i, bundle);
+        this.b = videoFrame;
     }
 }

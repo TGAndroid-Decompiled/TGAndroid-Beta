@@ -1,17 +1,11 @@
 package defpackage;
-public final class nce implements iz7 {
-    public static final nce a = new Object();
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+import com.google.android.gms.common.api.Status;
+public abstract class nce {
+    public static cp a(Status status) {
+        if (status.c != null) {
+            return new cp(status);
         }
-        throw new ClassCastException();
+        return new cp(status);
     }
 }

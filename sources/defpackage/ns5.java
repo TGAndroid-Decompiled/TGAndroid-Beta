@@ -1,82 +1,94 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class ns5 extends Drawable {
-    public byte[] a;
-    public final Paint b = new Paint();
-    public final int[] c = {-1, -2758925, -13805707, -13657655};
+import android.net.Uri;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+public final class ns5 extends os5 {
+    public static final ns5 o;
+    public final List d;
+    public final List e;
+    public final List f;
+    public final List g;
+    public final List h;
+    public final List i;
+    public final ew4 j;
+    public final List k;
+    public final Map l;
+    public final List m;
+    public final bb4 n;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        byte[] bArr = this.a;
-        if (bArr != null) {
-            int length = bArr.length;
-            int[] iArr = this.c;
-            Paint paint = this.b;
-            if (length == 16) {
-                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
-                float f = 8.0f * floor;
-                float B = zu2.B(getBounds().width(), f, 2.0f, 0.0f);
-                float B2 = zu2.B(getBounds().height(), f, 2.0f, 0.0f);
-                int i = 0;
-                for (int i2 = 0; i2 < 8; i2++) {
-                    int i3 = 0;
-                    while (i3 < 8) {
-                        int i4 = i + 2;
-                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
-                        float f2 = (i3 * floor) + B;
-                        float f3 = i2 * floor;
-                        canvas.drawRect(f2, f3 + B2, f2 + floor, f3 + floor + B2, paint);
-                        i3++;
-                        i = i4;
-                    }
-                }
-                return;
+    static {
+        List list = Collections.EMPTY_LIST;
+        o = new ns5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
+    }
+
+    public ns5(String str, List list, List list2, List list3, List list4, List list5, List list6, ew4 ew4Var, List list7, boolean z, Map map, List list8, bb4 bb4Var) {
+        super(str, list, z);
+        List list9;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list2.size(); i++) {
+            Uri uri = ((ms5) list2.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
             }
-            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
-            float f4 = 12.0f * floor2;
-            float B3 = zu2.B(getBounds().width(), f4, 2.0f, 0.0f);
-            float B4 = zu2.B(getBounds().height(), f4, 2.0f, 0.0f);
-            int i5 = 0;
-            int i6 = 0;
-            while (i6 < 12) {
-                int i7 = i5;
-                for (int i8 = 0; i8 < 12; i8++) {
-                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
-                    float f5 = (i8 * floor2) + B3;
-                    float f6 = i6 * floor2;
-                    canvas.drawRect(f5, f6 + B4, f5 + floor2, f6 + floor2 + B4, paint);
-                    i7 += 2;
-                }
-                i6++;
-                i5 = i7;
+        }
+        b(arrayList, list3);
+        b(arrayList, list4);
+        b(arrayList, list5);
+        b(arrayList, list6);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
+        this.g = DesugarCollections.unmodifiableList(list4);
+        this.h = DesugarCollections.unmodifiableList(list5);
+        this.i = DesugarCollections.unmodifiableList(list6);
+        this.j = ew4Var;
+        if (list7 != null) {
+            list9 = DesugarCollections.unmodifiableList(list7);
+        } else {
+            list9 = null;
+        }
+        this.k = list9;
+        this.l = DesugarCollections.unmodifiableMap(map);
+        this.m = DesugarCollections.unmodifiableList(list8);
+        this.n = bb4Var;
+    }
+
+    public static void b(ArrayList arrayList, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            Uri uri = ((ls5) list.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
             }
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(32.0f);
+    public static ArrayList c(List list, int i, List list2) {
+        ArrayList arrayList = new ArrayList(list2.size());
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            int i3 = 0;
+            while (true) {
+                if (i3 < list2.size()) {
+                    rub rubVar = (rub) list2.get(i3);
+                    if (rubVar.b == i && rubVar.c == i2) {
+                        arrayList.add(obj);
+                        break;
+                    }
+                    i3++;
+                }
+            }
+        }
+        return arrayList;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(32.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final Object a(List list) {
+        ArrayList c = c(this.e, 0, list);
+        List list2 = Collections.EMPTY_LIST;
+        return new ns5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
     }
 }

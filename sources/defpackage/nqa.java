@@ -1,31 +1,32 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class nqa implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final nra b;
-    public final tsa c;
+import j$.util.Objects;
+import java.util.HashSet;
+public final class nqa {
+    public static final nqa b = new nqa(new HashSet());
+    public static final String c;
+    public final g06 a;
 
-    public nqa(tsa tsaVar, nra nraVar, byte b) {
-        this.a = b;
-        this.c = tsaVar;
-        this.b = nraVar;
+    static {
+        String str = ovc.a;
+        c = "0";
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nra nraVar = this.b;
-        tsa tsaVar = this.c;
-        switch (b) {
-            case 0:
-                tsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nraVar.h.invalidate();
-                return;
-            default:
-                tsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nraVar.h.invalidate();
-                return;
+    public nqa(HashSet hashSet) {
+        this.a = g06.q(hashSet);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof nqa)) {
+            return false;
+        }
+        return this.a.equals(((nqa) obj).a);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 }

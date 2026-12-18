@@ -1,19 +1,41 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-public abstract class ccb extends Drawable {
-    public final void a() {
-        tj2 d = tj2.d();
-        tj2.c();
-        d.d.add(this);
+public final class ccb extends Drawable {
+    public final float a;
+    public final Paint b;
+
+    public ccb(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
-    public abstract void c(boolean z);
+    @Override
+    public final void draw(Canvas canvas) {
+        RectF rectF = cm.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        cm.Q(canvas, rectF, f);
+    }
 
-    public abstract void d();
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
 
-    public abstract void e();
+    @Override
+    public final void setAlpha(int i) {
+    }
 
-    public void b(int i) {
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

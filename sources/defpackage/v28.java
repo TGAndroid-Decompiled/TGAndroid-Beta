@@ -1,8 +1,8 @@
 package defpackage;
 
-import java.util.Comparator;
-public abstract class v28 implements Comparator {
-    public v28 a() {
-        return new qn9(this);
+import android.app.Notification;
+public abstract class v28 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
+        return builder.setAuthenticationRequired(z);
     }
 }

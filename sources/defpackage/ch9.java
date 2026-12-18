@@ -1,51 +1,62 @@
 package defpackage;
 
-import android.util.Log;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
-public final class ch9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public Interpolator e;
-    public boolean f;
-    public int g;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.a;
+public final class ch9 extends TextView {
+    public final byte a;
 
-    public final void a(RecyclerView recyclerView) {
-        int i = this.d;
-        if (i >= 0) {
-            this.d = -1;
-            recyclerView.g0(i);
-            this.f = false;
-        } else if (this.f) {
-            Interpolator interpolator = this.e;
-            if (interpolator != null && this.c < 1) {
-                vrb.b("If you provide an interpolator, you must set a positive duration");
-                return;
-            }
-            int i2 = this.c;
-            if (i2 >= 1) {
-                recyclerView.s0.b(this.a, this.b, i2, interpolator);
-                int i3 = this.g + 1;
-                this.g = i3;
-                if (i3 > 10) {
-                    Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
+    public ch9(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                if (getPaddingLeft() > 0) {
+                    canvas.drawCircle((getPaddingLeft() - cm.M(2.5f)) / 2.0f, cm.M(10.0f), cm.M(2.5f), getPaint());
                 }
-                this.f = false;
+                super.dispatchDraw(canvas);
                 return;
-            }
-            vrb.b("Scroll duration must be a positive number");
-        } else {
-            this.g = 0;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.e = interpolator;
-        this.f = true;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(cm.M(26.0f)), 1073741824));
+                return;
+            case 2:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
+                return;
+        }
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.a) {
+            case 2:
+                super.setText(m14.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 3:
+            default:
+                super.setText(charSequence, bufferType);
+                return;
+            case 4:
+                super.setText(m14.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+        }
     }
 }

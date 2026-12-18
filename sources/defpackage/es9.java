@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class es9 extends jic {
-    public static final int b = 0;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class es9 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    static {
-        jic.h(new jic());
+    public es9(ica icaVar, ArrayList arrayList, HashMap hashMap) {
+        this.a = (byte) 15;
+        this.b = icaVar;
+        this.d = arrayList;
+        this.c = hashMap;
     }
 
     @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        ((fs9) view).g((wl0) kicVar.H, (sq9) kicVar.I);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.es9.run():void");
     }
 
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new fs9(context, cybVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public es9(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

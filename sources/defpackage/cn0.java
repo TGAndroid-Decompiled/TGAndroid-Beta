@@ -1,138 +1,69 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.Shader;
-import android.os.Build;
-import android.view.View;
-import java.util.ArrayList;
-import javax.microedition.khronos.egl.EGLContext;
-public final class cn0 {
-    public boolean a;
-    public final View b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final Object f;
-    public EGLContext g;
-    public final Object h;
-    public int i;
-    public mlb j;
-    public Object k;
-    public Object l;
-    public hn0 m;
-    public final pj0 n;
-    public Bitmap o;
-    public int p;
+import java.lang.ref.WeakReference;
+public final class cn0 extends ife {
+    public final Paint a;
+    public final Paint b;
+    public final Matrix c;
+    public WeakReference d;
+    public BitmapShader e;
+    public final hn0 f;
 
-    public cn0(View view) {
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.h = new Object();
-        this.n = new pj0(0, new uz(this, (byte) 15));
-        this.p = 0;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            arrayList.clear();
-            for (View view2 = view; view2 != null; view2 = (View) view2.getParent()) {
-                arrayList.add(0, view2);
-                if (!(view2.getParent() instanceof View)) {
-                    break;
-                }
-            }
-        }
-        view.addOnAttachStateChangeListener(new id(this, (byte) 3));
+    public cn0(hn0 hn0Var) {
+        this.f = hn0Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Matrix();
+        this.d = new WeakReference(null);
+        paint.setFilterBitmap(true);
     }
 
-    public final void a(EGLContext eGLContext) {
-        synchronized (this.f) {
-            if (this.g == null) {
-                this.g = eGLContext;
-            }
-        }
-    }
-
-    public final Bitmap b() {
-        Bitmap bitmap;
-        hn0 hn0Var = this.m;
-        if (hn0Var == null) {
-            return this.o;
-        }
-        synchronized (hn0Var.n) {
-            if (!hn0Var.q) {
-                bitmap = null;
+    @Override
+    public final void b(Canvas canvas, t95 t95Var) {
+        x95 x95Var = (x95) hn0.w(t95Var);
+        hn0 hn0Var = this.f;
+        gn0 gn0Var = hn0Var.W;
+        int i = hn0Var.c;
+        Bitmap bitmap = x95Var.f;
+        Object obj = this.d.get();
+        Paint paint = this.a;
+        if (bitmap != obj) {
+            this.d = new WeakReference(bitmap);
+            if (bitmap != null && !bitmap.isRecycled()) {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                this.e = bitmapShader;
+                paint.setShader(bitmapShader);
             } else {
-                bitmap = hn0Var.p;
+                this.e = null;
+                paint.setShader(null);
             }
         }
-        if (bitmap == null) {
-            return this.o;
+        if (Color.alpha(hn0Var.x) > 0) {
+            hn0Var.j0.c(canvas, 0);
         }
-        return bitmap;
-    }
-
-    public final boolean c() {
-        if (this.l != null) {
-            return true;
+        if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
+            Matrix b = x95Var.b();
+            Matrix matrix = this.c;
+            matrix.set(b);
+            matrix.postTranslate(-hn0Var.d, -hn0Var.e);
+            this.e.setLocalMatrix(matrix);
+            paint.setAlpha(i);
+            gn0Var.c(canvas, paint);
         }
-        return false;
-    }
-
-    public final void d() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((gn0) obj).b.invalidate();
+        int p1 = j6c.p1(i / 255.0f, hn0Var.y);
+        if (Color.alpha(p1) > 0) {
+            Paint paint2 = this.b;
+            paint2.setColor(p1);
+            gn0Var.c(canvas, paint2);
         }
-        ArrayList arrayList2 = this.e;
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ((Runnable) obj2).run();
-        }
-    }
-
-    public final void e() {
-        hn0 hn0Var = this.m;
-        if (hn0Var != null) {
-            synchronized (hn0Var.n) {
-                hn0Var.q = false;
-            }
-        }
-    }
-
-    public final void f(Bitmap bitmap, boolean z) {
-        int i = this.p;
-        this.p = i + 1;
-        this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
-    }
-
-    public final void g(mlb mlbVar, Object obj) {
-        this.j = mlbVar;
-        this.k = obj;
-        this.i = -14737633;
-        if (obj != null && Build.VERSION.SDK_INT >= 31) {
-            RenderNode renderNode = (RenderNode) obj;
-            RenderNode renderNode2 = new RenderNode("blurRenderNode");
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(bm.M(35.0f), bm.M(35.0f), Shader.TileMode.CLAMP));
-            renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
-            RecordingCanvas beginRecording = renderNode2.beginRecording();
-            beginRecording.drawColor(-14737633);
-            beginRecording.drawRenderNode(renderNode);
-            renderNode2.endRecording();
-            this.l = renderNode2;
-            return;
-        }
-        this.l = null;
     }
 }

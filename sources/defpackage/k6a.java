@@ -1,26 +1,22 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class k6a extends xg9 {
-    public final byte a;
-    public final ko0 b;
+import org.telegram.messenger.voip.NativeInstance;
+public final class k6a implements e21, NativeInstance.BroadcastStateCallback {
+    public final q6a a;
+    public final NativeInstance b;
 
-    public k6a(ko0 ko0Var, byte b) {
-        this.a = b;
-        this.b = ko0Var;
+    public k6a(q6a q6aVar, NativeInstance nativeInstance) {
+        this.a = q6aVar;
+        this.b = nativeInstance;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        ko0 ko0Var = this.b;
-        switch (b) {
-            case 0:
-                ((vl3) ko0Var.c).T();
-                return;
-            default:
-                ((vl3) ko0Var.c).T();
-                return;
-        }
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        cm.f3(new gc1(this.a, this.b, z2, z, (byte) 5));
+    }
+
+    @Override
+    public final void onRejoinRequested() {
+        cm.f3(new ay9(this.a, this.b, (byte) 13));
     }
 }

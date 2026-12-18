@@ -1,80 +1,98 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-public final class fuc extends ReplacementSpan {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class fuc extends LinearLayout implements c6c {
+    public final f6c a;
+    public final ImageView b;
+    public final LinearLayout c;
+    public final TextView d;
+    public final TextView e;
+    public final ImageView f;
+    public boolean h;
+    public boolean n;
+    public int r;
 
-    public fuc(View[] viewArr) {
-        this.a = (byte) 0;
-        this.b = new f73(0.33d, 0.0d, 0.67d, 1.0d);
-        this.c = viewArr;
+    public fuc(Context context, f6c f6cVar) {
+        super(context);
+        setOrientation(0);
+        this.a = f6cVar;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        addView(imageView, zdf.t(40, 40, 19, 12, 0, 12, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(0, cm.M(10.0f), 0, cm.M(10.0f));
+        addView(linearLayout, zdf.q(0, -2, 1.0f, 23, 0, 0, 32, 0));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = wz8.m(linearLayout, textView, zdf.t(-1, -2, 7, 0, 0, 0, 0), context);
+        this.e = m;
+        m.setTextSize(1, 13.0f);
+        linearLayout.addView(m, zdf.s(-1, -2, 7, 0.0f, 4.33f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.f = imageView2;
+        imageView2.setScaleType(scaleType);
+        addView(imageView2, zdf.t(40, 40, 21, 12, 0, 12, 0));
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float interpolation;
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                f73 f73Var = (f73) obj;
-                canvas.save();
-                canvas.translate(f + bm.M(4.0f), i4 / 2.0f);
-                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
-                for (int i6 = 0; i6 < 3; i6++) {
-                    float min = Math.min(1.0f, ((float) (((i6 * 250) + uptimeMillis) % 750)) / 667.0f);
-                    if (min <= 0.425f) {
-                        interpolation = f73Var.getInterpolation(min / 0.425f);
-                    } else {
-                        interpolation = 1.0f - f73Var.getInterpolation((min - 0.425f) / 0.575f);
-                    }
-                    canvas.drawCircle(bm.O((f73Var.getInterpolation(min) * 16.0f) + 1.667f), bm.M(3.0f), bm.O(interpolation * 2.0f), paint);
-                }
-                canvas.restore();
-                for (View view : (View[]) obj2) {
-                    view.invalidate();
-                }
-                return;
-            default:
-                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
-                float f2 = jo4.f(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
-                float M = f + bm.M(8.0f);
-                Paint paint2 = (Paint) obj2;
-                paint2.setStyle(Paint.Style.STROKE);
-                paint2.setStrokeWidth(bm.M(1.1f));
-                paint2.setColor(paint.getColor());
-                canvas.drawCircle(M, f2, bm.M(7.5f), paint2);
-                TextPaint textPaint = (TextPaint) obj;
-                textPaint.setColor(paint.getColor());
-                textPaint.setTextSize(bm.M(10.5f));
-                textPaint.setTextAlign(Paint.Align.CENTER);
-                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
-                canvas.drawText(charSequence, i, i2, M, zu2.A(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, f2), textPaint);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return bm.M(20.0f);
-            default:
-                return bm.M(18.0f);
+    public final void updateColors() {
+        int i;
+        int i2;
+        int i3;
+        if (this.n) {
+            i = j6c.k7;
+        } else if (this.h) {
+            i = j6c.h6;
+        } else {
+            i = j6c.A6;
         }
+        f6c f6cVar = this.a;
+        int u0 = j6c.u0(i, f6cVar);
+        int i4 = this.r;
+        ImageView imageView = this.f;
+        ImageView imageView2 = this.b;
+        if (u0 != i4 || imageView2.getColorFilter() == null || imageView.getColorFilter() == null) {
+            this.r = u0;
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+            imageView2.setColorFilter(new PorterDuffColorFilter(u0, mode));
+            imageView.setColorFilter(new PorterDuffColorFilter(u0, mode));
+        }
+        if (this.n) {
+            i2 = j6c.j7;
+        } else if (this.h) {
+            i2 = j6c.h6;
+        } else {
+            i2 = j6c.A6;
+        }
+        this.d.setTextColor(j6c.u0(i2, f6cVar));
+        if (this.n) {
+            i3 = j6c.j7;
+        } else if (this.h) {
+            i3 = j6c.h6;
+        } else {
+            i3 = j6c.s6;
+        }
+        this.e.setTextColor(j6c.u0(i3, f6cVar));
     }
 
-    public fuc() {
-        this.a = (byte) 1;
-        this.b = new TextPaint(1);
-        this.c = new Paint(1);
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

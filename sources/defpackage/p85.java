@@ -1,83 +1,58 @@
 package defpackage;
 
-import android.app.Activity;
-import android.net.Uri;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class p85 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class p85 implements t95, c95 {
+    public final int a;
+    public final q85 b;
 
-    public p85(pt7 pt7Var, TLObject tLObject, lt7 lt7Var, int i, String str, boolean z) {
-        this.a = (byte) 1;
-        this.d = pt7Var;
-        this.e = tLObject;
-        this.f = lt7Var;
-        this.b = i;
-        this.h = str;
-        this.c = z;
+    public p85(q85 q85Var, int i) {
+        this.b = q85Var;
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p85.run():void");
+    public final int a() {
+        boolean e = nk4.e(this.a);
+        q85 q85Var = this.b;
+        if (e) {
+            return q85Var.s;
+        }
+        return q85Var.q;
     }
 
-    public p85(ci8 ci8Var, String str, int i, TLObject tLObject, boolean z, TLRPC.User user) {
-        this.a = (byte) 2;
-        this.d = ci8Var;
-        this.e = str;
-        this.b = i;
-        this.f = tLObject;
-        this.c = z;
-        this.h = user;
+    @Override
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        this.b.b(this.a, canvas, rectF, i, f, f2);
     }
 
-    public p85(mr9 mr9Var, Uri uri, boolean z, String str, int i, wl0 wl0Var) {
-        this.a = (byte) 3;
-        this.d = mr9Var;
-        this.e = uri;
-        this.c = z;
-        this.f = str;
-        this.b = i;
-        this.h = wl0Var;
+    @Override
+    public final int e() {
+        boolean e = nk4.e(this.a);
+        q85 q85Var = this.b;
+        if (e) {
+            return q85Var.n;
+        }
+        return q85Var.m;
     }
 
-    public p85(Activity activity, int i, TLRPC.InputGroupCall inputGroupCall, boolean z, TLRPC.GroupCall groupCall, HashSet hashSet) {
-        this.a = (byte) 6;
-        this.d = activity;
-        this.b = i;
-        this.e = inputGroupCall;
-        this.c = z;
-        this.f = groupCall;
-        this.h = hashSet;
+    @Override
+    public final int f() {
+        boolean e = nk4.e(this.a);
+        q85 q85Var = this.b;
+        if (e) {
+            return q85Var.r;
+        }
+        return q85Var.p;
     }
 
-    public p85(Object obj, TLObject tLObject, int i, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = tLObject;
-        this.b = i;
-        this.f = obj2;
-        this.h = obj3;
-        this.c = z;
+    @Override
+    public final boolean g() {
+        return true;
     }
 
-    public p85(c cVar, boolean z, b95 b95Var, TL_wallet.proofChallenge proofchallenge, int i, vmc vmcVar) {
-        this.a = (byte) 0;
-        this.d = cVar;
-        this.c = z;
-        this.e = b95Var;
-        this.f = proofchallenge;
-        this.b = i;
-        this.h = vmcVar;
+    @Override
+    public final void t(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.c(f, f2, f3, f4, this.a, canvas);
     }
 }

@@ -1,43 +1,32 @@
 package defpackage;
 
-import java.io.InputStream;
-public final class rb9 extends u61 {
-    public final long d;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+public final class rb9 extends View {
+    public final sb9 a;
 
-    public rb9(InputStream inputStream, long j, long j2) {
-        super(inputStream, j);
-        this.d = j + j2;
-    }
-
-    public final long e() {
-        return this.d - this.b;
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        long j = this.b;
-        long j2 = this.d;
-        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
-            return -1;
-        }
-        return super.read(bArr, i, i2);
+    public rb9(sb9 sb9Var, Context context) {
+        super(context);
+        this.a = sb9Var;
     }
 
     @Override
-    public final long skip(long j) {
-        long j2 = this.b;
-        long j3 = this.d;
-        if (j2 + j > j3) {
-            j = (int) (j3 - j2);
-        }
-        return super.skip(j);
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
     @Override
-    public final int read() {
-        if (this.b == this.d) {
-            return -1;
+    public final void onDraw(Canvas canvas) {
+        sb9 sb9Var = this.a;
+        RectF rectF = sb9Var.H;
+        Bitmap bitmap = sb9Var.K;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawBitmap(sb9Var.K, (Rect) null, rectF, sb9Var.y);
         }
-        return super.read();
     }
 }

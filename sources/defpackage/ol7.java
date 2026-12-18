@@ -1,29 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ol7 implements Runnable {
-    public final cm7 a;
-    public final String b;
-    public final long c;
-    public final TLRPC.Reaction d;
-    public final short e;
-    public final int f;
-    public final boolean h;
-    public final zmc n;
+import java.util.Comparator;
+public final class ol7 implements Comparator {
+    public final byte a;
+    public final ep7 b;
 
-    public ol7(cm7 cm7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, zmc zmcVar) {
-        this.a = cm7Var;
-        this.b = str;
-        this.c = j;
-        this.d = reaction;
-        this.e = i;
-        this.f = i2;
-        this.h = z;
-        this.n = zmcVar;
+    public ol7(ep7 ep7Var, byte b) {
+        this.a = b;
+        this.b = ep7Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ol7.run():void");
+    public final int compare(java.lang.Object r12, java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ol7.compare(java.lang.Object, java.lang.Object):int");
     }
 }

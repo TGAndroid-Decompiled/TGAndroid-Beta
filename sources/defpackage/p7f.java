@@ -1,9 +1,4 @@
 package defpackage;
-public abstract class p7f {
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        bbd.f(str);
-    }
+public interface p7f {
+    byte[] a(int i, int i2, byte[] bArr);
 }

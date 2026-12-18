@@ -1,28 +1,63 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class jq6 implements RequestDelegate {
-    public final byte a;
-    public final yq6 b;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
+public final class jq6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
 
-    public jq6(yq6 yq6Var, byte b) {
-        this.a = b;
-        this.b = yq6Var;
+    public jq6(String str, String str2) {
+        boolean z;
+        String m;
+        mif.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        if (str.length() <= 23) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = z;
+        if (TextUtils.isEmpty(str2)) {
+            m = null;
+        } else {
+            m = ny6.m("[", str2, "] ");
+        }
+        this.c = m;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        yq6 yq6Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new qo6(yq6Var, tL_error, (byte) 1));
-                return;
-            default:
-                bm.f3(new iq6(yq6Var, tL_error, tLObject, (byte) 1));
-                return;
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr), exc);
+            }
         }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr));
+            }
+        }
+    }
+
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
+    }
+
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
+        }
+        String str2 = this.c;
+        if (!TextUtils.isEmpty(str2)) {
+            return String.valueOf(str2).concat(str);
+        }
+        return str;
     }
 }

@@ -1,8 +1,4 @@
 package defpackage;
-public final class sq9 {
-    public final mr9 a;
-
-    public sq9(mr9 mr9Var) {
-        this.a = mr9Var;
-    }
+public interface sq9 {
+    void j(long j, jd8 jd8Var);
 }

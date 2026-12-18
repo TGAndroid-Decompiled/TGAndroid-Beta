@@ -1,43 +1,36 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class j99 {
-    public TLRPC.Document A;
-    public TL_stars.TL_starGiftUnique B;
-    public long C;
-    public Bitmap D;
-    public long E;
-    public k89 F;
-    public boolean G;
-    public byte a;
-    public Drawable[] b;
-    public qm c;
-    public qm d;
-    public Bitmap e;
-    public Bitmap f;
-    public long g;
-    public boolean h;
-    public int j;
-    public Bitmap k;
-    public Bitmap l;
-    public Bitmap m;
-    public Bitmap n;
-    public int o;
-    public int p;
-    public int r;
-    public PorterDuffColorFilter u;
-    public long[] w;
-    public boolean[] x;
-    public long[] y;
-    public TLRPC.Document z;
-    public final Paint i = new Paint(2);
-    public int q = -1;
-    public int s = -1;
-    public int t = -1;
-    public final Paint v = new Paint(2);
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class j99 implements yvc {
+    public final byte a;
+    public final ea9 b;
+
+    public j99(ea9 ea9Var, byte b) {
+        this.a = b;
+        this.b = ea9Var;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        ea9 ea9Var = this.b;
+        switch (b) {
+            case 0:
+                ea9Var.f(true);
+                o3d o3dVar = ea9Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                o3dVar.f(i, ea9Var.e.f(i) + 1);
+                e eVar = ea9Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).C3(true);
+                }
+                ea9Var.r();
+                return;
+            default:
+                ea9Var.e.b(new j99(ea9Var, (byte) 0), (String) obj);
+                return;
+        }
+    }
 }

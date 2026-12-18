@@ -1,12 +1,32 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class gkd implements xo {
-    public final boolean equals(Object obj) {
-        return obj instanceof gkd;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public class gkd {
+    public final String a;
+    public final LinkedHashMap b;
+
+    public gkd(String str) {
+        if (mnf.a(str)) {
+            this.a = str;
+            this.b = new LinkedHashMap();
+            return;
+        }
+        nn6.k("'name' is not a valid token.");
+        throw null;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{gkd.class});
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
+        }
+        return sb.toString();
     }
 }

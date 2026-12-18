@@ -1,75 +1,21 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public class p02 extends jb9 {
-    public final gn E;
-    public final m02 F;
-    public n02 r;
-    public o02 s;
-    public final byte w;
-    public boolean x;
-    public Drawable y;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class p02 extends ns0 {
+    public final ChatActivityEnterView H;
 
-    public p02(Context context, int i) {
-        super(context);
-        this.E = new gn(this, 0L, 320L, f73.h);
-        this.F = new m02(this, (byte) 0);
-        this.w = i;
-    }
-
-    public n02 getCurrentState() {
-        return this.r;
-    }
-
-    public final void j(defpackage.n02 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p02.j(n02, boolean):void");
+    public p02(ChatActivityEnterView chatActivityEnterView, Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        this.H = chatActivityEnterView;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.E.d(this.x);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        if (d < 1.0f) {
-            if (d > 0.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            } else {
-                canvas2 = canvas;
-                canvas2.save();
-            }
-            float z = jo4.z(1.0f, d, 0.6f, 0.4f);
-            canvas2.scale(z, z, width, height);
-            super.onDraw(canvas);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ChatActivityEnterView chatActivityEnterView = this.H;
+        if (chatActivityEnterView.Z0 != null && chatActivityEnterView.g4 == 1) {
+            chatActivityEnterView.R3.h(f);
         }
-        if (d > 0.0f) {
-            Drawable drawable = this.y;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(2131232126).mutate();
-                this.y = drawable;
-            }
-            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
-            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
-            int i = (int) width;
-            int i2 = (int) height;
-            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
-            this.y.setColorFilter(getColorFilter());
-            this.y.setAlpha((int) (255.0f * d));
-            canvas2.save();
-            float f = (d * 0.6f) + 0.4f;
-            canvas2.scale(f, f, width, height);
-            this.y.draw(canvas2);
-            canvas2.restore();
-        }
-    }
-
-    public p02(Context context) {
-        this(context, 32);
     }
 }

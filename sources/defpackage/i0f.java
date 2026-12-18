@@ -1,20 +1,17 @@
 package defpackage;
-public enum i0f implements tmd {
-    SOURCE_UNKNOWN(0),
-    BITMAP(1),
-    BYTEARRAY(2),
-    BYTEBUFFER(3),
-    FILEPATH(4),
-    ANDROID_MEDIA_IMAGE(5);
-    
-    public final byte a;
+public final class i0f implements j58 {
+    public static final i0f a = new Object();
 
-    i0f(int i) {
-        this.a = i;
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

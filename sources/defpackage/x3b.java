@@ -1,40 +1,20 @@
 package defpackage;
+public final class x3b extends w03 {
+    public Object a;
+    public lw7 b;
+    public Object c;
+    public final a4b d;
+    public int e;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class x3b {
-    public final jk a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final ik c;
+    public x3b(a4b a4bVar, v03 v03Var) {
+        super(v03Var);
+        this.d = a4bVar;
+    }
 
-    public x3b(jk jkVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = jkVar;
-        this.b = tL_payments_paymentFormStarGift;
-        g7b[][] g7bVarArr = g7b.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
-            }
-        } else {
-            j = 0;
-        }
-        jk jkVar2 = jk.a;
-        if (jkVar == jkVar2) {
-            this.c = ik.h(j, jkVar2);
-            return;
-        }
-        jk jkVar3 = jk.b;
-        if (jkVar == jkVar3) {
-            this.c = ik.j(j, jkVar3);
-        } else {
-            this.c = ik.j(0L, jkVar2);
-        }
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.c(null, this);
     }
 }

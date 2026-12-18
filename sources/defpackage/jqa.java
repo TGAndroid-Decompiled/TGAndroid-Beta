@@ -1,40 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-public final class jqa extends hoa {
-    public final tsa m0;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
+public final class jqa implements View.OnClickListener {
+    public final zra a;
+    public final TLRPC.TL_authorization b;
+    public final SessionsActivity c;
+    public final kqa d;
 
-    public jqa(tsa tsaVar, Context context, cyb cybVar) {
-        super(0, cybVar, context);
-        this.m0 = tsaVar;
+    public jqa(kqa kqaVar, zra zraVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = kqaVar;
+        this.a = zraVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
     @Override
-    public final boolean d(db7 db7Var) {
-        ArrayList arrayList;
-        long playlistTopicId;
-        tsa tsaVar = this.m0;
-        isa[] isaVarArr = tsaVar.w1;
-        if (!db7.T4(db7Var.k) && !db7Var.i4()) {
-            if (!db7Var.K3()) {
-                return false;
-            }
-            MediaController y = MediaController.y();
-            ArrayList arrayList2 = isaVarArr[4].a;
-            long j = tsaVar.f1;
-            playlistTopicId = tsaVar.getPlaylistTopicId();
-            return y.m0(arrayList2, db7Var, j, true, null, playlistTopicId);
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.l1.getParentActivity());
+        String M0 = on6.M0(2131743724, null);
+        ee eeVar = alertDialog$Builder.a;
+        eeVar.X = M0;
+        eeVar.V = on6.M0(2131754058, null);
+        alertDialog$Builder.j(on6.M0(2131743729, null), new xj8(this, this.a, this.b, (byte) 12));
+        alertDialog$Builder.g(on6.M0(2131752564, null), null);
+        this.c.showDialog(eeVar);
+        TextView textView = (TextView) eeVar.d(-1);
+        if (textView != null) {
+            m7c.X(textView, j6c.k7, null);
         }
-        boolean Q = MediaController.y().Q(db7Var);
-        MediaController y2 = MediaController.y();
-        if (Q) {
-            arrayList = isaVarArr[4].a;
-        } else {
-            arrayList = null;
-        }
-        y2.q0(arrayList, false);
-        return Q;
     }
 }

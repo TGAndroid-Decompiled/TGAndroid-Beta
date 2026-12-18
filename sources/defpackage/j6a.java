@@ -1,13 +1,18 @@
 package defpackage;
 
-import org.telegram.ui.Components.NumberTextView;
-public final class j6a extends NumberTextView {
-    public static final int x = 0;
-    public int w;
+import org.telegram.messenger.voip.NativeInstance;
+public final class j6a implements Runnable {
+    public final byte a;
+    public final NativeInstance b;
+
+    public j6a(NativeInstance nativeInstance, byte b) {
+        this.a = b;
+        this.b = nativeInstance;
+    }
 
     @Override
-    public final void setTextColor(int i) {
-        super.setTextColor(i);
-        this.w = i;
+    public final void run() {
+        byte b = this.a;
+        this.b.stopGroup();
     }
 }

@@ -1,55 +1,70 @@
 package defpackage;
 
-import android.app.Activity;
-public final class rf8 implements cnc {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class rf8 extends AnimatorListenerAdapter {
     public final byte a;
-    public final String[] b;
-    public final Activity c;
-    public final cnc d;
+    public final boolean b;
+    public final lg8 c;
 
-    public rf8(String[] strArr, Activity activity, cnc cncVar, byte b) {
+    public rf8(lg8 lg8Var, boolean z, byte b) {
         this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = cncVar;
+        this.c = lg8Var;
+        this.b = z;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        boolean z = false;
-        cnc cncVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
-        int[] iArr = (int[]) obj;
+        lg8 lg8Var = this.c;
         switch (b) {
             case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    }
+                AnimatorSet animatorSet = lg8Var.Q;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    lg8Var.Q = null;
+                    return;
                 }
-                cncVar.a(Boolean.valueOf(z));
                 return;
             default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < length2) {
-                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                            i2++;
-                        }
+                AnimatorSet animatorSet2 = lg8Var.Q;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    lg8Var.Q = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        lg8 lg8Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = lg8Var.Q;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        lg8Var.R.setVisibility(4);
+                        return;
                     } else {
-                        z = true;
+                        lg8Var.P.getContentView().setVisibility(4);
+                        return;
                     }
                 }
-                cncVar.a(Boolean.valueOf(z));
+                return;
+            default:
+                AnimatorSet animatorSet2 = lg8Var.Q;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        lg8Var.T.setVisibility(4);
+                        return;
+                    } else {
+                        lg8Var.S.setVisibility(4);
+                        return;
+                    }
+                }
                 return;
         }
     }

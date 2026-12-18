@@ -1,6 +1,8 @@
 package defpackage;
 
-import android.net.Uri;
-public interface z68 {
-    Object s(Uri uri, ga3 ga3Var);
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface z68 {
+    ue6 value();
 }

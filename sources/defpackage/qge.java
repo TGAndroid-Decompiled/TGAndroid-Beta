@@ -1,30 +1,17 @@
 package defpackage;
+public final class qge implements j58 {
+    public static final qge a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class qge extends whf {
-    public final hza a = new hza((byte) 17);
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        hza hzaVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) hzaVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) hzaVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new fge(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw new ClassCastException();
     }
 }

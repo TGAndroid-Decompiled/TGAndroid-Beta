@@ -1,31 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class a1d extends y1d {
-    public final m1d m0;
+import android.view.Surface;
+import java.util.List;
+public interface a1d {
+    Surface a();
 
-    public a1d(m1d m1dVar, Context context) {
-        super(context);
-        this.m0 = m1dVar;
-    }
+    void b();
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        m1d m1dVar = this.m0;
-        if (m1dVar.r > 0 && getMeasuredHeight() > m1dVar.r) {
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            int paddingBottom = getPaddingBottom() + getPaddingTop();
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, m1dVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
-        }
-    }
+    boolean c();
 
-    @Override
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        m1d m1dVar = this.m0;
-        m1dVar.d1(m1dVar.F0);
-        m1dVar.e1(fArr);
-    }
+    void d();
+
+    void e(float f);
+
+    void f(Surface surface, h4b h4bVar);
+
+    boolean g(long j, y0d y0dVar);
+
+    void h();
+
+    void i();
+
+    void j(long j);
+
+    void k(int i);
+
+    void l();
+
+    boolean m(ew4 ew4Var);
+
+    void n(boolean z);
+
+    void o(List list);
+
+    void p(long j, long j2);
+
+    void q(boolean z);
+
+    boolean r(boolean z);
+
+    void release();
+
+    void s(jyc jycVar);
+
+    void t(ah3 ah3Var);
+
+    boolean u();
+
+    void v(int i, long j, ew4 ew4Var, List list);
+
+    void w();
 }

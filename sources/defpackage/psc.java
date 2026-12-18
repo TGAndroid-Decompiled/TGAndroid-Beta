@@ -1,8 +1,42 @@
 package defpackage;
-public interface psc {
-    void a(int i);
+public final class psc extends pg3 {
+    public final qsc F;
 
-    void b(float f, int i, int i2);
+    public psc(qsc qscVar) {
+        this.F = qscVar;
+    }
 
-    void c(int i);
+    @Override
+    public final void M() {
+        qsc qscVar = this.F;
+        if (qscVar.g1()) {
+            qscVar.invalidate();
+        }
+        qscVar.M1();
+    }
+
+    @Override
+    public final void O() {
+        qsc qscVar = this.F;
+        if (qscVar.g1()) {
+            qscVar.invalidate();
+        }
+        qscVar.M1();
+    }
+
+    @Override
+    public final void P(co9 co9Var) {
+        qsc qscVar = this.F;
+        qscVar.invalidate();
+        qscVar.M1();
+    }
+
+    @Override
+    public final void Q() {
+        qsc qscVar = this.F;
+        if (qscVar.g1()) {
+            qscVar.invalidate();
+        }
+        qscVar.M1();
+    }
 }

@@ -1,47 +1,17 @@
 package defpackage;
-public final class o7e extends i7e {
-    public static final o7e e = new o7e(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class o7e implements j58 {
+    public static final o7e a = new Object();
 
-    public o7e(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        lhf.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.d;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

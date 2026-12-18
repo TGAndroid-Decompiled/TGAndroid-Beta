@@ -1,17 +1,29 @@
 package defpackage;
-public final class z3e implements iz7 {
-    public static final z3e a = new Object();
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class z3e extends g0e {
+    public final e4e h;
+
+    public z3e(e4e e4eVar) {
+        super((byte) 0);
+        this.h = e4eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        e4e e4eVar = this.h;
+        juf.a(i, e4eVar.r ? 1 : 0);
+        Object[] objArr = e4eVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

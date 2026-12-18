@@ -1,103 +1,76 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.LayoutInflater;
 import android.view.View;
-public final class j77 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final float c;
-    public final KeyEvent.Callback d;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class j77 extends gn9 {
+    public final ArrayList c = new ArrayList();
+    public final LayoutInflater d;
+    public final Drawable e;
+    public final Drawable f;
+    public final Drawable h;
+    public final Drawable n;
+    public final k77 r;
 
-    public j77(KeyEvent.Callback callback, boolean z, float f, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = z;
-        this.c = f;
+    public j77(k77 k77Var) {
+        this.r = k77Var;
+        Context context = k77Var.n;
+        this.d = LayoutInflater.from(context);
+        this.e = nff.d(context, 2130968868);
+        this.f = nff.d(context, 2130968877);
+        this.h = nff.d(context, 2130968874);
+        this.n = nff.d(context, 2130968873);
+        D();
+    }
+
+    public final void D() {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        k77 k77Var = this.r;
+        arrayList.add(new h77(k77Var.n.getString(2131689641)));
+        ArrayList arrayList2 = k77Var.s;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(new h77((h87) obj));
+        }
+        f();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        byte b = this.a;
-        boolean z = this.b;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (!z) {
-                    super/*android.app.Dialog*/.dismiss();
-                    return;
-                }
-                return;
-            default:
-                x3a x3aVar = (x3a) callback;
-                uyb uybVar = x3aVar.e;
-                x3aVar.i0 = null;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                x3aVar.j0 = f;
-                for (int i = 0; i < uybVar.getChildCount(); i++) {
-                    uybVar.getChildAt(i).invalidate();
-                }
-                uybVar.invalidate();
-                x3aVar.p();
-                if (!z) {
-                    float childCount = x3aVar.l0 * uybVar.getChildCount();
-                    float f2 = this.c;
-                    float scrollX = (x3aVar.getScrollX() + f2) / (x3aVar.k0 * uybVar.getChildCount());
-                    float measuredWidth = (childCount - x3aVar.getMeasuredWidth()) / childCount;
-                    if (scrollX > measuredWidth) {
-                        f2 = 0.0f;
-                        scrollX = measuredWidth;
-                    }
-                    float f3 = childCount * scrollX;
-                    if (f3 - f2 < 0.0f) {
-                        f3 = f2;
-                    }
-                    x3aVar.m0 = (x3aVar.getScrollX() + f2) - f3;
-                    int i2 = (int) (f3 - f2);
-                    x3aVar.n0 = i2;
-                    if (i2 < 0) {
-                        x3aVar.n0 = 0;
-                    }
-                    for (int i3 = 0; i3 < uybVar.getChildCount(); i3++) {
-                        View childAt = uybVar.getChildAt(i3);
-                        if (childAt instanceof vdb) {
-                            ((vdb) childAt).setExpanded(false);
-                        }
-                        childAt.getLayoutParams().width = bm.M(33.0f);
-                    }
-                    x3aVar.h0 = false;
-                    x3aVar.getLayoutParams().height = bm.M(36.0f);
-                    uybVar.requestLayout();
-                    return;
-                }
-                return;
-        }
+    public final int b() {
+        return this.c.size();
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                super.onAnimationStart(animator);
-                k77 k77Var = ((l77) this.d).E;
-                k77Var.setVisibility(0);
-                if (this.b) {
-                    float f = this.c;
-                    k77Var.setScaleX(f);
-                    k77Var.setScaleY(f);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final int d(int i) {
+        return ((h77) this.c.get(i)).b;
+    }
+
+    @Override
+    public final void t(defpackage.co9 r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j77.t(co9, int):void");
+    }
+
+    @Override
+    public final co9 x(ViewGroup viewGroup, int i) {
+        LayoutInflater layoutInflater = this.d;
+        if (i != 1) {
+            if (i == 2) {
+                return new i77(this, layoutInflater.inflate(2131492934, viewGroup, false));
+            }
+            wzb.a();
+            return null;
         }
+        View inflate = layoutInflater.inflate(2131492933, viewGroup, false);
+        ?? co9Var = new co9(inflate);
+        co9Var.v = (TextView) inflate.findViewById(2131296568);
+        return co9Var;
     }
 }

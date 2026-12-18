@@ -1,39 +1,17 @@
 package defpackage;
+public final class pl0 {
+    public final ew5 a;
 
-import org.telegram.messenger.video.AudioConversions;
-public final class pl0 extends p10 {
-    public final long b;
-    public int c;
-
-    public pl0(long j) {
-        this.b = j;
-    }
-
-    @Override
-    public final short a() {
-        if (c()) {
-            this.c--;
-            return (short) 0;
+    public pl0(ew5 ew5Var, byte b) {
+        switch (b) {
+            case 1:
+                mif.h(ew5Var);
+                this.a = ew5Var;
+                return;
+            default:
+                mif.h(ew5Var);
+                this.a = ew5Var;
+                return;
         }
-        lm4.j("Audio input has no remaining value.");
-        return (short) 0;
-    }
-
-    @Override
-    public final boolean c() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d() {
-        this.c = 0;
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        this.c = AudioConversions.usToShorts(this.b, i, i2);
     }
 }

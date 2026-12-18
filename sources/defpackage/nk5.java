@@ -1,52 +1,92 @@
 package defpackage;
-public final class nk5 {
-    public final hcc a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public long g;
-    public long h;
 
-    public nk5(hcc hccVar) {
-        this.a = hccVar;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.widget.ImageView;
+public final class nk5 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public ImageView g;
+
+    public nk5() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.d = 1.0f;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(cm.M(1.5f));
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        boolean z;
-        if (this.c) {
-            int i3 = this.f;
-            int i4 = (i + 1) - i3;
-            if (i4 < i2) {
-                if (((bArr[i4] & 192) >> 6) == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                this.d = z;
-                this.c = false;
-                return;
-            }
-            this.f = (i2 - i) + i3;
-        }
-    }
-
-    public final void b(int i, long j, boolean z) {
-        boolean z2;
-        if (this.h != -9223372036854775807L) {
-            z2 = true;
+    @Override
+    public final void draw(Canvas canvas) {
+        int i;
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        canvas.drawCircle(centerX, centerY, cm.M(10.0f), this.a);
+        if (this.f) {
+            i = -1147527;
         } else {
-            z2 = false;
+            i = -1;
         }
-        o7f.p(z2);
-        if (this.e == 182 && z && this.b) {
-            boolean z3 = this.d;
-            long j2 = this.h;
-            this.a.a(j2, z3 ? 1 : 0, (int) (j - this.g), i, null);
+        Paint paint = this.b;
+        paint.setColor(i);
+        paint.setAlpha((int) (this.d * 255.0f));
+        canvas.drawCircle(centerX, centerY, cm.M(5.0f), paint);
+        if (this.f) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.c;
+            if (j > 17) {
+                j = 17;
+            }
+            this.c = elapsedRealtime;
+            boolean z = this.e;
+            if (!z) {
+                float f = (((float) j) / 2000.0f) + this.d;
+                this.d = f;
+                if (f >= 1.0f) {
+                    this.d = 1.0f;
+                    this.e = true;
+                }
+            } else if (z) {
+                float f2 = this.d - (((float) j) / 2000.0f);
+                this.d = f2;
+                if (f2 < 0.5f) {
+                    this.d = 0.5f;
+                    this.e = false;
+                }
+            }
+            this.g.invalidate();
         }
-        if (this.e != 179) {
-            this.g = j;
-        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return cm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return cm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,12 +1,6 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class zab extends cm1 {
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(gyb.v0(null, gyb.X5, false));
-        }
-        super.onDraw(canvas);
-    }
+import org.telegram.tgnet.tl.TL_stars;
+public interface zab {
+    void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z);
 }

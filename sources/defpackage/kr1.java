@@ -1,58 +1,45 @@
 package defpackage;
 
-import android.text.style.CharacterStyle;
-public final class kr1 extends u11 {
-    public final byte d;
-    public final int e;
-    public final yd2 f;
-    public final gw1 g;
-    public final Object h;
+import android.view.View;
+public final class kr1 implements View.OnAttachStateChangeListener {
+    public final byte a;
+    public final pm b;
 
-    public kr1(gw1 gw1Var, int i, Object obj, yd2 yd2Var, byte b) {
-        this.d = b;
-        this.g = gw1Var;
-        this.e = i;
-        this.h = obj;
-        this.f = yd2Var;
+    public kr1(pm pmVar, byte b) {
+        this.a = b;
+        this.b = pmVar;
     }
 
     @Override
-    public final void c(boolean z) {
-        switch (this.d) {
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        pm pmVar = this.b;
+        switch (b) {
             case 0:
-                if (!z) {
-                    bm.g3(new be(this, this.e, (byte) 16), 240L);
-                    return;
-                }
+                pmVar.a();
+                return;
+            case 1:
+                pmVar.a();
                 return;
             default:
-                if (!z) {
-                    bm.g3(new be(this, this.e, (byte) 18), 240L);
-                    return;
-                }
+                pmVar.a();
                 return;
         }
     }
 
     @Override
-    public final void d() {
-        byte b = this.d;
-        yd2 yd2Var = this.f;
-        Object obj = this.h;
-        int i = this.e;
-        gw1 gw1Var = this.g;
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        pm pmVar = this.b;
         switch (b) {
             case 0:
-                gw1Var.xc = i;
-                gw1Var.yc = 1;
-                gw1Var.zc = (CharacterStyle) obj;
-                yd2Var.invalidate();
+                pmVar.b();
+                return;
+            case 1:
+                pmVar.b();
                 return;
             default:
-                gw1Var.xc = i;
-                gw1Var.yc = 3;
-                gw1Var.Ac = (String) obj;
-                yd2Var.invalidate();
+                pmVar.b();
                 return;
         }
     }

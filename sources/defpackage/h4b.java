@@ -1,41 +1,48 @@
 package defpackage;
+public final class h4b {
+    public static final h4b c = new h4b(-1, -1);
+    public final int a;
+    public final int b;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class h4b extends Drawable {
-    public final float a;
-    public final Paint b;
-
-    public h4b(float f, int i) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = f;
-        paint.setColor(i);
+    static {
+        new h4b(0, 0);
+        String str = ovc.a;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = bm.P;
-        rectF.set(getBounds());
-        Paint paint = this.b;
-        float f = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        bm.Q(canvas, rectF, f);
+    public h4b(int i, int i2) {
+        boolean z;
+        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        nif.f(z);
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof h4b) {
+            h4b h4bVar = (h4b) obj;
+            if (this.a == h4bVar.a && this.b == h4bVar.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void setAlpha(int i) {
+    public final int hashCode() {
+        int i = this.a;
+        return this.b ^ ((i << 16) | (i >>> 16));
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final String toString() {
+        return this.a + "x" + this.b;
     }
 }

@@ -1,29 +1,25 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class hg7 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final oj7 b;
-    public final int c;
-
-    public hg7(oj7 oj7Var, int i, byte b) {
-        this.a = b;
-        this.b = oj7Var;
-        this.c = i;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class hg7 extends TLRPC.TL_messageMediaStory {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.via_mention = inputSerializedData.readBool(z);
+        this.peer = ep7.s1(ztc.w0).y1(this.user_id);
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.c;
-        oj7 oj7Var = this.b;
-        switch (b) {
-            case 0:
-                oj7Var.getConnectionsManager().cancelRequest(i, true);
-                return;
-            default:
-                oj7Var.getConnectionsManager().cancelRequest(i, true);
-                return;
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946147811);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.id);
+        this.storyItem.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.via_mention);
     }
 }

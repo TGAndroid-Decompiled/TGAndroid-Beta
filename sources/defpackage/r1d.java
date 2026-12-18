@@ -1,35 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-public final class r1d extends FrameLayout {
-    private final Path a;
+import android.os.Build;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.Map;
+import java.util.WeakHashMap;
+public final class r1d implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
+    public final WeakHashMap a = new WeakHashMap();
 
-    public r1d(Context context) {
-        super(context);
-        this.a = new Path();
-        setClipChildren(false);
-        setClipToPadding(false);
+    @Override
+    public final void onGlobalLayout() {
+        boolean z;
+        int i;
+        if (Build.VERSION.SDK_INT < 28) {
+            for (Map.Entry entry : this.a.entrySet()) {
+                View view = (View) entry.getKey();
+                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
+                if (view.isShown() && view.getWindowVisibility() == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (booleanValue != z) {
+                    if (z) {
+                        i = 16;
+                    } else {
+                        i = 32;
+                    }
+                    c2d.h(i, view);
+                    entry.setValue(Boolean.valueOf(z));
+                }
+            }
+        }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int save = canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restoreToCount(save);
+    public final void onViewAttachedToWindow(View view) {
+        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
-        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
-        this.a.offset(getPaddingLeft(), getPaddingTop());
+    public final void onViewDetachedFromWindow(View view) {
     }
 }

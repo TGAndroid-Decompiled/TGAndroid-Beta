@@ -1,49 +1,47 @@
 package defpackage;
 
-import java.util.function.IntSupplier;
-public final class ru2 extends lu2 {
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+public final class ru2 extends pu2 {
     public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+    public boolean e;
+    public final byte f;
 
-    public final void u() {
-        this.h = 25;
+    public ru2(byte b) {
+        super((byte) 0);
+        this.f = b;
     }
 
-    public final su2 v(yu2 yu2Var) {
-        boolean z;
-        pz9 pz9Var;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            pz9Var = intSupplier;
-        } else {
-            int i = this.d;
-            if (i >= this.f && i <= this.g) {
-                z = true;
-            } else {
-                z = false;
-            }
-            r(z, Integer.valueOf(i));
-            pz9Var = new pz9(this.d);
+    public final void u(Canvas canvas, qgd qgdVar, int i, int i2) {
+        r(qgdVar.k, qgdVar);
+        Paint paint = (Paint) this.a;
+        Shader shader = paint.getShader();
+        BitmapShader bitmapShader = ((yta) this.b).d;
+        if (shader != bitmapShader) {
+            paint.setShader(bitmapShader);
         }
-        su2 su2Var = new su2(s(), pz9Var, this.f, this.g, this.h, this.a);
-        q(yu2Var, su2Var);
-        return su2Var;
-    }
-
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
-    }
-
-    public final void x(int i, int i2) {
-        if (i <= i2) {
-            this.f = i;
-            this.g = i2;
-            return;
+        if (!this.e || this.d != i2) {
+            this.e = true;
+            this.d = i2;
+            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
         }
-        ji6.j(o40.i(i, i2, "range ", ".."));
+        paint.setColor(i);
+        c(canvas, qgdVar);
+    }
+
+    @Override
+    public final void v(Canvas canvas, qgd qgdVar) {
+        switch (this.f) {
+            case 0:
+                u(canvas, qgdVar, qgdVar.b(), -16777216);
+                return;
+            default:
+                u(canvas, qgdVar, qgdVar.e(), qgdVar.j);
+                return;
+        }
     }
 }

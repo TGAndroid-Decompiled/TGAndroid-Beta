@@ -1,42 +1,58 @@
 package defpackage;
+public abstract class j9a {
+    public final qw7 a;
+    public final int b;
+    public final es7 c;
+    public boolean d;
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class j9a extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final Integer b;
-    public final paa c;
-
-    public j9a(paa paaVar, Integer num) {
-        this.c = paaVar;
-        this.b = num;
+    public j9a(ew4 ew4Var, qw7 qw7Var) {
+        this.a = qw7Var;
+        this.c = ew4Var.m;
+        this.b = xnf.b(ew4Var.t);
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        float intValue;
-        paa paaVar = this.c;
-        byte b = paaVar.e1;
-        Integer num = this.b;
-        if (num == null) {
-            intValue = view.getWidth() / 2.0f;
-        } else {
-            intValue = num.intValue();
-        }
-        float M = intValue + bm.M(20.0f);
-        float width = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean m = paaVar.m();
-        Rect rect = this.a;
+    public static String i(ew4 ew4Var, uz5 uz5Var) {
+        String str = ew4Var.t;
+        rp2 rp2Var = ew4Var.L;
+        str.getClass();
+        boolean m = ns7.m(str);
+        ?? nz5Var = new nz5(4);
+        nz5Var.f(str);
         if (m) {
-            int paddingLeft = (int) ((M - (paaVar.b1 * M)) + view.getPaddingLeft());
-            float z = jo4.z(1.0f, paaVar.c1, height, view.getPaddingTop());
-            rect.set(paddingLeft, (int) jo4.z(1.0f, paaVar.c1, bm.M(b), z), (int) (((width - M) * paaVar.b1) + view.getPaddingLeft() + M), (int) jo4.z(1.0f, paaVar.c1, bm.M(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((M - (paaVar.b1 * M)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width - M) * paaVar.b1) + view.getPaddingLeft() + M), (int) ((height * paaVar.c1) + view.getPaddingTop()));
+            nz5Var.c("video/hevc");
+            nz5Var.c("video/avc");
         }
-        outline.setRoundRect(rect, bm.M(12.0f));
+        nz5Var.g(uz5Var);
+        uz5 f = nz5Var.h().f();
+        for (int i = 0; i < f.size(); i++) {
+            String str2 = (String) f.get(i);
+            if (uz5Var.contains(str2)) {
+                if (m && rp2.h(rp2Var)) {
+                    if (!j94.f(str2, rp2Var).isEmpty()) {
+                        return str2;
+                    }
+                } else if (!j94.e(str2).isEmpty()) {
+                    return str2;
+                }
+            }
+        }
+        return null;
+    }
+
+    public abstract ng5 j(j04 j04Var, ew4 ew4Var, int i);
+
+    public abstract xd3 k();
+
+    public abstract ew4 l();
+
+    public abstract boolean m();
+
+    public boolean n() {
+        return false;
+    }
+
+    public abstract void p();
+
+    public void o() {
     }
 }

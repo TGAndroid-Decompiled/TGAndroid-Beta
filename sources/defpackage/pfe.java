@@ -1,126 +1,277 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import java.util.logging.Logger;
-import sun.misc.Unsafe;
+import android.graphics.Color;
 public abstract class pfe {
-    public static final Logger a = Logger.getLogger(pfe.class.getName());
-    public static final Unsafe b;
-    public static final Class c;
-    public static final mkc d;
-    public static final boolean e;
-    public static final boolean f;
-    public static final long g;
-    public static final boolean h;
-
-    static {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pfe.<clinit>():void");
+    public static nn0 a(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 28);
+        nn0Var.d(385875968, 402653183);
+        nn0Var.c(385875968, 402653183);
+        nn0Var.b(285212672, 83886079);
+        float O = cm.O(2.0f);
+        float O2 = cm.O(0.33333334f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.4f);
+        float O4 = cm.O(0.4f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
     }
 
-    public static byte a(long j, byte[] bArr) {
-        return d.B(g + j, bArr);
+    public static nn0 b(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new on0(f6cVar, (byte) 0);
+        nn0Var.d(-1, 687865855);
+        nn0Var.c(-1, 352321535);
+        nn0Var.b(536870912, 0);
+        float O = cm.O(0.5f);
+        float O2 = cm.O(0.5f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
     }
 
-    public static void b(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int j3 = j(j2, obj);
-        int i = ((~((int) j)) & 3) << 3;
-        c(j2, obj, (j3 & (~(255 << i))) | ((b2 & 255) << i));
+    public static nn0 c(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 25);
+        float O = cm.O(0.5f);
+        float O2 = cm.O(0.5f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
     }
 
-    public static void c(long j, Object obj, int i) {
-        d.a.putInt(obj, j, i);
-    }
-
-    public static void d(long j, Object obj, Object obj2) {
-        d.a.putObject(obj, j, obj2);
-    }
-
-    public static void e(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        c(j2, obj, (j(j2, obj) & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static Field f() {
-        Field field;
-        Field field2;
-        if (hqd.a()) {
-            try {
-                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
-                field2.setAccessible(true);
-            } catch (Throwable unused) {
-                field2 = null;
-            }
-            if (field2 != null) {
-                return field2;
-            }
+    public static boolean d(int i, f6c f6cVar) {
+        boolean o;
+        if (f6cVar != null) {
+            o = f6cVar.a();
+        } else {
+            o = j6c.I.o();
         }
-        try {
-            field = Buffer.class.getDeclaredField("address");
-            field.setAccessible(true);
-        } catch (Throwable unused2) {
-            field = null;
+        boolean f = hwa.f();
+        if (f && !o && ep7.s1(i).q4.P.f) {
+            f = false;
         }
-        if (field == null || field.getType() != Long.TYPE) {
-            return null;
-        }
-        return field;
-    }
-
-    public static int g(Class cls) {
-        if (f) {
-            return d.a.arrayBaseOffset(cls);
-        }
-        return -1;
-    }
-
-    public static void h(Class cls) {
-        if (f) {
-            d.a.arrayIndexScale(cls);
-        }
-    }
-
-    public static boolean i(Class cls) {
-        if (!hqd.a()) {
+        if (f && o && ep7.s1(i).q4.Q.f) {
             return false;
         }
-        try {
-            Class cls2 = c;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
+        return f;
+    }
+
+    public static nn0 e(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 14);
+        nn0Var.d(-1, 687865855);
+        nn0Var.c(-1, 352321535);
+        nn0Var.b(1073741824, 0);
+        float O = cm.O(3.6666667f);
+        float O2 = cm.O(0.6666667f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.5f);
+        float O4 = cm.O(0.5f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
+    }
+
+    public static nn0 f(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 16);
+        nn0Var.d(687865855, 687865855);
+        nn0Var.c(352321535, 352321535);
+        nn0Var.b(536870912, 0);
+        float O = cm.O(3.3333333f);
+        float O2 = cm.O(0.6666667f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(1.0f);
+        float O4 = cm.O(0.6666667f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
+    }
+
+    public static nn0 g(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 27);
+        nn0Var.d(285212672, 117440511);
+        nn0Var.c(536870912, 301989887);
+        nn0Var.b(536870912, 83886079);
+        float O = cm.O(2.667f);
+        float O2 = cm.O(0.85f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.4f);
+        float O4 = cm.O(0.4f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
+    }
+
+    public static nn0 h(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 15);
+        nn0Var.d(1157627903, 0);
+        nn0Var.c(587202559, 0);
+        nn0Var.b(939524096, 0);
+        nn0Var.n = cm.O(3.5f);
+        nn0Var.r = 0.0f;
+        float O = cm.O(0.6666667f);
+        float O2 = cm.O(0.6666667f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
+    }
+
+    public static nn0 i(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 13);
+        nn0Var.d(687865855, 687865855);
+        nn0Var.c(352321535, 352321535);
+        float O = cm.O(0.6666667f);
+        float O2 = cm.O(0.6666667f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
+    }
+
+    public static nn0 j(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 29);
+        nn0Var.d(-1, 553648127);
+        nn0Var.c(0, 553648127);
+        nn0Var.b(1207959552, 83886079);
+        nn0Var.n = cm.O(0.6666667f);
+        nn0Var.r = 0.0f;
+        float O = cm.O(0.67f);
+        float O2 = cm.O(0.67f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
+    }
+
+    public static nn0 k(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 26);
+        nn0Var.d(1157627903, 0);
+        nn0Var.c(587202559, 0);
+        nn0Var.b(637534208, 0);
+        nn0Var.n = cm.O(4.0f);
+        nn0Var.r = 0.0f;
+        float O = cm.O(0.6666667f);
+        float O2 = cm.O(0.6666667f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
+    }
+
+    public static nn0 l(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 12);
+        nn0Var.d(-1, 553648127);
+        nn0Var.c(-1, 352321535);
+        nn0Var.b(372454195, 0);
+        float O = cm.O(8.0f);
+        float O2 = cm.O(2.3333333f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.55f);
+        float O4 = cm.O(0.55f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
+    }
+
+    public static int m(float f, int i, int i2) {
+        float a = dff.a(f, 0.0f, 1.0f);
+        if (a <= 0.0f) {
+            return 0;
         }
+        if (a >= 1.0f) {
+            return Color.argb(255, Color.red(i2), Color.green(i2), Color.blue(i2));
+        }
+        int red = Color.red(i);
+        int green = Color.green(i);
+        int blue = Color.blue(i);
+        int red2 = Color.red(i2);
+        int green2 = Color.green(i2);
+        int blue2 = Color.blue(i2);
+        float f2 = 1.0f - a;
+        return Color.argb(dff.b(Math.round(a * 255.0f), 0, 255), dff.b(Math.round((red2 - (red * f2)) / a), 0, 255), dff.b(Math.round((green2 - (green * f2)) / a), 0, 255), dff.b(Math.round((blue2 - (blue * f2)) / a), 0, 255));
     }
 
-    public static int j(long j, Object obj) {
-        return d.a.getInt(obj, j);
+    public static nn0 n(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 17);
+        nn0Var.d(285212672, 117440511);
+        nn0Var.c(536870912, 301989887);
+        nn0Var.b(536870912, 83886079);
+        float O = cm.O(2.667f);
+        float O2 = cm.O(0.85f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.4f);
+        float O4 = cm.O(0.4f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
     }
 
-    public static long k(long j, Object obj) {
-        return d.a.getLong(obj, j);
+    public static qn0 o(f6c f6cVar) {
+        qn0 qn0Var = new qn0(f6cVar, f6cVar);
+        qn0Var.e = new on0(f6cVar, (byte) 2);
+        qn0Var.d(-1, 553648127);
+        qn0Var.c(-1, 352321535);
+        qn0Var.b(536870912, 0);
+        float O = cm.O(0.55f);
+        float O2 = cm.O(0.55f);
+        qn0Var.f = O;
+        qn0Var.h = O2;
+        return qn0Var;
     }
 
-    public static Object l(long j, Object obj) {
-        return d.a.getObject(obj, j);
+    public static nn0 p(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new pn0((byte) 0);
+        nn0Var.d(0, 0);
+        nn0Var.c(0, 0);
+        nn0Var.b(0, 0);
+        nn0Var.n = 0.0f;
+        nn0Var.r = 0.0f;
+        nn0Var.f = 0.0f;
+        nn0Var.h = 0.0f;
+        return nn0Var;
     }
 
-    public static byte m(long j, Object obj) {
-        return (byte) (j((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
+    public static nn0 q(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new on0(f6cVar, (byte) 1);
+        nn0Var.d(0, 0);
+        nn0Var.c(0, 0);
+        nn0Var.b(0, 0);
+        nn0Var.n = 0.0f;
+        nn0Var.r = 0.0f;
+        nn0Var.f = 0.0f;
+        nn0Var.h = 0.0f;
+        return nn0Var;
     }
 
-    public static byte n(long j, Object obj) {
-        return (byte) (j((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
+    public static nn0 r(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 18);
+        nn0Var.d(285212672, 117440511);
+        nn0Var.c(536870912, 301989887);
+        nn0Var.b(536870912, 83886079);
+        float O = cm.O(1.75f);
+        float O2 = cm.O(0.6f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.4f);
+        float O4 = cm.O(0.4f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
     }
 }

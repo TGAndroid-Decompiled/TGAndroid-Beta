@@ -1,8 +1,8 @@
 package defpackage;
-public final class bu4 {
-    public final iu4 a;
+public interface bu4 {
+    void a(int i, int i2, int i3);
 
-    public bu4(iu4 iu4Var) {
-        this.a = iu4Var;
-    }
+    void b(int i, int i2, int i3);
+
+    int c(int i, int i2);
 }

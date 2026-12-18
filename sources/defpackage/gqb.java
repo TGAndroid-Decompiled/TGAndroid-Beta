@@ -1,12 +1,17 @@
 package defpackage;
-public final class gqb {
-    public final float a;
-    public final float b;
-    public final float c;
 
-    public gqb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+import android.content.Context;
+public final class gqb extends ei6 {
+    public final iqb x0;
+
+    public gqb(iqb iqbVar, Context context, float f) {
+        super(context, f);
+        this.x0 = iqbVar;
+    }
+
+    @Override
+    public final void invalidate() {
+        this.x0.d.invalidate();
+        super.invalidate();
     }
 }

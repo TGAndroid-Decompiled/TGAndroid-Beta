@@ -1,14 +1,15 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface w8e extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
-
-    int getIntFlagValue(String str, int i, int i2);
-
-    long getLongFlagValue(String str, long j, int i);
-
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(mr5 mr5Var);
+public final class w8e {
+    static {
+        int i = d5e.a;
+        Class cls = w4e.a;
+        if (cls != null) {
+            try {
+                d5e d5eVar = (d5e) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        int i2 = d5e.a;
+    }
 }

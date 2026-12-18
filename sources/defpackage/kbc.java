@@ -1,32 +1,27 @@
 package defpackage;
+public class kbc {
+    public final String c;
+    public int d;
+    public final lbc e;
+    public long b = -1;
+    public final long a = System.currentTimeMillis();
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class kbc extends xg9 {
-    public final byte a;
-    public final vbc b;
-
-    public kbc(vbc vbcVar, byte b) {
-        this.a = b;
-        this.b = vbcVar;
+    public kbc(lbc lbcVar, String str) {
+        this.e = lbcVar;
+        this.c = str;
+        lbcVar.a++;
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        vbc vbcVar = this.b;
-        switch (b) {
-            case 0:
-                if (vbcVar.i()) {
-                    vbcVar.j();
-                    return;
-                }
-                return;
-            default:
-                if (vbcVar.i()) {
-                    vbcVar.j();
-                    return;
-                }
-                return;
+    public String toString() {
+        String p;
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append(": ");
+        if (this.b < 0) {
+            p = "not done";
+        } else {
+            p = ny6.p(new StringBuilder(), this.b - this.a, "ms");
         }
+        sb.append(p);
+        return sb.toString();
     }
 }

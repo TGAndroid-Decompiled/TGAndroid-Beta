@@ -1,75 +1,52 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.PathInterpolator;
-import java.util.List;
-public final class ycd extends bdd {
-    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
-    public static final vb4 f = new vb4((byte) 0);
-    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
-    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.view.MotionEvent;
+public final class ycd extends m15 {
+    public final add m0;
 
-    public static void e(View view, cdd cddVar) {
-        pcd i = i(view);
-        if (i != null) {
-            i.b(cddVar);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                e(viewGroup.getChildAt(i2), cddVar);
-            }
+    public ycd(add addVar, Context context) {
+        super(context, 1, 4);
+        this.m0 = addVar;
+    }
+
+    @Override
+    public final void h() {
+        add addVar = this.m0;
+        if (addVar.e == this) {
+            addVar.h();
         }
     }
 
-    public static void f(View view, cdd cddVar, rdd rddVar, boolean z) {
-        pcd i = i(view);
-        if (i != null) {
-            i.a = rddVar;
-            if (!z) {
-                i.c(cddVar);
-                z = true;
-            }
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                f(viewGroup.getChildAt(i2), cddVar, rddVar, z);
-            }
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        this.H = round;
+        this.y = round;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
+        if (round > 0) {
+            surfaceTexture.setDefaultBufferSize(round, round);
         }
     }
 
-    public static void g(View view, rdd rddVar, List list) {
-        pcd i = i(view);
-        if (i != null) {
-            i.d(rddVar, list);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                g(viewGroup.getChildAt(i2), rddVar, list);
-            }
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.m0.y && super.onTouchEvent(motionEvent)) {
+            return true;
         }
-    }
-
-    public static void h(View view, cdd cddVar, hza hzaVar) {
-        pcd i = i(view);
-        if (i != null) {
-            i.e(cddVar, hzaVar);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                h(viewGroup.getChildAt(i2), cddVar, hzaVar);
-            }
-        }
-    }
-
-    public static pcd i(View view) {
-        Object tag = view.getTag(2131296700);
-        if (tag instanceof xcd) {
-            return ((xcd) tag).a;
-        }
-        return null;
+        return false;
     }
 }

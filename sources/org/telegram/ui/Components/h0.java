@@ -1,57 +1,102 @@
 package org.telegram.ui.Components;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.ViewPropertyAnimator;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class h0 extends FrameLayout {
-    public final ImageView a;
-    public final f0 b;
-    public final ThemeEditorView.EditorAlert c;
+public final class h0 implements TextWatcher {
+    public final i0 a;
 
-    public h0(ThemeEditorView.EditorAlert editorAlert, Context context) {
-        super(context);
-        this.c = editorAlert;
-        View view = new View(context);
-        view.setBackgroundDrawable(gyb.Y(bm.M(18.0f), -854795));
-        addView(view, l3f.d(-1, 36.0f, 51, 14.0f, 11.0f, 14.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(2131232764);
-        imageView.setColorFilter(new PorterDuffColorFilter(-6182737, PorterDuff.Mode.MULTIPLY));
-        addView(imageView, l3f.d(36, 36.0f, 51, 16.0f, 11.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.a = imageView2;
-        imageView2.setScaleType(scaleType);
-        cm2 cm2Var = new cm2();
-        imageView2.setImageDrawable(cm2Var);
-        cm2Var.f = bm.M(7.0f);
-        imageView2.setScaleX(0.1f);
-        imageView2.setScaleY(0.1f);
-        imageView2.setAlpha(0.0f);
-        addView(imageView2, l3f.d(36, 36.0f, 53, 14.0f, 11.0f, 14.0f, 0.0f));
-        imageView2.setOnClickListener(new pra(this, (byte) 21));
-        f0 f0Var = new f0(this, context);
-        this.b = f0Var;
-        f0Var.setTextSize(1, 16.0f);
-        f0Var.setHintTextColor(-6774617);
-        f0Var.setTextColor(-14540254);
-        f0Var.setBackgroundDrawable(null);
-        f0Var.setPadding(0, 0, 0, 0);
-        f0Var.setMaxLines(1);
-        f0Var.setLines(1);
-        f0Var.setSingleLine(true);
-        f0Var.setImeOptions(268435459);
-        f0Var.setHint(ki6.M0(2131745476, null));
-        f0Var.setCursorColor(-11491093);
-        f0Var.setCursorSize(bm.M(20.0f));
-        f0Var.setCursorWidth(1.5f);
-        addView(f0Var, l3f.d(-1, 40.0f, 51, 54.0f, 9.0f, 46.0f, 0.0f));
-        f0Var.addTextChangedListener(new g0(this));
-        f0Var.setOnEditorActionListener(new t6(this, (byte) 27));
+    public h0(i0 i0Var) {
+        this.a = i0Var;
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        boolean z2;
+        float f;
+        if (this.a.b.length() > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        float f2 = 0.0f;
+        if (this.a.a.getAlpha() != 0.0f) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z != z2) {
+            ViewPropertyAnimator animate = this.a.a.animate();
+            float f3 = 1.0f;
+            if (z) {
+                f2 = 1.0f;
+            }
+            ViewPropertyAnimator duration = animate.alpha(f2).setDuration(150L);
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.1f;
+            }
+            ViewPropertyAnimator scaleX = duration.scaleX(f);
+            if (!z) {
+                f3 = 0.1f;
+            }
+            scaleX.scaleY(f3).start();
+        }
+        String obj = this.a.b.getText().toString();
+        int length = obj.length();
+        ThemeEditorView.EditorAlert editorAlert = this.a.c;
+        if (length != 0) {
+            v84 v84Var = editorAlert.n1;
+            if (v84Var != null) {
+                v84Var.setText(on6.M0(2131747777, null));
+            }
+        } else {
+            gn9 adapter = editorAlert.l1.getAdapter();
+            ThemeEditorView.EditorAlert editorAlert2 = this.a.c;
+            if (adapter != editorAlert2.q1) {
+                int x0 = editorAlert2.x0();
+                this.a.c.n1.setText(on6.M0(2131747840, null));
+                this.a.c.n1.c();
+                ThemeEditorView.EditorAlert editorAlert3 = this.a.c;
+                editorAlert3.l1.setAdapter(editorAlert3.q1);
+                this.a.c.q1.f();
+                if (x0 > 0) {
+                    this.a.c.p1.g1(0, -x0);
+                }
+            }
+        }
+        e0 e0Var = this.a.c.r1;
+        if (e0Var != null && !obj.equals(e0Var.n)) {
+            e0Var.n = obj;
+            if (e0Var.h != null) {
+                Utilities.g.a(e0Var.h);
+                e0Var.h = null;
+            }
+            if (obj.length() == 0) {
+                e0Var.e.clear();
+                ThemeEditorView.EditorAlert editorAlert4 = e0Var.r;
+                int i = ThemeEditorView.EditorAlert.F1;
+                editorAlert4.y1 = editorAlert4.x0();
+                e0Var.d = -1;
+                e0Var.f();
+                return;
+            }
+            int i2 = e0Var.d + 1;
+            e0Var.d = i2;
+            e0Var.h = new e59(e0Var, obj, i2, (byte) 28);
+            Utilities.g.c(e0Var.h, 300L);
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

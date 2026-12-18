@@ -1,103 +1,138 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class c02 extends ul8 {
+public final class c02 implements TextWatcher {
     public boolean a;
-    public final wu6 b;
-    public final File c;
-    public final d02 d;
+    public boolean b;
+    public String c;
+    public boolean d;
+    public boolean e;
+    public final ChatActivityEnterView f;
 
-    public c02(d02 d02Var, wu6 wu6Var, File file) {
-        this.d = d02Var;
-        this.b = wu6Var;
-        this.c = file;
+    public c02(ChatActivityEnterView chatActivityEnterView) {
+        this.f = chatActivityEnterView;
     }
 
     @Override
-    public final void F() {
-        if (!this.a) {
-            try {
-                this.c.delete();
-            } catch (Throwable unused) {
+    public final void afterTextChanged(android.text.Editable r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c02.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ns3 ns3Var;
+        if (!this.d) {
+            ChatActivityEnterView chatActivityEnterView = this.f;
+            if (chatActivityEnterView.x3) {
+                if (chatActivityEnterView.o1 && (ns3Var = chatActivityEnterView.m1) != null && ns3Var.r()) {
+                    return;
+                }
+                this.c = charSequence.toString();
             }
         }
     }
 
     @Override
-    public final void L(int i, bpc bpcVar, boolean z, int i2, int i3, boolean z2) {
-        String str;
-        db7 threadMessage;
-        dea deaVar;
-        String str2;
-        gw1 gw1Var;
-        ChatActivityEnterView chatActivityEnterView = this.d.g2;
-        vv1 vv1Var = chatActivityEnterView.K3;
-        if (vv1Var != null && (gw1Var = chatActivityEnterView.E3) != null && vv1Var.f) {
-            gw1Var.tc();
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        ?? obj = new Object();
-        wu6 wu6Var = this.b;
-        if (!wu6Var.b && (str2 = wu6Var.h) != null) {
-            obj.c = str2;
-        } else {
-            String str3 = wu6Var.I;
-            if (str3 != null) {
-                obj.c = str3;
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        int currentPage;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        if (!this.d) {
+            ChatActivityEnterView chatActivityEnterView = this.f;
+            s02 s02Var = chatActivityEnterView.Y0;
+            if (s02Var == null) {
+                currentPage = ep7.d1().getInt("selected_page", 0);
+            } else {
+                currentPage = s02Var.getCurrentPage();
             }
+            if (currentPage != 0 && (chatActivityEnterView.B3 || chatActivityEnterView.C3)) {
+                z = true;
+            } else {
+                z = false;
+            }
+            boolean isEmpty = TextUtils.isEmpty(charSequence);
+            if (i2 != 0 ? isEmpty : !isEmpty) {
+                if (z) {
+                    chatActivityEnterView.Q1(false, true);
+                }
+            }
+            if (chatActivityEnterView.a0 != chatActivityEnterView.I0.getLineCount()) {
+                if (chatActivityEnterView.I0.getLineCount() >= 4) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                if (chatActivityEnterView.a0 >= 4) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                if (z3 != z4) {
+                    z5 = true;
+                } else {
+                    z5 = false;
+                }
+                this.e = z5;
+                if (!chatActivityEnterView.W && chatActivityEnterView.I0.getMeasuredWidth() > 0) {
+                    chatActivityEnterView.j1(chatActivityEnterView.a0, chatActivityEnterView.I0.getLineCount());
+                }
+                int lineCount = chatActivityEnterView.I0.getLineCount();
+                chatActivityEnterView.a0 = lineCount;
+                if (lineCount > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
+                    z6 = true;
+                } else {
+                    z6 = false;
+                }
+                chatActivityEnterView.f2(z6);
+                if (chatActivityEnterView.a0 > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
+                    z7 = true;
+                } else {
+                    z7 = false;
+                }
+                chatActivityEnterView.m2(z7);
+            } else {
+                this.e = false;
+            }
+            if (chatActivityEnterView.K3 == 1) {
+                return;
+            }
+            if (chatActivityEnterView.t3 && !chatActivityEnterView.G0 && !chatActivityEnterView.H0 && !chatActivityEnterView.J3 && !chatActivityEnterView.P2 && chatActivityEnterView.R2 == null && i3 > i2 && charSequence.length() > 0 && charSequence.length() == i + i3 && charSequence.charAt(charSequence.length() - 1) == '\n') {
+                this.b = true;
+            }
+            chatActivityEnterView.P2 = false;
+            chatActivityEnterView.P(true);
+            CharSequence p1 = cm.p1(charSequence.toString());
+            if (chatActivityEnterView.R3 != null && !chatActivityEnterView.J3) {
+                int i4 = i3 + 1;
+                if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
+                    chatActivityEnterView.Q3 = true;
+                }
+                c12 c12Var = chatActivityEnterView.R3;
+                if (i2 <= i4 && i3 - i2 <= 2) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                c12Var.C0(charSequence, z2, false);
+            }
+            if (chatActivityEnterView.K3 != 2 && i3 - i2 > 1) {
+                this.a = true;
+            }
+            if (chatActivityEnterView.R2 == null && !chatActivityEnterView.Z2 && p1.length() != 0 && chatActivityEnterView.u3 < System.currentTimeMillis() - 5000 && !chatActivityEnterView.J3) {
+                chatActivityEnterView.u3 = System.currentTimeMillis();
+                c12 c12Var2 = chatActivityEnterView.R3;
+                if (c12Var2 != null) {
+                    c12Var2.c1();
+                }
+            }
+            chatActivityEnterView.K2();
         }
-        obj.e = wu6Var.c;
-        obj.p = wu6Var.d();
-        obj.o = wu6Var.b;
-        obj.q = wu6Var.i();
-        obj.z = wu6Var.m;
-        obj.A = wu6Var.P;
-        CharSequence charSequence = wu6Var.a;
-        if (charSequence != null) {
-            str = charSequence.toString();
-        } else {
-            str = null;
-        }
-        obj.d = str;
-        obj.i = wu6Var.n;
-        obj.j = wu6Var.r;
-        obj.h = wu6Var.x;
-        obj.k = bpcVar;
-        obj.r = true;
-        arrayList.add(obj);
-        wu6Var.e();
-        this.a = true;
-        boolean h = tga.h(obj.d);
-        k5 k5Var = chatActivityEnterView.S;
-        sd7 sd7Var = null;
-        long j = chatActivityEnterView.F3;
-        db7 db7Var = chatActivityEnterView.I3;
-        threadMessage = chatActivityEnterView.getThreadMessage();
-        vv1 vv1Var2 = chatActivityEnterView.K3;
-        db7 db7Var2 = chatActivityEnterView.O2;
-        gw1 gw1Var2 = chatActivityEnterView.E3;
-        if (gw1Var2 != null) {
-            deaVar = gw1Var2.W6();
-        } else {
-            deaVar = null;
-        }
-        long sendMonoForumPeerId = chatActivityEnterView.getSendMonoForumPeerId();
-        gw1 gw1Var3 = chatActivityEnterView.E3;
-        if (gw1Var3 != null) {
-            sd7Var = gw1Var3.y5;
-        }
-        tga.W(k5Var, arrayList, j, db7Var, threadMessage, null, vv1Var2, false, false, db7Var2, null, z, i2, i3, h, null, deaVar, 0L, false, 0L, sendMonoForumPeerId, sd7Var, null, false);
-        e02 e02Var = chatActivityEnterView.O3;
-        if (e02Var != null) {
-            e02Var.p(null, true, i2, i3, 0L);
-        }
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
     }
 }

@@ -1,17 +1,6 @@
 package defpackage;
-public final class lzd implements iz7 {
-    public static final lzd a = new Object();
+public interface lzd {
+    void j(String str, long j, long j2, long j3);
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void x(String str, long j, int i, ymd ymdVar, long j2, long j3);
 }

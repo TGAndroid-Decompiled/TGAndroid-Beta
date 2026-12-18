@@ -1,8 +1,18 @@
 package defpackage;
-public abstract class jwd {
-    public static final int a = 0;
 
-    static {
-        jwd.class.getClassLoader();
+import java.util.concurrent.atomic.AtomicInteger;
+public final class jwd {
+    public final long a;
+    public long b;
+    public long c;
+    public final AtomicInteger d;
+    public final byte e;
+
+    public jwd(q10 q10Var) {
+        this.e = q10Var.a;
+        long currentTimeMillis = System.currentTimeMillis();
+        this.a = currentTimeMillis;
+        this.b = currentTimeMillis;
+        this.d = new AtomicInteger(1);
     }
 }

@@ -1,56 +1,39 @@
 package defpackage;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class o92 implements x42 {
-    public final b32 a;
-    public final q92 b;
+import android.content.Context;
+import android.view.View;
+public final class o92 extends vg6 {
+    public final f52 r;
 
-    public o92(q92 q92Var, b32 b32Var) {
-        this.b = q92Var;
-        this.a = b32Var;
+    public o92(f52 f52Var, Context context) {
+        super(context);
+        this.r = f52Var;
     }
 
     @Override
-    public final void A() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.d.k1.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            cg4.g(e, true);
+    public final int k(int i, View view) {
+        int i2;
+        y92 y92Var = (y92) this.r.V;
+        if (y92Var.k1) {
+            i = -1;
         }
-    }
-
-    @Override
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        String str2;
-        mr9 mr9Var = this.b.K;
-        if (!arrayList.isEmpty()) {
-            mr9Var.e2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            db7 db7Var = (db7) arrayList3.get(0);
-            mr9Var.getClass();
-            if (db7Var != null && db7Var.F0() != null) {
-                TLRPC.Document F0 = db7Var.F0();
-                TLRPC.Message message = db7Var.k;
-                if (message != null) {
-                    str2 = message.attachPath;
-                } else {
-                    str2 = null;
-                }
-                mr9Var.f2(F0, str2);
-            }
+        int k = super.k(i, view);
+        if (y92Var.k1) {
+            k += cm.M(160.0f);
         }
-        this.a.W(true);
+        if (!y92Var.k1) {
+            k = le9.g(7.0f, y92Var.g1 - y92Var.d.W.c, k);
+        }
+        if (y92Var.k1 && k == 0 && (i2 = y92Var.l1) >= 0) {
+            y92Var.y0(i2);
+            y92Var.l1 = -1;
+        }
+        y92Var.k1 = false;
+        return k;
     }
 
     @Override
-    public final void T() {
-    }
-
-    @Override
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

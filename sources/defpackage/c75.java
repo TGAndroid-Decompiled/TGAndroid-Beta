@@ -1,28 +1,38 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class c75 extends c4 {
-    public static final Parcelable.Creator<c75> CREATOR = new t37((byte) 27);
-    public final int a;
-    public final int b;
-    public final Bundle c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class c75 implements yvc {
+    public final byte a;
+    public final e b;
 
-    public c75(int i, int i2, Bundle bundle) {
-        this.a = i;
-        this.b = i2;
-        this.c = bundle;
+    public c75(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        q9f.b(parcel, 3, this.c);
-        q9f.s(parcel, r);
+    public final void a(Object obj) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                ?? obj2 = new Object();
+                obj2.a = true;
+                eVar.showAsSheet((e) obj, obj2);
+                return;
+            default:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.i3(l.longValue()), true);
+                        return;
+                    } else {
+                        cm.f3(new us6((byte) 17));
+                        return;
+                    }
+                }
+                return;
+        }
     }
 }

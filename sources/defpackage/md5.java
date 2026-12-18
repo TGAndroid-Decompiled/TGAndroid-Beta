@@ -1,10 +1,13 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-public final class md5 extends View {
+import org.telegram.tgnet.tl.TL_wallet;
+public final class md5 implements AutoCloseable {
+    public TL_wallet.sendTransfer a;
+    public pd5 b;
+    public byte[] c;
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), a.getCurrentActionBarHeight());
+    public final void close() {
+        this.b.close();
     }
 }

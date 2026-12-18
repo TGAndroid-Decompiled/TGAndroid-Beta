@@ -1,45 +1,107 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.LaunchActivity;
-public final class pd5 extends gg9 {
-    public final xf5 g3;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class pd5 implements AutoCloseable {
+    public final byte[] a;
+    public boolean b;
 
-    public pd5(xf5 xf5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.g3 = xf5Var;
+    public pd5(byte[] bArr) {
+        if (bArr != null) {
+            this.a = (byte[]) bArr.clone();
+        } else {
+            nn6.k("Missing recovery phrase");
+            throw null;
+        }
+    }
+
+    public static boolean e(byte b) {
+        if (b != 32 && b != 9 && b != 10 && b != 13 && b != 12 && b != 11) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void a() {
+        if (!this.b) {
+            return;
+        }
+        wzb.b("Recovery phrase is closed");
+    }
+
+    public final synchronized pd5 b() {
+        a();
+        return new pd5(this.a);
+    }
+
+    public final synchronized byte[] c() {
+        a();
+        return (byte[]) this.a.clone();
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        cg5 cg5Var = (cg5) view;
-        xf5 xf5Var = this.g3;
-        gf5 gf5Var = xf5Var.F1;
-        td5 td5Var = xf5Var.P3;
-        if (td5Var.r == null && !xf5Var.z4.k()) {
-            cg5Var.setAlpha(1.0f);
-            cg5Var.setTranslationX(0.0f);
-            cg5Var.setTranslationY(0.0f);
+    public final synchronized void close() {
+        Arrays.fill(this.a, (byte) 0);
+        this.b = true;
+    }
+
+    public final synchronized boolean d() {
+        boolean z;
+        if (i() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        pd5 pd5Var = xf5Var.a4;
-        cg5Var.getClass();
-        pd5Var.getClass();
-        if (RecyclerView.T(cg5Var) == -1 && cg5Var.getRenderer() != null) {
-            return true;
+        return z;
+    }
+
+    public final synchronized ArrayList h() {
+        ArrayList arrayList;
+        a();
+        arrayList = new ArrayList();
+        int i = 0;
+        while (i < this.a.length) {
+            while (true) {
+                byte[] bArr = this.a;
+                if (i >= bArr.length || !e(bArr[i])) {
+                    break;
+                }
+                i++;
+            }
+            int i2 = i;
+            while (true) {
+                byte[] bArr2 = this.a;
+                if (i2 >= bArr2.length || e(bArr2[i2])) {
+                    break;
+                }
+                i2++;
+            }
+            if (i2 > i) {
+                arrayList.add(new String(this.a, i, i2 - i, StandardCharsets.UTF_8));
+            }
+            i = i2;
         }
-        if (cg5Var.getTranslationY() != 0.0f && cg5Var.getRenderer() != null && cg5Var.getRenderer().c != null) {
-            float top = gf5Var.getTop() - getTop();
-            float measuredHeight = gf5Var.getMeasuredHeight() + top;
-            float f = td5Var.c;
-            canvas.save();
-            float f2 = 1.0f - f;
-            canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+        return arrayList;
+    }
+
+    public final synchronized int i() {
+        int i;
+        a();
+        i = 0;
+        boolean z = false;
+        for (byte b : this.a) {
+            if (e(b)) {
+                z = false;
+            } else if (!z) {
+                i++;
+                z = true;
+            }
         }
-        return super.drawChild(canvas, view, j);
+        return i;
+    }
+
+    public final String toString() {
+        return "SecretPhrase[redacted]";
     }
 }

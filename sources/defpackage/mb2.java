@@ -1,39 +1,47 @@
 package defpackage;
+public final class mb2 implements Runnable {
+    public final byte a;
+    public final ub2 b;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class mb2 extends m7a {
-    public final ub2 O;
-
-    public mb2(ub2 ub2Var, Context context, u1 u1Var, cyb cybVar) {
-        super(context, u1Var, cybVar, false);
-        this.O = ub2Var;
+    public mb2(ub2 ub2Var, byte b) {
+        this.a = b;
+        this.b = ub2Var;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!this.O.M && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        ub2 ub2Var = this.b;
+        switch (b) {
+            case 0:
+                ub2Var.h.requestFocus();
+                return;
+            case 1:
+                ub2Var.h.setFocusableInTouchMode(true);
+                return;
+            case 2:
+                ub2Var.finishFragment();
+                return;
+            case 3:
+                if (ub2Var.T && !ub2Var.S) {
+                    ub2Var.S = true;
+                    v18.e().k(101, 512);
+                    ub2Var.c.setVisibility(0);
+                    ub2Var.c.setLayerType(2, null);
+                    ub2Var.q0(ub2Var.U.e);
+                    ub2Var.U.a(true, true);
+                    return;
+                }
+                return;
+            case 4:
+                l21.u(ub2Var.getParentActivity(), "https://t.me/stickers");
+                return;
+            case 5:
+                l21.u(ub2Var.getParentActivity(), on6.M0(2131752375, null));
+                return;
+            default:
+                ub2Var.l0(false);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        if (!this.O.M && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        rect.bottom = bm.M(60.0f) + rect.bottom;
-        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

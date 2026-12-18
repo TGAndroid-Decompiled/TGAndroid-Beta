@@ -1,15 +1,36 @@
 package defpackage;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public interface g87 {
-    void F(TLRPC.TL_document tL_document, String str, Object obj);
+import android.content.ComponentName;
+import java.util.ArrayList;
+public final class g87 {
+    public final a87 a;
+    public final ArrayList b = new ArrayList();
+    public final boolean c;
+    public final hn4 d;
+    public zv4 e;
 
-    void J(int i, int i2, CharSequence charSequence, boolean z);
+    public g87(a87 a87Var, boolean z) {
+        this.a = a87Var;
+        this.d = (hn4) a87Var.d;
+        this.c = z;
+    }
 
-    void L(String str);
+    public final h87 a(String str) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            h87 h87Var = (h87) obj;
+            if (h87Var.b.equals(str)) {
+                return h87Var;
+            }
+        }
+        return null;
+    }
 
-    void f(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
-
-    Paint.FontMetricsInt x();
+    public final String toString() {
+        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
+    }
 }

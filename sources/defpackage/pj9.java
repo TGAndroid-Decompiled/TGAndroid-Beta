@@ -1,291 +1,317 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import j$.util.DesugarCollections;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Build;
+import android.util.LongSparseArray;
+import android.widget.FrameLayout;
+import j$.util.Comparator$CC;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import javax.microedition.khronos.egl.EGL10;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.egl.EGLContext;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-public final class pj9 extends ur3 {
-    public final rj9 E;
-    public final SurfaceTexture a;
-    public EGL10 b;
-    public EGLDisplay c;
-    public EGLContext d;
-    public EGLSurface e;
-    public boolean f;
-    public volatile boolean h;
-    public int n;
-    public int r;
-    public oj9 s;
-    public final cn0 w;
-    public final jd7 x;
-    public final oj9 y;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class pj9 extends FrameLayout {
+    public nj9 H;
+    public oj9 I;
+    public oj9 J;
+    public mj9 K;
+    public final ArrayList L;
+    public final ArrayList M;
+    public of7 N;
+    public final f6c O;
+    public int a;
+    public final int b;
+    public final ug7 c;
+    public final TLRPC.Reaction d;
+    public final hj9 e;
+    public final ij9 f;
+    public final kj9 h;
+    public final ArrayList n;
+    public final LongSparseArray r;
+    public String s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
 
-    public pj9(rj9 rj9Var, SurfaceTexture surfaceTexture, cn0 cn0Var) {
-        super("CanvasInternal", true);
-        this.E = rj9Var;
-        this.x = new jd7(this, (byte) 17);
-        this.y = new oj9(this, (byte) 0);
-        this.w = cn0Var;
-        this.a = surfaceTexture;
+    public pj9(Context context, f6c f6cVar, int i, ug7 ug7Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(context);
+        TLRPC.Reaction reaction;
+        int i2;
+        int i3;
+        this.n = new ArrayList();
+        this.r = new LongSparseArray();
+        this.y = true;
+        ArrayList arrayList = new ArrayList();
+        this.L = arrayList;
+        this.M = new ArrayList();
+        this.b = i;
+        this.c = ug7Var;
+        if (reactionCount == null) {
+            reaction = null;
+        } else {
+            reaction = reactionCount.reaction;
+        }
+        this.d = reaction;
+        this.O = f6cVar;
+        if (reactionCount == null) {
+            i2 = 6;
+        } else {
+            i2 = reactionCount.count;
+        }
+        this.a = i2;
+        hj9 hj9Var = new hj9(this, context, f6cVar);
+        this.e = hj9Var;
+        ug6 ug6Var = new ug6();
+        hj9Var.setLayoutManager(ug6Var);
+        if (Build.VERSION.SDK_INT >= 29) {
+            hj9Var.setVerticalScrollbarThumbDrawable(new ColorDrawable(j6c.v0(null, j6c.c6, false)));
+        }
+        ij9 ij9Var = new ij9(this, i, context, f6cVar, z);
+        this.f = ij9Var;
+        hj9Var.setAdapter(ij9Var);
+        hj9Var.setOnItemClickListener(new fj9(this, (byte) 0));
+        hj9Var.setOnItemLongClickListener(new td8(this, (byte) 28));
+        hj9Var.l(new jj9(this, ug6Var));
+        hj9Var.setVerticalScrollBarEnabled(true);
+        hj9Var.setAlpha(0.0f);
+        addView(hj9Var, zdf.c(-1.0f, -1));
+        kj9 kj9Var = new kj9(this, context, f6cVar);
+        this.h = kj9Var;
+        kj9Var.e(j6c.A8, j6c.c6, -1);
+        kj9Var.setIsSingleCell(true);
+        kj9Var.setItemsCount(this.a);
+        addView(kj9Var, zdf.c(-1.0f, -1));
+        if (reaction != null && (reaction instanceof TLRPC.TL_reactionCustomEmoji) && !ep7.s1(i).N3()) {
+            arrayList.clear();
+            arrayList.add(vk9.d(reaction));
+            e();
+        }
+        if (arrayList.isEmpty()) {
+            i3 = 16;
+        } else {
+            i3 = 23;
+        }
+        kj9Var.setViewType(i3);
     }
 
-    public final void a() {
-        if (!this.f) {
-            return;
+    public int getLoadCount() {
+        if (this.d == null) {
+            return 100;
         }
-        if (this.d.equals(this.b.eglGetCurrentContext()) && this.e.equals(this.b.eglGetCurrentSurface(12377))) {
-            return;
-        }
-        EGL10 egl10 = this.b;
-        EGLDisplay eGLDisplay = this.c;
-        EGLSurface eGLSurface = this.e;
-        egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.d);
+        return 50;
     }
 
-    public final void finish() {
-        cn0 cn0Var = this.w;
-        if (this.e != null) {
-            EGL10 egl10 = this.b;
-            EGLDisplay eGLDisplay = this.c;
-            EGLSurface eGLSurface = EGL10.EGL_NO_SURFACE;
-            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL10.EGL_NO_CONTEXT);
-            this.b.eglDestroySurface(this.c, this.e);
-            this.e = null;
+    public final void b(TLObject tLObject) {
+        ArrayList arrayList;
+        if (tLObject instanceof TLRPC.TL_messages_messageReactionsList) {
+            TLRPC.TL_messages_messageReactionsList tL_messages_messageReactionsList = (TLRPC.TL_messages_messageReactionsList) tLObject;
+            int i = this.b;
+            ep7.s1(i).k4(tL_messages_messageReactionsList.users, false);
+            ep7.s1(i).d4(tL_messages_messageReactionsList.chats, false);
+            HashSet hashSet = new HashSet();
+            int i2 = 0;
+            while (true) {
+                int size = tL_messages_messageReactionsList.reactions.size();
+                arrayList = this.n;
+                if (i2 >= size) {
+                    break;
+                }
+                arrayList.add(tL_messages_messageReactionsList.reactions.get(i2));
+                long C1 = ug7.C1(tL_messages_messageReactionsList.reactions.get(i2).peer_id);
+                LongSparseArray longSparseArray = this.r;
+                ArrayList arrayList2 = (ArrayList) longSparseArray.get(C1);
+                if (arrayList2 == null) {
+                    arrayList2 = new ArrayList();
+                }
+                int i3 = 0;
+                while (i3 < arrayList2.size()) {
+                    if (((TLRPC.MessagePeerReaction) arrayList2.get(i3)).reaction == null) {
+                        arrayList2.remove(i3);
+                        i3--;
+                    }
+                    i3++;
+                }
+                vk9 d = vk9.d(tL_messages_messageReactionsList.reactions.get(i2).reaction);
+                if (d.g != 0) {
+                    hashSet.add(d);
+                }
+                arrayList2.add(tL_messages_messageReactionsList.reactions.get(i2));
+                longSparseArray.put(C1, arrayList2);
+                i2++;
+            }
+            if (this.d == null) {
+                ArrayList arrayList3 = this.L;
+                arrayList3.clear();
+                arrayList3.addAll(hashSet);
+                e();
+            }
+            Collections.sort(arrayList, Comparator$CC.comparingInt(new in((byte) 12)));
+            this.f.f();
+            if (!this.x) {
+                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
+                duration.setInterpolator(i83.f);
+                duration.addUpdateListener(new v79(this, (byte) 8));
+                duration.addListener(new t79(this, (byte) 4));
+                duration.start();
+                f();
+                this.x = true;
+            }
+            String str = tL_messages_messageReactionsList.next_offset;
+            this.s = str;
+            if (str == null) {
+                this.y = false;
+            }
+            this.w = false;
+            return;
         }
-        EGLContext eGLContext = this.d;
-        if (eGLContext != null) {
-            if (cn0Var != null) {
-                synchronized (cn0Var.f) {
-                    if (cn0Var.g == eGLContext) {
-                        cn0Var.g = null;
+        this.w = false;
+    }
+
+    public final void c() {
+        this.w = true;
+        int i = this.b;
+        ep7 s1 = ep7.s1(i);
+        TLRPC.TL_messages_getMessageReactionsList tL_messages_getMessageReactionsList = new TLRPC.TL_messages_getMessageReactionsList();
+        ug7 ug7Var = this.c;
+        tL_messages_getMessageReactionsList.peer = s1.j1(ug7.B0(ug7Var.k));
+        tL_messages_getMessageReactionsList.id = ug7Var.f1();
+        tL_messages_getMessageReactionsList.limit = getLoadCount();
+        TLRPC.Reaction reaction = this.d;
+        tL_messages_getMessageReactionsList.reaction = reaction;
+        String str = this.s;
+        tL_messages_getMessageReactionsList.offset = str;
+        if (reaction != null) {
+            tL_messages_getMessageReactionsList.flags |= 1;
+        }
+        if (str != null) {
+            tL_messages_getMessageReactionsList.flags |= 2;
+        }
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReactionsList, new ic5(this, (byte) 26), 64);
+    }
+
+    public final void d(List list) {
+        ArrayList arrayList = this.n;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                bj9 bj9Var = (bj9) it.next();
+                TLObject tLObject = bj9Var.a;
+                if (bj9Var.c > 0) {
+                    int i = 0;
+                    while (true) {
+                        if (i < arrayList.size()) {
+                            TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) arrayList.get(i);
+                            if (messagePeerReaction != null && messagePeerReaction.date <= 0 && ug7.C1(messagePeerReaction.peer_id) == bj9Var.b) {
+                                messagePeerReaction.date = bj9Var.c;
+                                messagePeerReaction.dateIsSeen = true;
+                                break;
+                            }
+                            i++;
+                        } else {
+                            break;
+                        }
                     }
                 }
             }
-            this.b.eglDestroyContext(this.c, this.d);
-            this.d = null;
         }
-        EGLDisplay eGLDisplay2 = this.c;
-        if (eGLDisplay2 != null) {
-            this.b.eglTerminate(eGLDisplay2);
-            this.c = null;
-        }
-        if (cn0Var != null) {
-            oj9 oj9Var = this.y;
-            ArrayList arrayList = cn0Var.e;
-            arrayList.remove(oj9Var);
-            if (arrayList.isEmpty() && cn0Var.d.isEmpty()) {
-                cn0Var.n.a();
+        ArrayList arrayList2 = new ArrayList(list.size());
+        Iterator it2 = list.iterator();
+        while (it2.hasNext()) {
+            bj9 bj9Var2 = (bj9) it2.next();
+            long j = bj9Var2.b;
+            TLObject tLObject2 = bj9Var2.a;
+            LongSparseArray longSparseArray = this.r;
+            if (((ArrayList) longSparseArray.get(j)) == null) {
+                TLRPC.TL_messagePeerReaction tL_messagePeerReaction = new TLRPC.TL_messagePeerReaction();
+                tL_messagePeerReaction.reaction = null;
+                if (tLObject2 instanceof TLRPC.User) {
+                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                    tL_messagePeerReaction.peer_id = tL_peerUser;
+                    tL_peerUser.user_id = ((TLRPC.User) tLObject2).id;
+                } else if (tLObject2 instanceof TLRPC.Chat) {
+                    TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
+                    tL_messagePeerReaction.peer_id = tL_peerChat;
+                    tL_peerChat.chat_id = ((TLRPC.Chat) tLObject2).id;
+                }
+                tL_messagePeerReaction.date = bj9Var2.c;
+                tL_messagePeerReaction.dateIsSeen = true;
+                ArrayList arrayList3 = new ArrayList();
+                arrayList3.add(tL_messagePeerReaction);
+                longSparseArray.put(ug7.C1(tL_messagePeerReaction.peer_id), arrayList3);
+                arrayList2.add(tL_messagePeerReaction);
             }
+        }
+        arrayList.isEmpty();
+        arrayList.addAll(arrayList2);
+        Collections.sort(arrayList, Comparator$CC.comparingInt(new in((byte) 11)));
+        this.f.f();
+        f();
+    }
+
+    public final void e() {
+        int i;
+        ArrayList arrayList = this.M;
+        arrayList.clear();
+        ArrayList arrayList2 = new ArrayList();
+        HashSet hashSet = new HashSet();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList3 = this.L;
+            int size = arrayList3.size();
+            i = this.b;
+            if (i2 >= size) {
+                break;
+            }
+            TLRPC.InputStickerSet j1 = ug7.j1(rm.e(i, ((vk9) arrayList3.get(i2)).g));
+            if (j1 != null && !hashSet.contains(Long.valueOf(j1.id))) {
+                arrayList2.add(j1);
+                hashSet.add(Long.valueOf(j1.id));
+            }
+            i2++;
+        }
+        if (ep7.s1(i).N3()) {
+            return;
+        }
+        arrayList.addAll(arrayList2);
+        of7 of7Var = new of7(this.b, 1, this.O, getContext(), arrayList2);
+        this.N = of7Var;
+        of7Var.O = false;
+    }
+
+    public final void f() {
+        if (this.H != null) {
+            int size = this.n.size();
+            if (size == 0) {
+                size = this.a;
+            }
+            int M = cm.M(size * 50);
+            of7 of7Var = this.N;
+            if (of7Var != null) {
+                M = le9.w(8.0f, of7Var.getMeasuredHeight(), M);
+            }
+            hj9 hj9Var = this.e;
+            if (hj9Var.getMeasuredHeight() != 0) {
+                M = Math.min(hj9Var.getMeasuredHeight(), M);
+            }
+            this.H.k(this, M);
         }
     }
 
     @Override
-    public final void run() {
-        EGLContext eGLContext;
-        Bitmap bitmap;
-        int i;
-        rj9 rj9Var = this.E;
-        Bitmap bitmap2 = rj9Var.h;
-        if (bitmap2 != null && !bitmap2.isRecycled()) {
-            SurfaceTexture surfaceTexture = this.a;
-            cn0 cn0Var = this.w;
-            EGL10 egl10 = (EGL10) EGLContext.getEGL();
-            this.b = egl10;
-            EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
-            this.c = eglGetDisplay;
-            int i2 = 0;
-            r6 = false;
-            r6 = false;
-            r6 = false;
-            r6 = false;
-            boolean z = false;
-            if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
-                if (o21.a) {
-                    o40.x(this.b, new StringBuilder("eglGetDisplay failed "));
-                }
-                finish();
-            } else {
-                if (!this.b.eglInitialize(eglGetDisplay, new int[2])) {
-                    if (o21.a) {
-                        o40.x(this.b, new StringBuilder("eglInitialize failed "));
-                    }
-                    finish();
-                } else {
-                    int[] iArr = new int[1];
-                    EGLConfig[] eGLConfigArr = new EGLConfig[1];
-                    if (!this.b.eglChooseConfig(this.c, new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12326, 0, 12344}, eGLConfigArr, 1, iArr)) {
-                        if (o21.a) {
-                            o40.x(this.b, new StringBuilder("eglChooseConfig failed "));
-                        }
-                        finish();
-                    } else {
-                        if (iArr[0] > 0) {
-                            EGLConfig eGLConfig = eGLConfigArr[0];
-                            int[] iArr2 = {12440, 2, 12344};
-                            if (cn0Var != null) {
-                                synchronized (cn0Var.f) {
-                                    eGLContext = cn0Var.g;
-                                    if (eGLContext == null) {
-                                        eGLContext = EGL10.EGL_NO_CONTEXT;
-                                    }
-                                }
-                            } else {
-                                eGLContext = EGL10.EGL_NO_CONTEXT;
-                            }
-                            EGLContext eglCreateContext = this.b.eglCreateContext(this.c, eGLConfig, eGLContext, iArr2);
-                            this.d = eglCreateContext;
-                            if (eglCreateContext == null) {
-                                if (o21.a) {
-                                    o40.x(this.b, new StringBuilder("eglCreateContext failed "));
-                                }
-                                finish();
-                            } else {
-                                if (cn0Var != null) {
-                                    cn0Var.a(eglCreateContext);
-                                    cn0Var.e.add(this.y);
-                                }
-                                if (surfaceTexture != null) {
-                                    EGLSurface eglCreateWindowSurface = this.b.eglCreateWindowSurface(this.c, eGLConfig, surfaceTexture, null);
-                                    this.e = eglCreateWindowSurface;
-                                    if (eglCreateWindowSurface != null && eglCreateWindowSurface != EGL10.EGL_NO_SURFACE) {
-                                        if (!this.b.eglMakeCurrent(this.c, eglCreateWindowSurface, eglCreateWindowSurface, this.d)) {
-                                            if (o21.a) {
-                                                o40.x(this.b, new StringBuilder("eglMakeCurrent failed "));
-                                            }
-                                            finish();
-                                        } else {
-                                            GLES20.glEnable(3042);
-                                            GLES20.glDisable(3024);
-                                            GLES20.glDisable(2960);
-                                            GLES20.glDisable(2929);
-                                            e68 e68Var = rj9Var.c;
-                                            e68Var.getClass();
-                                            Map map = bma.a;
-                                            HashMap hashMap = new HashMap();
-                                            for (Map.Entry entry : bma.a.entrySet()) {
-                                                Map map2 = (Map) entry.getValue();
-                                                String str = (String) map2.get("fragment");
-                                                String[] strArr = (String[]) map2.get("attributes");
-                                                String[] strArr2 = (String[]) map2.get("uniforms");
-                                                ?? obj = new Object();
-                                                obj.b = new HashMap();
-                                                obj.a = GLES20.glCreateProgram();
-                                                r99 b = zla.b(35633, (String) map2.get("vertex"));
-                                                int i3 = b.b;
-                                                if (b.c == 0) {
-                                                    if (o21.a) {
-                                                        cg4.d("Vertex shader compilation failed");
-                                                    }
-                                                    zla.c(i3, i2, obj.a);
-                                                } else {
-                                                    r99 b2 = zla.b(35632, str);
-                                                    int i4 = b2.b;
-                                                    if (b2.c == 0) {
-                                                        if (o21.a) {
-                                                            cg4.d("Fragment shader compilation failed");
-                                                        }
-                                                        zla.c(i3, i4, obj.a);
-                                                    } else {
-                                                        GLES20.glAttachShader(obj.a, i3);
-                                                        GLES20.glAttachShader(obj.a, i4);
-                                                        int i5 = i2;
-                                                        while (true) {
-                                                            int length = strArr.length;
-                                                            i = obj.a;
-                                                            if (i5 >= length) {
-                                                                break;
-                                                            }
-                                                            GLES20.glBindAttribLocation(i, i5, strArr[i5]);
-                                                            i5++;
-                                                        }
-                                                        GLES20.glLinkProgram(i);
-                                                        int[] iArr3 = new int[1];
-                                                        GLES20.glGetProgramiv(i, 35714, iArr3, i2);
-                                                        if (iArr3[i2] == 0 && o21.a) {
-                                                            cg4.d(GLES20.glGetProgramInfoLog(i));
-                                                        }
-                                                        if (iArr3[i2] == 0) {
-                                                            zla.c(i3, i4, obj.a);
-                                                        } else {
-                                                            int length2 = strArr2.length;
-                                                            for (int i6 = i2; i6 < length2; i6++) {
-                                                                String str2 = strArr2[i6];
-                                                                obj.b.put(str2, Integer.valueOf(GLES20.glGetUniformLocation(obj.a, str2)));
-                                                            }
-                                                            if (i3 != 0) {
-                                                                GLES20.glDeleteShader(i3);
-                                                            }
-                                                            if (i4 != 0) {
-                                                                GLES20.glDeleteShader(i4);
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                                hashMap.put((String) entry.getKey(), obj);
-                                                i2 = 0;
-                                            }
-                                            e68Var.r = DesugarCollections.unmodifiableMap(hashMap);
-                                            kwa kwaVar = e68Var.g;
-                                            if (rj9Var.h.getWidth() != kwaVar.a || rj9Var.h.getHeight() != kwaVar.b) {
-                                                Bitmap createBitmap = Bitmap.createBitmap((int) kwaVar.a, (int) kwaVar.b, Bitmap.Config.ARGB_8888);
-                                                new Canvas(createBitmap).drawBitmap(rj9Var.h, (Rect) null, new RectF(0.0f, 0.0f, kwaVar.a, kwaVar.b), (Paint) null);
-                                                rj9Var.h = createBitmap;
-                                                rj9Var.r = true;
-                                            }
-                                            if (rj9Var.n != null && (bitmap.getWidth() != kwaVar.a || rj9Var.n.getHeight() != kwaVar.b)) {
-                                                Bitmap createBitmap2 = Bitmap.createBitmap((int) kwaVar.a, (int) kwaVar.b, Bitmap.Config.ARGB_8888);
-                                                new Canvas(createBitmap2).drawBitmap(rj9Var.n, (Rect) null, new RectF(0.0f, 0.0f, kwaVar.a, kwaVar.b), (Paint) null);
-                                                rj9Var.n = createBitmap2;
-                                                rj9Var.r = true;
-                                            }
-                                            Bitmap bitmap3 = rj9Var.h;
-                                            Bitmap bitmap4 = rj9Var.n;
-                                            if (e68Var.k == null) {
-                                                e68Var.k = new gxb(bitmap3);
-                                            }
-                                            if (e68Var.D == null) {
-                                                e68Var.D = new gxb(bitmap4);
-                                            }
-                                            if (e68Var.G && e68Var.l == null) {
-                                                e68Var.l = new gxb(e68Var.A);
-                                            }
-                                            ydf.a();
-                                            z = true;
-                                        }
-                                    } else {
-                                        if (o21.a) {
-                                            o40.x(this.b, new StringBuilder("createWindowSurface failed "));
-                                        }
-                                        finish();
-                                    }
-                                } else {
-                                    finish();
-                                }
-                            }
-                        } else {
-                            if (o21.a) {
-                                cg4.d("eglConfig not initialized");
-                            }
-                            finish();
-                        }
-                        z = false;
-                    }
-                }
-            }
-            this.f = z;
-            super.run();
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (!this.x && !this.w) {
+            c();
         }
+    }
+
+    public void setPredictiveCount(int i) {
+        this.a = i;
+        this.h.setItemsCount(i);
     }
 }

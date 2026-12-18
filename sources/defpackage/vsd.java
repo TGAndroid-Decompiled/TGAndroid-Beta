@@ -1,98 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
 import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-public abstract class vsd {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
+import com.google.android.gms.common.api.Status;
+import java.util.Map;
+public final class vsd extends etd {
+    public final fi0 b;
 
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        if (attributeValue == null) {
-            return xmlResourceParser.getAttributeValue(null, str);
-        }
-        return attributeValue;
+    public vsd(int i, fi0 fi0Var) {
+        super(i);
+        this.b = fi0Var;
     }
 
-    public static coa b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next == 2) {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (!name.equals("data")) {
-                        if (name.equals("category")) {
-                            arrayList2.add(a(xmlResourceParser, "name"));
-                        }
-                    } else {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new boa(a(xmlResourceParser, "mimeType")));
-                    }
-                } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                    break;
-                }
-            } else {
-                break;
-            }
+    @Override
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
-        if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
-            return new coa((boa[]) arrayList.toArray(new boa[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
-        }
-        return null;
     }
 
-    public static ArrayList c(Context context) {
-        coa b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            for (ResolveInfo resolveInfo : queryIntentActivities) {
-                ActivityInfo activityInfo = resolveInfo.activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData != null) {
-                        while (true) {
-                            try {
-                                int next = loadXmlMetaData.next();
-                                if (next == 1) {
-                                    break;
-                                } else if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                    arrayList2.add(b2);
-                                }
-                            } catch (Exception e) {
-                                Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                            }
-                        }
-                        loadXmlMetaData.close();
-                        arrayList.addAll(arrayList2);
-                    } else {
-                        p32.c(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
-                    }
-                }
-            }
+    @Override
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, ny6.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
-        return arrayList;
+    }
+
+    @Override
+    public final void c(iga igaVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        fi0 fi0Var = this.b;
+        ((Map) igaVar.b).put(fi0Var, valueOf);
+        fi0Var.b(new vtd(igaVar, fi0Var));
+    }
+
+    @Override
+    public final void d(bsd bsdVar) {
+        try {
+            fi0 fi0Var = this.b;
+            try {
+                try {
+                    fi0Var.n(bsdVar.b);
+                } catch (DeadObjectException e) {
+                    fi0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                fi0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
+        }
     }
 }

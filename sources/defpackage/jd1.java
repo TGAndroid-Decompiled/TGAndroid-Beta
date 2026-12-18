@@ -1,33 +1,42 @@
 package defpackage;
-public final class jd1 implements cnc {
-    public final byte a;
-    public final plb b;
 
-    public jd1(plb plbVar, byte b) {
+import com.google.android.gms.tasks.OnFailureListener;
+public final class jd1 implements OnFailureListener {
+    public final byte a;
+    public final ld1 b;
+
+    public jd1(ld1 ld1Var, byte b) {
         this.a = b;
-        this.b = plbVar;
+        this.b = ld1Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onFailure(Exception exc) {
         byte b = this.a;
-        plb plbVar = this.b;
-        Integer num = (Integer) obj;
+        String str = "MSG_NULL";
+        ld1 ld1Var = this.b;
         switch (b) {
             case 0:
-                plbVar.setPeriod(num.intValue());
-                cnc cncVar = plbVar.B1;
-                if (cncVar != null) {
-                    cncVar.a(num);
-                    return;
+                pj4.e("CaptchaController: getTasksClient failure", exc);
+                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
                 }
+                sb.append(str);
+                ld1Var.a(sb.toString());
                 return;
             default:
-                cnc cncVar2 = plbVar.C1;
-                if (cncVar2 != null) {
-                    cncVar2.a(num);
-                    return;
+                pj4.e("CaptchaController: executeTask failure", exc);
+                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
                 }
+                sb2.append(str);
+                ld1Var.a(sb2.toString());
                 return;
         }
     }

@@ -1,11 +1,9 @@
 package defpackage;
 public abstract class ngf {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                bbd.f(ss9.j(i2, "at index "));
-                return;
-            }
+    public static void a() {
+        for (int i = 0; i < 4; i++) {
+            ep7.s1(i).d4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
+            cm.f3(new cy0(i, (byte) 6));
         }
     }
 }

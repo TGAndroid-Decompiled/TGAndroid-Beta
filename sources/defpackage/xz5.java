@@ -1,29 +1,25 @@
 package defpackage;
+public final class xz5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class xz5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final yz5 b;
-
-    public xz5(yz5 yz5Var, byte b) {
-        this.a = b;
-        this.b = yz5Var;
+    public xz5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yz5 yz5Var = this.b;
-        switch (b) {
-            case 0:
-                yz5Var.e.T1 = null;
-                yz5Var.requestLayout();
-                return;
-            default:
-                yz5Var.e.T1 = null;
-                yz5Var.a = false;
-                return;
-        }
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

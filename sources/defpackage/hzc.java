@@ -1,154 +1,161 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class hzc implements lrd {
-    public boolean a;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-    public Object e;
+public final class hzc extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    private final Path c;
+    private final Path d;
+    private final Path e;
+    public float f;
+    public float g;
+    public float h;
+    public int i;
+    public int j;
+    public float k;
+    public float l;
+    public float m;
+    public long n;
+    public float o;
+    public float p;
+    public float q;
+    public long r;
+    public float s;
+    public final RectF t;
 
-    public hzc(Context context, Looper looper, crb crbVar) {
-        this.c = new hza(context.getApplicationContext(), (byte) 6);
-        this.d = crbVar.a(looper, null);
-        this.e = crbVar.a(Looper.getMainLooper(), null);
+    public hzc() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Path();
+        this.d = new Path();
+        this.e = new Path();
+        this.f = Float.NaN;
+        this.i = -12566464;
+        this.j = -13853712;
+        this.o = -45.0f;
+        this.p = -45.0f;
+        this.q = -45.0f;
+        this.t = new RectF();
+        fr1.r(paint, Paint.Style.STROKE, 1.66f);
     }
 
-    public final void a(boolean z, boolean z2) {
-        erb erbVar = (erb) this.d;
-        if (z && z2) {
-            erbVar.e(new n24(this, z, z2, (byte) 5));
-            return;
+    public final void a(boolean z) {
+        float f;
+        this.l = this.k;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        AtomicBoolean atomicBoolean = new AtomicBoolean(true);
-        ((erb) this.e).a.postDelayed(new kwc(this, atomicBoolean, (byte) 6), 1000L);
-        erbVar.e(new pb1(this, atomicBoolean, z, z2, (byte) 6));
+        this.m = f;
+        this.n = SystemClock.uptimeMillis();
+        invalidateSelf();
     }
 
-    public final void b(boolean z) {
-        if (this.b != z) {
-            this.b = z;
-            if (this.a) {
-                a(true, z);
-            }
+    public final void b(int i) {
+        float f = 180.0f;
+        float f2 = ((((((i * 90.0f) - 45.0f) - this.o) % 360.0f) + 540.0f) % 360.0f) - 180.0f;
+        if (Math.abs(Math.abs(f2) - 180.0f) >= 1.0f) {
+            f = f2;
+        }
+        float f3 = this.o;
+        this.p = f3;
+        this.q = f3 + f;
+        this.r = SystemClock.uptimeMillis();
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        boolean z;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        float min = Math.min(1.0f, ((float) (uptimeMillis - this.n)) / 220.0f);
+        float f = this.l;
+        this.k = (i83.h.getInterpolation(min) * (this.m - f)) + f;
+        boolean z2 = true;
+        if (min < 1.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        float min2 = Math.min(1.0f, ((float) (uptimeMillis - this.r)) / 420.0f);
+        float f2 = this.p;
+        this.o = (i83.k.getInterpolation(min2) * (this.q - f2)) + f2;
+        if (min2 >= 1.0f) {
+            z2 = z;
+        }
+        float exactCenterX = getBounds().exactCenterX();
+        float exactCenterY = getBounds().exactCenterY();
+        int i = (this.k > 0.0f ? 1 : (this.k == 0.0f ? 0 : -1));
+        Paint paint = this.b;
+        if (i > 0 && this.s > 0.0f) {
+            paint.setColor(this.j);
+            paint.setAlpha((int) (this.k * 255.0f));
+            canvas.drawCircle(exactCenterX, exactCenterY, this.s, paint);
+        }
+        int f3 = lq2.f(this.k, this.i, -1);
+        float O = cm.O(22.0f) / 72.0f;
+        double radians = Math.toRadians(this.o);
+        float y = y40.y((float) (Math.cos(radians) * 1.4142135623730951d), 12.5f, O, exactCenterX);
+        float y2 = y40.y((float) (Math.sin(radians) * 1.4142135623730951d), 17.5f, O, exactCenterY);
+        float f4 = this.o;
+        if (f4 != this.f || exactCenterX != this.g || exactCenterY != this.h) {
+            this.f = f4;
+            this.g = exactCenterX;
+            this.h = exactCenterY;
+            Paint paint2 = this.a;
+            paint2.setStrokeWidth(4.8f * O);
+            paint2.setStrokeCap(Paint.Cap.ROUND);
+            float f5 = 16.5f * O;
+            float f6 = 25.5f * O;
+            RectF rectF = this.t;
+            rectF.set(exactCenterX - f5, exactCenterY - f6, exactCenterX + f5, exactCenterY + f6);
+            this.c.rewind();
+            Path path = this.c;
+            float f7 = 6.0f * O;
+            Path.Direction direction = Path.Direction.CW;
+            path.addRoundRect(rectF, f7, f7, direction);
+            paint2.getFillPath(this.c, this.e);
+            this.d.rewind();
+            this.d.addCircle(y, y2, 16.3f * O, direction);
+            this.e.op(this.d, Path.Op.DIFFERENCE);
+        }
+        paint.setColor(f3);
+        paint.setAlpha(255);
+        canvas.drawPath(this.e, paint);
+        canvas.drawCircle(y, y2, O * 11.0f, paint);
+        if (z2) {
+            invalidateSelf();
         }
     }
 
     @Override
-    public final ArrayList d(vw5 vw5Var) {
-        if (((nlf) this.e) == null) {
-            zzb();
-        }
-        nlf nlfVar = (nlf) this.e;
-        n7f.h(nlfVar);
-        if (!this.a) {
-            try {
-                nlfVar.V(nlfVar.R(), 1);
-                this.a = true;
-            } catch (RemoteException e) {
-                throw new dn7("Failed to init thin image labeler.", e);
-            }
-        }
-        int i = vw5Var.b;
-        int i2 = vw5Var.c;
-        int a = u8e.a(vw5Var.d);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        Bitmap bitmap = vw5Var.a;
-        n7f.h(bitmap);
-        kz7 kz7Var = new kz7(bitmap);
-        try {
-            Parcel R = nlfVar.R();
-            int i3 = qwd.a;
-            R.writeStrongBinder(kz7Var);
-            R.writeInt(1);
-            int r = q9f.r(R, 20293);
-            q9f.q(R, 1, 4);
-            R.writeInt(-1);
-            q9f.q(R, 2, 4);
-            R.writeInt(i);
-            q9f.q(R, 3, 4);
-            R.writeInt(i2);
-            q9f.q(R, 4, 4);
-            R.writeInt(a);
-            q9f.q(R, 5, 8);
-            R.writeLong(elapsedRealtime);
-            q9f.s(R, r);
-            Parcel T = nlfVar.T(R, 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(xlf.CREATOR);
-            T.recycle();
-            ArrayList arrayList = new ArrayList();
-            int size = createTypedArrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = createTypedArrayList.get(i4);
-                i4++;
-                xlf xlfVar = (xlf) obj;
-                arrayList.add(new us5(xlfVar.b, xlfVar.d, xlfVar.a, xlfVar.c));
-            }
-            return arrayList;
-        } catch (RemoteException e2) {
-            throw new dn7("Failed to run thin image labeler.", e2);
-        }
+    public final int getIntrinsicHeight() {
+        return cm.M(30.0f);
     }
 
     @Override
-    public final void zzb() {
-        IInterface yedVar;
-        Context context = (Context) this.c;
-        if (((nlf) this.e) != null) {
-            return;
-        }
-        try {
-            IBinder b = wv3.c(context, wv3.b, "com.google.android.gms.vision.ica").b("com.google.android.gms.vision.label.mlkit.ImageLabelerCreator");
-            int i = slf.b;
-            if (b == null) {
-                yedVar = null;
-            } else {
-                IInterface queryLocalInterface = b.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabelerCreator");
-                if (queryLocalInterface instanceof ulf) {
-                    yedVar = (ulf) queryLocalInterface;
-                } else {
-                    yedVar = new yed(b, "com.google.mlkit.vision.label.aidls.IImageLabelerCreator", (byte) 7);
-                }
-            }
-            this.e = ((plf) yedVar).Z(new kz7(context), new cmf(((xs5) this.d).a, -1));
-        } catch (RemoteException e) {
-            throw new dn7("Failed to create thin image labeler.", e);
-        } catch (tv3 unused) {
-            if (!this.b) {
-                q28.a(context);
-                this.b = true;
-            }
-            throw new dn7("Waiting for the label optional module to be downloaded. Please wait.", 14);
-        }
+    public final int getIntrinsicWidth() {
+        return cm.M(30.0f);
     }
 
     @Override
-    public final void zzc() {
-        nlf nlfVar = (nlf) this.e;
-        if (nlfVar != null) {
-            try {
-                nlfVar.V(nlfVar.R(), 2);
-            } catch (RemoteException unused) {
-                Log.e("DecoupledImageLabeler", "Failed to release thin image labeler.");
-            }
-            this.e = null;
-            this.a = false;
-        }
+    public final int getOpacity() {
+        return -3;
     }
 
-    public hzc(Context context, xs5 xs5Var) {
-        this.c = context;
-        this.d = xs5Var;
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

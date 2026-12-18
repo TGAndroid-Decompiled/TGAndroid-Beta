@@ -1,71 +1,27 @@
 package defpackage;
+public final class nb8 implements Runnable {
+    public final byte a;
+    public final ic8 b;
+    public final d6a c;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.webkit.WebView;
-import org.telegram.ui.p;
-public final class nb8 extends WebView {
-    public final byte a = 1;
-    public final Object b;
-
-    public nb8(p pVar, Context context) {
-        super(context);
-        this.b = pVar;
+    public nb8(ic8 ic8Var, d6a d6aVar, byte b) {
+        this.a = b;
+        this.b = ic8Var;
+        this.c = d6aVar;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                bm.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                bm.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        d6a d6aVar = this.c;
+        ic8 ic8Var = this.b;
+        switch (b) {
             case 0:
-                super.onMeasure(i, i2);
+                ic8Var.x0(d6aVar, true);
                 return;
             default:
-                super.onMeasure(i, i2);
+                ic8Var.v0(d6aVar);
                 return;
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    public nb8(Activity activity, Activity activity2) {
-        super(activity);
-        this.b = activity2;
     }
 }

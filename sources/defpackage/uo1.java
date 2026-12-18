@@ -1,57 +1,51 @@
 package defpackage;
-public final class uo1 implements Runnable {
-    public final byte a;
-    public final v06 b;
 
-    public uo1(v06 v06Var, byte b) {
-        this.a = b;
-        this.b = v06Var;
+import android.content.Context;
+import android.text.style.CharacterStyle;
+public final class uo1 implements Runnable {
+    public final byte a = 1;
+    public final int b;
+    public final byte c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+
+    public uo1(zw1 zw1Var, int i, int i2, CharacterStyle characterStyle, bf2 bf2Var) {
+        this.d = zw1Var;
+        this.b = i;
+        this.c = i2;
+        this.e = characterStyle;
+        this.f = bf2Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        v06 v06Var = this.b;
+        Object obj = this.f;
+        byte b2 = this.c;
+        int i = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                v06Var.s();
-                return;
-            case 1:
-                v06Var.s();
-                return;
-            case 2:
-                v06Var.s();
-                return;
-            case 3:
-                o06 o06Var = v06Var.m;
-                if (o06Var != null) {
-                    bm.w1(o06Var.getContentView());
-                    return;
-                }
-                return;
-            case 4:
-                o06 o06Var2 = v06Var.m;
-                if (o06Var2 != null) {
-                    bm.w1(o06Var2.getContentView());
-                    return;
-                }
-                return;
-            case 5:
-                o06 o06Var3 = v06Var.m;
-                if (o06Var3 != null) {
-                    bm.w1(o06Var3.getContentView());
-                    return;
-                }
-                return;
-            case 6:
-                v06Var.s();
-                return;
-            case 7:
-                v06Var.s();
+                zw1 zw1Var = (zw1) obj3;
+                zw1Var.Bc = i;
+                zw1Var.Cc = b2;
+                zw1Var.Dc = (CharacterStyle) obj2;
+                ((bf2) obj).invalidate();
                 return;
             default:
-                v06Var.v();
+                ybd ybdVar = (ybd) obj;
+                cm.f3(new i4d((bcd) obj3, new xbd(((Context) obj2).getApplicationContext(), i, b2, ybdVar), ybdVar, (byte) 8));
                 return;
         }
+    }
+
+    public uo1(bcd bcdVar, Context context, int i, int i2, ybd ybdVar) {
+        this.d = bcdVar;
+        this.e = context;
+        this.b = i;
+        this.c = i2;
+        this.f = ybdVar;
     }
 }

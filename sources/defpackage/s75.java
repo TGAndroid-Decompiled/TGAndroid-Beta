@@ -1,24 +1,24 @@
 package defpackage;
-public final class s75 implements Runnable {
-    public final byte a;
-    public final w75 b;
 
-    public s75(w75 w75Var, byte b) {
-        this.a = b;
-        this.b = w75Var;
-    }
+import android.graphics.Bitmap;
+import android.graphics.drawable.NinePatchDrawable;
+import java.util.Arrays;
+public final class s75 {
+    public NinePatchDrawable b;
+    public NinePatchDrawable d;
+    public NinePatchDrawable f;
+    public final float[] g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public final Bitmap[] a = new Bitmap[1];
+    public final Bitmap[] c = new Bitmap[1];
+    public final Bitmap[] e = new Bitmap[1];
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        w75 w75Var = this.b;
-        switch (b) {
-            case 0:
-                x75.d(w75Var);
-                return;
-            default:
-                x75.d(w75Var);
-                return;
-        }
+    public s75() {
+        float[] fArr = new float[8];
+        this.g = fArr;
+        Arrays.fill(fArr, cm.M(11.0f));
     }
 }

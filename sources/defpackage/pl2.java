@@ -1,52 +1,54 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pl2 extends c4 {
-    public static final Parcelable.Creator<pl2> CREATOR = new t37((byte) 28);
-    public final int a;
-    public final String b;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class pl2 {
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public int[] i;
+    public int j;
+    public float k;
+    public float l;
+    public float m;
+    public boolean n;
+    Path o;
+    public float p;
+    public float q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
 
-    public pl2(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public pl2() {
+        Paint paint = new Paint();
+        this.b = paint;
+        Paint paint2 = new Paint();
+        this.c = paint2;
+        Paint paint3 = new Paint();
+        this.d = paint3;
+        this.e = 0.0f;
+        this.f = 0.0f;
+        this.g = 0.0f;
+        this.h = 5.0f;
+        this.p = 1.0f;
+        this.t = 255;
+        paint.setStrokeCap(Paint.Cap.SQUARE);
+        paint.setAntiAlias(true);
+        paint.setStyle(Paint.Style.STROKE);
+        paint2.setStyle(Paint.Style.FILL);
+        paint2.setAntiAlias(true);
+        paint3.setColor(0);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof pl2)) {
-            return false;
-        }
-        pl2 pl2Var = (pl2) obj;
-        if (pl2Var.a == this.a && l6f.a(pl2Var.b, this.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        String str = this.b;
-        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(":");
-        sb.append(str);
-        return sb.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.l(parcel, 2, this.b);
-        q9f.s(parcel, r);
+    public final void a(int i) {
+        this.j = i;
+        this.u = this.i[i];
     }
 }

@@ -1,32 +1,37 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class qy6 {
-    public final boolean a;
-    public final String b;
-    public final String c;
+import android.app.Activity;
+import android.content.SharedPreferences;
+public final class qy6 implements Runnable {
+    public final byte a;
+    public final uy6 b;
 
-    public qy6(String str, String str2, boolean z) {
-        this.a = z;
-        this.b = str;
-        this.c = str2;
+    public qy6(uy6 uy6Var, byte b) {
+        this.a = b;
+        this.b = uy6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qy6.class == obj.getClass()) {
-                qy6 qy6Var = (qy6) obj;
-                if (this.a == qy6Var.a && Objects.equals(this.b, qy6Var.b) && Objects.equals(this.c, qy6Var.c)) {
-                    return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        uy6 uy6Var = this.b;
+        switch (b) {
+            case 0:
+                uy6Var.i0();
+                return;
+            default:
+                Activity parentActivity = uy6Var.getParentActivity();
+                Activity parentActivity2 = uy6Var.getParentActivity();
+                ju3 ju3Var = gua.m;
+                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
+                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
+                if (z) {
+                    edit.clear();
+                } else {
+                    edit.putBoolean("learning", true);
                 }
-                return false;
-            }
-            return false;
+                edit.apply();
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

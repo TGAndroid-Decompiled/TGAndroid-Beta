@@ -1,24 +1,53 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-public final class mn4 {
-    public static final mn4 a = new Object();
-    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
+import android.graphics.RectF;
+import android.view.View;
+public final class mn4 implements qm9, rm9 {
+    public final wn4 a;
 
-    public static kn4 a(rja rjaVar) {
-        Map map = b;
-        map.getClass();
-        Object obj = map.get(rjaVar);
-        if (obj != null) {
-            return (kn4) obj;
-        }
-        lm4.h(rjaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
-        return null;
+    public mn4(wn4 wn4Var) {
+        this.a = wn4Var;
     }
 
-    public final java.lang.Object b(defpackage.qz2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mn4.b(qz2):java.lang.Object");
+    @Override
+    public final boolean J(View view) {
+        return false;
+    }
+
+    @Override
+    public final boolean d(int i, View view) {
+        wn4 wn4Var = this.a;
+        if (wn4Var.N.b() && !wn4Var.n && wn4Var.N.f((un4) view)) {
+            wn4Var.J.i1(true);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void f(float f, float f2, int i, View view) {
+        rn4 rn4Var;
+        wn4 wn4Var = this.a;
+        if (wn4Var.N.b()) {
+            un4 un4Var = (un4) view;
+            if (wn4Var.n) {
+                if (i != 0) {
+                    int M = cm.M(6.0f);
+                    RectF rectF = un4Var.f;
+                    float f3 = M;
+                    if (rectF.left - f3 < f && rectF.right + f3 > f) {
+                        wn4Var.N.j(un4Var.b.a);
+                    }
+                }
+            } else if (i == wn4Var.O && (rn4Var = wn4Var.N) != null) {
+                rn4Var.e();
+            } else {
+                wn4Var.i(un4Var.b, i);
+            }
+        }
+    }
+
+    @Override
+    public final void y(View view, float f, float f2) {
     }
 }

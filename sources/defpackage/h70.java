@@ -1,25 +1,29 @@
 package defpackage;
-public final class h70 implements iz7 {
+public final class h70 implements j58 {
     public static final h70 a = new Object();
-    public static final se4 b = se4.c("identifier");
-    public static final se4 c = se4.c("version");
-    public static final se4 d = se4.c("displayVersion");
-    public static final se4 e = se4.c("organization");
-    public static final se4 f = se4.c("installationUuid");
-    public static final se4 g = se4.c("developmentPlatform");
-    public static final se4 h = se4.c("developmentPlatformVersion");
+    public static final fi4 b = fi4.c("eventTimeMs");
+    public static final fi4 c = fi4.c("eventCode");
+    public static final fi4 d = fi4.c("complianceData");
+    public static final fi4 e = fi4.c("eventUptimeMs");
+    public static final fi4 f = fi4.c("sourceExtension");
+    public static final fi4 g = fi4.c("sourceExtensionJsonProto3");
+    public static final fi4 h = fi4.c("timezoneOffsetSeconds");
+    public static final fi4 i = fi4.c("networkConnectionInfo");
+    public static final fi4 j = fi4.c("experimentIds");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        z13 z13Var = (z13) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, ((x90) z13Var).a);
-        x90 x90Var = (x90) z13Var;
-        jz7Var.a(c, x90Var.b);
-        jz7Var.a(d, x90Var.c);
-        jz7Var.a(e, null);
-        jz7Var.a(f, x90Var.d);
-        jz7Var.a(g, x90Var.e);
-        jz7Var.a(h, x90Var.f);
+        cq6 cq6Var = (cq6) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.g(b, ((wb0) cq6Var).a);
+        wb0 wb0Var = (wb0) cq6Var;
+        k58Var.a(c, wb0Var.b);
+        k58Var.a(d, wb0Var.c);
+        k58Var.g(e, wb0Var.d);
+        k58Var.a(f, wb0Var.e);
+        k58Var.a(g, wb0Var.f);
+        k58Var.g(h, wb0Var.g);
+        k58Var.a(i, wb0Var.h);
+        k58Var.a(j, wb0Var.i);
     }
 }

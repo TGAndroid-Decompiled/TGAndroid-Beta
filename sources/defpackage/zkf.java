@@ -1,118 +1,87 @@
 package defpackage;
+public final class zkf implements xmf {
+    public final r3f a;
+    public final mpf b;
+    public final xaf c;
 
-import android.content.ComponentName;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Message;
-import android.util.Log;
-import android.util.SparseArray;
-public final class zkf implements Handler.Callback {
-    public final byte a;
-    public final Object b;
-
-    public zkf(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final boolean a(Message message) {
-        int i = message.arg1;
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 30);
-            sb.append("Received response to request: ");
-            sb.append(i);
-            Log.d("MessengerIpcClient", sb.toString());
-        }
-        fnf fnfVar = (fnf) this.b;
-        synchronized (fnfVar) {
-            SparseArray sparseArray = fnfVar.e;
-            yqf yqfVar = (yqf) sparseArray.get(i);
-            if (yqfVar == 0) {
-                StringBuilder sb2 = new StringBuilder(String.valueOf(i).length() + 39);
-                sb2.append("Received response for unknown request: ");
-                sb2.append(i);
-                Log.w("MessengerIpcClient", sb2.toString());
-                return true;
-            }
-            sparseArray.remove(i);
-            fnfVar.d();
-            Bundle data = message.getData();
-            if (data.getBoolean("unsupported", false)) {
-                yqfVar.c(new Exception("Not supported by GmsCore", null));
-                return true;
-            }
-            switch (yqfVar.e) {
-                case 0:
-                    if (data.getBoolean("ack", false)) {
-                        yqfVar.b(null);
-                        return true;
-                    }
-                    yqfVar.c(new Exception("Invalid response to one way request", null));
-                    return true;
-                default:
-                    Bundle bundle = data.getBundle("data");
-                    if (bundle == null) {
-                        bundle = Bundle.EMPTY;
-                    }
-                    yqfVar.b(bundle);
-                    return true;
-            }
-        }
+    public zkf(mpf mpfVar, xaf xafVar, r3f r3fVar) {
+        this.b = mpfVar;
+        xafVar.getClass();
+        this.c = xafVar;
+        this.a = r3fVar;
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
-        switch (this.a) {
-            case 0:
-                return a(message);
-            default:
-                int i = message.what;
-                if (i != 0) {
-                    if (i != 1) {
-                        return false;
-                    }
-                    dpf dpfVar = (dpf) this.b;
-                    synchronized (dpfVar.a) {
-                        rif rifVar = (rif) message.obj;
-                        blf blfVar = (blf) dpfVar.a.get(rifVar);
-                        if (blfVar != null && blfVar.b == 3) {
-                            String valueOf = String.valueOf(rifVar);
-                            StringBuilder sb = new StringBuilder(valueOf.length() + 47);
-                            sb.append("Timeout waiting for ServiceConnection callback ");
-                            sb.append(valueOf);
-                            Log.e("GmsClientSupervisor", sb.toString(), new Exception());
-                            ComponentName componentName = blfVar.f;
-                            if (componentName == null) {
-                                rifVar.getClass();
-                                componentName = null;
-                            }
-                            if (componentName == null) {
-                                String str = rifVar.b;
-                                n7f.h(str);
-                                componentName = new ComponentName(str, "unknown");
-                            }
-                            blfVar.onServiceDisconnected(componentName);
-                        }
-                    }
-                } else {
-                    dpf dpfVar2 = (dpf) this.b;
-                    synchronized (dpfVar2.a) {
-                        rif rifVar2 = (rif) message.obj;
-                        blf blfVar2 = (blf) dpfVar2.a.get(rifVar2);
-                        if (blfVar2 != null && blfVar2.a.isEmpty()) {
-                            if (blfVar2.c) {
-                                rif rifVar3 = blfVar2.e;
-                                dpf dpfVar3 = blfVar2.h;
-                                dpfVar3.c.removeMessages(1, rifVar3);
-                                dpfVar3.d.X(dpfVar3.b, blfVar2);
-                                blfVar2.c = false;
-                                blfVar2.b = (byte) 2;
-                            }
-                            dpfVar2.a.remove(rifVar2);
-                        }
-                    }
-                }
-                return true;
+    public final boolean a(Object obj) {
+        this.c.getClass();
+        xv2.u(obj);
+        throw null;
+    }
+
+    @Override
+    public final void b(Object obj) {
+        this.b.getClass();
+        ((odf) obj).zzb.e = false;
+        this.c.getClass();
+        xv2.u(obj);
+        throw null;
+    }
+
+    @Override
+    public final void c(Object obj, l2f l2fVar) {
+        this.c.getClass();
+        xv2.u(obj);
+        throw null;
+    }
+
+    @Override
+    public final void d(Object obj, byte[] bArr, int i, int i2, y0e y0eVar) {
+        odf odfVar = (odf) obj;
+        if (odfVar.zzb == qpf.f) {
+            odfVar.zzb = qpf.b();
         }
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override
+    public final void e(odf odfVar, odf odfVar2) {
+        fnf.h(this.b, odfVar, odfVar2);
+    }
+
+    @Override
+    public final boolean f(odf odfVar, odf odfVar2) {
+        this.b.getClass();
+        if (!odfVar.zzb.equals(odfVar2.zzb)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int g(odf odfVar) {
+        this.b.getClass();
+        return odfVar.zzb.hashCode();
+    }
+
+    @Override
+    public final Object zza() {
+        return ((kdf) ((odf) this.a).d(5)).e();
+    }
+
+    @Override
+    public final int zzb(Object obj) {
+        this.b.getClass();
+        qpf qpfVar = ((odf) obj).zzb;
+        int i = qpfVar.d;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < qpfVar.a; i3++) {
+            i2 += m9f.i(3, (t8f) qpfVar.c[i3]) + m9f.s(2, qpfVar.b[i3] >>> 3) + (m9f.t(8) << 1);
+        }
+        qpfVar.d = i2;
+        return i2;
     }
 }

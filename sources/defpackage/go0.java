@@ -1,7 +1,5 @@
 package defpackage;
-public final class go0 extends ry7 {
-    @Override
-    public final CharSequence d(int i) {
-        return ki6.G(i, "Minutes", new Object[0]);
-    }
+
+import java.util.RandomAccess;
+public abstract class go0 extends t3 implements RandomAccess {
 }

@@ -1,15 +1,22 @@
 package defpackage;
+public interface qk {
+    void a(k57 k57Var);
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class qk extends MetricAffectingSpan {
-    public String a;
+    void i(ud3 ud3Var);
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-    }
+    void k(vc4 vc4Var, o97 o97Var);
 
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-    }
+    void m(pk pkVar, int i, long j);
+
+    void o(b1d b1dVar);
+
+    void onRenderedFirstFrame(pk pkVar);
+
+    void onSeekStarted(pk pkVar);
+
+    void t(dc4 dc4Var);
+
+    void v(pk pkVar, k57 k57Var);
+
+    void x(pk pkVar, int i);
 }

@@ -1,36 +1,21 @@
 package defpackage;
+public final class dc3 extends w03 {
+    public Object a;
+    public pc3 b;
+    public lt2 c;
+    public Object d;
+    public final pc3 e;
+    public int f;
 
-import android.content.DialogInterface;
-public final class dc3 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final int b;
-
-    public dc3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public dc3(pc3 pc3Var, w03 w03Var) {
+        super(w03Var);
+        this.e = pc3Var;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = 2 - i;
-                if (i2 == this.b) {
-                    joa.v(-1);
-                    return;
-                } else {
-                    joa.v(i2);
-                    return;
-                }
-            default:
-                int i3 = 2 - i;
-                if (i3 == this.b) {
-                    joa.v(-1);
-                    return;
-                } else {
-                    joa.v(i3);
-                    return;
-                }
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.d(null, this);
     }
 }

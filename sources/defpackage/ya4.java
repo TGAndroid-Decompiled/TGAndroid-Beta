@@ -1,35 +1,4 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
-public final class ya4 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final int b;
-    public final int[] c;
-
-    public ya4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = i;
-        this.c = iArr;
-    }
-
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int[] iArr = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ExternalActionActivity.y;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                return;
-            default:
-                String str = LaunchActivity.D1;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                return;
-        }
-    }
+public final class ya4 extends u9c {
+    public long c;
 }

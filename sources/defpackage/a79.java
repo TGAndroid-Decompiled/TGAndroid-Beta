@@ -1,44 +1,40 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
-public final class a79 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+import org.telegram.ui.ProfileActivity;
+public final class a79 implements Runnable {
+    public final byte a;
+    public final b79 b;
 
-    public a79(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        List unmodifiableList;
-        this.c = str;
-        this.a = i2;
-        if (arrayList == null) {
-            unmodifiableList = Collections.EMPTY_LIST;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-        }
-        this.d = unmodifiableList;
-        this.b = bArr;
+    public a79(b79 b79Var, byte b) {
+        this.a = b;
+        this.b = b79Var;
     }
 
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            if (s != 3) {
-                return 0;
-            }
-            return 512;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        b79 b79Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = b79Var.h0;
+                o69 o69Var = profileActivity.n6;
+                if (o69Var != null) {
+                    o69Var.dismiss();
+                    profileActivity.n6 = null;
+                    return;
+                }
+                return;
+            default:
+                try {
+                    bn9 currentListView = b79Var.b0.R.getCurrentListView();
+                    if (currentListView != null && currentListView.getAdapter() != null) {
+                        currentListView.getAdapter().f();
+                        return;
+                    }
+                    return;
+                } catch (Throwable unused) {
+                    return;
+                }
         }
-        return 2048;
-    }
-
-    public a79(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
     }
 }

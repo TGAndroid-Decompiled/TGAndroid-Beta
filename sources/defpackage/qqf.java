@@ -1,35 +1,13 @@
 package defpackage;
-public final class qqf extends puf {
-    private static final qqf zzb;
-    private int zzd;
-    private int zze;
-    private long zzf;
-    private long zzg;
-
-    static {
-        ?? pufVar = new puf();
-        zzb = pufVar;
-        puf.e(qqf.class, pufVar);
-    }
-
-    @Override
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ouf(zzb);
-                }
-                return new puf();
+public abstract class qqf {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 9);
+                sb.append("at index ");
+                sb.append(i2);
+                throw new NullPointerException(sb.toString());
             }
-            return new mwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", yle.x, "zzf", "zzg"});
         }
-        return (byte) 1;
     }
 }

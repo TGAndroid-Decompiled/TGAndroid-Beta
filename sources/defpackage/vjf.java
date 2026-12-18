@@ -1,12 +1,15 @@
 package defpackage;
-public final class vjf {
-    public final Long a;
-    public final glf b;
-    public final Boolean c;
+public abstract class vjf {
+    public static final jjf a;
+    public static final jjf b;
 
-    public vjf(dyd dydVar) {
-        this.a = (Long) dydVar.b;
-        this.b = (glf) dydVar.c;
-        this.c = (Boolean) dydVar.d;
+    static {
+        jjf jjfVar = null;
+        try {
+            jjfVar = (jjf) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = jjfVar;
+        b = new Object();
     }
 }

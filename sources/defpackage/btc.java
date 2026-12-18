@@ -1,16 +1,19 @@
 package defpackage;
+public final class btc extends md8 {
+    public final uz5 c;
 
-import android.content.Context;
-public final class btc extends rb6 {
-    public final wh2 r;
-
-    public btc(wh2 wh2Var, Context context) {
-        super(context);
-        this.r = wh2Var;
+    public btc(String str, hp9 hp9Var) {
+        super(str, null, false, 1);
+        this.c = uz5.q(hp9Var);
     }
 
     @Override
-    public final void g(android.view.View r6, defpackage.ch9 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.btc.g(android.view.View, ch9):void");
+    public final String getMessage() {
+        String message = super.getMessage();
+        uz5 uz5Var = this.c;
+        if (uz5Var.isEmpty()) {
+            return message;
+        }
+        return message + "\nsniff failures: " + uz5Var;
     }
 }

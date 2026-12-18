@@ -1,48 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import java.util.WeakHashMap;
-public final class tcd extends ptc {
-    public final byte a;
-    public final vcd b;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.view.Surface;
+public final class tcd {
+    public final ucd a;
+    public final Surface b;
+    public volatile boolean d;
+    public volatile scd e;
+    public int f;
+    public int g;
+    public boolean i;
+    public boolean j;
+    public volatile boolean c = true;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public int k = -1;
+    public float l = -1.0f;
 
-    public tcd(vcd vcdVar, byte b) {
-        this.a = b;
-        this.b = vcdVar;
-    }
-
-    @Override
-    public final void c() {
-        View view;
-        byte b = this.a;
-        vcd vcdVar = this.b;
-        switch (b) {
-            case 0:
-                if (vcdVar.o && (view = vcdVar.g) != null) {
-                    view.setTranslationY(0.0f);
-                    vcdVar.d.setTranslationY(0.0f);
-                }
-                vcdVar.d.setVisibility(8);
-                vcdVar.d.setTransitioning(false);
-                vcdVar.s = null;
-                vj2 vj2Var = vcdVar.k;
-                if (vj2Var != null) {
-                    vj2Var.A(vcdVar.j);
-                    vcdVar.j = null;
-                    vcdVar.k = null;
-                }
-                ActionBarOverlayLayout actionBarOverlayLayout = vcdVar.c;
-                if (actionBarOverlayLayout != null) {
-                    WeakHashMap weakHashMap = vrc.a;
-                    lrc.c(actionBarOverlayLayout);
-                    return;
-                }
-                return;
-            default:
-                vcdVar.s = null;
-                vcdVar.d.requestLayout();
-                return;
-        }
+    public tcd(ucd ucdVar, Surface surface, int i) {
+        this.a = ucdVar;
+        this.b = surface;
+        this.g = i;
+        this.f = i;
     }
 }

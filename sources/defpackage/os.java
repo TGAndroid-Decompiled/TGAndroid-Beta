@@ -1,64 +1,79 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class os extends gg9 implements qv7 {
-    public ArrayList g3;
-    public qb6 h3;
-    public int i3;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class os extends LinearLayout implements c6c {
+    public static final int h = 0;
+    public Paint a;
+    public Paint b;
+    public ns c;
+    public TextView d;
+    public float e;
+    public boolean f;
 
-    public final void G1() {
-        ArrayList arrayList = this.g3;
-        arrayList.clear();
-        arrayList.addAll(Arrays.asList(y86.values()));
-        if (oj7.s1(this.i3).N3()) {
-            int i = 0;
-            while (i < arrayList.size()) {
-                if (((y86) arrayList.get(i)).e) {
-                    arrayList.remove(i);
-                    i--;
-                }
-                i++;
+    public final void a(float f) {
+        this.e = f;
+        this.f = true;
+        TextView textView = this.d;
+        int v0 = j6c.v0(null, j6c.A6, false);
+        int i = j6c.C6;
+        textView.setTextColor(lq2.f(f, v0, j6c.v0(null, i, false)));
+        Paint paint = this.a;
+        paint.setColor(lq2.f(f, lq2.o(j6c.v0(null, j6c.G6, false), 63), j6c.v0(null, i, false)));
+        paint.setStrokeWidth(Math.max(2, cm.M(cm.U1(0.5f, 2.0f, f))));
+        invalidate();
+    }
+
+    public final void b(boolean z, boolean z2) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f2 = this.e;
+        if (f == f2 && z2) {
+            return;
+        }
+        if (z2) {
+            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
+            duration.setInterpolator(ry3.e);
+            duration.addUpdateListener(new f0(this, (byte) 7));
+            duration.start();
+            return;
+        }
+        a(f);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = cm.P;
+        ns nsVar = this.c;
+        rectF.set(nsVar.getLeft() + strokeWidth, nsVar.getTop() + strokeWidth, nsVar.getRight() - strokeWidth, nsVar.getBottom() - strokeWidth);
+        canvas.drawRoundRect(rectF, cm.M(18.0f), cm.M(18.0f), this.b);
+        super.draw(canvas);
+        canvas.drawRoundRect(rectF, cm.M(18.0f), cm.M(18.0f), paint);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.f && this.d != null) {
+                a(this.e);
             }
-        }
-        getAdapter().f();
-        d0();
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (i3f.a((y86) arrayList.get(i2))) {
-                this.h3.g1(i2, bm.M(16.0f));
-                return;
-            }
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == uv7.m5) {
-            G1();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        uv7.e().b(this, uv7.m5);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        uv7.e().n(this, uv7.m5);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        d0();
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,13 +1,17 @@
 package defpackage;
+public final class ne0 implements je0 {
+    public final int a;
+    public final int b;
+    public final int c;
 
-import org.telegram.tgnet.TLRPC;
-public final class ne0 {
-    public Class a;
-    public int b;
-    public TLRPC.Chat c;
-    public TLRPC.User d;
-    public TLRPC.TL_forumTopic e;
-    public long f;
-    public int g;
-    public int h;
+    public ne0(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
+
+    @Override
+    public final int getType() {
+        return 1751742049;
+    }
 }

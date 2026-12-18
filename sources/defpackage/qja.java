@@ -1,51 +1,142 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONObject;
-public final class qja extends c4 {
-    public static final Parcelable.Creator<qja> CREATOR = new m5e((byte) 4);
-    public final sz6 a;
-    public String b;
-    public final JSONObject c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public class qja extends FrameLayout implements c6c {
+    public int a;
+    public final f6c b;
+    public final ImageView c;
+    public final TextView d;
+    public Runnable e;
+    public final af0 f;
+    public final Paint h;
 
-    public qja(sz6 sz6Var, JSONObject jSONObject) {
-        this.a = sz6Var;
-        this.c = jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public qja(Context context, f6c f6cVar) {
+        super(context);
+        int i;
+        float f;
+        float f2;
+        this.h = new Paint(1);
+        this.b = f6cVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        wz8.w(textView, 1, 20.0f);
+        if (on6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
-        if (!(obj instanceof qja)) {
-            return false;
+        textView.setGravity(i);
+        int i2 = j6c.d5;
+        m7c.X(textView, i2, f6cVar);
+        boolean z = on6.a0;
+        if (z) {
+            f = 16.0f;
+        } else {
+            f = 53.0f;
         }
-        qja qjaVar = (qja) obj;
-        if (!p36.a(this.c, qjaVar.c)) {
-            return false;
+        if (z) {
+            f2 = 53.0f;
+        } else {
+            f2 = 16.0f;
         }
-        return l6f.a(this.a, qjaVar.a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+        addView(textView, zdf.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        af0 af0Var = new af0(false);
+        this.f = af0Var;
+        imageView.setImageDrawable(af0Var);
+        int u0 = j6c.u0(i2, f6cVar);
+        this.a = u0;
+        af0Var.a(u0);
+        af0Var.b(j6c.u0(i2, f6cVar));
+        af0Var.k = 220.0f;
+        addView(imageView, zdf.d(24, 24.0f, (on6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new b19(this, (byte) 26));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.c;
-        if (jSONObject2 == null) {
-            jSONObject = null;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int u0 = j6c.u0(j6c.X6, this.b);
+        Paint paint = this.h;
+        paint.setColor(u0);
+        canvas.drawRect(0.0f, getHeight() - cm.h1(), getWidth(), getHeight(), paint);
+    }
+
+    public int getHeaderHeight() {
+        return cm.M(56.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(getHeaderHeight(), 1073741824));
+    }
+
+    public void setBackImage(int i) {
+        this.c.setImageResource(i);
+    }
+
+    public void setCloseImageVisible(boolean z) {
+        int i;
+        float f;
+        float f2;
+        if (z) {
+            i = 0;
         } else {
-            jSONObject = jSONObject2.toString();
+            i = 8;
         }
-        this.b = jSONObject;
-        int r = q9f.r(parcel, 20293);
-        q9f.k(parcel, 2, this.a, i);
-        q9f.l(parcel, 3, this.b);
-        q9f.s(parcel, r);
+        this.c.setVisibility(i);
+        boolean z2 = on6.a0;
+        if (!z2 && z) {
+            f = 53.0f;
+        } else {
+            f = 22.0f;
+        }
+        if (z2 && z) {
+            f2 = 53.0f;
+        } else {
+            f2 = 22.0f;
+        }
+        this.d.setLayoutParams(zdf.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+    }
+
+    public void setOnCloseClickListener(Runnable runnable) {
+        this.e = runnable;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        af0 af0Var = this.f;
+        if (af0Var != null) {
+            try {
+                int u0 = j6c.u0(j6c.d5, this.b);
+                if (u0 != this.a) {
+                    this.a = u0;
+                    af0Var.a(u0);
+                    af0Var.b(u0);
+                    ImageView imageView = this.c;
+                    if (imageView != null) {
+                        imageView.invalidate();
+                    }
+                }
+            } catch (Exception e) {
+                pj4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

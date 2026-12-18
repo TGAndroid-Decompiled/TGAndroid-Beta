@@ -1,52 +1,69 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class n56 {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final String b;
+import android.view.View;
+public final class n56 implements View.OnClickListener {
+    public final byte a;
+    public final y56 b;
+    public final Runnable c;
 
-    static {
-        String str = smc.a;
-        c = "0";
-        d = "1";
+    public n56(y56 y56Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = y56Var;
+        this.c = runnable;
     }
 
-    public n56(String str, String str2) {
-        this.a = smc.U(str);
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        y56 y56Var = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                if (y56Var.Q) {
+                    y56Var.v();
+                    return;
+                }
+                return;
+            case 1:
+                y56Var.v();
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    int i = -y56Var.R;
+                    y56Var.R = i;
+                    cm.D3(i, view, null);
+                    uy0.APP_ERROR.a();
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                runnable.run();
+                if (y56Var.Q) {
+                    y56Var.v();
+                    return;
+                }
+                return;
+            case 4:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (y56Var.Q) {
+                    y56Var.v();
+                    return;
+                }
+                return;
+            default:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (y56Var.Q) {
+                    y56Var.v();
+                    return;
+                }
+                return;
         }
-        if (obj != null && n56.class == obj.getClass()) {
-            n56 n56Var = (n56) obj;
-            if (Objects.equals(this.a, n56Var.a) && Objects.equals(this.b, n56Var.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int hashCode = this.b.hashCode() * 31;
-        String str = this.a;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return hashCode + i;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("{ lang=");
-        sb.append(this.a);
-        sb.append(", '");
-        return o40.l(sb, this.b, "' }");
     }
 }

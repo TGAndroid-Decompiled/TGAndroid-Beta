@@ -1,38 +1,34 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.widget.TextView;
-public final class l78 implements ValueAnimator.AnimatorUpdateListener {
+import android.content.DialogInterface;
+public final class l78 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final w78 b;
+    public final boolean[] b;
+    public final long c;
 
-    public l78(w78 w78Var, byte b) {
+    public l78(boolean[] zArr, long j, byte b) {
         this.a = b;
-        this.b = w78Var;
+        this.b = zArr;
+        this.c = j;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        w78 w78Var = this.b;
+        long j = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w78Var.b0 = floatValue;
-                w78Var.h(floatValue);
-                w78Var.setAlpha(w78Var.b0);
+                if (!zArr[0]) {
+                    r78.g(j);
+                    return;
+                }
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b6 b6Var = w78Var.e;
-                b6Var.setScaleX(bm.U1(0.8f, 1.0f, floatValue2));
-                b6Var.setScaleY(bm.U1(0.8f, 1.0f, floatValue2));
-                b6Var.setAlpha(bm.U1(0.0f, 1.0f, floatValue2));
-                TextView textView = w78Var.x;
-                textView.setScaleX(bm.U1(1.0f, 0.9f, floatValue2));
-                textView.setScaleY(bm.U1(1.0f, 0.9f, floatValue2));
-                textView.setAlpha(bm.U1(1.0f, 0.0f, floatValue2));
-                w78Var.s.setAlpha(bm.U1(0.0f, 1.0f, floatValue2));
+                if (!zArr[0]) {
+                    r78.g(j);
+                    return;
+                }
                 return;
         }
     }

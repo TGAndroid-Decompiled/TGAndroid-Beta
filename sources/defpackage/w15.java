@@ -1,43 +1,35 @@
 package defpackage;
-public final class w15 implements Runnable {
-    public final byte a;
-    public final d25 b;
 
-    public w15(d25 d25Var, byte b) {
-        this.a = b;
-        this.b = d25Var;
+import android.text.TextUtils;
+public final class w15 extends d25 {
+    public final e25 y;
+
+    public w15(e25 e25Var) {
+        super(e25Var);
+        this.y = e25Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        d25 d25Var = this.b;
-        switch (b) {
-            case 0:
-                zdd zddVar = d25Var.m1;
-                ac2 ac2Var = d25Var.l1;
-                if (ac2Var != null) {
-                    ac2Var.d();
-                }
-                b25 b25Var = d25Var.x1;
-                if (b25Var != null) {
-                    b25Var.setTranslationY(-zddVar.d());
-                }
-                jo joVar = d25Var.r1;
-                if (joVar != null) {
-                    joVar.setTranslationY(-zddVar.d());
-                }
-                d25Var.y0();
-                return;
-            case 1:
-                d25Var.x1.performClick();
-                return;
-            case 2:
-                d25Var.n1.o1();
-                return;
-            default:
-                d25Var.dismiss();
-                return;
+    public final void F(boolean z) {
+        e25 e25Var = this.y;
+        t7 t7Var = e25Var.K;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
         }
+        e25Var.s.e(z, true);
+    }
+
+    @Override
+    public final void f() {
+        super.f();
+        boolean isEmpty = TextUtils.isEmpty(this.f);
+        rkb rkbVar = this.y.s;
+        if (isEmpty) {
+            rkbVar.setStickerType(11);
+            rkbVar.d.setText(on6.M0(2131745364, null));
+            return;
+        }
+        rkbVar.setStickerType(1);
+        rkbVar.d.setText(on6.a0(null, null, 2131747776, this.f));
     }
 }

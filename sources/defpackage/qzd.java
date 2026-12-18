@@ -1,10 +1,83 @@
 package defpackage;
-public final class qzd {
-    public static final qzd c = new Object();
-    public volatile Thread a;
-    public volatile qzd b;
 
-    public qzd() {
-        wzd.h.d(this, Thread.currentThread());
+import java.util.ListIterator;
+public final class qzd extends xsc implements ListIterator {
+    public final int b;
+    public int c;
+    public final g0e d;
+
+    public qzd(g0e g0eVar, int i) {
+        super((byte) 7);
+        int size = g0eVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = g0eVar;
+            return;
+        }
+        au3.e(juf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        wd5.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        wd5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

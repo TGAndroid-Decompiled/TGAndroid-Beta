@@ -1,18 +1,10 @@
 package defpackage;
-public final class fla extends rz2 {
-    public Object a;
-    public final gla b;
-    public int c;
-
-    public fla(gla glaVar, rz2 rz2Var) {
-        super(rz2Var);
-        this.b = glaVar;
-    }
+public final class fla extends x05 implements l05 {
+    public static final fla a = new x05(2, hla.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.c(null, this);
+    public final Object invoke(Object obj, Object obj2) {
+        int i = hla.a;
+        return new ila(((Number) obj).longValue(), (ila) obj2, 0);
     }
 }

@@ -1,11 +1,8 @@
 package defpackage;
-public enum gy9 {
-    P480(480),
-    P360(360);
-    
-    public final short a;
+public final class gy9 implements zy9 {
+    public final ky9 a;
 
-    gy9(int i) {
-        this.a = i;
+    public gy9(ky9 ky9Var) {
+        this.a = ky9Var;
     }
 }

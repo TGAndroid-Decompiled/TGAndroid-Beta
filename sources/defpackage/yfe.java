@@ -1,17 +1,25 @@
 package defpackage;
-public final class yfe implements iz7 {
-    public static final yfe a = new Object();
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+import java.util.LinkedHashMap;
+public final class yfe {
+    public static lfe a(Object obj, Object obj2) {
+        lfe lfeVar = (lfe) obj;
+        lfe lfeVar2 = (lfe) obj2;
+        if (!lfeVar2.isEmpty()) {
+            if (!lfeVar.a) {
+                if (lfeVar.isEmpty()) {
+                    lfeVar = new lfe();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(lfeVar);
+                    linkedHashMap.a = true;
+                    lfeVar = linkedHashMap;
+                }
+            }
+            lfeVar.b();
+            if (!lfeVar2.isEmpty()) {
+                lfeVar.putAll(lfeVar2);
+            }
         }
-        throw new ClassCastException();
+        return lfeVar;
     }
 }

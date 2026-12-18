@@ -1,20 +1,14 @@
 package defpackage;
-
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ukf extends c4 {
-    public static final Parcelable.Creator<ukf> CREATOR = new wff((byte) 13);
-    public final PendingIntent a;
-
-    public ukf(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
-    }
+public final class ukf implements j58 {
+    public static final ukf a = new Object();
+    public static final fi4 b = new fi4("errorCode", y40.o(cyb.n(i8e.class, new d6e(1))));
+    public static final fi4 c = new fi4("subjectSegmenterOptions", y40.o(cyb.n(i8e.class, new d6e(2))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.k(parcel, 1, this.a, i);
-        q9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        y0g y0gVar = (y0g) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, y0gVar.a);
+        k58Var.a(c, y0gVar.b);
     }
 }

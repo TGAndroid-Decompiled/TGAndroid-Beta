@@ -1,15 +1,25 @@
 package defpackage;
-public final class sn2 implements Runnable {
-    public final byte a;
-    public final wn2 b;
+public final class sn2 {
+    public final String a;
+    public final String b;
 
-    public sn2(wn2 wn2Var, byte b) {
-        this.a = b;
-        this.b = wn2Var;
+    public sn2(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sn2.run():void");
+    public final boolean equals(Object obj) {
+        if (obj instanceof sn2) {
+            sn2 sn2Var = (sn2) obj;
+            if (this.a.equals(sn2Var.a) && this.b.equals(sn2Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

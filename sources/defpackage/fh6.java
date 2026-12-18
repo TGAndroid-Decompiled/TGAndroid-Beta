@@ -1,6 +1,10 @@
 package defpackage;
 public interface fh6 {
-    boolean a();
+    void a();
 
-    void setLoading(boolean z);
+    void e();
+
+    void f();
+
+    void g();
 }

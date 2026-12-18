@@ -1,52 +1,35 @@
 package defpackage;
+public final class qmd {
+    public final rld a;
+    public final rmd[] b;
+    public final double c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final xmd g;
+    public final boolean h;
+    public final boolean i;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
-public abstract class qmd {
-    public static final el6 a = new el6("CastDynamiteModule", null);
-
-    public static jnd a(Context context, ze1 ze1Var, msd msdVar, HashMap hashMap) {
-        jnd yedVar;
-        lnd b = b(context);
-        kz7 kz7Var = new kz7(context.getApplicationContext());
-        Parcel R = b.R();
-        ewd.d(R, kz7Var);
-        ewd.c(R, ze1Var);
-        ewd.d(R, msdVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = fnd.b;
-        if (readStrongBinder == null) {
-            yedVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            if (queryLocalInterface instanceof jnd) {
-                yedVar = (jnd) queryLocalInterface;
-            } else {
-                yedVar = new yed(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-            }
-        }
-        T.recycle();
-        return yedVar;
+    public qmd(rld rldVar, rmd[] rmdVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, xmd xmdVar, boolean z, boolean z2) {
+        this.g = xmdVar;
+        this.h = z;
+        this.i = z2;
+        this.a = rldVar;
+        this.b = rmdVarArr;
+        this.c = d;
+        this.d = i;
+        this.e = i2;
+        this.f = i5;
     }
 
-    public static lnd b(Context context) {
-        try {
-            IBinder b = wv3.c(context, wv3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
+    public final boolean a() {
+        if (this.a.e()) {
+            for (rmd rmdVar : this.b) {
+                if (rmdVar.a.e()) {
+                }
             }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            if (queryLocalInterface instanceof lnd) {
-                return (lnd) queryLocalInterface;
-            }
-            return new yed(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (tv3 e) {
-            throw new Exception(e);
+            return true;
         }
+        return false;
     }
 }

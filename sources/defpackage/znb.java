@@ -1,78 +1,104 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.Arrays;
-public final class znb extends Drawable {
-    public km0 a;
-    public int b;
-    public int c;
-    public int f;
-    public b55 j;
-    public boolean l;
-    public float m;
-    public float d = 1.0f;
-    public final RectF e = new RectF();
-    public final Paint g = new Paint(1);
-    public final e55 h = new e55();
-    public final float[] i = new float[8];
-    public int k = izb.b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class znb extends View {
+    public final vl8 a;
+    public boolean b;
+    public final hn c;
+    public final ImageReceiver d;
+    public final ImageReceiver e;
+    public rm f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public final void a() {
-        this.k = izb.b;
-        km0 km0Var = this.a;
-        if (km0Var == null) {
+    public znb(Context context, vl8 vl8Var) {
+        super(context);
+        this.c = new hn(this);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
+        this.e = new ImageReceiver(this);
+        this.h = true;
+        this.a = vl8Var;
+        imageReceiver.C1 = true;
+        imageReceiver.y = true;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.H();
+        this.e.H();
+        this.s = true;
+        rm rmVar = this.f;
+        if (rmVar != null) {
+            rmVar.b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.J();
+        this.e.J();
+        this.s = false;
+        rm rmVar = this.f;
+        if (rmVar != null) {
+            rmVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.znb.onDraw(android.graphics.Canvas):void");
+    }
+
+    public void setAllowDrawReaction(boolean z) {
+        if (this.h == z) {
             return;
         }
-        this.b = gyb.p1(this.d, km0Var.M());
-        this.c = gyb.p1(this.d, this.a.A0());
-        this.j = new b55(bm.O(1.0f), this.b, bm.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
+        this.h = z;
+        invalidate();
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.k != izb.b) {
-            try {
-                a();
-            } catch (Exception e) {
-                cg4.g(e, true);
+    public void setReaction(vk9 vk9Var) {
+        boolean z;
+        String str;
+        String str2;
+        if (vk9Var != null && ((str2 = vk9Var.f) == null || !str2.equals("❤"))) {
+            z = false;
+        } else {
+            z = true;
+        }
+        this.n = z;
+        if (vk9Var != null && (str = vk9Var.f) != null && str.equals("❤")) {
+            this.b = true;
+        } else {
+            this.b = false;
+        }
+        rm rmVar = this.f;
+        if (rmVar != null) {
+            rmVar.o(this);
+        }
+        this.f = null;
+        if (vk9Var != null) {
+            if (vk9Var.g != 0) {
+                rm rmVar2 = new rm(3, ztc.w0, vk9Var.g);
+                this.f = rmVar2;
+                if (this.s) {
+                    rmVar2.b(this);
+                }
+            } else {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) l47.d0(ztc.w0).r.get(vk9Var.f);
+                if (tL_availableReaction != null) {
+                    this.d.c0(qy5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", av3.f(tL_availableReaction.static_icon, j6c.U6, 1.0f, null), "webp", tL_availableReaction, 1);
+                }
             }
         }
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
-        RectF rectF = this.e;
-        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
-        if (this.l) {
-            rectF.set(getBounds());
-            min = this.m;
-        }
-        Paint paint = this.g;
-        if (Color.alpha(paint.getColor()) > 0) {
-            canvas.drawCircle(centerX, centerY, min, paint);
-        }
-        if (this.j != null) {
-            Arrays.fill(this.i, min);
-            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        a();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        invalidate();
     }
 }

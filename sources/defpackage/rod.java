@@ -1,133 +1,30 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class rod extends AbstractSet {
-    public final byte a;
-    public final wr2 b;
+import android.content.Intent;
+import android.os.Binder;
+import android.os.Process;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessagingService;
+public final class rod extends Binder {
+    public final ah3 a;
 
-    public rod(wr2 wr2Var, byte b) {
-        this.a = b;
-        this.b = wr2Var;
+    public rod(ah3 ah3Var) {
+        this.a = ah3Var;
     }
 
-    @Override
-    public final void clear() {
-        byte b = this.a;
-        wr2 wr2Var = this.b;
-        switch (b) {
-            case 0:
-                wr2Var.clear();
-                return;
-            default:
-                wr2Var.clear();
-                return;
+    public final void a(sod sodVar) {
+        if (Binder.getCallingUid() == Process.myUid()) {
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "service received new intent via bind strategy");
+            }
+            Intent intent = sodVar.a;
+            FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.a;
+            TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+            firebaseMessagingService.a.execute(new l43(firebaseMessagingService, intent, taskCompletionSource, (byte) 19));
+            taskCompletionSource.getTask().addOnCompleteListener(new tc((byte) 1), new emd(sodVar, (byte) 2));
+            return;
         }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        wr2 wr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = wr2Var.n();
-                if (n != null) {
-                    return n.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int x = wr2Var.x(entry.getKey());
-                    if (x != -1) {
-                        Object[] objArr = wr2Var.e;
-                        objArr.getClass();
-                        if (ikf.a(objArr[x], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return wr2Var.containsKey(obj);
-        }
-    }
-
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        wr2 wr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = wr2Var.n();
-                if (n != null) {
-                    return n.entrySet().iterator();
-                }
-                return new god(wr2Var, (byte) 1);
-            default:
-                Map n2 = wr2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().iterator();
-                }
-                return new god(wr2Var, (byte) 0);
-        }
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        wr2 wr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = wr2Var.n();
-                if (n != null) {
-                    return n.entrySet().remove(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    if (!wr2Var.t()) {
-                        int w = wr2Var.w();
-                        Object key = entry.getKey();
-                        Object value = entry.getValue();
-                        Object obj2 = wr2Var.b;
-                        obj2.getClass();
-                        int[] iArr = wr2Var.c;
-                        iArr.getClass();
-                        Object[] objArr = wr2Var.d;
-                        objArr.getClass();
-                        Object[] objArr2 = wr2Var.e;
-                        objArr2.getClass();
-                        int a = cgf.a(key, value, w, obj2, iArr, objArr, objArr2);
-                        if (a != -1) {
-                            wr2Var.r(a, w);
-                            wr2Var.h--;
-                            wr2Var.f += 32;
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                Map n2 = wr2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().remove(obj);
-                }
-                if (wr2Var.z(obj) != wr2.y) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.a;
-        wr2 wr2Var = this.b;
-        switch (b) {
-            case 0:
-                return wr2Var.size();
-            default:
-                return wr2Var.size();
-        }
+        throw new SecurityException("Binding only allowed within app");
     }
 }

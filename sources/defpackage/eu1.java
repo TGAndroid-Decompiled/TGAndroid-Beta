@@ -1,31 +1,35 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-public final class eu1 extends v35 {
-    public final gw1 i1;
+import android.animation.LayoutTransition;
+import android.view.View;
+import android.view.ViewGroup;
+public final class eu1 implements LayoutTransition.TransitionListener {
+    public od a;
+    public int b;
+    public final s6 c;
+    public final zw1 d;
 
-    public eu1(gw1 gw1Var, Activity activity, e eVar) {
-        super(activity, eVar);
-        this.i1 = gw1Var;
+    public eu1(zw1 zw1Var, s6 s6Var) {
+        this.d = zw1Var;
+        this.c = s6Var;
     }
 
     @Override
-    public final void y0() {
-        gw1 gw1Var = this.i1;
-        gw1Var.h6();
-        UndoView undoView = gw1Var.N3;
-        if (undoView == null) {
-            return;
+    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        int i2 = this.b - 1;
+        this.b = i2;
+        if (i2 == 0 && this.a != null) {
+            this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
+            this.a = null;
         }
-        undoView.j(75, 0L, null);
-        gw1Var.getMessagesController().w4(gw1Var.l6, "CONVERT_GIGAGROUP");
     }
 
     @Override
-    public final void z0() {
-        gw1 gw1Var = this.i1;
-        gw1Var.getMessagesController().Q(gw1Var.getParentActivity(), gw1Var.e, gw1Var, new ff1(this, (byte) 9));
+    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        if (this.b == 0 && this.a == null) {
+            this.a = new od(this, (byte) 2);
+            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
+        }
+        this.b++;
     }
 }

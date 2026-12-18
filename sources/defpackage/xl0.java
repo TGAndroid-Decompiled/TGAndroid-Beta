@@ -1,21 +1,14 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Bitmap;
 public final class xl0 {
-    public boolean a;
-    public int b;
-    public int c;
-    public final Object d;
+    public final Bitmap a;
+    public final kz4 b;
+    public final gx2 c;
 
-    public xl0(View view, ArrayList arrayList, kza kzaVar) {
-        this.d = new xl4(view.getContext(), new jza(this, view, arrayList, kzaVar));
-    }
-
-    public xl0(y1... y1VarArr) {
-        this.b = -1;
-        this.c = -1;
-        this.a = false;
-        this.d = y1VarArr;
+    public xl0(Bitmap bitmap, kz4 kz4Var, gx2 gx2Var) {
+        this.a = bitmap;
+        this.b = kz4Var;
+        this.c = gx2Var;
     }
 }

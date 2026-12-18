@@ -1,17 +1,22 @@
 package defpackage;
-public final class bdf implements iz7 {
-    public static final bdf a = new Object();
 
-    static {
-        n4c.y(n4c.p(byd.class, new wvd(1)));
+import android.os.Parcel;
+public abstract class bdf extends jpd implements hif {
+    public bdf() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        throw new ClassCastException();
+        t6e.b(parcel);
+        t((yve) t6e.a(parcel, yve.CREATOR));
+        return true;
     }
 }

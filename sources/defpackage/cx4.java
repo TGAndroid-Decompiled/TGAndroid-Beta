@@ -1,52 +1,56 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class cx4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final Object e;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Handler;
+import android.view.View;
+import android.view.Window;
+public final class cx4 extends i9f implements n2d, ef6, kaa, hy4 {
+    public final Activity a;
+    public final Context b;
+    public final Handler c;
+    public final ey4 d;
+    public final dx4 e;
 
-    public cx4(Object obj, float f, float f2, float f3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
+    public cx4(dx4 dx4Var) {
+        this.e = dx4Var;
+        Handler handler = new Handler();
+        this.a = dx4Var;
+        this.b = dx4Var;
+        this.c = handler;
+        this.d = new dy4();
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        float f3 = this.b;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zw4 zw4Var = ((jx4) obj).b;
-                zw4Var.d = f3 * floatValue;
-                zw4Var.e = f2 * floatValue;
-                zw4Var.i = floatValue * f;
-                return;
-            case 1:
-                zh5 zh5Var = (zh5) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zh5Var.z0 = jo4.z(1.0f, floatValue2, 1.0f, f3 * floatValue2);
-                zh5Var.s0 = f2 * floatValue2;
-                zh5Var.t0 = f * floatValue2;
-                zh5Var.invalidate();
-                return;
-            default:
-                avc avcVar = (avc) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                avcVar.f1 = jo4.z(1.0f, floatValue3, 1.0f, f3 * floatValue3);
-                avcVar.Y0 = f2 * floatValue3;
-                avcVar.Z0 = f * floatValue3;
-                avcVar.s.invalidate();
-                return;
+    public final View b(int i) {
+        return this.e.findViewById(i);
+    }
+
+    @Override
+    public final boolean c() {
+        Window window = this.e.getWindow();
+        if (window != null && window.peekDecorView() != null) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final m2d f() {
+        return this.e.f();
+    }
+
+    @Override
+    public final pp g() {
+        return (pp) this.e.e.d;
+    }
+
+    @Override
+    public final gf6 m() {
+        return this.e.O;
+    }
+
+    @Override
+    public final void a() {
     }
 }

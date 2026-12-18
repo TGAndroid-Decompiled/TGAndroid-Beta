@@ -1,269 +1,117 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class op8 extends l2c {
-    public static final int n = 0;
-    public final int e;
-    public final cua f;
-    public final int g;
-    public final int h;
-    public final int[] i;
-    public final int[] j;
-    public final l2c[] k;
-    public final Object[] l;
-    public final HashMap m;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.ClippingImageView;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.z;
+public final class op8 implements ck, wd, uc8, uy5, i68 {
+    public final PhotoViewer a;
 
-    public op8(l2c[] l2cVarArr, Object[] objArr, cua cuaVar) {
-        this.f = cuaVar;
-        this.e = cuaVar.c();
-        int length = l2cVarArr.length;
-        this.k = l2cVarArr;
-        this.i = new int[length];
-        this.j = new int[length];
-        this.l = objArr;
-        this.m = new HashMap();
-        int length2 = l2cVarArr.length;
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        while (i < length2) {
-            l2c l2cVar = l2cVarArr[i];
-            this.k[i4] = l2cVar;
-            this.j[i4] = i2;
-            this.i[i4] = i3;
-            i2 += l2cVar.o();
-            i3 += this.k[i4].h();
-            this.m.put(objArr[i4], Integer.valueOf(i4));
-            i++;
-            i4++;
-        }
-        this.g = i2;
-        this.h = i3;
+    public op8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
     @Override
-    public final int a(boolean z) {
-        if (this.e == 0) {
-            return -1;
-        }
-        int i = 0;
-        if (z) {
-            int[] iArr = this.f.b;
-            if (iArr.length > 0) {
-                i = iArr[0];
-            } else {
-                i = -1;
+    public final void B(int i, int i2, boolean z) {
+        Drawable[] drawableArr = PhotoViewer.i9;
+        this.a.F1(z, i, i2, false, false, false);
+    }
+
+    @Override
+    public final cod J0(View view, cod codVar) {
+        Drawable[] drawableArr = PhotoViewer.i9;
+        PhotoViewer photoViewer = this.a;
+        hp8 hp8Var = photoViewer.x4;
+        Rect rect = photoViewer.w2;
+        Rect rect2 = new Rect(rect);
+        u16 I0 = cm.I0(codVar, false);
+        int i = codVar.a.f(647).d;
+        int i2 = I0.a;
+        int i3 = I0.b;
+        int i4 = I0.c;
+        rect.set(i2, i3, i4, i);
+        if (!rect2.equals(rect)) {
+            byte b = photoViewer.p4;
+            if (b == 1 || b == 3) {
+                ClippingImageView clippingImageView = photoViewer.l0;
+                clippingImageView.setTranslationX(clippingImageView.getTranslationX() - rect.left);
+                photoViewer.m4[0][2] = photoViewer.l0.getTranslationX();
+            }
+            z zVar = photoViewer.k0;
+            if (zVar != null) {
+                zVar.requestLayout();
             }
         }
-        while (x(i).p()) {
-            i = w(i, z);
-            if (i == -1) {
-                return -1;
+        View view2 = photoViewer.n0;
+        if (view2 != null) {
+            photoViewer.o0 = rect.bottom;
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
+            int i5 = photoViewer.o0;
+            marginLayoutParams.height = i5;
+            marginLayoutParams.bottomMargin = (-i5) / 2;
+            photoViewer.n0.setLayoutParams(marginLayoutParams);
+        }
+        photoViewer.i0.setPadding(i2, 0, i4, 0);
+        if (photoViewer.J != null) {
+            cm.r(hp8Var);
+            if (photoViewer.e && photoViewer.p4 == 0) {
+                cm.g3(hp8Var, 200L);
             }
         }
-        return x(i).a(z) + v(i);
+        return cod.b;
     }
 
     @Override
-    public final int b(Object obj) {
-        int b;
-        if (!(obj instanceof Pair)) {
-            return -1;
-        }
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        if (q == -1 || (b = x(q).b(obj3)) == -1) {
-            return -1;
-        }
-        return u(q) + b;
+    public final void p(ee eeVar, int i) {
+        Drawable[] drawableArr = PhotoViewer.i9;
+        this.a.o2(0);
     }
 
     @Override
-    public final int c(boolean z) {
+    public final void u(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ps8 ps8Var;
         int i;
-        int i2 = this.e;
-        if (i2 == 0) {
-            return -1;
+        Bitmap m;
+        boolean z4;
+        int i2;
+        Drawable[] drawableArr = PhotoViewer.i9;
+        PhotoViewer photoViewer = this.a;
+        if (imageReceiver == photoViewer.E4 && z && !z2) {
+            if (!photoViewer.v1 && ((photoViewer.w4 == 1 || (i2 = photoViewer.g2) == 1 || i2 == 11) && photoViewer.G1 != null && (m = imageReceiver.m()) != null)) {
+                tn8 tn8Var = photoViewer.G1;
+                int i3 = imageReceiver.Y;
+                int i4 = photoViewer.g2;
+                if (i4 != 1 && i4 != 11) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                tn8Var.b(m, i3, z4, true, photoViewer.H1, null, null);
+            }
+            if (photoViewer.A4.getVisibility() == 0) {
+                photoViewer.i0.requestLayout();
+            }
+            photoViewer.M();
         }
-        cua cuaVar = this.f;
-        if (z) {
-            int[] iArr = cuaVar.b;
-            if (iArr.length > 0) {
-                i = iArr[iArr.length - 1];
+        if (imageReceiver == photoViewer.E4 && z && (ps8Var = photoViewer.d) != null && ps8Var.J() && !photoViewer.m5 && (i = photoViewer.g2) != 1 && i != 11) {
+            if (!photoViewer.V5) {
+                photoViewer.W5 = true;
             } else {
-                i = -1;
-            }
-        } else {
-            i = i2 - 1;
-        }
-        while (x(i).p()) {
-            if (z) {
-                i = cuaVar.d(i);
-                continue;
-            } else if (i > 0) {
-                i--;
-                continue;
-            } else {
-                i = -1;
-                continue;
-            }
-            if (i == -1) {
-                return -1;
+                photoViewer.W1();
             }
         }
-        return x(i).c(z) + v(i);
     }
 
     @Override
-    public final int e(int i, int i2, boolean z) {
-        int i3;
-        int s = s(i);
-        int v = v(s);
-        l2c x = x(s);
-        int i4 = i - v;
-        if (i2 == 2) {
-            i3 = 0;
-        } else {
-            i3 = i2;
-        }
-        int e = x.e(i4, i3, z);
-        if (e != -1) {
-            return v + e;
-        }
-        int w = w(s, z);
-        while (w != -1) {
-            if (x(w).p()) {
-                w = w(w, z);
-            } else {
-                return x(w).a(z) + v(w);
-            }
-        }
-        if (i2 != 2) {
-            return -1;
-        }
-        return a(z);
+    public final void l(ImageReceiver imageReceiver) {
     }
 
     @Override
-    public final i2c f(int i, i2c i2cVar, boolean z) {
-        int r = r(i);
-        int v = v(r);
-        x(r).f(i - u(r), i2cVar, z);
-        i2cVar.c += v;
-        if (z) {
-            Object t = t(r);
-            Object obj = i2cVar.b;
-            obj.getClass();
-            i2cVar.b = Pair.create(t, obj);
-        }
-        return i2cVar;
-    }
-
-    @Override
-    public final i2c g(Object obj, i2c i2cVar) {
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        int v = v(q);
-        x(q).g(obj3, i2cVar);
-        i2cVar.c += v;
-        i2cVar.b = obj;
-        return i2cVar;
-    }
-
-    @Override
-    public final int h() {
-        return this.h;
-    }
-
-    @Override
-    public final int k(int r6, int r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.op8.k(int, int, boolean):int");
-    }
-
-    @Override
-    public final Object l(int i) {
-        int r = r(i);
-        return Pair.create(t(r), x(r).l(i - u(r)));
-    }
-
-    @Override
-    public final k2c m(int i, k2c k2cVar, long j) {
-        int s = s(i);
-        int v = v(s);
-        int u = u(s);
-        x(s).m(i - v, k2cVar, j);
-        Object t = t(s);
-        Object obj = k2c.p;
-        Object obj2 = k2cVar.a;
-        if (obj != obj2) {
-            t = Pair.create(t, obj2);
-        }
-        k2cVar.a = t;
-        k2cVar.m += u;
-        k2cVar.n += u;
-        return k2cVar;
-    }
-
-    @Override
-    public final int o() {
-        return this.g;
-    }
-
-    public final int q(Object obj) {
-        Integer num = (Integer) this.m.get(obj);
-        if (num == null) {
-            return -1;
-        }
-        return num.intValue();
-    }
-
-    public final int r(int i) {
-        return smc.e(this.i, i + 1, false, false);
-    }
-
-    public final int s(int i) {
-        return smc.e(this.j, i + 1, false, false);
-    }
-
-    public final Object t(int i) {
-        return this.l[i];
-    }
-
-    public final int u(int i) {
-        return this.i[i];
-    }
-
-    public final int v(int i) {
-        return this.j[i];
-    }
-
-    public final int w(int i, boolean z) {
-        if (z) {
-            cua cuaVar = this.f;
-            int i2 = cuaVar.c[i] + 1;
-            int[] iArr = cuaVar.b;
-            if (i2 >= iArr.length) {
-                return -1;
-            }
-            return iArr[i2];
-        } else if (i >= this.e - 1) {
-            return -1;
-        } else {
-            return i + 1;
-        }
-    }
-
-    public final l2c x(int i) {
-        return this.k[i];
-    }
-
-    public op8(java.util.ArrayList r8, defpackage.cua r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.op8.<init>(java.util.ArrayList, cua):void");
+    public final void E(int i, Drawable drawable) {
     }
 }

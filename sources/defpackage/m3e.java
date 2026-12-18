@@ -1,69 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class m3e extends b65 {
-    public final ova F;
-    public final ova G;
-    public final ova H;
+import android.util.Log;
+public final class m3e implements Runnable {
+    public final byte a;
+    public final a4e b;
 
-    public m3e(hh4 hh4Var, i65 i65Var, j65 j65Var, Context context, Looper looper) {
-        super(23, hh4Var, i65Var, j65Var, context, looper);
-        this.F = new ova(0);
-        this.G = new ova(0);
-        this.H = new ova(0);
+    public m3e(a4e a4eVar, byte b) {
+        this.a = b;
+        this.b = a4eVar;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void run() {
+        byte b = this.a;
+        a4e a4eVar = this.b;
+        switch (b) {
+            case 0:
+                jq6 jq6Var = a4e.i;
+                Log.i(jq6Var.a, jq6Var.d("transfer with type = %d has timed out", Integer.valueOf(a4eVar.e)));
+                a4eVar.b(101);
+                return;
+            default:
+                pf9 pf9Var = new pf9(a4eVar, (byte) 27);
+                gra graVar = a4eVar.f;
+                mif.h(graVar);
+                graVar.a(pf9Var);
+                return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        if (queryLocalInterface instanceof tif) {
-            return (tif) queryLocalInterface;
-        }
-        return new yed(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
-    }
-
-    @Override
-    public final yb4[] f() {
-        return q0e.a;
-    }
-
-    @Override
-    public final int i() {
-        return 11717000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.location.internal.GoogleLocationManagerService.START";
-    }
-
-    @Override
-    public final void t(int i) {
-        super.t(i);
-        synchronized (this.F) {
-            this.F.clear();
-        }
-        synchronized (this.G) {
-            this.G.clear();
-        }
-        synchronized (this.H) {
-            this.H.clear();
-        }
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

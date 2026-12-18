@@ -1,17 +1,11 @@
 package defpackage;
-public final class g4e implements iz7 {
-    public static final g4e a = new Object();
+public abstract class g4e {
+    public static final lf4 a;
+    public static final lf4[] b;
 
     static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        lf4 lf4Var = new lf4("moduleinstall", 7L);
+        a = lf4Var;
+        b = new lf4[]{lf4Var};
     }
 }

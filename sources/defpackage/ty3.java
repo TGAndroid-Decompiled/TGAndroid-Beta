@@ -1,40 +1,31 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class ty3 implements au5 {
-    public final uy3 a;
-    public final boolean b;
-    public final db7 c;
-    public final vy3 d;
-
-    public ty3(vy3 vy3Var, uy3 uy3Var, boolean z, db7 db7Var) {
-        this.d = vy3Var;
-        this.a = uy3Var;
-        this.b = z;
-        this.c = db7Var;
-    }
-
-    @Override
-    public final void q(ImageReceiver imageReceiver) {
-        db7 db7Var;
-        if (this.b && (db7Var = this.c) != null && db7Var.H2() && imageReceiver.y() != null && imageReceiver.y().y == null) {
-            try {
-                this.d.H.performHapticFeedback(3, 1);
-            } catch (Exception unused) {
-            }
+import android.content.Context;
+import android.util.AttributeSet;
+import android.widget.EdgeEffect;
+public abstract class ty3 {
+    public static EdgeEffect a(Context context, AttributeSet attributeSet) {
+        try {
+            return new EdgeEffect(context, attributeSet);
+        } catch (Throwable unused) {
+            return new EdgeEffect(context);
         }
     }
 
-    @Override
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ImageReceiver imageReceiver2 = this.a.r;
-        if (imageReceiver2.y() != null) {
-            imageReceiver2.y().J(0, false, true);
+    public static float b(EdgeEffect edgeEffect) {
+        try {
+            return edgeEffect.getDistance();
+        } catch (Throwable unused) {
+            return 0.0f;
         }
     }
 
-    @Override
-    public final void x(int i, Drawable drawable) {
+    public static float c(EdgeEffect edgeEffect, float f, float f2) {
+        try {
+            return edgeEffect.onPullDistance(f, f2);
+        } catch (Throwable unused) {
+            edgeEffect.onPull(f, f2);
+            return 0.0f;
+        }
     }
 }

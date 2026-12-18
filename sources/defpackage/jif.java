@@ -1,57 +1,17 @@
 package defpackage;
+
+import java.util.ArrayList;
 public abstract class jif {
-    public static String a(kqe kqeVar) {
-        StringBuilder sb = new StringBuilder(kqeVar.k());
-        for (int i = 0; i < kqeVar.k(); i++) {
-            byte h = kqeVar.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
+    public static final void a(int i, int i2, opa opaVar) {
+        opaVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        int i3 = i2 & (~i);
+        for (int i4 = 0; i4 < 32; i4++) {
+            if ((i3 & 1) != 0) {
+                arrayList.add(opaVar.g(i4));
             }
+            i3 >>>= 1;
         }
-        return sb.toString();
+        throw new ss7(opaVar.a(), arrayList);
     }
 }

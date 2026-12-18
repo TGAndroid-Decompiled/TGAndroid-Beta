@@ -1,50 +1,40 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import org.telegram.ui.ActionBar.e;
-public final class nj6 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final qj6 b;
+import java.util.WeakHashMap;
+public final class nj6 implements Runnable {
+    public final byte a;
+    public final pj6 b;
 
-    public nj6(qj6 qj6Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = qj6Var;
-        this.a = surfaceTextureListener;
+    public nj6(pj6 pj6Var, byte b) {
+        this.a = b;
+        this.b = pj6Var;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+    public final void run() {
+        byte b = this.a;
+        pj6 pj6Var = this.b;
+        switch (b) {
+            case 0:
+                jx3 jx3Var = pj6Var.c;
+                if (jx3Var != null) {
+                    jx3Var.setListSelectionHidden(true);
+                    jx3Var.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                jx3 jx3Var2 = pj6Var.c;
+                if (jx3Var2 != null) {
+                    WeakHashMap weakHashMap = c2d.a;
+                    if (jx3Var2.isAttachedToWindow() && pj6Var.c.getCount() > pj6Var.c.getChildCount() && pj6Var.c.getChildCount() <= pj6Var.y) {
+                        pj6Var.S.setInputMethodMode(2);
+                        pj6Var.g();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        o45 o45Var;
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        o45Var = ((e) this.b).glassEngine;
-        o45Var.g();
     }
 }

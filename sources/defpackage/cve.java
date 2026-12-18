@@ -1,3 +1,4 @@
 package defpackage;
-public final class cve extends Exception {
+public abstract class cve {
+    public static final iwe a = new iwe();
 }

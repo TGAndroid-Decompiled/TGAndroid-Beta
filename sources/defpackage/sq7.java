@@ -1,32 +1,43 @@
 package defpackage;
-public final class sq7 {
-    public final int a;
-    public final pq7 b;
+public final class sq7 implements Runnable {
+    public final byte a;
+    public final int b;
     public final int c;
     public final int d;
     public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final float i;
-    public final int j;
-    public final int k;
-    public final int l;
-    public final int m;
+    public final Object f;
 
-    public sq7(int i, pq7 pq7Var, int i2, int i3, int i4, int i5, int i6, int i7, float f, int i8, int i9, int i10, int i11) {
-        this.a = i;
-        this.b = pq7Var;
+    public sq7(Object obj, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = obj;
+        this.b = i;
         this.c = i2;
         this.d = i3;
         this.e = i4;
-        this.f = i5;
-        this.i = f;
-        this.j = i8;
-        this.k = i9;
-        this.l = i10;
-        this.m = i11;
-        this.g = i6;
-        this.h = i7;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                ((sr7) obj).F1(i4, i3, i2, i);
+                return;
+            default:
+                l5c l5cVar = (l5c) obj;
+                l5cVar.M = null;
+                l5cVar.h = i4;
+                l5cVar.n = i3;
+                l5cVar.e = i2;
+                l5cVar.f = i;
+                l5cVar.g();
+                l5cVar.requestLayout();
+                return;
+        }
     }
 }

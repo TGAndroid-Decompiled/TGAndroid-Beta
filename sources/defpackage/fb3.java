@@ -1,55 +1,49 @@
 package defpackage;
-public final class fb3 extends fqb implements vv4 {
-    public final byte a = 1;
-    public byte b;
-    public final jb3 c;
-    public Object d;
+
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class fb3 implements View.OnClickListener {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
     public final Object e;
-    public final Object f;
 
-    public fb3(rh9 rh9Var, jb3 jb3Var, ph9 ph9Var, qz2 qz2Var) {
-        super(1, qz2Var);
-        this.e = rh9Var;
-        this.c = jb3Var;
-        this.f = ph9Var;
+    public fb3(y56 y56Var, boolean z, k08 k08Var, String str) {
+        this.a = (byte) 1;
+        this.d = y56Var;
+        this.b = z;
+        this.e = k08Var;
+        this.c = str;
     }
 
     @Override
-    public final qz2 create(qz2 qz2Var) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        jb3 jb3Var = this.c;
-        switch (b) {
-            case 0:
-                return new fb3((rh9) obj2, jb3Var, (ph9) obj, qz2Var);
-            default:
-                return new fb3(jb3Var, (d03) obj2, (jw4) obj, qz2Var);
-        }
+    public final void onClick(android.view.View r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fb3.onClick(android.view.View):void");
     }
 
-    @Override
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        qjc qjcVar = qjc.a;
-        qz2 qz2Var = (qz2) obj;
-        switch (b) {
-            case 0:
-                return ((fb3) create(qz2Var)).invokeSuspend(qjcVar);
-            default:
-                return ((fb3) create(qz2Var)).invokeSuspend(qjcVar);
-        }
+    public fb3(lg8 lg8Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
+        this.a = (byte) 2;
+        this.d = lg8Var;
+        this.c = arrayList;
+        this.e = tL_secureRequiredType;
+        this.b = z;
     }
 
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fb3.invokeSuspend(java.lang.Object):java.lang.Object");
+    public fb3(xjb xjbVar, TLRPC.User user, int i, f6c f6cVar) {
+        this.a = (byte) 7;
+        this.d = xjbVar;
+        this.c = user;
+        this.b = i;
+        this.e = f6cVar;
     }
 
-    public fb3(jb3 jb3Var, d03 d03Var, jw4 jw4Var, qz2 qz2Var) {
-        super(1, qz2Var);
-        this.c = jb3Var;
-        this.e = d03Var;
-        this.f = jw4Var;
+    public fb3(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

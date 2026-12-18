@@ -1,128 +1,26 @@
 package defpackage;
 
-import java.io.EOFException;
-import java.io.InputStream;
-public final class sp5 {
-    public static final tb4 e = new tb4((byte) 1);
-    public final rb9 a;
-    public final vp5 b;
-    public final tp5 c;
-    public final yl4 d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class sp5 extends c4 {
+    public static final Parcelable.Creator<sp5> CREATOR = new k6e((byte) 3);
+    public final String a;
+    public final byte[] b;
+    public final int c;
 
-    public sp5(InputStream inputStream, long j, int i, vp5 vp5Var, tp5 tp5Var) {
-        rb9 rb9Var = new rb9(inputStream, j, i);
-        this.a = rb9Var;
-        this.d = new yl4(rb9Var, (byte) 9);
-        this.b = vp5Var;
-        this.c = tp5Var;
+    public sp5(int i, String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
     }
 
-    public static String a(byte[] bArr, int i, pp5 pp5Var, boolean z) {
-        if (z) {
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                if (bArr[i3] == 0 && (pp5Var != pp5.UTF_16 || i2 != 0 || i3 % 2 == 0)) {
-                    i2++;
-                    byte b = pp5Var.b;
-                    if (i2 == b) {
-                        i = (i3 + 1) - b;
-                        break;
-                    }
-                } else {
-                    i2 = 0;
-                }
-            }
-        }
-        try {
-            String str = new String(bArr, 0, i, pp5Var.a.name());
-            if (str.length() > 0 && str.charAt(0) == 65279) {
-                return str.substring(1);
-            }
-            return str;
-        } catch (Exception unused) {
-            return "";
-        }
-    }
-
-    public final pp5 b() {
-        byte G = this.d.G();
-        if (G != 0) {
-            if (G != 1) {
-                if (G != 2) {
-                    if (G == 3) {
-                        return pp5.UTF_8;
-                    }
-                    throw new Exception(ss9.j(G, "Invalid encoding: "));
-                }
-                return pp5.UTF_16BE;
-            }
-            return pp5.UTF_16;
-        }
-        return pp5.ISO_8859_1;
-    }
-
-    public final String c(int i, pp5 pp5Var) {
-        if (i <= this.a.e()) {
-            rp5 rp5Var = (rp5) e.get();
-            byte[] bArr = rp5Var.a;
-            if (i > bArr.length) {
-                int length = bArr.length << 1;
-                while (i > length) {
-                    length <<= 1;
-                }
-                bArr = new byte[length];
-                rp5Var.a = bArr;
-            }
-            int i2 = 0;
-            while (i2 < i) {
-                int read = ((u61) this.d.b).read(bArr, i2, i - i2);
-                if (read > 0) {
-                    i2 += read;
-                } else {
-                    throw new EOFException();
-                }
-            }
-            return a(bArr, i, pp5Var, true);
-        }
-        throw new Exception(ss9.j(i, "Could not read fixed-length string of length: "));
-    }
-
-    public final String d(int i, pp5 pp5Var) {
-        int min = Math.min(i, (int) this.a.e());
-        rp5 rp5Var = (rp5) e.get();
-        byte[] bArr = rp5Var.a;
-        if (min > bArr.length) {
-            int length = bArr.length;
-            do {
-                length <<= 1;
-            } while (min > length);
-            bArr = new byte[length];
-            rp5Var.a = bArr;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < min; i3++) {
-            byte G = this.d.G();
-            bArr[i3] = G;
-            if (G == 0 && (pp5Var != pp5.UTF_16 || i2 != 0 || i3 % 2 == 0)) {
-                i2++;
-                byte b = pp5Var.b;
-                if (i2 == b) {
-                    return a(bArr, (i3 + 1) - b, pp5Var, false);
-                }
-            } else {
-                i2 = 0;
-            }
-        }
-        throw new Exception("Could not read zero-termiated string");
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("id3v2frame[pos=");
-        rb9 rb9Var = this.a;
-        sb.append(rb9Var.b);
-        sb.append(", ");
-        sb.append(rb9Var.e());
-        sb.append(" left]");
-        return sb.toString();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 2, this.a);
+        hkf.c(parcel, 3, this.b);
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        hkf.s(parcel, r);
     }
 }

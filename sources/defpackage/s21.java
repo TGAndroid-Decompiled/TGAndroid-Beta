@@ -1,31 +1,56 @@
 package defpackage;
-public final class s21 implements Runnable {
-    public final byte a;
-    public final i31 b;
-
-    public s21(i31 i31Var, byte b) {
-        this.a = b;
-        this.b = i31Var;
+public final class s21 extends v21 {
+    @Override
+    public final float a() {
+        return 0.7f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        i31 i31Var = this.b;
-        switch (b) {
-            case 0:
-                i31Var.onExitTransitionStart();
-                return;
-            case 1:
-                i31Var.onEnterTransitionStart();
-                return;
-            default:
-                try {
-                    i31Var.performHapticFeedback(3, 2);
-                    return;
-                } catch (Exception unused) {
-                    return;
+    public final int b() {
+        return -13318311;
+    }
+
+    @Override
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624149;
+    }
+
+    @Override
+    public final float f() {
+        return 0.2f;
+    }
+
+    @Override
+    public final float g() {
+        return 1.45f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
                 }
+                return "brushLight";
+            }
+            return "compositeWithMaskLight";
         }
+        return "blitWithMaskLight";
+    }
+
+    @Override
+    public final float j() {
+        return 0.07f;
+    }
+
+    @Override
+    public final int k() {
+        return 2131232540;
     }
 }

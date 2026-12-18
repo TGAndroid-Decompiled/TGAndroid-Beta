@@ -1,85 +1,127 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public class sk6 {
-    public static final long a = cy.a.objectFieldOffset(sk6.class.getDeclaredField("_cur$volatile"));
-    private volatile Object _cur$volatile = new uk6(8, false);
+import android.animation.ValueAnimator;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class sk6 extends Drawable {
+    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
+    public int g;
 
-    public final boolean a(Runnable runnable) {
-        sk6 sk6Var;
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = a;
-            uk6 uk6Var = (uk6) unsafe.getObjectVolatile(this, j);
-            int a2 = uk6Var.a(runnable);
-            if (a2 == 0) {
-                return true;
-            }
-            if (a2 != 1) {
-                if (a2 != 2) {
-                    sk6Var = this;
+    public sk6(boolean z) {
+        float f;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new RectF();
+        this.g = 255;
+        this.e = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.d = f;
+        paint.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    }
+
+    public final void a(boolean z, boolean z2) {
+        long j;
+        float f;
+        float f2 = 0.0f;
+        if (this.e == z) {
+            if (this.f == null) {
+                float f3 = this.d;
+                if (z) {
+                    f = 1.0f;
                 } else {
-                    return false;
+                    f = 0.0f;
+                }
+                if (f3 == f) {
+                    return;
                 }
             } else {
-                uk6 c = uk6Var.c();
-                while (true) {
-                    Unsafe unsafe2 = cy.a;
-                    sk6Var = this;
-                    if (!unsafe2.compareAndSwapObject(sk6Var, a, uk6Var, c) && unsafe2.getObjectVolatile(sk6Var, j) == uk6Var) {
-                        this = sk6Var;
-                    }
-                }
-            }
-            this = sk6Var;
-        }
-    }
-
-    public final void b() {
-        sk6 sk6Var;
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = a;
-            uk6 uk6Var = (uk6) unsafe.getObjectVolatile(this, j);
-            if (uk6Var.b()) {
                 return;
             }
-            uk6 c = uk6Var.c();
-            while (true) {
-                sk6Var = this;
-                if (!cy.a.compareAndSwapObject(sk6Var, a, uk6Var, c) && cy.a.getObjectVolatile(sk6Var, j) == uk6Var) {
-                    this = sk6Var;
-                }
-            }
-            this = sk6Var;
         }
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
+        }
+        if (!z2) {
+            if (z) {
+                f2 = 1.0f;
+            }
+            this.d = f2;
+            invalidateSelf();
+            return;
+        }
+        float f4 = this.d;
+        if (z) {
+            f2 = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f4, f2);
+        this.f = ofFloat;
+        if (z) {
+            j = 420;
+        } else {
+            j = 340;
+        }
+        ofFloat.setDuration(j);
+        this.f.setInterpolator(i83.h);
+        this.f.addUpdateListener(new kg4(this, (byte) 29));
+        this.f.start();
     }
 
-    public final int c() {
-        uk6 uk6Var = (uk6) cy.a.getObjectVolatile(this, a);
-        uk6Var.getClass();
-        long longVolatile = cy.a.getLongVolatile(uk6Var, uk6.g);
-        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
+    @Override
+    public final void draw(android.graphics.Canvas r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sk6.draw(android.graphics.Canvas):void");
     }
 
-    public final Object d() {
-        sk6 sk6Var;
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = a;
-            uk6 uk6Var = (uk6) unsafe.getObjectVolatile(this, j);
-            Object d = uk6Var.d();
-            if (d != uk6.e) {
-                return d;
-            }
-            uk6 c = uk6Var.c();
-            while (true) {
-                sk6Var = this;
-                if (!cy.a.compareAndSwapObject(sk6Var, a, uk6Var, c) && cy.a.getObjectVolatile(sk6Var, j) == uk6Var) {
-                    this = sk6Var;
-                }
-            }
-            this = sk6Var;
-        }
+    @Override
+    public final int getIntrinsicHeight() {
+        return cm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return cm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

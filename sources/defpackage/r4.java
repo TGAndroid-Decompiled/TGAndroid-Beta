@@ -21,10 +21,10 @@ public class r4 {
         this.b = new q4(this);
     }
 
-    public aj9 a(View view) {
+    public uu6 a(View view) {
         AccessibilityNodeProvider accessibilityNodeProvider = this.a.getAccessibilityNodeProvider(view);
         if (accessibilityNodeProvider != null) {
-            return new aj9(accessibilityNodeProvider);
+            return new uu6(accessibilityNodeProvider);
         }
         return null;
     }
@@ -56,8 +56,8 @@ public class r4 {
             s4 s4Var = (s4) list.get(i2);
             if (s4Var.a() == i) {
                 Class cls = s4Var.c;
-                v64 v64Var = s4Var.d;
-                if (v64Var != null) {
+                p34 p34Var = s4Var.d;
+                if (p34Var != null) {
                     if (cls != null) {
                         try {
                             if (cls.getDeclaredConstructor(null).newInstance(null) == null) {
@@ -68,11 +68,11 @@ public class r4 {
                             Log.e("A11yActionCompat", "Failed to execute command with argument class ViewCommandArgument: ".concat(cls.getName()), e);
                         }
                     }
-                    et7 et7Var = (et7) v64Var.b;
-                    mi7 mi7Var = (mi7) v64Var.c;
-                    if (!et7Var.y) {
-                        et7Var.setRefreshing(true);
-                        mi7Var.run();
+                    ez7 ez7Var = (ez7) p34Var.b;
+                    do7 do7Var = (do7) p34Var.c;
+                    if (!ez7Var.y) {
+                        ez7Var.setRefreshing(true);
+                        do7Var.run();
                     }
                     z = true;
                 }

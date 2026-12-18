@@ -1,27 +1,21 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class ula extends e {
-    @Override
-    public final Context getContext() {
-        return bm.X(LaunchActivity.I1);
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class ula extends FrameLayout {
+    public final float a;
+
+    public ula(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
     @Override
-    public final int getCurrentAccount() {
-        return this.currentAccount;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        Activity X = bm.X(a.b);
-        if (X == null) {
-            return LaunchActivity.I1;
-        }
-        return X;
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

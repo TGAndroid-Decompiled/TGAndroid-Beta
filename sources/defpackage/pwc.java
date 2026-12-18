@@ -1,29 +1,31 @@
 package defpackage;
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
-public final class pwc implements Runnable {
+import org.telegram.tgnet.OutputSerializedData;
+public final class pwc implements yvc {
     public final byte a;
-    public final VoIPService b;
-    public final AudioManager c;
+    public final OutputSerializedData b;
 
-    public pwc(VoIPService voIPService, AudioManager audioManager, byte b) {
+    public pwc(OutputSerializedData outputSerializedData, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = audioManager;
+        this.b = outputSerializedData;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        AudioManager audioManager = this.c;
-        VoIPService voIPService = this.b;
+        OutputSerializedData outputSerializedData = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                return;
+            case 1:
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                return;
+            case 2:
+                outputSerializedData.writeByteArray((byte[]) obj);
                 return;
             default:
-                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                outputSerializedData.writeString((String) obj);
                 return;
         }
     }

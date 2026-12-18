@@ -1,201 +1,49 @@
 package defpackage;
 
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gh3 {
-    public final byte a;
-    public String b;
-    public final ArrayList c;
-    public final boolean[] d;
-    public boolean[] e;
-    public boolean f;
-    public final int g;
-    public int h;
-    public int i;
-    public final hh3 j;
+public class gh3 implements qq9 {
+    public final Context a;
+    public final zk0 b;
+    public boolean c = false;
 
-    public gh3(hh3 hh3Var, int i, ArrayList arrayList) {
-        this.j = hh3Var;
-        this.a = i;
-        int size = arrayList.size();
-        this.g = size;
-        this.i = 0;
-        if (size > 0) {
-            this.c = arrayList;
-            this.d = new boolean[size];
-            this.f = true;
-            i();
-        }
+    public gh3(Context context) {
+        this.a = context;
+        this.b = new zk0(context, false);
     }
 
-    public final boolean a() {
-        boolean[] zArr;
-        for (int i = 0; i < this.g; i++) {
-            if (!this.d[i] || ((zArr = this.e) != null && !zArr[i])) {
-                return false;
-            }
-        }
-        return true;
+    @Override
+    public final void a(qi0 qi0Var) {
+        byte b = qi0Var.b;
     }
 
-    public final void b(fnc fncVar) {
-        for (int i = 0; i < this.g; i++) {
-            boolean[] zArr = this.e;
-            if (zArr == null || zArr[i]) {
-                fncVar.b(i, (TLObject) this.c.get(i));
-            }
+    @Override
+    public final qi0[] b(Handler handler, pc4 pc4Var, pc4 pc4Var2, pc4 pc4Var3, pc4 pc4Var4) {
+        ArrayList arrayList = new ArrayList();
+        e(this.a, this.c ? 1 : 0, handler, pc4Var, arrayList);
+        Context context = this.a;
+        c(this.a, this.c ? 1 : 0, d(context), handler, pc4Var2, arrayList);
+        arrayList.add(new f4c(pc4Var3, handler.getLooper()));
+        Looper looper = handler.getLooper();
+        for (int i = 0; i < 4; i++) {
+            arrayList.add(new js7(pc4Var4, looper));
         }
+        arrayList.add(new hc1());
+        arrayList.add(new zy5(new rl0(context, (byte) 0)));
+        return (qi0[]) arrayList.toArray(new qi0[0]);
     }
 
-    public final void c(fnc fncVar) {
-        boolean[] zArr;
-        for (int i = 0; i < this.g; i++) {
-            if (this.d[i] && ((zArr = this.e) == null || zArr[i])) {
-                fncVar.b(i, (TLObject) this.c.get(i));
-            }
-        }
+    public void c(android.content.Context r14, int r15, defpackage.r50 r16, android.os.Handler r17, defpackage.pc4 r18, java.util.ArrayList r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gh3.c(android.content.Context, int, r50, android.os.Handler, pc4, java.util.ArrayList):void");
     }
 
-    public final boolean d() {
-        int i;
-        if (this.e != null) {
-            i = this.h;
-        } else {
-            i = this.g;
-        }
-        if (i > 1) {
-            return true;
-        }
-        return false;
+    public te3 d(Context context) {
+        return new u40(context, (byte) 2).b();
     }
 
-    public final boolean e() {
-        int i;
-        if (this.e != null) {
-            i = this.h;
-        } else {
-            i = this.g;
-        }
-        if (i > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void f() {
-        boolean[] zArr;
-        boolean[] zArr2;
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            int i2 = this.g;
-            zArr = this.d;
-            if (i >= i2) {
-                break;
-            } else if (!zArr[i] || ((zArr2 = this.e) != null && !zArr2[i])) {
-                i++;
-            }
-        }
-        z = true;
-        Arrays.fill(zArr, !z);
-        h();
-        this.j.O1.O(true);
-    }
-
-    public final void g(int i) {
-        boolean[] zArr = this.e;
-        if (zArr != null && !zArr[i]) {
-            return;
-        }
-        boolean[] zArr2 = this.d;
-        boolean z = zArr2[i];
-        zArr2[i] = !z;
-        int i2 = this.i;
-        if (!z) {
-            this.i = i2 + 1;
-        } else {
-            this.i = i2 - 1;
-        }
-        this.j.O1.O(true);
-    }
-
-    public final void h() {
-        this.i = 0;
-        this.h = 0;
-        for (int i = 0; i < this.g; i++) {
-            boolean[] zArr = this.e;
-            boolean[] zArr2 = this.d;
-            if (zArr == null) {
-                if (zArr2[i]) {
-                    this.i++;
-                }
-            } else if (zArr[i]) {
-                this.h++;
-                if (zArr2[i]) {
-                    this.i++;
-                }
-            }
-        }
-    }
-
-    public final void i() {
-        TLObject tLObject;
-        String o;
-        String a0;
-        String a02;
-        String a03;
-        String a04;
-        int i = this.g;
-        if (i != 0) {
-            for (int i2 = 0; i2 < i; i2++) {
-                boolean[] zArr = this.e;
-                if (zArr == null || zArr[i2]) {
-                    tLObject = (TLObject) this.c.get(i2);
-                    break;
-                }
-            }
-            tLObject = null;
-            if (tLObject instanceof TLRPC.User) {
-                o = wlc.l((TLRPC.User) tLObject);
-            } else {
-                o = by2.o(tLObject);
-            }
-            byte b = this.a;
-            if (b == 0) {
-                this.b = ki6.M0(2131751461, null);
-            } else if (b == 1) {
-                if (d()) {
-                    a04 = ki6.M0(2131751541, null);
-                } else {
-                    a04 = ki6.a0(null, null, 2131751546, o);
-                }
-                this.b = a04;
-            } else if (b == 3) {
-                if (d()) {
-                    a03 = ki6.M0(2131751536, null);
-                } else {
-                    a03 = ki6.a0(null, null, 2131751537, o);
-                }
-                this.b = a03;
-            } else if (b == 2) {
-                if (this.j.X1) {
-                    if (d()) {
-                        a02 = ki6.M0(2131751459, null);
-                    } else {
-                        a02 = ki6.a0(null, null, 2131751460, o);
-                    }
-                    this.b = a02;
-                    return;
-                }
-                if (d()) {
-                    a0 = ki6.M0(2131751526, null);
-                } else {
-                    a0 = ki6.a0(null, null, 2131751527, o);
-                }
-                this.b = a0;
-            }
-        }
+    public void e(android.content.Context r18, int r19, android.os.Handler r20, defpackage.pc4 r21, java.util.ArrayList r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gh3.e(android.content.Context, int, android.os.Handler, pc4, java.util.ArrayList):void");
     }
 }

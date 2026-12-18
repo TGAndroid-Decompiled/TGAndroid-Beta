@@ -1,84 +1,33 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.List;
-public final class o41 extends Binder {
-    public final bv5 a;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.widget.ImageView;
+public class o41 extends r31 {
+    public final ImageView a;
+    public final mi6 b;
 
-    public o41(List list) {
-        this.a = bv5.q(list);
-    }
-
-    public static bv5 a(IBinder iBinder) {
-        int readInt;
-        if (iBinder instanceof o41) {
-            return ((o41) iBinder).a;
-        }
-        yu5 p = bv5.p();
-        int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
-            try {
-                obtain.writeInt(i);
-                try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
-                } catch (RemoteException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
-            }
-        }
-        return p.f();
+    public o41(Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        int i = j6c.qj;
+        getThemedColor(i);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        m7c.s(imageView, i, f6cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, zdf.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
+        mi6 mi6Var = new mi6(context, null);
+        this.b = mi6Var;
+        mi6Var.setDisablePaddingsOffsetY(true);
+        mi6Var.setSingleLine();
+        m7c.X(mi6Var, i, f6cVar);
+        mi6Var.setTypeface(Typeface.SANS_SERIF);
+        mi6Var.setTextSize(1, 15.0f);
+        addView(mi6Var, zdf.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        int i3 = 0;
-        if (parcel2 == null) {
-            return false;
-        }
-        bv5 bv5Var = this.a;
-        int size = bv5Var.size();
-        int readInt = parcel.readInt();
-        while (true) {
-            if (readInt < size) {
-                if (parcel2.dataSize() < a71.a) {
-                    parcel2.writeInt(1);
-                    parcel2.writeBundle((Bundle) bv5Var.get(readInt));
-                    readInt++;
-                } else {
-                    i3 = 2;
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
-        parcel2.writeInt(i3);
-        return true;
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 }

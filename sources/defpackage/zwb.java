@@ -1,81 +1,124 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import org.telegram.tgnet.TLRPC;
-public final class zwb {
-    public int a;
-    public int b;
-    public int c;
-    public TLRPC.MessageEntity d;
-    public boolean e;
+import java.io.EOFException;
+public final class zwb implements rkc {
+    public final rkc a;
+    public final wwb b;
+    public ywb g;
+    public ew4 h;
+    public boolean i;
+    public int d = 0;
+    public int e = 0;
+    public byte[] f = ovc.b;
+    public final jd8 c = new jd8();
 
-    public zwb(zwb zwbVar) {
-        this.a = zwbVar.a;
-        this.b = zwbVar.b;
-        this.c = zwbVar.c;
-        this.d = zwbVar.d;
-        this.e = zwbVar.e;
+    public zwb(rkc rkcVar, wwb wwbVar) {
+        this.a = rkcVar;
+        this.b = wwbVar;
     }
 
-    public final void a(TextPaint textPaint) {
-        Typeface b = b();
-        if (b != null) {
-            textPaint.setTypeface(b);
-        }
-        if ((this.a & 16) != 0) {
-            textPaint.setFlags(textPaint.getFlags() | 8);
-        } else {
-            textPaint.setFlags(textPaint.getFlags() & (-9));
-        }
-        int i = this.a;
-        if ((i & 8) == 0 && (i & 8192) == 0) {
-            textPaint.setFlags(textPaint.getFlags() & (-17));
-        } else {
-            textPaint.setFlags(textPaint.getFlags() | 16);
-        }
-        if ((this.a & 512) != 0) {
-            textPaint.bgColor = gyb.v0(null, gyb.L9, false);
-        }
-        int i2 = this.a;
-        if ((i2 & 8192) != 0) {
-            textPaint.setColor(gyb.v0(null, gyb.k7, false));
-        } else if ((i2 & 4096) != 0) {
-            textPaint.setColor(gyb.v0(null, gyb.xi, false));
-        }
+    @Override
+    public final void a(long r6, int r8, int r9, int r10, defpackage.qkc r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zwb.a(long, int, int, int, qkc):void");
     }
 
-    public final Typeface b() {
-        boolean z = this.e;
-        int i = this.a;
-        if (z) {
-            if ((i & 2) != 0) {
-                return bm.q1("fonts/mw_bolditalic.ttf");
+    @Override
+    public final void b(jd8 jd8Var, int i, int i2) {
+        if (this.g == null) {
+            this.a.b(jd8Var, i, i2);
+            return;
+        }
+        h(i);
+        jd8Var.k(this.e, i, this.f);
+        this.e += i;
+    }
+
+    @Override
+    public final int c(ab3 ab3Var, int i, boolean z) {
+        if (this.g == null) {
+            return this.a.c(ab3Var, i, z);
+        }
+        h(i);
+        int read = ab3Var.read(this.f, this.e, i);
+        if (read == -1) {
+            if (z) {
+                return -1;
             }
-            return bm.q1("fonts/mw_bold.ttf");
-        } else if ((i & 4) == 0 && (i & 2048) == 0) {
-            int i2 = i & 1;
-            int i3 = i & 2;
-            if (i2 != 0) {
-                if (i3 != 0) {
-                    return bm.q1("fonts/rmediumitalic.ttf");
-                }
-                return bm.o();
-            } else if (i3 != 0) {
-                return bm.q1("fonts/ritalic.ttf");
+            throw new EOFException();
+        }
+        this.e += read;
+        return read;
+    }
+
+    @Override
+    public final void e(int i, jd8 jd8Var) {
+        cyb.d(this, jd8Var, i);
+    }
+
+    @Override
+    public final int f(ab3 ab3Var, int i, boolean z) {
+        return c(ab3Var, i, z);
+    }
+
+    @Override
+    public final void g(ew4 ew4Var) {
+        boolean z;
+        ywb ywbVar;
+        ew4Var.t.getClass();
+        String str = ew4Var.t;
+        if (ns7.h(str) == 3) {
+            z = true;
+        } else {
+            z = false;
+        }
+        nif.f(z);
+        boolean equals = ew4Var.equals(this.h);
+        wwb wwbVar = this.b;
+        if (!equals) {
+            this.h = ew4Var;
+            if (wwbVar.s(ew4Var)) {
+                ywbVar = wwbVar.M(ew4Var);
             } else {
-                return null;
+                ywbVar = null;
             }
-        } else {
-            return Typeface.MONOSPACE;
+            this.g = ywbVar;
         }
+        ywb ywbVar2 = this.g;
+        rkc rkcVar = this.a;
+        if (ywbVar2 == null) {
+            rkcVar.g(ew4Var);
+            return;
+        }
+        dw4 a = ew4Var.a();
+        a.s = ns7.n("application/x-media3-cues");
+        a.k = str;
+        a.x = Long.MAX_VALUE;
+        a.T = wwbVar.b1(ew4Var);
+        cyb.t(a, rkcVar);
     }
 
-    public final void c(zwb zwbVar) {
-        TLRPC.MessageEntity messageEntity;
-        this.a |= zwbVar.a;
-        if (this.d == null && (messageEntity = zwbVar.d) != null) {
-            this.d = messageEntity;
+    public final void h(int i) {
+        byte[] bArr;
+        int length = this.f.length;
+        int i2 = this.e;
+        if (length - i2 >= i) {
+            return;
         }
+        int i3 = i2 - this.d;
+        int max = Math.max(i3 << 1, i + i3);
+        byte[] bArr2 = this.f;
+        if (max <= bArr2.length) {
+            bArr = bArr2;
+        } else {
+            bArr = new byte[max];
+        }
+        System.arraycopy(bArr2, this.d, bArr, 0, i3);
+        this.d = 0;
+        this.e = i3;
+        this.f = bArr;
+    }
+
+    @Override
+    public final void d(long j) {
     }
 }

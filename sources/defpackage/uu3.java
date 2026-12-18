@@ -1,18 +1,18 @@
 package defpackage;
+public final class uu3 extends d76 {
+    public final tu3 e;
 
-import android.widget.AbsListView;
-import java.lang.reflect.Field;
-public abstract class uu3 {
-    public static final Field a;
+    public uu3(tu3 tu3Var) {
+        this.e = tu3Var;
+    }
 
-    static {
-        Field field = null;
-        try {
-            field = AbsListView.class.getDeclaredField("mIsChildViewEnabled");
-            field.setAccessible(true);
-        } catch (NoSuchFieldException e) {
-            e.printStackTrace();
-        }
-        a = field;
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        this.e.dispose();
     }
 }

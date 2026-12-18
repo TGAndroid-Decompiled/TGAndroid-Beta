@@ -1,71 +1,41 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-public final class txb implements SensorEventListener {
-    @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (!a.x && a.w) {
-            if (f > 500.0f) {
-                ceil = 1.0f;
-                gyb.h = 1.0f;
-            } else {
-                ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-                gyb.h = ceil;
-            }
-            long j = 1800;
-            if (ceil <= gyb.q) {
-                MediaController y = MediaController.y();
-                if (y.J) {
-                    if (!y.I()) {
-                        db7 db7Var = y.v0;
-                        if (db7Var != null && (db7.T4(db7Var.k) || y.v0.i4())) {
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                }
-                if (gyb.j) {
-                    gyb.j = false;
-                    bm.r(gyb.l);
-                }
-                if (!gyb.k) {
-                    gyb.k = true;
-                    pw pwVar = gyb.m;
-                    if (Math.abs(gyb.i - SystemClock.elapsedRealtime()) < 12000) {
-                        j = 12000;
-                    }
-                    bm.g3(pwVar, j);
-                    return;
-                }
-                return;
-            }
-            if (gyb.k) {
-                gyb.k = false;
-                bm.r(gyb.m);
-            }
-            if (!gyb.j) {
-                gyb.j = true;
-                pw pwVar2 = gyb.l;
-                if (Math.abs(gyb.i - SystemClock.elapsedRealtime()) < 12000) {
-                    j = 12000;
-                }
-                bm.g3(pwVar2, j);
-            }
-        }
+import java.io.Serializable;
+public final class txb implements sxb, Serializable {
+    public final transient Object a = new Object();
+    public final sxb b;
+    public volatile transient boolean c;
+    public transient Object d;
+
+    public txb(sxb sxbVar) {
+        this.b = sxbVar;
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final Object get() {
+        if (!this.c) {
+            synchronized (this.a) {
+                if (!this.c) {
+                    Object obj = this.b.get();
+                    this.d = obj;
+                    this.c = true;
+                    return obj;
+                }
+            }
+        }
+        return this.d;
+    }
+
+    public final String toString() {
+        Object obj;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (this.c) {
+            obj = "<supplier that returned " + this.d + ">";
+        } else {
+            obj = this.b;
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

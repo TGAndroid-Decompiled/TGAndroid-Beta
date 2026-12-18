@@ -1,48 +1,170 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class rac extends fg9 {
-    public final ArrayList c = new ArrayList();
-    public String d;
-    public final wac e;
+import j$.util.Objects;
+public final class rac {
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public Object a;
+    public Object b;
+    public int c;
+    public long d;
+    public long e;
+    public boolean f;
 
-    public rac(wac wacVar) {
-        this.e = wacVar;
+    static {
+        String str = ovc.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
+        l = "5";
+        m = "6";
     }
 
-    @Override
-    public final boolean D(hh9 hh9Var) {
+    public rac() {
+        ha haVar = ha.c;
+    }
+
+    public final long a(int i2, int i3) {
+        fa a = ha.c.a(i2);
+        if (a.a != -1) {
+            return a.e[i3];
+        }
+        return -9223372036854775807L;
+    }
+
+    public final int b(long j2) {
+        int i2;
+        fa a;
+        int i3;
+        ha haVar = ha.c;
+        long j3 = this.d;
+        int i4 = haVar.a;
+        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
+            int i5 = 0;
+            while (i5 < i4) {
+                haVar.a(i5).getClass();
+                haVar.a(i5).getClass();
+                if (0 > j2 && ((i3 = (a = haVar.a(i5)).a) == -1 || a.a(-1) < i3)) {
+                    break;
+                }
+                i5++;
+            }
+            if (i5 < i4) {
+                if (i2 != 0) {
+                    haVar.a(i5).getClass();
+                    if (0 <= j3) {
+                    }
+                }
+                return i5;
+            }
+        }
+        return -1;
+    }
+
+    public final int c(long j2) {
+        ha haVar = ha.c;
+        int i2 = haVar.a;
+        int i3 = i2 - 1;
+        if (i3 == i2 - 1) {
+            haVar.a(i3).getClass();
+        }
+        while (i3 >= 0 && j2 != Long.MIN_VALUE) {
+            haVar.a(i3).getClass();
+            if (j2 >= 0) {
+                break;
+            }
+            i3--;
+        }
+        if (i3 >= 0) {
+            fa a = haVar.a(i3);
+            int i4 = a.a;
+            if (i4 != -1) {
+                for (int i5 = 0; i5 < i4; i5++) {
+                    int i6 = a.d[i5];
+                    if (i6 != 0 && i6 != 1) {
+                    }
+                }
+            }
+            return i3;
+        }
+        return -1;
+    }
+
+    public final long d(int i2) {
+        ha.c.a(i2).getClass();
+        return 0L;
+    }
+
+    public final int e(int i2) {
+        return ha.c.a(i2).a(-1);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && rac.class.equals(obj.getClass())) {
+                rac racVar = (rac) obj;
+                if (Objects.equals(this.a, racVar.a) && Objects.equals(this.b, racVar.b) && this.c == racVar.c && this.d == racVar.d && this.e == racVar.e && this.f == racVar.f) {
+                    ha haVar = ha.c;
+                    if (haVar.equals(haVar)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
         return true;
     }
 
-    public final void E(ArrayList arrayList, boolean z) {
-        gg9 gg9Var = this.e.r;
-        if (!z) {
-            f();
-            return;
+    public final boolean f(int i2) {
+        ha haVar = ha.c;
+        int i3 = haVar.a;
+        if (i2 == i3 - 1 && i2 == i3 - 1) {
+            haVar.a(i2).getClass();
+            return false;
         }
-        boolean canScrollVertically = gg9Var.canScrollVertically(-1);
-        t68.a(new z62(this, arrayList, (byte) 7), true).c(this);
-        if (!canScrollVertically) {
-            gg9Var.A0(0);
+        return false;
+    }
+
+    public final boolean g(int i2) {
+        ha.c.a(i2).getClass();
+        return false;
+    }
+
+    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
+        ha haVar = ha.c;
+        this.a = obj;
+        this.b = obj2;
+        this.c = i2;
+        this.d = j2;
+        this.e = j3;
+        this.f = z;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        Object obj = this.a;
+        int i2 = 0;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
         }
-    }
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(defpackage.hh9 r34, int r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rac.t(hh9, int):void");
-    }
-
-    @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        vac vacVar = new vac(this.e, viewGroup.getContext());
-        vacVar.setLayoutParams(new tg9(-1, -2));
-        return new hh9(vacVar);
+        int i3 = (217 + hashCode) * 31;
+        Object obj2 = this.b;
+        if (obj2 != null) {
+            i2 = obj2.hashCode();
+        }
+        long j2 = this.d;
+        long j3 = this.e;
+        return ha.c.hashCode() + ((((((((((i3 + i2) * 31) + this.c) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
     }
 }

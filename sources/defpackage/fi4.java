@@ -1,36 +1,51 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class fi4 implements DialogInterface.OnShowListener {
-    public final byte a;
-    public final EditTextBoldCursor b;
+import java.lang.annotation.Annotation;
+import java.util.Collections;
+import java.util.Map;
+public final class fi4 {
+    public final String a;
+    public final Map b;
 
-    public fi4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    public fi4(String str, Map map) {
+        this.a = str;
+        this.b = map;
     }
 
-    @Override
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new l(editTextBoldCursor, (byte) 1));
-                return;
-            case 1:
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
-                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                return;
-            case 2:
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
-                return;
-            default:
-                bm.f3(new l(editTextBoldCursor, (byte) 7));
-                return;
+    public static o97 a(String str) {
+        ?? obj = new Object();
+        obj.b = null;
+        obj.a = str;
+        return obj;
+    }
+
+    public static fi4 c(String str) {
+        return new fi4(str, Collections.EMPTY_MAP);
+    }
+
+    public final Annotation b(Class cls) {
+        return (Annotation) this.b.get(cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof fi4) {
+                fi4 fi4Var = (fi4) obj;
+                if (this.a.equals(fi4Var.a) && this.b.equals(fi4Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

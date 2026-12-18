@@ -1,28 +1,36 @@
 package defpackage;
-public final class moa implements Runnable {
-    public final byte a;
-    public final ooa b;
 
-    public moa(ooa ooaVar, byte b) {
-        this.a = b;
-        this.b = ooaVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ooa ooaVar = this.b;
-        switch (b) {
-            case 0:
-                ooaVar.post(new moa(ooaVar, (byte) 1));
-                return;
-            default:
-                ooaVar.c0.N0 = true;
-                ooaVar.I.clear();
-                ooaVar.J.clear();
-                ooaVar.K.clear();
-                ooaVar.invalidate();
-                return;
-        }
-    }
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class moa {
+    public long A;
+    public int B;
+    public Uri a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public TLRPC.Photo g;
+    public int h;
+    public ArrayList i;
+    public ArrayList j;
+    public byc k;
+    public t07 l;
+    public TLRPC.BotInlineResult m;
+    public HashMap n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public TLRPC.VideoSize v;
+    public long w;
+    public boolean x;
+    public p07 y;
+    public long z;
 }

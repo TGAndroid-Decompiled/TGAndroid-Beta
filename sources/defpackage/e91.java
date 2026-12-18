@@ -1,84 +1,109 @@
 package defpackage;
 
-import android.graphics.drawable.ColorDrawable;
-import android.view.ViewGroup;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-public final class e91 extends v81 {
-    public it2 n;
-    public final ArrayList r;
-    public lp2 s;
-    public final j91 w;
+import android.content.SharedPreferences;
+import android.util.Pair;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public abstract class e91 {
+    public final long a;
+    public HashMap b;
+    public HashMap c;
+    public HashMap d;
 
-    public e91(j91 j91Var) {
-        super(j91Var, 1);
-        this.w = j91Var;
-        this.r = new ArrayList();
+    public e91() {
+        this(240000);
     }
 
-    @Override
-    public final void F() {
-        boolean z;
-        super.F();
-        ArrayList arrayList = this.r;
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i < arrayList2.size()) {
-                String path = ((c91) arrayList2.get(i)).d.a.getPath();
-                if (((c91) arrayList2.get(i)).d.d == 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                arrayList.add(new wu6(0, path, 0, z, 0, 0));
-                i++;
-            } else {
-                return;
+    public final void a(Pair pair, Object obj) {
+        if (!j(pair.second)) {
+            return;
+        }
+        HashMap hashMap = this.b;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            this.b = hashMap;
+        }
+        hashMap.put(pair, obj);
+    }
+
+    public boolean b(Object obj) {
+        return false;
+    }
+
+    public final void c(int i, Object obj, yvc yvcVar) {
+        Object obj2;
+        Pair pair = new Pair(Integer.valueOf(i), obj);
+        HashMap hashMap = this.c;
+        if (hashMap != null && hashMap.get(pair) != null) {
+            cm.f3(new lx0(this, pair, yvcVar, (byte) 9));
+            return;
+        }
+        HashMap hashMap2 = this.b;
+        if (hashMap2 == null) {
+            obj2 = null;
+        } else {
+            obj2 = hashMap2.get(pair);
+        }
+        if (obj2 != null && !i(pair)) {
+            yvcVar.a(obj2);
+            return;
+        }
+        cm.f3(new lx0(this, pair, yvcVar, (byte) 9));
+        e(i, obj, new e(this, pair, obj, i, (byte) 4));
+    }
+
+    public final void d(int i, Integer num) {
+        if (this.d != null) {
+            Pair pair = new Pair(Integer.valueOf(i), num);
+            this.d.remove(pair);
+            if (this instanceof co7) {
+                h(pair.hashCode(), 0L);
             }
         }
     }
 
-    @Override
-    public final void t(hh9 hh9Var, int i) {
-        boolean z;
-        if (this.s == null) {
-            lp2 lp2Var = new lp2(new ColorDrawable(gyb.v0(null, gyb.R9, false)), gyb.L4);
-            this.s = lp2Var;
-            lp2Var.x = true;
-        }
-        wsa wsaVar = (wsa) hh9Var.a;
-        o81 o81Var = ((c91) this.e.get(i)).d;
-        Object tag = wsaVar.getTag();
-        ImageReceiver imageReceiver = wsaVar.c;
-        if (o81Var == tag) {
-            z = true;
-        } else {
-            z = false;
-        }
-        wsaVar.setTag(o81Var);
-        int max = (int) Math.max(100.0f, bm.e1().x / bm.p);
-        byte b = o81Var.d;
-        File file = o81Var.a;
-        if (b == 1) {
-            imageReceiver.d0(vt5.g("vthumb://0:" + file.getAbsolutePath()), jo4.m(max, max, "_"), this.s, null, null, 0);
-            wsaVar.m(bm.j0(o81Var.c, false, false), true);
-        } else {
-            imageReceiver.d0(vt5.g("thumb://0:" + file.getAbsolutePath()), jo4.m(max, max, "_"), this.s, null, null, 0);
-            wsaVar.m(bm.j0(o81Var.c, false, false), false);
-        }
-        wsaVar.i(this.w.h.j.contains(o81Var), z);
+    public void e(int i, Object obj, rvc rvcVar) {
+        ((e) rvcVar).a(0L, null);
     }
 
-    @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        if (this.n == null) {
-            this.n = new it2(viewGroup.getContext(), null);
+    public void f(int i, Object obj, long j, d91 d91Var) {
+        TLRPC.TL_messages_searchCustomEmoji tL_messages_searchCustomEmoji = new TLRPC.TL_messages_searchCustomEmoji();
+        tL_messages_searchCustomEmoji.emoticon = (String) obj;
+        tL_messages_searchCustomEmoji.hash = j;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchCustomEmoji, new zn7(d91Var, (byte) 3));
+    }
+
+    public final boolean i(Pair pair) {
+        Long l;
+        HashMap hashMap = this.d;
+        if (hashMap != null) {
+            l = (Long) hashMap.get(pair);
+        } else {
+            l = null;
         }
-        d91 d91Var = new d91(this, viewGroup.getContext(), this.n, this.w.e.getCurrentAccount());
-        d91Var.setStyle(1);
-        return new hh9(d91Var);
+        if ((this instanceof co7) && l == null) {
+            int hashCode = pair.hashCode();
+            SharedPreferences sharedPreferences = ((co7) this).e.d4;
+            l = Long.valueOf(sharedPreferences.getLong("effects_last_" + hashCode, 0L));
+        }
+        if (l != null && System.currentTimeMillis() - l.longValue() < this.a) {
+            return false;
+        }
+        return true;
+    }
+
+    public boolean j(Object obj) {
+        return true;
+    }
+
+    public e91(int i) {
+        this.a = i;
+    }
+
+    public void h(int i, long j) {
+    }
+
+    public void g(int i, Object obj, Object obj2) {
     }
 }

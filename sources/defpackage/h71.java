@@ -1,13 +1,9 @@
 package defpackage;
+public final class h71 implements gb3 {
+    public final byte[] a;
 
-import java.io.File;
-public class h71 {
-    public final File a;
-    public int b = -1;
-    public int c = 2;
-    public boolean d;
-
-    public h71(File file) {
-        this.a = file;
+    @Override
+    public final ib3 createDataSource() {
+        return new i71(this.a);
     }
 }

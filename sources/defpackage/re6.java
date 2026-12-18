@@ -1,28 +1,12 @@
 package defpackage;
+
+import j$.util.concurrent.ConcurrentHashMap;
 public final class re6 {
-    public final Object a;
-    public final String b;
+    public static final pa5 b = new pa5("LibraryVersion", "");
+    public static final re6 c = new re6();
+    public final ConcurrentHashMap a = new ConcurrentHashMap();
 
-    public re6(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof re6) {
-                re6 re6Var = (re6) obj;
-                if (this.a == re6Var.a && this.b.equals(re6Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
+    public final java.lang.String a(java.lang.String r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.re6.a(java.lang.String):java.lang.String");
     }
 }

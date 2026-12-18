@@ -1,44 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class by4 extends mf0 {
-    public final byte H;
+import java.util.ArrayList;
+public final class by4 implements ay4 {
+    public final int a;
+    public final dy4 b;
 
-    public by4(Context context, byte b) {
-        super(context);
-        this.H = b;
+    public by4(dy4 dy4Var, int i) {
+        this.b = dy4Var;
+        this.a = i;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.H) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                setMeasuredDimension(size, size);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        dy4 dy4Var = this.b;
+        ax4 ax4Var = dy4Var.z;
+        int i = this.a;
+        if (ax4Var != null && i < 0 && ax4Var.l().T(-1, 0)) {
+            return false;
         }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        int i;
-        switch (this.H) {
-            case 1:
-                super.setAlpha(f);
-                if (f > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 4;
-                }
-                setVisibility(i);
-                return;
-            default:
-                super.setAlpha(f);
-                return;
-        }
+        return dy4Var.U(arrayList, arrayList2, i, 1);
     }
 }

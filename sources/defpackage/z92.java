@@ -1,43 +1,24 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class z92 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final aa2 b;
+import android.content.Context;
+import android.view.View;
+public final class z92 extends vg6 {
+    public final f52 r;
 
-    public z92(aa2 aa2Var, byte b) {
-        this.a = b;
-        this.b = aa2Var;
+    public z92(f52 f52Var, Context context) {
+        super(context);
+        this.r = f52Var;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.R = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        da2 da2Var = (da2) this.r.V;
+        return le9.g(8.0f, da2Var.O.getPaddingTop() - da2Var.d.W.c, k);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        aa2 aa2Var = this.b;
-        switch (b) {
-            case 0:
-                if (aa2Var.R == animator) {
-                    aa2Var.getSubtitleTextView().setVisibility(4);
-                    aa2Var.R = null;
-                    return;
-                }
-                return;
-            default:
-                aa2Var.R = null;
-                return;
-        }
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

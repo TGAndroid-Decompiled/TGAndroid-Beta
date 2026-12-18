@@ -1,6 +1,9 @@
 package defpackage;
-public interface zn5 {
-    z68 a(vn5 vn5Var, rn5 rn5Var);
+public final class zn5 extends na {
+    public final String c;
 
-    z68 c();
+    public zn5(int i, String str) {
+        super(i, true);
+        this.c = str;
+    }
 }

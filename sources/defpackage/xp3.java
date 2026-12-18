@@ -1,43 +1,39 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.style.ReplacementSpan;
-public final class xp3 extends ReplacementSpan {
-    public final Paint a;
-    private final Path b;
-    public final float c;
+import android.animation.ValueAnimator;
+public final class xp3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final zp3 b;
 
-    public xp3() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = 3.25f;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.O(1.25f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public xp3(zp3 zp3Var, byte b) {
+        this.a = b;
+        this.b = zp3Var;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float M = f + bm.M(3.0f);
-        float textSize = i4 - (paint.getTextSize() * 0.36f);
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        paint2.setColor(color);
-        this.b.rewind();
-        Path path = this.b;
-        float f2 = this.c;
-        path.moveTo(M, textSize - bm.M(f2));
-        this.b.lineTo(bm.M(f2) + M, textSize);
-        this.b.lineTo(M, textSize + bm.M(f2));
-        canvas.drawPath(this.b, paint2);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(this.c + 3.0f + 1.0f);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zp3 zp3Var = this.b;
+        switch (b) {
+            case 0:
+                zp3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zp3Var.requestLayout();
+                lx2 lx2Var = zp3Var.c;
+                if (lx2Var != null) {
+                    lx2Var.accept(Float.valueOf(zp3Var.a));
+                    return;
+                }
+                return;
+            default:
+                zp3Var.getClass();
+                zp3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zp3Var.requestLayout();
+                lx2 lx2Var2 = zp3Var.c;
+                if (lx2Var2 != null) {
+                    lx2Var2.accept(Float.valueOf(zp3Var.a));
+                    return;
+                }
+                return;
+        }
     }
 }

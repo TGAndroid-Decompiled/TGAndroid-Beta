@@ -1,71 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import java.util.HashMap;
-public abstract class v17 extends hh9 {
-    public p27 v;
-    public final ImageButton w;
-    public final MediaRouteVolumeSlider x;
-    public final d27 y;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public final class v17 implements Runnable {
+    public final byte a;
+    public final l47 b;
+    public final ArrayList c;
+    public final int d;
+    public final int e;
 
-    public v17(d27 d27Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
-        super(view);
-        int color;
-        int color2;
-        this.y = d27Var;
-        this.w = imageButton;
-        this.x = mediaRouteVolumeSlider;
-        Context context = d27Var.E;
-        Drawable a = i2e.a(context, 2131232004);
-        if (x4f.h(context)) {
-            a.setTint(context.getColor(2131099765));
-        }
-        imageButton.setImageDrawable(a);
-        if (x4f.h(context)) {
-            color = context.getColor(2131099757);
-            color2 = context.getColor(2131099755);
-        } else {
-            color = context.getColor(2131099756);
-            color2 = context.getColor(2131099754);
-        }
-        mediaRouteVolumeSlider.a(color, color2);
+    public v17(l47 l47Var, ArrayList arrayList, int i, int i2, byte b) {
+        this.a = b;
+        this.b = l47Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = i2;
     }
 
-    public final void t(p27 p27Var) {
-        boolean z;
-        this.v = p27Var;
-        int i = p27Var.p;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ImageButton imageButton = this.w;
-        imageButton.setActivated(z);
-        imageButton.setOnClickListener(new h6(this, (byte) 10));
-        p27 p27Var2 = this.v;
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
-        mediaRouteVolumeSlider.setTag(p27Var2);
-        mediaRouteVolumeSlider.setMax(p27Var.q);
-        mediaRouteVolumeSlider.setProgress(i);
-        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
-    }
-
-    public final void u(boolean z) {
-        ImageButton imageButton = this.w;
-        if (imageButton.isActivated() == z) {
-            return;
-        }
-        imageButton.setActivated(z);
-        HashMap hashMap = this.y.O;
-        if (z) {
-            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
-        } else {
-            hashMap.remove(this.v.c);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        ArrayList arrayList = this.c;
+        l47 l47Var = this.b;
+        switch (b) {
+            case 0:
+                l47Var.z1(i2, i, arrayList, true);
+                return;
+            default:
+                try {
+                    if (arrayList != null) {
+                        l47Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
+                        SQLitePreparedStatement executeFast = l47Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
+                        executeFast.requery();
+                        int i3 = 4;
+                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                            i3 += ((TLRPC.TL_availableReaction) arrayList.get(i4)).getObjectSize();
+                        }
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
+                        nativeByteBuffer.writeInt32(arrayList.size());
+                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                            ((TLRPC.TL_availableReaction) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
+                        }
+                        executeFast.bindByteBuffer(1, nativeByteBuffer);
+                        executeFast.bindInteger(2, i2);
+                        executeFast.bindInteger(3, i);
+                        executeFast.step();
+                        nativeByteBuffer.reuse();
+                        executeFast.dispose();
+                        return;
+                    }
+                    SQLitePreparedStatement executeFast2 = l47Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
+                    executeFast2.requery();
+                    executeFast2.bindLong(1, i);
+                    executeFast2.step();
+                    executeFast2.dispose();
+                    return;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
+                }
         }
     }
 }

@@ -1,4 +1,11 @@
 package defpackage;
-public interface ww4 extends kq4 {
-    kq4 m(int i, g21 g21Var);
+public final class ww4 {
+    public float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public byte e;
+    public int[] f;
+    public float[] g;
+    public float[] h;
 }

@@ -1,31 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-public final class ruf implements guf {
-    public final a96 a;
-    public final auf b;
+public final class ruf implements ytf {
+    public final ee6 a;
+    public final htf b;
 
-    public ruf(Context context, auf aufVar) {
-        this.b = aufVar;
-        c71 c71Var = c71.e;
-        tfc.b(context);
-        qfc c = tfc.a().c(c71Var);
-        if (c71.d.contains(new o64("json"))) {
-            new a96(new def(c, (byte) 6));
+    public ruf(Context context, htf htfVar) {
+        this.b = htfVar;
+        t71 t71Var = t71.e;
+        ioc.b(context);
+        goc c = ioc.a().c(t71Var);
+        if (t71.d.contains(new k94("json"))) {
+            new ee6(new kof(c, (byte) 4));
         }
-        this.a = new a96(new def(c, (byte) 7));
+        this.a = new ee6(new kof(c, (byte) 5));
     }
 
     @Override
-    public final void a(oy oyVar) {
-        ya0 ya0Var;
+    public final void a(ty tyVar) {
+        jb0 jb0Var;
         this.b.getClass();
-        sfc sfcVar = (sfc) this.a.get();
-        if (oyVar.b) {
-            ya0Var = ya0.a(oyVar.k());
+        hoc hocVar = (hoc) this.a.get();
+        if (tyVar.b) {
+            jb0Var = jb0.a(tyVar.l());
         } else {
-            ya0Var = new ya0(null, oyVar.k(), pv8.b, null);
+            jb0Var = new jb0(null, tyVar.l(), i29.b, null);
         }
-        sfcVar.a(ya0Var, new rfc((byte) 0));
+        hocVar.a(jb0Var, new nhc((byte) 7));
     }
 }

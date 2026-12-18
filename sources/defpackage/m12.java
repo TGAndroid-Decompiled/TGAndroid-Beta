@@ -1,265 +1,304 @@
 package defpackage;
 
-import android.content.ContentValues;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
 import android.os.SystemClock;
-import android.util.Pair;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.FragmentContextView;
-import org.telegram.ui.LaunchActivity;
-public final class m12 implements bk, vd, to3, au5, mj6, w57, gq6, b1a, am7, yi5, tl7, aa3 {
-    public final byte a;
-    public final long b;
-    public final Object c;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class m12 extends View {
+    public StaticLayout H;
+    public float I;
+    public TextPaint J;
+    public final float K;
+    public float L;
+    public StaticLayout M;
+    public String N;
+    public int O;
+    public final ChatActivityEnterView P;
+    public boolean a;
+    public boolean b;
+    public String c;
+    public long d;
+    public long e;
+    public long f;
+    public long h;
+    public long n;
+    public boolean r;
+    public final SpannableStringBuilder s;
+    public final SpannableStringBuilder w;
+    public SpannableStringBuilder x;
+    public StaticLayout y;
 
-    public m12(long j, cc0 cc0Var) {
-        this.a = (byte) 11;
-        this.b = j;
-        this.c = cc0Var;
+    public m12(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.P = chatActivityEnterView;
+        this.s = new SpannableStringBuilder();
+        this.w = new SpannableStringBuilder();
+        this.x = new SpannableStringBuilder();
+        this.K = cm.M(15.0f);
     }
 
-    @Override
-    public final void H(int i, int i2, boolean z) {
-        boolean R0;
-        b32 b32Var = (b32) this.c;
-        p22 p22Var = b32Var.H1;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
-        long j = this.b;
-        if (p22Var != chatAttachAlertPhotoLayout && p22Var != b32Var.w1) {
-            if (!p22Var.X(z, i, i2, j, b32Var.w0())) {
-                b32Var.F4 = true;
-                b32Var.dismiss();
+    public final StaticLayout a() {
+        String spannableStringBuilder = this.x.toString();
+        if (this.M == null || this.O != getMeasuredWidth() || !spannableStringBuilder.equals(this.N)) {
+            this.N = spannableStringBuilder;
+            this.O = getMeasuredWidth();
+            this.M = new StaticLayout(spannableStringBuilder, this.J, this.O, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        return this.M;
+    }
+
+    public final void b(long j) {
+        this.a = true;
+        long currentTimeMillis = System.currentTimeMillis() - j;
+        this.d = currentTimeMillis;
+        this.h = j;
+        this.f = currentTimeMillis;
+        invalidate();
+    }
+
+    public final void c() {
+        if (this.a) {
+            this.a = false;
+            if (this.d > 0) {
+                this.e = System.currentTimeMillis();
             }
-            R0 = false;
+            invalidate();
+        }
+        this.f = 0L;
+    }
+
+    public float getLeftProperty() {
+        return this.L;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        long j;
+        long j2;
+        SpannableStringBuilder spannableStringBuilder;
+        long min;
+        String str;
+        int threadMessageId;
+        int i;
+        int i2;
+        TextPaint textPaint = this.J;
+        ChatActivityEnterView chatActivityEnterView = this.P;
+        if (textPaint == null) {
+            TextPaint textPaint2 = new TextPaint(1);
+            this.J = textPaint2;
+            textPaint2.setTextSize(cm.M(14.0f));
+            this.J.setTypeface(cm.o());
+            this.J.setFontFeatureSettings("tnum");
+            TextPaint textPaint3 = this.J;
+            int i3 = j6c.A6;
+            float f = ChatActivityEnterView.j9;
+            textPaint3.setColor(chatActivityEnterView.L0(i3));
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        if (this.a) {
+            if (this.r) {
+                j = this.h;
+            } else {
+                j = currentTimeMillis - this.d;
+            }
         } else {
-            R0 = b32Var.R0(z, i, i2, j, b32Var.w0());
+            j = this.e - this.d;
         }
-        wy1 wy1Var = b32Var.m1;
-        if (wy1Var != null) {
-            wy1Var.f(!R0);
-            b32Var.m1 = null;
+        long j3 = j / 1000;
+        int i4 = ((int) (j % 1000)) / 10;
+        long j4 = 0;
+        if (chatActivityEnterView.g1 && j >= 59500 && !this.b) {
+            chatActivityEnterView.v3 = -1.0f;
+            if (chatActivityEnterView.i3()) {
+                chatActivityEnterView.N2(true);
+            }
+            c12 c12Var = chatActivityEnterView.R3;
+            if (chatActivityEnterView.S) {
+                i2 = Integer.MAX_VALUE;
+            } else {
+                i2 = 0;
+            }
+            c12Var.w1(3, 0, i2, chatActivityEnterView.y8, 0L, true);
+            gz1 gz1Var = chatActivityEnterView.N0;
+            chatActivityEnterView.y8 = 0L;
+            gz1Var.setEffect(0L);
+            this.b = true;
         }
-    }
-
-    @Override
-    public final void a(String str) {
-        xjb xjbVar = (xjb) this.c;
-        oj7.s1(xjbVar.a0.a).O1().q(this.b, str, new pjb(xjbVar, (byte) 2));
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        cc0 cc0Var = (cc0) this.c;
-        SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        ContentValues contentValues = new ContentValues();
-        contentValues.put("next_request_ms", Long.valueOf(this.b));
-        String str = cc0Var.a;
-        pv8 pv8Var = cc0Var.c;
-        if (sQLiteDatabase.update("transport_contexts", contentValues, "backend_name = ? and priority = ?", new String[]{str, String.valueOf(qv8.a(pv8Var))}) < 1) {
-            contentValues.put("backend_name", str);
-            contentValues.put("priority", Integer.valueOf(qv8.a(pv8Var)));
-            sQLiteDatabase.insert("transport_contexts", null, contentValues);
+        if (this.a && currentTimeMillis > this.f + 5000) {
+            this.f = currentTimeMillis;
+            ep7 s1 = ep7.s1(chatActivityEnterView.U);
+            long j5 = chatActivityEnterView.I3;
+            threadMessageId = chatActivityEnterView.getThreadMessageId();
+            long j6 = threadMessageId;
+            if (chatActivityEnterView.g1) {
+                i = 7;
+            } else {
+                i = 1;
+            }
+            s1.Q4(i, 0, j5, j6, null);
         }
-        return null;
-    }
-
-    @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 6:
-                float[] fArr = FragmentContextView.W0;
-                tga.B(((dk6) obj).h.K1).q0(rga.d(messageMedia, this.b, null, null, null, null, true, 0));
-                return;
-            default:
-                String str = LaunchActivity.D1;
-                tga.B(((int[]) obj)[0]).q0(rga.d(messageMedia, this.b, null, null, null, null, true, 0));
-                return;
+        long j7 = (int) j3;
+        Typeface typeface = cm.a;
+        StringBuilder sb = new StringBuilder();
+        long j8 = j7 / 60;
+        if (j8 >= 60) {
+            sb.append(j8 / 60);
+            sb.append(":");
+            cm.r2(j8 % 60, sb);
+            sb.append(":");
+            cm.r2(j7 % 60, sb);
+            sb.append(",");
+            sb.append(i4 / 10);
+        } else {
+            sb.append(j8);
+            sb.append(":");
+            cm.r2(j7 % 60, sb);
+            sb.append(",");
+            sb.append(i4 / 10);
         }
-    }
-
-    @Override
-    public final void c(TLRPC.TL_error tL_error, String str) {
-        cnc cncVar = (cnc) this.c;
-        if (str == null) {
-            zp3.K(tL_error);
-        }
-        bm.g3(new wp3(cncVar, str), Math.max(0L, (this.b + 1200) - SystemClock.uptimeMillis()));
-    }
-
-    @Override
-    public final ca3 createDataSource() {
-        return new tpc(((xpc) this.c).h.createDataSource(), this.b);
-    }
-
-    @Override
-    public final boolean d(hq6 hq6Var, boolean z) {
-        vmc vmcVar = (vmc) this.c;
-        if (z) {
-            vmcVar.a(Long.valueOf(this.b), hq6Var);
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void f(int i, ArrayList arrayList) {
-        p9c p9cVar = (p9c) this.c;
-        e eVar = p9cVar.b;
-        int size = arrayList.size();
-        int[] iArr = new int[1];
-        TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = new TLRPC.TL_messages_invitedUsers();
-        tL_messages_invitedUsers.updates = new TLRPC.TL_updates();
-        int i2 = 0;
-        while (i2 < size) {
-            oj7 messagesController = eVar.getMessagesController();
-            vc vcVar = new vc((byte) 10);
-            long j = this.b;
-            messagesController.j(j, (TLRPC.User) arrayList.get(i2), i, null, eVar, false, vcVar, null, new ph1(p9cVar, tL_messages_invitedUsers, iArr, size, arrayList, j), false);
-            i2++;
-            size = size;
-            iArr = iArr;
-            tL_messages_invitedUsers = tL_messages_invitedUsers;
-        }
-    }
-
-    @Override
-    public final Object k(g47 g47Var, d37 d37Var, int i) {
-        try {
-            return g47Var.o(d37Var, bv5.u(nz6.a(d37Var.c, (Bundle) this.c)), 0, this.b);
-        } catch (RuntimeException e) {
-            nqd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-            return rye.b(e);
-        }
-    }
-
-    @Override
-    public final void n(boolean z) {
-        gw1 gw1Var = ((vbc) this.c).s;
-        if (ft8.B(gw1Var)) {
-            gw1Var.Ea(this.b, false);
-        }
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 1:
-                f6a f6aVar = ((om3) obj).D0.e0;
-                ko3 ko3Var = (ko3) f6aVar.y0.f(j);
-                if (ko3Var != null) {
-                    f6aVar.y0.l(j);
-                    f6aVar.u0.remove(ko3Var);
-                    f6aVar.w0.remove(ko3Var);
-                    f6aVar.v0.remove(ko3Var);
-                    f6aVar.f();
-                    cm7.a0(f6aVar.t0).a.b(new hu(f6aVar, j, (byte) 15));
-                    return;
+        String sb2 = sb.toString();
+        if (sb2.length() >= 3 && (str = this.c) != null && str.length() >= 3 && sb2.length() == this.c.length() && sb2.charAt(sb2.length() - 3) != this.c.charAt(sb2.length() - 3)) {
+            int length = sb2.length();
+            SpannableStringBuilder spannableStringBuilder2 = this.s;
+            spannableStringBuilder2.clear();
+            SpannableStringBuilder spannableStringBuilder3 = this.w;
+            spannableStringBuilder3.clear();
+            this.x.clear();
+            spannableStringBuilder2.append((CharSequence) sb2);
+            spannableStringBuilder3.append((CharSequence) this.c);
+            this.x.append((CharSequence) sb2);
+            int i5 = -1;
+            int i6 = -1;
+            int i7 = 0;
+            int i8 = 0;
+            int i9 = 0;
+            while (true) {
+                j2 = j4;
+                if (i7 >= length - 1) {
+                    break;
                 }
-                return;
-            default:
-                ((xl3) obj).a.getMediaDataController().R1(j);
-                return;
-        }
-    }
-
-    @Override
-    public final void q(ImageReceiver imageReceiver) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        switch (this.a) {
-            case 4:
-                q11 q11Var = (q11) this.c;
-                long j = this.b;
-                yt5 p = imageReceiver.p();
-                if (z && p != null) {
-                    Bitmap bitmap = p.c;
-                    if (bitmap == null) {
-                        Drawable drawable = p.d;
-                        if (drawable instanceof BitmapDrawable) {
-                            bitmap = ((BitmapDrawable) drawable).getBitmap();
-                        }
+                if (this.c.charAt(i7) != sb2.charAt(i7)) {
+                    if (i9 == 0) {
+                        i6 = i7;
                     }
-                    q11Var.onComplete(new Pair(Long.valueOf(j), bitmap));
-                    return;
-                }
-                return;
-            default:
-                ResultCallback resultCallback = (ResultCallback) this.c;
-                long j2 = this.b;
-                yt5 p2 = imageReceiver.p();
-                if (z && p2 != null && !p2.c.isRecycled()) {
-                    Bitmap bitmap2 = p2.c;
-                    if (bitmap2 == null) {
-                        Drawable drawable2 = p2.d;
-                        if (drawable2 instanceof BitmapDrawable) {
-                            bitmap2 = ((BitmapDrawable) drawable2).getBitmap();
+                    i9++;
+                    if (i8 != 0) {
+                        b23 b23Var = new b23((byte) 1);
+                        if (i7 == length - 2) {
+                            i8++;
                         }
+                        int i10 = i8 + i5;
+                        spannableStringBuilder2.setSpan(b23Var, i5, i10, 33);
+                        spannableStringBuilder3.setSpan(b23Var, i5, i10, 33);
+                        i8 = 0;
                     }
-                    if (bitmap2 != null) {
-                        if (resultCallback != null) {
-                            resultCallback.onComplete(new Pair(Long.valueOf(j2), bitmap2));
-                        }
-                        Utilities.e.b(new dh2(j2, bitmap2, (byte) 1));
-                        return;
-                    } else if (resultCallback != null) {
-                        resultCallback.onComplete(null);
-                        return;
-                    } else {
-                        return;
+                } else {
+                    if (i8 == 0) {
+                        i5 = i7;
+                    }
+                    i8++;
+                    if (i9 != 0) {
+                        this.x.setSpan(new b23((byte) 1), i6, i9 + i6, 33);
+                        i9 = 0;
                     }
                 }
-                return;
+                i7++;
+                j4 = j2;
+            }
+            if (i8 != 0) {
+                b23 b23Var2 = new b23((byte) 1);
+                int i11 = i8 + i5 + 1;
+                spannableStringBuilder2.setSpan(b23Var2, i5, i11, 33);
+                spannableStringBuilder3.setSpan(b23Var2, i5, i11, 33);
+            }
+            if (i9 != 0) {
+                this.x.setSpan(new b23((byte) 1), i6, i9 + i6, 33);
+            }
+            TextPaint textPaint4 = this.J;
+            int measuredWidth = getMeasuredWidth();
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            this.y = new StaticLayout(spannableStringBuilder2, textPaint4, measuredWidth, alignment, 1.0f, 0.0f, false);
+            this.H = new StaticLayout(spannableStringBuilder3, this.J, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            this.I = 1.0f;
+        } else {
+            j2 = 0;
+            SpannableStringBuilder spannableStringBuilder4 = this.x;
+            if (spannableStringBuilder4 == null) {
+                spannableStringBuilder4 = new SpannableStringBuilder(sb2);
+                this.x = spannableStringBuilder4;
+            }
+            if (spannableStringBuilder4.length() != 0 && this.x.length() == sb2.length()) {
+                this.x.replace(spannableStringBuilder.length() - 1, this.x.length(), (CharSequence) sb2, (sb2.length() - 1) - (sb2.length() - this.x.length()), sb2.length());
+            } else {
+                this.x.clear();
+                this.x.append((CharSequence) sb2);
+            }
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j9 = this.n;
+        if (j9 == j2) {
+            min = 16;
+        } else {
+            min = Math.min(50L, elapsedRealtime - j9);
+        }
+        this.n = elapsedRealtime;
+        float f2 = this.I;
+        if (f2 != 0.0f) {
+            float f3 = f2 - (((float) min) / 116.0f);
+            this.I = f3;
+            if (f3 < 0.0f) {
+                this.I = 0.0f;
+            }
+        }
+        float measuredHeight = getMeasuredHeight() / 2;
+        if (this.I == 0.0f) {
+            this.x.clearSpans();
+            StaticLayout a = a();
+            canvas.save();
+            le9.n(a.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            a.draw(canvas);
+            canvas.restore();
+            this.L = a.getLineWidth(0) + 0.0f;
+        } else {
+            StaticLayout staticLayout = this.y;
+            float f4 = this.K;
+            if (staticLayout != null) {
+                canvas.save();
+                this.J.setAlpha((int) ((1.0f - this.I) * 255.0f));
+                canvas.translate(0.0f, (measuredHeight - (this.y.getHeight() / 2.0f)) - (this.I * f4));
+                this.y.draw(canvas);
+                canvas.restore();
+            }
+            if (this.H != null) {
+                canvas.save();
+                this.J.setAlpha((int) (this.I * 255.0f));
+                canvas.translate(0.0f, nk4.z(1.0f, this.I, f4, measuredHeight - (this.H.getHeight() / 2.0f)));
+                this.H.draw(canvas);
+                canvas.restore();
+            }
+            canvas.save();
+            this.J.setAlpha(255);
+            StaticLayout a2 = a();
+            le9.n(a2.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            a2.draw(canvas);
+            canvas.restore();
+            this.L = a2.getLineWidth(0) + 0.0f;
+        }
+        this.c = sb2;
+        if ((this.a || this.I != 0.0f) && !this.r) {
+            invalidate();
         }
     }
 
-    @Override
-    public final void x(int i, Drawable drawable) {
-        byte b = this.a;
-    }
-
-    public m12(zp3 zp3Var, long j, cnc cncVar) {
-        this.a = (byte) 3;
-        this.b = j;
-        this.c = cncVar;
-    }
-
-    public m12(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-    }
-
-    private final void i(ImageReceiver imageReceiver) {
-    }
-
-    private final void j(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void e(TLRPC.User user) {
-    }
-
-    private final void g(int i, Drawable drawable) {
-    }
-
-    private final void h(int i, Drawable drawable) {
+    public void setExternalFrameClock(boolean z) {
+        this.r = z;
+        this.n = SystemClock.elapsedRealtime();
+        invalidate();
     }
 }

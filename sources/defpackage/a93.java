@@ -1,67 +1,34 @@
 package defpackage;
 
-import java.io.IOException;
-public final class a93 implements gh6 {
-    public final d93 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.Utilities;
+public final class a93 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final c93 b;
 
-    public a93(d93 d93Var) {
-        this.a = d93Var;
+    public a93(c93 c93Var, byte b) {
+        this.a = b;
+        this.b = c93Var;
     }
 
-    public final void a() {
-        long j;
-        d93 d93Var = this.a;
-        synchronized (btd.b) {
-            if (btd.c) {
-                j = btd.d;
-            } else {
-                j = -9223372036854775807L;
-            }
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        c93 c93Var = this.b;
+        switch (b) {
+            case 0:
+                c93Var.f();
+                return;
+            default:
+                c93Var.a(false);
+                c93Var.j = 0.0f;
+                hk9 hk9Var = c93Var.n;
+                hk9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
+                hk9Var.setSkipDraw(false);
+                c93Var.c.setVisibility(8);
+                c93Var.f();
+                return;
         }
-        d93Var.N = j;
-        d93Var.z(true);
-    }
-
-    @Override
-    public final void i(jh6 jh6Var, long j, long j2, boolean z) {
-        this.a.x((a78) jh6Var, j, j2);
-    }
-
-    @Override
-    public final void l(jh6 jh6Var, long j, long j2) {
-        a78 a78Var = (a78) jh6Var;
-        d93 d93Var = this.a;
-        dh6 dh6Var = new dh6(a78Var.a, a78Var.b, j);
-        acb acbVar = a78Var.d;
-        dh6Var.d = acbVar.c;
-        dh6Var.e = acbVar.d;
-        dh6Var.f = j2;
-        dh6Var.g = acbVar.b;
-        eh6 eh6Var = new eh6(dh6Var);
-        d93Var.n.getClass();
-        d93Var.r.p(eh6Var, a78Var.c);
-        d93Var.N = ((Long) a78Var.f).longValue() - j;
-        d93Var.z(true);
-    }
-
-    @Override
-    public final hh6 z(jh6 jh6Var, long j, long j2, IOException iOException, int i) {
-        a78 a78Var = (a78) jh6Var;
-        d93 d93Var = this.a;
-        kq kqVar = d93Var.r;
-        dh6 dh6Var = new dh6(a78Var.a, a78Var.b, j);
-        acb acbVar = a78Var.d;
-        dh6Var.d = acbVar.c;
-        dh6Var.e = acbVar.d;
-        dh6Var.f = j2;
-        dh6Var.g = acbVar.b;
-        kqVar.s(new eh6(dh6Var), a78Var.c, iOException, true);
-        d93Var.n.getClass();
-        d93Var.y(iOException);
-        return y37.y;
-    }
-
-    @Override
-    public final void r(jh6 jh6Var, long j, long j2, int i) {
     }
 }

@@ -1,34 +1,17 @@
 package defpackage;
+public final class e7f implements j58 {
+    public static final e7f a = new Object();
 
-import j$.util.Objects;
-public abstract class e7f {
-    public static boolean a(uf8 uf8Var, uf8 uf8Var2) {
-        if (uf8Var == null) {
-            if (uf8Var2 == null) {
-                return true;
-            }
-        } else if (uf8Var2 != null) {
-            String str = uf8Var.d;
-            String str2 = uf8Var2.d;
-            if (str == null && str2 == null) {
-                if (!Objects.equals(Objects.toString(uf8Var.a), Objects.toString(uf8Var2.a)) || !Objects.equals(uf8Var.c, uf8Var2.c) || !Boolean.valueOf(uf8Var.e).equals(Boolean.valueOf(uf8Var2.e)) || !Boolean.valueOf(uf8Var.f).equals(Boolean.valueOf(uf8Var2.f))) {
-                    return false;
-                }
-                return true;
-            }
-            return Objects.equals(str, str2);
-        }
-        return false;
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(3)), 4)), 5)));
     }
 
-    public static int b(uf8 uf8Var) {
-        if (uf8Var == null) {
-            return 0;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        String str = uf8Var.d;
-        if (str != null) {
-            return str.hashCode();
-        }
-        return Objects.hash(uf8Var.a, uf8Var.c, Boolean.valueOf(uf8Var.e), Boolean.valueOf(uf8Var.f));
+        throw new ClassCastException();
     }
 }

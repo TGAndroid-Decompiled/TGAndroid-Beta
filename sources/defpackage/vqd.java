@@ -1,19 +1,19 @@
 package defpackage;
-public final class vqd extends ntd {
-    public static final vqd a = new Object();
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class vqd extends zpd {
+    @Override
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            eqd.b(parcel);
+            b((Bundle) eqd.a(parcel));
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return 2040732332;
-    }
-
-    public final String toString() {
-        return "Optional.absent()";
-    }
+    public abstract void b(Bundle bundle);
 }

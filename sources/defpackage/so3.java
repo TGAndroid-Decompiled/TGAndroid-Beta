@@ -1,134 +1,167 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
-public final class so3 implements vmc {
-    public final byte a = 1;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.content.Context;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class so3 implements rn4 {
+    public final Context a;
+    public final bp3 b;
 
-    public so3(vo3 vo3Var, boolean[] zArr, long j, to3 to3Var) {
-        this.c = vo3Var;
-        this.d = zArr;
-        this.b = j;
-        this.e = to3Var;
+    public so3(bp3 bp3Var, Context context) {
+        this.b = bp3Var;
+        this.a = context;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        String str;
-        byte b = this.a;
-        int i = 1;
-        long j = this.b;
-        Object obj3 = this.e;
-        Object obj4 = this.c;
-        Object obj5 = this.d;
-        switch (b) {
-            case 0:
-                boolean[] zArr = (boolean[]) obj5;
-                to3 to3Var = (to3) obj3;
-                TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                ((vo3) obj4).b = -1;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-                        bm.g3(new vj3(to3Var, tL_composedMessageWithAI, (byte) 11), Math.max(0L, 900 - (System.currentTimeMillis() - j)));
-                        return;
-                    } else {
-                        to3Var.c(tL_error, null);
-                        return;
-                    }
-                }
-                return;
-            case 1:
-                sy6 sy6Var = (sy6) obj4;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) obj5;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    cg4.d("aicompose.setChatStyle failed: " + tL_error2.text);
-                    sy6Var.k();
-                    if (sy6.j((TL_aicompose.inputAiComposeStyle) sy6Var.r1.f(j), inputaicomposestyle)) {
-                        sy6Var.G1(j, inputaicomposestyle2);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                v4b v4bVar = (v4b) obj4;
-                de deVar = (de) obj5;
-                w25 w25Var = (w25) obj3;
-                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (stargiftdepositpayload == null) {
-                    deVar.dismiss();
-                    new m41(w25Var.c, v4bVar.H0).g0(tL_error3, false);
-                    return;
-                }
-                yy5 yy5Var = new yy5(v4bVar, new boolean[1], deVar, w25Var, this.b, stargiftdepositpayload);
-                dra draVar = new dra(r1, yy5Var, (byte) 9);
-                bm.g3(draVar, 5000L);
-                Runnable[] runnableArr = {c.D(v4bVar.a).j(stargiftdepositpayload, new eh7(draVar, yy5Var, (byte) 10))};
-                return;
-            default:
-                boolean[] zArr2 = (boolean[]) obj5;
-                wg7 wg7Var = (wg7) obj4;
-                xbd xbdVar = (xbd) obj3;
-                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                if (!zArr2[0]) {
-                    zArr2[0] = true;
-                    bm.r(wg7Var);
-                    if (tL_messages_botWidgetQueryAnswer != null) {
-                        xbdVar.b(0, rbd.D(tL_messages_botWidgetQueryAnswer.result), j);
-                        return;
-                    }
-                    if (tL_error4 != null) {
-                        str = tL_error4.text;
-                    } else {
-                        str = "";
-                    }
-                    if (!"WIDGET_RESPONSE_TIMEOUT".equals(str)) {
-                        if (str != null && str.startsWith("FLOOD_WAIT")) {
-                            i = 2;
-                        } else {
-                            i = 3;
-                        }
-                    }
-                    xbdVar.b(i, null, j);
-                    return;
-                }
-                return;
+    public final void a(float f) {
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        bp3 bp3Var = this.b;
+        if (i != 0 || bp3Var.i0[1].getVisibility() == 0 || bp3Var.o2) {
+            boolean z = bp3Var.n3;
+            ap3[] ap3VarArr = bp3Var.i0;
+            if (z) {
+                ap3 ap3Var = ap3VarArr[0];
+                ap3Var.setTranslationX((-f) * ap3Var.getMeasuredWidth());
+                ap3[] ap3VarArr2 = bp3Var.i0;
+                ap3VarArr2[1].setTranslationX(ap3VarArr2[0].getMeasuredWidth() - (f * bp3Var.i0[0].getMeasuredWidth()));
+            } else {
+                ap3 ap3Var2 = ap3VarArr[0];
+                ap3Var2.setTranslationX(ap3Var2.getMeasuredWidth() * f);
+                ap3[] ap3VarArr3 = bp3Var.i0;
+                ap3VarArr3[1].setTranslationX((f * ap3VarArr3[0].getMeasuredWidth()) - bp3Var.i0[0].getMeasuredWidth());
+            }
+            if (i == 0) {
+                ap3[] ap3VarArr4 = bp3Var.i0;
+                ap3 ap3Var3 = ap3VarArr4[0];
+                ap3VarArr4[0] = ap3VarArr4[1];
+                ap3VarArr4[1] = ap3Var3;
+                ap3Var3.setVisibility(8);
+                bp3Var.r5(true);
+                bp3Var.y5(false);
+                bp3Var.O5(-1, true);
+                bp3Var.D0.T = false;
+                bp3Var.T2(bp3Var.i0[0]);
+                bp3Var.i0[0].d.getClass();
+                bp3Var.i0[1].d.getClass();
+            }
         }
     }
 
-    public so3(sy6 sy6Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
-        this.c = sy6Var;
-        this.b = j;
-        this.d = inputaicomposestyle;
-        this.e = inputaicomposestyle2;
+    @Override
+    public final boolean b() {
+        return !this.b.o2;
     }
 
-    public so3(v4b v4bVar, de deVar, w25 w25Var, long j) {
-        this.c = v4bVar;
-        this.d = deVar;
-        this.e = w25Var;
-        this.b = j;
+    public final void c(ko7 ko7Var) {
+        boolean c = ko7Var.c();
+        bp3 bp3Var = this.b;
+        if (c) {
+            jv4.W0(bp3Var, ko7Var.a, null);
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(bp3Var.getParentActivity());
+        String M0 = on6.M0(2131750749, null);
+        ee eeVar = alertDialog$Builder.a;
+        eeVar.V = M0;
+        eeVar.X = on6.M0(2131750748, null);
+        alertDialog$Builder.g(on6.M0(2131752564, null), null);
+        alertDialog$Builder.j(on6.M0(2131751557, null), new oa2(this, ko7Var, (byte) 28));
+        bp3Var.showDialog(eeVar);
+        TextView textView = (TextView) eeVar.d(-1);
+        if (textView != null) {
+            m7c.X(textView, j6c.k7, bp3Var.getResourceProvider());
+        }
     }
 
-    public so3(boolean[] zArr, wg7 wg7Var, xbd xbdVar, long j) {
-        this.d = zArr;
-        this.c = wg7Var;
-        this.e = xbdVar;
-        this.b = j;
+    @Override
+    public final void e() {
+        this.b.Z4(true, false);
+    }
+
+    @Override
+    public final boolean f(defpackage.un4 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.so3.f(un4):boolean");
+    }
+
+    @Override
+    public final boolean h() {
+        y56 y56Var = this.b.P0;
+        if (y56Var != null && y56Var.G()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void j(int i) {
+        c((ko7) this.b.getMessagesController().T0().get(i));
+    }
+
+    @Override
+    public final void l(int i, int i2) {
+        int i3 = 0;
+        while (true) {
+            ap3[] ap3VarArr = this.b.i0;
+            if (i3 < ap3VarArr.length) {
+                ap3 ap3Var = ap3VarArr[i3];
+                int i4 = ap3Var.h;
+                if (i4 == i) {
+                    ap3Var.h = i2;
+                } else if (i4 == i2) {
+                    ap3Var.h = i;
+                }
+                i3++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final int m(int i) {
+        bp3 bp3Var = this.b;
+        if (bp3Var.W0 != 3) {
+            if (i == bp3Var.D0.getDefaultTabId()) {
+                return bp3Var.getMessagesStorage().O;
+            }
+            ArrayList T0 = bp3Var.getMessagesController().T0();
+            if (i >= 0 && i < T0.size()) {
+                return ((ko7) bp3Var.getMessagesController().T0().get(i)).d;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void p(sn4 sn4Var, boolean z) {
+        int i;
+        int i2;
+        bp3 bp3Var = this.b;
+        int i3 = bp3Var.i0[0].h;
+        int i4 = sn4Var.a;
+        if (i3 != i4) {
+            if (sn4Var.f) {
+                bp3Var.D0.n(i4);
+                i2 = ((e) bp3Var).currentAccount;
+                bp3Var.showDialog(new ig6(3, i2, null, this.a, bp3Var));
+                return;
+            }
+            ArrayList T0 = bp3Var.getMessagesController().T0();
+            if (!sn4Var.e && ((i = sn4Var.a) < 0 || i >= T0.size())) {
+                return;
+            }
+            ap3 ap3Var = bp3Var.i0[1];
+            ap3Var.h = sn4Var.a;
+            ap3Var.setVisibility(0);
+            ap3[] ap3VarArr = bp3Var.i0;
+            ap3VarArr[1].setTranslationX(ap3VarArr[0].getMeasuredWidth());
+            bp3Var.r5(false);
+            bp3Var.w5(true);
+            bp3Var.O5(sn4Var.a, true);
+            bp3Var.n3 = z;
+        }
     }
 }

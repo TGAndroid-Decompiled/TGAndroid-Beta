@@ -1,15 +1,17 @@
 package defpackage;
+public final class gte implements j58 {
+    public static final gte a = new Object();
 
-import java.util.Calendar;
-import java.util.Locale;
-public abstract class gte {
-    public static int a(int i) {
-        if (i < 100 && i >= 0) {
-            if (cff.G == null) {
-                cff.G = new cff((byte) 15);
-            }
-            return Integer.parseInt(String.format(Locale.US, "%s%02d", zu2.l(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return i;
+        throw new ClassCastException();
     }
 }

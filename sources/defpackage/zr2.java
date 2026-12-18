@@ -1,35 +1,22 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class zr2 extends as2 {
-    public final int d;
+import android.content.Context;
+import android.view.View;
+public final class zr2 extends yqc {
+    public static final int b = 0;
 
-    public zr2(int i) {
-        this.d = i;
+    static {
+        yqc.h(new yqc());
     }
 
     @Override
-    public final int e() {
-        return this.d;
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        long j = zqcVar.C;
+        ((as2) view).a((int) j, (int) (j >>> 32), zqcVar.k, zqcVar.m, zqcVar.o, zqcVar.r);
     }
 
     @Override
-    public final as2 a(int i, int i2) {
-        return this;
-    }
-
-    @Override
-    public final as2 c(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override
-    public final as2 d(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override
-    public final as2 b(Object obj, Object obj2, Comparator comparator) {
-        return this;
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new as2(f6cVar, context, false);
     }
 }

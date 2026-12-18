@@ -1,70 +1,92 @@
 package defpackage;
+public final class dp5 implements x04 {
+    public static final double[] r = {23.976023976023978d, 24.0d, 25.0d, 29.97002997002997d, 30.0d, 50.0d, 59.94005994005994d, 60.0d};
+    public String a;
+    public rkc b;
+    public final jga c;
+    public final String d;
+    public final jd8 e;
+    public final rw7 f;
+    public final boolean[] g = new boolean[4];
+    public final cp5 h;
+    public long i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public long m;
+    public long n;
+    public long o;
+    public boolean p;
+    public boolean q;
 
-import android.view.View;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-public abstract class dp5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
-
-    public static void a() {
-        jz2 jz2Var = ut5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) jz2Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            jz2Var.c = null;
+    public dp5(jga jgaVar, String str) {
+        this.c = jgaVar;
+        this.d = str;
+        ?? obj = new Object();
+        obj.a = new byte[128];
+        this.h = obj;
+        if (jgaVar != null) {
+            this.f = new rw7(178);
+            this.e = new jd8();
+        } else {
+            this.f = null;
+            this.e = null;
         }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
+        this.m = -9223372036854775807L;
+        this.o = -9223372036854775807L;
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
-        }
-        return b;
+    @Override
+    public final void b(defpackage.jd8 r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dp5.b(jd8):void");
     }
 
-    public static boolean c(View... viewArr) {
-        boolean z;
-        Boolean bool = h;
-        if (bool == null) {
-            if (joa.o() != 2) {
-                z = true;
-            } else {
-                z = false;
-            }
-            bool = Boolean.valueOf(z);
-            h = bool;
+    @Override
+    public final void d() {
+        h1e.a(this.g);
+        cp5 cp5Var = this.h;
+        cp5Var.d = false;
+        cp5Var.b = 0;
+        cp5Var.c = 0;
+        rw7 rw7Var = this.f;
+        if (rw7Var != null) {
+            rw7Var.c();
         }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
+        this.i = 0L;
+        this.j = false;
+        this.m = -9223372036854775807L;
+        this.o = -9223372036854775807L;
     }
 
-    public static boolean d() {
-        if (!b && !e && !g) {
-            return false;
+    @Override
+    public final void f() {
+        this.b.getClass();
+        long j = this.o;
+        if (j != -9223372036854775807L) {
+            boolean z = this.p;
+            this.b.a(j, z ? 1 : 0, (int) (this.i - this.n), 0, null);
         }
-        return true;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.m = j;
+    }
+
+    @Override
+    public final void h(re4 re4Var, mpc mpcVar) {
+        mpcVar.a();
+        mpcVar.b();
+        this.a = mpcVar.e;
+        mpcVar.b();
+        this.b = re4Var.I1(mpcVar.d, 2);
+        jga jgaVar = this.c;
+        if (jgaVar != null) {
+            jgaVar.b(re4Var, mpcVar);
+        }
+    }
+
+    @Override
+    public final void e() {
     }
 }

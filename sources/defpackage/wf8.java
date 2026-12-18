@@ -1,220 +1,123 @@
 package defpackage;
-public final class wf8 implements ygc {
-    public final cy3 a;
-    public final nf1 b = new nf1(10, new byte[10]);
-    public byte c = 0;
-    public int d;
-    public g3c e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public int j;
-    public boolean k;
 
-    public wf8(cy3 cy3Var) {
-        this.a = cy3Var;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class wf8 implements TextWatcher {
+    public final byte a;
+    public final lg8 b;
+
+    public wf8(lg8 lg8Var, byte b) {
+        this.a = b;
+        this.b = lg8Var;
     }
 
     @Override
-    public final void a(int i, v68 v68Var) {
-        int i2;
-        byte b;
-        byte b2;
-        int i3;
-        long j;
-        this.e.getClass();
-        int i4 = i & 1;
-        int i5 = -1;
-        byte b3 = 2;
-        int i6 = 0;
-        byte b4 = 3;
-        cy3 cy3Var = this.a;
-        if (i4 != 0) {
-            byte b5 = this.c;
-            if (b5 != 0 && b5 != 1) {
-                if (b5 != 2) {
-                    if (b5 == 3) {
-                        if (this.j != -1) {
-                            nqd.f("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
-                        }
-                        cy3Var.e();
-                    } else {
-                        vrb.a();
-                        return;
-                    }
-                } else {
-                    nqd.f("PesReader", "Unexpected start indicator reading extended header");
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        int indexOf;
+        byte b = this.a;
+        lg8 lg8Var = this.b;
+        switch (b) {
+            case 0:
+                if (!lg8Var.d1 && lg8Var.X0 != 0 && lg8Var.c0[0].length() == lg8Var.X0) {
+                    lg8Var.P.callOnClick();
+                    return;
                 }
-            }
-            if (v68Var.c == 0) {
-                cy3Var.f();
-            }
-            this.c = (byte) 1;
-            this.d = 0;
-        }
-        int i7 = i;
-        while (v68Var.a() > 0) {
-            byte b6 = this.c;
-            if (b6 != 0) {
-                nf1 nf1Var = this.b;
-                if (b6 != 1) {
-                    if (b6 != b3) {
-                        if (b6 == b4) {
-                            int a = v68Var.a();
-                            int i8 = this.j;
-                            if (i8 == i5) {
-                                i3 = i6;
-                            } else {
-                                i3 = a - i8;
-                            }
-                            if (i3 > 0) {
-                                a -= i3;
-                                v68Var.M(v68Var.b + a);
-                            }
-                            cy3Var.b(v68Var);
-                            int i9 = this.j;
-                            if (i9 != i5) {
-                                int i10 = i9 - a;
-                                this.j = i10;
-                                if (i10 == 0) {
-                                    cy3Var.e();
-                                    this.c = (byte) 1;
-                                    this.d = i6;
+                return;
+            default:
+                ArrayList arrayList = lg8Var.Y0;
+                HashMap hashMap = lg8Var.a1;
+                if (!lg8Var.d1) {
+                    lg8Var.d1 = true;
+                    String i = om8.i(lg8Var.c0[1].getText().toString(), false);
+                    lg8Var.c0[1].setText(i);
+                    kr5 kr5Var = (kr5) lg8Var.c0[2];
+                    if (i.length() == 0) {
+                        kr5Var.setHintText((String) null);
+                        kr5Var.setHint(on6.M0(2131746978, null));
+                        lg8Var.c0[0].setText(on6.M0(2131752093, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        lg8Var.c0[1].setText(substring);
+                                        str = i.substring(i2) + lg8Var.c0[2].getText().toString();
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
                                 }
                             }
-                            i2 = i6;
-                            b = b4;
+                            if (!z) {
+                                str = i.substring(1) + lg8Var.c0[2].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = lg8Var.c0[1];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
                         } else {
-                            vrb.a();
-                            return;
+                            z = false;
+                            str = null;
                         }
-                    } else {
-                        if (b(v68Var, nf1Var.b, Math.min(10, this.i)) && b(v68Var, null, this.i)) {
-                            nf1Var.l(i6);
-                            int i11 = 4;
-                            if (this.f) {
-                                nf1Var.n(4);
-                                nf1Var.n(1);
-                                nf1Var.n(1);
-                                long f = (nf1Var.f(b4) << 30) | (nf1Var.f(15) << 15) | nf1Var.f(15);
-                                nf1Var.n(1);
-                                if (!this.h && this.g) {
-                                    nf1Var.n(4);
-                                    nf1Var.n(1);
-                                    nf1Var.n(1);
-                                    nf1Var.n(1);
-                                    this.e.b((nf1Var.f(b4) << 30) | (nf1Var.f(15) << 15) | nf1Var.f(15));
-                                    this.h = true;
-                                }
-                                j = this.e.b(f);
-                            } else {
-                                j = -9223372036854775807L;
+                        String str2 = (String) hashMap.get(i);
+                        if (str2 != null && (indexOf = arrayList.indexOf(str2)) != -1) {
+                            lg8Var.c0[0].setText((CharSequence) arrayList.get(indexOf));
+                            String str3 = (String) lg8Var.b1.get(i);
+                            if (str3 != null) {
+                                kr5Var.setHintText(str3.replace('X', (char) 8211));
+                                kr5Var.setHint((CharSequence) null);
                             }
-                            if (!this.k) {
-                                i11 = 0;
-                            }
-                            i7 |= i11;
-                            cy3Var.g(i7, j);
-                            this.c = (byte) 3;
-                            this.d = 0;
-                            b4 = 3;
-                            i5 = -1;
-                            b3 = 2;
-                            i6 = 0;
                         } else {
-                            b = b4;
-                            i2 = i6;
+                            kr5Var.setHintText((String) null);
+                            kr5Var.setHint(on6.M0(2131746978, null));
+                            lg8Var.c0[0].setText(on6.M0(2131742278, null));
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = lg8Var.c0[1];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            kr5Var.requestFocus();
+                            kr5Var.setText(str);
+                            kr5Var.setSelection(kr5Var.length());
                         }
                     }
-                } else {
-                    b = b4;
-                    if (b(v68Var, nf1Var.b, 9)) {
-                        if (e()) {
-                            b2 = 2;
-                        } else {
-                            b2 = 0;
-                        }
-                        this.c = b2;
-                        i2 = 0;
-                        this.d = 0;
-                    } else {
-                        i2 = 0;
-                    }
+                    lg8Var.d1 = false;
+                    return;
                 }
-            } else {
-                i2 = i6;
-                b = b4;
-                v68Var.O(v68Var.a());
-            }
-            b4 = b;
-            i6 = i2;
-            i5 = -1;
-            b3 = 2;
+                return;
         }
-    }
-
-    public final boolean b(v68 v68Var, byte[] bArr, int i) {
-        int min = Math.min(v68Var.a(), i - this.d);
-        if (min <= 0) {
-            return true;
-        }
-        if (bArr == null) {
-            v68Var.O(min);
-        } else {
-            v68Var.k(this.d, min, bArr);
-        }
-        int i2 = this.d + min;
-        this.d = i2;
-        if (i2 == i) {
-            return true;
-        }
-        return false;
     }
 
     @Override
-    public final void c(g3c g3cVar, eb4 eb4Var, xgc xgcVar) {
-        this.e = g3cVar;
-        this.a.h(eb4Var, xgcVar);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
     @Override
-    public final void d() {
-        this.c = (byte) 0;
-        this.d = 0;
-        this.h = false;
-        this.a.d();
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public final boolean e() {
-        nf1 nf1Var = this.b;
-        nf1Var.l(0);
-        int f = nf1Var.f(24);
-        if (f != 1) {
-            ft8.q(f, "Unexpected start code prefix: ", "PesReader");
-            this.j = -1;
-            return false;
-        }
-        nf1Var.n(8);
-        int f2 = nf1Var.f(16);
-        nf1Var.n(5);
-        this.k = nf1Var.e();
-        nf1Var.n(2);
-        this.f = nf1Var.e();
-        this.g = nf1Var.e();
-        nf1Var.n(6);
-        int f3 = nf1Var.f(8);
-        this.i = f3;
-        if (f2 == 0) {
-            this.j = -1;
-            return true;
-        }
-        int i = (f2 - 3) - f3;
-        this.j = i;
-        if (i < 0) {
-            nqd.f("PesReader", "Found negative packet payload size: " + this.j);
-            this.j = -1;
-        }
-        return true;
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

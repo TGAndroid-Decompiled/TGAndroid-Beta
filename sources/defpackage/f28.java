@@ -1,46 +1,34 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-public final class f28 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
-    public final View a;
-    public ViewTreeObserver b;
-    public final Runnable c;
-
-    public f28(View view, Runnable runnable) {
-        this.a = view;
-        this.b = view.getViewTreeObserver();
-        this.c = runnable;
-    }
-
-    @Override
-    public final boolean onPreDraw() {
-        boolean isAlive = this.b.isAlive();
-        View view = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
-        } else {
-            view.getViewTreeObserver().removeOnPreDrawListener(this);
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
+public abstract class f28 {
+    public static Notification.BubbleMetadata a(g28 g28Var) {
+        boolean z;
+        if (g28Var == null) {
+            return null;
         }
-        view.removeOnAttachStateChangeListener(this);
-        this.c.run();
-        return true;
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.b = view.getViewTreeObserver();
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        boolean isAlive = this.b.isAlive();
-        View view2 = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
+        PendingIntent pendingIntent = g28Var.a;
+        IconCompat iconCompat = g28Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, kbf.a(iconCompat, null));
+        Notification.BubbleMetadata.Builder deleteIntent = builder.setDeleteIntent(null);
+        boolean z2 = true;
+        if ((g28Var.d & 1) != 0) {
+            z = true;
         } else {
-            view2.getViewTreeObserver().removeOnPreDrawListener(this);
+            z = false;
         }
-        view2.removeOnAttachStateChangeListener(this);
+        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
+        if ((g28Var.d & 2) == 0) {
+            z2 = false;
+        }
+        autoExpandBubble.setSuppressNotification(z2);
+        int i = g28Var.c;
+        if (i != 0) {
+            builder.setDesiredHeight(i);
+        }
+        return builder.build();
     }
 }

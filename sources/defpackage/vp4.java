@@ -1,9 +1,31 @@
 package defpackage;
 
-import android.view.MenuItem;
-public final class vp4 implements MenuItem.OnMenuItemClickListener {
-    @Override
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        return false;
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
+public abstract class vp4 {
+    public static boolean a(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
+            }
+            return fingerprintManager.hasEnrolledFingerprints();
+        } catch (Exception e) {
+            pj4.g(e, true);
+            return false;
+        }
+    }
+
+    public static boolean b(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
+            }
+            return fingerprintManager.isHardwareDetected();
+        } catch (Exception e) {
+            pj4.g(e, true);
+            return false;
+        }
     }
 }

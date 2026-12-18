@@ -1,227 +1,82 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.webkit.CookieManager;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.PopupNotificationActivity;
-public final class yr8 implements e02 {
-    public final PopupNotificationActivity a;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class yr8 extends bt8 {
+    public final Rect Q;
+    public final PhotoViewer R;
 
-    public yr8(PopupNotificationActivity popupNotificationActivity) {
-        this.a = popupNotificationActivity;
+    public yr8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, c8 c8Var) {
+        super(context);
+        this.R = photoViewer;
+        this.a = ztc.w0;
+        this.w = new ArrayList();
+        this.P = new pr8(this, (byte) 8);
+        this.b = photoViewer2;
+        this.r = c8Var;
+        b14 b14Var = new b14(this, context, context, (byte) 1);
+        this.f = b14Var;
+        b14Var.getSettings().setJavaScriptEnabled(true);
+        b14Var.getSettings().setDomStorageEnabled(true);
+        b14Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        b14Var.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(b14Var, true);
+        b14Var.setWebViewClient(new rv(this, (byte) 2));
+        addView(b14Var, zdf.e(-1, -1, 51));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(17);
+        linearLayout.setVisibility(8);
+        addView(linearLayout, zdf.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 16.0f);
+        m7c.X(textView, j6c.s6, null);
+        textView.setGravity(17);
+        linearLayout.addView(textView, zdf.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        int i = j6c.h6;
+        m7c.X(textView2, i, null);
+        textView2.setPadding(cm.M(12.0f), cm.M(8.0f), cm.M(12.0f), cm.M(8.0f));
+        int i2 = b6c.a;
+        textView2.setBackground(b6c.d(0, b6c.b(j6c.v0(null, i, false)), 12.0f));
+        textView2.setVisibility(8);
+        linearLayout.addView(textView2, zdf.t(-2, -2, 1, 0, 8, 0, 0));
+        wb wbVar = new wb((byte) 28, context, this);
+        this.h = wbVar;
+        wbVar.setBackgroundColor(-16777216);
+        wbVar.setVisibility(4);
+        addView(wbVar, zdf.c(-1.0f, -1));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.n = radialProgressView;
+        radialProgressView.setVisibility(4);
+        addView(radialProgressView, zdf.e(-2, -2, 17));
+        this.Q = new Rect();
     }
 
-    @Override
-    public final vv1 A() {
-        return null;
-    }
-
-    @Override
-    public final boolean E0() {
-        return false;
-    }
-
-    @Override
-    public final boolean I() {
-        return true;
-    }
-
-    @Override
-    public final boolean U0() {
-        return false;
-    }
-
-    @Override
-    public final void Y0() {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        db7 db7Var = popupNotificationActivity.R;
-        if (db7Var != null) {
-            oj7.s1(db7Var.K1).Q4(0, popupNotificationActivity.L, db7.B0(popupNotificationActivity.R.k), 0L, null);
+    public final void j(Canvas canvas, int i, int i2) {
+        Bitmap m = this.R.E4.m();
+        if (m != null) {
+            float min = Math.min(i / m.getWidth(), i2 / m.getHeight());
+            int width = (int) (m.getWidth() * min);
+            int height = (int) (m.getHeight() * min);
+            int i3 = (i2 - height) / 2;
+            int i4 = (i - width) / 2;
+            Rect rect = this.Q;
+            rect.set(i4, i3, width + i4, height + i3);
+            canvas.drawBitmap(m, (Rect) null, rect, (Paint) null);
         }
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final TLRPC.Peer g() {
-        return null;
-    }
-
-    @Override
-    public final void p(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        ArrayList arrayList = popupNotificationActivity.b0;
-        if (popupNotificationActivity.R == null) {
-            return;
-        }
-        int i3 = popupNotificationActivity.T;
-        if (i3 >= 0 && i3 < arrayList.size()) {
-            arrayList.remove(popupNotificationActivity.T);
-        }
-        oj7.s1(popupNotificationActivity.R.K1).r3(db7.B0(popupNotificationActivity.R.k), popupNotificationActivity.R.f1(), Math.max(0, popupNotificationActivity.R.f1()), popupNotificationActivity.R.k.date, true, 0L, 0, true, 0);
-        popupNotificationActivity.R = null;
-        popupNotificationActivity.f();
-    }
-
-    @Override
-    public final int p0() {
-        return 0;
-    }
-
-    @Override
-    public final TL_stories.StoryItem q0() {
-        return null;
-    }
-
-    @Override
-    public final TLRPC.TL_channels_sendAsPeers s() {
-        return null;
-    }
-
-    @Override
-    public final boolean s0(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean v0() {
-        return false;
-    }
-
-    @Override
-    public final void B0() {
-    }
-
-    @Override
-    public final void C1() {
-    }
-
-    @Override
-    public final void F() {
-    }
-
-    @Override
-    public final void L() {
-    }
-
-    @Override
-    public final void L0() {
-    }
-
-    @Override
-    public final void O0() {
-    }
-
-    @Override
-    public final void P0() {
-    }
-
-    @Override
-    public final void S() {
-    }
-
-    @Override
-    public final void T0(CharSequence charSequence) {
-    }
-
-    @Override
-    public final void V() {
-    }
-
-    @Override
-    public final void V0() {
-    }
-
-    @Override
-    public final void c() {
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void h() {
-    }
-
-    @Override
-    public final void i1() {
-    }
-
-    @Override
-    public final void j(float f) {
-    }
-
-    @Override
-    public final void k(boolean z) {
-    }
-
-    @Override
-    public final void l() {
-    }
-
-    @Override
-    public final void l1(int i) {
-    }
-
-    @Override
-    public final void m0(int i) {
-    }
-
-    @Override
-    public final void m1() {
-    }
-
-    @Override
-    public final void o() {
-    }
-
-    @Override
-    public final void q1(boolean z) {
-    }
-
-    @Override
-    public final void u1() {
-    }
-
-    @Override
-    public final void w() {
-    }
-
-    @Override
-    public final void x1() {
-    }
-
-    @Override
-    public final void y(boolean z) {
-    }
-
-    @Override
-    public final void z() {
-    }
-
-    @Override
-    public final void v(float f, int i) {
-    }
-
-    @Override
-    public final void S0(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override
-    public final void w0(CharSequence charSequence, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void r1(int i, int i2, int i3, long j, long j2, boolean z) {
     }
 }

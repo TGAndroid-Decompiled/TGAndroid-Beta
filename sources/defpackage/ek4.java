@@ -1,190 +1,33 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class ek4 extends View {
-    public float E;
-    public float F;
-    public float G;
-    public boolean H;
-    public boolean I;
-    public int J;
-    public int K;
-    public StaticLayout L;
-    public StaticLayout M;
-    public StaticLayout N;
-    public CharSequence O;
-    public xm P;
-    public StaticLayout Q;
-    public xm R;
-    public StaticLayout S;
-    public xm T;
-    public StaticLayout U;
-    public boolean V;
-    public boolean W;
-    public ValueAnimator a;
-    public boolean a0;
-    public ck4 b;
-    public float b0;
-    public int c;
-    public int c0;
-    public int d;
-    public int d0;
-    public int e;
-    public int e0;
-    public final RectF f;
-    public float f0;
-    public float g0;
-    public CharSequence h;
-    public float h0;
-    public float i0;
-    public float j0;
-    public float k0;
-    public float l0;
-    public boolean m0;
-    public boolean n;
-    public final gk4 n0;
-    public xm r;
-    public StaticLayout s;
-    public int w;
-    public boolean x;
-    public float y;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class ek4 implements Runnable {
+    public final byte a;
+    public final mk4 b;
+    public final TLRPC.TL_messages_sendMultiMedia c;
+    public final Object[] d;
 
-    public ek4(gk4 gk4Var, Context context) {
-        super(context);
-        this.n0 = gk4Var;
-        this.f = new RectF();
-        this.J = -1;
-    }
-
-    public final void a() {
-        this.x = false;
-        this.I = false;
-        this.V = false;
-        this.H = false;
-        this.a0 = false;
-        this.a = null;
-        invalidate();
-    }
-
-    public final void b(float f, int i) {
-        if (i == 6) {
-            this.E = 0.0f;
-            return;
-        }
-        AnimatorSet animatorSet = new AnimatorSet();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, bm.M(f));
-        ofFloat.addUpdateListener(new xj4(this, (byte) 1));
-        animatorSet.playTogether(ofFloat);
-        animatorSet.setDuration(50L);
-        animatorSet.addListener(new dk4(this, i, f, (byte) 0));
-        animatorSet.start();
+    public ek4(mk4 mk4Var, TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = mk4Var;
+        this.c = tL_messages_sendMultiMedia;
+        this.d = objArr;
     }
 
     @Override
-    public int getId() {
-        return this.b.a;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        int i;
-        int i2;
-        int i3;
-        this.m0 = true;
-        super.onAttachedToWindow();
-        int i4 = 26;
-        if (this.b.g) {
-            i = 26;
-        } else {
-            i = 0;
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        mk4 mk4Var = this.b;
+        switch (b) {
+            case 0:
+                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
+                mk4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (zna) objArr[4], booleanValue);
+                return;
+            default:
+                mk4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (zna) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                return;
         }
-        this.r = bn.update(i, this, this.r, this.s);
-        if (this.b.g) {
-            i2 = 26;
-        } else {
-            i2 = 0;
-        }
-        this.P = bn.update(i2, this, this.P, this.Q);
-        if (this.b.g) {
-            i3 = 26;
-        } else {
-            i3 = 0;
-        }
-        this.R = bn.update(i3, this, this.R, this.S);
-        if (!this.b.g) {
-            i4 = 0;
-        }
-        this.T = bn.update(i4, this, this.T, this.U);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        this.m0 = false;
-        super.onDetachedFromWindow();
-        this.x = false;
-        this.I = false;
-        this.V = false;
-        this.H = false;
-        this.a0 = false;
-        ValueAnimator valueAnimator = this.a;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.a.removeAllUpdateListeners();
-            this.a.cancel();
-            this.a = null;
-        }
-        invalidate();
-        bn.release(this, this.r);
-        bn.release(this, this.P);
-        bn.release(this, this.R);
-        bn.release(this, this.T);
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r42) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ek4.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        int i;
-        int i2;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        ck4 ck4Var = this.b;
-        if (ck4Var != null && (i2 = this.n0.M) != -1 && ck4Var.a == i2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        accessibilityNodeInfo.setSelected(z);
-        accessibilityNodeInfo.addAction(16);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ki6.M0(2131754811, null)));
-        if (this.b != null) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(this.b.b);
-            ck4 ck4Var2 = this.b;
-            if (ck4Var2 != null) {
-                i = ck4Var2.d;
-            } else {
-                i = 0;
-            }
-            if (i > 0) {
-                sb.append("\n");
-                sb.append(ki6.G(i, "AccDescrUnreadCount", new Object[0]));
-            }
-            accessibilityNodeInfo.setContentDescription(sb);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(24.0f) + this.b.a(false) + this.n0.O, View.MeasureSpec.getSize(i2));
     }
 }

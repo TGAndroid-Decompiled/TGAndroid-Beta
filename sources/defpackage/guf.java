@@ -1,4 +1,3 @@
 package defpackage;
-public interface guf {
-    void a(oy oyVar);
+public final class guf extends u4g {
 }

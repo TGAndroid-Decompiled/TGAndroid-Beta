@@ -1,3 +1,7 @@
 package defpackage;
-public final class p64 extends RuntimeException {
+
+import org.telegram.tgnet.TLRPC;
+public final class p64 {
+    public TLRPC.TL_messages_stickerSet a;
+    public long b;
 }

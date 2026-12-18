@@ -1,120 +1,62 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.AssetManager;
-import android.net.Uri;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
-public final class iy extends ah0 {
-    public final AssetManager a;
-    public Uri b;
-    public InputStream c;
-    public long d;
-    public boolean e;
+import android.graphics.Matrix;
+import android.widget.FrameLayout;
+public class iy extends FrameLayout {
+    public final hy a;
+    public float b;
+    public int c;
+    public boolean d;
+    public int e;
+    public final Matrix f;
 
     public iy(Context context) {
-        super(false);
-        this.a = context.getAssets();
+        super(context);
+        this.f = new Matrix();
+        this.c = 0;
+        this.a = new hy(this, (byte) 0);
     }
 
-    @Override
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                InputStream inputStream = this.c;
-                if (inputStream != null) {
-                    inputStream.close();
-                }
-            } catch (IOException e) {
-                throw new fa3(e, 2000);
-            }
-        } finally {
-            this.c = null;
-            if (this.e) {
-                this.e = false;
-                transferEnded();
-            }
+    public final void a(float f, int i) {
+        if (this.b != f) {
+            this.b = f;
+            this.e = i;
+            requestLayout();
         }
     }
 
-    @Override
-    public final Uri getUri() {
+    public float getAspectRatio() {
         return this.b;
     }
 
-    @Override
-    public final long open(ia3 ia3Var) {
-        int i;
-        try {
-            Uri uri = ia3Var.a;
-            long j = ia3Var.e;
-            this.b = uri;
-            String path = uri.getPath();
-            path.getClass();
-            if (path.startsWith("/android_asset/")) {
-                path = path.substring(15);
-            } else if (path.startsWith("/")) {
-                path = path.substring(1);
-            }
-            transferInitializing(ia3Var);
-            InputStream open = this.a.open(path, 1);
-            this.c = open;
-            if (open.skip(j) >= j) {
-                long j2 = ia3Var.f;
-                if (j2 != -1) {
-                    this.d = j2;
-                } else {
-                    long available = this.c.available();
-                    this.d = available;
-                    if (available == 2147483647L) {
-                        this.d = -1L;
-                    }
-                }
-                this.e = true;
-                transferStarted(ia3Var);
-                return this.d;
-            }
-            throw new fa3((Exception) null, 2008);
-        } catch (hy e) {
-            throw e;
-        } catch (IOException e2) {
-            if (e2 instanceof FileNotFoundException) {
-                i = 2005;
-            } else {
-                i = 2000;
-            }
-            throw new fa3(e2, i);
-        }
+    public int getResizeMode() {
+        return this.c;
+    }
+
+    public int getVideoRotation() {
+        return this.e;
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+    public void onMeasure(int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iy.onMeasure(int, int):void");
+    }
+
+    public void setDrawingReady(boolean z) {
+        if (this.d == z) {
+            return;
         }
-        long j = this.d;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new fa3(e, 2000);
-                }
-            }
-            InputStream inputStream = this.c;
-            String str = smc.a;
-            int read = inputStream.read(bArr, i, i2);
-            if (read != -1) {
-                long j2 = this.d;
-                if (j2 != -1) {
-                    this.d = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
+        this.d = z;
+    }
+
+    public void setResizeMode(int i) {
+        if (this.c != i) {
+            this.c = i;
+            requestLayout();
         }
-        return -1;
+    }
+
+    public void setAspectRatioListener(gy gyVar) {
     }
 }

@@ -1,513 +1,230 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.Looper;
-import android.os.Message;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseIntArray;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.Set;
-public final class ohd implements i65, j65 {
-    public final b65 b;
-    public final hp c;
-    public final ugc d;
-    public final int i;
-    public final cid j;
-    public boolean k;
-    public final l65 o;
-    public final LinkedList a = new LinkedList();
-    public final HashSet e = new HashSet();
-    public final HashMap f = new HashMap();
-    public final ArrayList l = new ArrayList();
-    public mv2 m = null;
-    public int n = 0;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
+public final class ohd extends an9 {
+    public mad H;
+    public final WallpapersListActivity I;
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public final HashMap e = new HashMap();
+    public boolean f = true;
+    public String h;
+    public String n;
+    public String r;
+    public int s;
+    public int w;
+    public boolean x;
+    public String y;
 
-    public ohd(l65 l65Var, f65 f65Var) {
-        this.o = l65Var;
-        Looper looper = l65Var.y.getLooper();
-        y37 a = f65Var.a();
-        nua nuaVar = nua.a;
-        hh4 hh4Var = new hh4((rt) a.b, null, (String) a.c, (String) a.d, nuaVar);
-        b65 a2 = f65Var.d.a.a(f65Var.a, looper, hh4Var, f65Var.e, this, this);
-        qz qzVar = f65Var.c;
-        if (qzVar != null && (a2 instanceof rh0)) {
-            a2.y = qzVar;
-        } else {
-            String str = f65Var.b;
-            if (str != null && (a2 instanceof rh0)) {
-                a2.x = str;
-            }
-        }
-        this.b = a2;
-        this.c = f65Var.f;
-        this.d = new ugc((byte) 7);
-        this.i = f65Var.h;
-        if (a2.w()) {
-            Context context = l65Var.e;
-            di9 di9Var = l65Var.y;
-            y37 a3 = f65Var.a();
-            this.j = new cid(context, di9Var, new hh4((rt) a3.b, null, (String) a3.c, (String) a3.d, nuaVar));
-            return;
-        }
-        this.j = null;
+    public ohd(WallpapersListActivity wallpapersListActivity, Context context) {
+        this.I = wallpapersListActivity;
+        this.c = context;
     }
 
-    public final void a() {
-        b65 b65Var = this.b;
-        l65 l65Var = this.o;
-        n7f.d(l65Var.y);
-        this.m = null;
-        i(mv2.f);
-        if (this.k) {
-            di9 di9Var = l65Var.y;
-            hp hpVar = this.c;
-            di9Var.removeMessages(11, hpVar);
-            l65Var.y.removeMessages(9, hpVar);
-            this.k = false;
-        }
-        Iterator it = this.f.values().iterator();
-        while (it.hasNext()) {
-            bid bidVar = ((aid) it.next()).a;
-            if (j(bidVar.b) != null) {
-                it.remove();
-            } else {
-                try {
-                    bidVar.e.a.accept(b65Var, new TaskCompletionSource());
-                } catch (DeadObjectException unused) {
-                    onConnectionSuspended(3);
-                    b65Var.d("DeadObjectException thrown while calling register listener method.");
-                } catch (RemoteException e) {
-                    e = e;
-                    Log.e("GoogleApiManager", "Failed to register listener on re-connection.", e);
-                    it.remove();
-                } catch (RuntimeException e2) {
-                    e = e2;
-                    Log.e("GoogleApiManager", "Failed to register listener on re-connection.", e);
-                    it.remove();
-                }
-            }
-        }
-        d();
-        h();
-    }
-
-    public final void b(int i) {
-        n7f.d(this.o.y);
-        this.m = null;
-        this.k = true;
-        String str = this.b.f;
-        ugc ugcVar = this.d;
-        ugcVar.getClass();
-        StringBuilder sb = new StringBuilder("The connection to Google Play services was lost");
-        if (i == 1) {
-            sb.append(" due to service disconnection.");
-        } else if (i == 3) {
-            sb.append(" due to dead object exception.");
-        }
-        if (str != null) {
-            sb.append(" Last reason for disconnect: ");
-            sb.append(str);
-        }
-        ugcVar.A(new Status(20, sb.toString(), null, null), true);
-        hp hpVar = this.c;
-        l65 l65Var = this.o;
-        di9 di9Var = l65Var.y;
-        di9Var.sendMessageDelayed(Message.obtain(di9Var, 9, hpVar), 5000L);
-        di9 di9Var2 = l65Var.y;
-        di9Var2.sendMessageDelayed(Message.obtain(di9Var2, 11, hpVar), 120000L);
-        SparseIntArray sparseIntArray = (SparseIntArray) l65Var.h.b;
-        synchronized (sparseIntArray) {
-            sparseIntArray.clear();
-        }
-        for (aid aidVar : this.f.values()) {
-            aidVar.getClass();
-        }
-    }
-
-    public final boolean c(mv2 mv2Var) {
-        synchronized (l65.H) {
-            this.o.getClass();
+    @Override
+    public final boolean D(co9 co9Var) {
+        if (co9Var.f != 2) {
+            return true;
         }
         return false;
     }
 
-    public final void d() {
-        LinkedList linkedList = this.a;
-        ArrayList arrayList = new ArrayList(linkedList);
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            rid ridVar = (rid) arrayList.get(i);
-            if (this.b.q()) {
-                if (e(ridVar)) {
-                    linkedList.remove(ridVar);
-                }
+    public final void E(String str, boolean z) {
+        int i;
+        if (str != null && this.n != null) {
+            str = ny6.o(this.n, " ", str, new StringBuilder("#color"));
+        }
+        mad madVar = this.H;
+        if (madVar != null) {
+            cm.r(madVar);
+            this.H = null;
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        HashMap hashMap = this.e;
+        ArrayList arrayList = this.d;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        if (isEmpty) {
+            arrayList.clear();
+            hashMap.clear();
+            this.f = true;
+            this.h = null;
+            if (this.s != 0) {
+                i = ((e) wallpapersListActivity).currentAccount;
+                ConnectionsManager.getInstance(i).cancelRequest(this.s, true);
+                this.s = 0;
+            }
+            wallpapersListActivity.O.c();
+        } else {
+            wallpapersListActivity.O.b();
+            if (z) {
+                arrayList.clear();
+                hashMap.clear();
+                this.f = true;
+                F(str, "", true);
+                this.h = str;
+                f();
             } else {
+                mad madVar2 = new mad(this, str, (byte) 16);
+                this.H = madVar2;
+                cm.g3(madVar2, 500L);
+            }
+        }
+        f();
+    }
+
+    public final void F(String str, String str2, boolean z) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10 = this.s;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        if (i10 != 0) {
+            i9 = ((e) wallpapersListActivity).currentAccount;
+            ConnectionsManager.getInstance(i9).cancelRequest(this.s, true);
+            this.s = 0;
+        }
+        this.y = str;
+        i = ((e) wallpapersListActivity).currentAccount;
+        ep7 s1 = ep7.s1(i);
+        i2 = ((e) wallpapersListActivity).currentAccount;
+        TLObject c2 = s1.c2(ep7.s1(i2).v3);
+        if (!(c2 instanceof TLRPC.User)) {
+            if (z && !this.x) {
+                this.x = true;
+                TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+                i7 = ((e) wallpapersListActivity).currentAccount;
+                tL_contacts_resolveUsername.username = ep7.s1(i7).v3;
+                i8 = ((e) wallpapersListActivity).currentAccount;
+                ConnectionsManager.getInstance(i8).sendRequest(tL_contacts_resolveUsername, new u2a(this, (byte) 29));
                 return;
             }
+            return;
         }
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        tL_messages_getInlineBotResults.query = y40.i("#wallpaper ", str);
+        i3 = ((e) wallpapersListActivity).currentAccount;
+        tL_messages_getInlineBotResults.bot = ep7.s1(i3).q1((TLRPC.User) c2);
+        tL_messages_getInlineBotResults.offset = str2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        int i11 = this.w + 1;
+        this.w = i11;
+        i4 = ((e) wallpapersListActivity).currentAccount;
+        this.s = ConnectionsManager.getInstance(i4).sendRequest(tL_messages_getInlineBotResults, new q42(this, i11, (byte) 10));
+        i5 = ((e) wallpapersListActivity).currentAccount;
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
+        int i12 = this.s;
+        i6 = ((e) wallpapersListActivity).classGuid;
+        connectionsManager.bindRequestToGuid(i12, i6);
     }
 
-    public final boolean e(rid ridVar) {
-        if (!(ridVar instanceof whd)) {
-            ugc ugcVar = this.d;
-            b65 b65Var = this.b;
-            ridVar.c(ugcVar, b65Var.w());
-            try {
-                ridVar.d(this);
-                return true;
-            } catch (DeadObjectException unused) {
-                onConnectionSuspended(1);
-                b65Var.d("DeadObjectException thrown while running ApiCallRunner.");
-                return true;
-            }
+    @Override
+    public final int b() {
+        if (TextUtils.isEmpty(this.h)) {
+            return 2;
         }
-        whd whdVar = (whd) ridVar;
-        yb4 j = j(whdVar.f(this));
-        if (j == null) {
-            ugc ugcVar2 = this.d;
-            b65 b65Var2 = this.b;
-            ridVar.c(ugcVar2, b65Var2.w());
-            try {
-                ridVar.d(this);
-                return true;
-            } catch (DeadObjectException unused2) {
-                onConnectionSuspended(1);
-                b65Var2.d("DeadObjectException thrown while running ApiCallRunner.");
-                return true;
-            }
-        }
-        String name = this.b.getClass().getName();
-        String str = j.a;
-        long b = j.b();
-        int length = name.length();
-        StringBuilder sb = new StringBuilder(length + 53 + String.valueOf(str).length() + 2 + String.valueOf(b).length() + 2);
-        g37.u(sb, name, " could not execute call because it requires feature (", str, ", ");
-        sb.append(b);
-        sb.append(").");
-        Log.w("GoogleApiManager", sb.toString());
-        l65 l65Var = this.o;
-        if (l65Var.E && whdVar.g(this)) {
-            int h = whdVar.h(this);
-            phd phdVar = new phd(this.c, j);
-            ArrayList arrayList = this.l;
-            int indexOf = arrayList.indexOf(phdVar);
-            if (indexOf >= 0) {
-                phd phdVar2 = (phd) arrayList.get(indexOf);
-                l65Var.y.removeMessages(15, phdVar2);
-                l65Var.y.sendMessageDelayed(Message.obtain(l65Var.y, 15, phdVar2), 5000L);
-                return false;
-            }
-            arrayList.add(phdVar);
-            l65Var.y.sendMessageDelayed(Message.obtain(l65Var.y, 15, phdVar), 5000L);
-            l65Var.y.sendMessageDelayed(Message.obtain(l65Var.y, 16, phdVar), 120000L);
-            mv2 mv2Var = new mv2(1, 2, null, null, Integer.valueOf(h));
-            if (!c(mv2Var)) {
-                if (l65Var.g(mv2Var, this.i)) {
-                    String str2 = j.a;
-                    long b2 = j.b();
-                    StringBuilder sb2 = new StringBuilder(String.valueOf(str2).length() + 55 + String.valueOf(b2).length());
-                    ft8.A("Notification displayed for missing feature: ", str2, ", version: ", sb2);
-                    sb2.append(b2);
-                    Log.w("GoogleApiManager", sb2.toString());
-                    return false;
-                }
-                return false;
-            }
-            String str3 = j.a;
-            long b3 = j.b();
-            StringBuilder sb3 = new StringBuilder(String.valueOf(str3).length() + 61 + String.valueOf(b3).length());
-            ft8.A("A dialog should be displayed for missing feature: ", str3, ", version: ", sb3);
-            sb3.append(b3);
-            Log.w("GoogleApiManager", sb3.toString());
-            return false;
-        }
-        whdVar.b(new okc(j));
-        return true;
+        return (int) Math.ceil(this.d.size() / this.I.R);
     }
 
-    public final void f(Status status, RuntimeException runtimeException, boolean z) {
-        boolean z2;
-        n7f.d(this.o.y);
-        boolean z3 = true;
-        if (status != null) {
+    @Override
+    public final int d(int i) {
+        if (TextUtils.isEmpty(this.h)) {
+            if (i == 0) {
+                return 2;
+            }
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(co9 co9Var, int i) {
+        boolean z;
+        Object obj;
+        int i2 = co9Var.f;
+        View view = co9Var.a;
+        if (i2 != 0) {
+            if (i2 == 2) {
+                ((og5) view).setText(on6.M0(2131745419, null));
+                return;
+            }
+            return;
+        }
+        ngd ngdVar = (ngd) view;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        int i3 = i * wallpapersListActivity.R;
+        ArrayList arrayList = this.d;
+        int ceil = (int) Math.ceil(arrayList.size() / wallpapersListActivity.R);
+        byte b = wallpapersListActivity.R;
+        boolean z2 = true;
+        if (i3 == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (i3 / b != ceil - 1) {
             z2 = false;
-        } else {
-            z2 = true;
         }
-        if (runtimeException != null) {
-            z3 = false;
-        }
-        if (z2 != z3) {
-            Iterator it = this.a.iterator();
-            while (it.hasNext()) {
-                rid ridVar = (rid) it.next();
-                if (!z || ridVar.a == 2) {
-                    if (status != null) {
-                        ridVar.a(status);
-                    } else {
-                        ridVar.b(runtimeException);
-                    }
-                    it.remove();
-                }
-            }
-            return;
-        }
-        ji6.j("Status XOR exception should be null");
-    }
-
-    public final void g(Status status) {
-        n7f.d(this.o.y);
-        f(status, null, false);
-    }
-
-    public final void h() {
-        l65 l65Var = this.o;
-        di9 di9Var = l65Var.y;
-        hp hpVar = this.c;
-        di9Var.removeMessages(12, hpVar);
-        di9 di9Var2 = l65Var.y;
-        di9Var2.sendMessageDelayed(di9Var2.obtainMessage(12, hpVar), l65Var.a);
-    }
-
-    public final void i(mv2 mv2Var) {
-        HashSet hashSet = this.e;
-        Iterator it = hashSet.iterator();
-        if (it.hasNext()) {
-            if (it.next() == null) {
-                if (l6f.a(mv2Var, mv2.f)) {
-                    b65 b65Var = this.b;
-                    if (!b65Var.q() || b65Var.g == null) {
-                        lm4.j("Failed to connect when checking package");
-                        return;
-                    }
-                }
-                throw null;
-            }
-            rfc.e();
-            return;
-        }
-        hashSet.clear();
-    }
-
-    public final yb4 j(yb4[] yb4VarArr) {
-        yb4[] yb4VarArr2;
-        if (yb4VarArr != null && yb4VarArr.length != 0) {
-            r2f r2fVar = this.b.B;
-            if (r2fVar == null) {
-                yb4VarArr2 = null;
+        ngdVar.d(b, z, z2);
+        for (int i4 = 0; i4 < wallpapersListActivity.R; i4++) {
+            int i5 = i3 + i4;
+            if (i5 < arrayList.size()) {
+                obj = arrayList.get(i5);
             } else {
-                yb4VarArr2 = r2fVar.b;
+                obj = null;
             }
-            if (yb4VarArr2 == null) {
-                yb4VarArr2 = new yb4[0];
-            }
-            ova ovaVar = new ova(yb4VarArr2.length);
-            for (yb4 yb4Var : yb4VarArr2) {
-                ovaVar.put(yb4Var.a, Long.valueOf(yb4Var.b()));
-            }
-            for (yb4 yb4Var2 : yb4VarArr) {
-                Long l = (Long) ovaVar.get(yb4Var2.a);
-                if (l == null || l.longValue() < yb4Var2.b()) {
-                    return yb4Var2;
-                }
-            }
-        }
-        return null;
-    }
-
-    public final void k(mv2 mv2Var) {
-        n7f.d(this.o.y);
-        b65 b65Var = this.b;
-        String name = b65Var.getClass().getName();
-        String valueOf = String.valueOf(mv2Var);
-        StringBuilder sb = new StringBuilder(name.length() + 25 + valueOf.length());
-        sb.append("onSignInFailed for ");
-        sb.append(name);
-        sb.append(" with ");
-        sb.append(valueOf);
-        b65Var.d(sb.toString());
-        l(mv2Var, null);
-    }
-
-    public final void l(mv2 mv2Var, RuntimeException runtimeException) {
-        lua luaVar;
-        l65 l65Var = this.o;
-        n7f.d(l65Var.y);
-        cid cidVar = this.j;
-        if (cidVar != null && (luaVar = cidVar.j) != null) {
-            luaVar.c();
-        }
-        n7f.d(this.o.y);
-        this.m = null;
-        SparseIntArray sparseIntArray = (SparseIntArray) l65Var.h.b;
-        synchronized (sparseIntArray) {
-            sparseIntArray.clear();
-        }
-        i(mv2Var);
-        if ((this.b instanceof djd) && mv2Var.b != 24) {
-            l65Var.b = true;
-            di9 di9Var = l65Var.y;
-            di9Var.sendMessageDelayed(di9Var.obtainMessage(19), 300000L);
-        }
-        int i = mv2Var.b;
-        if (i == 4) {
-            g(l65.G);
-        } else if (i == 25) {
-            g(l65.d(this.c, mv2Var));
-        } else {
-            LinkedList linkedList = this.a;
-            if (linkedList.isEmpty()) {
-                this.m = mv2Var;
-            } else if (runtimeException != null) {
-                n7f.d(l65Var.y);
-                f(null, runtimeException, false);
-            } else {
-                boolean z = l65Var.E;
-                hp hpVar = this.c;
-                if (z) {
-                    f(l65.d(hpVar, mv2Var), null, true);
-                    if (!linkedList.isEmpty() && !c(mv2Var) && !l65Var.g(mv2Var, this.i)) {
-                        if (mv2Var.b == 18) {
-                            this.k = true;
-                        }
-                        if (this.k) {
-                            di9 di9Var2 = l65Var.y;
-                            di9Var2.sendMessageDelayed(Message.obtain(di9Var2, 9, hpVar), 5000L);
-                            return;
-                        }
-                        g(l65.d(hpVar, mv2Var));
-                        return;
-                    }
-                    return;
-                }
-                g(l65.d(hpVar, mv2Var));
-            }
-        }
-    }
-
-    public final void m(rid ridVar) {
-        n7f.d(this.o.y);
-        boolean q = this.b.q();
-        LinkedList linkedList = this.a;
-        if (q) {
-            if (e(ridVar)) {
-                h();
-                return;
-            } else {
-                linkedList.add(ridVar);
-                return;
-            }
-        }
-        linkedList.add(ridVar);
-        mv2 mv2Var = this.m;
-        if (mv2Var != null && mv2Var.b()) {
-            l(this.m, null);
-        } else {
-            o();
-        }
-    }
-
-    public final void n() {
-        l65 l65Var = this.o;
-        n7f.d(l65Var.y);
-        Status status = l65.F;
-        g(status);
-        this.d.A(status, false);
-        for (re6 re6Var : (re6[]) this.f.keySet().toArray(new re6[0])) {
-            m(new mid(re6Var, new TaskCompletionSource()));
-        }
-        i(new mv2(4, null, null));
-        if (this.b.q()) {
-            l65Var.y.post(new dua(new c09(this, (byte) 24), (byte) 22));
-        }
-    }
-
-    public final void o() {
-        l65 l65Var = this.o;
-        n7f.d(l65Var.y);
-        b65 b65Var = this.b;
-        if (!b65Var.q() && !b65Var.r()) {
-            try {
-                int y = l65Var.h.y(l65Var.e, b65Var);
-                if (y != 0) {
-                    mv2 mv2Var = new mv2(y, null, null);
-                    String name = b65Var.getClass().getName();
-                    String mv2Var2 = mv2Var.toString();
-                    StringBuilder sb = new StringBuilder(name.length() + 35 + mv2Var2.length());
-                    sb.append("The service for ");
-                    sb.append(name);
-                    sb.append(" is not available: ");
-                    sb.append(mv2Var2);
-                    Log.w("GoogleApiManager", sb.toString());
-                    l(mv2Var, null);
-                    return;
-                }
-                qhd qhdVar = new qhd(l65Var, b65Var, this.c);
-                if (b65Var.w()) {
-                    cid cidVar = this.j;
-                    n7f.h(cidVar);
-                    lua luaVar = cidVar.j;
-                    if (luaVar != null) {
-                        luaVar.c();
-                    }
-                    hh4 hh4Var = cidVar.i;
-                    hh4Var.h = Integer.valueOf(System.identityHashCode(cidVar));
-                    dy5 dy5Var = cidVar.e;
-                    Context context = cidVar.c;
-                    di9 di9Var = cidVar.d;
-                    cidVar.j = (lua) dy5Var.a(context, di9Var.getLooper(), hh4Var, (nua) hh4Var.f, cidVar, cidVar);
-                    cidVar.k = qhdVar;
-                    Set set = cidVar.f;
-                    if (set != null && !set.isEmpty()) {
-                        lua luaVar2 = cidVar.j;
-                        luaVar2.getClass();
-                        luaVar2.a(new qh0(luaVar2));
-                    } else {
-                        di9Var.post(new dua(cidVar));
-                    }
-                }
-                try {
-                    b65Var.a(qhdVar);
-                } catch (SecurityException e) {
-                    l(new mv2(10, null, null), e);
-                }
-            } catch (IllegalStateException e2) {
-                l(new mv2(10, null, null), e2);
-            }
+            ngdVar.e(obj, wallpapersListActivity.r ? 1 : 0, i4, "");
         }
     }
 
     @Override
-    public final void onConnected(Bundle bundle) {
-        l65 l65Var = this.o;
-        if (Looper.myLooper() == l65Var.y.getLooper()) {
-            a();
-            return;
+    public final co9 x(ViewGroup viewGroup, int i) {
+        FrameLayout a52Var;
+        Context context = this.c;
+        if (i != 0) {
+            a52Var = null;
+            if (i != 1) {
+                if (i == 2) {
+                    a52Var = new og5(context, null);
+                }
+            } else {
+                ?? a7cVar = new a7c(context, null, (byte) 14);
+                a7cVar.setItemAnimator(null);
+                a7cVar.setLayoutAnimation(null);
+                zs zsVar = new zs((byte) 20);
+                a7cVar.setPadding(cm.M(7.0f), 0, cm.M(7.0f), 0);
+                a7cVar.setClipToPadding(false);
+                zsVar.i1(0);
+                a7cVar.setLayoutManager(zsVar);
+                a7cVar.setAdapter(new kz0(this, (byte) 12));
+                a7cVar.setOnItemClickListener(new ehd(this, (byte) 1));
+                a52Var = a7cVar;
+            }
+        } else {
+            a52Var = new a52(this, context, (byte) 2);
+            a52Var.setTag(-33024);
         }
-        l65Var.y.post(new dua(this, (byte) 21));
-    }
-
-    @Override
-    public final void onConnectionFailed(mv2 mv2Var) {
-        l(mv2Var, null);
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
-        l65 l65Var = this.o;
-        if (Looper.myLooper() == l65Var.y.getLooper()) {
-            b(i);
-            return;
+        if (i == 1) {
+            a52Var.setLayoutParams(new on9(-1, cm.M(60.0f)));
+        } else {
+            a52Var.setLayoutParams(new on9(-1, -2));
         }
-        l65Var.y.post(new pg0(this, i, (byte) 5));
+        return new co9(a52Var);
     }
 }

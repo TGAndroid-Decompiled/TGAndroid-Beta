@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class w5f {
-    public static void a() {
-        for (int i = 0; i < 4; i++) {
-            oj7.s1(i).a4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
-            bm.f3(new ox0(i, (byte) 6));
+public final class w5f implements j58 {
+    public static final w5f a = new Object();
+
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,12 +1,8 @@
 package defpackage;
-public final class qx9 {
-    public final short a;
-    public final int b;
-    public final int c;
+public final class qx9 implements j1a {
+    public final ky9 a;
 
-    public qx9(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public qx9(ky9 ky9Var) {
+        this.a = ky9Var;
     }
 }

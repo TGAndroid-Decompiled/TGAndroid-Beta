@@ -1,44 +1,56 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-public abstract class hn7 implements Closeable, z96 {
-    public static final s33 e = new s33("MobileVisionBase", "", (byte) 1);
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final np6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+import org.telegram.tgnet.TLRPC;
+public final class hn7 implements Runnable {
+    public final byte a;
+    public final ep7 b;
+    public final TLRPC.Dialog c;
 
-    public hn7(np6 np6Var, Executor executor) {
-        this.b = np6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) np6Var.b).incrementAndGet();
-        np6Var.a(executor, krd.a, cancellationTokenSource.getToken()).addOnFailureListener(cif.f);
-    }
-
-    public final synchronized Task c(vw5 vw5Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new dn7("This detector is already closed!", 14));
-        } else if (vw5Var.b >= 32 && vw5Var.c >= 32) {
-            return this.b.a(this.d, new yta(this, vw5Var), this.c.getToken());
-        } else {
-            return Tasks.forException(new dn7("InputImage width and height should be at least 32!", 3));
-        }
+    public hn7(ep7 ep7Var, TLRPC.Dialog dialog, byte b) {
+        this.a = b;
+        this.b = ep7Var;
+        this.c = dialog;
     }
 
     @Override
-    @p08(q96.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.g(this.d);
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Dialog dialog = this.c;
+        ep7 ep7Var = this.b;
+        switch (b) {
+            case 0:
+                if (g31.a) {
+                    pj4.b("checkLastDialogMessage for " + dialog.id + " has not message");
+                }
+                if (ep7Var.getMediaDataController().T(dialog.id, 0L) == null) {
+                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) ep7Var.W.f(dialog.id);
+                    if (dialog2 == null) {
+                        if (g31.a) {
+                            pj4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
+                        }
+                        sr7 messagesStorage = ep7Var.getMessagesStorage();
+                        messagesStorage.a.b(new xn6(messagesStorage, dialog.id, new hn7(ep7Var, dialog, (byte) 2), (byte) 21));
+                        return;
+                    }
+                    if (g31.a) {
+                        StringBuilder sb = new StringBuilder("checkLastDialogMessage for ");
+                        sb.append(dialog.id);
+                        sb.append(" current dialog top message ");
+                        y40.q(dialog2.top_message, sb);
+                    }
+                    if (dialog2.top_message == 0) {
+                        ep7Var.V(3, dialog.id, false);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                ep7Var.Z0.e(dialog.id);
+                return;
+            default:
+                ep7Var.V(3, dialog.id, false);
+                return;
         }
     }
 }

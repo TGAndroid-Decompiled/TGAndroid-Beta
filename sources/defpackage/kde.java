@@ -1,17 +1,13 @@
 package defpackage;
-public final class kde implements iz7 {
-    public static final kde a = new Object();
+public final class kde {
+    public final lje a;
+    public final mb4 b;
+    public final auf c;
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public kde(lje ljeVar, mb4 mb4Var) {
+        auf c = mvf.c();
+        this.a = ljeVar;
+        this.b = mb4Var;
+        this.c = c;
     }
 }

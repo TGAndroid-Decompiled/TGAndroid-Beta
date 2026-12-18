@@ -1,17 +1,17 @@
 package defpackage;
-public final class d90 implements iz7 {
+public final class d90 implements j58 {
     public static final d90 a = new Object();
-    public static final se4 b = se4.c("eventType");
-    public static final se4 c = se4.c("sessionData");
-    public static final se4 d = se4.c("applicationInfo");
+
+    static {
+        fi4.c("messagingClientEventExtension");
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        cja cjaVar = (cja) obj;
-        jz7 jz7Var = (jz7) obj2;
-        cjaVar.getClass();
-        jz7Var.a(b, i84.SESSION_START);
-        jz7Var.a(c, cjaVar.a);
-        jz7Var.a(d, cjaVar.b);
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

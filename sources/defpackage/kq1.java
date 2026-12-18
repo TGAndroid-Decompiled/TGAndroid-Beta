@@ -1,47 +1,55 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.ImageView;
-import org.telegram.ui.Components.RadialProgressView;
-public final class kq1 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final gw1 d;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class kq1 implements zvc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public kq1(gw1 gw1Var, boolean z, boolean z2, boolean z3) {
-        this.d = gw1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public kq1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        gw1 gw1Var = this.d;
-        gw1Var.b3 = null;
-        ImageView imageView = gw1Var.Y2;
-        int i3 = 4;
-        if (this.a) {
-            i = 0;
-        } else {
-            i = 4;
+    public final Object a(Object obj) {
+        mbb[] mbbVarArr;
+        byte b = this.a;
+        bf2 bf2Var = null;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                zw1 zw1Var = (zw1) obj3;
+                View view = (View) obj2;
+                URLSpan uRLSpan = (URLSpan) obj;
+                ug7 ug7Var = zw1Var.y5;
+                if (view instanceof bf2) {
+                    bf2Var = (bf2) view;
+                }
+                zw1Var.s6(uRLSpan, false, ug7Var, bf2Var);
+                return Boolean.TRUE;
+            case 1:
+                return qw8.d((View) obj, (String) obj3, (String) obj2, null, null);
+            default:
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                ((yvc) obj2).a(starGift);
+                obb obbVar = ((pcb) obj3).Z1.Q;
+                for (mbb mbbVar : obbVar.n) {
+                    if (mbbVar != null) {
+                        TL_stars.StarGift starGift2 = mbbVar.r;
+                        if (starGift2 == null) {
+                            starGift2 = null;
+                        }
+                        if (starGift2 == starGift) {
+                            mbbVar.c(true);
+                        }
+                    }
+                }
+                return new tv9(obbVar, starGift, (byte) 14);
         }
-        imageView.setVisibility(i);
-        ImageView imageView2 = gw1Var.a3;
-        if (this.b) {
-            i2 = 0;
-        } else {
-            i2 = 4;
-        }
-        imageView2.setVisibility(i2);
-        RadialProgressView radialProgressView = gw1Var.Z2;
-        if (this.c) {
-            i3 = 0;
-        }
-        radialProgressView.setVisibility(i3);
     }
 }

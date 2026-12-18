@@ -1,16 +1,17 @@
 package defpackage;
-public interface qae {
-    Object a();
+public final class qae implements j58 {
+    public static final qae a = new Object();
 
-    void b(Object obj);
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, qqd qqdVar);
-
-    void d(ryd rydVar, ryd rydVar2);
-
-    int e(ryd rydVar);
-
-    boolean f(ryd rydVar, ryd rydVar2);
-
-    boolean g(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

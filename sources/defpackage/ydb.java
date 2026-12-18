@@ -1,25 +1,40 @@
 package defpackage;
 
-import org.telegram.ui.StickersActivity;
-public final class ydb implements Runnable {
+import android.content.DialogInterface;
+public final class ydb implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final StickersActivity b;
+    public final rvc b;
+    public final boolean[] c;
 
-    public ydb(StickersActivity stickersActivity, byte b) {
+    public ydb(byte b, rvc rvcVar, boolean[] zArr) {
         this.a = b;
-        this.b = stickersActivity;
+        this.b = rvcVar;
+        this.c = zArr;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        StickersActivity stickersActivity = this.b;
+        boolean[] zArr = this.c;
+        rvc rvcVar = this.b;
         switch (b) {
             case 0:
-                stickersActivity.q0();
+                if (!zArr[0]) {
+                    rvcVar.a(0L, Boolean.FALSE);
+                    return;
+                }
+                return;
+            case 1:
+                if (!zArr[0]) {
+                    rvcVar.a(Boolean.FALSE, null);
+                    return;
+                }
                 return;
             default:
-                stickersActivity.n--;
+                if (!zArr[0]) {
+                    rvcVar.a(Boolean.FALSE, null);
+                    return;
+                }
                 return;
         }
     }

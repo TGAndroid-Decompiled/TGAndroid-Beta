@@ -1,29 +1,24 @@
 package defpackage;
-public final class kpa implements cnc {
-    public final byte a;
-    public final tsa b;
 
-    public kpa(tsa tsaVar, byte b) {
-        this.a = b;
-        this.b = tsaVar;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        wy9 wy9Var;
-        byte b = this.a;
-        tsa tsaVar = this.b;
-        yfb yfbVar = (yfb) obj;
-        switch (b) {
-            case 0:
-                tsaVar.getClass();
-                wy9Var = new wy9(tsaVar, yfbVar, (byte) 29);
-                break;
-            default:
-                int[] iArr = tsa.y2;
-                wy9Var = new wy9(tsaVar, yfbVar, (byte) 29);
-                break;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+public abstract class kpa extends mpa {
+    public static List a(cpa cpaVar) {
+        cpaVar.getClass();
+        Iterator it = cpaVar.iterator();
+        if (!it.hasNext()) {
+            return r84.a;
         }
-        bm.g3(wy9Var, 100L);
+        Object next = it.next();
+        if (!it.hasNext()) {
+            return ip2.a(next);
+        }
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(next);
+        while (it.hasNext()) {
+            arrayList.add(it.next());
+        }
+        return arrayList;
     }
 }

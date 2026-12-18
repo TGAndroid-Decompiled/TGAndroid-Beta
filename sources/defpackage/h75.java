@@ -1,19 +1,17 @@
 package defpackage;
-public final class h75 extends xt8 {
-    public final byte r;
 
-    public h75(int i, int i2, int i3, int i4, cyb cybVar, byte b) {
-        super(i, i2, i3, i4, cybVar);
-        this.r = b;
+import android.content.Context;
+public final class h75 extends wla {
+    public final u75 t2;
+
+    public h75(u75 u75Var, Context context, int i, m65 m65Var, long j, a75 a75Var) {
+        super(context, i, null, m65Var, j, a75Var, false, false);
+        this.t2 = u75Var;
     }
 
     @Override
-    public final int c(int i) {
-        switch (this.r) {
-            case 0:
-                return gyb.C0(i);
-            default:
-                return gyb.C0(i);
-        }
+    public final d51 U0() {
+        u75 u75Var = this.t2;
+        return new d51(u75Var.c, u75Var.K0);
     }
 }

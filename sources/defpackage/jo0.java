@@ -1,146 +1,150 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-public final class jo0 extends htc {
-    private final Path W;
-    public final Paint a0;
-    public boolean b0;
-    public boolean c0;
-    public final boolean d0;
-    public final uba e0;
-    public final cyb f0;
-    public final jp0 g0;
-    public final mo0 h0;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class jo0 extends na {
+    public CharSequence c;
+    public TLRPC.InputPeer d;
+    public TLRPC.Chat e;
+    public Object f;
+    public boolean g;
+    public long h;
+    public int i;
+    public int j;
+    public List k;
+    public byte l;
+    public TLObject m;
 
-    public jo0(mo0 mo0Var, Context context, uba ubaVar, cyb cybVar, jp0 jp0Var) {
-        super(context, null);
-        this.h0 = mo0Var;
-        this.e0 = ubaVar;
-        this.f0 = cybVar;
-        this.g0 = jp0Var;
-        this.W = new Path();
-        this.a0 = new Paint(1);
-        this.d0 = bm.R1();
+    public static jo0 b(int i, TLRPC.Chat chat, boolean z) {
+        ?? naVar = new na(9, false);
+        naVar.e = chat;
+        naVar.d = null;
+        naVar.g = z;
+        naVar.i = i;
+        return naVar;
     }
 
-    @Override
-    public final boolean d(MotionEvent motionEvent) {
-        if (this.h0.h1.getCurrentPosition() == 1) {
+    public static jo0 c(CharSequence charSequence, boolean z) {
+        ?? naVar = new na(7, false);
+        naVar.c = charSequence;
+        naVar.g = z;
+        return naVar;
+    }
+
+    public static jo0 d(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, int i, long j, boolean z, boolean z2) {
+        ?? naVar = new na(17, z);
+        naVar.i = i;
+        naVar.h = j;
+        naVar.m = tL_starsGiveawayOption;
+        naVar.g = z2;
+        return naVar;
+    }
+
+    public static jo0 e(int i, int i2, ArrayList arrayList, boolean z) {
+        boolean z2;
+        if (i2 == i) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        ?? naVar = new na(11, z2);
+        naVar.l = i;
+        naVar.g = z;
+        naVar.f = arrayList;
+        return naVar;
+    }
+
+    public static jo0 f(String str) {
+        ?? naVar = new na(6, false);
+        naVar.c = str;
+        return naVar;
+    }
+
+    public static boolean g(List list, List list2) {
+        if (list == null) {
+            if (list2 == null) {
+                return true;
+            }
+        } else if (list2 == null || list.size() != list2.size()) {
+            return false;
+        } else {
+            for (int i = 0; i < list.size(); i++) {
+                if (((Integer) list.get(i)).intValue() != ((Integer) list2.get(i)).intValue()) {
+                    return false;
+                }
+            }
             return true;
         }
         return false;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public final boolean a(na naVar) {
+        jo0 jo0Var;
         int i;
         int i2;
-        float f;
-        mo0 mo0Var = this.h0;
-        jo0 jo0Var = mo0Var.h1;
-        int u0 = gyb.u0(gyb.b5, this.f0);
-        Paint paint = this.a0;
-        paint.setColor(u0);
-        if (this.b0) {
-            int i3 = -bm.M(16.0f);
-            jp0 jp0Var = this.g0;
-            int i4 = jp0Var.j2;
-            if (jp0Var.k1.getVisibility() == 0) {
-                i = bm.M(16.0f) + bm.m;
-            } else {
-                i = 0;
-            }
-            int M = bm.M(10.0f) + Math.max(i3, i4 - i);
-            uba ubaVar = this.e0;
-            int i5 = ubaVar.k2;
-            if (ubaVar.d2.c == 1.0f) {
-                i2 = bm.m;
-            } else {
-                i2 = 0;
-            }
-            int max = Math.max(0, i5 - i2);
-            float abs = Math.abs(M - max);
-            if (jo0Var.getCurrentPosition() == 0) {
-                float positionAnimated = jo0Var.getPositionAnimated() * abs;
-                if (M < max) {
-                    f = M + positionAnimated;
+        if (this != naVar) {
+            if (jo0.class == naVar.getClass() && (i = (jo0Var = (jo0) naVar).a) == (i2 = this.a)) {
+                if (i2 == 0) {
+                    if (this.g == jo0Var.g) {
+                        return true;
+                    }
+                    return false;
+                } else if (i == 17) {
+                    if (this.i == jo0Var.i && this.h == jo0Var.h && this.m == jo0Var.m && this.g == jo0Var.g && this.b == jo0Var.b) {
+                        return true;
+                    }
+                    return false;
+                } else if (i2 == 5) {
+                    if (this.i == jo0Var.i && g(this.k, jo0Var.k)) {
+                        return true;
+                    }
+                    return false;
+                } else if (i2 == 13 && this.i == jo0Var.i && TextUtils.equals(this.c, jo0Var.c)) {
+                    return true;
                 } else {
-                    f = M - positionAnimated;
-                }
-            } else {
-                float positionAnimated2 = (1.0f - jo0Var.getPositionAnimated()) * abs;
-                if (max < M) {
-                    f = max + positionAnimated2;
-                } else {
-                    f = max - positionAnimated2;
+                    return false;
                 }
             }
-            int i6 = (int) f;
-            float M2 = bm.M(14.0f);
-            RectF rectF = bm.P;
-            rectF.set(0.0f, i6, getWidth(), bm.M(8.0f) + getHeight());
-            canvas.drawRoundRect(rectF, M2, M2, paint);
-            canvas.save();
-            this.W.rewind();
-            this.W.addRoundRect(rectF, M2, M2, Path.Direction.CW);
-            canvas.clipPath(this.W);
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
+            return false;
         }
-        if (this.d0 || mo0Var.j1) {
-            canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        }
-        super.dispatchDraw(canvas);
+        return true;
     }
 
-    @Override
-    public final float getAvailableTranslationX() {
-        if (!this.d0 && !this.h0.j1) {
-            return super.getAvailableTranslationX();
-        }
-        return getMeasuredWidth();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = this.c0;
-        boolean z3 = this.h0.d;
-        if (z2 != z3) {
-            this.c0 = z3;
-            if (z3) {
-                this.e0.Z0(true);
-            }
-        }
-    }
-
-    @Override
-    public final void t() {
-        this.b0 = false;
-        this.h0.h1.invalidate();
-    }
-
-    @Override
-    public final void w(boolean z) {
-        mo0 mo0Var = this.h0;
-        jo0 jo0Var = mo0Var.h1;
-        float positionAnimated = jo0Var.getPositionAnimated();
-        if (positionAnimated > 0.0f && positionAnimated < 1.0f) {
-            if (!this.b0) {
-                this.b0 = true;
-                if (mo0Var.d) {
-                    bm.w1(mo0Var.i1.b);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && jo0.class == obj.getClass()) {
+                jo0 jo0Var = (jo0) obj;
+                int i = this.a;
+                if (i == jo0Var.a) {
+                    if (i != 0) {
+                        if (i == 17) {
+                            if (this.i == jo0Var.i && this.m == jo0Var.m) {
+                                return true;
+                            }
+                            return false;
+                        } else if (i == 5) {
+                            return g(this.k, jo0Var.k);
+                        } else {
+                            if (i == 13) {
+                                return TextUtils.equals(this.c, jo0Var.c);
+                            }
+                            if (this.e == jo0Var.e && this.f == jo0Var.f && this.d == jo0Var.d && this.m == jo0Var.m && this.g == jo0Var.g && this.i == jo0Var.i && this.j == jo0Var.j && this.h == jo0Var.h && this.l == jo0Var.l && TextUtils.equals(this.c, jo0Var.c)) {
+                                return true;
+                            }
+                            return false;
+                        }
+                    }
+                    return true;
                 }
+                return false;
             }
-        } else {
-            this.b0 = false;
+            return false;
         }
-        jo0Var.invalidate();
+        return true;
     }
 }

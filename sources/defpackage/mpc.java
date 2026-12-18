@@ -1,67 +1,45 @@
 package defpackage;
-
-import android.content.Context;
-import android.os.Build;
-import android.view.Surface;
 public final class mpc {
-    public final Context a;
-    public boolean b;
-    public jpc c;
-    public boolean d;
-    public Surface e;
-    public float f;
-    public float g;
-    public float h = 1.0f;
-    public int i = 0;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
+    public final String a;
+    public final int b;
+    public final short c;
+    public int d;
+    public String e;
 
-    public mpc(Context context) {
-        this.a = context;
+    public mpc(int i, int i2, int i3) {
+        String str;
+        if (i == Integer.MIN_VALUE) {
+            str = "";
+        } else {
+            str = fr1.o(i, "/");
+        }
+        this.a = str;
+        this.b = i2;
+        this.c = i3;
+        this.d = Integer.MIN_VALUE;
+        this.e = "";
     }
 
     public final void a() {
-        Surface surface;
-        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && this.g != 0.0f && surface.isValid()) {
-            this.g = 0.0f;
-            zta.x(this.e, 0.0f);
+        int i;
+        int i2 = this.d;
+        if (i2 == Integer.MIN_VALUE) {
+            i = this.b;
+        } else {
+            i = i2 + this.c;
         }
+        this.d = i;
+        this.e = this.a + this.d;
     }
 
     public final void b() {
-        this.o = -1L;
-        this.l = -1L;
-        this.n = -9223372036854775807L;
-        this.j = 0L;
-        this.k = 0L;
+        if (this.d != Integer.MIN_VALUE) {
+            return;
+        }
+        wzb.b("generateNewId() must be called before retrieving ids.");
     }
 
-    public final void c(boolean z) {
-        Surface surface;
-        float f;
-        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && surface.isValid()) {
-            if (this.d) {
-                float f2 = this.f;
-                if (f2 != -1.0f) {
-                    f = f2 * this.h;
-                    if (!z || this.g != f) {
-                        this.g = f;
-                        zta.x(this.e, f);
-                    }
-                    return;
-                }
-            }
-            f = 0.0f;
-            if (!z) {
-            }
-            this.g = f;
-            zta.x(this.e, f);
-        }
+    public mpc(int i, int i2) {
+        this(Integer.MIN_VALUE, i, i2);
     }
 }

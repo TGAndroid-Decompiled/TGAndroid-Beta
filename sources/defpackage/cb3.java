@@ -1,26 +1,38 @@
 package defpackage;
-public final class cb3 extends fqb implements vv4 {
-    public Throwable a;
-    public byte b;
-    public final jb3 c;
 
-    public cb3(jb3 jb3Var, qz2 qz2Var) {
-        super(1, qz2Var);
-        this.c = jb3Var;
+import org.telegram.ui.DataSettingsActivity;
+public final class cb3 implements Runnable {
+    public final byte a;
+    public final DataSettingsActivity b;
+
+    public cb3(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
     }
 
     @Override
-    public final qz2 create(qz2 qz2Var) {
-        return new cb3(this.c, qz2Var);
-    }
-
-    @Override
-    public final Object invoke(Object obj) {
-        return ((cb3) create((qz2) obj)).invokeSuspend(qjc.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cb3.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final void run() {
+        ?? r9;
+        byte b = this.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                dataSettingsActivity.getMediaDataController().G(true);
+                return;
+            case 1:
+                dataSettingsActivity.a0 = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.A0(r9 == true ? 1 : 0);
+                    return;
+                }
+                return;
+            default:
+                c91.n0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                cb3 cb3Var = new cb3(dataSettingsActivity2, (byte) 1);
+                cm.g3(cb3Var, 100L);
+                c91.k0(new pnc(dataSettingsActivity2, cb3Var, System.currentTimeMillis(), (byte) 1));
+                return;
+        }
     }
 }

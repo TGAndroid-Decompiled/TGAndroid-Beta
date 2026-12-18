@@ -1,161 +1,209 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.util.Log;
-import android.view.View;
+import android.content.Context;
+import android.net.Uri;
+import android.text.TextUtils;
+import j$.util.Objects;
 import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
-public final class bf3 implements ct6 {
-    public static bf3 h;
-    public boolean a;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public Object f;
+import java.util.Collections;
+import java.util.Map;
+public final class bf3 implements ib3 {
+    public final Context a;
+    public final ArrayList b;
+    public final ib3 c;
+    public ji4 d;
+    public ky e;
+    public pz2 f;
+    public ib3 h;
+    public irc n;
+    public bb3 r;
+    public yi9 s;
+    public ib3 w;
 
-    public bf3() {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = new frb(this);
+    public bf3(Context context, ib3 ib3Var) {
+        this.a = context.getApplicationContext();
+        ib3Var.getClass();
+        this.c = ib3Var;
+        this.b = new ArrayList();
     }
 
-    public static bf3 c() {
-        bf3 bf3Var = h;
-        if (bf3Var == null) {
-            bf3 bf3Var2 = new bf3();
-            h = bf3Var2;
-            return bf3Var2;
+    public static void b(ib3 ib3Var, olc olcVar) {
+        if (ib3Var != null) {
+            ib3Var.addTransferListener(olcVar);
         }
-        return bf3Var;
     }
 
-    public static void h(String str) {
-        Log.d("PIP_DEBUG", "[utils.pip] ".concat(str));
-    }
-
-    public final jn8 a() {
-        ArrayList arrayList = (ArrayList) this.c;
-        for (int i = 0; i < arrayList.size(); i++) {
-            jn8 jn8Var = (jn8) arrayList.get(i);
-            if (jn8Var.g()) {
-                return jn8Var;
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final void b(lo8 lo8Var) {
-        ct6 ct6Var = (ct6) this.f;
-        if (ct6Var != null) {
-            ct6Var.b(lo8Var);
-            lo8Var = ((ct6) this.f).e();
-        }
-        ((gh2) this.c).b(lo8Var);
-    }
-
-    public final void d() {
-        ((frb) this.e).j();
-    }
-
-    @Override
-    public final lo8 e() {
-        ct6 ct6Var = (ct6) this.f;
-        if (ct6Var != null) {
-            return ct6Var.e();
-        }
-        return (lo8) ((gh2) this.c).e;
-    }
-
-    @Override
-    public final long f() {
-        if (this.a) {
-            return ((gh2) this.c).f();
-        }
-        ct6 ct6Var = (ct6) this.f;
-        ct6Var.getClass();
-        return ct6Var.f();
-    }
-
-    @Override
-    public final boolean g() {
-        if (this.a) {
-            return false;
-        }
-        ct6 ct6Var = (ct6) this.f;
-        ct6Var.getClass();
-        return ct6Var.g();
-    }
-
-    public final void i(ei0 ei0Var) {
-        ct6 ct6Var;
-        ct6 k = ei0Var.k();
-        if (k != null && k != (ct6Var = (ct6) this.f)) {
-            if (ct6Var == null) {
-                this.f = k;
-                this.e = ei0Var;
-                k.b((lo8) ((gh2) this.c).e);
+    public final void a(ib3 ib3Var) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ib3Var.addTransferListener((olc) arrayList.get(i));
+                i++;
+            } else {
                 return;
             }
-            throw new d94(2, new IllegalStateException("Multiple renderer media clocks enabled."), 1000);
         }
     }
 
-    public final void j(jn8 jn8Var, int i) {
-        h("dismissed, prevState=" + i);
-        ((ArrayList) this.c).remove(jn8Var);
-        frb frbVar = (frb) this.e;
-        if (jn8Var == frbVar.e) {
-            frbVar.e = null;
-        }
-        if (jn8Var == frbVar.f) {
-            kn8 kn8Var = frbVar.g;
-            View view = frbVar.h;
-            frbVar.f = null;
-            frbVar.g = null;
-            frbVar.h = null;
-            irb irbVar = frbVar.c;
-            if (irbVar != null) {
-                irbVar.a(null, null);
+    @Override
+    public final void addTransferListener(olc olcVar) {
+        olcVar.getClass();
+        this.c.addTransferListener(olcVar);
+        this.b.add(olcVar);
+        b(this.d, olcVar);
+        b(this.e, olcVar);
+        b(this.f, olcVar);
+        b(this.h, olcVar);
+        b(this.n, olcVar);
+        b(this.r, olcVar);
+        b(this.s, olcVar);
+    }
+
+    @Override
+    public final void close() {
+        ib3 ib3Var = this.w;
+        if (ib3Var != null) {
+            try {
+                ib3Var.close();
+            } finally {
+                this.w = null;
             }
-            if (kn8Var != null) {
-                SurfaceTexture surfaceTexture = kn8Var.a;
-                kn8Var.a = null;
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
+        }
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        ib3 ib3Var = this.w;
+        if (ib3Var == null) {
+            return Collections.EMPTY_MAP;
+        }
+        return ib3Var.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        ib3 ib3Var = this.w;
+        if (ib3Var == null) {
+            return null;
+        }
+        return ib3Var.getUri();
+    }
+
+    @Override
+    public final long open(ob3 ob3Var) {
+        boolean z;
+        ib3 ib3Var;
+        if (this.w == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        nif.q(z);
+        Uri uri = ob3Var.a;
+        String scheme = uri.getScheme();
+        String str = ovc.a;
+        String scheme2 = uri.getScheme();
+        boolean isEmpty = TextUtils.isEmpty(scheme2);
+        Context context = this.a;
+        if (!isEmpty && !Objects.equals(scheme2, "file")) {
+            if ("asset".equals(scheme)) {
+                if (this.e == null) {
+                    ky kyVar = new ky(context);
+                    this.e = kyVar;
+                    a(kyVar);
+                }
+                ib3Var = this.e;
+                this.w = ib3Var;
+            } else if ("content".equals(scheme)) {
+                if (this.f == null) {
+                    pz2 pz2Var = new pz2(context);
+                    this.f = pz2Var;
+                    a(pz2Var);
+                }
+                ib3Var = this.f;
+                this.w = ib3Var;
+            } else {
+                boolean equals = "rtmp".equals(scheme);
+                ib3 ib3Var2 = this.c;
+                if (equals) {
+                    ib3Var = this.h;
+                    if (ib3Var == null) {
+                        try {
+                            ib3 ib3Var3 = (ib3) Class.forName("androidx.media3.datasource.rtmp.RtmpDataSource").getConstructor(null).newInstance(null);
+                            this.h = ib3Var3;
+                            a(ib3Var3);
+                        } catch (ClassNotFoundException unused) {
+                            v0e.g("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
+                        } catch (Exception e) {
+                            nhc.k("Error instantiating RTMP extension", e);
+                            return 0L;
+                        }
+                        ib3 ib3Var4 = this.h;
+                        if (ib3Var4 == null) {
+                            this.h = ib3Var2;
+                        } else {
+                            ib3Var2 = ib3Var4;
+                        }
+                        ib3Var = ib3Var2;
+                    }
+                    this.w = ib3Var;
+                } else if ("udp".equals(scheme)) {
+                    if (this.n == null) {
+                        irc ircVar = new irc();
+                        this.n = ircVar;
+                        a(ircVar);
+                    }
+                    ib3Var = this.n;
+                    this.w = ib3Var;
+                } else if ("data".equals(scheme)) {
+                    if (this.r == null) {
+                        ?? lh0Var = new lh0(false);
+                        this.r = lh0Var;
+                        a(lh0Var);
+                    }
+                    ib3Var = this.r;
+                    this.w = ib3Var;
+                } else if (!"rawresource".equals(scheme) && !"android.resource".equals(scheme)) {
+                    this.w = ib3Var2;
+                    ib3Var = ib3Var2;
+                } else {
+                    if (this.s == null) {
+                        yi9 yi9Var = new yi9(context);
+                        this.s = yi9Var;
+                        a(yi9Var);
+                    }
+                    ib3Var = this.s;
+                    this.w = ib3Var;
                 }
             }
-            if (view != null) {
-                jn8Var.a.s0(view);
-            }
-            LaunchActivity launchActivity = frbVar.b;
-            if (launchActivity != null && frbVar.i && bm.I1(launchActivity)) {
-                frbVar.b.moveTaskToBack(false);
-            }
-            frbVar.i = false;
-            w86 w86Var = frbVar.d;
-            if (w86Var != null) {
-                w86Var.b(false);
+        } else {
+            String path = uri.getPath();
+            if (path != null && path.startsWith("/android_asset/")) {
+                if (this.e == null) {
+                    ky kyVar2 = new ky(context);
+                    this.e = kyVar2;
+                    a(kyVar2);
+                }
+                ib3Var = this.e;
+                this.w = ib3Var;
+            } else {
+                if (this.d == null) {
+                    ?? lh0Var2 = new lh0(false);
+                    this.d = lh0Var2;
+                    a(lh0Var2);
+                }
+                ib3Var = this.d;
+                this.w = ib3Var;
             }
         }
-        d();
+        return ib3Var.open(ob3Var);
     }
 
-    public final jn8 k(gn8 gn8Var) {
-        jn8 jn8Var = new jn8(this, gn8Var);
-        ((ArrayList) this.c).add(jn8Var);
-        h("register " + gn8Var);
-        d();
-        return jn8Var;
-    }
-
-    public bf3(ba4 ba4Var, crb crbVar) {
-        this.d = ba4Var;
-        ?? obj = new Object();
-        obj.d = crbVar;
-        obj.e = lo8.d;
-        this.c = obj;
-        this.a = true;
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        ib3 ib3Var = this.w;
+        ib3Var.getClass();
+        return ib3Var.read(bArr, i, i2);
     }
 }

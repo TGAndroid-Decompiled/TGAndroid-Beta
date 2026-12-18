@@ -1,38 +1,16 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class qwc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
+import org.telegram.messenger.ImageReceiver;
+public final class qwc extends ImageReceiver {
+    public final rwc Q1;
 
-    public qwc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public qwc(rwc rwcVar) {
+        super(null);
+        this.Q1 = rwcVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.destroyConverting();
-                return;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                return;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                return;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                return;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
-                return;
-            default:
-                voIPService.lambda$onConnectionStateChanged$115();
-                return;
-        }
+    public final void invalidate() {
+        this.Q1.invalidate();
     }
 }

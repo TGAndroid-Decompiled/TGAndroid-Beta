@@ -1,31 +1,16 @@
 package defpackage;
-
-import java.util.Iterator;
-import java.util.Map;
-public abstract class hdc implements Iterator {
-    public final Iterator a;
-
-    public hdc(Iterator it) {
-        it.getClass();
-        this.a = it;
-    }
-
-    public Object a(Object obj) {
-        return ((Map.Entry) obj).getValue();
+public enum hdc extends lfc {
+    public hdc() {
+        super("ScriptDataEscapeStart", 19);
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.a.hasNext();
-    }
-
-    @Override
-    public final Object next() {
-        return a(this.a.next());
-    }
-
-    @Override
-    public final void remove() {
-        this.a.remove();
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        if (qm1Var.m('-')) {
+            vccVar.f('-');
+            vccVar.a(lfc.N);
+            return;
+        }
+        vccVar.c = lfc.f;
     }
 }

@@ -1,191 +1,56 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-public abstract class jq0 extends FrameLayout {
-    public ObjectAnimator a;
-    public r99 b;
-    public cv c;
-    public Paint d;
-    public float e;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
+public final class jq0 extends na {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
     public boolean f;
-    public float h;
-    public boolean n;
-    public rm0 r;
+    public final int g;
 
-    public final void a() {
-        ObjectAnimator objectAnimator = this.a;
-        if (objectAnimator != null) {
-            objectAnimator.removeAllListeners();
-            this.a.cancel();
-            this.a = null;
-        }
+    public jq0(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    public final void b() {
-        cv cvVar = this.c;
-        rm0 rm0Var = this.r;
-        if (rm0Var != null) {
-            rm0Var.setBounds(0, ((int) this.h) - bm.M(25.0f), getMeasuredWidth(), bm.M(5.0f) + getMeasuredHeight());
-            cvVar.invalidateOutline();
-            cvVar.invalidate();
-        }
-    }
-
-    public final void c() {
-        if (!this.f) {
-            this.f = true;
-            a();
-            cv cvVar = this.c;
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cvVar, FrameLayout.TRANSLATION_Y, cvVar.getTranslationY(), (getMeasuredHeight() - this.h) + bm.M(40.0f));
-            this.a = ofFloat;
-            ofFloat.addListener(new h0(this, (byte) 25));
-            this.a.setDuration(150L);
-            this.a.setInterpolator(f73.f);
-            this.a.start();
-            nq0 nq0Var = ((yy1) this).w.m0;
-            if (nq0Var != null) {
-                nq0Var.setOpened(false);
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this != obj) {
+            if (obj != null && jq0.class == obj.getClass()) {
+                jq0 jq0Var = (jq0) obj;
+                TL_stories.Boost boost = jq0Var.d;
+                boolean z2 = jq0Var.f;
+                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+                if (prepaidGiveaway2 != null && (prepaidGiveaway = jq0Var.e) != null) {
+                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
+                        return true;
+                    }
+                    return false;
+                }
+                TL_stories.Boost boost2 = this.d;
+                if (boost2 != null && boost != null) {
+                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == jq0Var.g) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
             }
-        }
-    }
-
-    public final void d(boolean z) {
-        if (this.f) {
-            return;
-        }
-        cv cvVar = this.c;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cvVar, FrameLayout.TRANSLATION_Y, cvVar.getTranslationY(), 0.0f);
-        this.a = ofFloat;
-        if (z) {
-            ofFloat.setDuration(320L);
-            this.a.setInterpolator(new OvershootInterpolator(0.8f));
-        } else {
-            ofFloat.setDuration(150L);
-            this.a.setInterpolator(f73.f);
-        }
-        this.a.start();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h - bm.M(24.0f)) {
             return false;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return true;
     }
 
-    public gg9 getListView() {
-        return this.c;
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
     }
 
-    @Override
-    public int getNestedScrollAxes() {
-        return this.b.b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        cv cvVar = this.c;
-        super.onMeasure(i, i2);
-        if (this.n && !this.f) {
-            cvVar.setTranslationY(bm.M(16.0f) + (cvVar.getMeasuredHeight() - cvVar.getPaddingTop()));
-            d(true);
-            this.n = false;
-        }
-        b();
-    }
-
-    @Override
-    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean onNestedPreFling(View view, float f, float f2) {
-        return false;
-    }
-
-    @Override
-    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        cv cvVar = this.c;
-        if (!this.f) {
-            a();
-            float translationY = cvVar.getTranslationY();
-            float f = 0.0f;
-            if (translationY > 0.0f && i2 > 0) {
-                float f2 = translationY - i2;
-                iArr[1] = i2;
-                if (f2 >= 0.0f) {
-                    f = f2;
-                }
-                cvVar.setTranslationY(f);
-                invalidate();
-            }
-        }
-    }
-
-    @Override
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        cv cvVar = this.c;
-        if (!this.f) {
-            a();
-            if (i4 != 0) {
-                float translationY = cvVar.getTranslationY() - i4;
-                if (translationY < 0.0f) {
-                    translationY = 0.0f;
-                }
-                cvVar.setTranslationY(translationY);
-                invalidate();
-            }
-        }
-    }
-
-    @Override
-    public final void onNestedScrollAccepted(View view, View view2, int i) {
-        this.b.b = i;
-        if (this.f) {
-            return;
-        }
-        a();
-    }
-
-    @Override
-    public final boolean onStartNestedScroll(View view, View view2, int i) {
-        if (!this.f && i == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onStopNestedScroll(View view) {
-        this.b.b = 0;
-        boolean z = this.f;
-        if (z || z) {
-            return;
-        }
-        if (this.c.getTranslationY() > bm.M(16.0f)) {
-            c();
-        } else {
-            d(false);
-        }
-    }
-
-    public void setBackgroundDrawable(rm0 rm0Var) {
-        this.r = rm0Var;
-        rm0Var.s(bm.M(22.0f));
-        this.r.r(bm.M(5.0f));
-        cv cvVar = this.c;
-        lm0 lm0Var = rm0Var.U;
-        if (lm0Var == null) {
-            lm0Var = new lm0(rm0Var, (byte) 0);
-            rm0Var.U = lm0Var;
-        }
-        cvVar.setOutlineProvider(lm0Var);
+    public jq0(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

@@ -1,84 +1,48 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class ds4 {
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
+public final class ds4 extends View {
     public final byte a;
-    public final List b;
-    public final boolean c;
+    public final hs4 b;
 
-    public ds4(ArrayList arrayList, boolean z) {
-        this.a = (byte) 1;
-        if (arrayList.isEmpty()) {
-            this.b = Collections.EMPTY_LIST;
-        } else {
-            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
-        }
-        this.c = z;
+    public ds4(hs4 hs4Var, Activity activity, byte b) {
+        super(activity);
+        this.a = b;
+        this.b = hs4Var;
     }
 
-    public static ds4 a(Bundle bundle) {
-        l17 l17Var;
-        if (bundle == null) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
-        if (parcelableArrayList != null) {
-            for (int i = 0; i < parcelableArrayList.size(); i++) {
-                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
-                if (bundle2 != null) {
-                    l17Var = new l17(bundle2);
-                } else {
-                    l17Var = null;
-                }
-                arrayList.add(l17Var);
-            }
-        }
-        return new ds4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
-                List list = this.b;
-                sb.append(Arrays.toString(list.toArray()));
-                sb.append(", isValid=");
-                int size = list.size();
-                boolean z = false;
-                int i = 0;
-                while (true) {
-                    if (i < size) {
-                        l17 l17Var = (l17) list.get(i);
-                        if (l17Var != null && l17Var.e()) {
-                            i++;
-                        }
-                    } else {
-                        z = true;
-                    }
-                }
-                sb.append(z);
-                sb.append(" }");
-                return sb.toString();
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        hs4 hs4Var = this.b;
+        switch (b) {
+            case 0:
+                hs4Var.q.reset();
+                hs4Var.b(canvas, true);
+                return;
             default:
-                return super.toString();
+                Matrix matrix = hs4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + cm.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                hs4Var.b(canvas, false);
+                return;
         }
     }
 
-    public ds4() {
-        this.a = (byte) 0;
-        this.c = true;
-        this.b = Collections.singletonList(null);
-    }
-
-    public ds4(ArrayList arrayList) {
-        this.a = (byte) 0;
-        this.c = false;
-        this.b = arrayList;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 }

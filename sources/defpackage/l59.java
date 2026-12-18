@@ -1,40 +1,51 @@
 package defpackage;
-public final class l59 implements b67 {
-    public final aa3 a;
-    public final a88 b;
-    public final y37 c;
-    public final cif d;
-    public final int e;
 
-    public l59(aa3 aa3Var, zd3 zd3Var) {
-        a88 a88Var = new a88(zd3Var, (byte) 21);
-        y37 y37Var = new y37();
-        cif cifVar = new cif((byte) 17);
-        this.a = aa3Var;
-        this.b = a88Var;
-        this.c = y37Var;
-        this.d = cifVar;
-        this.e = 1048576;
+import android.graphics.RectF;
+import j$.util.function.Consumer$CC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.function.Consumer;
+import org.telegram.ui.ProfileActivity;
+public final class l59 implements Consumer {
+    public final byte a;
+    public final Object b;
+
+    public l59(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final m59 d(nz6 nz6Var) {
-        nz6Var.b.getClass();
-        return new m59(nz6Var, this.a, this.b, this.c.G(nz6Var), this.d, this.e, null);
+    public final void accept(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF = ProfileActivity.v7;
+                HashSet hashSet = profileActivity.q5;
+                ArrayList arrayList = new ArrayList((HashSet) obj);
+                int i = 0;
+                while (i < arrayList.size()) {
+                    if (profileActivity.getMessagesController().m4.f(profileActivity.i1, ((Integer) arrayList.get(i)).intValue()) == null) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                hashSet.clear();
+                hashSet.addAll(arrayList);
+                profileActivity.t4(true);
+                return;
+            default:
+                cm.f3(new gab((knb) obj2, (List) obj, (byte) 18));
+                return;
+        }
     }
 
-    @Override
-    public final b67 a() {
-        return this;
-    }
-
-    @Override
-    public final b67 b() {
-        return this;
-    }
-
-    @Override
-    public final b67 c(ytf ytfVar) {
-        return this;
+    public final Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

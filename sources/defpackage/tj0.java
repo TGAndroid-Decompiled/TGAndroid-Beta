@@ -1,29 +1,32 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class tj0 extends js5 {
-    public final byte[] b;
+import java.util.Collections;
+public final class tj0 implements Runnable {
+    public final byte a;
+    public final yj0 b;
 
-    public tj0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
+    public tj0(yj0 yj0Var, byte b) {
+        this.a = b;
+        this.b = yj0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && tj0.class == obj.getClass()) {
-                tj0 tj0Var = (tj0) obj;
-                if (this.a.equals(tj0Var.a) && Arrays.equals(this.b, tj0Var.b)) {
-                    return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        yj0 yj0Var = this.b;
+        switch (b) {
+            case 0:
+                yj0Var.getClass();
+                try {
+                    yj0Var.o(Collections.singletonList(yj0.k), new uj0(yj0Var, (byte) 0));
+                    return;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
                 }
-                return false;
-            }
-            return false;
+            default:
+                yj0Var.q();
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + zu2.h(527, 31, this.a);
     }
 }

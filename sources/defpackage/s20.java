@@ -1,65 +1,61 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
+import android.net.Uri;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class s20 extends FrameLayout {
+import java.io.File;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class s20 implements yvc {
     public final byte a;
-    public final p30 b;
+    public final z30 b;
 
-    public s20(p30 p30Var, Activity activity, byte b) {
-        super(activity);
+    public s20(z30 z30Var, byte b) {
         this.a = b;
-        this.b = p30Var;
+        this.b = z30Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView;
+    public final void a(Object obj) {
+        TLRPC.Document F0;
         byte b = this.a;
-        p30 p30Var = this.b;
+        z30 z30Var = this.b;
         switch (b) {
             case 0:
-                View[] viewArr = p30Var.c2;
-                int E = ft8.E(248.0f, i3 - i, 4);
-                for (int i5 = 0; i5 < 5; i5++) {
-                    int M = (E * i5) + bm.M((i5 * 48) + 4);
-                    int M2 = bm.M(9.0f);
-                    View view = viewArr[i5];
-                    view.layout(M, M2, view.getMeasuredWidth() + M, viewArr[i5].getMeasuredHeight() + M2);
-                }
-                return;
-            case 1:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-            case 2:
-                super.onLayout(z, i, i2, i3, i4);
-                t7 t7Var = p30Var.K1;
-                if (t7Var != null && (textView = p30Var.P1) != null) {
-                    int left = (textView.getLeft() - bm.M(4.0f)) - t7Var.getMeasuredWidth();
-                    t7Var.layout(left, t7Var.getTop(), t7Var.getMeasuredWidth() + left, t7Var.getBottom());
+                ug7 ug7Var = (ug7) obj;
+                if (ug7Var != null && z30Var.o2 != null && (F0 = ug7Var.F0()) != null) {
+                    if (F0.id != 0) {
+                        TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
+                        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                        tL_account_saveMusic.id = tL_inputDocument;
+                        tL_inputDocument.id = F0.id;
+                        tL_inputDocument.access_hash = F0.access_hash;
+                        tL_inputDocument.file_reference = F0.file_reference;
+                        zo7 zo7Var = z30Var.o2;
+                        if (zo7Var != null) {
+                            zo7Var.c.add(0, zo7Var.d(F0));
+                            zo7Var.e();
+                        }
+                        z30Var.p2.clear();
+                        z30Var.p2.addAll(z30Var.o2.c);
+                        z30Var.s1.f();
+                        ConnectionsManager.getInstance(z30Var.a).sendRequest(tL_account_saveMusic, null);
+                        return;
+                    }
+                    ee eeVar = new ee(3, null, z30Var.getContext());
+                    eeVar.r(180L);
+                    File file = new File(ug7Var.k.attachPath);
+                    if (file.exists()) {
+                        kj4.H(z30Var.a).h0(new sd(z30Var, eeVar, F0, (byte) 5), file.getAbsolutePath());
+                        return;
+                    }
                     return;
                 }
                 return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                p30 p30Var = this.b;
-                if (p30Var.X1.getTag() != null) {
-                    p30Var.L0(false, true);
-                }
-                return true;
-            case 2:
-                return true;
             default:
-                return super.onTouchEvent(motionEvent);
+                Uri uri = (Uri) obj;
+                f6c f6cVar = z30Var.K0;
+                new d51((FrameLayout) z30Var.b, f6cVar).o(c51.J, f6cVar).j();
+                return;
         }
     }
 }

@@ -1,17 +1,17 @@
 package defpackage;
+public final class hie implements j58 {
+    public static final hie a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class hie implements gn9 {
-    public final Status a;
-    public final int b;
-
-    public hie(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    static {
+        cyb.w(cyb.l(nxd.class, new mwd(1)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

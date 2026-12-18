@@ -1,54 +1,43 @@
 package defpackage;
 
-import java.util.Map;
-public final class ni9 extends nv5 {
-    public final transient fv5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
+import java.io.InputStream;
+public final class ni9 extends l71 {
+    public final long d;
 
-    public ni9(fv5 fv5Var, Object[] objArr, int i, int i2) {
-        this.d = fv5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public ni9(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
+    }
+
+    public final long e() {
+        return this.d - this.b;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
-            }
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = this.d;
+        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
+            return -1;
         }
-        return false;
+        return super.read(bArr, i, i2);
     }
 
     @Override
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = this.d;
+        if (j2 + j > j3) {
+            j = (int) (j3 - j2);
+        }
+        return super.skip(j);
     }
 
     @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final fkc iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override
-    public final bv5 r() {
-        return new mi9(this);
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

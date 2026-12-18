@@ -1,42 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class qr0 extends pr0 {
-    public final TL_keyboard.KeyboardInlineButton a;
+import org.telegram.tgnet.TLRPC;
+public final class qr0 {
+    public final long a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public Runnable f;
+    public TLRPC.TL_textWithEntities g;
+    public ug7 h;
 
-    public qr0(TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-        this.a = keyboardInlineButton;
-    }
-
-    @Override
-    public final int a() {
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
-        if (keyboardButtonStyle != null) {
-            if (keyboardButtonStyle.bg_success) {
-                return 3;
-            }
-            if (keyboardButtonStyle.bg_danger) {
-                return 4;
-            }
-            if (keyboardButtonStyle.bg_primary) {
-                return 2;
-            }
-            return 1;
-        }
-        return 1;
-    }
-
-    @Override
-    public final long b() {
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
-        if (keyboardButtonStyle != null) {
-            return keyboardButtonStyle.icon;
-        }
-        return 0L;
-    }
-
-    @Override
-    public final String d() {
-        return this.a.text;
+    public qr0(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 }

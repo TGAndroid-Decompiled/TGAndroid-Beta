@@ -1,61 +1,12 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.HashMap;
-import java.util.Map;
-public final class an2 {
-    public final HashMap a;
-
-    public an2(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new HashMap();
-                return;
-            case 2:
-                this.a = new HashMap();
-                return;
-            default:
-                this.a = new HashMap();
-                return;
-        }
+import java.io.IOException;
+public final class an2 extends IOException {
+    public an2(long r4, int r6, long r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.an2.<init>(long, int, long):void");
     }
 
-    public final void a(Runnable runnable) {
-        Runnable runnable2 = (Runnable) this.a.remove(runnable);
-        if (runnable2 != null) {
-            bm.r(runnable2);
-        }
-    }
-
-    public final void b() {
-        HashMap hashMap = this.a;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            bm.r((Runnable) entry.getValue());
-        }
-        hashMap.clear();
-    }
-
-    public final void c(IBinder iBinder) {
-        synchronized (this.a) {
-            if (iBinder != null) {
-                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
-            }
-            new tkd();
-            for (Map.Entry entry : this.a.entrySet()) {
-                if (entry.getValue() == null) {
-                    try {
-                        throw null;
-                        break;
-                    } catch (RemoteException unused) {
-                        String valueOf = String.valueOf(entry.getKey());
-                        Log.w("WearableClient", "onPostInitHandler: Didn't add: " + valueOf + "/null");
-                    }
-                } else {
-                    throw new ClassCastException();
-                }
-            }
-        }
+    public an2(int i) {
+        this(-9223372036854775807L, i, -9223372036854775807L);
     }
 }

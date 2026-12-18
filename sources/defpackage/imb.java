@@ -1,11 +1,10 @@
 package defpackage;
 
-import android.content.Context;
-public final class imb extends fp5 {
-    public final smb S0;
+import org.telegram.tgnet.TLRPC;
+public interface imb {
+    boolean b();
 
-    public imb(smb smbVar, int i, Context context, smb smbVar2, s83 s83Var) {
-        super(i, context, smbVar2, s83Var);
-        this.S0 = smbVar;
-    }
+    boolean d();
+
+    void e(TLRPC.Document document, String str, Object obj, qg7 qg7Var, boolean z, boolean z2, int i, int i2);
 }

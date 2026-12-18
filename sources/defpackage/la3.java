@@ -1,23 +1,11 @@
 package defpackage;
-public final class la3 extends rz2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public rh9 d;
-    public jb3 e;
-    public Object f;
-    public final ma3 h;
-    public int n;
+public final class la3 extends aib {
+    public final Object b;
+    public final int c;
 
-    public la3(ma3 ma3Var, rz2 rz2Var) {
-        super(rz2Var);
-        this.h = ma3Var;
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        return this.h.a(null, this);
+    public la3(int i, int i2, Object obj) {
+        super(i2);
+        this.b = obj;
+        this.c = i;
     }
 }

@@ -1,43 +1,38 @@
 package defpackage;
-public final class hn9 {
-    public static final hn9 a;
-    public static final hn9 b;
-    public static final hn9 c;
-    public static final hn9 d;
-    public static final hn9 e;
-    public static final hn9 f;
-    public static final hn9[] h;
-    hn9 EF0;
 
-    static {
-        Enum r0 = new Enum("OTHER", 0);
-        Enum r1 = new Enum("ORIENTATION", 1);
-        ?? r3 = new Enum("BYTE_SEGMENTS", 2);
-        a = r3;
-        ?? r5 = new Enum("ERROR_CORRECTION_LEVEL", 3);
-        b = r5;
-        ?? r7 = new Enum("ERRORS_CORRECTED", 4);
-        c = r7;
-        Enum r9 = new Enum("ERASURES_CORRECTED", 5);
-        Enum r11 = new Enum("ISSUE_NUMBER", 6);
-        Enum r13 = new Enum("SUGGESTED_PRICE", 7);
-        Enum r15 = new Enum("POSSIBLE_COUNTRY", 8);
-        Enum r2 = new Enum("UPC_EAN_EXTENSION", 9);
-        Enum r4 = new Enum("PDF417_EXTRA_METADATA", 10);
-        ?? r6 = new Enum("STRUCTURED_APPEND_SEQUENCE", 11);
-        d = r6;
-        ?? r8 = new Enum("STRUCTURED_APPEND_PARITY", 12);
-        e = r8;
-        ?? r10 = new Enum("SYMBOLOGY_IDENTIFIER", 13);
-        f = r10;
-        h = new hn9[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10};
+import android.database.Observable;
+public final class hn9 extends Observable {
+    public final boolean a() {
+        return !((Observable) this).mObservers.isEmpty();
     }
 
-    public static hn9 valueOf(String str) {
-        return (hn9) Enum.valueOf(hn9.class, str);
+    public final void b() {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((in9) ((Observable) this).mObservers.get(size)).a();
+        }
     }
 
-    public static hn9[] values() {
-        return (hn9[]) h.clone();
+    public final void c(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((in9) ((Observable) this).mObservers.get(size)).e(i, i2);
+        }
+    }
+
+    public final void d(int i, int i2, Object obj) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((in9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+        }
+    }
+
+    public final void e(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((in9) ((Observable) this).mObservers.get(size)).d(i, i2);
+        }
+    }
+
+    public final void f(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((in9) ((Observable) this).mObservers.get(size)).f(i, i2);
+        }
     }
 }

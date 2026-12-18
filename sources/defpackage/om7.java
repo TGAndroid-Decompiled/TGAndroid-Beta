@@ -1,31 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.android.datatransport.cct.CctBackendFactory;
-import java.util.HashMap;
-public final class om7 {
-    public final rq4 a;
-    public final y37 b;
-    public final HashMap c;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class om7 implements Runnable {
+    public final byte a;
+    public final ep7 b;
+    public final TLRPC.Updates c;
+    public final boolean d;
 
-    public om7(Context context, y37 y37Var) {
-        rq4 rq4Var = new rq4(context);
-        this.c = new HashMap();
-        this.a = rq4Var;
-        this.b = y37Var;
+    public om7(ep7 ep7Var, TLRPC.Updates updates, boolean z, byte b) {
+        this.a = b;
+        this.b = ep7Var;
+        this.c = updates;
+        this.d = z;
     }
 
-    public final synchronized ofc a(String str) {
-        if (this.c.containsKey(str)) {
-            return (ofc) this.c.get(str);
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Utilities.d.b(new om7(this.b, this.c, this.d, (byte) 1));
+                return;
+            default:
+                this.b.Z3(this.c, this.d);
+                return;
         }
-        CctBackendFactory s = this.a.s(str);
-        if (s == null) {
-            return null;
-        }
-        y37 y37Var = this.b;
-        ofc create = s.create(new xa0((Context) y37Var.b, (zl2) y37Var.c, (zl2) y37Var.d, str));
-        this.c.put(str, create);
-        return create;
     }
 }

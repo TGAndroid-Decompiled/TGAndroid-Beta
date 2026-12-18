@@ -1,79 +1,121 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class tq1 implements psc {
-    public final AtomicBoolean a;
-    public final LinearLayout b;
-    public final int c;
-    public final HorizontalScrollView d;
-    public final SparseIntArray e;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final int[] g;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class tq1 implements wd, qm9, d65 {
+    public final byte a;
+    public final long b;
+    public final r18 c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public tq1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.a = atomicBoolean;
-        this.b = linearLayout;
-        this.c = i;
-        this.d = horizontalScrollView;
-        this.e = sparseIntArray;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.g = iArr;
+    public tq1(zw1 zw1Var, TLRPC.TL_game tL_game, ug7 ug7Var, String str, long j) {
+        this.a = (byte) 0;
+        this.c = zw1Var;
+        this.d = tL_game;
+        this.e = ug7Var;
+        this.f = str;
+        this.b = j;
     }
 
     @Override
-    public final void a(int i) {
-        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
+    public final boolean J(View view) {
+        return false;
     }
 
     @Override
-    public final void b(float f, int i, int i2) {
-        HorizontalScrollView horizontalScrollView;
-        SparseIntArray sparseIntArray;
-        float f2;
-        if (!this.a.get()) {
-            float f3 = -1.0f;
-            float f4 = -1.0f;
-            int i3 = 0;
-            while (true) {
-                LinearLayout linearLayout = this.b;
-                int childCount = linearLayout.getChildCount();
-                horizontalScrollView = this.d;
-                if (i3 >= childCount) {
-                    break;
+    public final void a(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        pcb pcbVar = (pcb) this.c;
+        e65 e65Var = (e65) this.d;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
+        kk kkVar = (kk) this.f;
+        if (e65Var.E1) {
+            return;
+        }
+        pcbVar.e2.setLoading(true);
+        e65Var.y0(true);
+        afb u = afb.u(pcbVar.a, kkVar);
+        long j = this.b;
+        u.E(tL_starGiftUnique, j, tL_textWithEntities, z, new c9b(pcbVar, e65Var, kkVar, tL_starGiftUnique, j, tL_textWithEntities, z));
+    }
+
+    @Override
+    public final void f(final float r18, final float r19, int r20, android.view.View r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tq1.f(float, float, int, android.view.View):void");
+    }
+
+    @Override
+    public final void p(ee eeVar, int i) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        r18 r18Var = this.c;
+        switch (b) {
+            case 0:
+                ((zw1) r18Var).J9((TLRPC.TL_game) obj3, (ug7) obj2, (String) obj, this.b);
+                return;
+            case 3:
+                ((pcb) r18Var).g1(this.b, ((TL_stars.starGiftDepositPayload[]) obj3)[0], ((long[]) obj2)[0], eeVar.h(i, true, true), (y65) obj);
+                return;
+            default:
+                ekc ekcVar = (ekc) r18Var;
+                ArrayList arrayList = (ArrayList) obj3;
+                HashSet hashSet = (HashSet) obj2;
+                vc vcVar = (vc) obj;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    long j = this.b;
+                    if (i2 < size) {
+                        Object obj4 = arrayList.get(i2);
+                        i2++;
+                        if (j == ((Integer) obj4).intValue()) {
+                            ekcVar.k(0L, false);
+                        }
+                    } else {
+                        ekcVar.o0.addAll(hashSet);
+                        ekcVar.n();
+                        d51.b0(ekcVar.s).U(on6.J0(hashSet.size(), "TopicsDeleted"), false, new zg9(ekcVar, hashSet, arrayList, j, (byte) 18), new nic(ekcVar, arrayList, vcVar)).j();
+                        eeVar.dismiss();
+                        return;
+                    }
                 }
-                vc9 vc9Var = (vc9) linearLayout.getChildAt(i3);
-                if (i3 == i) {
-                    f2 = 1.0f - f;
-                } else if (i3 == (i + 1) % this.c) {
-                    f2 = f;
-                } else {
-                    f2 = 0.0f;
-                }
-                vc9Var.setOutlineProgress(f2);
-                if (i3 == i) {
-                    f3 = vc9Var.getX() - ((horizontalScrollView.getWidth() - vc9Var.getWidth()) / 2.0f);
-                }
-                if (i3 == i + 1) {
-                    f4 = vc9Var.getX() - ((horizontalScrollView.getWidth() - vc9Var.getWidth()) / 2.0f);
-                }
-                i3++;
-            }
-            if (f3 != -1.0f && f4 != -1.0f) {
-                horizontalScrollView.setScrollX((int) jo4.z(f4, f3, f, f3));
-            }
-            int i4 = this.e.get(i, 0);
-            this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * i4)), false);
         }
     }
 
+    public tq1(r18 r18Var, Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.c = r18Var;
+        this.d = obj;
+        this.e = obj2;
+        this.b = j;
+        this.f = obj3;
+    }
+
+    public tq1(pcb pcbVar, long j, TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr, long[] jArr, y65 y65Var) {
+        this.a = (byte) 3;
+        this.c = pcbVar;
+        this.b = j;
+        this.d = stargiftdepositpayloadArr;
+        this.e = jArr;
+        this.f = y65Var;
+    }
+
+    public tq1(ekc ekcVar, ArrayList arrayList, long j, HashSet hashSet, vc vcVar) {
+        this.a = (byte) 5;
+        this.c = ekcVar;
+        this.d = arrayList;
+        this.b = j;
+        this.e = hashSet;
+        this.f = vcVar;
+    }
+
     @Override
-    public final void c(int i) {
-        if (i == 0) {
-            this.a.set(false);
-        }
+    public final void y(View view, float f, float f2) {
     }
 }

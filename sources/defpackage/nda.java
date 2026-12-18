@@ -1,26 +1,23 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class nda extends i8a {
-    public final AtomicReferenceArray g;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nda extends w1 {
+    public static final Parcelable.Creator<nda> CREATOR = new v1((byte) 2);
+    public boolean c;
 
-    public nda(long j, nda ndaVar, int i) {
-        super(j, ndaVar, i);
-        this.g = new AtomicReferenceArray(mda.f);
-    }
-
-    @Override
-    public final int g() {
-        return mda.f;
-    }
-
-    @Override
-    public final void h(int i, d03 d03Var) {
-        this.g.set(i, mda.e);
-        i();
+    public nda(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
     }
 
     public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeValue(Boolean.valueOf(this.c));
     }
 }

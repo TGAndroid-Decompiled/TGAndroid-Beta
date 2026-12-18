@@ -1,134 +1,46 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-public final class et9 extends ReplacementSpan {
-    public final ct9 a;
-    public final TL_iv.textButton b;
-    public final RectF c = new RectF();
-    public float d;
-    public boolean e;
-    public int f;
-    public View h;
+import org.telegram.tgnet.tl.TL_stars;
+public final class et9 implements Runnable {
+    public final byte a = 1;
+    public final ht9 b;
+    public final TL_stars.TL_starGiftUnique c;
+    public final yvc[] d;
 
-    public et9(defpackage.gu9 r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.et9.<init>(gu9, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
+    public et9(ht9 ht9Var, TL_stars.TL_starGiftUnique tL_starGiftUnique, yvc[] yvcVarArr) {
+        this.b = ht9Var;
+        this.c = tL_starGiftUnique;
+        this.d = yvcVarArr;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float f2;
-        ct9 ct9Var = this.a;
-        int i7 = ct9Var.a.s;
-        int i8 = 0;
-        if (i7 > 0 && this.f > 0) {
-            i6 = 1;
-        } else {
-            i6 = 0;
-        }
-        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
-            cu9[] cu9VarArr = (cu9[]) ((Spanned) charSequence).getSpans(i, i2, cu9.class);
-            int length = cu9VarArr.length;
-            int i9 = 0;
-            while (true) {
-                if (i9 >= length) {
-                    break;
-                } else if ((cu9VarArr[i9].b & 15) == 14) {
-                    i6 = 1;
-                    break;
-                } else {
-                    i9++;
+    public final void run() {
+        byte b = this.a;
+        yvc[] yvcVarArr = this.d;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        ht9 ht9Var = this.b;
+        switch (b) {
+            case 0:
+                kq1 kq1Var = ht9Var.d2;
+                if (kq1Var != null) {
+                    yvcVarArr[0] = (yvc) kq1Var.a(tL_starGiftUnique);
                 }
-            }
+                ht9Var.dismiss();
+                return;
+            default:
+                ht9Var.S1.c.s(tL_starGiftUnique);
+                yvc yvcVar = yvcVarArr[0];
+                if (yvcVar != null) {
+                    yvcVar.a(Boolean.TRUE);
+                    return;
+                }
+                return;
         }
-        if (i6 != 0) {
-            f2 = (i3 + i5) / 2.0f;
-        } else {
-            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
-        }
-        canvas.save();
-        if (!ct9Var.s) {
-            i8 = bm.M(1.0f);
-        }
-        int round = Math.round(f + i8);
-        int ceil = (int) Math.ceil((f2 - (ct9Var.d() / 2.0f)) + (i6 ^ 1));
-        float f3 = round;
-        float f4 = ceil;
-        this.c.set(f3, f4, round + ct9Var.e, ct9Var.d() + ceil);
-        canvas.translate(f3, f4);
-        ct9Var.b(canvas);
-        canvas.restore();
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        boolean z;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8 = 0;
-        if (this.e && fontMetricsInt != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            i3 = fontMetricsInt.top;
-            i4 = fontMetricsInt.ascent;
-            i5 = fontMetricsInt.descent;
-            i6 = fontMetricsInt.bottom;
-            i7 = fontMetricsInt.leading;
-        } else {
-            i3 = 0;
-            i4 = 0;
-            i5 = 0;
-            i6 = 0;
-            i7 = 0;
-        }
-        int M = bm.M(8.0f);
-        int M2 = bm.M(10.0f);
-        ct9 ct9Var = this.a;
-        if (fontMetricsInt != null && ct9Var.s) {
-            float f = this.d;
-            int i9 = (int) (((-M2) - M) * f);
-            fontMetricsInt.top = i9;
-            int i10 = (int) ((M2 - M) * f);
-            fontMetricsInt.bottom = i10;
-            fontMetricsInt.ascent = i9;
-            fontMetricsInt.descent = i10;
-            fontMetricsInt.leading = 0;
-        }
-        if (z) {
-            fontMetricsInt.top = i3;
-            fontMetricsInt.ascent = i4;
-            fontMetricsInt.descent = i5;
-            fontMetricsInt.bottom = i6;
-            fontMetricsInt.leading = i7;
-            int i11 = this.f;
-            int i12 = i5 - i4;
-            if (i11 > i12) {
-                int i13 = i11 - i12;
-                int i14 = (i13 + 1) / 2;
-                int i15 = i4 - i14;
-                fontMetricsInt.ascent = i15;
-                fontMetricsInt.descent = i5 + (i13 - i14);
-                fontMetricsInt.top = Math.min(i3, i15);
-                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
-            }
-        }
-        int i16 = ct9Var.e;
-        if (!ct9Var.s) {
-            i8 = bm.M(1.0f) << 1;
-        }
-        return i16 + i8;
+    public et9(ht9 ht9Var, yvc[] yvcVarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        this.b = ht9Var;
+        this.d = yvcVarArr;
+        this.c = tL_starGiftUnique;
     }
 }

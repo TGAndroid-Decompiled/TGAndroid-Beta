@@ -1,34 +1,36 @@
 package defpackage;
 
-import android.util.Log;
-public final class mnd extends dmd {
-    public final byte i;
+import android.view.animation.Interpolator;
+public abstract class mnd {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
-    public mnd(en9 en9Var, String str, Object obj, byte b) {
-        super(en9Var, str, obj);
-        this.i = b;
+    public mnd(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    @Override
-    public final Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (kxf.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (kxf.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
+    public long a() {
+        return this.d;
+    }
+
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        if (interpolator != null) {
+            return interpolator.getInterpolation(f);
         }
+        return f;
+    }
+
+    public int c() {
+        return this.a;
+    }
+
+    public void d(float f) {
+        this.b = f;
     }
 }

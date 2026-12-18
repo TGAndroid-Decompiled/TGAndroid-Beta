@@ -1,218 +1,121 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-public abstract class vod extends AbstractCollection implements Serializable {
-    public static final Object[] b = new Object[0];
-    public static final Object[] c = new Object[0];
-    public static final Object[] d = new Object[0];
-    public static final Object[] e = new Object[0];
-    public final byte a;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+import android.os.WorkSource;
+import android.util.Log;
+import java.lang.reflect.Method;
+public abstract class vod {
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final Method d;
+    public static Boolean e;
 
-    @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    static {
+        Method method;
+        Method method2;
+        Method method3;
+        Method method4;
+        Class<?> cls = Integer.TYPE;
+        Process.myUid();
+        try {
+            method = WorkSource.class.getMethod("add", cls);
+        } catch (Exception unused) {
+            method = null;
         }
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        a = method;
+        try {
+            method2 = WorkSource.class.getMethod("add", cls, String.class);
+        } catch (Exception unused2) {
+            method2 = null;
         }
-    }
-
-    @Override
-    public final void clear() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        b = method2;
+        try {
+            method3 = WorkSource.class.getMethod("size", null);
+        } catch (Exception unused3) {
+            method3 = null;
         }
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        c = method3;
+        try {
+            WorkSource.class.getMethod("get", cls);
+        } catch (Exception unused4) {
         }
-    }
-
-    public int j() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        try {
+            WorkSource.class.getMethod("getName", cls);
+        } catch (Exception unused5) {
         }
-    }
-
-    public Object[] k() {
-        byte b2 = this.a;
-        return null;
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                WorkSource.class.getMethod("createWorkChain", null);
+            } catch (Exception e2) {
+                Log.w("WorkSourceUtil", "Missing WorkChain API createWorkChain", e2);
+            }
         }
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                Class.forName("android.os.WorkSource$WorkChain").getMethod("addNode", cls, String.class);
+            } catch (Exception e3) {
+                Log.w("WorkSourceUtil", "Missing WorkChain class", e3);
+            }
         }
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        switch (this.a) {
-            case 0:
-                objArr.getClass();
-                int size = size();
-                int length = objArr.length;
-                if (length < size) {
-                    Object[] k = k();
-                    if (k == null) {
-                        if (length != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size);
-                    } else {
-                        return Arrays.copyOfRange(k, j(), i(), objArr.getClass());
-                    }
-                } else if (length > size) {
-                    objArr[size] = null;
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                method4 = WorkSource.class.getMethod("isEmpty", null);
+                try {
+                    method4.setAccessible(true);
+                } catch (Exception unused6) {
                 }
-                h(objArr);
-                return objArr;
-            case 1:
-                objArr.getClass();
-                int size2 = size();
-                int length2 = objArr.length;
-                if (length2 < size2) {
-                    Object[] k2 = k();
-                    if (k2 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size2);
-                    } else {
-                        return Arrays.copyOfRange(k2, j(), i(), objArr.getClass());
-                    }
-                } else if (length2 > size2) {
-                    objArr[size2] = null;
-                }
-                h(objArr);
-                return objArr;
-            case 2:
-                objArr.getClass();
-                int size3 = size();
-                int length3 = objArr.length;
-                if (length3 < size3) {
-                    Object[] k3 = k();
-                    if (k3 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size3);
-                    } else {
-                        return Arrays.copyOfRange(k3, j(), i(), objArr.getClass());
-                    }
-                } else if (length3 > size3) {
-                    objArr[size3] = null;
-                }
-                h(objArr);
-                return objArr;
-            default:
-                objArr.getClass();
-                int size4 = size();
-                int length4 = objArr.length;
-                if (length4 < size4) {
-                    Object[] k4 = k();
-                    if (k4 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size4);
-                    } else {
-                        return Arrays.copyOfRange(k4, j(), i(), objArr.getClass());
-                    }
-                } else if (length4 > size4) {
-                    objArr[size4] = null;
-                }
-                h(objArr);
-                return objArr;
+            } catch (Exception unused7) {
+            }
+            d = method4;
+            e = null;
+        }
+        method4 = null;
+        d = method4;
+        e = null;
+    }
+
+    public static void a(WorkSource workSource, int i, String str) {
+        Method method = b;
+        if (method != null) {
+            if (str == null) {
+                str = "";
+            }
+            try {
+                method.invoke(workSource, Integer.valueOf(i), str);
+                return;
+            } catch (Exception e2) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e2);
+                return;
+            }
+        }
+        Method method2 = a;
+        if (method2 != null) {
+            try {
+                method2.invoke(workSource, Integer.valueOf(i));
+            } catch (Exception e3) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e3);
+            }
         }
     }
 
-    @Override
-    public final Object[] toArray() {
-        switch (this.a) {
-            case 0:
-                return toArray(b);
-            case 1:
-                return toArray(c);
-            case 2:
-                return toArray(d);
-            default:
-                return toArray(e);
+    public static synchronized boolean b(Context context) {
+        synchronized (vod.class) {
+            Boolean bool = e;
+            if (bool != null) {
+                return bool.booleanValue();
+            }
+            boolean z = false;
+            if (context == null) {
+                return false;
+            }
+            if (ud.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0) {
+                z = true;
+            }
+            e = Boolean.valueOf(z);
+            return z;
         }
     }
 }

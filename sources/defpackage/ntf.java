@@ -1,23 +1,24 @@
 package defpackage;
-public final class ntf extends rtf {
-    @Override
-    public final byte h(int i) {
-        if (((47 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(ss9.j(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(jo4.n(i, "Index > length: ", ", 47"));
-        }
-        return this.b[i];
+public enum ntf implements v7e {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
+
+    ntf(int i) {
+        this.a = i;
     }
 
     @Override
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int j() {
-        return 47;
+    public final int zza() {
+        return this.a;
     }
 }

@@ -1,8 +1,11 @@
 package defpackage;
+public abstract class rcc {
+    public static final u3b b = new u3b(null, 0, 0);
+    public final rcc a;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class rcc extends TL_wallet.walletTransactionPeerAddress {
-    public rcc(String str) {
-        this.address = str;
+    public rcc(rcc rccVar) {
+        this.a = rccVar;
     }
+
+    public abstract void a(ll0 ll0Var, byte[] bArr);
 }

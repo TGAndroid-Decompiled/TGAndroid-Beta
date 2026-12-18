@@ -1,65 +1,40 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class az2 implements View.OnClickListener {
-    public final ArrayList a;
-    public final boolean b;
-    public final ez2 c;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+public final class az2 implements Runnable {
+    public final byte a;
+    public final gz2 b;
+    public final HashMap c;
+    public final HashMap d;
 
-    public az2(ez2 ez2Var, ArrayList arrayList, boolean z) {
-        this.c = ez2Var;
-        this.a = arrayList;
-        this.b = z;
+    public az2(gz2 gz2Var, HashMap hashMap, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = gz2Var;
+        this.c = hashMap;
+        this.d = hashMap2;
     }
 
     @Override
-    public final void onClick(View view) {
-        iz2 iz2Var = this.c.a;
-        if (iz2Var.w != null) {
-            int intValue = ((Integer) view.getTag()).intValue();
-            ArrayList arrayList = this.a;
-            if (((Integer) arrayList.get(intValue)).intValue() != 0 && ((Integer) arrayList.get(intValue)).intValue() != 6) {
-                if (((Integer) arrayList.get(intValue)).intValue() == 1) {
-                    gz2 gz2Var = iz2Var.l;
-                    if (gz2Var != null) {
-                        gz2Var.P(iz2Var.a0, iz2Var.i);
-                    }
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                    sy6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
-                    TLRPC.Document document = iz2Var.W;
-                    Object obj = iz2Var.b0;
-                    String str = iz2Var.Y;
-                    gz2 gz2Var2 = iz2Var.l;
-                    if (gz2Var2 == null) {
-                        return;
-                    }
-                    dk.J(iz2Var.w, gz2Var2.a(), new mu((Object) gz2Var2, (Object) document, obj, str, (byte) 8));
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                    sy6.d0(iz2Var.r).d(0, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
-                    iz2Var.l.J(iz2Var.X);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
-                    iz2Var.l.n(iz2Var.W);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
-                    iz2Var.l.C(iz2Var.W);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                gz2 gz2Var = this.b;
+                Utilities.e.b(new az2(gz2Var, this.c, this.d, (byte) 1));
+                if (!gz2Var.e) {
+                    gz2Var.e = true;
+                    sr7 messagesStorage = gz2Var.getMessagesStorage();
+                    messagesStorage.a.b(new tq7(messagesStorage, false, (byte) 0));
+                    return;
                 }
-            } else {
-                gz2 gz2Var3 = iz2Var.l;
-                if (gz2Var3 != null) {
-                    TLRPC.Document document2 = iz2Var.W;
-                    String str2 = iz2Var.Y;
-                    boolean z = true;
-                    Object obj2 = iz2Var.b0;
-                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
-                        z = false;
-                    }
-                    gz2Var3.l(document2, str2, obj2, z, 0, 0);
-                }
-            }
-            iz2Var.d();
+                return;
+            default:
+                gz2 gz2Var2 = this.b;
+                HashMap hashMap = this.c;
+                HashMap hashMap2 = this.d;
+                gz2Var2.o0 = hashMap;
+                gz2Var2.p0 = hashMap2;
+                return;
         }
     }
 }

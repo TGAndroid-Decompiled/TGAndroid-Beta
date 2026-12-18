@@ -1,137 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class dia {
-    public static final el6 b = new el6("Session", null);
-    public final eqd a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class dia extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final cia b;
+    public final boolean[] c;
+    public final boolean d;
+    public final cia e;
+    public final eia f;
 
-    public dia(Context context, String str, String str2) {
-        eqd eqdVar;
-        try {
-            eqdVar = qmd.b(context).b0(str, str2, new old(this));
-        } catch (RemoteException | rn7 e) {
-            qmd.a.a(e, "Unable to call %s on %s.", "newSessionImpl", lnd.class.getSimpleName());
-            eqdVar = null;
-        }
-        this.a = eqdVar;
+    public dia(eia eiaVar, boolean z, cia ciaVar, boolean[] zArr, boolean z2, cia ciaVar2) {
+        this.f = eiaVar;
+        this.a = z;
+        this.b = ciaVar;
+        this.c = zArr;
+        this.d = z2;
+        this.e = ciaVar2;
     }
 
-    public final String a() {
-        n7f.e("Must be called from the main thread.");
-        eqd eqdVar = this.a;
-        if (eqdVar != null) {
-            try {
-                rpd rpdVar = (rpd) eqdVar;
-                Parcel T = rpdVar.T(rpdVar.R(), 3);
-                String readString = T.readString();
-                T.recycle();
-                return readString;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionId", eqd.class.getSimpleName());
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        cia ciaVar;
+        eia eiaVar = this.f;
+        la6 la6Var = eiaVar.s;
+        boolean z = this.a;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        eiaVar.M = f;
+        cm.Z1(eiaVar.c, eiaVar.d, f, eiaVar.e);
+        la6Var.invalidate();
+        if (!z) {
+            eiaVar.w.setAlpha(eiaVar.M);
+        }
+        if (eiaVar.M < 0.5f && !z && (ciaVar = this.b) != null) {
+            boolean[] zArr = this.c;
+            if (!zArr[0]) {
+                zArr[0] = true;
+                ciaVar.run();
             }
         }
-        return null;
-    }
-
-    public final boolean b() {
-        boolean z;
-        n7f.e("Must be called from the main thread.");
-        eqd eqdVar = this.a;
-        if (eqdVar != null) {
-            try {
-                rpd rpdVar = (rpd) eqdVar;
-                Parcel T = rpdVar.T(rpdVar.R(), 5);
-                int i = ewd.a;
-                if (T.readInt() != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnected", eqd.class.getSimpleName());
+        if (!z) {
+            if (this.d) {
+                eiaVar.a.b = false;
+                eiaVar.T.l0.invalidate();
             }
+            v18.e().k(v18.m1, 4);
         }
-        return false;
-    }
-
-    public final boolean c() {
-        boolean z;
-        n7f.e("Must be called from the main thread.");
-        eqd eqdVar = this.a;
-        if (eqdVar != null) {
-            try {
-                rpd rpdVar = (rpd) eqdVar;
-                Parcel T = rpdVar.T(rpdVar.R(), 6);
-                int i = ewd.a;
-                if (T.readInt() != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnecting", eqd.class.getSimpleName());
-            }
+        eiaVar.O = null;
+        la6Var.invalidate();
+        cia ciaVar2 = this.e;
+        if (ciaVar2 != null) {
+            ciaVar2.run();
         }
-        return false;
-    }
-
-    public final void d(int i) {
-        eqd eqdVar = this.a;
-        if (eqdVar == null) {
-            return;
-        }
-        try {
-            rpd rpdVar = (rpd) eqdVar;
-            Parcel R = rpdVar.R();
-            R.writeInt(i);
-            rpdVar.V(R, 13);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", eqd.class.getSimpleName());
-        }
-    }
-
-    public final int e() {
-        n7f.e("Must be called from the main thread.");
-        eqd eqdVar = this.a;
-        if (eqdVar != null) {
-            try {
-                rpd rpdVar = (rpd) eqdVar;
-                Parcel T = rpdVar.T(rpdVar.R(), 17);
-                int readInt = T.readInt();
-                T.recycle();
-                if (readInt >= 211100000) {
-                    rpd rpdVar2 = (rpd) eqdVar;
-                    Parcel T2 = rpdVar2.T(rpdVar2.R(), 18);
-                    int readInt2 = T2.readInt();
-                    T2.recycle();
-                    return readInt2;
-                }
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionStartType", eqd.class.getSimpleName());
-            }
-        }
-        return 0;
-    }
-
-    public final mr5 f() {
-        eqd eqdVar = this.a;
-        if (eqdVar != null) {
-            try {
-                rpd rpdVar = (rpd) eqdVar;
-                Parcel T = rpdVar.T(rpdVar.R(), 1);
-                mr5 T2 = kz7.T(T.readStrongBinder());
-                T.recycle();
-                return T2;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getWrappedObject", eqd.class.getSimpleName());
-            }
-        }
-        return null;
     }
 }

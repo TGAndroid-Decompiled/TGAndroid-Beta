@@ -1,27 +1,38 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.text.Layout;
-public final class g73 {
-    public CharSequence a = null;
-    public Bitmap b = null;
-    public Layout.Alignment c = null;
-    public Layout.Alignment d = null;
-    public float e = -3.4028235E38f;
-    public int f = Integer.MIN_VALUE;
-    public int g = Integer.MIN_VALUE;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public int j = Integer.MIN_VALUE;
-    public float k = -3.4028235E38f;
-    public float l = -3.4028235E38f;
-    public final float m = -3.4028235E38f;
-    public final boolean n = false;
-    public final int o = -16777216;
-    public int p = Integer.MIN_VALUE;
-    public float q;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class g73 extends z73 {
+    public final byte T;
+    public final FrameLayout U;
 
-    public final h73 a() {
-        return new h73(this.a, this.c, this.d, this.b, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, 0);
+    public g73(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.T = b;
+        this.U = frameLayout;
+    }
+
+    @Override
+    public final int getCurrentHeight() {
+        byte b = this.T;
+        FrameLayout frameLayout = this.U;
+        switch (b) {
+            case 0:
+                return j73.a((j73) frameLayout);
+            default:
+                return o73.a((o73) frameLayout);
+        }
+    }
+
+    @Override
+    public final int getCurrentWidth() {
+        byte b = this.T;
+        FrameLayout frameLayout = this.U;
+        switch (b) {
+            case 0:
+                return j73.b((j73) frameLayout);
+            default:
+                return o73.b((o73) frameLayout);
+        }
     }
 }

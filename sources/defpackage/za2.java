@@ -1,48 +1,73 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class za2 implements Runnable {
-    public final byte a;
-    public final fb2 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.ActionBar.e;
+public final class za2 extends xf0 {
+    public final ya2 K;
+    public final e L;
+    public final boolean M;
+    public final f6c N;
+    public final db2 O;
 
-    public za2(fb2 fb2Var, byte b) {
-        this.a = b;
-        this.b = fb2Var;
+    public za2(db2 db2Var, Context context, e eVar, boolean z, f6c f6cVar) {
+        super(context);
+        this.O = db2Var;
+        this.L = eVar;
+        this.M = z;
+        this.N = f6cVar;
+        this.K = new ya2(this);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        fb2 fb2Var = this.b;
-        switch (b) {
-            case 0:
-                fb2Var.m0();
-                return;
-            case 1:
-                fb2Var.l0();
-                return;
-            case 2:
-                fb2Var.b.dismiss();
-                fb2Var.finishFragment();
-                return;
-            case 3:
-                fb2Var.N.setChecked(fb2Var.x0.autotranslation);
-                return;
-            default:
-                fb2Var.e.setImageDrawable(fb2Var.r);
-                fb2Var.c0.o(2131232057, ki6.M0(2131752171, "ChatSetPhotoOrVideo"), true);
-                TLRPC.User user = fb2Var.D0;
-                if (user != null) {
-                    user.photo = null;
-                    fb2Var.getMessagesController().j4(fb2Var.D0, true, false);
+    public final void onDraw(Canvas canvas) {
+        long j;
+        db2 db2Var = this.O;
+        if (db2Var.b && this.e == null) {
+            ya2 ya2Var = this.K;
+            ya2Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            ya2Var.a = true;
+            ya2Var.v = true;
+            ya2Var.J = this.N;
+            Integer num = db2Var.c;
+            if (num != null) {
+                ya2Var.z = num.intValue();
+            }
+            zw1 zw1Var = db2Var.K;
+            if (zw1Var != null) {
+                j = zw1Var.a();
+            } else {
+                e eVar = this.L;
+                if (eVar instanceof lic) {
+                    j = -((lic) eVar).a;
+                } else {
+                    j = 0;
                 }
-                fb2Var.P0 = true;
-                if (fb2Var.S0 == null) {
-                    fb2Var.S0 = new gb9(2131623965, bm.M(50.0f), bm.M(50.0f), false, null);
-                }
-                fb2Var.c0.e.setTranslationX(-bm.M(8.0f));
-                fb2Var.c0.e.setAnimation(fb2Var.S0);
-                return;
+            }
+            mob.h(j, canvas, this.a, ya2Var);
+            return;
         }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.M && getImageReceiver().D()) {
+            accessibilityNodeInfo.setText(on6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, on6.M0(2131747423, null)));
+            return;
+        }
+        accessibilityNodeInfo.setVisibleToUser(false);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.O.b && this.K.a(this, motionEvent)) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

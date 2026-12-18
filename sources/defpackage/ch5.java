@@ -1,28 +1,15 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-public final class ch5 implements Runnable {
-    public final dh5 a;
+import android.graphics.Canvas;
+import android.view.View;
+public interface ch5 {
+    int c(View view);
 
-    public ch5(dh5 dh5Var) {
-        this.a = dh5Var;
-    }
+    void f(Canvas canvas, float f, float f2, float f3, float f4, boolean z);
 
-    @Override
-    public final void run() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && sharedInstance.isMicMute()) {
-            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-            if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || bf2.w(14, sharedInstance.getChat())) {
-                dh5 dh5Var = this.a;
-                bm.g3(dh5Var.f, 90L);
-                try {
-                    dh5Var.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                dh5Var.c = true;
-            }
-        }
-    }
+    int j();
+
+    int n();
+
+    void q(Canvas canvas, View view, long j);
 }

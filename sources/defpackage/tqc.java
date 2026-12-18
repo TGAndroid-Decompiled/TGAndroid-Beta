@@ -1,53 +1,27 @@
 package defpackage;
 
-import android.view.Surface;
-import java.util.List;
-public interface tqc {
-    boolean a();
+import android.graphics.Typeface;
+import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public final class tqc extends sqc {
+    @Override
+    public final Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance(this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            nhc.n(e);
+            return null;
+        }
+    }
 
-    Surface b();
-
-    void c(float f);
-
-    void d(Surface surface, lwa lwaVar);
-
-    void e();
-
-    void f();
-
-    void g(is4 is4Var, long j, int i, List list);
-
-    void h(long j);
-
-    void i();
-
-    void j(int i);
-
-    void k();
-
-    boolean l(long j, tt6 tt6Var);
-
-    boolean m(is4 is4Var);
-
-    void n(boolean z);
-
-    void o(List list);
-
-    void p(long j, long j2);
-
-    void q(boolean z);
-
-    boolean r(boolean z);
-
-    void release();
-
-    void s(fpc fpcVar);
-
-    void t();
-
-    void u(pd3 pd3Var);
-
-    boolean v();
-
-    void w();
+    @Override
+    public final Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), String.class, cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
+    }
 }

@@ -1,35 +1,17 @@
 package defpackage;
-public final class p16 extends fqb implements jw4 {
-    public Object a;
-    public final ws8 b;
-    public final Long c;
 
-    public p16(ws8 ws8Var, Long l, qz2 qz2Var) {
-        super(2, qz2Var);
-        this.b = ws8Var;
-        this.c = l;
-    }
+import android.content.ClipDescription;
+import android.net.Uri;
+public interface p16 {
+    Uri d();
 
-    @Override
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        p16 p16Var = new p16(this.b, this.c, qz2Var);
-        p16Var.a = obj;
-        return p16Var;
-    }
+    void e();
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        qjc qjcVar = qjc.a;
-        ((p16) create((gq7) obj, (qz2) obj2)).invokeSuspend(qjcVar);
-        return qjcVar;
-    }
+    Uri f();
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        e9f.b(obj);
-        gq7 gq7Var = (gq7) this.a;
-        gq7Var.getClass();
-        gq7Var.d(this.b, this.c);
-        return qjc.a;
-    }
+    ClipDescription getDescription();
+
+    Object h();
+
+    void j();
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class kmf {
+public final class kmf extends kpd {
 }

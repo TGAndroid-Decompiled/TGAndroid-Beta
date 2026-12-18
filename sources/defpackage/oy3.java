@@ -1,158 +1,174 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.text.style.ImageSpan;
-import j$.util.Objects;
-public final class oy3 extends ImageSpan {
-    public Paint.FontMetricsInt a;
-    public float b;
-    public int c;
-    public String d;
-    public boolean e;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.logging.Logger;
+public final class oy3 extends mh0 {
+    public static final Logger p = Logger.getLogger(oy3.class.getName());
+    public int d;
+    public int e;
     public int f;
-    public boolean h;
-    public float n;
-    public float r;
-
-    public static void a(Paint.FontMetricsInt fontMetricsInt, int i) {
-        int i2 = fontMetricsInt.descent;
-        int i3 = fontMetricsInt.ascent;
-        int i4 = i2 - i3;
-        if (i <= i4) {
-            return;
-        }
-        int i5 = i - i4;
-        int i6 = (i5 + 1) / 2;
-        int i7 = i3 - i6;
-        fontMetricsInt.ascent = i7;
-        fontMetricsInt.descent = i2 + (i5 - i6);
-        fontMetricsInt.top = Math.min(fontMetricsInt.top, i7);
-        fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
-    }
+    public int g;
+    public int h;
+    public int i;
+    public String j;
+    public int k;
+    public int l;
+    public td3 m;
+    public l8a n;
+    public ArrayList o;
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z;
-        this.n = jo4.A(this.b, this.c, 2.0f, f);
-        this.r = ((i5 - i3) / 2.0f) + i3;
-        boolean z2 = true;
-        this.h = true;
-        if (paint.getAlpha() != 255 && ry3.n) {
-            getDrawable().setAlpha(paint.getAlpha());
-            z = true;
-        } else {
-            z = false;
+    public final void b(ByteBuffer byteBuffer) {
+        int i;
+        int i2;
+        this.d = dcf.f(byteBuffer);
+        int a = dcf.a(byteBuffer.get());
+        int i3 = a >>> 7;
+        this.e = i3;
+        this.f = (a >>> 6) & 1;
+        this.g = (a >>> 5) & 1;
+        this.h = a & 31;
+        if (i3 == 1) {
+            this.k = dcf.f(byteBuffer);
         }
-        float f2 = ry3.m;
-        int i6 = this.c;
-        float f3 = f2 - ((i6 - (this.b * i6)) / 2.0f);
-        if (f3 != 0.0f) {
-            canvas.save();
-            canvas.translate(0.0f, f3);
-        } else {
-            z2 = false;
-        }
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        if (z2) {
-            canvas.restore();
-        }
-        if (z) {
-            getDrawable().setAlpha(255);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && oy3.class == obj.getClass()) {
-            oy3 oy3Var = (oy3) obj;
-            if (Float.compare(this.b, oy3Var.b) == 0 && this.c == oy3Var.c && Objects.equals(this.d, oy3Var.d)) {
-                return true;
+        if (this.f == 1) {
+            int a2 = dcf.a(byteBuffer.get());
+            this.i = a2;
+            byte[] bArr = new byte[a2];
+            byteBuffer.get(bArr);
+            try {
+                this.j = new String(bArr, "UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
             }
         }
-        return false;
+        if (this.g == 1) {
+            this.l = dcf.f(byteBuffer);
+        }
+        int i4 = this.c + 4;
+        int i5 = 0;
+        if (this.e == 1) {
+            i = 2;
+        } else {
+            i = 0;
+        }
+        int i6 = i4 + i;
+        if (this.f == 1) {
+            i2 = this.i + 1;
+        } else {
+            i2 = 0;
+        }
+        int i7 = i6 + i2;
+        if (this.g == 1) {
+            i5 = 2;
+        }
+        int i8 = i7 + i5;
+        int position = byteBuffer.position();
+        int a3 = a();
+        int i9 = i8 + 2;
+        Logger logger = p;
+        if (a3 > i9) {
+            mh0 a4 = i58.a(-1, byteBuffer);
+            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
+            int a5 = a4.a();
+            byteBuffer.position(position + a5);
+            i8 += a5;
+            if (a4 instanceof td3) {
+                this.m = (td3) a4;
+            }
+        }
+        int position2 = byteBuffer.position();
+        if (a() > i8 + 2) {
+            mh0 a6 = i58.a(-1, byteBuffer);
+            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
+            int a7 = a6.a();
+            byteBuffer.position(position2 + a7);
+            i8 += a7;
+            if (a6 instanceof l8a) {
+                this.n = (l8a) a6;
+            }
+        } else {
+            logger.warning("SLConfigDescriptor is missing!");
+        }
+        while (a() - i8 > 2) {
+            int position3 = byteBuffer.position();
+            mh0 a8 = i58.a(-1, byteBuffer);
+            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
+            int a9 = a8.a();
+            byteBuffer.position(position3 + a9);
+            i8 += a9;
+            this.o.add(a8);
+        }
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        boolean z;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        Paint.FontMetricsInt fontMetricsInt2 = fontMetricsInt;
-        if (this.e && fontMetricsInt2 != null) {
-            z = true;
+    public final int c() {
+        int i;
+        if (this.e > 0) {
+            i = 7;
         } else {
-            z = false;
+            i = 5;
         }
-        if (z) {
-            i3 = fontMetricsInt2.top;
-            i4 = fontMetricsInt2.ascent;
-            i5 = fontMetricsInt2.descent;
-            i6 = fontMetricsInt2.bottom;
-            i7 = fontMetricsInt2.leading;
+        if (this.f > 0) {
+            i += this.i + 1;
+        }
+        if (this.g > 0) {
+            i += 2;
+        }
+        s50 s50Var = this.m.j;
+        int i2 = 0;
+        if (s50Var != null) {
+            if (s50Var.e == 2) {
+                i2 = 4;
+            } else {
+                nhc.i("can't serialize that yet");
+                return 0;
+            }
+        }
+        this.n.getClass();
+        return i2 + 15 + i + 3;
+    }
+
+    public final boolean equals(java.lang.Object r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oy3.equals(java.lang.Object):boolean");
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4 = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
+        String str = this.j;
+        int i5 = 0;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i6 = (((((i4 + i) * 961) + this.k) * 31) + this.l) * 31;
+        td3 td3Var = this.m;
+        if (td3Var != null) {
+            i2 = td3Var.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        l8a l8aVar = this.n;
+        if (l8aVar != null) {
+            i3 = l8aVar.d;
         } else {
             i3 = 0;
-            i4 = 0;
-            i5 = 0;
-            i6 = 0;
-            i7 = 0;
         }
-        if (fontMetricsInt2 == null) {
-            fontMetricsInt2 = new Paint.FontMetricsInt();
+        int i8 = (i7 + i3) * 31;
+        ArrayList arrayList = this.o;
+        if (arrayList != null) {
+            i5 = arrayList.hashCode();
         }
-        Paint.FontMetricsInt fontMetricsInt3 = fontMetricsInt2;
-        int i8 = (int) (this.b * this.c);
-        Paint.FontMetricsInt fontMetricsInt4 = this.a;
-        if (fontMetricsInt4 == null) {
-            int size = super.getSize(paint, charSequence, i, i2, fontMetricsInt3);
-            int M = bm.M(8.0f);
-            int M2 = bm.M(10.0f);
-            int i9 = (-M2) - M;
-            fontMetricsInt3.top = i9;
-            int i10 = M2 - M;
-            fontMetricsInt3.bottom = i10;
-            fontMetricsInt3.ascent = i9;
-            fontMetricsInt3.leading = 0;
-            fontMetricsInt3.descent = i10;
-            if (z) {
-                fontMetricsInt3.top = i3;
-                fontMetricsInt3.ascent = i4;
-                fontMetricsInt3.descent = i5;
-                fontMetricsInt3.bottom = i6;
-                fontMetricsInt3.leading = i7;
-                a(fontMetricsInt3, this.f);
-            }
-            return size;
-        }
-        fontMetricsInt3.ascent = fontMetricsInt4.ascent;
-        fontMetricsInt3.descent = fontMetricsInt4.descent;
-        fontMetricsInt3.top = fontMetricsInt4.top;
-        fontMetricsInt3.bottom = fontMetricsInt4.bottom;
-        if (getDrawable() != null) {
-            getDrawable().setBounds(0, 0, i8, i8);
-        }
-        if (z) {
-            fontMetricsInt3.top = i3;
-            fontMetricsInt3.ascent = i4;
-            fontMetricsInt3.descent = i5;
-            fontMetricsInt3.bottom = i6;
-            fontMetricsInt3.leading = i7;
-            a(fontMetricsInt3, this.f);
-        }
-        return i8;
+        return i8 + i5;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        if (getDrawable() instanceof ny3) {
-            ((ny3) getDrawable()).b = textPaint.getColor() & 285212671;
-        }
-        super.updateDrawState(textPaint);
+    public final String toString() {
+        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
     }
 }

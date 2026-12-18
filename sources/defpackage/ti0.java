@@ -1,5 +1,7 @@
 package defpackage;
-
-import java.io.IOException;
-public final class ti0 extends IOException {
+public final class ti0 extends y1 {
+    @Override
+    public final long getContentSize() {
+        return 0L;
+    }
 }

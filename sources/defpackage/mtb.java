@@ -1,98 +1,94 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class mtb extends FrameLayout {
-    public final ptb a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+public abstract class mtb {
+    public float b;
+    public wva d;
+    public ImageReceiver e;
+    public el8 f;
+    public boolean a = false;
+    public final RectF c = new RectF();
 
-    public mtb(ptb ptbVar, View view, boolean z) {
-        super(ptbVar.getContext());
-        this.d = false;
-        this.e = true;
-        this.a = ptbVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(bm.M(12.66f), bm.M(9.33f), bm.M(12.66f), bm.M(9.33f));
+    public static ktb b(xva xvaVar) {
+        if (xvaVar == null) {
+            return null;
         }
-        addView(view, l3f.c(-1.0f, -1));
+        xf0 imageView = xvaVar.getImageView();
+        ktb ktbVar = new ktb(imageView, (byte) 2);
+        int[] iArr = new int[2];
+        imageView.getLocationOnScreen(iArr);
+        int i = iArr[0];
+        float height = imageView.getHeight() + iArr[1];
+        RectF rectF = ktbVar.c;
+        rectF.set(i, iArr[1], imageView.getWidth() + i, height);
+        ktbVar.d = new wva(imageView.getContext(), null, false, 2131231624, xvaVar.H);
+        ktbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
+        return ktbVar;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        Path path;
-        float f4;
-        Path path2;
-        Path path3;
-        boolean z = this.b;
-        ptb ptbVar = this.a;
-        if (!z && !this.c) {
-            float f5 = ptbVar.h;
-            float f6 = ptbVar.h;
-            canvas2 = canvas;
-            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, ptbVar.e);
-        } else {
-            canvas2 = canvas;
-            float M = bm.M(10.0f);
-            float[] fArr = ptbVar.c;
-            float f7 = ptbVar.h;
-            boolean z2 = this.b;
-            if (z2 && this.d) {
-                f = M;
-            } else {
-                f = 0.0f;
+    public static ltb c(yl3 yl3Var) {
+        if (yl3Var != null) {
+            ImageReceiver imageReceiver = yl3Var.r;
+            if (yl3Var.getRootView() != null) {
+                float f = imageReceiver.Q0;
+                ltb ltbVar = new ltb(yl3Var, f / 2.0f);
+                int[] iArr = new int[2];
+                float[] fArr = new float[2];
+                yl3Var.getRootView().getLocationOnScreen(iArr);
+                cm.s1(yl3Var, (ViewGroup) yl3Var.getRootView(), fArr);
+                float f2 = iArr[0] + fArr[0] + imageReceiver.O0;
+                float f3 = iArr[1] + fArr[1] + imageReceiver.P0;
+                RectF rectF = ltbVar.c;
+                rectF.set(f2, f3, f2 + f, f + f3);
+                ltbVar.e = imageReceiver;
+                ltbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
+                return ltbVar;
             }
-            fArr[1] = f;
-            fArr[0] = f;
-            if (z2 && this.e) {
-                f2 = M;
-            } else {
-                f2 = 0.0f;
-            }
-            fArr[3] = f2;
-            fArr[2] = f2;
-            boolean z3 = this.c;
-            if (z3 && this.e) {
-                f3 = M;
-            } else {
-                f3 = 0.0f;
-            }
-            fArr[5] = f3;
-            fArr[4] = f3;
-            if (!z3 || !this.d) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = ptbVar.b;
-            path.rewind();
-            RectF rectF = bm.P;
-            float width = getWidth() - f7;
-            float height = getHeight();
-            if (this.c) {
-                f4 = -1.0f;
-            } else {
-                f4 = 1.0f;
-            }
-            rectF.set(f7, f7, width, (f4 * f7) + height);
-            if (!this.e) {
-                rectF.right += ptbVar.f;
-            }
-            path2 = ptbVar.b;
-            path2.addRoundRect(rectF, ptbVar.c, Path.Direction.CW);
-            path3 = ptbVar.b;
-            canvas2.drawPath(path3, ptbVar.e);
+            return null;
         }
-        super.onDraw(canvas2);
+        return null;
+    }
+
+    public static ktb d(kub kubVar) {
+        xl8 currentPeerView;
+        el8 el8Var;
+        float x;
+        if (kubVar != null) {
+            ktb ktbVar = new ktb(kubVar, (byte) 1);
+            aub aubVar = kubVar.r0;
+            if (aubVar != null && (currentPeerView = aubVar.getCurrentPeerView()) != null && (el8Var = currentPeerView.G0) != null) {
+                ytb ytbVar = kubVar.s;
+                float f = 0.0f;
+                if (ytbVar == null) {
+                    x = 0.0f;
+                } else {
+                    x = ytbVar.getX();
+                }
+                ytb ytbVar2 = kubVar.s;
+                if (ytbVar2 != null) {
+                    f = ytbVar2.getY();
+                }
+                ktbVar.c.set(el8Var.getX() + currentPeerView.getX() + kubVar.b0 + x + kubVar.w.getLeft(), el8Var.getY() + currentPeerView.getY() + kubVar.a0 + f + kubVar.w.getTop(), (((x + kubVar.b0) + kubVar.w.getRight()) - (kubVar.w.getWidth() - currentPeerView.getRight())) - (currentPeerView.getWidth() - el8Var.getRight()), (((f + kubVar.a0) + kubVar.w.getBottom()) - (kubVar.w.getHeight() - currentPeerView.getBottom())) - (currentPeerView.getHeight() - el8Var.getBottom()));
+                ktbVar.a = true;
+                ktbVar.b = cm.M(8.0f);
+                xl8 x2 = kubVar.x();
+                if (x2 != null) {
+                    ktbVar.f = x2.G0;
+                }
+                return ktbVar;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public abstract void e();
+
+    public abstract void f(boolean z);
+
+    public void a(Canvas canvas, float f) {
     }
 }

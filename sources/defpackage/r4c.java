@@ -1,6 +1,12 @@
 package defpackage;
-public enum r4c extends e7c {
-    public r4c() {
-        super("RCDATAEndTagOpen", 11);
-    }
+public interface r4c {
+    int getBottom();
+
+    int getTop();
+
+    float getX();
+
+    float getY();
+
+    void invalidate();
 }

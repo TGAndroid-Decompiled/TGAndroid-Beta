@@ -1,38 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class fp0 implements cnc {
-    public final jp0 a;
-    public final TL_stories.TL_prepaidStarsGiveaway b;
-    public final long c;
-    public final long d;
-    public final TL_stories.PrepaidGiveaway e;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class fp0 implements Runnable {
+    public final byte a;
+    public final TLRPC.Chat b;
+    public final int c;
+    public final ArrayList d;
+    public final yvc e;
 
-    public fp0(jp0 jp0Var, TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway, long j, long j2, TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        this.a = jp0Var;
-        this.b = tL_prepaidStarsGiveaway;
-        this.c = j;
-        this.d = j2;
-        this.e = prepaidGiveaway;
+    public fp0(TLRPC.Chat chat, int i, ArrayList arrayList, yvc yvcVar, byte b) {
+        this.a = b;
+        this.b = chat;
+        this.c = i;
+        this.d = arrayList;
+        this.e = yvcVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        Void r6 = (Void) obj;
-        jp0 jp0Var = this.a;
-        jp0Var.dismiss();
-        if (this.b != null) {
-            e S = LaunchActivity.S();
-            if (S != null) {
-                gw1 da = gw1.da(this.c);
-                da.whenFullyVisible(new gp0(da, this.d, (byte) 0));
-                S.presentFragment(da);
+    public final void run() {
+        byte b = this.a;
+        yvc yvcVar = this.e;
+        ArrayList arrayList = this.d;
+        int i = this.c;
+        TLRPC.Chat chat = this.b;
+        switch (b) {
+            case 0:
+                if (chat == null) {
+                    np0.o(i, arrayList);
+                }
+                yvcVar.a(arrayList);
                 return;
-            }
-            return;
+            default:
+                if (chat == null) {
+                    np0.o(i, arrayList);
+                }
+                yvcVar.a(arrayList);
+                return;
         }
-        bm.g3(new d40(jp0Var, this.e, (byte) 14), 220L);
     }
 }

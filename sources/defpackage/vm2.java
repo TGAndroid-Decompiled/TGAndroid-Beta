@@ -1,36 +1,23 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class vm2 extends MetricAffectingSpan {
-    public static final Typeface[] c;
-    public final int a;
-    public final int b;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class vm2 {
+    public static final int e = 0;
+    public final oac a;
+    public final List b;
+    public final ma5 c;
+    public final String d;
 
     static {
-        Typeface typeface = Typeface.MONOSPACE;
-        c = new Typeface[]{typeface, Typeface.create(typeface, 1), Typeface.create(typeface, 2), Typeface.create(typeface, 3)};
+        DesugarCollections.unmodifiableList(new ArrayList());
     }
 
-    public vm2(int i) {
-        int i2;
-        this.b = i;
-        if ((i & 256) != 0) {
-            i2 = 1;
-        } else {
-            i2 = 0;
-        }
-        this.a = i2 | ((i & 512) != 0 ? 2 : 0);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        updateMeasureState(textPaint);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTypeface(c[this.a]);
+    public vm2(oac oacVar, List list, ma5 ma5Var, String str) {
+        this.a = oacVar;
+        this.b = list;
+        this.c = ma5Var;
+        this.d = str;
     }
 }

@@ -1,26 +1,53 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gv7 extends c4 {
-    public static final Parcelable.Creator<gv7> CREATOR = new rvf((byte) 9);
-    public final String a;
-    public final int b;
-    public final String c;
+import androidx.datastore.core.NativeSharedCounter;
+public final class gv7 extends gyb implements l05 {
+    public final byte a;
+    public final kv7 b;
 
-    public gv7(String str, int i, String str2) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
+    public gv7(kv7 kv7Var, v03 v03Var, byte b) {
+        super(2, v03Var);
+        this.a = b;
+        this.b = kv7Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 2, this.a);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        q9f.l(parcel, 4, this.c);
-        q9f.s(parcel, r);
+    public final v03 create(Object obj, v03 v03Var) {
+        byte b = this.a;
+        kv7 kv7Var = this.b;
+        switch (b) {
+            case 0:
+                return new gv7(kv7Var, v03Var, (byte) 0);
+            default:
+                return new gv7(kv7Var, v03Var, (byte) 1);
+        }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fsc fscVar = fsc.a;
+        q13 q13Var = (q13) obj;
+        v03 v03Var = (v03) obj2;
+        switch (b) {
+            case 0:
+                return ((gv7) create(q13Var, v03Var)).invokeSuspend(fscVar);
+            default:
+                return ((gv7) create(q13Var, v03Var)).invokeSuspend(fscVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = iwa.b;
+        kv7 kv7Var = this.b;
+        wjf.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((iwa) kv7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((iwa) kv7Var.i.getValue()).a));
+        }
     }
 }

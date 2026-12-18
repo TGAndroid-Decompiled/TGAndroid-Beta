@@ -1,96 +1,67 @@
 package defpackage;
-public final class zqe extends ryd {
-    private static volatile v8e zzbg;
-    private static final zqe zzbiv;
-    private int zzbb;
-    private String zzbis = "";
-    private long zzbit;
-    private long zzbiu;
-    private int zzya;
+public final class zqe extends odf {
+    private static final zqe zzf;
+    private static volatile dmf zzg;
+    private int zzc;
+    private String zzd = "";
+    private String zze = "";
 
     static {
         zqe zqeVar = new zqe();
-        zzbiv = zqeVar;
-        ryd.c(zqe.class, zqeVar);
+        zzf = zqeVar;
+        odf.g(zqe.class, zqeVar);
     }
 
-    public static yqe j() {
-        return (yqe) ((pyd) zzbiv.a(5));
+    public static yqe k() {
+        return (yqe) ((kdf) zzf.d(5));
     }
 
     @Override
-    public final Object a(int i) {
-        v8e v8eVar;
-        switch (kre.a[i - 1]) {
+    public final Object d(int i) {
+        dmf dmfVar;
+        switch (mse.a[i - 1]) {
             case 1:
                 return new zqe();
             case 2:
-                return new pyd(zzbiv);
+                return new kdf(zzf);
             case 3:
-                return new aae(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
+                return new smf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
             case 4:
-                return zzbiv;
+                return zzf;
             case 5:
-                v8e v8eVar2 = zzbg;
-                if (v8eVar2 == null) {
+                dmf dmfVar2 = zzg;
+                if (dmfVar2 == null) {
                     synchronized (zqe.class) {
-                        v8e v8eVar3 = zzbg;
-                        v8eVar = v8eVar3;
-                        if (v8eVar3 == null) {
+                        dmf dmfVar3 = zzg;
+                        dmfVar = dmfVar3;
+                        if (dmfVar3 == null) {
                             ?? obj = new Object();
-                            zzbg = obj;
-                            v8eVar = obj;
+                            zzg = obj;
+                            dmfVar = obj;
                         }
                     }
-                    return v8eVar;
+                    return dmfVar;
                 }
-                return v8eVar2;
+                return dmfVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                bbd.b();
+                hpd.a();
                 break;
         }
         return null;
     }
 
-    public final int e() {
-        return this.zzya;
+    public final void j(String str) {
+        str.getClass();
+        this.zzc |= 1;
+        this.zzd = str;
     }
 
-    public final boolean f() {
-        if ((this.zzbb & 1) == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String g() {
-        return this.zzbis;
-    }
-
-    public final long h() {
-        return this.zzbit;
-    }
-
-    public final long i() {
-        return this.zzbiu;
-    }
-
-    public final void k(String str) {
-        this.zzbb |= 2;
-        this.zzbis = str;
-    }
-
-    public final void l(long j) {
-        this.zzbb |= 4;
-        this.zzbit = j;
-    }
-
-    public final void m(long j) {
-        this.zzbb |= 8;
-        this.zzbiu = j;
+    public final void m(String str) {
+        this.zzc |= 2;
+        this.zze = str;
     }
 }

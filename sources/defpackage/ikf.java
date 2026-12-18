@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class ikf {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
+public final class ikf implements j58 {
+    public static final ikf a = new Object();
+
+    static {
+        cyb.w(cyb.n(i8e.class, new d6e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

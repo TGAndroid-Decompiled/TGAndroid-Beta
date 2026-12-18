@@ -1,190 +1,135 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.ui.web.HttpGetFileTask;
-public final class yi0 {
-    public static yi0 m;
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public String f;
-    public boolean h;
-    public boolean j;
-    public float k;
-    public HttpGetFileTask l;
-    public boolean g = true;
-    public final wi0 i = new wi0(this, (byte) 0);
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class yi0 extends Drawable {
+    public TextPaint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final float e;
+    public float f;
+    public float g;
+    public final RectF h;
+    public ValueAnimator i;
 
     public yi0() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("beta", 0);
-        this.a = sharedPreferences.getString("version", null);
-        this.b = sharedPreferences.getInt("versionCode", 0);
-        this.c = sharedPreferences.getString("changelog", null);
-        this.d = sharedPreferences.getString("path", null);
-        this.e = sharedPreferences.getLong("lastCheck", 0L);
-        if (d() < this.b && (TextUtils.isEmpty(this.d) || new File(this.d).exists())) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = 1.0f;
+        this.f = 0.0f;
+        this.g = 1.0f;
+        this.h = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
+    }
+
+    public final void a(boolean z, float f) {
+        float max = Math.max(Math.min(f, 1.0f), 0.0f);
+        ValueAnimator valueAnimator = this.i;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.i = null;
+        }
+        if (!z) {
+            this.g = max;
+            invalidateSelf();
             return;
         }
-        this.a = null;
-        this.b = 0;
-        this.d = null;
-        this.c = null;
-        this.e = 0L;
-        f();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.g, max);
+        this.i = ofFloat;
+        ofFloat.addUpdateListener(new f0(this, (byte) 14));
+        this.i.addListener(new v7(this, max, (byte) 1));
+        this.i.setInterpolator(i83.h);
+        this.i.setDuration(200L);
+        this.i.start();
     }
 
-    public static String c() {
-        try {
-            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return "";
-        }
-    }
-
-    public static int d() {
-        try {
-            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return 0;
-        }
-    }
-
-    public static yi0 e() {
-        yi0 yi0Var = m;
-        if (yi0Var == null) {
-            yi0 yi0Var2 = new yi0();
-            m = yi0Var2;
-            return yi0Var2;
-        }
-        return yi0Var;
-    }
-
-    public final void a(Runnable runnable, boolean z) {
-        long j;
-        if (!this.h) {
-            if (this.g) {
-                z = true;
+    @Override
+    public final void draw(Canvas canvas) {
+        if (getBounds() != null) {
+            int i = getBounds().left;
+            int i2 = getBounds().top + ((int) this.f);
+            int width = getBounds().width();
+            int height = getBounds().height();
+            int centerX = getBounds().centerX();
+            int centerY = getBounds().centerY() + ((int) this.f);
+            TextPaint textPaint = this.a;
+            Paint paint = this.d;
+            Paint paint2 = this.c;
+            Paint paint3 = this.b;
+            if (textPaint != null) {
+                int color = textPaint.getColor();
+                paint3.setColor(color);
+                paint2.setColor(color);
+                paint.setColor(color);
             }
-            if (!z) {
-                long currentTimeMillis = System.currentTimeMillis() - this.e;
-                if (a.x) {
-                    j = 86400000;
-                } else {
-                    boolean z2 = o21.a;
-                    j = 1200000;
-                }
-                if (currentTimeMillis < j) {
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
+            float f = this.e;
+            if (f != 1.0f) {
+                canvas.save();
+                canvas.scale(f, f, centerX, centerY);
             }
-            this.h = true;
-            this.g = false;
-            new ap5(new y0(this, runnable, (byte) 4)).execute("null");
+            paint3.setStrokeWidth(cm.O(1.1f));
+            float f2 = i;
+            float f3 = width;
+            float f4 = i2;
+            float f5 = height;
+            RectF rectF = this.h;
+            rectF.set((((f3 - cm.O(16.33f)) / 2.0f) + f2) - cm.O(1.33f), ((f5 - cm.O(10.33f)) / 2.0f) + f4, (((cm.O(16.33f) + f3) / 2.0f) + f2) - cm.O(1.33f), ((cm.O(10.33f) + f5) / 2.0f) + f4);
+            canvas.drawRoundRect(rectF, cm.O(2.33f), cm.O(2.33f), paint3);
+            rectF.set((((f3 - cm.O(13.0f)) / 2.0f) + f2) - cm.O(1.66f), ((f5 - cm.O(7.33f)) / 2.0f) + f4, Math.max(cm.O(1.1f), cm.O(13.0f) * this.g) + ((((f3 - cm.O(13.0f)) / 2.0f) + f2) - cm.O(1.66f)), ((cm.O(7.33f) + f5) / 2.0f) + f4);
+            canvas.drawRoundRect(rectF, cm.O(0.83f), cm.O(0.83f), paint);
+            float f6 = centerY;
+            rectF.set((((cm.O(17.5f) + f3) - cm.O(4.66f)) / 2.0f) + f2, f6 - cm.O(2.65f), ((cm.O(4.66f) + (cm.O(17.5f) + f3)) / 2.0f) + f2, cm.O(2.65f) + f6);
+            canvas.drawArc(rectF, -90.0f, 180.0f, false, paint2);
+            if (f != 1.0f) {
+                canvas.restore();
+            }
         }
     }
 
-    public final void b(boolean z) {
-        if (!this.j && TextUtils.isEmpty(this.d)) {
-            this.j = true;
-            this.k = 0.0f;
-            uv7.e().k(uv7.W4, new Object[0]);
-            if (TextUtils.isEmpty(this.f)) {
-                if (!z) {
-                    a(new wi0(this, (byte) 1), true);
-                    return;
-                } else {
-                    this.j = false;
-                    return;
-                }
-            }
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new cnc(this) {
-                public final yi0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void a(Object obj) {
-                    byte b = r2;
-                    yi0 yi0Var = this.b;
-                    switch (b) {
-                        case 0:
-                            bm.f3(new d40(yi0Var, (File) obj, (byte) 7));
-                            return;
-                        default:
-                            yi0Var.k = ((Float) obj).floatValue();
-                            uv7.e().k(300, new Object[0]);
-                            return;
-                    }
-                }
-            }, new cnc(this) {
-                public final yi0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void a(Object obj) {
-                    byte b = r2;
-                    yi0 yi0Var = this.b;
-                    switch (b) {
-                        case 0:
-                            bm.f3(new d40(yi0Var, (File) obj, (byte) 7));
-                            return;
-                        default:
-                            yi0Var.k = ((Float) obj).floatValue();
-                            uv7.e().k(300, new Object[0]);
-                            return;
-                    }
-                }
-            }).setOverrideExtension("apk");
-            this.l = overrideExtension;
-            overrideExtension.execute(this.f);
-        }
+    @Override
+    public final int getIntrinsicHeight() {
+        return cm.M(this.e * 24.0f);
     }
 
-    public final void f() {
-        SharedPreferences.Editor edit = a.b.getSharedPreferences("beta", 0).edit();
-        if (TextUtils.isEmpty(this.a)) {
-            edit.remove("version");
-        } else {
-            edit.putString("version", this.a);
-        }
-        if (TextUtils.isEmpty(this.c)) {
-            edit.remove("changelog");
-        } else {
-            edit.putString("changelog", this.c);
-        }
-        int i = this.b;
-        if (i == 0) {
-            edit.remove("versionCode");
-        } else {
-            edit.putInt("versionCode", i);
-        }
-        if (TextUtils.isEmpty(this.d)) {
-            edit.remove("path");
-        } else {
-            edit.putString("path", this.d);
-        }
-        long j = this.e;
-        if (j == 0) {
-            edit.remove("lastCheck");
-        } else {
-            edit.putLong("lastCheck", j);
-        }
-        edit.apply();
+    @Override
+    public final int getIntrinsicWidth() {
+        return cm.M(this.e * 24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
+        this.d.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+    }
+
+    public yi0(float f, int i) {
+        this();
+        a(false, f);
+        this.b.setColor(-1);
+        this.c.setColor(-1);
+        this.d.setColor(i);
+        this.e = 1.3f;
+        invalidateSelf();
     }
 }

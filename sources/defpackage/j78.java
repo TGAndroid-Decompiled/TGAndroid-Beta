@@ -1,22 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class j78 extends FrameLayout {
-    public final jb9 a;
+public final class j78 implements yvc {
+    public final byte a;
+    public final Context b;
+    public final int c;
+    public final f6c d;
+    public final i78 e;
 
-    public j78(Context context) {
-        super(context);
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setOnClickListener(new gc7(this, (byte) 9));
-        int M = bm.M(120.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
-        layoutParams.gravity = 1;
-        addView((View) imageView, layoutParams);
-        setPadding(0, bm.M(32.0f), 0, 0);
-        setLayoutParams(new tg9(-1, -2));
+    public j78(Context context, int i, f6c f6cVar, i78 i78Var, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = i;
+        this.d = f6cVar;
+        this.e = i78Var;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        i78 i78Var = this.e;
+        switch (b) {
+            case 0:
+                d51 j = i78Var.j();
+                j88.v(this.b, this.c, this.d, j, (String) obj, null);
+                return;
+            default:
+                d51 j2 = i78Var.j();
+                j88.v(this.b, this.c, this.d, j2, (String) obj, null);
+                return;
+        }
     }
 }

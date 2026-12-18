@@ -1,27 +1,32 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class dx0 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final fy0 b;
+import android.view.KeyEvent;
+import android.webkit.JsPromptResult;
+import android.widget.TextView;
+public final class dx0 implements TextView.OnEditorActionListener {
+    public final boolean[] a;
+    public final JsPromptResult b;
+    public final lz3 c;
+    public final ee d;
 
-    public dx0(fy0 fy0Var, byte b) {
-        this.a = b;
-        this.b = fy0Var;
+    public dx0(boolean[] zArr, JsPromptResult jsPromptResult, lz3 lz3Var, ee eeVar) {
+        this.a = zArr;
+        this.b = jsPromptResult;
+        this.c = lz3Var;
+        this.d = eeVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        fy0 fy0Var = this.b;
-        switch (b) {
-            case 0:
-                fy0Var.S0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fy0Var.h();
-                return;
-            default:
-                fy0Var.F.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
+        boolean[] zArr = this.a;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            this.b.confirm(this.c.getText().toString());
+            this.d.dismiss();
+        }
+        return true;
     }
 }

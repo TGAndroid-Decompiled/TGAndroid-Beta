@@ -1,17 +1,6 @@
 package defpackage;
-public final class s4f implements iz7 {
-    public static final s4f a = new Object();
-
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class s4f {
+    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s4f.a(android.content.Context, java.lang.String, java.lang.String):int");
     }
 }

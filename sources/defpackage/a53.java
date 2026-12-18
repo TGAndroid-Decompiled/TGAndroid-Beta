@@ -1,6 +1,12 @@
 package defpackage;
-public interface a53 {
-    void M(Object obj);
 
-    void onResult(Object obj);
+import android.os.Bundle;
+public abstract class a53 {
+    public final Bundle a;
+
+    public a53(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        this.a = bundle;
+    }
 }

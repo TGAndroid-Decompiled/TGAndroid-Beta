@@ -1,84 +1,129 @@
 package defpackage;
 
-import android.content.res.Configuration;
-import android.os.Build;
-import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
+import java.nio.charset.Charset;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.ServiceConfigurationError;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class lfe {
-    public static mi6 a(Configuration configuration) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new mi6(new pi6(ui0.j(configuration)));
-        }
-        return mi6.a(configuration.locale);
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class lfe extends LinkedHashMap {
+    public static final lfe b;
+    public boolean a = true;
+
+    static {
+        lfe lfeVar = new lfe();
+        b = lfeVar;
+        lfeVar.a = false;
     }
 
-    public static ide b() {
-        String str;
-        ClassLoader classLoader = lfe.class.getClassLoader();
-        if (!ide.class.equals(ide.class)) {
-            if (!ide.class.getPackage().equals(lfe.class.getPackage())) {
-                ji6.j(ide.class.getName());
-                return null;
+    public static int c(Object obj) {
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            int length = bArr.length;
+            Charset charset = g9e.a;
+            int i = length;
+            for (byte b2 : bArr) {
+                i = (i * 31) + b2;
             }
-            str = ide.class.getPackage().getName() + ".BlazeGenerated" + ide.class.getSimpleName() + "Loader";
+            if (i == 0) {
+                return 1;
+            }
+            return i;
+        } else if (!(obj instanceof hxe)) {
+            return obj.hashCode();
         } else {
-            str = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+            hpd.a();
+            return 0;
         }
-        try {
-            try {
-                try {
-                    zu2.t(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
-                    throw null;
-                } catch (IllegalAccessException e) {
-                    throw new IllegalStateException(e);
-                } catch (InstantiationException e2) {
-                    throw new IllegalStateException(e2);
-                }
-            } catch (NoSuchMethodException e3) {
-                throw new IllegalStateException(e3);
-            } catch (InvocationTargetException e4) {
-                throw new IllegalStateException(e4);
-            }
-        } catch (ClassNotFoundException unused) {
-            try {
-                ArrayList arrayList = new ArrayList();
-                for (Object obj : Arrays.asList(new lfe[0])) {
-                    try {
-                        if (obj == null) {
-                            throw null;
+    }
+
+    public final void b() {
+        if (this.a) {
+            return;
+        }
+        hpd.a();
+    }
+
+    @Override
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return super.entrySet();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        if (obj instanceof Map) {
+            Map map = (Map) obj;
+            if (this != map) {
+                if (size() == map.size()) {
+                    for (Map.Entry entry : entrySet()) {
+                        if (map.containsKey(entry.getKey())) {
+                            Object value = entry.getValue();
+                            Object obj2 = map.get(entry.getKey());
+                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
+                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
+                                continue;
+                            } else {
+                                equals = value.equals(obj2);
+                                continue;
+                            }
+                            if (!equals) {
+                                return false;
+                            }
+                        } else {
+                            return false;
                         }
-                        throw new ClassCastException();
-                        break;
-                    } catch (ServiceConfigurationError e5) {
-                        Logger.getLogger(xbe.class.getName()).logp(Level.SEVERE, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", "Unable to load ".concat(ide.class.getSimpleName()), (Throwable) e5);
                     }
+                    return true;
                 }
-                if (arrayList.size() == 1) {
-                    return (ide) arrayList.get(0);
-                }
-                if (arrayList.size() == 0) {
-                    return null;
-                }
-                try {
-                    return (ide) ide.class.getMethod("combine", Collection.class).invoke(null, arrayList);
-                } catch (IllegalAccessException e6) {
-                    mja.l(e6);
-                    return null;
-                } catch (NoSuchMethodException e7) {
-                    mja.l(e7);
-                    return null;
-                } catch (InvocationTargetException e8) {
-                    mja.l(e8);
-                    return null;
-                }
-            } catch (Throwable th) {
-                throw new ServiceConfigurationError(th.getMessage(), th);
+                return false;
             }
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            i += c(entry.getKey()) ^ c(entry.getValue());
+        }
+        return i;
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = g9e.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = g9e.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

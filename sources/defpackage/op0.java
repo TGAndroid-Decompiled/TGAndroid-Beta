@@ -1,42 +1,79 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class op0 extends View {
-    public final byte a = 0;
-    public final nk2 b;
+public class op0 extends bh0 {
+    public static final int w = 0;
+    public byte s;
 
-    public op0(Activity activity) {
-        super(activity);
-        this.b = new nk2(bm.M(30.0f), bm.M(3.0f), gyb.v0(null, gyb.g5, false));
+    public op0(Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        this.d.setTypeface(cm.o());
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        nk2 nk2Var = this.b;
-        switch (b) {
-            case 0:
-                nk2Var.setBounds(0, 0, getWidth(), getHeight());
-                nk2Var.b(gyb.v0(null, gyb.g5, false));
-                nk2Var.setAlpha(255);
-                nk2Var.draw(canvas);
-                invalidate();
-                super.onDraw(canvas);
-                return;
-            default:
-                int M = bm.M(1.0f);
-                nk2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
-                nk2Var.draw(canvas);
-                invalidate();
-                return;
-        }
+    public final boolean b() {
+        return !(this instanceof pp0);
     }
 
-    public op0(Context context) {
-        super(context);
-        this.b = new nk2(bm.M(36.0f), bm.M(2.0f), -13522392);
+    @Override
+    public void d() {
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        float f3;
+        float f4;
+        int i4 = 3;
+        if (on6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        this.c.setLayoutParams(zdf.d(40, 40.0f, i | 16, 57.0f, 0.0f, 57.0f, 0.0f));
+        boolean z = on6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i5 = i2 | 16;
+        if (z) {
+            f = 20.0f;
+        } else {
+            f = 109.0f;
+        }
+        if (z) {
+            f2 = 109.0f;
+        } else {
+            f2 = 20.0f;
+        }
+        this.d.setLayoutParams(zdf.d(-1, -2.0f, i5, f, 0.0f, f2, 0.0f));
+        boolean z2 = on6.a0;
+        if (z2) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        int i6 = i3 | 16;
+        if (z2) {
+            f3 = 20.0f;
+        } else {
+            f3 = 109.0f;
+        }
+        if (z2) {
+            f4 = 109.0f;
+        } else {
+            f4 = 20.0f;
+        }
+        this.e.setLayoutParams(zdf.d(-1, -2.0f, i6, f3, 0.0f, f4, 0.0f));
+        if (on6.a0) {
+            i4 = 5;
+        }
+        this.f.setLayoutParams(zdf.d(22, 22.0f, i4 | 16, 16.0f, 0.0f, 15.0f, 0.0f));
+    }
+
+    public int getSelectedType() {
+        return this.s;
     }
 }

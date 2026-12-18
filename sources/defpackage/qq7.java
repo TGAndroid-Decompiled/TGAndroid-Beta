@@ -1,17 +1,32 @@
 package defpackage;
-public final class qq7 {
-    public final bv5 a;
-    public final int[] b;
 
-    public qq7(li9 li9Var, int[] iArr, byte b) {
+import org.telegram.tgnet.TLRPC;
+public final class qq7 implements Runnable {
+    public final byte a;
+    public final sr7 b;
+    public final TLRPC.TL_chatFull c;
+
+    public qq7(sr7 sr7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
+        this.a = b;
+        this.b = sr7Var;
+        this.c = tL_chatFull;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_chatFull tL_chatFull = this.c;
+        sr7 sr7Var = this.b;
         switch (b) {
-            case 1:
-                this.a = bv5.q(li9Var);
-                this.b = iArr;
+            case 0:
+                v18 notificationCenter = sr7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(33, tL_chatFull, 0, bool, bool);
                 return;
             default:
-                this.a = bv5.q(li9Var);
-                this.b = iArr;
+                v18 notificationCenter2 = sr7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(33, tL_chatFull, 0, bool2, bool2);
                 return;
         }
     }

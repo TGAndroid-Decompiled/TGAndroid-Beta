@@ -1,20 +1,18 @@
 package defpackage;
+public final class lz8 implements pb3 {
+    public final pb3 a;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
-public final class lz8 extends n29 {
-    public final ProfileActivity t1;
-
-    public lz8(ProfileActivity profileActivity, Context context, long j, a aVar, bz8 bz8Var, kz8 kz8Var, j29 j29Var, e29 e29Var) {
-        super(context, j, aVar, bz8Var, kz8Var, j29Var, e29Var);
-        this.t1 = profileActivity;
+    public lz8(pb3 pb3Var) {
+        this.a = pb3Var;
     }
 
     @Override
-    public final void setCustomAvatarProgress(float f) {
-        ProfileActivity profileActivity = this.t1;
-        profileActivity.t5 = f;
-        profileActivity.O1();
+    public final Object a(l05 l05Var, w03 w03Var) {
+        return this.a.a(new kz8(l05Var, null, (byte) 0), w03Var);
+    }
+
+    @Override
+    public final du4 getData() {
+        return this.a.getData();
     }
 }

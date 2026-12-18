@@ -1,17 +1,20 @@
 package org.telegram.ui.Components;
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class w extends xg9 {
-    public final ThemeEditorView.EditorAlert a;
+public final class w extends bn9 {
+    public final ThemeEditorView.EditorAlert j3;
 
-    public w(ThemeEditorView.EditorAlert editorAlert) {
-        this.a = editorAlert;
+    public w(ThemeEditorView.EditorAlert editorAlert, Context context) {
+        super(context, null);
+        this.j3 = editorAlert;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3 = ThemeEditorView.EditorAlert.C1;
-        this.a.B0();
+    public final boolean K0(float f) {
+        if (f >= cm.M(48.0f) + this.j3.x1 + cm.m) {
+            return true;
+        }
+        return false;
     }
 }

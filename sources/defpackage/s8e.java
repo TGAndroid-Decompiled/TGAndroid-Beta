@@ -1,17 +1,28 @@
 package defpackage;
-public final class s8e implements iz7 {
-    public static final s8e a = new Object();
+public final class s8e extends mxd {
+    public static final s8e n = new s8e(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
+    public s8e(Object obj, Object[] objArr, int i) {
+        super((byte) 3);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
+
+    public static defpackage.s8e c(int r19, java.lang.Object[] r20, defpackage.lq r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s8e.c(int, java.lang.Object[], lq):s8e");
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s8e.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

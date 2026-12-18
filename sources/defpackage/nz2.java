@@ -1,112 +1,106 @@
 package defpackage;
+public final class nz2 extends li0 {
+    public final int I;
+    public final long J;
+    public final o51 K;
+    public long L;
+    public volatile boolean M;
+    public boolean N;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-public final class nz2 extends View implements zxb {
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public int d;
-    public long e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+    public nz2(ib3 ib3Var, ob3 ob3Var, ew4 ew4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5, int i2, long j6, o51 o51Var) {
+        super(ib3Var, ob3Var, ew4Var, i, obj, j, j2, j3, j4, j5);
+        this.I = i2;
+        this.J = j6;
+        this.K = o51Var;
+    }
 
-    public nz2(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.d = 0;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        if (i == 0) {
-            this.f = gyb.v7;
-            this.h = gyb.w7;
-        } else if (i == 1) {
-            this.f = gyb.x7;
-            this.h = gyb.y7;
-        } else if (i == 2) {
-            this.f = gyb.z7;
-            this.h = gyb.A7;
-        } else if (i == 3) {
-            this.f = gyb.B7;
-            this.h = gyb.C7;
+    @Override
+    public final void a() {
+        boolean z;
+        boolean z2;
+        m9a[] m9aVarArr;
+        long j;
+        yk2 yk2Var = this.y;
+        yk2Var.getClass();
+        if (this.L == 0) {
+            long j2 = this.J;
+            for (m9a m9aVar : (m9a[]) yk2Var.c) {
+                if (m9aVar.I != j2) {
+                    m9aVar.I = j2;
+                    m9aVar.C = true;
+                }
+            }
+            o51 o51Var = this.K;
+            long j3 = this.w;
+            long j4 = -9223372036854775807L;
+            if (j3 == -9223372036854775807L) {
+                j = -9223372036854775807L;
+            } else {
+                j = j3 - this.J;
+            }
+            long j5 = this.x;
+            if (j5 != -9223372036854775807L) {
+                j4 = j5 - this.J;
+            }
+            o51Var.b(yk2Var, j, j4);
         }
-        updateColors();
-    }
-
-    public final void a(int i, int i2) {
-        this.f = -1;
-        this.h = -1;
-        this.n = i;
-        this.r = i2;
-        updateColors();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = System.currentTimeMillis();
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (getVisibility() != 0) {
-            return;
+        try {
+            ob3 b = this.b.b(this.L);
+            sjb sjbVar = this.r;
+            tf3 tf3Var = new tf3(sjbVar, b.e, sjbVar.open(b));
+            while (!this.M) {
+                int b2 = this.K.a.b(tf3Var, o51.s);
+                if (b2 != 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                nif.q(z);
+                if (b2 == 0) {
+                    z2 = true;
+                    continue;
+                } else {
+                    z2 = false;
+                    continue;
+                }
+                if (!z2) {
+                    break;
+                }
+            }
+            ew4 ew4Var = this.d;
+            String str = ew4Var.s;
+            int i = ew4Var.V;
+            int i2 = ew4Var.W;
+            if (ns7.k(str) && ((i > 1 || i2 > 1) && i != -1 && i2 != -1)) {
+                rkc d0 = yk2Var.d0(4);
+                int i3 = i * i2;
+                long j6 = (this.n - this.h) / i3;
+                for (int i4 = 1; i4 < i3; i4++) {
+                    d0.e(0, new jd8());
+                    d0.a(i4 * j6, 0, 0, 0, null);
+                }
+            }
+            this.L = tf3Var.d - this.b.e;
+            o3f.a(this.r);
+            this.N = !this.M;
+        } catch (Throwable th) {
+            o3f.a(this.r);
+            throw th;
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.e;
-        this.e = currentTimeMillis;
-        this.d = (int) ((((float) (j * 360)) / 1000.0f) + this.d);
-        int measuredWidth = (getMeasuredWidth() / 2) - bm.M(9.0f);
-        int measuredHeight = (getMeasuredHeight() / 2) - bm.M(9.0f);
-        RectF rectF = this.c;
-        rectF.set(measuredWidth, measuredHeight, bm.M(18.0f) + measuredWidth, bm.M(18.0f) + measuredHeight);
-        canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, bm.M(9.0f), this.a);
-        canvas.drawArc(rectF, this.d - 90, 90.0f, false, this.b);
-        invalidate();
     }
 
     @Override
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        this.e = System.currentTimeMillis();
-        invalidate();
+    public final long b() {
+        return this.s + this.I;
     }
 
     @Override
-    public final void updateColors() {
-        int i = this.f;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor(gyb.v0(null, i, false));
-        } else {
-            paint.setColor(this.n);
-        }
-        int i2 = this.h;
-        Paint paint2 = this.b;
-        if (i2 >= 0) {
-            paint2.setColor(gyb.v0(null, i2, false));
-        } else {
-            paint2.setColor(this.r);
-        }
-        invalidate();
+    public final boolean c() {
+        return this.N;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void g() {
+        this.M = true;
     }
 }

@@ -1,15 +1,39 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class gu1 extends ul8 {
-    public final gw1 a;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class gu1 implements gk9 {
+    public final zw1 a;
 
-    public gu1(gw1 gw1Var) {
-        this.a = gw1Var;
+    public gu1(zw1 zw1Var) {
+        this.a = zw1Var;
     }
 
     @Override
-    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.b7(db7Var, fileLocation, i, z, false);
+    public final boolean A() {
+        return true;
+    }
+
+    @Override
+    public final boolean E() {
+        return false;
+    }
+
+    @Override
+    public final boolean S() {
+        return false;
+    }
+
+    @Override
+    public final void z(android.view.View r23, defpackage.vk9 r24, boolean r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gu1.z(android.view.View, vk9, boolean, boolean):void");
+    }
+
+    @Override
+    public final void O() {
+    }
+
+    @Override
+    public final void K(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

@@ -1,75 +1,117 @@
 package defpackage;
+public final class fe3 implements yj6 {
+    public final byte a;
 
-import android.net.Uri;
-import android.os.SystemClock;
-import java.util.HashMap;
-public final class fe3 implements ao5 {
-    public final ie3 a;
-
-    public fe3(ie3 ie3Var) {
-        this.a = ie3Var;
+    public fe3(pk pkVar) {
+        this.a = (byte) 13;
     }
 
     @Override
-    public final void a() {
-        this.a.e.remove(this);
-    }
-
-    @Override
-    public final boolean b(Uri uri, qd qdVar, boolean z) {
-        boolean z2;
-        boolean f;
-        ie3 ie3Var = this.a;
-        HashMap hashMap = ie3Var.d;
-        if (ie3Var.J == null) {
-            gn5 gn5Var = ie3Var.y;
-            if (gn5Var != null && gn5Var.k) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            he3 he3Var = (he3) hashMap.get(uri);
-            he3Var.getClass();
-            co5 co5Var = he3Var.a;
-            int size = co5Var.b.size();
-            fkc n = nv5.q(co5Var.b.values()).n();
-            int i = 0;
-            while (n.hasNext()) {
-                if (ie3Var.e(elapsedRealtime, (Uri) n.next())) {
-                    i++;
-                }
-            }
-            int size2 = ie3Var.E.size();
-            zu5 listIterator = ie3Var.E.listIterator(0);
-            int i2 = 0;
-            while (listIterator.hasNext()) {
-                co5 co5Var2 = (co5) listIterator.next();
-                if (z2) {
-                    f = ie3Var.e(elapsedRealtime, co5Var2.b());
-                } else {
-                    f = ie3Var.f(co5Var2, elapsedRealtime);
-                }
-                if (f) {
-                    i2++;
-                }
-            }
-            bh6 bh6Var = new bh6(z2, size, i, size2, i2);
-            ie3Var.c.getClass();
-            ch6 u3 = cif.u3(bh6Var, qdVar);
-            if (u3 != null) {
-                long j = u3.b;
-                if (z2 && u3.a == 1) {
-                    gn5 gn5Var2 = ie3Var.y;
-                    gn5Var2.getClass();
-                    return gn5Var2.a(j);
-                }
-                he3 he3Var2 = (he3) hashMap.get(uri);
-                if (he3Var2 != null) {
-                    return he3Var2.a(j, uri, null);
-                }
-            }
+    public final void invoke(Object obj) {
+        qk qkVar = (qk) obj;
+        switch (this.a) {
+            case 0:
+                qkVar.getClass();
+                return;
+            case 1:
+                qkVar.getClass();
+                return;
+            case 2:
+                qkVar.getClass();
+                return;
+            case 3:
+                qkVar.getClass();
+                return;
+            case 4:
+                qkVar.getClass();
+                return;
+            case 5:
+                qkVar.getClass();
+                return;
+            case 6:
+                qkVar.getClass();
+                return;
+            case 7:
+                qkVar.getClass();
+                return;
+            case 8:
+                qkVar.getClass();
+                return;
+            case 9:
+                qkVar.getClass();
+                return;
+            case 10:
+                qkVar.getClass();
+                return;
+            case 11:
+                qkVar.getClass();
+                return;
+            case 12:
+                qkVar.getClass();
+                return;
+            case 13:
+                qkVar.getClass();
+                return;
+            case 14:
+                qkVar.getClass();
+                return;
+            case 15:
+                qkVar.getClass();
+                return;
+            case 16:
+                qkVar.getClass();
+                return;
+            case 17:
+                qkVar.getClass();
+                return;
+            case 18:
+                qkVar.getClass();
+                return;
+            case 19:
+                qkVar.getClass();
+                return;
+            case 20:
+                qkVar.getClass();
+                return;
+            case 21:
+                qkVar.getClass();
+                return;
+            case 22:
+                qkVar.getClass();
+                return;
+            case 23:
+                qkVar.getClass();
+                return;
+            case 24:
+                qkVar.getClass();
+                return;
+            case 25:
+                qkVar.getClass();
+                return;
+            case 26:
+                qkVar.getClass();
+                return;
+            case 27:
+                qkVar.getClass();
+                return;
+            case 28:
+                qkVar.getClass();
+                return;
+            default:
+                qkVar.getClass();
+                return;
         }
-        return false;
+    }
+
+    public fe3(pk pkVar, int i, byte b) {
+        this.a = b;
+    }
+
+    public fe3(pk pkVar, Object obj, Object obj2, byte b) {
+        this.a = b;
+    }
+
+    public fe3(pk pkVar, String str, long j, long j2) {
+        this.a = (byte) 10;
     }
 }

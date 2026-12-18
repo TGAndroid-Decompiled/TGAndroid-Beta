@@ -1,29 +1,21 @@
 package defpackage;
-public final class kw5 implements Runnable {
-    public final byte a;
-    public final nw5 b;
 
-    public kw5(nw5 nw5Var, byte b) {
-        this.a = b;
-        this.b = nw5Var;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+public abstract class kw5 extends jpd {
+    public kw5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
     }
 
+    public abstract void T(Status status);
+
     @Override
-    public final void run() {
-        byte b = this.a;
-        nw5 nw5Var = this.b;
-        switch (b) {
-            case 0:
-                e21 e21Var = nw5Var.A;
-                if (e21Var != null) {
-                    nw5Var.a.g(e21Var);
-                    nw5Var.A = null;
-                    return;
-                }
-                return;
-            default:
-                nw5Var.a(null, true, null);
-                return;
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            lsd.d(parcel);
+            T((Status) lsd.a(parcel, Status.CREATOR));
+            return true;
         }
+        return false;
     }
 }

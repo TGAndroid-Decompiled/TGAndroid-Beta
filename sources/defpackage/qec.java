@@ -1,24 +1,42 @@
 package defpackage;
-public final class qec implements u56, t56 {
-    public final lfc a;
-    public final db7 b;
-    public final e31 c;
-    public final kr2 d;
-
-    public qec(lfc lfcVar, db7 db7Var, e31 e31Var, kr2 kr2Var) {
-        this.a = lfcVar;
-        this.b = db7Var;
-        this.c = e31Var;
-        this.d = kr2Var;
+public enum qec extends lfc {
+    public qec() {
+        super("BeforeDoctypeName", 51);
     }
 
     @Override
-    public final void a(String str) {
-        bm.f3(new q6b(this.a, this.b, str, this.c, this.d, (byte) 9));
-    }
-
-    @Override
-    public final void k(Exception exc) {
-        bm.f3(new d2b(this.a, this.b, this.c, this.d, (byte) 17));
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        mcc mccVar = vccVar.m;
+        boolean o = qm1Var.o();
+        rec recVar = lfc.t0;
+        if (o) {
+            mccVar.s();
+            vccVar.c = recVar;
+            return;
+        }
+        char d = qm1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != 65535) {
+                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                        mccVar.s();
+                        mccVar.e.append(d);
+                        vccVar.c = recVar;
+                        return;
+                    }
+                    return;
+                }
+                vccVar.l(this);
+                mccVar.s();
+                vccVar.j();
+                vccVar.c = lfc.a;
+                return;
+            }
+            return;
+        }
+        vccVar.m(this);
+        mccVar.s();
+        mccVar.e.append((char) 65533);
+        vccVar.c = recVar;
     }
 }

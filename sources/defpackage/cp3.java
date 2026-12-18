@@ -1,123 +1,72 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class cp3 implements Runnable {
-    public final byte a = 1;
-    public final float[] b;
-    public final lp3 c;
-    public final cdc d;
-    public final boolean[] e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.a;
+public final class cp3 extends View implements c6c {
+    public final fo0 a;
+    public final Paint b;
+    public final RectF c;
+    public final RectF d;
+    public final RectF e;
+    public final pi3 f;
 
-    public cp3(float[] fArr, lp3 lp3Var, cdc cdcVar, boolean[] zArr) {
-        this.b = fArr;
-        this.c = lp3Var;
-        this.d = cdcVar;
-        this.e = zArr;
+    public cp3(Context context) {
+        super(context);
+        this.a = new fo0(380L, this, i83.h);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new RectF();
+        this.f = new pi3(this, (byte) 12);
+        updateColors();
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                final boolean[] zArr = this.e;
-                final lp3 lp3Var = this.c;
-                final cdc cdcVar = this.d;
-                final float[] fArr = this.b;
-                jp3[] jp3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    if (lp3Var == null) {
-                        db7 db7Var = cdcVar.b;
-                        Integer valueOf = Integer.valueOf(edc.v(db7Var));
-                        int i = db7Var.K1;
-                        edc.q(valueOf);
-                        edc.T.remove(valueOf);
-                        edc.U.remove(valueOf);
-                        HashMap hashMap = edc.Q;
-                        if (hashMap != null) {
-                            hashMap.remove(valueOf);
-                        }
-                        if (o21.a) {
-                            cg4.b("local transcription of msg_id=" + db7Var.f1() + ": unknown language, no words");
-                        }
-                        TLRPC.Message message = db7Var.k;
-                        message.voiceTranscription = "";
-                        message.voiceTranscriptionWords = null;
-                        message.voiceTranscriptionLocal = true;
-                        message.voiceTranscriptionFinal = true;
-                        message.voiceTranscriptionOpen = true;
-                        message.voiceTranscriptionId = 0L;
-                        edc.u(db7Var);
-                        uv7 f = uv7.f(i);
-                        Boolean bool = Boolean.TRUE;
-                        f.k(118, db7Var, null, null, bool, bool);
-                        return;
-                    }
-                    jp3 jp3Var = (jp3) lp3Var.b;
-                    final Runnable[] runnableArr = {null};
-                    if (!DictationAsr.I(jp3Var) && !DictationAsr.D(jp3Var) && !DictationAsr.c0(jp3Var)) {
-                        cg7 cg7Var = new cg7(runnableArr, zArr, lp3Var, cdcVar, zp3.t(lp3Var.s()), new long[2]);
-                        runnableArr[0] = cg7Var;
-                        DictationAsr.j(cg7Var);
-                    }
-                    DictationAsr.C0(jp3Var, false, new kp3() {
-                        @Override
-                        public final void a(boolean z) {
-                            Runnable[] runnableArr2 = runnableArr;
-                            cdc cdcVar2 = cdcVar;
-                            boolean[] zArr2 = zArr;
-                            lp3 lp3Var2 = lp3Var;
-                            float[] fArr2 = fArr;
-                            jp3[] jp3VarArr2 = DictationAsr.a;
-                            Runnable runnable = runnableArr2[0];
-                            if (runnable != null) {
-                                DictationAsr.i0(runnable);
-                                runnableArr2[0] = null;
-                                cdcVar2.b(false, null, 0L, 0L);
-                            }
-                            if (zArr2[0]) {
-                                return;
-                            }
-                            if (!z) {
-                                if (DictationAsr.c0((jp3) lp3Var2.b)) {
-                                    String s = lp3Var2.s();
-                                    HashMap hashMap2 = edc.U;
-                                    Integer num = cdcVar2.a;
-                                    hashMap2.remove(num);
-                                    edc.T.remove(num);
-                                    edc.s(cdcVar2.b, s);
-                                    return;
-                                }
-                                cdcVar2.a(null, null, true);
-                                return;
-                            }
-                            new Thread(new cp3(fArr2, lp3Var2, cdcVar2, zArr2), "DictationAsrFile").start();
-                        }
-                    });
-                    return;
-                }
-                return;
-            default:
-                float[] fArr2 = this.b;
-                lp3 lp3Var2 = this.c;
-                cdc cdcVar2 = this.d;
-                boolean[] zArr2 = this.e;
-                try {
-                    DictationAsr.w0(fArr2, lp3Var2, cdcVar2, zArr2, true);
-                    return;
-                } catch (Throwable th) {
-                    cg4.e("Dictation: tinyasr: transcription failed", th);
-                    bm.f3(new bp3(zArr2, cdcVar2, (byte) 1));
-                    return;
-                }
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        cm.g3(this.f, 3000L);
     }
 
-    public cp3(boolean[] zArr, lp3 lp3Var, cdc cdcVar, float[] fArr) {
-        this.e = zArr;
-        this.c = lp3Var;
-        this.d = cdcVar;
-        this.b = fArr;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        cm.r(this.f);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f = this.a.e;
+        RectF rectF = this.d;
+        RectF rectF2 = this.c;
+        RectF rectF3 = this.e;
+        cm.Y1(f, rectF, rectF2, rectF3);
+        float X1 = cm.X1(f, cm.M(15.0f), 0);
+        canvas.drawRoundRect(rectF3, X1, X1, this.b);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        int paddingTop = getPaddingTop();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, 1073741824));
+        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
+        int M = ((currentActionBarHeight / 2) + paddingTop) - cm.M(15.0f);
+        int M2 = cm.M(12.0f);
+        this.d.set(cm.M(12.0f), M, cm.M(30.0f) + M2, cm.M(30.0f) + M);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.b.setColor(j6c.v0(null, j6c.Ql, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

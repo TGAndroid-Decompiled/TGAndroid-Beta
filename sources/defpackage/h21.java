@@ -1,146 +1,59 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class h21 implements ezc {
-    public Object a = k21.p;
-    public jc1 b;
-    public final i21 c;
+import java.util.concurrent.Executor;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class h21 {
+    public final int a;
+    public final TLRPC.InputGroupCall b;
+    public final int c;
+    public final boolean d;
+    public final Executor e;
+    public final dp9 f;
 
-    public h21(i21 i21Var) {
-        this.c = i21Var;
+    public h21(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, dp9 dp9Var) {
+        this.a = i;
+        this.b = inputGroupCall;
+        this.c = i2;
+        this.d = z;
+        this.e = executor;
+        this.f = dp9Var;
     }
 
-    @Override
-    public final void a(i8a i8aVar, int i) {
-        jc1 jc1Var = this.b;
-        if (jc1Var != null) {
-            jc1Var.a(i8aVar, i);
+    public final rh a(p11 p11Var, o11 o11Var) {
+        int i;
+        TLRPC.TL_upload_getFile tL_upload_getFile = new TLRPC.TL_upload_getFile();
+        TLRPC.TL_inputGroupCallStream tL_inputGroupCallStream = new TLRPC.TL_inputGroupCallStream();
+        tL_inputGroupCallStream.call = this.b;
+        tL_inputGroupCallStream.time_ms = p11Var.c;
+        tL_inputGroupCallStream.scale = 0;
+        int i2 = p11Var.b;
+        if (i2 != 0) {
+            tL_inputGroupCallStream.flags |= 1;
+            tL_inputGroupCallStream.video_channel = i2;
+            tL_inputGroupCallStream.video_quality = p11Var.d;
         }
+        tL_upload_getFile.location = tL_inputGroupCallStream;
+        tL_upload_getFile.offset = 0L;
+        if (i2 != 0) {
+            i = 524288;
+        } else {
+            i = 131072;
+        }
+        tL_upload_getFile.limit = i;
+        return new rh(this, ConnectionsManager.getInstance(this.a).sendRequest(tL_upload_getFile, new g21(this, o11Var, (byte) 0), 2, 2, this.c), (byte) 2);
     }
 
-    public final Object b(mq4 mq4Var) {
-        cl1 cl1Var;
-        cl1 cl1Var2;
-        Object obj = this.a;
-        boolean z = true;
-        if (obj == k21.p || obj == k21.l) {
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = i21.f;
-            i21 i21Var = this.c;
-            cl1 cl1Var3 = (cl1) atomicReferenceFieldUpdater.get(i21Var);
-            while (true) {
-                if (i21Var.s()) {
-                    this.a = k21.l;
-                    Throwable k = i21Var.k();
-                    if (k == null) {
-                        z = false;
-                    } else {
-                        int i = f0b.a;
-                        throw k;
-                    }
-                } else {
-                    long andIncrement = i21.c.getAndIncrement(i21Var);
-                    long j = k21.b;
-                    long j2 = andIncrement / j;
-                    int i2 = (int) (andIncrement % j);
-                    if (cl1Var3.d != j2) {
-                        cl1 h = i21Var.h(j2, cl1Var3);
-                        if (h != null) {
-                            cl1Var = h;
-                        } else {
-                            continue;
-                        }
-                    } else {
-                        cl1Var = cl1Var3;
-                    }
-                    Object C = i21Var.C(cl1Var, i2, andIncrement, null);
-                    bl9 bl9Var = k21.m;
-                    if (C != bl9Var) {
-                        bl9 bl9Var2 = k21.o;
-                        if (C == bl9Var2) {
-                            if (andIncrement < i21Var.o()) {
-                                cl1Var.b();
-                            }
-                            cl1Var3 = cl1Var;
-                        } else if (C == k21.n) {
-                            jc1 a = n6e.a(h1f.a(mq4Var));
-                            try {
-                                this.b = a;
-                                Object C2 = i21Var.C(cl1Var, i2, andIncrement, this);
-                                if (C2 == bl9Var) {
-                                    a(cl1Var, i2);
-                                } else {
-                                    if (C2 == bl9Var2) {
-                                        if (andIncrement < i21Var.o()) {
-                                            cl1Var.b();
-                                        }
-                                        cl1 cl1Var4 = (cl1) i21.f.get(i21Var);
-                                        while (true) {
-                                            if (i21Var.s()) {
-                                                jc1 jc1Var = this.b;
-                                                jc1Var.getClass();
-                                                this.b = null;
-                                                this.a = k21.l;
-                                                Throwable k2 = i21Var.k();
-                                                if (k2 == null) {
-                                                    jc1Var.resumeWith(Boolean.FALSE);
-                                                } else {
-                                                    jc1Var.resumeWith(new dn9(k2));
-                                                }
-                                            } else {
-                                                long andIncrement2 = i21.c.getAndIncrement(i21Var);
-                                                long j3 = k21.b;
-                                                long j4 = andIncrement2 / j3;
-                                                int i3 = (int) (andIncrement2 % j3);
-                                                if (cl1Var4.d != j4) {
-                                                    cl1 h2 = i21Var.h(j4, cl1Var4);
-                                                    if (h2 != null) {
-                                                        cl1Var2 = h2;
-                                                    } else {
-                                                        continue;
-                                                    }
-                                                } else {
-                                                    cl1Var2 = cl1Var4;
-                                                }
-                                                C2 = i21Var.C(cl1Var2, i3, andIncrement2, this);
-                                                i8a i8aVar = cl1Var2;
-                                                if (C2 == k21.m) {
-                                                    a(i8aVar, i3);
-                                                    break;
-                                                } else if (C2 == k21.o) {
-                                                    if (andIncrement2 < i21Var.o()) {
-                                                        i8aVar.b();
-                                                    }
-                                                    cl1Var4 = i8aVar;
-                                                } else if (C2 != k21.n) {
-                                                    i8aVar.b();
-                                                } else {
-                                                    throw new IllegalStateException("unexpected");
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        cl1Var.b();
-                                    }
-                                    this.a = C2;
-                                    this.b = null;
-                                    a.A(Boolean.TRUE, null);
-                                }
-                                return a.q();
-                            } catch (Throwable th) {
-                                a.z();
-                                throw th;
-                            }
-                        } else {
-                            cl1Var.b();
-                            this.a = C;
-                        }
-                    } else {
-                        vrb.b("unreachable");
-                        return null;
-                    }
-                }
-            }
+    public final void b(c11 c11Var) {
+        boolean z = this.d;
+        int i = this.a;
+        if (!z) {
+            this.e.execute(new ju(c11Var, ConnectionsManager.getInstance(i).getCurrentTimeMillis(), (byte) 4));
+            return;
         }
-        return Boolean.valueOf(z);
+        TL_phone.getGroupCallStreamChannels getgroupcallstreamchannels = new TL_phone.getGroupCallStreamChannels();
+        getgroupcallstreamchannels.call = this.b;
+        ConnectionsManager.getInstance(i).sendRequest(getgroupcallstreamchannels, new n(this, c11Var, (byte) 29), 2, 2, this.c);
     }
 }

@@ -1,10 +1,13 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class zn2 extends CharacterStyle {
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.65f));
+import android.text.Spannable;
+import java.lang.ref.WeakReference;
+import java.util.HashMap;
+public final class zn2 {
+    public final WeakReference a;
+    public final HashMap b = new HashMap();
+
+    public zn2(Spannable spannable) {
+        this.a = new WeakReference(spannable);
     }
 }

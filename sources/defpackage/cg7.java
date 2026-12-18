@@ -1,260 +1,109 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class cg7 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class cg7 extends ba4 {
+    public final Paint n;
+    private Path r;
 
-    public cg7(s77 s77Var, String str, TLRPC.TL_error tL_error, TLObject tLObject, oj7 oj7Var, cm7 cm7Var) {
-        this.a = (byte) 19;
-        this.c = s77Var;
-        this.h = str;
-        this.d = tL_error;
-        this.e = tLObject;
-        this.b = oj7Var;
-        this.f = cm7Var;
-    }
-
-    private final void a() {
-        ArrayList<TLRPC.TL_textWithEntities> arrayList;
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        vu7 vu7Var = (vu7) this.b;
-        ru7 ru7Var = (ru7) this.c;
-        TLObject tLObject = (TLObject) this.d;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
-        ArrayList arrayList2 = (ArrayList) this.f;
-        String str = (String) this.h;
-        vu7Var.g.remove(ru7Var);
-        if (!ru7Var.e) {
-            if (tLObject instanceof TLRPC.TL_messages_translateResult) {
-                arrayList = ((TLRPC.TL_messages_translateResult) tLObject).result;
-            } else {
-                arrayList = null;
-            }
-            if (tL_error != null) {
-                ss9.r(tL_error.text, new StringBuilder("news translate: "));
-                String str2 = tL_error.text;
-                if (str2 != null && (str2.contains("QUOTA") || tL_error.text.contains("PREMIUM") || tL_error.text.contains("FLOOD"))) {
-                    vu7Var.l = true;
-                }
-            }
-            for (int i = 0; i < arrayList2.size(); i++) {
-                String str3 = ru7Var.b[i];
-                if (ru7Var.c.contains(str3)) {
-                    TLRPC.Message message = (TLRPC.Message) arrayList2.get(i);
-                    vu7Var.e.remove(str3);
-                    if (arrayList != null && i < arrayList.size()) {
-                        tL_textWithEntities = arrayList.get(i);
-                    } else {
-                        tL_textWithEntities = null;
-                    }
-                    if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text) && !TextUtils.equals(tL_textWithEntities.text, message.message)) {
-                        message.translatedText = tL_textWithEntities;
-                        message.translatedToLanguage = str;
-                        tu7 b = tu7.b(vu7Var.a);
-                        String str4 = (String) vu7Var.c.get(vu7.g(message));
-                        b.getClass();
-                        ?? obj = new Object();
-                        if (str4 == null) {
-                            str4 = "";
-                        }
-                        obj.a = str4;
-                        obj.b = tL_textWithEntities;
-                        b.b.put(str3, obj);
-                        su7 su7Var = b.f;
-                        if (su7Var != null) {
-                            bm.r(su7Var);
-                        }
-                        su7 su7Var2 = new su7(b, (byte) 0);
-                        b.f = su7Var2;
-                        bm.g3(su7Var2, 2000L);
-                    } else {
-                        vu7Var.f.add(str3);
-                    }
-                    vu7Var.b.a(message);
-                }
-            }
-        }
-    }
-
-    private final void b() {
-        nk9 nk9Var;
-        nk9 nk9Var2;
-        o61 o61Var;
-        rk9 rk9Var = (rk9) this.b;
-        TLObject tLObject = (TLObject) this.c;
-        CharSequence charSequence = (CharSequence) this.d;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
-        byte[] bArr = (byte[]) this.f;
-        String str = (String) this.h;
-        rs1 rs1Var = rk9Var.h1;
-        if ((rs1Var.getCurrentView() instanceof qk9) && (o61Var = ((qk9) rs1Var.getCurrentView()).s) != null) {
-            o61Var.setLoading(false);
-        }
-        if (tLObject != null) {
-            boolean z = tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption;
-            if (!z && !(tLObject instanceof TLRPC.TL_reportResultChooseOption) && !(tLObject instanceof TLRPC.TL_reportResultAddComment)) {
-                if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                    oj7.s1(rk9Var.a).n0(false);
-                    nk9 nk9Var3 = rk9Var.q1;
-                    if (nk9Var3 != null) {
-                        nk9Var3.g();
-                        rk9Var.dismiss();
-                        return;
-                    }
-                    return;
-                } else if (((tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) || (tLObject instanceof TLRPC.TL_reportResultReported)) && (nk9Var2 = rk9Var.q1) != null) {
-                    nk9Var2.d();
-                    rk9Var.dismiss();
-                    return;
-                } else {
-                    return;
-                }
-            }
-            rs1Var.E(rs1Var.b + 1);
-            qk9 qk9Var = (qk9) rs1Var.getViewPages()[1];
-            if (qk9Var != null) {
-                akc akcVar = qk9Var.f;
-                if (tLObject instanceof TLRPC.TL_reportResultChooseOption) {
-                    qk9Var.b = null;
-                    qk9Var.c = (TLRPC.TL_reportResultChooseOption) tLObject;
-                    qk9Var.d = null;
-                    akcVar.h3.O(false);
-                } else if (tLObject instanceof TLRPC.TL_reportResultAddComment) {
-                    qk9Var.b((TLRPC.TL_reportResultAddComment) tLObject);
-                } else if (z) {
-                    qk9Var.b = (TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject;
-                    qk9Var.c = null;
-                    qk9Var.d = null;
-                    akcVar.h3.O(false);
-                }
-                if (charSequence != null) {
-                    sp0 sp0Var = qk9Var.h;
-                    ((TextView) sp0Var.b).setText(charSequence);
-                    ((TextView) sp0Var.b).getText();
-                    sp0Var.measure(View.MeasureSpec.makeMeasureSpec(bm.q.x, 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(120.0f), Integer.MIN_VALUE));
-                    if (akcVar != null) {
-                        akcVar.h3.O(true);
-                    }
-                }
-            }
-        } else if (tL_error != null) {
-            if (!rk9Var.k1 && "MESSAGE_ID_REQUIRED".equals(tL_error.text)) {
-                long j = rk9Var.p1;
-                String charSequence2 = charSequence.toString();
-                int i = gw1.Pd;
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    Bundle bundle = new Bundle();
-                    if (si3.D(j)) {
-                        bundle.putLong("user_id", j);
-                    } else {
-                        bundle.putLong("chat_id", -j);
-                    }
-                    bundle.putString("reportTitle", charSequence2);
-                    bundle.putByteArray("reportOption", bArr);
-                    bundle.putString("reportMessage", str);
-                    S.presentFragment(new gw1(bundle));
-                }
-            } else if ("PREMIUM_ACCOUNT_REQUIRED".equals(tL_error.text)) {
-                nk9 nk9Var4 = rk9Var.q1;
-                if (nk9Var4 != null) {
-                    nk9Var4.k();
-                }
-            } else if ("AD_EXPIRED".equals(tL_error.text) && (nk9Var = rk9Var.q1) != null) {
-                nk9Var.d();
-            }
-            rk9Var.dismiss();
-        }
+    public cg7(dg7 dg7Var, Context context) {
+        super(dg7Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cg7.run():void");
+    public final int a(float f, float f2) {
+        float M = cm.M(19.5f);
+        float M2 = cm.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float measuredHeight = getMeasuredHeight() - f3;
+        float f4 = (measuredHeight / 2.0f) + M2;
+        if (f > M2 - M && f2 > f4 - M && f < M2 + M && f2 < f4 + M) {
+            return 1;
+        }
+        float f5 = M2 + measuredWidth;
+        if (f > f5 - M && f2 > f4 - M && f < f5 + M && f2 < f4 + M) {
+            return 2;
+        }
+        if (f > M2 && f < measuredWidth && f2 > M2 && f2 < measuredHeight) {
+            return 3;
+        }
+        return 0;
     }
 
-    public cg7(zw0 zw0Var, File file, de deVar, String str, String str2, String str3) {
-        this.a = (byte) 4;
-        this.b = zw0Var;
-        this.f = file;
-        this.c = deVar;
-        this.h = str;
-        this.d = str2;
-        this.e = str3;
-    }
-
-    public cg7(u98 u98Var, TLRPC.TL_error tL_error, String str, a98 a98Var, TLObject tLObject, TL_account.sendVerifyPhoneCode sendverifyphonecode) {
-        this.a = (byte) 25;
-        this.b = u98Var;
-        this.c = tL_error;
-        this.h = str;
-        this.d = a98Var;
-        this.e = tLObject;
-        this.f = sendverifyphonecode;
-    }
-
-    public cg7(File file, File file2, boolean[] zArr, cnc cncVar, de deVar, boolean[] zArr2) {
-        this.a = (byte) 18;
-        this.f = file;
-        this.b = file2;
-        this.c = zArr;
-        this.d = cncVar;
-        this.e = deVar;
-        this.h = zArr2;
-    }
-
-    public cg7(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.h = obj6;
-    }
-
-    public cg7(Object obj, Object obj2, Object obj3, String str, TLObject tLObject, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.h = str;
-        this.e = tLObject;
-        this.f = obj4;
-    }
-
-    public cg7(Object obj, String str, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.h = str;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-    }
-
-    public cg7(Runnable[] runnableArr, boolean[] zArr, lp3 lp3Var, cdc cdcVar, String str, long[] jArr) {
-        this.a = (byte) 9;
-        this.b = runnableArr;
-        this.c = zArr;
-        this.d = lp3Var;
-        this.e = cdcVar;
-        this.h = str;
-        this.f = jArr;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float O = cm.O(5.66f);
+        float M = cm.M(2.0f) + O + cm.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = cm.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = cm.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - cm.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - cm.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (cm.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + cm.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

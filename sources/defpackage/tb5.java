@@ -1,18 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.ScrollView;
-public final class tb5 extends ScrollView {
-    public final short a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class tb5 extends c4 {
+    public static final Parcelable.Creator<tb5> CREATOR = new evd((byte) 16);
+    public final boolean a;
 
-    public tb5(Context context, int i) {
-        super(context);
-        this.a = i;
+    public tb5(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof tb5) || this.a != ((tb5) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(this.a)), Integer.MIN_VALUE));
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        hkf.s(parcel, r);
     }
 }

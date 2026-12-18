@@ -1,10 +1,38 @@
 package defpackage;
 public final class nj0 {
-    public final ux8 a;
-    public final String b;
+    public static final byte[] e = new byte[1792];
+    public final CharSequence a;
+    public final int b;
+    public int c;
+    public char d;
 
-    public nj0(x37 x37Var) {
-        this.a = (ux8) x37Var.b;
-        this.b = (String) x37Var.c;
+    static {
+        for (int i = 0; i < 1792; i++) {
+            e[i] = Character.getDirectionality(i);
+        }
+    }
+
+    public nj0(CharSequence charSequence) {
+        this.a = charSequence;
+        this.b = charSequence.length();
+    }
+
+    public final byte a() {
+        CharSequence charSequence = this.a;
+        char charAt = charSequence.charAt(this.c - 1);
+        this.d = charAt;
+        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
+        int i = this.c;
+        if (isLowSurrogate) {
+            int codePointBefore = Character.codePointBefore(charSequence, i);
+            this.c -= Character.charCount(codePointBefore);
+            return Character.getDirectionality(codePointBefore);
+        }
+        this.c = i - 1;
+        char c = this.d;
+        if (c < 1792) {
+            return e[c];
+        }
+        return Character.getDirectionality(c);
     }
 }

@@ -1,6 +1,5 @@
 package defpackage;
-public interface fj0 {
-    void a(qj0 qj0Var);
 
-    void b();
+import java.io.IOException;
+public final class fj0 extends IOException {
 }

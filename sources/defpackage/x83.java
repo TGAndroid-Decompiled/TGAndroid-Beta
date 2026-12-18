@@ -1,24 +1,27 @@
 package defpackage;
-public final class x83 {
-    public final int[] a;
-    public final int b;
-    public final byte c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final is4 i;
 
-    public x83(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, is4 is4Var) {
-        this.b = i;
-        this.a = iArr;
-        this.c = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = i6;
-        this.d = i7;
-        this.i = is4Var;
+import android.animation.ValueAnimator;
+public final class x83 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final c93 b;
+
+    public x83(c93 c93Var, byte b) {
+        this.a = b;
+        this.b = c93Var;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        c93 c93Var = this.b;
+        switch (b) {
+            case 0:
+                c93Var.getClass();
+                c93Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                c93Var.a.invalidate();
+                return;
+        }
     }
 }

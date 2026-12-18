@@ -1,17 +1,18 @@
 package defpackage;
-public final class yzd implements iz7 {
-    public static final yzd a = new Object();
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)));
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class yzd extends c4 {
+    public static final Parcelable.Creator<yzd> CREATOR = new pzd((byte) 4);
+    public String a;
+    public Bundle b;
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 2, this.a);
+        hkf.b(parcel, 3, this.b);
+        hkf.s(parcel, r);
     }
 }

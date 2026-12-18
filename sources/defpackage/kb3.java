@@ -1,28 +1,46 @@
 package defpackage;
-public final class kb3 {
-    public static final u23 b = new Object();
-    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
-    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
-    public static final yw2 e = new yw2((byte) 16);
-    public final vk9 a;
 
-    public kb3(vk9 vk9Var) {
-        this.a = vk9Var;
+import android.content.Context;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+public final class kb3 implements tl0 {
+    public static final sxb e = rlf.a(new f60((byte) 1));
+    public final jt7 a;
+    public final yk2 b;
+    public final BitmapFactory.Options c;
+    public final int d;
+
+    public kb3(i6g i6gVar) {
+        this.b = new yk2((Context) i6gVar.b, (byte) 21);
+        jt7 jt7Var = (jt7) i6gVar.c;
+        if (jt7Var == null) {
+            jt7Var = (jt7) e.get();
+            jt7Var.getClass();
+        }
+        this.a = jt7Var;
+        this.c = (BitmapFactory.Options) i6gVar.d;
+        this.d = i6gVar.a;
     }
 
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length >= 0 && length <= 1) {
-            StringBuilder sb = new StringBuilder(str2.length() + str.length());
-            for (int i = 0; i < str.length(); i++) {
-                sb.append(str.charAt(i));
-                if (str2.length() > i) {
-                    sb.append(str2.charAt(i));
-                }
-            }
-            return sb.toString();
+    @Override
+    public final uj6 L(o57 o57Var) {
+        byte[] bArr = o57Var.k;
+        if (bArr != null) {
+            return b0(bArr);
         }
-        ji6.j("Invalid input received");
+        Uri uri = o57Var.n;
+        if (uri != null) {
+            return a(uri);
+        }
         return null;
+    }
+
+    public final uj6 a(Uri uri) {
+        return this.a.a(new jb3(this, uri, (byte) 1));
+    }
+
+    @Override
+    public final uj6 b0(byte[] bArr) {
+        return this.a.a(new jb3(this, bArr, (byte) 0));
     }
 }

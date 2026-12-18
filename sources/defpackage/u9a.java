@@ -1,32 +1,46 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class u9a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final x9a b;
+import j$.util.Objects;
+public final class u9a extends na {
+    public final w9a c;
+    public final String d;
 
-    public u9a(x9a x9aVar, byte b) {
-        this.a = b;
-        this.b = x9aVar;
+    public u9a(int i, String str) {
+        super(i, false);
+        this.d = str;
+        this.c = null;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        x9a x9aVar = this.b;
-        switch (b) {
-            case 0:
-                x9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                x9aVar.W.i0.invalidate();
-                return;
-            case 1:
-                x9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                x9aVar.W.i0.invalidate();
-                return;
-            default:
-                x9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                x9aVar.W.i0.invalidate();
-                return;
+    public final boolean equals(Object obj) {
+        w9a w9aVar;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || u9a.class != obj.getClass()) {
+            return false;
+        }
+        u9a u9aVar = (u9a) obj;
+        if (this.a != u9aVar.a) {
+            return false;
+        }
+        String str = this.d;
+        if (str != null) {
+            return Objects.equals(str, u9aVar.d);
+        }
+        w9a w9aVar2 = this.c;
+        if (w9aVar2 == null || (w9aVar = u9aVar.c) == null || w9aVar2.d == w9aVar.d) {
+            return true;
+        }
+        return false;
+    }
+
+    public u9a(w9a w9aVar) {
+        super(2, false);
+        this.c = w9aVar;
+    }
+
+    public u9a(int i) {
+        super(i, false);
+        this.c = null;
     }
 }

@@ -1,36 +1,30 @@
 package defpackage;
-public final class y11 extends e21 {
-    @Override
-    public final float a() {
-        return 1.0f;
+
+import android.media.MediaDataSource;
+public final class y11 extends MediaDataSource {
+    public final byte[] a;
+
+    public y11(byte[] bArr) {
+        this.a = bArr;
     }
 
     @Override
-    public final float c() {
-        return 1.0f;
+    public final long getSize() {
+        return this.a.length;
     }
 
     @Override
-    public final int d() {
-        return 2131624130;
-    }
-
-    @Override
-    public final float f() {
-        return 0.35f;
-    }
-
-    @Override
-    public final String h(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return "brush";
-            }
-            return "compositeWithMaskBlurer";
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        byte[] bArr2 = this.a;
+        if (j >= bArr2.length) {
+            return -1;
         }
-        return "blitWithMaskBlurer";
+        int min = (int) Math.min(i2, bArr2.length - j);
+        System.arraycopy(bArr2, (int) j, bArr, i, min);
+        return min;
+    }
+
+    @Override
+    public final void close() {
     }
 }

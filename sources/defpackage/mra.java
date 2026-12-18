@@ -1,26 +1,51 @@
 package defpackage;
-public class mra extends gg9 implements kgb {
-    public int g3;
-    public int h3;
-    public int i3;
-    public int j3;
-    public boolean k3;
 
-    @Override
-    public final void b(int[] iArr) {
-        if (this.k3) {
-            iArr[0] = getPaddingTop() - bm.M(2.0f);
-            iArr[1] = getMeasuredHeight() - getPaddingBottom();
-            return;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class mra extends c4 {
+    public static final Parcelable.Creator<mra> CREATOR = new rfe((byte) 4);
+    public final l57 a;
+    public String b;
+    public final JSONObject c;
+
+    public mra(l57 l57Var, JSONObject jSONObject) {
+        this.a = l57Var;
+        this.c = jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        iArr[0] = (getPaddingTop() - bm.M(2.0f)) - this.i3;
-        iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.j3;
+        if (!(obj instanceof mra)) {
+            return false;
+        }
+        mra mraVar = (mra) obj;
+        if (!t86.a(this.c, mraVar.c)) {
+            return false;
+        }
+        return ghf.a(this.a, mraVar.a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
     }
 
     @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        this.g3 = i2;
-        this.h3 = i4;
-        super.setPadding(i, i2, i3, i4);
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.c;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
+        }
+        this.b = jSONObject;
+        int r = hkf.r(parcel, 20293);
+        hkf.k(parcel, 2, this.a, i);
+        hkf.l(parcel, 3, this.b);
+        hkf.s(parcel, r);
     }
 }

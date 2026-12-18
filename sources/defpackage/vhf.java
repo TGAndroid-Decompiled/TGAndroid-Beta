@@ -1,57 +1,34 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import j$.util.Objects;
 public abstract class vhf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String k;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
+    public static boolean a(km8 km8Var, km8 km8Var2) {
+        if (km8Var == null) {
+            if (km8Var2 == null) {
+                return true;
             }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                k = "null";
-            } else {
-                try {
-                    k = obj.toString();
-                } catch (Exception e) {
-                    String x = jo4.x(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(x), (Throwable) e);
-                    k = o40.k("<", x, " threw ", e.getClass().getName(), ">");
+        } else if (km8Var2 != null) {
+            String str = km8Var.d;
+            String str2 = km8Var2.d;
+            if (str == null && str2 == null) {
+                if (!Objects.equals(Objects.toString(km8Var.a), Objects.toString(km8Var2.a)) || !Objects.equals(km8Var.c, km8Var2.c) || !Boolean.valueOf(km8Var.e).equals(Boolean.valueOf(km8Var2.e)) || !Boolean.valueOf(km8Var.f).equals(Boolean.valueOf(km8Var2.f))) {
+                    return false;
                 }
+                return true;
             }
-            objArr[i2] = k;
-            i2++;
+            return Objects.equals(str, str2);
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+        return false;
+    }
+
+    public static int b(km8 km8Var) {
+        if (km8Var == null) {
+            return 0;
         }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
+        String str = km8Var.d;
+        if (str != null) {
+            return str.hashCode();
         }
-        return sb.toString();
+        return Objects.hash(km8Var.a, km8Var.c, Boolean.valueOf(km8Var.e), Boolean.valueOf(km8Var.f));
     }
 }

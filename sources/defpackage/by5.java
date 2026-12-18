@@ -1,33 +1,24 @@
 package defpackage;
+public final class by5 implements Runnable {
+    public final byte a;
+    public final cy5 b;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class by5 {
-    public static final Charset a;
-    public static final byte[] b;
-
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new fn2(bArr, 0, 0, false).e(0);
-        } catch (oy5 e) {
-            throw new IllegalArgumentException(e);
-        }
+    public by5(cy5 cy5Var, byte b) {
+        this.a = b;
+        this.b = cy5Var;
     }
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        cy5 cy5Var = this.b;
+        switch (b) {
+            case 0:
+                cy5Var.e.Q(true);
+                return;
+            default:
+                cy5Var.e.Q(true);
+                return;
         }
-        bbd.f(str);
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
     }
 }

@@ -1,26 +1,49 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class e8c implements Runnable {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class e8c extends FrameLayout {
     public final byte a;
-    public final j8c b;
+    public final RectF b;
+    public final xpa c;
+    public final f9c d;
 
-    public e8c(j8c j8cVar, byte b) {
+    public e8c(f9c f9cVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = j8cVar;
+        switch (b) {
+            case 1:
+                this.d = f9cVar;
+                super(context);
+                this.b = new RectF();
+                this.c = new xpa(f9cVar.a);
+                return;
+            default:
+                this.d = f9cVar;
+                this.b = new RectF();
+                this.c = new xpa(f9cVar.a);
+                return;
+        }
     }
 
     @Override
-    public final void run() {
+    public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        j8c j8cVar = this.b;
+        xpa xpaVar = this.c;
+        f9c f9cVar = this.d;
+        RectF rectF = this.b;
         switch (b) {
             case 0:
-                new ut8((e) j8cVar, 11, false).show();
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                j6c.G1(f9cVar.I0, f9cVar.C0, xpaVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, xpaVar.b(1.0f, 1));
                 return;
             default:
-                j8cVar.e.requestFocus();
-                bm.H3(j8cVar.e);
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                j6c.G1(f9cVar.J0, f9cVar.C0, xpaVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, xpaVar.b(1.0f, 1));
                 return;
         }
     }

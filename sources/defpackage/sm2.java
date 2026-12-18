@@ -1,51 +1,52 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class sm2 extends rm2 {
-    public SpannableStringBuilder c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class sm2 extends c4 {
+    public static final Parcelable.Creator<sm2> CREATOR = new k97((byte) 28);
+    public final int a;
+    public final String b;
 
-    @Override
-    public final int getSpanEnd(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanEnd(obj);
+    public sm2(int i, String str) {
+        this.a = i;
+        this.b = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return super.getSpanEnd(obj);
+        if (!(obj instanceof sm2)) {
+            return false;
+        }
+        sm2 sm2Var = (sm2) obj;
+        if (sm2Var.a == this.a && ghf.a(sm2Var.b, this.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        String str = this.b;
+        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
+        sb.append(i);
+        sb.append(":");
+        sb.append(str);
+        return sb.toString();
     }
 
     @Override
-    public final int getSpanFlags(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanFlags(obj);
-        }
-        return super.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanStart(obj);
-        }
-        return super.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpans(i, i2, cls);
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
-        }
-        return super.nextSpanTransition(i, i2, cls);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        hkf.l(parcel, 2, this.b);
+        hkf.s(parcel, r);
     }
 }

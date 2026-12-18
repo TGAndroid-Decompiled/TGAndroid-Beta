@@ -1,47 +1,45 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
-public enum q74 implements Parcelable {
-    NOT_SUPPORTED_ERR(9),
-    INVALID_STATE_ERR(11),
-    SECURITY_ERR(18),
-    NETWORK_ERR(19),
-    ABORT_ERR(20),
-    TIMEOUT_ERR(23),
-    ENCODING_ERR(27),
-    UNKNOWN_ERR(28),
-    CONSTRAINT_ERR(29),
-    DATA_ERR(30),
-    NOT_ALLOWED_ERR(35),
-    ATTESTATION_NOT_PRIVATE_ERR(36);
-    
-    public static final Parcelable.Creator<q74> CREATOR = new rvf((byte) 7);
-    public final byte a;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class q74 {
+    public final ArrayList a = new ArrayList();
+    public final i84 b;
 
-    q74(int i) {
-        this.a = i;
+    public q74(i84 i84Var) {
+        this.b = i84Var;
     }
 
-    public static q74 a(int i) {
-        q74[] values;
-        for (q74 q74Var : values()) {
-            if (i == q74Var.a) {
-                return q74Var;
+    public final void a(String str, boolean z) {
+        i84 i84Var = this.b;
+        int i = i84Var.g1;
+        String m = ny6.m("gif_search_", str, "_");
+        if (!z || !i84Var.p0.containsKey(m)) {
+            String str2 = str;
+            al1 al1Var = new al1(this, str2, z, m, (byte) 5);
+            ArrayList arrayList = this.a;
+            if (z) {
+                arrayList.add(m);
+                sr7.a0(i).N(m, al1Var);
+                return;
             }
+            ep7 s1 = ep7.s1(i);
+            TLObject c2 = s1.c2(s1.u3);
+            if (!(c2 instanceof TLRPC.User)) {
+                return;
+            }
+            arrayList.add(m);
+            TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+            if (str2 == null) {
+                str2 = "";
+            }
+            tL_messages_getInlineBotResults.query = str2;
+            tL_messages_getInlineBotResults.bot = s1.q1((TLRPC.User) c2);
+            tL_messages_getInlineBotResults.offset = "";
+            tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, al1Var, 2);
         }
-        Locale locale = Locale.US;
-        throw new Exception(jo4.n(i, "Error code ", " is not supported"));
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
     }
 }

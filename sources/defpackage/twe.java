@@ -1,47 +1,17 @@
 package defpackage;
-public final class twe extends mye {
-    public final int e;
-    public final int f;
+public final class twe implements j58 {
+    public static final twe a = new Object();
 
-    public twe(byte[] bArr, int i, int i2) {
-        super(bArr);
-        mye.l(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                StringBuilder sb = new StringBuilder(22);
-                sb.append("Index < 0: ");
-                sb.append(i);
-                throw new ArrayIndexOutOfBoundsException(sb.toString());
-            }
-            StringBuilder sb2 = new StringBuilder(40);
-            sb2.append("Index > length: ");
-            sb2.append(i);
-            sb2.append(", ");
-            sb2.append(i2);
-            throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final int i() {
-        return this.f;
-    }
-
-    @Override
-    public final byte k(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final int m() {
-        return this.e;
+        throw new ClassCastException();
     }
 }

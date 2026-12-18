@@ -1,113 +1,66 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Process;
-import android.util.Log;
-import java.util.LinkedHashSet;
-import java.util.List;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
 public final class q16 {
-    public static final v36[] d;
-    public final String a;
-    public final ThreadLocal b;
-    public final us8 c;
+    public volatile Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    static {
-        q59 q59Var = new q59(gb1.NO_RECEIVER, q16.class, "dataStore", "getDataStore(Landroid/content/Context;)Landroidx/datastore/core/DataStore;", 0);
-        uh9.a.getClass();
-        d = new v36[]{q59Var};
-    }
-
-    public q16(Context context, String str) {
-        us8 us8Var;
-        context.getClass();
-        this.a = str;
-        this.b = new ThreadLocal();
-        nx8 nx8Var = new nx8(new vv4(this) {
-            public final q16 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke(Object obj) {
-                byte b = r2;
-                q16 q16Var = this.b;
-                switch (b) {
-                    case 0:
-                        q03 q03Var = (q03) obj;
-                        q03Var.getClass();
-                        String b2 = uh9.a(q16.class).b();
-                        Log.w(b2, "CorruptionException in " + q16Var.a + " DataStore running in process " + Process.myPid(), q03Var);
-                        return new gq7(true);
-                    default:
-                        Context context2 = (Context) obj;
-                        context2.getClass();
-                        String str2 = q16Var.a;
-                        LinkedHashSet linkedHashSet = dta.a;
-                        linkedHashSet.getClass();
-                        return fo2.a(new bta(context2, str2, eta.a, new ra3(linkedHashSet, null, (byte) 3), new fqb(3, null)));
-                }
-            }
-        }, (byte) 7);
-        vv4 vv4Var = new vv4(this) {
-            public final q16 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke(Object obj) {
-                byte b = r2;
-                q16 q16Var = this.b;
-                switch (b) {
-                    case 0:
-                        q03 q03Var = (q03) obj;
-                        q03Var.getClass();
-                        String b2 = uh9.a(q16.class).b();
-                        Log.w(b2, "CorruptionException in " + q16Var.a + " DataStore running in process " + Process.myPid(), q03Var);
-                        return new gq7(true);
-                    default:
-                        Context context2 = (Context) obj;
-                        context2.getClass();
-                        String str2 = q16Var.a;
-                        LinkedHashSet linkedHashSet = dta.a;
-                        linkedHashSet.getClass();
-                        return fo2.a(new bta(context2, str2, eta.a, new ra3(linkedHashSet, null, (byte) 3), new fqb(3, null)));
-                }
-            }
-        };
-        mf3 mf3Var = bs3.a;
-        me3 me3Var = me3.c;
-        w16 w16Var = new w16();
-        me3Var.getClass();
-        oz2 a = zpe.a(bpe.c(me3Var, w16Var));
-        b96 b96Var = new b96(str, nx8Var, vv4Var, a);
-        d[0].getClass();
-        us8 us8Var2 = (us8) b96Var.c;
-        if (us8Var2 == null) {
-            synchronized (b96Var.b) {
-                if (((us8) b96Var.c) == null) {
-                    Context applicationContext = context.getApplicationContext();
-                    applicationContext.getClass();
-                    vs8 vs8Var = new vs8((byte) 0, applicationContext, b96Var);
-                    b96Var.c = new us8(new us8(new jb3(new ch4(ytf.d, ah4.c, new bh4(vs8Var, (byte) 2)), fo2.a(new uj1((List) vv4Var.invoke(applicationContext), null, (byte) 3)), nx8Var, a)));
-                }
-                us8Var = (us8) b96Var.c;
-                us8Var.getClass();
-            }
-            us8Var2 = us8Var;
+    public q16(int i, Bitmap bitmap) {
+        mif.h(bitmap);
+        this.a = bitmap;
+        this.b = bitmap.getWidth();
+        this.c = bitmap.getHeight();
+        boolean z = true;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
         }
-        this.c = us8Var2;
+        mif.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
+        this.d = i;
     }
 
-    public final void a(vv4 vv4Var) {
-        gq7 gq7Var = (gq7) r5e.a(new uj1(this, vv4Var, null, (byte) 6));
-    }
-
-    public final Object b(ws8 ws8Var, Long l) {
-        ws8Var.getClass();
-        return r5e.a(new o16(this, ws8Var, l, null, (byte) 0));
+    public static q16 a(int i, Bitmap bitmap) {
+        grf a;
+        String a2;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        q16 q16Var = new q16(i, bitmap);
+        int height = bitmap.getHeight();
+        int width = bitmap.getWidth();
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        synchronized (asf.class) {
+            a = asf.a(new Object());
+        }
+        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+        vbf vbfVar = vbf.INPUT_IMAGE_CONSTRUCTION;
+        Task task = a.e;
+        long elapsedRealtime3 = SystemClock.elapsedRealtime();
+        HashMap hashMap = a.i;
+        if (hashMap.get(vbfVar) != null && elapsedRealtime3 - ((Long) hashMap.get(vbfVar)).longValue() <= 30000) {
+            return q16Var;
+        }
+        hashMap.put(vbfVar, Long.valueOf(elapsedRealtime3));
+        ?? obj = new Object();
+        obj.c = o9f.BITMAP;
+        obj.b = paf.BITMAP;
+        obj.d = Integer.valueOf(allocationByteCount & Integer.MAX_VALUE);
+        obj.f = Integer.valueOf(height & Integer.MAX_VALUE);
+        obj.e = Integer.valueOf(width & Integer.MAX_VALUE);
+        obj.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
+        obj.h = Integer.valueOf(i & Integer.MAX_VALUE);
+        yaf yafVar = new yaf(obj);
+        r2e r2eVar = new r2e((byte) 14);
+        r2eVar.d = yafVar;
+        iga igaVar = new iga(r2eVar);
+        if (task.isSuccessful()) {
+            a2 = (String) task.getResult();
+        } else {
+            a2 = re6.c.a(a.g);
+        }
+        mke.a(1, new z02(a, igaVar, a2));
+        return q16Var;
     }
 }

@@ -1,20 +1,53 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
-import org.telegram.ui.LaunchActivity;
-public final class gd5 extends zf5 {
-    public final OvershootInterpolator d;
-    public int e;
-    public final xf5 f;
+import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
+public final class gd5 implements Runnable, r18 {
+    public boolean a;
+    public final v18 b;
+    public final ps6 c;
+    public final c d;
 
-    public gd5(xf5 xf5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.f = xf5Var;
-        this.d = new OvershootInterpolator(1.5f);
+    public gd5(v18 v18Var, ps6 ps6Var, c cVar) {
+        this.b = v18Var;
+        this.c = ps6Var;
+        this.d = cVar;
+    }
+
+    public final void a() {
+        if (!this.a) {
+            c cVar = this.d;
+            if (cVar.e != null) {
+                ArrayList arrayList = cVar.K;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    if (((od5) obj).d) {
+                        return;
+                    }
+                }
+                run();
+            }
+        }
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gd5.dispatchDraw(android.graphics.Canvas):void");
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v18.e4) {
+            a();
+        }
+    }
+
+    @Override
+    public final void run() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        cm.r(this);
+        this.b.n(this, v18.e4);
+        this.c.run();
     }
 }

@@ -1,17 +1,16 @@
 package defpackage;
-public final class fde implements iz7 {
-    public static final fde a = new Object();
+
+import android.os.Build;
+public abstract class fde {
+    public static final int a;
 
     static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
         }
-        throw new ClassCastException();
+        a = i;
     }
 }

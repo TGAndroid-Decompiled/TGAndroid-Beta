@@ -1,105 +1,95 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
-import java.nio.charset.StandardCharsets;
-import java.util.Calendar;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.video.VideoAds;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class pc5 implements View.OnClickListener {
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+public final class pc5 implements Runnable {
+    public final yvc H;
+    public final vf5 I;
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+    public final c b;
+    public final String c;
+    public final yvc d;
+    public final TL_wallet.nftItem e;
+    public final String f;
+    public final String h;
+    public final byte[] n;
+    public final long r;
+    public final nd5 s;
+    public final vf5 w;
+    public final TLRPC.User x;
+    public final String y;
 
-    public pc5(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, byte b) {
+    public pc5(c cVar, String str, yvc yvcVar, TL_wallet.nftItem nftitem, String str2, String str3, byte[] bArr, long j, nd5 nd5Var, vf5 vf5Var, TLRPC.User user, String str4, yvc yvcVar2, vf5 vf5Var2, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.h = obj6;
-        this.n = obj7;
+        this.b = cVar;
+        this.c = str;
+        this.d = yvcVar;
+        this.e = nftitem;
+        this.f = str2;
+        this.h = str3;
+        this.n = bArr;
+        this.r = j;
+        this.s = nd5Var;
+        this.w = vf5Var;
+        this.x = user;
+        this.y = str4;
+        this.H = yvcVar2;
+        this.I = vf5Var2;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                xf5 xf5Var = (xf5) obj7;
-                ry7 ry7Var = (ry7) obj6;
-                ie5 ie5Var = (ie5) obj5;
-                je5 je5Var = (je5) obj4;
-                TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                k5 k5Var = (k5) obj2;
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                xf5Var.M2 = ofFloat;
-                ofFloat.setDuration(600L);
-                xf5Var.M2.addUpdateListener(new nd4(xf5Var, (byte) 14));
-                xf5Var.M2.addListener(new le5(xf5Var));
-                xf5Var.M2.start();
-                boolean W = bf2.W(xf5Var.O2);
-                kd5 kd5Var = xf5Var.T2;
-                if (W) {
-                    kd5Var.b(ki6.M0(2131743001, null), true);
-                } else {
-                    kd5Var.b(ki6.M0(2131742860, null), true);
-                }
-                Calendar calendar = Calendar.getInstance();
-                boolean g = dk.g(null, null, 0L, 604800L, 3, ry7Var, ie5Var, je5Var);
-                calendar.setTimeInMillis((ry7Var.getValue() * 86400000) + System.currentTimeMillis());
-                calendar.set(11, ie5Var.getValue());
-                calendar.set(12, je5Var.getValue());
-                if (g) {
-                    calendar.set(13, 0);
-                }
-                xf5Var.Y3 = (int) (calendar.getTimeInMillis() / 1000);
-                xf5Var.E1(false);
-                TL_phone.createGroupCall creategroupcall = new TL_phone.createGroupCall();
-                creategroupcall.peer = oj7.l1(chat);
-                creategroupcall.random_id = Utilities.b.nextInt();
-                creategroupcall.schedule_date = xf5Var.Y3;
-                creategroupcall.flags |= 2;
-                ConnectionsManager.getInstance(k5Var.a).sendRequest(creategroupcall, new oo0(xf5Var, chat, inputPeer, (byte) 28), 2);
-                return;
-            case 1:
-                ((VideoAds) obj7).lambda$show$17((e41) obj6, (TLRPC.TL_sponsoredMessage) obj5, (Context) obj4, (cyb) obj3, (VideoAds.AdLayout) obj2, (roc) obj, view);
-                return;
-            default:
-                o61 o61Var = (o61) obj7;
-                q0d q0dVar = (q0d) obj6;
-                xmc xmcVar = (xmc) obj5;
-                String[] strArr = (String[]) obj4;
-                boolean[] zArr = (boolean[]) obj3;
-                as7[] as7VarArr = (as7[]) obj2;
-                cyb cybVar = (cyb) obj;
-                if (!o61Var.R) {
-                    if (q0dVar != null && q0dVar.getText().toString().getBytes(StandardCharsets.UTF_8).length > 960) {
-                        bm.E3(q0dVar);
+                c cVar = this.b;
+                String str = this.c;
+                yvc yvcVar = this.d;
+                pc5 pc5Var = new pc5(cVar, str, yvcVar, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y, this.H, this.I, (byte) 1);
+                if (cVar.V() && !cVar.U()) {
+                    c.S("send " + str + ": asking passcode");
+                    e S = LaunchActivity.S();
+                    if (S == 0) {
+                        yvcVar.a("PASSCODE_FAILED");
                         return;
                     }
-                    o61Var.setLoading(true);
-                    xmcVar.a(strArr[0], Boolean.valueOf(zArr[0]), new au7(o61Var, as7VarArr, cybVar, (byte) 15));
+                    ?? obj = new Object();
+                    obj.a = true;
+                    boolean[] zArr = {false};
+                    ed5 ed5Var = new ed5(zArr, yvcVar);
+                    ed5Var.Z = new hm4(zArr, pc5Var, (byte) 27);
+                    S.showAsSheet(ed5Var, obj);
                     return;
                 }
+                pc5Var.run();
+                return;
+            default:
+                StringBuilder sb = new StringBuilder("send ");
+                final String str2 = this.c;
+                sb.append(str2);
+                sb.append(": ready, get secret phrase");
+                c.S(sb.toString());
+                final c cVar2 = this.b;
+                final yvc yvcVar2 = this.d;
+                final TL_wallet.nftItem nftitem = this.e;
+                final String str3 = this.f;
+                final String str4 = this.h;
+                final byte[] bArr = this.n;
+                final long j = this.r;
+                final nd5 nd5Var = this.s;
+                final vf5 vf5Var = this.w;
+                final TLRPC.User user = this.x;
+                final String str5 = this.y;
+                final yvc yvcVar3 = this.H;
+                final vf5 vf5Var2 = this.I;
+                cVar2.F(false, true, true, new rvc() {
+                    @Override
+                    public final void a(java.lang.Object r38, java.lang.Object r39) {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.rc5.a(java.lang.Object, java.lang.Object):void");
+                    }
+                });
                 return;
         }
     }

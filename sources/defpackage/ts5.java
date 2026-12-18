@@ -1,28 +1,35 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ts5 extends c4 {
-    public static final Parcelable.Creator<ts5> CREATOR = new lee((byte) 21);
-    public final int a;
-    public final int b;
-    public final int c;
+import j$.util.Objects;
+public final class ts5 {
+    public final ew4 a;
+    public final String b;
+    public final String c;
 
-    public ts5(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public ts5(ew4 ew4Var, String str, String str2) {
+        dw4 a = ew4Var.a();
+        a.a = null;
+        a.l = null;
+        this.a = new ew4(a);
+        this.b = str;
+        this.c = str2;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        q9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        q9f.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof ts5) {
+                ts5 ts5Var = (ts5) obj;
+                if (this.a.equals(ts5Var.a) && Objects.equals(this.b, ts5Var.b) && Objects.equals(this.c, ts5Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

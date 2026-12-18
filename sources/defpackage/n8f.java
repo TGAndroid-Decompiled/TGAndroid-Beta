@@ -1,18 +1,3 @@
 package defpackage;
-public enum n8f implements uzd {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
-
-    n8f(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
+public final class n8f extends fqe {
 }

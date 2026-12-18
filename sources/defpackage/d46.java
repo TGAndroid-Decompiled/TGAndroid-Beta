@@ -1,117 +1,139 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.method.LinkMovementMethod;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class d46 extends ActionBarPopupWindow$ActionBarPopupWindowLayout implements zxb {
-    public final id6 U;
-    public final c8 V;
-    public final c8 W;
-    public final c8 a0;
-    public final ArrayList b0;
-    public final c46 c0;
-    public int d0;
-    public final i71 e0;
-    public a46 f0;
-    public ArrayList g0;
-    public final e h0;
-    public final FrameLayout i0;
+public final class d46 extends FrameLayout {
+    public final RectF a;
+    public boolean b;
+    public Boolean c;
+    public final r46 d;
 
-    public d46(e eVar, Context context) {
-        super(context, null);
-        ArrayList arrayList = new ArrayList();
-        this.b0 = arrayList;
-        this.h0 = eVar;
-        this.e0 = eVar.getMessagesController().k4;
-        setFitItems(true);
-        c8 c = t7.c(false, false, this, 2131232071, ki6.G(1, "Days", new Object[0]), false, null);
-        c8 c2 = t7.c(false, false, this, 2131232074, ki6.G(2, "Days", new Object[0]), false, null);
-        this.a0 = c2;
-        c8 c3 = t7.c(false, false, this, 2131232073, ki6.G(1, "Weeks", new Object[0]), false, null);
-        c8 c4 = t7.c(false, false, this, 2131232072, ki6.G(1, "Months", new Object[0]), false, null);
-        this.W = c4;
-        c8 c5 = t7.c(false, false, this, 2131232097, ki6.M0(2131753837, null), false, null);
-        c8 c6 = t7.c(false, false, this, 2131232118, ki6.M0(2131751501, null), false, null);
-        this.V = c6;
-        int i = gyb.j7;
-        c6.d(gyb.v0(null, i, false), gyb.v0(null, i, false));
-        arrayList.add(new b46(c, 3));
-        arrayList.add(new b46(c2, 6));
-        arrayList.add(new b46(c3, 0));
-        arrayList.add(new b46(c4, 1));
-        arrayList.add(new b46(c5, 2));
-        arrayList.add(new b46(c6, 4));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.i0 = frameLayout;
-        izb.h(gyb.B8, null, frameLayout);
-        View view = new View(context);
-        izb.Z(view, context, 2131231235, gyb.V6);
-        frameLayout.addView(view, l3f.c(-1.0f, -1));
-        frameLayout.setTag(2131296439, 1);
-        a(frameLayout, l3f.o(-1, 8));
-        c46 c46Var = new c46(this, context);
-        this.c0 = c46Var;
-        a(c46Var, l3f.o(-1, 48));
-        c46Var.setOnClickListener(new hy5(this, eVar, (byte) 4));
-        for (int i2 = 0; i2 < this.b0.size(); i2++) {
-            ((b46) this.b0.get(i2)).a.setOnClickListener(new lb(this, ((b46) this.b0.get(i2)).b, (byte) 3));
-        }
-        id6 id6Var = new id6(context, null);
-        this.U = id6Var;
-        id6Var.setTag(2131296439, 1);
-        id6Var.setPadding(bm.M(13.0f), 0, bm.M(13.0f), bm.M(8.0f));
-        id6Var.setTextSize(1, 13.0f);
-        izb.X(id6Var, gyb.y8, null);
-        id6Var.setMovementMethod(LinkMovementMethod.getInstance());
-        izb.G(id6Var, gyb.D6, null);
-        id6Var.setText(ki6.M0(2131748778, null));
-        a(id6Var, l3f.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
+    public d46(r46 r46Var, Context context) {
+        super(context);
+        this.d = r46Var;
+        this.a = new RectF();
     }
 
-    public final void g() {
-        if (this.g0 != null) {
-            this.c0.b.setTranslationX((3 - Math.min(3, this.g0.size())) * bm.M(12.0f));
-        }
-    }
-
-    public final void h(boolean z) {
+    @Override
+    public final void onDraw(Canvas canvas) {
         int i;
-        this.d0 = -1;
-        this.i0.setVisibility(0);
-        if (z) {
-            i = 8;
+        float f;
+        boolean z;
+        boolean z2;
+        r46 r46Var = this.d;
+        int M = (r46Var.S1 - r46Var.u0) - cm.M(8.0f);
+        int M2 = cm.M(36.0f) + getMeasuredHeight();
+        int i2 = r46Var.u0;
+        int i3 = cm.m;
+        int i4 = M + i3;
+        int i5 = (M2 + i2) - i3;
+        boolean z3 = true;
+        if (this.b) {
+            int i6 = i3 << 1;
+            if (i4 + i2 < i6) {
+                int min = Math.min(i3, (i6 - i4) - i2);
+                i4 -= min;
+                i5 += min;
+                f = 1.0f - Math.min(1.0f, (min << 1) / cm.m);
+            } else {
+                f = 1.0f;
+            }
+            int i7 = r46Var.u0;
+            int i8 = i4 + i7;
+            int i9 = cm.m;
+            if (i8 < i9) {
+                i = Math.min(i9, (i9 - i4) - i7);
+            } else {
+                i = 0;
+            }
         } else {
             i = 0;
+            f = 1.0f;
         }
-        this.V.setVisibility(i);
-        this.U.setVisibility(0);
-        this.c0.setVisibility(8);
-    }
-
-    public void setCallback(a46 a46Var) {
-        this.f0 = a46Var;
+        r46Var.t0.setBounds(0, i4, getMeasuredWidth(), cm.M(10.0f) + i5 + cm.n);
+        r46Var.t0.draw(canvas);
+        if (f != 1.0f) {
+            j6c.q0.setColor(j6c.v0(null, j6c.b5, false));
+            int i10 = r46Var.u0 + i4;
+            RectF rectF = this.a;
+            rectF.set(r46Var.v0, r46Var.u0 + i4, getMeasuredWidth() - r46Var.v0, cm.M(24.0f) + i10);
+            canvas.drawRoundRect(rectF, cm.M(12.0f) * f, cm.M(12.0f) * f, j6c.q0);
+        }
+        if (i > 0) {
+            j6c.q0.setColor(j6c.v0(null, j6c.b5, false));
+            canvas.drawRect(r46Var.v0, cm.m - i, getMeasuredWidth() - r46Var.v0, cm.m, j6c.q0);
+        }
+        if (i > cm.m / 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Boolean bool = this.c;
+        if (bool != null && bool.booleanValue() == z) {
+            return;
+        }
+        if (cm.B(j6c.u0(j6c.b5, r46Var.K0)) > 0.721f) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (cm.B(j6c.s(j6c.u0(j6c.m8, r46Var.K0), 855638016)) <= 0.721f) {
+            z3 = false;
+        }
+        this.c = Boolean.valueOf(z);
+        if (!z) {
+            z2 = z3;
+        }
+        cm.q3(r46Var.getWindow(), z2);
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            c8 c8Var = this.V;
-            if (c8Var != null) {
-                int i = gyb.j7;
-                c8Var.d(gyb.v0(null, i, false), gyb.v0(null, i, false));
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            r46 r46Var = this.d;
+            if (r46Var.S1 != 0 && motionEvent.getY() < r46Var.S1) {
+                r46Var.dismiss();
+                return true;
             }
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
         }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.d.D0();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        r46 r46Var = this.d;
+        r46Var.T1 = true;
+        int i3 = r46Var.v0;
+        setPadding(i3, cm.m, i3, 0);
+        r46Var.T1 = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+        this.b = true;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.d.L && super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.d.T1) {
+            return;
+        }
+        super.requestLayout();
     }
 }

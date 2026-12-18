@@ -1,27 +1,17 @@
 package defpackage;
 public final class yn7 implements Runnable {
     public final byte a;
-    public final ao7 b;
+    public final int b;
+    public final e c;
 
-    public yn7(ao7 ao7Var, byte b) {
+    public yn7(int i, e eVar, byte b) {
         this.a = b;
-        this.b = ao7Var;
+        this.b = i;
+        this.c = eVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ao7 ao7Var = this.b;
-        switch (b) {
-            case 0:
-                ao7Var.A();
-                return;
-            case 1:
-                ao7Var.a();
-                return;
-            default:
-                ao7Var.p(true);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yn7.run():void");
     }
 }

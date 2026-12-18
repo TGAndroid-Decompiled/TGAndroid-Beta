@@ -13,23 +13,23 @@ public final class f extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        af9 af9Var = chatActivityEnterView.i1;
-        if (af9Var != null && af9Var.S0 != null) {
-            chatActivityEnterView.A5 = new kz1(this, animator, (byte) 1);
+        vl9 vl9Var = chatActivityEnterView.l1;
+        if (vl9Var != null && vl9Var.V0 != null) {
+            chatActivityEnterView.D5 = new e02(this, animator, (byte) 2);
             return;
         }
-        erc ercVar = chatActivityEnterView.g1;
-        if (ercVar != null) {
-            ercVar.setVisibility(8);
+        jz1 jz1Var = chatActivityEnterView.j1;
+        if (jz1Var != null) {
+            jz1Var.setVisibility(8);
         }
-        af9 af9Var2 = chatActivityEnterView.i1;
-        if (af9Var2 != null) {
-            af9Var2.setVisibility(8);
+        vl9 vl9Var2 = chatActivityEnterView.l1;
+        if (vl9Var2 != null) {
+            vl9Var2.setVisibility(8);
         }
-        chatActivityEnterView.d5 = 0.0f;
-        chatActivityEnterView.X0();
-        chatActivityEnterView.P0();
-        ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
+        chatActivityEnterView.g5 = 0.0f;
+        chatActivityEnterView.a1();
+        chatActivityEnterView.S0();
+        ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
         if (recordCircle != null) {
             recordCircle.i();
         }

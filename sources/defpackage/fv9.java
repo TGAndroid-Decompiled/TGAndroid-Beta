@@ -1,124 +1,90 @@
 package defpackage;
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
-public final class fv9 implements ap9 {
-    public final jv9 a;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+public final class fv9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    public fv9(jv9 jv9Var) {
-        this.a = jv9Var;
+    public fv9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override
-    public final void F1(bp9 bp9Var) {
-        wl0 wl0Var;
-        jv9 jv9Var = this.a;
-        gv9 gv9Var = jv9Var.E;
-        if (gv9Var != null && (wl0Var = jv9Var.y) != null) {
-            ((wq9) gv9Var).a.a4(wl0Var);
+    public static ArrayList a(String str) {
+        String trim;
+        if (str == null) {
+            trim = "";
+        } else {
+            trim = str.trim();
         }
-    }
-
-    @Override
-    public final void I(bp9 bp9Var, int i, int i2) {
-        gv9 gv9Var;
-        jwb textSelectionHelper;
-        jv9 jv9Var = this.a;
-        if (!jv9Var.n && i != i2 && (gv9Var = jv9Var.E) != null && (textSelectionHelper = ((wq9) gv9Var).a.getTextSelectionHelper()) != null) {
-            bp9Var.post(new q01(this, bp9Var, i2, textSelectionHelper, i, (byte) 7));
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
         }
-    }
-
-    @Override
-    public final boolean O1(boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean U(bp9 bp9Var) {
-        return false;
-    }
-
-    @Override
-    public final void U0(CharSequence charSequence) {
-        gv9 gv9Var = this.a.E;
-        if (gv9Var != null) {
-            wq9 wq9Var = (wq9) gv9Var;
-            if (charSequence != null && charSequence.length() > 0) {
-                wq9Var.a.B4(charSequence.toString());
-            }
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new fv9(2131231567, on6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new fv9(2131231568, on6.M0(2131754014, null), "##", "/h2"));
+            d.add(new fv9(2131231569, on6.M0(2131754013, null), "###", "/h3"));
+            d.add(new fv9(2131231570, on6.M0(2131754012, null), "####", "/h4"));
+            d.add(new fv9(2131231571, on6.M0(2131754011, null), "#####", "/h5"));
+            d.add(new fv9(2131231572, on6.M0(2131754010, null), "######", "/h6"));
+            d.add(new fv9(2131231589, on6.M0(2131753981, null), "|", "/quote"));
+            d.add(new fv9(2131231588, on6.M0(2131753982, null), "/pullquote"));
+            d.add(new fv9(2131231560, on6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new fv9(2131231563, on6.M0(2131754017, null), "/footer"));
+            d.add(new fv9(2131231573, on6.M0(2131754036, null), "-", "/list"));
+            d.add(new fv9(2131231585, on6.M0(2131754033, null), "1."));
+            d.add(new fv9(2131231606, on6.M0(2131753989, null), "[]", "/todo", "/checklist"));
+            d.add(new fv9(2131231561, on6.M0(2131754031, null), ">", "/toggle", "/details"));
+            d.add(new fv9(2131231557, on6.M0(2131745614, null), "/button"));
+            d.add(new fv9(2131231593, on6.M0(2131754032, null), "/table"));
+            d.add(new fv9(2131231578, on6.M0(2131754034, null), "/math", "/latex", "/expression"));
+            d.add(new fv9(2131231562, on6.M0(2131754038, null), "---"));
+            d.add(new fv9(2131231579, on6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new fv9(2131231579, on6.M0(2131754030, null), "/video", "/vid", "/media"));
+            d.add(new fv9(2131231555, on6.M0(2131754039, null), "/audio", "/music", "/media"));
+            d.add(new fv9(2131231577, on6.M0(2131754035, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
         }
-    }
-
-    @Override
-    public final void d(bp9 bp9Var) {
-        gv9 gv9Var = this.a.E;
-        if (gv9Var != null) {
-            mr9 mr9Var = ((wq9) gv9Var).a;
-            mr9Var.p4(bp9Var);
-            mr9Var.q3.r(bp9Var, true);
-        }
-    }
-
-    @Override
-    public final boolean l() {
-        jv9 jv9Var = this.a;
-        gv9 gv9Var = jv9Var.E;
-        if (gv9Var != null && jv9Var.y != null) {
-            return ((wq9) gv9Var).a.c5();
-        }
-        return false;
-    }
-
-    @Override
-    public final void l1(Editable editable) {
-        jv9 jv9Var = this.a;
-        if (jv9Var.y != null) {
-            jv9Var.v();
-            gv9 gv9Var = jv9Var.E;
-            if (gv9Var != null) {
-                mr9 mr9Var = ((wq9) gv9Var).a;
-                aq9 aq9Var = mr9Var.S3;
-                if (aq9Var != null) {
-                    aq9Var.g();
-                }
-                mr9Var.q3.onContentChanged();
-            }
-            TL_iv.PageBlock pageBlock = jv9Var.y.b;
-            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                jv9Var.invalidate();
-            } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                jv9Var.invalidate();
-                int measuredWidth = jv9Var.getMeasuredWidth();
-                if (measuredWidth > 0) {
-                    if (jv9Var.e(measuredWidth, jv9Var.getPaddingBottom() + jv9Var.h.getMeasuredHeight() + jv9Var.b.getMeasuredHeight() + jv9Var.getPaddingTop()) == jv9Var.P) {
-                        return;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            fv9 fv9Var = (fv9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = fv9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length) {
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
+                        }
+                        i2++;
+                    } else {
+                        for (String str2 : fv9Var.c) {
+                            String lowerCase2 = str2.toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
+                            }
+                            if (lowerCase2.startsWith(lowerCase)) {
+                            }
+                        }
                     }
                 }
-                jv9Var.requestLayout();
             }
+            arrayList.add(fv9Var);
         }
-    }
-
-    @Override
-    public final boolean s0(bp9 bp9Var) {
-        bp9 bp9Var2 = this.a.f;
-        bp9Var2.P();
-        bp9Var2.setSelection(bp9Var2.length());
-        return true;
-    }
-
-    @Override
-    public final void z(int i, int i2) {
-        aq9 aq9Var;
-        jv9 jv9Var = this.a;
-        gv9 gv9Var = jv9Var.E;
-        if (gv9Var != null && jv9Var.y != null && (aq9Var = ((wq9) gv9Var).a.S3) != null) {
-            aq9Var.f(i, i2);
-        }
-    }
-
-    @Override
-    public final void v0() {
+        return arrayList;
     }
 }

@@ -1,36 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class y2d implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final vmc c;
-    public final TL_wallet.walletTransaction d;
-    public final String e;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class y2d extends w1 {
+    public static final Parcelable.Creator<y2d> CREATOR = new v1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
 
-    public y2d(WalletEngine2 walletEngine2, vmc vmcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = vmcVar;
-        this.d = wallettransaction;
-        this.e = str;
+    public y2d(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? y2d.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return cyb.h(sb, this.c, "}");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.walletTransaction wallettransaction = this.d;
-        vmc vmcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$32(vmcVar, wallettransaction, str);
-                return;
-            default:
-                walletEngine2.lambda$previewTonConnect$1(vmcVar, wallettransaction, str);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

@@ -1,31 +1,34 @@
 package defpackage;
-public final class b36 implements Runnable {
-    public final byte a;
-    public final c36 b;
-    public final boolean c;
-    public final boolean d;
 
-    public b36(c36 c36Var, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = c36Var;
-        this.c = z;
-        this.d = z2;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class b36 implements Parcelable {
+    public static final Parcelable.Creator<b36> CREATOR = new g51((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
+
+    public b36(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        boolean z2 = this.c;
-        c36 c36Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new b36(c36Var, z2, z, (byte) 1));
-                return;
-            default:
-                c36Var.setJoinRequest(z2);
-                c36Var.setJoinToSend(z);
-                return;
-        }
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
     }
 }

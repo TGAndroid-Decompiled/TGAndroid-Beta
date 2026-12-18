@@ -1,3 +1,4 @@
 package defpackage;
-public final class z2f extends zfe {
+public abstract class z2f extends nue implements Cloneable {
+    public static volatile z2f[] a;
 }

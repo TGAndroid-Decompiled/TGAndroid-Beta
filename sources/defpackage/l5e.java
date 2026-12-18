@@ -1,3 +1,3 @@
 package defpackage;
-public final class l5e extends zfe {
+public final class l5e {
 }

@@ -1,31 +1,56 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_update;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 public final class iea implements Runnable {
     public final byte a;
-    public final tga b;
-    public final TL_update.TL_updateNewMessage c;
+    public final lea b;
+    public final Activity c;
+    public final ee d;
 
-    public iea(tga tgaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+    public iea(lea leaVar, Activity activity, ee eeVar, byte b) {
         this.a = b;
-        this.b = tgaVar;
-        this.c = tL_updateNewMessage;
+        this.b = leaVar;
+        this.c = activity;
+        this.d = eeVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
-        tga tgaVar = this.b;
+        ee eeVar = this.d;
+        Activity activity = this.c;
+        lea leaVar = this.b;
         switch (b) {
             case 0:
-                tgaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                return;
-            case 1:
-                tgaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                leaVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        eeVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                        return;
+                    }
+                }
                 return;
             default:
-                tgaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                if (!activity.isFinishing()) {
+                    leaVar.n = false;
+                    try {
+                        eeVar.dismiss();
+                    } catch (Exception e2) {
+                        pj4.g(e2, true);
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = on6.M0(2131689472, null);
+                    ee eeVar2 = alertDialog$Builder.a;
+                    eeVar2.V = M0;
+                    eeVar2.X = on6.M0(2131751709, null);
+                    alertDialog$Builder.j(on6.M0(2131747437, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    return;
+                }
                 return;
         }
     }

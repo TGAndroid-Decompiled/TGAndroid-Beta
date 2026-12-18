@@ -1,50 +1,44 @@
 package defpackage;
+public final class b5a implements Runnable {
+    public final byte a;
+    public final r5a b;
+    public final n5a c;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class b5a {
-    public static ArrayList d;
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public b5a(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    public b5a(r5a r5aVar, n5a n5aVar, Exception exc) {
+        this.a = (byte) 2;
+        this.b = r5aVar;
+        this.c = n5aVar;
     }
 
-    public static b5a a() {
-        ArrayList b = b();
-        if (b.isEmpty()) {
-            return new b5a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=");
-        }
-        return (b5a) b.get(Utilities.j(joa.l0, b.size() - 1, 0));
-    }
-
-    public static ArrayList b() {
-        if (d == null) {
-            d = new ArrayList();
-            int i = 1;
-            while (true) {
-                String c = c(ki6.N0("SearchEngine" + i + "Name"));
-                if (c == null) {
-                    break;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                r5a r5aVar = this.b;
+                n5a n5aVar = this.c;
+                ((o2c) r5aVar.e).c(n5aVar.a);
+                return;
+            case 1:
+                r5a r5aVar2 = this.b;
+                n5a n5aVar2 = this.c;
+                ((o2c) r5aVar2.e).c(n5aVar2.a);
+                return;
+            default:
+                r5a r5aVar3 = this.b;
+                n5a n5aVar3 = this.c;
+                o5a o5aVar = r5aVar3.e;
+                long j = n5aVar3.a;
+                o2c o2cVar = (o2c) o5aVar;
+                synchronized (o2cVar) {
+                    o2cVar.c(j);
                 }
-                String c2 = c(ki6.N0("SearchEngine" + i + "SearchURL"));
-                String c3 = c(ki6.N0("SearchEngine" + i + "AutocompleteURL"));
-                c(ki6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
-                d.add(new b5a(c, c2, c3));
-                i++;
-            }
+                return;
         }
-        return d;
     }
 
-    public static String c(String str) {
-        if (!str.startsWith("LOC_ERR") && !"reserved".equals(str)) {
-            return str;
-        }
-        return null;
+    public b5a(r5a r5aVar, n5a n5aVar, int i, byte b) {
+        this.a = b;
+        this.b = r5aVar;
+        this.c = n5aVar;
     }
 }

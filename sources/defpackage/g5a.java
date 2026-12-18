@@ -1,55 +1,37 @@
 package defpackage;
+public final class g5a implements Runnable {
+    public final byte a;
+    public final pf9 b;
+    public final Exception c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class g5a extends TextView {
-    private final Path a;
-    public final RectF b;
-    public final Paint c;
-    public final o5a d;
-
-    public g5a(o5a o5aVar, Context context) {
-        super(context);
-        this.d = o5aVar;
-        this.a = new Path();
-        this.b = new RectF();
-        this.c = new Paint();
+    public g5a(pf9 pf9Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = pf9Var;
+        this.c = exc;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = gyb.p1(0.15f, gyb.u0(gyb.i6, this.d.c));
-        Paint paint = this.c;
-        paint.setColor(p1);
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        Path path = this.a;
-        Paint paint2 = be9.T;
-        be9.h(rectF, bm.P, path);
-        canvas.drawPath(this.a, paint);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int width = getWidth();
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            o5a o5aVar = this.d;
-            if (i5 < o5aVar.getChildCount()) {
-                width = Math.min(width, o5aVar.getChildAt(i5).getLeft());
-                i6 = Math.max(i6, o5aVar.getChildAt(i5).getRight());
-                i5++;
-            } else {
-                setPivotX((width + i6) / 2.0f);
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        pf9 pf9Var = this.b;
+        switch (b) {
+            case 0:
+                ((r5a) pf9Var.b).k(exc);
                 return;
-            }
+            default:
+                r5a r5aVar = (r5a) pf9Var.b;
+                r5aVar.o.a("recording segment interrupted in state=".concat(le9.B(r5aVar.k0)), exc);
+                int i = r5aVar.k0;
+                if (i == 3) {
+                    r5aVar.w();
+                    return;
+                } else if (i == 2) {
+                    r5aVar.I = true;
+                    return;
+                } else {
+                    return;
+                }
         }
     }
 }

@@ -1,31 +1,28 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class me3 extends n84 implements Executor {
-    public static final me3 c = new g03();
-    public static final g03 d;
+import java.nio.ByteBuffer;
+public final class me3 {
+    public long a;
+    public final c40 b;
+    public final tk1 c;
+    public final ne3 d;
 
-    static {
-        ekc ekcVar = ekc.c;
-        int i = jrb.a;
-        if (64 >= i) {
-            i = 64;
+    public me3(ne3 ne3Var, c40 c40Var, tk1 tk1Var, long j) {
+        this.d = ne3Var;
+        this.b = c40Var;
+        this.a = j;
+        this.c = tk1Var;
+    }
+
+    public final void a(long j, ByteBuffer byteBuffer) {
+        boolean z;
+        if (j >= this.a) {
+            z = true;
+        } else {
+            z = false;
         }
-        d = ekcVar.e(dbf.b(i, 12, "kotlinx.coroutines.io.parallelism"));
-    }
-
-    @Override
-    public final void close() {
-        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        c(v54.a, runnable);
-    }
-
-    @Override
-    public final String toString() {
-        return "Dispatchers.IO";
+        nif.f(z);
+        byteBuffer.position((((int) (j - this.a)) * this.b.d) + byteBuffer.position());
+        this.a = j;
     }
 }

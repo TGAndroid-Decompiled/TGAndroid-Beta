@@ -1,222 +1,228 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class p9c extends d6 {
-    public final Context a;
-    public final dac b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
+public final class p9c {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public Drawable d;
+    public Drawable e;
+    public final q9c f;
 
-    public p9c(dac dacVar, Context context) {
-        this.b = dacVar;
-        this.a = context;
+    public p9c(q9c q9cVar) {
+        this.f = q9cVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(cm.M(2.0f));
     }
 
-    @Override
-    public final void b(int i) {
-        int i2;
-        TLRPC.ChatParticipants chatParticipants;
-        d9c d9cVar;
-        int i3;
-        boolean z;
-        int i4;
-        boolean z2;
-        aac aacVar;
-        TLRPC.TL_forumTopic tL_forumTopic;
-        dac dacVar = this.b;
-        d9c d9cVar2 = dacVar.s;
-        ArrayList arrayList = dacVar.b;
-        HashSet hashSet = dacVar.b0;
-        long j = dacVar.a;
-        if (i == -1) {
-            if (hashSet.size() > 0) {
-                dacVar.E0();
+    public final void a(Canvas canvas, float f) {
+        float f2;
+        int i;
+        float f3;
+        float f4;
+        StaticLayout noThemeStaticLayout;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        float f9;
+        byte b;
+        float f10;
+        q9c q9cVar = this.f;
+        ImageReceiver imageReceiver = q9cVar.T;
+        float f11 = q9cVar.e;
+        sf7 sf7Var = q9cVar.W;
+        sf7 sf7Var2 = q9cVar.V;
+        float f12 = q9cVar.d;
+        float f13 = q9cVar.c;
+        byte b2 = q9cVar.O;
+        RectF rectF = q9cVar.w;
+        if (!q9cVar.d0 && q9cVar.H == null) {
+            f4 = 0.5f;
+            f2 = 255.0f;
+            f3 = 4.0f;
+        } else {
+            xh2 xh2Var = q9cVar.K;
+            f2 = 255.0f;
+            z44 z44Var = (z44) xh2Var.a.f.get(xh2Var.c);
+            if (q9cVar.K.a.l()) {
+                i = j6c.u0(j6c.xi, q9cVar.y);
+            } else {
+                i = z44Var.j;
+            }
+            Paint paint = this.a;
+            paint.setColor(i);
+            paint.setAlpha((int) (q9cVar.Q * f * 255.0f));
+            f3 = 4.0f;
+            f4 = 0.5f;
+            float z = nk4.z(1.0f, q9cVar.Q, cm.M(4.0f), paint.getStrokeWidth() * 0.5f);
+            rectF.set(z, z, q9cVar.getWidth() - z, q9cVar.getHeight() - z);
+            float f14 = q9cVar.a;
+            canvas.drawRoundRect(rectF, f14, f14, paint);
+        }
+        int i2 = (int) (f * f2);
+        Paint paint2 = this.b;
+        paint2.setAlpha(i2);
+        Paint paint3 = this.c;
+        paint3.setAlpha(i2);
+        rectF.set(f13, f13, q9cVar.getWidth() - f13, q9cVar.getHeight() - f13);
+        a54 a54Var = q9cVar.K.a;
+        if (a54Var != null) {
+            if (a54Var.l()) {
+                q9cVar.K.a.getClass();
+            } else if (b2 != 4) {
+                if (b2 == 2) {
+                    q9cVar.K.getClass();
+                    return;
+                }
+                float M = cm.M(8.0f) + f13;
+                if (b2 == 3) {
+                    f5 = 5.0f;
+                } else {
+                    f5 = 22.0f;
+                }
+                float M2 = cm.M(f5) + f13;
+                if (b2 != 0 && b2 != 3) {
+                    M = 0.12f * q9cVar.getMeasuredHeight();
+                    f6 = f11;
+                    rectF.set(q9cVar.getMeasuredWidth() - (q9cVar.getMeasuredWidth() * 0.65f), M, q9cVar.getMeasuredWidth() - (q9cVar.getMeasuredWidth() * 0.1f), q9cVar.getMeasuredHeight() * 0.32f);
+                } else {
+                    f6 = f11;
+                    if (b2 == 3) {
+                        f7 = 1.2f;
+                    } else {
+                        f7 = 1.0f;
+                    }
+                    rectF.set(M2, M, (f7 * f6) + M2, M + f12);
+                }
+                if (b2 == 3) {
+                    paint2 = paint3;
+                }
+                if (b2 != 0 && b2 != 3) {
+                    f9 = 2.0f;
+                    f8 = f12;
+                    sf7Var2.setBounds((int) rectF.left, ((int) rectF.top) - cm.M(2.0f), cm.M(f3) + ((int) rectF.right), cm.M(2.0f) + ((int) rectF.bottom));
+                    sf7Var2.Q = (int) (rectF.height() * f4);
+                    sf7Var2.c(canvas, paint2);
+                } else {
+                    f8 = f12;
+                    f9 = 2.0f;
+                    canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint2);
+                }
+                if (b2 != 0 && b2 != 3) {
+                    rectF.set(q9cVar.getMeasuredWidth() * 0.1f, q9cVar.getMeasuredHeight() * 0.35f, q9cVar.getMeasuredWidth() * 0.65f, q9cVar.getMeasuredHeight() * 0.55f);
+                    b = 3;
+                } else {
+                    float M3 = f13 + cm.M(5.0f);
+                    float M4 = f8 + cm.M(f3) + M;
+                    b = 3;
+                    if (b2 == 3) {
+                        f10 = 0.8f;
+                    } else {
+                        f10 = 1.0f;
+                    }
+                    rectF.set(M3, M4, (f6 * f10) + M3, M4 + f8);
+                }
+                if (b2 != 0 && b2 != b) {
+                    sf7Var.setBounds(((int) rectF.left) - cm.M(f3), ((int) rectF.top) - cm.M(f9), (int) rectF.right, cm.M(f9) + ((int) rectF.bottom));
+                    sf7Var.Q = (int) (rectF.height() * f4);
+                    sf7Var.c(canvas, paint3);
+                    return;
+                }
+                canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint3);
+                if (q9cVar.b0 != 0) {
+                    float centerY = rectF.centerY();
+                    float height = (rectF.height() / f9) + rectF.left;
+                    float height2 = rectF.right - (rectF.height() / f9);
+                    rectF.set(height - cm.M(8.0f), centerY - cm.M(8.0f), height + cm.M(8.0f), cm.M(8.0f) + centerY);
+                    imageReceiver.j0(rectF);
+                    imageReceiver.g(canvas);
+                    Drawable drawable = this.e;
+                    if (drawable == null) {
+                        drawable = q9cVar.getContext().getDrawable(2131231981).mutate();
+                        this.e = drawable;
+                    }
+                    int i3 = (int) height2;
+                    int i4 = (int) centerY;
+                    drawable.setBounds(i3 - cm.M(8.0f), i4 - cm.M(8.0f), cm.M(8.0f) + i3, cm.M(8.0f) + i4);
+                    this.e.draw(canvas);
+                    return;
+                }
                 return;
             } else {
-                dacVar.finishFragment();
                 return;
             }
         }
-        TLRPC.TL_forumTopic tL_forumTopic2 = null;
-        int i5 = 0;
-        switch (i) {
-            case 1:
-                d9c d9cVar3 = dacVar.getMessagesController().j4;
-                d9cVar3.getClass();
-                TLRPC.TL_channels_toggleViewForumAsMessages tL_channels_toggleViewForumAsMessages = new TLRPC.TL_channels_toggleViewForumAsMessages();
-                tL_channels_toggleViewForumAsMessages.channel_id = d9cVar3.getMessagesController().h1(j);
-                tL_channels_toggleViewForumAsMessages.enabled = true;
-                d9cVar3.getConnectionsManager().sendRequest(tL_channels_toggleViewForumAsMessages, new xv9(d9cVar3, (byte) 16));
-                dacVar.J = true;
-                gw1 gw1Var = new gw1(g37.k(j, "chat_id"));
-                gw1Var.La = true;
-                dacVar.presentFragment(gw1Var);
-                return;
-            case 2:
-                TLRPC.ChatFull N0 = dacVar.getMessagesController().N0(j);
-                TLRPC.ChatFull chatFull = dacVar.K;
-                if (chatFull != null && (chatParticipants = chatFull.participants) != null) {
-                    N0.participants = chatParticipants;
-                }
-                if (N0 != null) {
-                    wo6 wo6Var = new wo6();
-                    if (N0.participants != null) {
-                        while (i5 < N0.participants.participants.size()) {
-                            wo6Var.k(N0.participants.participants.get(i5).user_id, null);
-                            i5++;
-                        }
-                    }
-                    long j2 = N0.id;
-                    i2 = ((e) dacVar).currentAccount;
-                    n9c n9cVar = new n9c(this, this.a, i2, wo6Var, N0.id, dacVar, j2);
-                    n9cVar.b2 = new m12(this, j2, (byte) 13);
-                    n9cVar.show();
-                    return;
-                }
-                return;
-            case 3:
-                j8c g0 = j8c.g0(j, 0L);
-                dacVar.presentFragment(g0);
-                bm.g3(new e8c(g0, (byte) 1), 200L);
-                return;
-            case 4:
-            case 5:
-                if (hashSet.size() > 0) {
-                    dacVar.D0 = true;
-                    dacVar.O0 = true;
-                    d9c d9cVar4 = dacVar.s;
-                    long j3 = dacVar.a;
-                    int intValue = ((Integer) hashSet.iterator().next()).intValue();
-                    if (i == 4) {
-                        d9cVar = d9cVar4;
-                        i3 = intValue;
-                        z = true;
-                    } else {
-                        d9cVar = d9cVar4;
-                        i3 = intValue;
-                        z = false;
-                    }
-                    d9cVar.t(j3, i3, z, dacVar);
-                }
-                dacVar.E0();
-                return;
-            case 6:
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    dacVar.getNotificationsController().G(-j, ((Integer) it.next()).intValue(), dacVar.C0);
-                }
-                dacVar.E0();
-                return;
-            case 7:
-                dacVar.F0(hashSet, new wrb(this, (byte) 18));
-                return;
-            case 8:
-                ArrayList arrayList2 = new ArrayList(hashSet);
-                for (int i6 = 0; i6 < arrayList2.size(); i6++) {
-                    TLRPC.TL_forumTopic f = d9cVar2.f(j, ((Integer) arrayList2.get(i6)).intValue());
-                    if (f != null) {
-                        dacVar.getMessagesController().w3(-j, f.id);
-                        oj7 messagesController = dacVar.getMessagesController();
-                        long j4 = -j;
-                        int i7 = f.top_message;
-                        TLRPC.Message message = f.topMessage;
-                        if (message != null) {
-                            i4 = message.date;
-                        } else {
-                            i4 = 0;
-                        }
-                        messagesController.r3(j4, i7, 0, i4, false, f.id, 0, true, 0);
-                        dacVar.getMessagesStorage().j2(f.top_message, 0, dacVar.a, f.id);
-                    }
-                }
-                dacVar.E0();
-                return;
-            case 9:
-            case 10:
-                dacVar.O0 = true;
-                ArrayList arrayList3 = new ArrayList(hashSet);
-                for (int i8 = 0; i8 < arrayList3.size(); i8++) {
-                    int intValue2 = ((Integer) arrayList3.get(i8)).intValue();
-                    if (i == 9) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    d9cVar2.z(intValue2, j, z2);
-                }
-                dacVar.E0();
-                return;
-            case 11:
-                TLRPC.Chat M0 = dacVar.getMessagesController().M0(Long.valueOf(j));
-                dk.r(dacVar, false, M0, null, false, true, false, false, new a1a(this, M0, (byte) 17));
-                return;
-            case 12:
-            case 13:
-                int i9 = 0;
-                while (true) {
-                    if (i9 < dacVar.O.getChildCount()) {
-                        View childAt = dacVar.O.getChildAt(i9);
-                        if ((childAt instanceof aac) && (tL_forumTopic = (aacVar = (aac) childAt).N) != null && tL_forumTopic.id == 1) {
-                            tL_forumTopic2 = tL_forumTopic;
-                        } else {
-                            i9++;
-                        }
-                    } else {
-                        aacVar = null;
-                    }
-                }
-                if (tL_forumTopic2 == null) {
-                    while (true) {
-                        if (i5 < arrayList.size()) {
-                            if (arrayList.get(i5) != null && ((w9c) arrayList.get(i5)).c != null && ((w9c) arrayList.get(i5)).c.id == 1) {
-                                tL_forumTopic2 = ((w9c) arrayList.get(i5)).c;
-                            } else {
-                                i5++;
-                            }
-                        }
-                    }
-                }
-                if (tL_forumTopic2 != null) {
-                    if (dacVar.y <= 0) {
-                        dacVar.F = true;
-                        dacVar.E = (byte) 2;
-                    }
-                    dacVar.getMessagesController().j4.A(1, j, tL_forumTopic2.hidden);
-                    if (aacVar != null) {
-                        dacVar.d1 = aacVar;
-                    }
-                    int i10 = bac.p3;
-                    dacVar.O.I1(!tL_forumTopic2.hidden, aacVar);
-                    dacVar.a1(true, true);
-                    if (aacVar != null) {
-                        aacVar.setTopicIcon(aacVar.c5);
-                    }
-                }
-                dacVar.E0();
-                return;
-            case 14:
-                if (bf2.N(dacVar.getMessagesController().M0(Long.valueOf(j)))) {
-                    up0 up0Var = new up0(-j);
-                    TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = dacVar.Y;
-                    up0Var.U = tL_premium_boostsStatus;
-                    if (tL_premium_boostsStatus != null) {
-                        up0Var.getMessagesController().G0().b(up0Var.S, up0Var.U, new lp0(up0Var, (byte) 0));
-                    }
-                    dacVar.presentFragment(up0Var);
-                    return;
-                }
-                dacVar.getNotificationCenter().k(uv7.q3, Long.valueOf(-j));
-                return;
-            case 15:
-                rk9.A0(-j, dacVar);
-                return;
-            default:
-                return;
+        if (q9cVar.a0 == null) {
+            float f15 = q9cVar.b;
+            canvas.drawRoundRect(rectF, f15, f15, q9cVar.s);
+            canvas.save();
+            noThemeStaticLayout = q9cVar.getNoThemeStaticLayout();
+            canvas.translate((q9cVar.getWidth() - noThemeStaticLayout.getWidth()) * f4, cm.M(18.0f));
+            noThemeStaticLayout.draw(canvas);
+            canvas.restore();
         }
+    }
+
+    public final void b(Canvas canvas, float f) {
+        a54 a54Var;
+        Path path;
+        int[] iArr;
+        int i;
+        q9c q9cVar = this.f;
+        float f2 = q9cVar.b;
+        Paint paint = q9cVar.r;
+        if (this.d != null) {
+            canvas.save();
+            path = q9cVar.x;
+            canvas.clipPath(path);
+            Drawable drawable = this.d;
+            if (drawable instanceof BitmapDrawable) {
+                float intrinsicWidth = drawable.getIntrinsicWidth();
+                float intrinsicHeight = this.d.getIntrinsicHeight();
+                if (intrinsicWidth / intrinsicHeight > q9cVar.getWidth() / q9cVar.getHeight()) {
+                    int width = (int) ((q9cVar.getWidth() * intrinsicHeight) / intrinsicWidth);
+                    int width2 = (width - q9cVar.getWidth()) / 2;
+                    this.d.setBounds(width2, 0, width + width2, q9cVar.getHeight());
+                } else {
+                    int height = (int) ((q9cVar.getHeight() * intrinsicHeight) / intrinsicWidth);
+                    int height2 = (q9cVar.getHeight() - height) / 2;
+                    this.d.setBounds(0, height2, q9cVar.getWidth(), height + height2);
+                }
+            } else {
+                drawable.setBounds(0, 0, q9cVar.getWidth(), q9cVar.getHeight());
+            }
+            this.d.setAlpha((int) (255.0f * f));
+            this.d.draw(canvas);
+            Drawable drawable2 = this.d;
+            if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof rt7) && (i = (iArr = ((rt7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
+                int alpha = paint.getAlpha();
+                paint.setAlpha((int) (alpha * f));
+                float f3 = q9cVar.c;
+                RectF rectF = cm.P;
+                rectF.set(f3, f3, q9cVar.getWidth() - f3, q9cVar.getHeight() - f3);
+                canvas.drawRoundRect(rectF, f2, f2, paint);
+                paint.setAlpha(alpha);
+            }
+            canvas.restore();
+            return;
+        }
+        xh2 xh2Var = q9cVar.K;
+        if (xh2Var != null && (a54Var = xh2Var.a) != null && a54Var.l() && q9cVar.R != null) {
+            return;
+        }
+        canvas.drawRoundRect(q9cVar.w, f2, f2, q9cVar.s);
     }
 }

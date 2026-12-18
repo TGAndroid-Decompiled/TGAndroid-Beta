@@ -1,21 +1,97 @@
 package defpackage;
-public final class bb3 extends rz2 {
-    public jb3 a;
-    public hab b;
-    public boolean c;
-    public Object d;
-    public final jb3 e;
-    public int f;
 
-    public bb3(jb3 jb3Var, qz2 qz2Var) {
-        super(qz2Var);
-        this.e = jb3Var;
+import android.net.Uri;
+import android.util.Base64;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+public final class bb3 extends lh0 {
+    public ob3 a;
+    public byte[] b;
+    public int c;
+    public int d;
+
+    @Override
+    public final void close() {
+        if (this.b != null) {
+            this.b = null;
+            transferEnded();
+        }
+        this.a = null;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.g(false, this);
+    public final Uri getUri() {
+        ob3 ob3Var = this.a;
+        if (ob3Var != null) {
+            return ob3Var.a;
+        }
+        return null;
+    }
+
+    @Override
+    public final long open(ob3 ob3Var) {
+        byte[] decode;
+        transferInitializing(ob3Var);
+        this.a = ob3Var;
+        Uri uri = ob3Var.a;
+        long j = ob3Var.f;
+        Uri normalizeScheme = uri.normalizeScheme();
+        String scheme = normalizeScheme.getScheme();
+        nif.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
+        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
+        String str = ovc.a;
+        String[] split = schemeSpecificPart.split(",", -1);
+        if (split.length == 2) {
+            String str2 = split[1];
+            if (split[0].contains(";base64")) {
+                try {
+                    decode = Base64.decode(str2, 0);
+                    this.b = decode;
+                } catch (IllegalArgumentException e) {
+                    throw new md8(y40.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
+                }
+            } else {
+                decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
+                this.b = decode;
+            }
+            long j2 = ob3Var.e;
+            if (j2 <= decode.length) {
+                int i = (int) j2;
+                this.c = i;
+                int length = decode.length - i;
+                this.d = length;
+                int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
+                if (i2 != 0) {
+                    this.d = (int) Math.min(length, j);
+                }
+                transferStarted(ob3Var);
+                if (i2 != 0) {
+                    return j;
+                }
+                return this.d;
+            }
+            this.b = null;
+            throw new lb3(2008);
+        }
+        throw new md8("Unexpected URI format: " + normalizeScheme, null, true, 0);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.d;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.b;
+        String str = ovc.a;
+        System.arraycopy(bArr2, this.c, bArr, i, min);
+        this.c += min;
+        this.d -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

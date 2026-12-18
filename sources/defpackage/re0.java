@@ -1,42 +1,29 @@
 package defpackage;
+public final class re0 implements wc1 {
+    public final qe0[] a;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-public final class re0 extends ImageView {
-    public long a;
-    public final se0 b;
-
-    public re0(se0 se0Var, Activity activity) {
-        super(activity);
-        this.b = se0Var;
-        this.a = 0L;
+    public re0(qe0[] qe0VarArr) {
+        this.a = qe0VarArr;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        cnc cncVar;
-        int action = motionEvent.getAction();
-        se0 se0Var = this.b;
-        if (action == 0) {
-            if (System.currentTimeMillis() < this.a + 350) {
-                return false;
-            }
-            this.a = System.currentTimeMillis();
-            se0Var.b = true;
-            se0Var.c = false;
-            bm.g3(new be(se0Var, 350, (byte) 9), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            se0Var.b = false;
-            if (!se0Var.c && (cncVar = se0Var.d) != null) {
-                cncVar.a(Boolean.FALSE);
-                try {
-                    se0Var.a.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
+    public final void a(Throwable th) {
+        b();
+    }
+
+    public final void b() {
+        for (qe0 qe0Var : this.a) {
+            tu3 tu3Var = qe0Var.f;
+            if (tu3Var != null) {
+                tu3Var.dispose();
+            } else {
+                j36.e("handle");
+                throw null;
             }
         }
-        super.onTouchEvent(motionEvent);
-        return true;
+    }
+
+    public final String toString() {
+        return "DisposeHandlersOnCancel[" + this.a + ']';
     }
 }

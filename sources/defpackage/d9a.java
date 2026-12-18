@@ -1,23 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class d9a extends laa {
-    public final View R;
-    public final TL_stars.TL_starGiftUnique S;
-    public final e9a T;
-
-    public d9a(e9a e9aVar, Context context, daa daaVar, View view, x9a x9aVar, cyb cybVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(e9aVar.e, context, daaVar, view, x9aVar, cybVar);
-        this.T = e9aVar;
-        this.R = view2;
-        this.S = tL_starGiftUnique;
-    }
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class d9a implements de6, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(d9a.class, Object.class, "b");
+    public volatile vz4 a;
+    public volatile Object b;
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.T.e.Y0 = null;
+    public final Object getValue() {
+        Object obj = this.b;
+        ewe eweVar = ewe.c;
+        if (obj != eweVar) {
+            return obj;
+        }
+        vz4 vz4Var = this.a;
+        if (vz4Var != null) {
+            Object invoke = vz4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, eweVar, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != eweVar) {
+                    return this.b;
+                }
+            }
+            this.a = null;
+            return invoke;
+        }
+        return this.b;
+    }
+
+    public final String toString() {
+        if (this.b != ewe.c) {
+            return String.valueOf(getValue());
+        }
+        return "Lazy value not initialized yet.";
     }
 }

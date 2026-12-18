@@ -1,61 +1,64 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class nq7 {
-    public final short a;
-    public boolean b;
-    public boolean c;
-    public byte[] d;
-    public int e;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class nq7 implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final Object e;
+    public final TLObject f;
 
-    public nq7(int i) {
-        this.a = i;
-        byte[] bArr = new byte[131];
-        this.d = bArr;
-        bArr[2] = 1;
+    public nq7(sr7 sr7Var, long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.e = sr7Var;
+        this.b = j;
+        this.d = z;
+        this.f = inputPeer;
+        this.c = j2;
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (!this.b) {
-            return;
+    @Override
+    public final void run() {
+        TLRPC.PeerSettings peerSettings;
+        byte b = this.a;
+        TLObject tLObject = this.f;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                ((sr7) obj).getMessagesController().L3(this.b, this.d, (TLRPC.InputPeer) tLObject, this.c);
+                return;
+            default:
+                afb afbVar = (afb) obj;
+                int i = afbVar.a;
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    long j = this.b;
+                    int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                    long j2 = this.c;
+                    if (i2 != 0) {
+                        afbVar.a0(-j, j2, this.d);
+                        return;
+                    }
+                    TLRPC.UserFull Y1 = ep7.s1(i).Y1(j2);
+                    if (Y1 != null && (peerSettings = Y1.settings) != null) {
+                        peerSettings.flags &= -16385;
+                        peerSettings.charge_paid_message_stars = 0L;
+                    }
+                    ep7.s1(i).c4.edit().putLong(ny6.l(j2, "dialog_bar_paying_"), 0L).apply();
+                    ep7.s1(i).i3(ep7.s1(i).X1(Long.valueOf(j2)), ep7.s1(i).M0(Long.valueOf(-j2)), true);
+                    gz2.r(i).D(true);
+                    v18.f(i).k(243, Long.valueOf(j2));
+                    return;
+                }
+                return;
         }
-        int i3 = i2 - i;
-        byte[] bArr2 = this.d;
-        int length = bArr2.length;
-        int i4 = this.e + i3;
-        if (length < i4) {
-            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-            this.d = bArr2;
-        }
-        System.arraycopy(bArr, i, bArr2, this.e, i3);
-        this.e += i3;
     }
 
-    public final boolean b(int i) {
-        if (!this.b) {
-            return false;
-        }
-        this.e -= i;
-        this.b = false;
-        this.c = true;
-        return true;
-    }
-
-    public final void c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    public final void d(int i) {
-        boolean z = true;
-        o7f.p(!this.b);
-        if (i != this.a) {
-            z = false;
-        }
-        this.b = z;
-        if (z) {
-            this.e = 3;
-            this.c = false;
-        }
+    public nq7(afb afbVar, TLObject tLObject, long j, long j2, boolean z) {
+        this.e = afbVar;
+        this.f = tLObject;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
     }
 }

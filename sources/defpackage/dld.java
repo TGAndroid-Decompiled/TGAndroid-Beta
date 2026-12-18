@@ -1,53 +1,18 @@
 package defpackage;
+public final class dld {
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = Integer.MIN_VALUE;
+    public float j = 1.0f;
+    public int k = Integer.MIN_VALUE;
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
-public abstract class dld {
-    public static volatile UserManager a;
-    public static volatile boolean b;
-
-    static {
-        boolean z;
-        if (Build.VERSION.SDK_INT >= 24) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = !z;
-    }
-
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            boolean z = b;
-            if (!z) {
-                UserManager userManager = a;
-                if (userManager == null) {
-                    synchronized (dld.class) {
-                        userManager = a;
-                        if (userManager == null) {
-                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                            a = userManager2;
-                            if (userManager2 == null) {
-                                b = true;
-                                z = true;
-                            } else {
-                                userManager = userManager2;
-                            }
-                        }
-                    }
-                }
-                z = userManager.isUserUnlocked();
-                b = z;
-                if (z) {
-                    a = null;
-                }
-            }
-            if (!z) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    public final defpackage.j83 a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dld.a():j83");
     }
 }

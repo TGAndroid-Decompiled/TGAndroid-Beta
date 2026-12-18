@@ -1,43 +1,45 @@
 package defpackage;
+public final class d3b implements ui6, o7 {
+    public final f3b a;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-public final class d3b extends LinearLayout {
-    public final byte a;
-    public final v4b b;
-
-    public d3b(v4b v4bVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = v4bVar;
+    public d3b(f3b f3bVar) {
+        this.a = f3bVar;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.a;
-        v4b v4bVar = this.b;
-        switch (b) {
-            case 0:
-                if (!v4bVar.W2.c(0)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 1:
-                if (!v4bVar.W2.c(1)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 2:
-                if (!v4bVar.W2.c(2)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                if (!v4bVar.W2.c(3)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+    public final void L() {
+        f3b f3bVar = this.a;
+        f3bVar.d();
+        f3bVar.a.invalidate();
+    }
+
+    @Override
+    public final void g(int i) {
+        d6 d6Var = this.a.a.n0;
+        if (d6Var != null) {
+            d6Var.b(i);
         }
+    }
+
+    @Override
+    public final boolean j() {
+        return false;
+    }
+
+    @Override
+    public final boolean k(float f) {
+        return false;
+    }
+
+    @Override
+    public final void c() {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void i(boolean z) {
     }
 }

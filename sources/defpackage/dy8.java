@@ -1,71 +1,59 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class dy8 implements Runnable {
-    public final byte a;
-    public final ProfileActivity b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
-    public final TLRPC.TL_channels_getParticipants e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+public final class dy8 extends bn9 {
+    public final zb5 j3;
+    public long k3;
+    public final jy8 l3;
 
-    public dy8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = tL_error;
-        this.d = tLObject;
-        this.e = tL_channels_getParticipants;
+    public dy8(jy8 jy8Var, Context context) {
+        super(context, null);
+        this.l3 = jy8Var;
+        this.j3 = new zb5(8);
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                RectF rectF = ProfileActivity.s7;
-                ProfileActivity profileActivity = this.b;
-                if (this.c == null) {
-                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
-                    profileActivity.getMessagesController().k4(tL_channels_channelParticipants.users, false);
-                    profileActivity.getMessagesController().d4(tL_channels_channelParticipants.chats, false);
-                    if (tL_channels_channelParticipants.users.size() < 200) {
-                        profileActivity.D1 = true;
-                    }
-                    if (this.e.offset == 0) {
-                        profileActivity.C1.b();
-                        profileActivity.v2.participants = new TLRPC.TL_chatParticipants();
-                        profileActivity.getMessagesStorage().q1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
-                        cm7 messagesStorage = profileActivity.getMessagesStorage();
-                        messagesStorage.a.b(new kl7(messagesStorage, profileActivity.f1, tL_channels_channelParticipants.participants, (byte) 6));
-                    }
-                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
-                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
-                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-                        long C1 = db7.C1(channelParticipant.peer);
-                        tL_chatChannelParticipant.user_id = C1;
-                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
-                        if (profileActivity.C1.h(C1) < 0) {
-                            TLRPC.ChatFull chatFull = profileActivity.v2;
-                            if (chatFull.participants == null) {
-                                chatFull.participants = new TLRPC.TL_chatParticipants();
-                            }
-                            profileActivity.v2.participants.participants.add(tL_chatChannelParticipant);
-                            profileActivity.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
-                        }
-                    }
-                }
-                profileActivity.B1 = false;
-                profileActivity.u3();
-                profileActivity.k4(true, false);
-                return;
-            default:
-                RectF rectF2 = ProfileActivity.s7;
-                ProfileActivity profileActivity2 = this.b;
-                profileActivity2.getNotificationCenter().d(new dy8(profileActivity2, this.c, this.d, this.e, (byte) 0));
-                return;
+    public final boolean K0(float f) {
+        if (f >= this.l3.x1 + cm.m) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        jy8 jy8Var = this.l3;
+        if (jy8Var.E1) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long abs = Math.abs(this.k3 - elapsedRealtime);
+            if (abs > 17) {
+                abs = 16;
+            }
+            this.k3 = elapsedRealtime;
+            jy8Var.C1 = ny6.b((float) abs, jy8Var.D1, 1800.0f, jy8Var.C1);
+            while (true) {
+                f = jy8Var.C1;
+                float f2 = jy8Var.D1 * 2.0f;
+                if (f < f2) {
+                    break;
+                }
+                jy8Var.C1 = f - f2;
+            }
+            jy8Var.B1.setTranslate(f, 0.0f);
+            jy8Var.A1.setLocalMatrix(jy8Var.B1);
+            m1();
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
+        int measuredHeight = getMeasuredHeight() - cm.n;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        zb5 zb5Var = this.j3;
+        zb5Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
+        zb5Var.b(j6c.u0(j6c.c5, this.r2));
+        zb5Var.draw(canvas);
     }
 }

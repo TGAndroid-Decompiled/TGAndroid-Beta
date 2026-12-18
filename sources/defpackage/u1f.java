@@ -1,19 +1,20 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Arrays;
-public abstract class u1f {
-    public static final Object a(gq7 gq7Var, ws8 ws8Var, Serializable serializable) {
-        gq7Var.getClass();
-        ws8Var.getClass();
-        Object obj = gq7Var.a.get(ws8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
-        if (obj == null) {
-            return serializable;
-        }
-        return obj;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class u1f extends c4 {
+    public static final Parcelable.Creator<u1f> CREATOR = new roe((byte) 18);
+    public final int a;
+
+    public u1f(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        hkf.s(parcel, r);
     }
 }

@@ -1,16 +1,28 @@
 package defpackage;
+public final class g67 extends z77 {
+    public final String a;
+    public final f67 b;
 
-import java.io.IOException;
-public interface g67 {
-    void O(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var, int i2);
+    public g67(String str, f67 f67Var) {
+        this.a = str;
+        this.b = f67Var;
+    }
 
-    void i(int i, c67 c67Var, rz6 rz6Var);
+    @Override
+    public final void f(int i) {
+        f67 f67Var;
+        String str = this.a;
+        if (str != null && (f67Var = this.b) != null) {
+            f67Var.q(i, str);
+        }
+    }
 
-    void k(int i, c67 c67Var, rz6 rz6Var);
-
-    void s(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var);
-
-    void u(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var);
-
-    void w(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var, IOException iOException, boolean z);
+    @Override
+    public final void i(int i) {
+        f67 f67Var;
+        String str = this.a;
+        if (str != null && (f67Var = this.b) != null) {
+            f67Var.r(i, str);
+        }
+    }
 }

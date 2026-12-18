@@ -1,32 +1,17 @@
 package defpackage;
-public final class z9e extends uae {
-    public final int d;
+public final class z9e implements j58 {
+    public static final z9e a = new Object();
 
-    public z9e(int i, byte[] bArr) {
-        super(bArr);
-        uae.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(ss9.j(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
+        throw new ClassCastException();
     }
 }

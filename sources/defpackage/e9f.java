@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class e9f {
-    public static final dn9 a(Throwable th) {
-        th.getClass();
-        return new dn9(th);
+public final class e9f implements j58 {
+    public static final e9f a = new Object();
+
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
     }
 
-    public static final void b(Object obj) {
-        if (!(obj instanceof dn9)) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        throw ((dn9) obj).a;
+        throw new ClassCastException();
     }
 }

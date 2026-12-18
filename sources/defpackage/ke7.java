@@ -1,41 +1,22 @@
 package defpackage;
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.tl.TL_update;
-public final class ke7 implements Runnable {
-    public final byte a;
-    public final oj7 b;
-    public final TL_update.TL_updatePeerBlocked c;
+import android.view.MenuItem;
+public final class ke7 implements MenuItem.OnActionExpandListener {
+    public final MenuItem.OnActionExpandListener a;
+    public final le7 b;
 
-    public ke7(oj7 oj7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
-        this.a = b;
-        this.b = oj7Var;
-        this.c = tL_updatePeerBlocked;
+    public ke7(le7 le7Var, MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.b = le7Var;
+        this.a = onActionExpandListener;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
-        oj7 oj7Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new ke7(oj7Var, tL_updatePeerBlocked, (byte) 1));
-                return;
-            default:
-                long C1 = db7.C1(tL_updatePeerBlocked.peer_id);
-                boolean z = tL_updatePeerBlocked.blocked;
-                LongSparseIntArray longSparseIntArray = oj7Var.z0;
-                if (z) {
-                    if (longSparseIntArray.indexOfKey(C1) < 0) {
-                        longSparseIntArray.put(C1, 1);
-                    }
-                } else {
-                    longSparseIntArray.delete(C1);
-                }
-                oj7Var.getNotificationCenter().k(46, new Object[0]);
-                oj7Var.O1().m0(C1, tL_updatePeerBlocked.blocked_my_stories_from, false);
-                return;
-        }
+    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
+        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
+    }
+
+    @Override
+    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
+        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
     }
 }

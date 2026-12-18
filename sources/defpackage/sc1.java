@@ -1,42 +1,40 @@
 package defpackage;
 
-import com.google.android.gms.tasks.OnFailureListener;
-public final class sc1 implements OnFailureListener {
+import org.telegram.messenger.camera.CameraView;
+public final class sc1 implements Runnable {
     public final byte a;
-    public final uc1 b;
+    public final CameraView b;
 
-    public sc1(uc1 uc1Var, byte b) {
+    public sc1(CameraView cameraView, byte b) {
         this.a = b;
-        this.b = uc1Var;
+        this.b = cameraView;
     }
 
     @Override
-    public final void onFailure(Exception exc) {
+    public final void run() {
         byte b = this.a;
-        String str = "MSG_NULL";
-        uc1 uc1Var = this.b;
+        CameraView cameraView = this.b;
         switch (b) {
             case 0:
-                cg4.e("CaptchaController: getTasksClient failure", exc);
-                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb.append(str);
-                uc1Var.a(sb.toString());
+                CameraView.g(cameraView);
+                return;
+            case 1:
+                CameraView.b(cameraView);
+                return;
+            case 2:
+                CameraView.j(cameraView);
+                return;
+            case 3:
+                CameraView.m(cameraView);
+                return;
+            case 4:
+                CameraView.k(cameraView);
+                return;
+            case 5:
+                CameraView.a(cameraView);
                 return;
             default:
-                cg4.e("CaptchaController: executeTask failure", exc);
-                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb2.append(str);
-                uc1Var.a(sb2.toString());
+                CameraView.f(cameraView);
                 return;
         }
     }

@@ -1,174 +1,61 @@
 package defpackage;
+public final class j07 implements Runnable {
+    public final byte a;
+    public final l07 b;
+    public final int c;
 
-import android.os.Looper;
-import android.util.SparseIntArray;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.DesugarCollections;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-public final class j07 {
-    public long b;
-    public final xi9 c;
-    public final xqf f;
-    public BasePendingResult k;
-    public BasePendingResult l;
-    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
-    public final el6 a = new el6("MediaQueue", null);
-    public ArrayList d = new ArrayList();
-    public final SparseIntArray e = new SparseIntArray();
-    public final ArrayList g = new ArrayList();
-    public final ArrayDeque h = new ArrayDeque(20);
-    public final di9 i = new di9(Looper.getMainLooper(), (byte) 3);
-    public final xz3 j = new xz3(this, (byte) 4);
-
-    public j07(xi9 xi9Var) {
-        this.c = xi9Var;
-        xi9Var.p(new wqf(this, (byte) 1));
-        this.f = new xqf(this);
-        this.b = d();
-        c();
+    public j07(l07 l07Var, int i, byte b) {
+        this.a = b;
+        this.b = l07Var;
+        this.c = i;
     }
 
-    public static void a(j07 j07Var) {
-        SparseIntArray sparseIntArray = j07Var.e;
-        sparseIntArray.clear();
-        for (int i = 0; i < j07Var.d.size(); i++) {
-            sparseIntArray.put(((Integer) j07Var.d.get(i)).intValue(), i);
-        }
-    }
-
-    public final void b() {
-        h();
-        this.d.clear();
-        this.e.clear();
-        this.f.evictAll();
-        this.g.clear();
-        this.i.removeCallbacks(this.j);
-        this.h.clear();
-        BasePendingResult basePendingResult = this.l;
-        if (basePendingResult != null) {
-            basePendingResult.c();
-            this.l = null;
-        }
-        BasePendingResult basePendingResult2 = this.k;
-        if (basePendingResult2 != null) {
-            basePendingResult2.c();
-            this.k = null;
-        }
-        f();
-        e();
-    }
-
-    public final void c() {
-        BasePendingResult basePendingResult;
-        BasePendingResult basePendingResult2;
-        n7f.e("Must be called from the main thread.");
-        if (this.b != 0 && (basePendingResult = this.l) == null) {
-            if (basePendingResult != null) {
-                basePendingResult.c();
-                this.l = null;
-            }
-            BasePendingResult basePendingResult3 = this.k;
-            if (basePendingResult3 != null) {
-                basePendingResult3.c();
-                this.k = null;
-            }
-            xi9 xi9Var = this.c;
-            xi9Var.getClass();
-            n7f.e("Must be called from the main thread.");
-            if (!xi9Var.w()) {
-                basePendingResult2 = xi9.t();
-            } else {
-                uld uldVar = new uld(xi9Var);
-                xi9.x(uldVar);
-                basePendingResult2 = uldVar;
-            }
-            this.l = basePendingResult2;
-            basePendingResult2.i(new elf(this, (byte) 0));
-        }
-    }
-
-    public final long d() {
-        int i;
-        q67 e = this.c.e();
-        if (e != null) {
-            MediaInfo mediaInfo = e.a;
-            if (mediaInfo == null) {
-                i = -1;
-            } else {
-                i = mediaInfo.b;
-            }
-            int i2 = e.e;
-            int i3 = e.f;
-            int i4 = e.x;
-            if (i2 == 1) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 3) {
-                            return 0L;
-                        }
-                    } else if (i != 2) {
-                        return 0L;
-                    }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        l07 l07Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    l07Var.b.o(i);
+                    return;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
                 }
-                if (i4 == 0) {
-                    return 0L;
+            case 1:
+                try {
+                    l07Var.b.o(i);
+                    return;
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
+                    return;
                 }
-            }
-            return e.b;
-        }
-        return 0L;
-    }
-
-    public final void e() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
+            case 2:
+                try {
+                    l07Var.b.o(i);
+                    return;
+                } catch (Exception e3) {
+                    pj4.g(e3, true);
+                    return;
                 }
-                throw new ClassCastException();
-            }
-        }
-    }
-
-    public final void f() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
+            case 3:
+                try {
+                    l07Var.b.o(i);
+                    return;
+                } catch (Exception e4) {
+                    pj4.g(e4, true);
+                    return;
                 }
-                throw new ClassCastException();
-            }
-        }
-    }
-
-    public final void g() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
+            default:
+                try {
+                    l07Var.b.o(i);
+                    return;
+                } catch (Exception e5) {
+                    pj4.g(e5, true);
+                    return;
                 }
-                throw new ClassCastException();
-            }
-        }
-    }
-
-    public final void h() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
         }
     }
 }

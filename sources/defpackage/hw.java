@@ -1,102 +1,291 @@
 package defpackage;
 
 import android.app.Activity;
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.HashSet;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class hw extends View implements zxb {
-    public final byte a = 0;
-    public Object b;
-    public Drawable c;
+public final class hw extends View implements j4c {
+    public final bu5 a;
+    public final dy b;
+    public ax c;
+    public ax d;
+    public boolean e;
+    public boolean f;
+    public final ImageReceiver h;
+    public yx n;
+    public TLObject r;
+    public final int s;
+    public final int w;
+    public int x;
 
-    public hw(Activity activity, jp5 jp5Var) {
+    public hw(Activity activity, bu5 bu5Var, dy dyVar) {
         super(activity);
-        this.b = jp5Var;
-        lp2 lp2Var = new lp2(new ColorDrawable(gyb.v0(null, gyb.zl, false)), gyb.V0(activity, 2131231236, -16777216));
-        this.c = lp2Var;
-        lp2Var.x = true;
-        setBackgroundDrawable(lp2Var);
-        setImportantForAccessibility(2);
+        this.s = cm.M(18.0f);
+        this.w = cm.M(10.0f);
+        this.a = bu5Var;
+        this.b = dyVar;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.h = imageReceiver;
+        imageReceiver.p0(cm.M(6.0f));
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        switch (this.a) {
-            case 0:
-                hashSet.add(Integer.valueOf(gyb.zl));
-                return;
-            default:
-                return;
+    public final void j(ArrayList arrayList) {
+        ax axVar = this.c;
+        if (axVar != null) {
+            arrayList.add(axVar);
+        }
+        ax axVar2 = this.d;
+        if (axVar2 != null) {
+            arrayList.add(axVar2);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.k(this);
+        }
+        ax axVar2 = this.d;
+        if (axVar2 != null) {
+            axVar2.k(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.h(this);
+        }
+        ax axVar2 = this.d;
+        if (axVar2 != null) {
+            axVar2.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, (Paint) this.b);
-                yt8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(2.0f), yt8.d().e());
-                float M = bm.M(18.0f) / 2.0f;
-                Drawable drawable = this.c;
-                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
-                drawable.draw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+        int i;
+        if (this.n != null) {
+            if (this.f) {
+                this.h.g(canvas);
+            }
+            canvas.save();
+            canvas.translate(this.s, cm.M(10.0f));
+            ax axVar = this.c;
+            bu5 bu5Var = this.a;
+            int i2 = 0;
+            if (axVar != null) {
+                o.s(bu5Var, canvas, this, 0);
+                this.c.d(canvas, this);
+                i = 1;
+            } else {
+                i = 0;
+            }
+            float f = 0.0f;
+            if (this.d != null) {
+                canvas.translate(0.0f, this.x);
+                o.s(bu5Var, canvas, this, i);
+                this.d.d(canvas, this);
+            }
+            canvas.restore();
+            if (this.e) {
+                dy dyVar = this.b;
+                if (dyVar == null || !dyVar.K) {
+                    f = cm.M(17.0f);
+                }
+                float f2 = f;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (dyVar != null && dyVar.K) {
+                    i2 = cm.M(17.0f);
+                }
+                canvas.drawLine(f2, measuredHeight, measuredWidth - i2, getMeasuredHeight() - 1, o.w1);
+            }
         }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        CharSequence g;
+        CharSequence g2;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        ax axVar = this.c;
+        dy dyVar = this.b;
+        bu5 bu5Var = this.a;
+        if (axVar != null && (g2 = o.g(bu5Var, dyVar, axVar)) != null) {
+            spannableStringBuilder.append(g2);
+        }
+        ax axVar2 = this.d;
+        if (axVar2 != null && (g = o.g(bu5Var, dyVar, axVar2)) != null) {
+            if (spannableStringBuilder.length() > 0) {
+                spannableStringBuilder.append((CharSequence) ", ");
+            }
+            spannableStringBuilder.append(g);
+        }
+        if (spannableStringBuilder.length() == 0) {
+            return;
+        }
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) on6.M0(2131754853, null));
+        accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(12.0f));
-                int i3 = gyb.zl;
-                ((o) ((jp5) this.b)).getClass();
-                gyb.z1((lp2) this.c, gyb.t0(i3), false);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+        boolean z;
+        TLRPC.Photo photo;
+        ImageReceiver imageReceiver;
+        int i3;
+        int i4;
+        int i5;
+        float f;
+        int i6;
+        int i7;
+        String str;
+        Layout.Alignment alignment;
+        int M;
+        int size = View.MeasureSpec.getSize(i);
+        yx yxVar = this.n;
+        if (yxVar.b != yxVar.a.articles.size() - 1) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void updateColors() {
-        switch (this.a) {
-            case 0:
-                try {
-                    lp2 lp2Var = (lp2) this.c;
-                    if (lp2Var != null && ((jp5) this.b) != null) {
-                        gyb.z1(lp2Var, gyb.v0(null, gyb.zl, false), false);
-                        invalidate();
-                        return;
+        this.e = z;
+        yx yxVar2 = this.n;
+        TL_iv.pageRelatedArticle pagerelatedarticle = yxVar2.a.articles.get(yxVar2.b);
+        int M2 = cm.M(hwa.V0 - 16);
+        long j = pagerelatedarticle.photo_id;
+        int i8 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        dy dyVar = this.b;
+        if (i8 != 0) {
+            if (dyVar != null) {
+                photo = cy.e(dyVar.I, j);
+            } else {
+                photo = cy.d(j, this.r);
+            }
+        } else {
+            photo = null;
+        }
+        ImageReceiver imageReceiver2 = this.h;
+        if (photo != null) {
+            this.f = true;
+            TLRPC.PhotoSize x = kj4.x(photo.sizes, cm.a1(false), false, null, false);
+            TLRPC.PhotoSize x2 = kj4.x(photo.sizes, 80, true, null, false);
+            if (x == x2) {
+                x2 = null;
+            }
+            imageReceiver2.Y(qy5.i(x, photo), "64_64", qy5.i(x2, photo), "64_64_b", null, x.size, null, this.r, 1);
+            imageReceiver = imageReceiver2;
+        } else {
+            imageReceiver = imageReceiver2;
+            this.f = false;
+        }
+        int M3 = cm.M(60.0f);
+        int M4 = size - cm.M(36.0f);
+        if (this.f) {
+            float M5 = cm.M(44.0f);
+            imageReceiver.h0((size - M) - cm.M(8.0f), cm.M(8.0f), M5, M5);
+            M4 = (int) (M4 - (imageReceiver.Q0 + cm.M(6.0f)));
+        }
+        int M6 = cm.M(18.0f);
+        String str2 = pagerelatedarticle.title;
+        if (str2 != null) {
+            i4 = M4;
+            i5 = 1;
+            i3 = M3;
+            f = 6.0f;
+            this.c = o.n(this.a, this, str2, null, i4, this.w, this.n, Layout.Alignment.ALIGN_NORMAL, 3, this.b);
+        } else {
+            i3 = M3;
+            i4 = M4;
+            i5 = 1;
+            f = 6.0f;
+        }
+        ax axVar = this.c;
+        int i9 = this.s;
+        int i10 = this.w;
+        if (axVar != null) {
+            int lineCount = axVar.d.getLineCount();
+            i6 = 4 - lineCount;
+            this.x = le9.w(f, this.c.d.getHeight(), M2);
+            M6 = this.c.d.getHeight() + M6;
+            int i11 = 0;
+            while (true) {
+                if (i11 < lineCount) {
+                    if (this.c.d.getLineLeft(i11) != 0.0f) {
+                        i7 = i5;
+                        break;
                     }
-                    return;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
+                    i11++;
+                } else {
+                    i7 = 0;
+                    break;
                 }
-            default:
-                ((Paint) this.b).setColor(gyb.v0(null, gyb.b5, false));
-                invalidate();
-                return;
+            }
+            ax axVar2 = this.c;
+            axVar2.s = i9;
+            axVar2.w = i10;
+        } else {
+            this.x = 0;
+            i6 = 4;
+            i7 = 0;
         }
-    }
-
-    private final void a(HashSet hashSet) {
-    }
-
-    public hw(Context context) {
-        super(context);
+        int i12 = i6;
+        if (pagerelatedarticle.published_date != 0 && !TextUtils.isEmpty(pagerelatedarticle.author)) {
+            String format = on6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+            String str3 = pagerelatedarticle.author;
+            Object[] objArr = new Object[2];
+            objArr[0] = format;
+            objArr[i5] = str3;
+            str = on6.a0(null, null, 2131754025, objArr);
+        } else if (!TextUtils.isEmpty(pagerelatedarticle.author)) {
+            Object[] objArr2 = new Object[i5];
+            objArr2[0] = pagerelatedarticle.author;
+            str = on6.a0(null, null, 2131754041, objArr2);
+        } else if (pagerelatedarticle.published_date != 0) {
+            str = on6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+        } else if (!TextUtils.isEmpty(pagerelatedarticle.description)) {
+            str = pagerelatedarticle.description;
+        } else {
+            str = pagerelatedarticle.url;
+        }
+        int i13 = this.x + i10;
+        String str4 = str;
+        yx yxVar3 = this.n;
+        if ((dyVar != null && dyVar.K) || i7 != 0) {
+            alignment = gib.a();
+        } else {
+            alignment = Layout.Alignment.ALIGN_NORMAL;
+        }
+        ax n = o.n(this.a, this, str4, null, i4, i13, yxVar3, alignment, i12, this.b);
+        this.d = n;
+        if (n != null) {
+            int height = n.d.getHeight() + M6;
+            if (this.c != null) {
+                height = le9.w(f, M2, height);
+            }
+            M6 = height;
+            ax axVar3 = this.d;
+            axVar3.s = i9;
+            axVar3.w = i10 + this.x;
+        }
+        setMeasuredDimension(size, Math.max(i3, M6) + (this.e ? 1 : 0));
     }
 }

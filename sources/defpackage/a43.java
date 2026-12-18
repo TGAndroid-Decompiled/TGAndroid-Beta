@@ -1,176 +1,285 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class a43 extends wz0 {
-    public final o26 O1;
-    public final ArrayList P1;
-    public final boolean Q1;
-    public final boolean R1;
-    public final boolean S1;
-    public boolean T1;
-    public TLRPC.Peer U1;
-    public TLRPC.InputPeer V1;
-    public final e W1;
-    public final long X1;
+import android.view.MenuItem;
+import java.io.File;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class a43 implements Comparator {
+    public final byte a;
 
-    public a43(e eVar, ArrayList arrayList, long j, o26 o26Var) {
-        super(eVar, false);
-        boolean z;
-        String a0;
-        boolean z2;
-        String a02;
-        TLRPC.Chat M0 = oj7.s1(this.a).M0(Long.valueOf(-j));
-        this.W1 = eVar;
-        this.X1 = j;
-        this.q1 = 0.26f;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        this.P1 = arrayList2;
-        this.O1 = o26Var;
-        boolean W = bf2.W(M0);
-        this.S1 = W;
-        this.U1 = (TLRPC.Peer) arrayList2.get(0);
-        if (arrayList2.size() > 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.Q1 = z;
-        this.R1 = bf2.w(14, M0);
-        Context context = this.b.getContext();
-        this.b.addView(new wb((byte) 10, context, this), l3f.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        textView.setGravity(17);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(bm.o());
-        if (W) {
-            a0 = ki6.a0(null, null, 2131743009, new Object[0]);
-        } else {
-            a0 = ki6.a0(null, null, 2131742878, new Object[0]);
-        }
-        textView.setText(a0);
-        izb.X(textView, gyb.Bi, null);
-        int M = bm.M(8.0f);
-        int i = gyb.xi;
-        int v0 = gyb.v0(null, i, false);
-        int i2 = gyb.X5;
-        int o = hp2.o(gyb.v0(null, i2, false), 120);
-        zv9 g0 = gyb.g0(M, M, M, M, v0, o, o);
-        ezb M2 = izb.M(i);
-        ezb g = izb.g(i2, 120);
-        textView.setBackground(g0);
-        izb.j(textView, g0, M2, g, null);
-        this.b.addView(textView, l3f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
-        TextView textView2 = new TextView(context);
-        textView2.setGravity(17);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(bm.o());
-        if (W) {
-            z2 = false;
-            a02 = ki6.a0(null, null, 2131743016, new Object[0]);
-        } else {
-            z2 = false;
-            a02 = ki6.a0(null, null, 2131742895, new Object[0]);
-        }
-        textView2.setText(a02);
-        textView2.setLetterSpacing(0.025f);
-        izb.X(textView2, i, null);
-        int M3 = bm.M(8.0f);
-        int o2 = hp2.o(gyb.v0(null, i, z2), 120);
-        zv9 g02 = gyb.g0(M3, M3, M3, M3, 0, o2, o2);
-        ezb g2 = izb.g(i, 120);
-        textView2.setBackground(g02);
-        izb.j(textView2, g02, null, g2, null);
-        this.b.addView(textView2, l3f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
-        textView.setOnClickListener(new View.OnClickListener(this) {
-            public final a43 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                a43 a43Var = this.b;
-                switch (b) {
-                    case 0:
-                        a43Var.V1 = oj7.s1(a43Var.a).j1(db7.C1(a43Var.U1));
-                        a43Var.dismiss();
-                        return;
-                    default:
-                        a43Var.V1 = oj7.s1(a43Var.a).j1(db7.C1(a43Var.U1));
-                        a43Var.T1 = true;
-                        a43Var.dismiss();
-                        return;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        long[] jArr;
+        long[] jArr2;
+        long j;
+        long j2;
+        long j3;
+        f98 f98Var;
+        f98 a;
+        int i;
+        int i2;
+        int i3;
+        int i4 = -1;
+        switch (this.a) {
+            case 0:
+                return ((File) obj2).getName().compareTo(((File) obj).getName());
+            case 1:
+                String name = ((File) obj).getName();
+                byte b = b43.f;
+                return name.substring(0, b).compareTo(((File) obj2).getName().substring(0, b));
+            case 2:
+                aw3 aw3Var = (aw3) obj;
+                aw3 aw3Var2 = (aw3) obj2;
+                int x = bw3.x(8);
+                int i5 = 0;
+                boolean z = false;
+                boolean z2 = false;
+                while (true) {
+                    int[] iArr = aw3Var.a;
+                    jArr = aw3Var.b;
+                    if (i5 < iArr.length) {
+                        int i6 = iArr[i5];
+                        z = z;
+                        if ((i6 & 4) != 0) {
+                            z = true;
+                        }
+                        z2 = z2;
+                        if ((i6 & 8) != 0) {
+                            z2 = true;
+                        }
+                        if (!z || !z2) {
+                            i5++;
+                            z = z;
+                            z2 = z2;
+                        }
+                    }
                 }
-            }
-        });
-        textView2.setOnClickListener(new View.OnClickListener(this) {
-            public final a43 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                a43 a43Var = this.b;
-                switch (b) {
-                    case 0:
-                        a43Var.V1 = oj7.s1(a43Var.a).j1(db7.C1(a43Var.U1));
-                        a43Var.dismiss();
-                        return;
-                    default:
-                        a43Var.V1 = oj7.s1(a43Var.a).j1(db7.C1(a43Var.U1));
-                        a43Var.T1 = true;
-                        a43Var.dismiss();
-                        return;
+                int i7 = 0;
+                boolean z3 = false;
+                boolean z4 = false;
+                while (true) {
+                    int[] iArr2 = aw3Var2.a;
+                    jArr2 = aw3Var2.b;
+                    if (i7 < iArr2.length) {
+                        int i8 = iArr2[i7];
+                        z3 = z3;
+                        if ((i8 & 4) != 0) {
+                            z3 = true;
+                        }
+                        z4 = z4;
+                        if ((i8 & 8) != 0) {
+                            z4 = true;
+                        }
+                        if (!z3 || !z4) {
+                            i7++;
+                            z3 = z3;
+                            z4 = z4;
+                        }
+                    }
                 }
-            }
-        });
-        gg9 gg9Var = this.j1;
-        int i3 = this.s0;
-        gg9Var.setPadding(i3, 0, i3, bm.M(120.0f));
-        this.j1.setOnItemClickListener(new u(this, (byte) 18));
-        G();
-        R0();
-    }
-
-    @Override
-    public final fg9 B0(gg9 gg9Var) {
-        return new z33(this);
-    }
-
-    @Override
-    public final CharSequence E0() {
-        if (this.S1) {
-            return ki6.M0(2131744463, null);
+                long j4 = 0;
+                if (z) {
+                    j = jArr[1];
+                } else {
+                    j = 0;
+                }
+                if (z2) {
+                    j2 = jArr[x];
+                } else {
+                    j2 = 0;
+                }
+                long j5 = j + j2 + (aw3Var.e ? 1L : 0L);
+                if (z3) {
+                    j3 = jArr2[1];
+                } else {
+                    j3 = 0;
+                }
+                if (z4) {
+                    j4 = jArr2[x];
+                }
+                int i9 = (j5 > (j3 + j4 + (aw3Var2.e ? 1L : 0L)) ? 1 : (j5 == (j3 + j4 + (aw3Var2.e ? 1L : 0L)) ? 0 : -1));
+                if (i9 > 0) {
+                    return 1;
+                }
+                if (i9 >= 0) {
+                    return 0;
+                }
+                return -1;
+            case 3:
+                return Long.compare(((xc3) obj2).c, ((xc3) obj).c);
+            case 4:
+                Integer num = (Integer) obj;
+                Integer num2 = (Integer) obj2;
+                if (num.intValue() == -1) {
+                    if (num2.intValue() != -1) {
+                        return -1;
+                    }
+                    return 0;
+                } else if (num2.intValue() == -1) {
+                    return 1;
+                } else {
+                    return num.intValue() - num2.intValue();
+                }
+            case 5:
+                return Integer.compare(((xh3) ((List) obj).get(0)).f, ((xh3) ((List) obj2).get(0)).f);
+            case 6:
+                List list = (List) obj;
+                List list2 = (List) obj2;
+                return dt2.g(ei3.c((ei3) Collections.max(list, new a43((byte) 9)), (ei3) Collections.max(list2, new a43((byte) 9)))).a(list.size(), list2.size()).c((ei3) Collections.max(list, new a43((byte) 10)), (ei3) Collections.max(list2, new a43((byte) 10)), new a43((byte) 10)).f();
+            case 7:
+                return ((wh3) Collections.max((List) obj)).compareTo((wh3) Collections.max((List) obj2));
+            case 8:
+                return ((bi3) ((List) obj).get(0)).compareTo((bi3) ((List) obj2).get(0));
+            case 9:
+                return ei3.c((ei3) obj, (ei3) obj2);
+            case 10:
+                ei3 ei3Var = (ei3) obj;
+                ei3 ei3Var2 = (ei3) obj2;
+                boolean z5 = ei3Var.e;
+                int i10 = ei3Var.s;
+                if (z5 && ei3Var.n) {
+                    a = fi3.l;
+                    f98Var = a;
+                } else {
+                    f98 f98Var2 = fi3.l;
+                    f98Var = f98Var2;
+                    a = f98Var2.a();
+                }
+                boolean z6 = ei3Var.f.F;
+                ft2 ft2Var = ft2.a;
+                if (z6) {
+                    ft2Var = ft2Var.c(Integer.valueOf(i10), Integer.valueOf(ei3Var2.s), f98Var.a());
+                }
+                ft2 c = ft2Var.d(ei3Var.S, ei3Var2.S).c(Integer.valueOf(ei3Var.w), Integer.valueOf(ei3Var2.w), a);
+                if (ei3Var.O && ei3Var.Q) {
+                    c = c.a(ei3Var.R, ei3Var2.R);
+                }
+                return c.d(ei3Var.P, ei3Var2.P).c(Integer.valueOf(i10), Integer.valueOf(ei3Var2.s), a).f();
+            case 11:
+                i = ((yl3) obj2).b;
+                i2 = ((yl3) obj).b;
+                break;
+            case 12:
+                int i11 = (ztc.h(((Integer) obj).intValue()).c0 > ztc.h(((Integer) obj2).intValue()).c0 ? 1 : (ztc.h(((Integer) obj).intValue()).c0 == ztc.h(((Integer) obj2).intValue()).c0 ? 0 : -1));
+                if (i11 > 0) {
+                    return 1;
+                }
+                if (i11 < 0) {
+                    return -1;
+                }
+                return 0;
+            case 13:
+                int i12 = ((zq3) obj).b;
+                int i13 = ((zq3) obj2).b;
+                if (i12 < i13) {
+                    return 1;
+                }
+                if (i12 > i13) {
+                    return -1;
+                }
+                return 0;
+            case 14:
+                Integer num3 = 0;
+                HashMap hashMap = m14.h;
+                Integer num4 = (Integer) hashMap.get((String) obj);
+                Integer num5 = (Integer) hashMap.get((String) obj2);
+                if (num4 == null) {
+                    num4 = num3;
+                }
+                if (num5 != null) {
+                    num3 = num5;
+                }
+                if (num4.intValue() > num3.intValue()) {
+                    return -1;
+                }
+                if (num4.intValue() < num3.intValue()) {
+                    return 1;
+                }
+                return 0;
+            case 15:
+                vk9 vk9Var = (vk9) obj2;
+                String str = ((vk9) obj).f;
+                if (str != null && str.equals("❤")) {
+                    i3 = -1;
+                } else {
+                    i3 = 0;
+                }
+                String str2 = vk9Var.f;
+                return i3 - ((str2 == null || !str2.equals("❤")) ? 0 : 0);
+            case 16:
+                return Float.compare(((float[]) obj)[0], ((float[]) obj2)[0]);
+            case 17:
+                int i14 = (((si4) obj).a > ((si4) obj2).a ? 1 : (((si4) obj).a == ((si4) obj2).a ? 0 : -1));
+                if (i14 > 0) {
+                    return 1;
+                }
+                if (i14 < 0) {
+                    return -1;
+                }
+                return 0;
+            case 18:
+                return ((MenuItem) obj).getOrder() - ((MenuItem) obj2).getOrder();
+            case 19:
+                List list3 = cu4.r;
+                return (list3.contains(Integer.valueOf(((MenuItem) obj).getItemId())) ? 1 : 0) - (list3.contains(Integer.valueOf(((MenuItem) obj2).getItemId())) ? 1 : 0);
+            case 20:
+                byte[] bArr = (byte[]) obj;
+                byte[] bArr2 = (byte[]) obj2;
+                if (bArr.length != bArr2.length) {
+                    return bArr.length - bArr2.length;
+                }
+                for (int i15 = 0; i15 < bArr.length; i15++) {
+                    byte b2 = bArr[i15];
+                    byte b3 = bArr2[i15];
+                    if (b2 != b3) {
+                        return b2 - b3;
+                    }
+                }
+                return 0;
+            case 21:
+                return q15.a((q15) obj, (q15) obj2);
+            case 22:
+                return Long.compare(((q15) obj).b(), ((q15) obj2).b());
+            case 23:
+                Map.Entry entry = (Map.Entry) obj;
+                Map.Entry entry2 = (Map.Entry) obj2;
+                int compare = Integer.compare(((Integer) entry2.getValue()).intValue(), ((Integer) entry.getValue()).intValue());
+                if (compare == 0) {
+                    return Long.compare(((Long) entry2.getKey()).longValue(), ((Long) entry.getKey()).longValue());
+                }
+                return compare;
+            case 24:
+                return Integer.compare(((od5) obj2).b, ((od5) obj).b);
+            case 25:
+                return Integer.compare(((TL_wallet.walletTransaction) obj2).date, ((TL_wallet.walletTransaction) obj).date);
+            case 26:
+                return ((bs5) obj).a.compareTo(((bs5) obj2).a);
+            case 27:
+                int i16 = ((dz2) obj).l;
+                int i17 = ((dz2) obj2).l;
+                if (i16 > i17) {
+                    return -1;
+                }
+                if (i16 < i17) {
+                    return 1;
+                }
+                return 0;
+            case 28:
+                i = ((nl6) obj2).c;
+                i2 = ((nl6) obj).c;
+                break;
+            default:
+                return (int) (((TL_phone.groupCallDonor) obj2).stars - ((TL_phone.groupCallDonor) obj).stars);
         }
-        return ki6.M0(2131744460, null);
+        return i - i2;
     }
 
-    @Override
-    public final void F() {
-        super.F();
-        TLRPC.InputPeer inputPeer = this.V1;
-        if (inputPeer != null) {
-            boolean z = true;
-            if (this.P1.size() <= 1) {
-                z = false;
-            }
-            this.O1.a(inputPeer, z, this.T1, false);
-        }
+    public a43(byte b) {
+        this.a = b;
     }
 }

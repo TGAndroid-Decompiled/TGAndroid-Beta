@@ -1,33 +1,22 @@
 package defpackage;
-public final class shc implements Runnable {
-    public final byte a;
-    public final xhc b;
-    public final byte[] c;
 
-    public shc(xhc xhcVar, byte[] bArr, byte b) {
-        this.a = b;
-        this.b = xhcVar;
-        this.c = bArr;
+import android.view.View;
+public final class shc implements View.OnClickListener {
+    public final lic a;
+
+    public shc(lic licVar) {
+        this.a = licVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        byte[] bArr = this.c;
-        xhc xhcVar = this.b;
-        switch (b) {
-            case 0:
-                xhcVar.n0(bArr);
-                return;
-            default:
-                xhcVar.x0();
-                xhcVar.V = bArr;
-                xhcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                xhc xhcVar2 = new xhc(9, xhcVar.U);
-                xhcVar2.K = xhcVar.K;
-                xhcVar2.J = xhcVar.J;
-                xhcVar.presentFragment(xhcVar2, true);
-                return;
+    public final void onClick(View view) {
+        lic licVar = this.a;
+        if (licVar.Q) {
+            ek.g0(licVar, -licVar.a, null, licVar.e(), null, false, licVar.N, new gh1(this, (byte) 7), licVar.getResourceProvider());
+            return;
         }
+        licVar.getMessagesController().k(licVar.a, licVar.getUserConfig().f(), null, licVar, false, new jw4(licVar, (byte) 3), new mhc(licVar));
+        v18.e().k(v18.N4, new Object[0]);
+        licVar.a1(false);
     }
 }

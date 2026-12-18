@@ -1,60 +1,51 @@
 package defpackage;
-
-import java.util.logging.Level;
-import java.util.logging.Logger;
 public abstract class xjf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
+    public static void a(ar9 ar9Var, f6c f6cVar) {
+        boolean o;
+        if (f6cVar != null) {
+            o = f6cVar.a();
+        } else {
+            o = j6c.I.o();
+        }
+        ar9Var.p(j6c.u0(j6c.xi, f6cVar), o);
+    }
+
+    public static int b(mm0 mm0Var) {
         int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = ft8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
-                }
-            }
-            objArr[i2] = sb;
-            i2++;
+        if (mm0Var == null) {
+            return 0;
         }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+        int c = c(mm0Var);
+        int max = Math.max(0, mm0Var.c);
+        if (max > 0) {
+            i = cm.M(fr1.i(max, 1, 24, 28));
         }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
+        return c + i;
+    }
+
+    public static int c(mm0 mm0Var) {
+        int size;
+        if (mm0Var == null) {
+            size = 0;
+        } else {
+            size = mm0Var.k.size();
         }
-        return sb2.toString();
+        if (size <= 0) {
+            return 0;
+        }
+        return cm.M(((size - 1) << 4) + 12);
+    }
+
+    public static int d(mm0 mm0Var) {
+        int size;
+        if (mm0Var == null) {
+            size = 0;
+        } else {
+            size = mm0Var.k.size();
+        }
+        if (size <= 0) {
+            return 0;
+        }
+        return cm.M(((size - 1) << 4) + 8);
     }
 }

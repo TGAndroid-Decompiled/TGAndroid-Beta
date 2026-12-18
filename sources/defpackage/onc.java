@@ -1,58 +1,24 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class onc {
-    public final RectF e = new RectF();
-    public final nnc a = new nnc(0.0f);
-    public final nnc b = new nnc(0.0f);
-    public final nnc c = new nnc(0.0f);
-    public final nnc d = new nnc(0.0f);
+import org.telegram.tgnet.tl.TL_stories;
+public final class onc implements za6, ya6 {
+    public final boc a;
+    public final TL_stories.StoryItem b;
+    public final znc c;
 
-    public final boolean a(float f) {
-        boolean z;
-        boolean z2;
-        boolean a = this.a.a(f);
-        if (!this.b.a(f) && !a) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!this.c.a(f) && !z) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (this.d.a(f) || z2) {
-            return true;
-        }
-        return false;
+    public onc(boc bocVar, TL_stories.StoryItem storyItem, znc zncVar) {
+        this.a = bocVar;
+        this.b = storyItem;
+        this.c = zncVar;
     }
 
-    public final boolean b(float f, float f2, float f3, float f4) {
-        if (!this.a.b(f) && !this.b.b(f2) && !this.c.b(f3) && !this.d.b(f4)) {
-            return false;
-        }
-        return true;
+    @Override
+    public final void a(String str) {
+        cm.f3(new r9b(this.a, this.b, str, this.c, (byte) 19));
     }
 
-    public final void c(boolean z) {
-        this.a.c(z);
-        this.b.c(z);
-        this.c.c(z);
-        this.d.c(z);
-    }
-
-    public final void d(float f, float f2, float f3, float f4) {
-        this.a.d(f);
-        this.b.d(f2);
-        this.c.d(f3);
-        this.d.d(f4);
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        this.a.c = f;
-        this.b.c = f2;
-        this.c.c = f3;
-        this.d.c = f4;
+    @Override
+    public final void j(Exception exc) {
+        cm.f3(new hsb(this.a, this.b, this.c, (byte) 14));
     }
 }

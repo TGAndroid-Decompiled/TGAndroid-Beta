@@ -1,265 +1,131 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.graphics.RectF;
-import android.media.AudioDeviceInfo;
-import android.net.Uri;
+import android.media.AudioAttributes;
 import android.os.Build;
-import android.os.Handler;
-import android.provider.Settings;
-import android.view.View;
-import java.util.List;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class e10 implements w87 {
-    public boolean a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public Object n;
-    public Object r;
-    public Object s;
-    public Object w;
+import android.os.Bundle;
+public final class e10 {
+    public static final e10 i = new e10(0, 0, 1, 1, false, 0, true);
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final boolean f;
+    public final boolean g;
+    public AudioAttributes h;
 
-    public e10(Context context, m0 m0Var, y00 y00Var, AudioDeviceInfo audioDeviceInfo) {
-        Uri uriFor;
-        Context applicationContext = context.getApplicationContext();
-        this.b = applicationContext;
-        this.c = m0Var;
-        this.w = y00Var;
-        this.s = audioDeviceInfo;
-        Handler handler = new Handler(smc.z(), null);
-        this.d = handler;
-        this.e = new c10(this);
-        this.f = new uk(this, (byte) 2);
-        li9 li9Var = b10.e;
-        String str = Build.MANUFACTURER;
-        if (!str.equals("Amazon") && !str.equals("Xiaomi")) {
-            uriFor = null;
-        } else {
-            uriFor = Settings.Global.getUriFor("external_surround_sound_enabled");
-        }
-        this.h = uriFor != null ? new d10(this, handler, applicationContext.getContentResolver(), uriFor) : null;
+    static {
+        String str = ovc.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
     }
 
-    @Override
-    public final boolean a() {
-        return false;
+    public e10(int i2, int i3, int i4, int i5, boolean z, int i6, boolean z2) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = i5;
+        this.e = i6;
+        this.f = z;
+        this.g = z2;
     }
 
-    @Override
-    public final void b(nva nvaVar, t7 t7Var) {
-        boolean z;
-        if (nvaVar != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.a = z;
-        ((at1) this.b).setCenterMenuVisible(z);
-        ((ft1) this.c).s(this.a);
-    }
-
-    @Override
-    public final boolean c(t7 t7Var, RectF rectF) {
-        ((ft1) this.c).v(rectF);
-        return true;
-    }
-
-    public final void d(int i, String str, boolean z, Runnable runnable) {
+    public static e10 a(Bundle bundle) {
         int i2;
         int i3;
         int i4;
-        c8 c8Var = new c8(0, (cyb) this.r, ((at1) this.b).getContext(), false, false);
-        c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        c8Var.setMinimumWidth(bm.M(232.0f));
-        c8Var.k(str, i, null);
-        if (z) {
-            i3 = gyb.j7;
-            i2 = i3;
+        int i5;
+        int i6;
+        String str = j;
+        boolean z = false;
+        if (bundle.containsKey(str)) {
+            i2 = bundle.getInt(str);
         } else {
-            i2 = gyb.y8;
-            i3 = gyb.z8;
+            i2 = 0;
         }
-        c8Var.c(i2, i3);
-        if (z) {
-            i4 = gyb.j7;
+        String str2 = k;
+        if (bundle.containsKey(str2)) {
+            i3 = bundle.getInt(str2);
         } else {
-            i4 = gyb.y8;
+            i3 = 0;
         }
-        c8Var.i(0.12f, i4);
-        c8Var.setOnClickListener(new fd1(this, runnable, (byte) 2));
-        ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.s).a(c8Var, l3f.o(-1, 48));
-    }
-
-    @Override
-    public final boolean e() {
-        return true;
-    }
-
-    @Override
-    public final boolean f(t7 t7Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
-    }
-
-    @Override
-    public final int getButtonsGlassBackgroundColor() {
-        return ((sr1) this.n).K1();
-    }
-
-    @Override
-    public final jm0 getButtonsGlassColorProvider() {
-        return (sr1) this.n;
-    }
-
-    @Override
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override
-    public final int getMenuDimAlpha() {
-        return -1;
-    }
-
-    @Override
-    public final int getMenuExtraBelow() {
-        return 0;
-    }
-
-    @Override
-    public final jm0 getMenuGlassColorProvider() {
-        return (jm0) this.h;
-    }
-
-    @Override
-    public final View getMenuHostView() {
-        return ((ft1) this.c).a.U;
-    }
-
-    @Override
-    public final int getMenuMaxHeight() {
-        return 0;
-    }
-
-    @Override
-    public final cyb getMenuResourcesProvider() {
-        return (cyb) this.r;
-    }
-
-    @Override
-    public final int getMenuRise() {
-        return 0;
-    }
-
-    @Override
-    public final int getMenuShiftX() {
-        return 0;
-    }
-
-    @Override
-    public final int getMenuShiftY() {
-        return 0;
-    }
-
-    @Override
-    public final View getMenuView() {
-        return ((at1) this.b).getContainer();
-    }
-
-    @Override
-    public final nva getOpenMenuOverlay() {
-        if (this.a) {
-            return (nva) this.d;
+        String str3 = l;
+        boolean z2 = true;
+        if (bundle.containsKey(str3)) {
+            i4 = bundle.getInt(str3);
+        } else {
+            i4 = 1;
         }
-        return null;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final boolean j(t7 t7Var) {
-        return true;
-    }
-
-    @Override
-    public final rm0 k(nva nvaVar) {
-        rm0 c = ((tm0) this.e).c(nvaVar, null, false);
-        c.q((jm0) this.h);
-        ft8.s(c, bm.M(22.0f), 6.0f);
-        return c;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    public final List m() {
-        fya fyaVar;
-        if (Build.VERSION.SDK_INT >= 32 && (fyaVar = (fya) this.n) != null) {
-            return fyaVar.b();
+        String str4 = m;
+        if (bundle.containsKey(str4)) {
+            i5 = bundle.getInt(str4);
+        } else {
+            i5 = 1;
         }
-        zu5 zu5Var = bv5.b;
-        return li9.e;
+        String str5 = n;
+        if (bundle.containsKey(str5)) {
+            i6 = bundle.getInt(str5);
+        } else {
+            i6 = 0;
+        }
+        String str6 = o;
+        if (bundle.containsKey(str6)) {
+            z = bundle.getBoolean(str6);
+        }
+        boolean z3 = z;
+        String str7 = p;
+        if (bundle.containsKey(str7)) {
+            z2 = bundle.getBoolean(str7);
+        }
+        return new e10(i2, i3, i4, i5, z3, i6, z2);
     }
 
-    public final void n(b10 b10Var) {
-        if (this.a && !b10Var.equals((b10) this.r)) {
-            this.r = b10Var;
-            v50 v50Var = (v50) ((m0) this.c).b;
-            v50Var.f();
-            b10 b10Var2 = v50Var.g;
-            if (b10Var2 != null && !b10Var.equals(b10Var2)) {
-                v50Var.g = b10Var;
-                xe6 xe6Var = v50Var.e;
-                if (xe6Var != null) {
-                    xe6Var.e(-1, new g10((byte) 6));
-                }
+    public final AudioAttributes b() {
+        AudioAttributes audioAttributes = this.h;
+        if (audioAttributes == null) {
+            AudioAttributes.Builder usage = new AudioAttributes.Builder().setContentType(this.a).setFlags(this.b).setUsage(this.c);
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 >= 29) {
+                ud.y(usage, this.d);
+                ud.D(usage, this.g);
+            }
+            if (i2 >= 32) {
+                d10.b(usage, this.e);
+                d10.a(usage, this.f);
+            }
+            AudioAttributes build = usage.build();
+            this.h = build;
+            return build;
+        }
+        return audioAttributes;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && e10.class == obj.getClass()) {
+            e10 e10Var = (e10) obj;
+            if (this.a == e10Var.a && this.b == e10Var.b && this.c == e10Var.c && this.d == e10Var.d && this.e == e10Var.e && this.f == e10Var.f && this.g == e10Var.g) {
+                return true;
             }
         }
+        return false;
     }
 
-    public final void o() {
-        List m = m();
-        Context context = (Context) this.b;
-        li9 li9Var = b10.e;
-        n(b10.b(context, context.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), (y00) this.w, (AudioDeviceInfo) this.s, m));
-    }
-
-    @Override
-    public final void setMenuGlassFrostedProgress(float f) {
-        m55 m55Var = (m55) this.f;
-        if (m55Var != null) {
-            m55Var.j(f);
-        }
-    }
-
-    public e10(at1 at1Var, ft1 ft1Var, nva nvaVar, tm0 tm0Var, m55 m55Var, jm0 jm0Var, sr1 sr1Var, cyb cybVar) {
-        this.b = at1Var;
-        this.c = ft1Var;
-        this.d = nvaVar;
-        this.e = tm0Var;
-        this.f = m55Var;
-        this.h = jm0Var;
-        this.n = sr1Var;
-        this.r = cybVar;
-        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(at1Var.getContext(), cybVar);
+    public final int hashCode() {
+        return ((((((((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + this.e) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0);
     }
 }

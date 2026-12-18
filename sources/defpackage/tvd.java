@@ -1,17 +1,35 @@
 package defpackage;
-public final class tvd implements iz7 {
-    public static final tvd a = new Object();
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class tvd {
+    public final rf1 a;
+
+    public tvd(rf1 rf1Var) {
+        this.a = rf1Var;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final void a() {
+        rf1 rf1Var = this.a;
+        myd mydVar = rf1Var.e;
+        if (mydVar != null) {
+            try {
+                tp9 tp9Var = rf1Var.j;
+                if (tp9Var != null) {
+                    tp9Var.u();
+                }
+                byd bydVar = (byd) mydVar;
+                Parcel R = bydVar.R();
+                int i = l6e.a;
+                R.writeInt(0);
+                bydVar.V(R, 1);
+            } catch (RemoteException e) {
+                rf1.m.a(e, "Unable to call %s on %s.", "onConnected", myd.class.getSimpleName());
+            }
+            zzb zzbVar = rf1Var.l;
+            if (zzbVar != null) {
+                pp2.M((pp2) zzbVar.b, new x7g(new cu8(3)));
+            }
         }
-        throw new ClassCastException();
     }
 }

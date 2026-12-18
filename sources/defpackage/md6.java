@@ -1,108 +1,91 @@
 package defpackage;
 
-import java.util.List;
-public final class md6 implements rha {
-    public final rha a;
-    public final rha b;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class md6 implements yvc {
+    public final byte a;
+    public final LaunchActivity b;
+    public final xb6 c;
+    public final Long d;
 
-    public md6(rha rhaVar, rha rhaVar2) {
-        rhaVar.getClass();
-        rhaVar2.getClass();
-        this.a = rhaVar;
-        this.b = rhaVar2;
+    public md6(LaunchActivity launchActivity, xb6 xb6Var, Long l, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+        this.c = xb6Var;
+        this.d = l;
     }
 
     @Override
-    public final String a() {
-        return "kotlin.collections.LinkedHashMap";
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int d(String str) {
-        str.getClass();
-        Integer b = rnb.b(str);
-        if (b != null) {
-            return b.intValue();
-        }
-        ji6.j(str.concat(" is not a valid map index"));
-        return 0;
-    }
-
-    @Override
-    public final baf e() {
-        return aob.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof md6) {
-                md6 md6Var = (md6) obj;
-                if (!gy5.a(this.a, md6Var.a) || !gy5.a(this.b, md6Var.b)) {
-                    return false;
+    public final void a(Object obj) {
+        byte b = this.a;
+        Long l = this.d;
+        xb6 xb6Var = this.c;
+        LaunchActivity launchActivity = this.b;
+        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.G1;
+                try {
+                    xb6Var.run();
+                } catch (Exception e) {
+                    pj4.g(e, true);
                 }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int f() {
-        return 2;
-    }
-
-    @Override
-    public final String g(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override
-    public final List getAnnotations() {
-        return y54.a;
-    }
-
-    @Override
-    public final List h(int i) {
-        if (i >= 0) {
-            return y54.a;
-        }
-        mja.j(jo4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
-    }
-
-    @Override
-    public final rha i(int i) {
-        if (i >= 0) {
-            int i2 = i % 2;
-            if (i2 != 0) {
-                if (i2 == 1) {
-                    return this.b;
+                e Q = LaunchActivity.Q();
+                if (storyItem == null) {
+                    d51 Y = d51.Y();
+                    if (Y != null) {
+                        xv2.v(null, 2131744127, Y, 2131624247, 36);
+                        return;
+                    }
+                    return;
+                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
+                    d51 Y2 = d51.Y();
+                    if (Y2 != null) {
+                        xv2.v(null, 2131744127, Y2, 2131624246, 36);
+                        return;
+                    }
+                    return;
+                } else if (Q != null) {
+                    storyItem.dialogId = l.longValue();
+                    kub createOverlayStoryViewer = Q.createOverlayStoryViewer();
+                    createOverlayStoryViewer.z();
+                    createOverlayStoryViewer.J(launchActivity, storyItem, null);
+                    return;
+                } else {
+                    return;
                 }
-                vrb.b("Unreached");
-                return null;
-            }
-            return this.a;
+            default:
+                String str2 = LaunchActivity.G1;
+                try {
+                    xb6Var.run();
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
+                }
+                e Q2 = LaunchActivity.Q();
+                if (storyItem == null) {
+                    d51 Y3 = d51.Y();
+                    if (Y3 != null) {
+                        xv2.v(null, 2131744127, Y3, 2131624247, 36);
+                        return;
+                    }
+                    return;
+                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
+                    d51 Y4 = d51.Y();
+                    if (Y4 != null) {
+                        xv2.v(null, 2131744127, Y4, 2131624246, 36);
+                        return;
+                    }
+                    return;
+                } else if (Q2 != null) {
+                    storyItem.dialogId = l.longValue();
+                    kub createOverlayStoryViewer2 = Q2.createOverlayStoryViewer();
+                    createOverlayStoryViewer2.z();
+                    createOverlayStoryViewer2.J(launchActivity, storyItem, null);
+                    return;
+                } else {
+                    return;
+                }
         }
-        mja.j(jo4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    @Override
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

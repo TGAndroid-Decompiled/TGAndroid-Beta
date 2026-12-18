@@ -1,29 +1,30 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class dwf extends zmf {
-    public final pwf h;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class dwf extends c4 {
+    public static final Parcelable.Creator<dwf> CREATOR = new cqf((byte) 10);
+    public final String a;
+    public final float b;
+    public final String c;
+    public final int d;
 
-    public dwf(pwf pwfVar) {
-        super((byte) 2);
-        this.h = pwfVar;
+    public dwf(float f, int i, String str, String str2) {
+        this.a = str;
+        this.b = f;
+        this.c = str2;
+        this.d = i;
     }
 
     @Override
-    public final Object get(int i) {
-        pwf pwfVar = this.h;
-        thf.a(i, pwfVar.r ? 1 : 0);
-        Object[] objArr = pwfVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 1, this.a);
+        hkf.q(parcel, 2, 4);
+        parcel.writeFloat(this.b);
+        hkf.l(parcel, 3, this.c);
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        hkf.s(parcel, r);
     }
 }

@@ -21,29 +21,29 @@ public final class sb implements Runnable {
         switch (b) {
             case 0:
                 Activity parentActivity = fcVar.getParentActivity();
-                if (!fcVar.Z && fcVar.b0.end_date == 0) {
+                if (!fcVar.c0 && fcVar.e0.end_date == 0) {
                     i = 2131754312;
                 } else {
                     i = 2131754299;
                 }
-                v11.u(parentActivity, ki6.M0(i, null));
+                l21.u(parentActivity, on6.M0(i, null));
                 return;
             case 1:
-                xb xbVar = fcVar.W;
-                int i2 = fcVar.b0.end_date;
+                xb xbVar = fcVar.Z;
+                int i2 = fcVar.e0.end_date;
                 if (i2 != 0) {
-                    str = fca.f((i2 - fcVar.getConnectionsManager().getCurrentTime()) * 1000);
+                    str = yja.f((i2 - fcVar.getConnectionsManager().getCurrentTime()) * 1000);
                 }
                 xbVar.g(str, true);
-                if (fcVar.b0.end_date != 0 && fcVar.e0) {
-                    bm.g3(fcVar.Y, 1000L);
+                if (fcVar.e0.end_date != 0 && fcVar.h0) {
+                    cm.g3(fcVar.b0, 1000L);
                     return;
                 }
                 return;
             default:
                 TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
-                updatestarrefprogram.bot = fcVar.getMessagesController().o1(fcVar.S);
-                TL_payments.starRefProgram starrefprogram = fcVar.b0;
+                updatestarrefprogram.bot = fcVar.getMessagesController().o1(fcVar.V);
+                TL_payments.starRefProgram starrefprogram = fcVar.e0;
                 updatestarrefprogram.commission_permille = starrefprogram.commission_permille;
                 int i3 = starrefprogram.duration_months;
                 updatestarrefprogram.duration_months = i3;
@@ -55,9 +55,9 @@ public final class sb implements Runnable {
                     updatestarrefprogram.flags = i4 & (-2);
                     starrefprogram.duration_months = i3 & (-2);
                 }
-                de deVar = new de(3, null, fcVar.getParentActivity());
-                deVar.r(150L);
-                fcVar.getConnectionsManager().sendRequest(updatestarrefprogram, new tb(fcVar, deVar, (byte) 1));
+                ee eeVar = new ee(3, null, fcVar.getParentActivity());
+                eeVar.r(150L);
+                fcVar.getConnectionsManager().sendRequest(updatestarrefprogram, new tb(fcVar, eeVar, (byte) 1));
                 return;
         }
     }

@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class f23 {
+public interface f23 {
+    void q0(c23 c23Var);
 }

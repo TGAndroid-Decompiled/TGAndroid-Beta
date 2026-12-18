@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class m5 implements uf9 {
+public final class m5 implements pm9 {
     public final byte a;
 
     public m5(byte b) {
@@ -10,21 +10,21 @@ public final class m5 implements uf9 {
     }
 
     @Override
-    public final void c(int i, View view) {
+    public final void d(int i, View view) {
         switch (this.a) {
             case 0:
                 return;
             case 1:
-                if (view instanceof q30) {
-                    ((q30) view).a();
+                if (view instanceof a40) {
+                    ((a40) view).a();
                     return;
                 }
                 return;
             default:
-                boolean z = ChatAttachAlertPhotoLayout.W1;
-                if (view instanceof wg8) {
-                    wg8 wg8Var = (wg8) view;
-                    wg8Var.y.d(wg8Var);
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                if (view instanceof mn8) {
+                    mn8 mn8Var = (mn8) view;
+                    mn8Var.y.c(mn8Var);
                     return;
                 }
                 return;

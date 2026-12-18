@@ -1,22 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class x32 extends rb6 {
-    public final js0 r;
+import android.text.Editable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public interface x32 {
+    void C0(TLRPC.User user);
 
-    public x32(js0 js0Var, Context context) {
-        super(context);
-        this.r = js0Var;
-    }
+    boolean F();
 
-    @Override
-    public final int k(int i, View view) {
-        return ss9.f(7.0f, ((z32) this.r.R).J.getPaddingTop(), super.k(i, view));
-    }
+    void G0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
 
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
-    }
+    boolean J0();
+
+    void n0();
+
+    void s0();
+
+    void u(o1 o1Var);
+
+    void w0(Object obj);
+
+    void x0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
 }

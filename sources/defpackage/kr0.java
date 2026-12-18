@@ -1,86 +1,97 @@
 package defpackage;
 
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLObject;
+import android.app.DownloadManager;
+import android.net.Uri;
+import android.os.Environment;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.io.File;
+import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class kr0 extends zg0 {
-    public static volatile kr0[] b = new kr0[4];
-    public final LongSparseLongArray a;
+public final class kr0 {
+    public Long a;
+    public final String b;
+    public final String c;
+    public File d;
+    public final String e;
+    public long f;
+    public long g;
+    public boolean h;
+    public boolean i;
+    public long j;
+    public boolean k;
+    public boolean l;
+    public final Runnable m = new a00(this, (byte) 22);
+    public final lr0 n;
 
-    public kr0(int i) {
-        super(i);
-        this.a = new LongSparseLongArray();
-    }
-
-    public static kr0 b(int i) {
-        kr0 kr0Var;
-        kr0 kr0Var2 = b[i];
-        if (kr0Var2 == null) {
-            synchronized (fr0.class) {
-                kr0Var = b[i];
-                if (kr0Var == null) {
-                    kr0[] kr0VarArr = b;
-                    kr0 kr0Var3 = new kr0(i);
-                    kr0VarArr[i] = kr0Var3;
-                    kr0Var = kr0Var3;
-                }
-            }
-            return kr0Var;
+    public kr0(lr0 lr0Var, String str, String str2) {
+        String m;
+        this.n = lr0Var;
+        this.b = str;
+        this.c = str2;
+        TLRPC.User X1 = ep7.s1(lr0Var.b).X1(Long.valueOf(lr0Var.c));
+        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
+        request.setTitle(muc.r(X1));
+        if (TextUtils.isEmpty(str2)) {
+            m = "Downloading file...";
+        } else {
+            m = ny6.m("Downloading ", str2, "...");
         }
-        return kr0Var2;
+        request.setDescription(m);
+        request.setNotificationVisibility(0);
+        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
+        this.a = Long.valueOf(lr0Var.d.enqueue(request));
     }
 
-    public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
-        this.a.get(j2, 0L);
-        getNotificationCenter().k(uv7.V5, new jr0(j, joinChatBotResult));
-        HashSet hashSet = fy0.b1;
-        if (hashSet != null) {
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                fy0 fy0Var = (fy0) it.next();
-                mad madVar = fy0Var.x0;
-                if (madVar != null && madVar.g == 5) {
-                    long j3 = madVar.b;
-                    if (j3 == j || j3 == 0) {
-                        TLObject tLObject = madVar.q;
-                        if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
-                            fy0Var.m(false);
-                            return;
-                        }
-                    }
-                }
-            }
+    public final void a() {
+        lr0 lr0Var = this.n;
+        lr0Var.getClass();
+        this.i = true;
+        Long l = this.a;
+        if (l != null) {
+            lr0Var.d.remove(l.longValue());
+            this.a = null;
         }
+        lr0Var.e.remove(this);
+        lr0Var.e();
     }
 
-    public final void c(long j, long j2, long j3, boolean z) {
-        e Q;
-        if (LaunchActivity.I1 == null || (Q = LaunchActivity.Q()) == null) {
+    public final Pair b() {
+        if (this.h) {
+            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
+        }
+        if (this.a != null && !this.i) {
+            if (System.currentTimeMillis() - this.j < 150) {
+                return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+            }
+            d();
+            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+        }
+        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+    }
+
+    public final boolean c() {
+        if (!this.h && this.a != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kr0.d():void");
+    }
+
+    public kr0(lr0 lr0Var, JSONObject jSONObject) {
+        this.n = lr0Var;
+        this.b = jSONObject.optString("url");
+        this.c = jSONObject.optString("file_name");
+        this.g = jSONObject.optLong("size");
+        this.h = jSONObject.optBoolean("done");
+        this.e = jSONObject.optString("mime");
+        String optString = jSONObject.optString("path");
+        if (TextUtils.isEmpty(optString)) {
             return;
         }
-        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
-        if (!z) {
-            if (!iaf.b(this.currentAccount, j2) && !getMessagesController().V3.contains(Long.valueOf(j2))) {
-                dk.n(Q, X1, new ir0(this, j, j2, j3), new vc((byte) 10));
-                return;
-            } else {
-                c(j, j2, j3, true);
-                return;
-            }
-        }
-        this.a.put(j3, j2);
-        e Q2 = LaunchActivity.Q();
-        mad b2 = mad.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
-        b2.d = j3;
-        fy0 fy0Var = new fy0(LaunchActivity.I1, null);
-        fy0Var.B(false);
-        fy0Var.C0 = true;
-        fy0Var.m0 = LaunchActivity.I1;
-        fy0Var.x(Q2, b2);
-        fy0Var.show();
+        this.d = new File(optString);
     }
 }

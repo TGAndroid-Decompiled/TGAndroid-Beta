@@ -1,23 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
-public abstract class u81 extends oa {
-    public final byte d;
-    public final ArrayList e = new ArrayList();
+import android.content.Context;
+import android.view.ViewGroup;
+public final class u81 extends r81 {
+    public final c91 d;
 
-    public u81(int i) {
-        this.d = i;
-    }
-
-    public abstract void F();
-
-    @Override
-    public final int b() {
-        return this.e.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((c91) this.e.get(i)).a;
+    public u81(c91 c91Var, Context context) {
+        super(context);
+        this.d = c91Var;
+        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = cm.M(5.0f);
+        this.a.setOnClickListener(new j1(this, (byte) 28));
     }
 }

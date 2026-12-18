@@ -1,30 +1,28 @@
 package defpackage;
-public final class voa implements Runnable {
-    public final byte a;
-    public final nra b;
-    public final int c;
+public final class voa implements v31 {
+    public final w41 a;
+    public final xoa b;
 
-    public voa(nra nraVar, int i, byte b) {
-        this.a = b;
-        this.b = nraVar;
-        this.c = i;
+    public voa(xoa xoaVar, w41 w41Var) {
+        this.b = xoaVar;
+        this.a = w41Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        nra nraVar = this.b;
-        switch (b) {
-            case 0:
-                nraVar.h.scrollBy(0, i);
-                return;
-            case 1:
-                nraVar.h.scrollBy(0, i);
-                return;
-            default:
-                nraVar.h.scrollBy(0, i);
-                return;
-        }
+    public final void a() {
+        this.b.H.add(this.a);
+    }
+
+    @Override
+    public final void b() {
+        this.b.H.remove(this.a);
+    }
+
+    @Override
+    public final void c() {
+    }
+
+    @Override
+    public final void d(w41 w41Var) {
     }
 }

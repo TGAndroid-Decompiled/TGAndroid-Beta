@@ -1,88 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-public final class u42 extends zcb {
-    public final byte L = 1;
-    public final Object M;
+import android.graphics.Typeface;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+public final class u42 extends GestureDetector.SimpleOnGestureListener {
+    public final byte a;
+    public final int b;
+    public final ViewGroup c;
 
-    public u42(dac dacVar, Context context, ro4 ro4Var) {
-        super(context, ro4Var, 0, null);
-        this.M = dacVar;
+    public u42(ViewGroup viewGroup, int i, byte b) {
+        this.a = b;
+        this.c = viewGroup;
+        this.b = i;
     }
 
     @Override
-    public final void e(boolean z, boolean z2) {
-        switch (this.L) {
-            case 2:
-                super.e(z, z2);
-                dac dacVar = (dac) this.M;
-                h8c h8cVar = dacVar.n;
-                float f = 1.0f;
-                if (z2) {
-                    ViewPropertyAnimator animate = ((TextView) h8cVar.d).animate();
-                    if (z) {
-                        f = 0.0f;
-                    }
-                    animate.alpha(f).start();
-                    return;
-                }
-                ((TextView) h8cVar.d).animate().cancel();
-                TextView textView = (TextView) dacVar.n.d;
-                if (z) {
-                    f = 0.0f;
-                }
-                textView.setAlpha(f);
-                return;
-            default:
-                super.e(z, z2);
-                return;
-        }
-    }
-
-    @Override
-    public final float getTranslationY() {
-        switch (this.L) {
-            case 0:
-                return super.getTranslationY() - ((h52) this.M).b0;
-            default:
-                return super.getTranslationY();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.L) {
+    public final boolean onDown(MotionEvent motionEvent) {
+        switch (this.a) {
             case 1:
-                ada adaVar = ((wca) this.M).d;
-                super.onMeasure(i, ft8.f(adaVar.e, adaVar.n - adaVar.r.getPaddingTop(), 1073741824));
-                return;
+                i93 i93Var = (i93) this.c;
+                f93 f93Var = i93Var.r;
+                if (i93Var.n) {
+                    i93Var.removeCallbacks(f93Var);
+                }
+                i93Var.n = true;
+                i93Var.postDelayed(f93Var, 200L);
+                i93Var.h.run();
+                return true;
+            case 2:
+                return true;
             default:
-                super.onMeasure(i, i2);
-                return;
+                return super.onDown(motionEvent);
         }
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        switch (this.L) {
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        ix0 ix0Var;
+        byte b = this.a;
+        ViewGroup viewGroup = this.c;
+        switch (b) {
             case 0:
-                super.setTranslationY(f + ((h52) this.M).b0);
-                return;
+                w42 w42Var = (w42) viewGroup;
+                if (w42Var.d || !w42Var.Q) {
+                    return false;
+                }
+                if (w42Var.N && !w42Var.P) {
+                    return false;
+                }
+                if (w42Var.R && !w42Var.b(false)) {
+                    return false;
+                }
+                float x = motionEvent.getX();
+                float y = motionEvent.getY();
+                float x2 = motionEvent2.getX();
+                float y2 = motionEvent2.getY();
+                Typeface typeface = cm.a;
+                float f3 = x2 - x;
+                float f4 = y2 - y;
+                float sqrt = (float) Math.sqrt((f4 * f4) + (f3 * f3));
+                float eventTime = (float) (motionEvent2.getEventTime() - motionEvent.getEventTime());
+                if (f2 >= cm.M(650.0f) && ((sqrt > cm.M(200.0f) || eventTime > 250.0f) && ((ix0Var = w42Var.y) == null || ix0Var.getScrollY() == 0))) {
+                    w42Var.x = true;
+                    float f5 = w42Var.r;
+                    int i = w42Var.L;
+                    if (f5 < i && !w42Var.N) {
+                        w42Var.d(0.0f);
+                    } else if (w42Var.N && w42Var.P && (w42Var.U == (-w42Var.f) + w42Var.e || (f5 <= (-i) && f2 < cm.M(1200.0f)))) {
+                        w42Var.d((-w42Var.f) + w42Var.e);
+                    } else {
+                        v42 v42Var = w42Var.J;
+                        if (v42Var != null) {
+                            v42Var.d(false);
+                        }
+                    }
+                } else if (f2 > -700.0f) {
+                    return false;
+                } else {
+                    float f6 = w42Var.r;
+                    float f7 = (-w42Var.f) + w42Var.e;
+                    if (f6 <= f7) {
+                        return false;
+                    }
+                    w42Var.x = true;
+                    w42Var.d(f7);
+                }
+                return true;
+            case 1:
             default:
-                super.setTranslationY(f);
-                return;
+                return super.onFling(motionEvent, motionEvent2, f, f2);
+            case 2:
+                uy8 uy8Var = (uy8) viewGroup;
+                if (!uy8Var.f && !uy8Var.h && f >= 600.0f) {
+                    uy8Var.e = false;
+                    uy8Var.h = false;
+                    uy8Var.a(0.0f, f / 6000.0f);
+                }
+                return false;
         }
     }
 
-    public u42(int i, s83 s83Var, wca wcaVar, Context context) {
-        super(context, null, i, s83Var);
-        this.M = wcaVar;
-    }
-
-    public u42(h52 h52Var, Context context, ro4 ro4Var, cyb cybVar) {
-        super(context, ro4Var, 1, cybVar);
-        this.M = h52Var;
+    @Override
+    public final boolean onScroll(android.view.MotionEvent r17, android.view.MotionEvent r18, float r19, float r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u42.onScroll(android.view.MotionEvent, android.view.MotionEvent, float, float):boolean");
     }
 }

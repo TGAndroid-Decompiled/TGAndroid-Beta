@@ -1,84 +1,44 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.tgnet.TLRPC;
-public final class oga {
-    public String e;
-    public String f;
-    public String g;
-    public long h;
-    public long i;
-    public int j;
-    public double k;
-    public long l;
-    public long m;
-    public final tga o;
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final ArrayList d = new ArrayList();
-    public int n = Integer.MAX_VALUE;
+import android.animation.ValueAnimator;
+public final class oga implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final iia b;
+    public final boolean c;
 
-    public oga(tga tgaVar) {
-        this.o = tgaVar;
+    public oga(iia iiaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = iiaVar;
+        this.c = z;
     }
 
-    public final void a(String str, long j, float f) {
-        this.b.put(str, Float.valueOf(f));
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.c;
-        hashMap.put(str, valueOf);
-        this.i = 0L;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            this.i = ((Long) entry.getValue()).longValue() + this.i;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = this.i;
-        long j3 = this.m;
-        if (j2 != j3) {
-            long j4 = this.l;
-            if (elapsedRealtime != j4) {
-                double d = (j2 - j3) / ((elapsedRealtime - j4) / 1000.0d);
-                double d2 = this.k;
-                if (d2 == 0.0d) {
-                    this.k = d;
-                } else {
-                    d = (d * 0.01d) + (0.99d * d2);
-                    this.k = d;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        boolean z = this.c;
+        iia iiaVar = this.b;
+        switch (b) {
+            case 0:
+                fha fhaVar = iiaVar.l0;
+                vga vgaVar = iiaVar.m0;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!z) {
+                    floatValue = 1.0f - floatValue;
                 }
-                this.n = (int) (((this.h - j2) * 1000) / d);
-                this.m = j2;
-                this.l = elapsedRealtime;
-            }
+                float f = 1.0f - floatValue;
+                fhaVar.setAlpha(f);
+                fhaVar.setTranslationY(cm.M(8.0f) * floatValue);
+                vgaVar.setAlpha(floatValue);
+                vgaVar.setTranslationY(cm.M(8.0f) * f);
+                iiaVar.n0.setAlpha(vgaVar.getAlpha() * floatValue);
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!z) {
+                    floatValue2 = 1.0f - floatValue2;
+                }
+                iiaVar.n0.setAlpha(iiaVar.m0.getAlpha() * floatValue2);
+                return;
         }
-        int i = (int) ((((float) j2) / ((float) this.h)) * 100.0f);
-        if (this.j != i) {
-            this.j = i;
-            this.o.getNotificationCenter().k(uv7.y1, this.e);
-        }
-    }
-
-    public final void b() {
-        TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet = new TLRPC.TL_stickers_createStickerSet();
-        tL_stickers_createStickerSet.user_id = new TLRPC.TL_inputUserSelf();
-        tL_stickers_createStickerSet.title = this.f;
-        tL_stickers_createStickerSet.short_name = this.e;
-        String str = this.g;
-        if (str != null) {
-            tL_stickers_createStickerSet.software = str;
-            tL_stickers_createStickerSet.flags |= 8;
-        }
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.TL_inputStickerSetItem tL_inputStickerSetItem = ((mga) arrayList.get(i)).f;
-            if (tL_inputStickerSetItem != null) {
-                tL_stickers_createStickerSet.stickers.add(tL_inputStickerSetItem);
-            }
-        }
-        this.o.getConnectionsManager().sendRequest(tL_stickers_createStickerSet, new nga(this, tL_stickers_createStickerSet));
     }
 }

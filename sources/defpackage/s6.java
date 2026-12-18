@@ -27,21 +27,21 @@ public class s6 extends LinearLayout {
         boolean z = this.c;
         a aVar = this.b;
         if (z) {
-            i3 = aVar.r0;
+            i3 = aVar.u0;
         } else {
-            i3 = aVar.q0;
+            i3 = aVar.t0;
         }
-        return b(i, i2, null, i3, null, bm.M(48.0f), null, null);
+        return b(i, i2, null, i3, null, cm.M(48.0f), null, null);
     }
 
-    public final t7 b(int i, int i2, String str, int i3, Drawable drawable, int i4, String str2, cyb cybVar) {
+    public final t7 b(int i, int i2, String str, int i3, Drawable drawable, int i4, String str2, f6c f6cVar) {
         ArrayList arrayList = this.e;
         if (arrayList == null) {
             arrayList = new ArrayList();
             this.e = arrayList;
         }
         arrayList.add(Integer.valueOf(i));
-        return e(-1, i, i2, str, i3, drawable, i4, str2, cybVar);
+        return e(-1, i, i2, str, i3, drawable, i4, str2, f6cVar);
     }
 
     public final t7 c(int i, Drawable drawable) {
@@ -49,11 +49,11 @@ public class s6 extends LinearLayout {
         boolean z = this.c;
         a aVar = this.b;
         if (z) {
-            i2 = aVar.r0;
+            i2 = aVar.u0;
         } else {
-            i2 = aVar.q0;
+            i2 = aVar.t0;
         }
-        return b(i, 0, null, i2, drawable, bm.M(48.0f), null, null);
+        return b(i, 0, null, i2, drawable, cm.M(48.0f), null, null);
     }
 
     public final t7 d(int i, String str) {
@@ -61,14 +61,14 @@ public class s6 extends LinearLayout {
         boolean z = this.c;
         a aVar = this.b;
         if (z) {
-            i2 = aVar.r0;
+            i2 = aVar.u0;
         } else {
-            i2 = aVar.q0;
+            i2 = aVar.t0;
         }
         return b(i, 0, str, i2, null, 0, str, null);
     }
 
-    public final t7 e(int i, int i2, int i3, String str, int i4, Drawable drawable, int i5, String str2, cyb cybVar) {
+    public final t7 e(int i, int i2, int i3, String str, int i4, Drawable drawable, int i5, String str2, f6c f6cVar) {
         int i6;
         boolean z;
         int i7;
@@ -76,9 +76,9 @@ public class s6 extends LinearLayout {
         boolean z2 = this.c;
         a aVar = this.b;
         if (z2) {
-            i6 = aVar.t0;
+            i6 = aVar.w0;
         } else {
-            i6 = aVar.s0;
+            i6 = aVar.v0;
         }
         int i8 = i6;
         if (str != null) {
@@ -86,34 +86,34 @@ public class s6 extends LinearLayout {
         } else {
             z = false;
         }
-        t7 t7Var = new t7(context, this, i4, i8, z, cybVar);
+        t7 t7Var = new t7(context, this, i4, i8, z, f6cVar);
         t7Var.setTag(Integer.valueOf(i2));
         if (str != null) {
-            t7Var.F.setText(str);
+            t7Var.I.setText(str);
             if (i5 != 0) {
                 i7 = i5;
             } else {
                 i7 = -2;
             }
             LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(i7, -1);
-            int M = bm.M(14.0f);
+            int M = cm.M(14.0f);
             layoutParams.rightMargin = M;
             layoutParams.leftMargin = M;
             addView(t7Var, i, layoutParams);
         } else {
-            jb9 jb9Var = t7Var.y;
+            ei9 ei9Var = t7Var.y;
             if (drawable != null) {
-                if (drawable instanceof gb9) {
-                    jb9Var.setAnimation((gb9) drawable);
+                if (drawable instanceof bi9) {
+                    ei9Var.setAnimation((bi9) drawable);
                 } else {
-                    jb9Var.setImageDrawable(drawable);
+                    ei9Var.setImageDrawable(drawable);
                 }
             } else if (i3 != 0) {
-                jb9Var.setImageResource(i3);
+                ei9Var.setImageResource(i3);
             }
             addView(t7Var, i, new LinearLayout.LayoutParams(i5, -1));
         }
-        t7Var.setOnClickListener(new k1(this, (byte) 3));
+        t7Var.setOnClickListener(new j1(this, (byte) 3));
         if (str2 != null) {
             t7Var.setContentDescription(str2);
         }
@@ -125,9 +125,9 @@ public class s6 extends LinearLayout {
         boolean z = this.c;
         a aVar = this.b;
         if (z) {
-            i4 = aVar.r0;
+            i4 = aVar.u0;
         } else {
-            i4 = aVar.q0;
+            i4 = aVar.t0;
         }
         return b(i, i2, null, i4, null, i3, null, null);
     }
@@ -137,9 +137,9 @@ public class s6 extends LinearLayout {
         boolean z = this.c;
         a aVar = this.b;
         if (z) {
-            i4 = aVar.r0;
+            i4 = aVar.u0;
         } else {
-            i4 = aVar.q0;
+            i4 = aVar.t0;
         }
         return b(i, i2, null, i4, null, i3, str, null);
     }
@@ -229,9 +229,9 @@ public class s6 extends LinearLayout {
             if (childAt instanceof t7) {
                 t7 t7Var = (t7) childAt;
                 if (t7Var.v() && t7Var.w()) {
-                    p7 p7Var = t7Var.I;
+                    p7 p7Var = t7Var.L;
                     if (p7Var == null || p7Var.b()) {
-                        this.b.G(false);
+                        this.b.E(false);
                         t7Var.T(z);
                         return;
                     }
@@ -261,7 +261,7 @@ public class s6 extends LinearLayout {
         return i;
     }
 
-    public final r6 k(int i, int i2, int i3, Drawable drawable, int i4, cyb cybVar) {
+    public final r6 k(int i, int i2, int i3, Drawable drawable, int i4, f6c f6cVar) {
         ArrayList arrayList = this.e;
         if (arrayList == null) {
             arrayList = new ArrayList();
@@ -277,36 +277,36 @@ public class s6 extends LinearLayout {
         obj.e = i3;
         obj.f = drawable;
         obj.g = i4;
-        obj.h = cybVar;
+        obj.h = f6cVar;
         return obj;
     }
 
-    public final r6 l(cyb cybVar) {
+    public final r6 l(f6c f6cVar) {
         int i;
         boolean z = this.c;
         a aVar = this.b;
         if (z) {
-            i = aVar.r0;
+            i = aVar.u0;
         } else {
-            i = aVar.q0;
+            i = aVar.t0;
         }
-        return k(32, 2131230914, i, null, bm.M(48.0f), cybVar);
+        return k(32, 2131230914, i, null, cm.M(48.0f), f6cVar);
     }
 
-    public final r6 m(Drawable drawable, cyb cybVar) {
+    public final r6 m(Drawable drawable, f6c f6cVar) {
         int i;
         boolean z = this.c;
         a aVar = this.b;
         if (z) {
-            i = aVar.r0;
+            i = aVar.u0;
         } else {
-            i = aVar.q0;
+            i = aVar.t0;
         }
-        return k(14, 0, i, drawable, bm.M(48.0f), cybVar);
+        return k(14, 0, i, drawable, cm.M(48.0f), f6cVar);
     }
 
     public final void n(int i) {
-        d6 d6Var = this.b.v0;
+        d6 d6Var = this.b.y0;
         if (d6Var != null) {
             d6Var.b(i);
         }
@@ -349,8 +349,8 @@ public class s6 extends LinearLayout {
                     ViewGroup.LayoutParams layoutParams = childAt.getLayoutParams();
                     if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
                         ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) layoutParams;
-                        marginLayoutParams.leftMargin = -bm.M(5.0f);
-                        marginLayoutParams.rightMargin = -bm.M(5.0f);
+                        marginLayoutParams.leftMargin = -cm.M(5.0f);
+                        marginLayoutParams.rightMargin = -cm.M(5.0f);
                     }
                 }
             }
@@ -384,11 +384,11 @@ public class s6 extends LinearLayout {
                 boolean z = this.c;
                 a aVar = this.b;
                 if (z) {
-                    i = aVar.r0;
+                    i = aVar.u0;
                 } else {
-                    i = aVar.q0;
+                    i = aVar.t0;
                 }
-                childAt.setBackgroundDrawable(gyb.c0(i, 1, -1));
+                childAt.setBackgroundDrawable(j6c.c0(i, 1, -1));
             }
         }
     }
@@ -403,9 +403,9 @@ public class s6 extends LinearLayout {
                 boolean z = this.c;
                 a aVar = this.b;
                 if (z) {
-                    i = aVar.t0;
+                    i = aVar.w0;
                 } else {
-                    i = aVar.s0;
+                    i = aVar.v0;
                 }
                 t7Var.setIconColor(i);
             }
@@ -421,17 +421,17 @@ public class s6 extends LinearLayout {
         }
     }
 
-    public void setFilter(ql4 ql4Var) {
+    public void setFilter(hp4 hp4Var) {
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
             if (childAt instanceof t7) {
                 t7 t7Var = (t7) childAt;
                 if (t7Var.v()) {
-                    ArrayList arrayList = t7Var.h0;
-                    arrayList.add(ql4Var);
-                    if (t7Var.G.getTag() != null) {
-                        t7Var.i0 = arrayList.size() - 1;
+                    ArrayList arrayList = t7Var.k0;
+                    arrayList.add(hp4Var);
+                    if (t7Var.J.getTag() != null) {
+                        t7Var.l0 = arrayList.size() - 1;
                     }
                     t7Var.E();
                     return;

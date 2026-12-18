@@ -1,40 +1,19 @@
 package defpackage;
 
-import android.graphics.Point;
-import org.telegram.ui.ActionBar.e;
-public final class eqa implements xf9 {
-    public final tpa a;
-    public final tsa b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class eqa implements View.OnLongClickListener {
+    public final TLRPC.TL_authorization a;
+    public final kqa b;
 
-    public eqa(tsa tsaVar, tpa tpaVar) {
-        this.b = tsaVar;
-        this.a = tpaVar;
+    public eqa(kqa kqaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = kqaVar;
+        this.a = tL_authorization;
     }
 
     @Override
-    public final void e() {
-        e eVar = this.b.y1;
-        if (eVar != null) {
-            Point point = bm.q;
-            if (point.x > point.y) {
-                eVar.finishPreviewFragment();
-            }
-        }
-    }
-
-    @Override
-    public final boolean mo0g(float r17, float r18, int r19, android.view.View r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eqa.mo0g(float, float, int, android.view.View):boolean");
-    }
-
-    @Override
-    public final void h(float f) {
-        e eVar = this.b.y1;
-        if (eVar != null) {
-            Point point = bm.q;
-            if (point.x > point.y) {
-                eVar.movePreviewFragment(f);
-            }
-        }
+    public final boolean onLongClick(View view) {
+        this.b.x0(this.a.country);
+        return true;
     }
 }

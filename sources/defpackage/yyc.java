@@ -1,23 +1,62 @@
 package defpackage;
 
-import android.media.VolumeProvider;
-public final class yyc extends VolumeProvider {
-    public final p14 a;
+import android.hardware.display.DisplayManager;
+import android.os.Handler;
+import android.view.Choreographer;
+import android.view.Choreographer$VsyncCallback;
+public final class yyc extends wyc implements Choreographer$VsyncCallback {
+    public final Handler e;
 
-    public yyc(p14 p14Var, int i, int i2, int i3) {
-        super(i, i2, i3);
-        this.a = p14Var;
+    public yyc(Choreographer choreographer, DisplayManager displayManager) {
+        super(choreographer, displayManager);
+        this.e = ovc.r(null);
     }
 
     @Override
-    public final void onAdjustVolume(int i) {
-        p14 p14Var = this.a;
-        ((y55) ((lp3) p14Var.f).d).a.post(new w55(p14Var, i, (byte) 1));
+    public final void a() {
+        this.b.registerDisplayListener(this, ovc.r(null));
+        Choreographer choreographer = this.a;
+        choreographer.removeVsyncCallback(this);
+        choreographer.postVsyncCallback(this);
     }
 
     @Override
-    public final void onSetVolumeTo(int i) {
-        p14 p14Var = this.a;
-        ((y55) ((lp3) p14Var.f).d).a.post(new w55(p14Var, i, (byte) 0));
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.e.removeCallbacksAndMessages(null);
+        this.a.removeVsyncCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
+    }
+
+    public final void c() {
+        this.a.postVsyncCallback(this);
+    }
+
+    @Override
+    public final void onDisplayChanged(int i) {
+        if (i == 0) {
+            this.e.removeCallbacksAndMessages(null);
+            Choreographer choreographer = this.a;
+            choreographer.removeVsyncCallback(this);
+            choreographer.postVsyncCallback(this);
+        }
+    }
+
+    public final void onVsync(Choreographer.FrameData frameData) {
+        this.c = frameData.getFrameTimeNanos();
+        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
+        long j = -9223372036854775807L;
+        if (frameTimelines.length >= 2) {
+            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
+            if (expectedPresentationTimeNanos != 0) {
+                j = expectedPresentationTimeNanos;
+            }
+            this.d = j;
+        } else {
+            this.d = -9223372036854775807L;
+        }
+        this.e.removeCallbacksAndMessages(null);
+        this.e.postDelayed(new noc(this, (byte) 12), 500L);
     }
 }

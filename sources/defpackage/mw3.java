@@ -1,104 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class mw3 extends mx3 {
-    public final cyb d0;
-    public final boolean e0;
-    public final pw3 f0;
+import java.io.File;
+import java.util.ArrayList;
+public final class mw3 implements yvc {
+    public final byte a;
+    public final qw3 b;
 
-    public mw3(pw3 pw3Var, Context context, pwa pwaVar, cyb cybVar, boolean z) {
-        super(context, pwaVar, null, 4, true, null);
-        this.f0 = pw3Var;
-        this.d0 = cybVar;
-        this.e0 = z;
+    public mw3(qw3 qw3Var, byte b) {
+        this.a = b;
+        this.b = qw3Var;
     }
 
     @Override
-    public final boolean a() {
-        if (this.f0.r && super.a()) {
-            return true;
+    public final void a(Object obj) {
+        File file;
+        File file2;
+        byte b = this.a;
+        qw3 qw3Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                long currentTimeMillis = System.currentTimeMillis();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    aqb a = ((pw3) arrayList.get(i)).a();
+                    if ((!a.v() && ((file = a.L) == null || !file.exists())) || currentTimeMillis - a.d > 604800000) {
+                        arrayList3.add(a);
+                    } else {
+                        arrayList4.add(a);
+                        arrayList2.add(Long.valueOf(a.b));
+                    }
+                }
+                qw3Var.c(arrayList3);
+                qw3Var.f = false;
+                qw3Var.e = true;
+                vnb O1 = ep7.s1(qw3Var.a).O1();
+                int size = arrayList4.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList4.get(i2);
+                    i2++;
+                    unb unbVar = new unb(O1, (aqb) obj2);
+                    O1.c(unbVar.N, unbVar, O1.b, false);
+                }
+                v18.f(O1.a).k(330, new Object[0]);
+                return;
+            default:
+                ArrayList arrayList5 = (ArrayList) obj;
+                qw3Var.getClass();
+                long currentTimeMillis2 = System.currentTimeMillis();
+                ArrayList arrayList6 = new ArrayList();
+                ArrayList arrayList7 = new ArrayList();
+                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
+                    aqb a2 = ((pw3) arrayList5.get(i3)).a();
+                    if ((!a2.v() && ((file2 = a2.L) == null || !file2.exists())) || (!a2.g ? currentTimeMillis2 - a2.d > 604800000 : currentTimeMillis2 > a2.J)) {
+                        arrayList7.add(a2);
+                    } else {
+                        qw3Var.b.add(a2);
+                        arrayList6.add(Long.valueOf(a2.b));
+                    }
+                }
+                qw3Var.c(arrayList7);
+                qw3Var.d = false;
+                qw3Var.c = true;
+                v18.f(qw3Var.a).k(333, new Object[0]);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean b() {
-        return this.f0.s;
-    }
-
-    @Override
-    public final int i() {
-        return this.f0.a();
-    }
-
-    @Override
-    public final void j(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(2131296493) != null) {
-            return;
-        }
-        menu.removeItem(16908341);
-        menu.add(2131296498, 2131296510, 6, ki6.M0(2131744822, null));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131753658, null));
-        spannableStringBuilder.setSpan(new hic(bm.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(2131296498, 2131296493, 7, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ki6.M0(2131748808, null));
-        spannableStringBuilder2.setSpan(new hic(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(2131296498, 2131296499, 8, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ki6.M0(2131743993, null));
-        ?? obj = new Object();
-        obj.a |= 8;
-        spannableStringBuilder3.setSpan(new axb(obj, 0), 0, spannableStringBuilder3.length(), 33);
-        menu.add(2131296498, 2131296511, 9, spannableStringBuilder3);
-        menu.add(2131296498, 2131296505, 10, ki6.M0(2131745979, null));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        int i;
-        canvas.save();
-        int i2 = 0;
-        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
-        super.onDraw(canvas);
-        canvas.restore();
-        pw3 pw3Var = this.f0;
-        io ioVar = pw3Var.y;
-        fm fmVar = pw3Var.w;
-        if (fmVar != null) {
-            if (pw3Var.x <= 0) {
-                i = gyb.j7;
-            } else {
-                i = gyb.J5;
-            }
-            ioVar.u(fmVar.a(gyb.u0(i, this.d0), false));
-        }
-        int min = Math.min(bm.M(48.0f), getHeight());
-        boolean z = this.e0;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = -bm.M(1.0f);
-        }
-        float scrollX = getScrollX();
-        float height = (getHeight() + f) - min;
-        int width = getWidth() + getScrollX();
-        if (!z) {
-            i2 = 44;
-        }
-        ioVar.o(scrollX, height, width - bm.M(i2 + 12), f + getHeight());
-        ioVar.draw(canvas);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.f0.y && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

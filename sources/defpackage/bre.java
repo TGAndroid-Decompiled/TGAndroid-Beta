@@ -1,77 +1,51 @@
 package defpackage;
+public final class bre extends odf {
+    private static final wef zzd = new l2d((byte) 3);
+    private static final bre zze;
+    private static volatile dmf zzf;
+    private aff zzc = odf.i();
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public abstract class bre {
-    public static x43 a(String str, Bundle bundle) {
-        bundle.getClass();
-        try {
-            switch (str.hashCode()) {
-                case -1678407252:
-                    if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
-                        try {
-                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
-                            string.getClass();
-                            x43 x43Var = new x43("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
-                            if (string.length() != 0) {
-                                try {
-                                    new JSONObject(string);
-                                    return x43Var;
-                                } catch (Exception unused) {
-                                }
-                            }
-                            throw new IllegalArgumentException("credentialJson must not be empty, and must be a valid JSON");
-                        } catch (Exception unused2) {
-                            throw new Exception();
+    static {
+        bre breVar = new bre();
+        zze = breVar;
+        odf.g(bre.class, breVar);
+    }
+
+    @Override
+    public final Object d(int i) {
+        dmf dmfVar;
+        switch (mse.a[i - 1]) {
+            case 1:
+                return new bre();
+            case 2:
+                return new kdf(zze);
+            case 3:
+                return new smf(zze, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001e", new Object[]{"zzc", cte.h});
+            case 4:
+                return zze;
+            case 5:
+                dmf dmfVar2 = zzf;
+                if (dmfVar2 == null) {
+                    synchronized (bre.class) {
+                        dmf dmfVar3 = zzf;
+                        dmfVar = dmfVar3;
+                        if (dmfVar3 == null) {
+                            ?? obj = new Object();
+                            zzf = obj;
+                            dmfVar = obj;
                         }
                     }
-                    throw new Exception();
-                case -1072734346:
-                    if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
-                        String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
-                        if (string2 != null) {
-                            x43 x43Var2 = new x43("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
-                            if (string2.length() != 0) {
-                                try {
-                                    new JSONObject(string2);
-                                    return x43Var2;
-                                } catch (Exception unused3) {
-                                }
-                            }
-                            throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
-                        }
-                        throw new yu7("The device does not contain a restore credential.");
-                    }
-                    throw new Exception();
-                case -543568185:
-                    if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                        try {
-                            String string3 = bundle.getString("androidx.credentials.BUNDLE_KEY_ID");
-                            String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
-                            string3.getClass();
-                            string4.getClass();
-                            return new s73(string4, bundle, (byte) 2);
-                        } catch (Exception unused4) {
-                            throw new Exception();
-                        }
-                    }
-                    throw new Exception();
-                case -95037569:
-                    if (str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
-                        try {
-                            String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
-                            string5.getClass();
-                            return new s73(string5, bundle, (byte) 3);
-                        } catch (Exception unused5) {
-                            throw new Exception();
-                        }
-                    }
-                    throw new Exception();
-                default:
-                    throw new Exception();
-            }
-        } catch (ov4 unused6) {
-            return new s73(str, bundle, (byte) 0);
+                    return dmfVar;
+                }
+                return dmfVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                hpd.a();
+                break;
         }
+        return null;
     }
 }

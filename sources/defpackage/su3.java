@@ -1,12 +1,19 @@
 package defpackage;
 
-import android.widget.AbsListView;
-public abstract class su3 {
-    public static boolean a(AbsListView absListView) {
-        return absListView.isSelectedChildViewEnabled();
+import java.util.concurrent.ScheduledFuture;
+public final class su3 implements tu3 {
+    public final ScheduledFuture a;
+
+    public su3(ScheduledFuture scheduledFuture) {
+        this.a = scheduledFuture;
     }
 
-    public static void b(AbsListView absListView, boolean z) {
-        absListView.setSelectedChildViewEnabled(z);
+    @Override
+    public final void dispose() {
+        this.a.cancel(false);
+    }
+
+    public final String toString() {
+        return "DisposableFutureHandle[" + this.a + ']';
     }
 }

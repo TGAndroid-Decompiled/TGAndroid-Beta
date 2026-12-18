@@ -6,52 +6,52 @@ import android.graphics.PorterDuffColorFilter;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
-public final class ab extends jic {
+public final class ab extends yqc {
     public static final int b = 0;
 
     static {
-        jic.h(new jic());
+        yqc.h(new yqc());
     }
 
     @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
         int i;
         bb bbVar = (bb) view;
-        if (kicVar.H == null) {
-            bbVar.setAsShowMore((ib) kicVar.I);
+        if (zqcVar.H == null) {
+            bbVar.setAsShowMore((ib) zqcVar.I);
             return;
         }
-        int i2 = kicVar.A;
-        String charSequence = kicVar.m.toString();
-        View.OnClickListener onClickListener = kicVar.E;
-        ib ibVar = (ib) kicVar.I;
+        int i2 = zqcVar.A;
+        String charSequence = zqcVar.m.toString();
+        View.OnClickListener onClickListener = zqcVar.E;
+        ib ibVar = (ib) zqcVar.I;
         ImageView imageView = bbVar.a;
         imageView.setVisibility(0);
-        int i3 = ibVar.G;
-        int i4 = ibVar.I;
+        int i3 = ibVar.J;
+        int i4 = ibVar.L;
         TextView textView = bbVar.b;
         textView.setTextColor(i4);
-        int p1 = gyb.p1(0.6f, i4);
+        int p1 = j6c.p1(0.6f, i4);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         imageView.setColorFilter(new PorterDuffColorFilter(p1, mode));
         ImageView imageView2 = bbVar.c;
-        imageView2.setColorFilter(new PorterDuffColorFilter(gyb.p1(0.6f, i4), mode));
-        imageView2.setBackground(gyb.W(0, gyb.p1(0.15f, i4), bm.M(4.0f), bm.M(4.0f)));
+        imageView2.setColorFilter(new PorterDuffColorFilter(j6c.p1(0.6f, i4), mode));
+        imageView2.setBackground(j6c.W(0, j6c.p1(0.15f, i4), cm.M(4.0f), cm.M(4.0f)));
         if (i2 == 0) {
-            i = 2131232104;
+            i = 2131232108;
         } else {
-            i = 2131232364;
+            i = 2131232368;
         }
         imageView.setImageResource(i);
         textView.setText(charSequence);
         imageView2.setOnClickListener(onClickListener);
-        bbVar.d.setColor(gyb.p1(0.1f, ibVar.I));
+        bbVar.d.setColor(j6c.p1(0.1f, ibVar.L));
         bbVar.e = z;
         bbVar.setWillNotDraw(!z);
     }
 
     @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
         return new bb(context);
     }
 }

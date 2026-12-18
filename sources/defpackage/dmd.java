@@ -1,98 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-public abstract class dmd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final en9 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile mld e = null;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.util.Log;
+import org.telegram.utils.twidget.n;
+import org.telegram.utils.twidget.o;
+import org.telegram.utils.twidget.x;
+public final class dmd implements ServiceConnection, IBinder.DeathRecipient {
+    public final x H;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public volatile ow5 d;
+    public int e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public long s;
+    public volatile int w;
+    public final long x = SystemClock.uptimeMillis();
+    public final m6d y = new m6d(this, (byte) 27);
 
-    public dmd(en9 en9Var, String str, Object obj) {
-        String str2;
-        String str3;
-        if (((Uri) en9Var.c) != null) {
-            this.a = en9Var;
-            String valueOf = String.valueOf((String) en9Var.b);
-            if (str.length() != 0) {
-                str2 = valueOf.concat(str);
-            } else {
-                str2 = new String(valueOf);
-            }
-            this.c = str2;
-            String valueOf2 = String.valueOf((String) en9Var.d);
-            if (str.length() != 0) {
-                str3 = valueOf2.concat(str);
-            } else {
-                str3 = new String(valueOf2);
-            }
-            this.b = str3;
-            this.d = obj;
-            return;
-        }
-        ji6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
-        throw null;
+    public dmd(x xVar, int i, boolean z, boolean z2) {
+        this.H = xVar;
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
-        }
+    @Override
+    public final void binderDied() {
+        this.H.r(this, "died");
     }
 
-    public static Object c(dod dodVar) {
-        try {
-            return dodVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return dodVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
-        }
+    @Override
+    public final void onBindingDied(ComponentName componentName) {
+        this.H.r(this, "died");
     }
 
-    public static boolean e() {
+    @Override
+    public final void onNullBinding(ComponentName componentName) {
+        this.H.r(this, "no binding");
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        ow5 ow5Var;
         String str;
-        if (h == null) {
-            Context context = g;
-            boolean z = false;
-            if (context == null) {
-                return false;
+        synchronized (this.H.a) {
+            if (this.n) {
+                return;
             }
-            if (Binder.getCallingPid() == Process.myPid()) {
-                str = context.getPackageName();
-            } else {
-                str = null;
+            try {
+                iBinder.linkToDeath(this, 0);
+                int i = n.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
+                if (queryLocalInterface != null && (queryLocalInterface instanceof ow5)) {
+                    ow5Var = (ow5) queryLocalInterface;
+                } else {
+                    ?? obj = new Object();
+                    obj.a = iBinder;
+                    ow5Var = obj;
+                }
+                try {
+                    try {
+                        ow5Var.v(o.b());
+                        this.d = ow5Var;
+                        if (g31.a) {
+                            StringBuilder sb = new StringBuilder("process ");
+                            sb.append(this.a);
+                            sb.append(" up in ");
+                            sb.append(SystemClock.uptimeMillis() - this.x);
+                            sb.append(" ms");
+                            if (this.b) {
+                                str = " (app zygote)";
+                            } else {
+                                str = "";
+                            }
+                            sb.append(str);
+                            Log.d("WidgetEngine", sb.toString());
+                        }
+                        if (this.r) {
+                            try {
+                                ow5Var.L();
+                            } catch (RemoteException unused) {
+                            }
+                        }
+                        this.H.a.notifyAll();
+                    } catch (RuntimeException e) {
+                        String message = e.getMessage();
+                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
+                            this.H.t("Widget engine: libtwidget did not load", message);
+                        }
+                        this.H.p(this);
+                    }
+                } catch (RemoteException unused2) {
+                }
+            } catch (RemoteException unused3) {
             }
-            if (a7f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
         }
-        return h.booleanValue();
     }
 
-    public final java.lang.Object a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dmd.a():java.lang.Object");
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.H.r(this, "died");
     }
-
-    public abstract Object d(String str);
 }

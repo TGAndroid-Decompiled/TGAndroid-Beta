@@ -1,30 +1,12 @@
 package defpackage;
+public final class ob1 {
+    public final vt8 a;
+    public final byte b;
+    public final byte c;
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSession;
-public final class ob1 implements Runnable {
-    public final byte a;
-    public final CameraController b;
-    public final CameraSession c;
-
-    public ob1(CameraController cameraController, CameraSession cameraSession, byte b) {
-        this.a = b;
-        this.b = cameraController;
-        this.c = cameraSession;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        CameraSession cameraSession = this.c;
-        CameraController cameraController = this.b;
-        switch (b) {
-            case 0:
-                CameraController.b(cameraController, cameraSession);
-                return;
-            default:
-                CameraController.o(cameraController, cameraSession);
-                return;
-        }
+    public ob1(vt8 vt8Var, int i, int i2) {
+        this.a = vt8Var;
+        this.b = i;
+        this.c = i2;
     }
 }

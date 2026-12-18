@@ -1,38 +1,34 @@
 package defpackage;
 public abstract class k4f {
-    public static int a(cl0 cl0Var, boolean z) {
-        byte b;
-        int i = cl0Var.b;
-        int i2 = cl0Var.c;
-        if (!z) {
-            i2 = i;
-            i = i2;
+    public static final Class a;
+    public static final boolean b;
+
+    static {
+        Class<?> cls;
+        boolean z;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
         }
-        byte[][] bArr = (byte[][]) cl0Var.d;
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            byte b2 = -1;
-            int i5 = 0;
-            for (int i6 = 0; i6 < i; i6++) {
-                if (z) {
-                    b = bArr[i4][i6];
-                } else {
-                    b = bArr[i6][i4];
-                }
-                if (b == b2) {
-                    i5++;
-                } else {
-                    if (i5 >= 5) {
-                        i3 += i5 - 2;
-                    }
-                    i5 = 1;
-                    b2 = b;
-                }
-            }
-            if (i5 >= 5) {
-                i3 = (i5 - 2) + i3;
-            }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
         }
-        return i3;
+        if (cls2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+    }
+
+    public static boolean a() {
+        if (a != null && !b) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class mge implements iz7 {
-    public static final mge a = new Object();
-
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+public abstract class mge {
+    public static final a96 a(a96 a96Var) {
+        a96Var.getClass();
+        if (a96Var.d().c()) {
+            return a96Var;
         }
-        throw new ClassCastException();
+        return new m48(a96Var);
     }
 }

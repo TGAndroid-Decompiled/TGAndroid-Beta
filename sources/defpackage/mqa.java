@@ -1,63 +1,75 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class mqa extends yp {
-    public final byte c;
-    public final Object d;
-    public final ViewGroup e;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
+public final class mqa {
+    public static final hp9 d;
+    public static final hp9 e;
+    public static final hp9 f;
+    public static final hp9 g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    public mqa(ViewGroup viewGroup, Object obj, byte b) {
-        this.c = b;
-        this.e = viewGroup;
-        this.d = obj;
+    static {
+        xu4 xu4Var = uz5.b;
+        hp9 hp9Var = hp9.e;
+        d = hp9Var;
+        e = uz5.u(40010);
+        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
+        ygf.a(7, objArr);
+        f = uz5.o(7, objArr);
+        g = hp9Var;
+        String str = ovc.a;
+        h = "0";
+        i = "1";
+        j = "2";
     }
 
-    @Override
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        ViewGroup viewGroup = this.e;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                nra nraVar = (nra) obj;
-                lg9 adapter = nraVar.n.getAdapter();
-                tsa tsaVar = (tsa) viewGroup;
-                nsa nsaVar = tsaVar.L;
-                if (adapter == nsaVar) {
-                    if (nsaVar.d(i) != 2) {
-                        return 1;
-                    }
-                    return nraVar.r.J;
-                } else if (tsaVar.D1(adapter) == -1) {
-                    return 1;
-                } else {
-                    ((qsa) adapter).getClass();
-                    return 1;
-                }
-            case 1:
-                yjc yjcVar = (yjc) obj;
-                vjc vjcVar = ((akc) viewGroup).h3;
-                if (vjcVar == null) {
-                    return yjcVar.J;
-                }
-                kic G = vjcVar.G(i);
-                if (G != null && (i2 = G.v) != -1) {
-                    return i2;
-                }
-                return yjcVar.J;
-            default:
-                yjc yjcVar2 = (yjc) obj;
-                vjc vjcVar2 = ((akc) viewGroup).h3;
-                if (vjcVar2 == null) {
-                    return yjcVar2.J;
-                }
-                kic G2 = vjcVar2.G(i);
-                if (G2 != null && (i3 = G2.v) != -1) {
-                    return i3;
-                }
-                return yjcVar2.J;
+    public mqa(int i2) {
+        boolean z;
+        if (i2 != 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        nif.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", z);
+        this.a = i2;
+        this.b = "";
+        this.c = Bundle.EMPTY;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h, this.a);
+        bundle.putString(i, this.b);
+        bundle.putBundle(j, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof mqa) {
+            mqa mqaVar = (mqa) obj;
+            if (this.a == mqaVar.a && TextUtils.equals(this.b, mqaVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.b, Integer.valueOf(this.a));
+    }
+
+    public mqa(String str, Bundle bundle) {
+        this.a = 0;
+        this.b = str;
+        bundle.getClass();
+        this.c = new Bundle(bundle);
     }
 }

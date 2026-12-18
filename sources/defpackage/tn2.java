@@ -1,85 +1,76 @@
 package defpackage;
 
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.SQLite.SQLitePreparedStatement;
-public final class tn2 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final Object e;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import java.util.HashMap;
+public final class tn2 extends CharacterStyle {
+    public final int a;
 
-    public tn2(Object obj, int i, int i2, int i3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public tn2(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        int i3 = this.b;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                vn2 vn2Var = (vn2) ((un2) obj).b;
-                iib iibVar = vn2Var.n;
-                if (iibVar != null) {
-                    if (iibVar.k0 != i3 || iibVar.l0 != i2 || iibVar.Q != i) {
-                        iibVar.k0 = i3;
-                        iibVar.l0 = i2;
-                        iibVar.Q = i;
-                        TextureView textureView = vn2Var.e;
-                        if (textureView != null) {
-                            textureView.requestLayout();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        HashMap hashMap = q29.b;
+        int i2 = this.a & 255;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
+        }
+        switch (i2) {
             case 1:
-                cm7 cm7Var = (cm7) obj;
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLitePreparedStatement = cm7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        sQLitePreparedStatement.bindInteger(1, i3);
-                        sQLitePreparedStatement.bindInteger(2, i2);
-                        sQLitePreparedStatement.bindInteger(3, i);
-                        sQLitePreparedStatement.step();
-                    } catch (Exception e) {
-                        cm7Var.p(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    sQLitePreparedStatement.dispose();
-                    return;
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
+                i = j6c.rl;
+                break;
             case 2:
-                mr9 mr9Var = (mr9) obj;
-                View J4 = mr9Var.J4(i3);
-                if (J4 instanceof iwb) {
-                    mr9Var.w3.a0(i2, i, (iwb) J4);
-                    return;
-                }
-                return;
+                i = j6c.sl;
+                break;
+            case 3:
+                i = j6c.tl;
+                break;
+            case 4:
+                i = j6c.ul;
+                break;
+            case 5:
+                i = j6c.vl;
+                break;
+            case 6:
+                i = j6c.wl;
+                break;
+            case 7:
+                i = j6c.xl;
+                break;
             default:
-                ((cr9) obj).b.F4(i3, i2, i);
-                return;
+                i = -1;
+                break;
+        }
+        if (i >= 0) {
+            textPaint.setColor(j6c.v0(null, i, false));
         }
     }
 }

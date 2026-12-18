@@ -1,34 +1,17 @@
 package defpackage;
-public final class r1f extends xhe {
-    private static final r1f zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
+public final class r1f implements j58 {
+    public static final r1f a = new Object();
 
     static {
-        ?? xheVar = new xhe();
-        zzb = xheVar;
-        xhe.k(r1f.class, xheVar);
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new zfe(zzb);
-                }
-                return new xhe();
-            }
-            return new pqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

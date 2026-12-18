@@ -1,84 +1,146 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class zo0 extends yo0 {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+public final class zo0 extends p3d {
+    private final Path c0;
+    public final Paint d0;
+    public boolean e0;
+    public boolean f0;
+    public final boolean g0;
+    public final nja h0;
+    public final f6c i0;
+    public final zp0 j0;
+    public final cp0 k0;
+
+    public zo0(cp0 cp0Var, Context context, nja njaVar, f6c f6cVar, zp0 zp0Var) {
+        super(context, null);
+        this.k0 = cp0Var;
+        this.h0 = njaVar;
+        this.i0 = f6cVar;
+        this.j0 = zp0Var;
+        this.c0 = new Path();
+        this.d0 = new Paint(1);
+        this.g0 = cm.R1();
+    }
+
     @Override
-    public final void d() {
+    public final void dispatchDraw(Canvas canvas) {
         int i;
         int i2;
         float f;
-        float f2;
-        float f3;
-        float f4;
-        int i3 = 3;
-        if (ki6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+        cp0 cp0Var = this.k0;
+        zo0 zo0Var = cp0Var.k1;
+        int u0 = j6c.u0(j6c.b5, this.i0);
+        Paint paint = this.d0;
+        paint.setColor(u0);
+        if (this.e0) {
+            int i3 = -cm.M(16.0f);
+            zp0 zp0Var = this.j0;
+            int i4 = zp0Var.m2;
+            if (zp0Var.n1.getVisibility() == 0) {
+                i = cm.M(16.0f) + cm.m;
+            } else {
+                i = 0;
+            }
+            int M = cm.M(10.0f) + Math.max(i3, i4 - i);
+            nja njaVar = this.h0;
+            int i5 = njaVar.n2;
+            if (njaVar.g2.c == 1.0f) {
+                i2 = cm.m;
+            } else {
+                i2 = 0;
+            }
+            int max = Math.max(0, i5 - i2);
+            float abs = Math.abs(M - max);
+            if (zo0Var.getCurrentPosition() == 0) {
+                float positionAnimated = zo0Var.getPositionAnimated() * abs;
+                if (M < max) {
+                    f = M + positionAnimated;
+                } else {
+                    f = M - positionAnimated;
+                }
+            } else {
+                float positionAnimated2 = (1.0f - zo0Var.getPositionAnimated()) * abs;
+                if (max < M) {
+                    f = max + positionAnimated2;
+                } else {
+                    f = max - positionAnimated2;
+                }
+            }
+            int i6 = (int) f;
+            float M2 = cm.M(14.0f);
+            RectF rectF = cm.P;
+            rectF.set(0.0f, i6, getWidth(), cm.M(8.0f) + getHeight());
+            canvas.drawRoundRect(rectF, M2, M2, paint);
+            canvas.save();
+            this.c0.rewind();
+            this.c0.addRoundRect(rectF, M2, M2, Path.Direction.CW);
+            canvas.clipPath(this.c0);
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            return;
         }
-        this.c.setLayoutParams(l3f.d(40, 40.0f, i | 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        boolean z = ki6.a0;
-        if (z) {
-            i2 = 5;
-        } else {
-            i2 = 3;
+        if (this.g0 || cp0Var.m1) {
+            canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
         }
-        int i4 = i2 | 16;
-        if (z) {
-            f = 20.0f;
-        } else {
-            f = 69.0f;
-        }
-        if (z) {
-            f2 = 69.0f;
-        } else {
-            f2 = 20.0f;
-        }
-        this.d.setLayoutParams(l3f.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
-        boolean z2 = ki6.a0;
-        if (z2) {
-            i3 = 5;
-        }
-        int i5 = i3 | 16;
-        if (z2) {
-            f3 = 20.0f;
-        } else {
-            f3 = 69.0f;
-        }
-        if (z2) {
-            f4 = 69.0f;
-        } else {
-            f4 = 20.0f;
-        }
-        this.e.setLayoutParams(l3f.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+        super.dispatchDraw(canvas);
     }
 
-    public void setGiveaway(TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        izb.W(this.e, gyb.l5, this.a);
-        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
-        og0 og0Var = this.d;
-        ad0 ad0Var = this.b;
-        if (z) {
-            TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
-            ad0Var.f(26);
-            og0Var.k(ki6.H(',', "BoostingStarsPreparedGiveawaySubscriptionsPlural", (int) tL_prepaidStarsGiveaway.stars));
-            setSubtitle(ki6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]));
-        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-            og0Var.k(ki6.M0(2131753315, null));
-            ad0Var.f(16);
-            TL_stories.TL_prepaidGiveaway tL_prepaidGiveaway = (TL_stories.TL_prepaidGiveaway) prepaidGiveaway;
-            int i = tL_prepaidGiveaway.months;
-            if (i == 12) {
-                ad0Var.h(-31392, -2796986);
-            } else if (i == 6) {
-                ad0Var.h(-10703110, -12481584);
-            } else {
-                ad0Var.h(-6631068, -11945404);
-            }
-            setSubtitle(ki6.G(prepaidGiveaway.quantity, "BoostingPreparedGiveawaySubscriptionsPlural", ki6.G(tL_prepaidGiveaway.months, "Months", new Object[0])));
+    @Override
+    public final boolean f(MotionEvent motionEvent) {
+        if (this.k0.k1.getCurrentPosition() == 1) {
+            return true;
         }
-        mf0 mf0Var = this.c;
-        mf0Var.setImageDrawable(ad0Var);
-        mf0Var.setRoundRadius(bm.M(20.0f));
+        return false;
+    }
+
+    @Override
+    public final float getAvailableTranslationX() {
+        if (!this.g0 && !this.k0.m1) {
+            return super.getAvailableTranslationX();
+        }
+        return getMeasuredWidth();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        boolean z2 = this.f0;
+        boolean z3 = this.k0.d;
+        if (z2 != z3) {
+            this.f0 = z3;
+            if (z3) {
+                this.h0.Z0(true);
+            }
+        }
+    }
+
+    @Override
+    public final void u() {
+        this.e0 = false;
+        this.k0.k1.invalidate();
+    }
+
+    @Override
+    public final void w(boolean z) {
+        cp0 cp0Var = this.k0;
+        zo0 zo0Var = cp0Var.k1;
+        float positionAnimated = zo0Var.getPositionAnimated();
+        if (positionAnimated > 0.0f && positionAnimated < 1.0f) {
+            if (!this.e0) {
+                this.e0 = true;
+                if (cp0Var.d) {
+                    cm.w1(cp0Var.l1.b);
+                }
+            }
+        } else {
+            this.e0 = false;
+        }
+        zo0Var.invalidate();
     }
 }

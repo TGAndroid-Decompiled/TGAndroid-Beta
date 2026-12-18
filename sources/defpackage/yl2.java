@@ -1,76 +1,54 @@
 package defpackage;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
-public final class yl2 extends med {
-    public final ArrayList l;
-    public final k2c m;
-    public final cz6 n;
-    public wl2 o;
-    public xl2 p;
-    public long q;
-    public long r;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public final class yl2 {
+    public final HashMap a = new HashMap();
+    public final HashMap b;
 
-    public yl2(oy oyVar) {
-        super((bi0) oyVar.c);
-        this.n = new cz6((bz6) oyVar.d);
-        this.l = new ArrayList();
-        this.m = new k2c();
-    }
-
-    @Override
-    public final void A(l2c l2cVar) {
-        if (this.p != null) {
-            return;
-        }
-        C(l2cVar);
-    }
-
-    public final void C(defpackage.l2c r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yl2.C(l2c):void");
-    }
-
-    @Override
-    public final boolean a(nz6 nz6Var) {
-        bi0 bi0Var = this.k;
-        if (bi0Var.a(nz6Var) && bi0Var.i().e.equals(nz6Var.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final f07 c(c67 c67Var, y37 y37Var, long j) {
-        vl2 vl2Var = new vl2(this.k.c(c67Var, y37Var, j), !this.n.g, this.q, this.r, 0);
-        this.l.add(vl2Var);
-        return vl2Var;
-    }
-
-    @Override
-    public final void k() {
-        xl2 xl2Var = this.p;
-        if (xl2Var == null) {
-            super.k();
-            return;
-        }
-        throw xl2Var;
-    }
-
-    @Override
-    public final void o(f07 f07Var) {
-        ArrayList arrayList = this.l;
-        o7f.p(arrayList.remove(f07Var));
-        this.k.o(((vl2) f07Var).a);
-        if (arrayList.isEmpty() && !this.n.e) {
-            wl2 wl2Var = this.o;
-            wl2Var.getClass();
-            C(wl2Var.e);
+    public yl2(HashMap hashMap) {
+        this.b = hashMap;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            ue6 ue6Var = (ue6) entry.getValue();
+            List list = (List) this.a.get(ue6Var);
+            if (list == null) {
+                list = new ArrayList();
+                this.a.put(ue6Var, list);
+            }
+            list.add((zl2) entry.getKey());
         }
     }
 
-    @Override
-    public final void q() {
-        super.q();
-        this.p = null;
-        this.o = null;
+    public static void a(List list, ef6 ef6Var, ue6 ue6Var, Object obj) {
+        if (list != null) {
+            for (int size = list.size() - 1; size >= 0; size--) {
+                zl2 zl2Var = (zl2) list.get(size);
+                Method method = zl2Var.b;
+                try {
+                    byte b = zl2Var.a;
+                    if (b != 0) {
+                        if (b != 1) {
+                            if (b == 2) {
+                                method.invoke(obj, ef6Var, ue6Var);
+                            }
+                        } else {
+                            method.invoke(obj, ef6Var);
+                        }
+                    } else {
+                        method.invoke(obj, null);
+                    }
+                } catch (IllegalAccessException e) {
+                    nhc.n(e);
+                    return;
+                } catch (InvocationTargetException e2) {
+                    nhc.k("Failed to call observer method", e2.getCause());
+                    return;
+                }
+            }
+        }
     }
 }

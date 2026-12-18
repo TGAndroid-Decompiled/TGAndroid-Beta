@@ -1,41 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
 import org.telegram.messenger.ImageReceiver;
-public final class mf2 extends mf0 {
-    Path H;
-    public final fza I;
-    public final nf2 J;
-
-    public mf2(nf2 nf2Var, Context context, fza fzaVar) {
-        super(context);
-        this.J = nf2Var;
-        this.I = fzaVar;
-        this.H = new Path();
+public final class mf2 extends hb2 {
+    @Override
+    public final void d0(ug7 ug7Var, boolean z) {
+        boolean z2;
+        if (!z && (ug7Var == null || ug7Var.D != 21)) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        super.d0(ug7Var, z2);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.J.h) {
-            this.H.rewind();
-            RectF rectF = bm.P;
-            ImageReceiver imageReceiver = this.a;
-            rectF.set(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), this.a.x());
-            this.H.addRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.H);
-            int o = hp2.o(-1, 82);
-            fza fzaVar = this.I;
-            fzaVar.h(o);
-            ImageReceiver imageReceiver2 = this.a;
-            fzaVar.setBounds((int) imageReceiver2.L0, (int) imageReceiver2.M0, (int) imageReceiver2.w(), (int) this.a.x());
-            fzaVar.draw(canvas);
-            invalidate();
-            canvas.restore();
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    @Override
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override
+    public mg7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override
+    public ed2 getItemType() {
+        return ed2.J;
+    }
+
+    @Override
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override
+    public final y61 l0() {
+        return new f18(this, getCurrentAccount(), getResourcesProvider());
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ug7 messageObject = getMessageObject();
+        if (messageObject != null && messageObject.D == 21) {
+            super.d0(messageObject, true);
         }
     }
 }

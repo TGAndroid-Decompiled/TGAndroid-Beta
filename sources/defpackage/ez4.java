@@ -1,70 +1,67 @@
 package defpackage;
-public final class ez4 {
-    public static final ez4 h = new ez4(4201, 4096, 1);
-    public static final ez4 i = new ez4(1033, 1024, 1);
-    public static final ez4 j = new ez4(67, 64, 1);
-    public static final ez4 k = new ez4(19, 16, 1);
-    public static final ez4 l = new ez4(285, 256, 0);
-    public static final ez4 m = new ez4(301, 256, 1);
-    public final int[] a;
-    public final int[] b;
-    public final fz4 c;
-    public final fz4 d;
-    public final short e;
-    public final short f;
-    public final boolean g;
 
-    public ez4(int i2, int i3, int i4) {
-        this.f = i2;
-        this.e = i3;
-        this.g = i4;
-        this.a = new int[i3];
-        this.b = new int[i3];
-        int i5 = 1;
-        for (int i6 = 0; i6 < i3; i6++) {
-            this.a[i6] = i5;
-            i5 <<= 1;
-            if (i5 >= i3) {
-                i5 = (i5 ^ i2) & (i3 - 1);
-            }
-        }
-        for (int i7 = 0; i7 < i3 - 1; i7++) {
-            this.b[this.a[i7]] = i7;
-        }
-        this.c = new fz4(this, new int[]{0});
-        this.d = new fz4(this, new int[]{1});
+import android.graphics.Bitmap;
+public final class ez4 implements h05 {
+    public final byte a;
+    public final Object b;
+
+    public ez4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final fz4 a(int i2, int i3) {
-        if (i2 >= 0) {
-            if (i3 == 0) {
-                return this.c;
-            }
-            int[] iArr = new int[i2 + 1];
-            iArr[0] = i3;
-            return new fz4(this, iArr);
+    @Override
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                iz4 iz4Var = (iz4) obj2;
+                jkc jkcVar = (jkc) obj;
+                if (jkcVar == null) {
+                    return null;
+                }
+                if ((iz4Var.b & 2048) != 0 && go2.f(jkcVar.g)) {
+                    return null;
+                }
+                return jkcVar;
+            case 1:
+                fu7 fu7Var = (fu7) obj2;
+                jkc jkcVar2 = (jkc) obj;
+                if (jkcVar2 == null) {
+                    return null;
+                }
+                if ((fu7Var.b & 1024) != 0 && go2.f(jkcVar2.g)) {
+                    return null;
+                }
+                return jkcVar2;
+            case 2:
+                Bitmap bitmap = (Bitmap) obj;
+                int height = bitmap.getHeight();
+                int width = bitmap.getWidth();
+                rz5 rz5Var = (rz5) ((hsa) obj2).c;
+                if (rz5Var.a(Math.max(height, width))) {
+                    if (rz5Var.a(height)) {
+                        height--;
+                    }
+                    if (rz5Var.a(width)) {
+                        width--;
+                    }
+                    return kz.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
+                }
+                return bitmap;
+            default:
+                Bitmap bitmap2 = (Bitmap) obj;
+                int width2 = bitmap2.getWidth();
+                int i = ((rd) obj2).b;
+                if (width2 > i || bitmap2.getHeight() > i) {
+                    float f = i;
+                    float width3 = bitmap2.getWidth();
+                    float height2 = bitmap2.getHeight();
+                    float min = Math.min(f / width3, f / height2);
+                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
+                }
+                return kz.r(bitmap2);
         }
-        ld8.h();
-        return null;
-    }
-
-    public final int b(int i2) {
-        if (i2 != 0) {
-            int i3 = this.b[i2];
-            return this.a[(this.e - i3) - 1];
-        }
-        throw new ArithmeticException();
-    }
-
-    public final int c(int i2, int i3) {
-        if (i2 != 0 && i3 != 0) {
-            int[] iArr = this.b;
-            return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
-        }
-        return 0;
-    }
-
-    public final String toString() {
-        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
     }
 }

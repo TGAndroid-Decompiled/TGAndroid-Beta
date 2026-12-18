@@ -1,17 +1,5 @@
 package defpackage;
-public final class o3e implements iz7 {
-    public static final o3e a = new Object();
-
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class o3e {
+    public static final cv3 a = new cv3("NONE", (byte) 3);
+    public static final cv3 b = new cv3("PENDING", (byte) 3);
 }

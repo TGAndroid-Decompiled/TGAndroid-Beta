@@ -1,143 +1,85 @@
 package defpackage;
+public final class vb3 extends gyb implements l05 {
+    public final byte a;
+    public boolean b;
+    public final Object c;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Iterator;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class vb3 extends e {
-    public static final int[][] r = {new int[]{-14899731, -15431455}, new int[]{-11154873, -14175180}, new int[]{-11565578, -13276952}, new int[]{-1007845, -1996271}, new int[]{-765355, -2148011}, new int[]{-3903756, -6335009}, new int[]{-13451058, -14836538}};
-    public static final int[] s = {gyb.Qj, gyb.Rj, gyb.Uj, gyb.Tj, gyb.Sj, gyb.Yj, gyb.Zj};
-    public static final int[] w = {2131232151, 2131232145, 2131232148, 2131232146, 2131232147, 2131232152, 2131232144};
-    public static final int[] x = {2131748477, 2131748486, 2131748481, 2131748160, 2131748483, 2131748493, 2131752570};
-    public static final int[] y = {2, 5, 4, 1, 7, 3, 0};
-    public htc a;
-    public gtc b;
-    public FrameLayout c;
-    public View d;
-    public final th9 e;
-    public boolean f;
-    public int h;
-    public int n;
-
-    public vb3() {
-        super(null);
-        this.e = new th9(0, false);
+    public vb3(Object obj, v03 v03Var, byte b) {
+        super(2, v03Var);
+        this.a = b;
+        this.c = obj;
     }
 
     @Override
-    public final View createView(Context context) {
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ki6.M0(2131748009, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 11));
-        b6 b6Var = new b6(context, (byte) 10);
-        izb.h(gyb.U6, null, b6Var);
-        htc htcVar = new htc(context, null);
-        this.a = htcVar;
-        htcVar.setAdapter(new yo2(this, (byte) 2));
-        this.c = new FrameLayout(context);
-        this.b = this.a.l(-2, true);
-        b6Var.addView(this.a, l3f.e(-1, -1, 119));
-        View view = new View(context);
-        this.d = view;
-        b6Var.addView(view, l3f.e(-1, 0, 48));
-        this.d.getLayoutParams().height = bm.M(44.0f) + a.getCurrentActionBarHeight() + this.h;
-        this.c.setTranslationY(oh0.h(this.h) - bm.M(9.66f));
-        this.c.addView(this.b, l3f.c(48.0f, -1));
-        this.c.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-        FrameLayout frameLayout = this.c;
-        rm0 c = getBaseSimpleGlass().c.c(this.c, null, false);
-        c.q(u4e.l(this.resourceProvider));
-        c.r(bm.M(9.66f));
-        c.s(bm.M(18.0f));
-        frameLayout.setBackground(c);
-        oh0 baseSimpleGlass = getBaseSimpleGlass();
-        htc htcVar2 = this.a;
-        eva evaVar = this.simpleActionBar;
-        cyb cybVar = this.resourceProvider;
-        baseSimpleGlass.n = b6Var;
-        baseSimpleGlass.o = htcVar2;
-        baseSimpleGlass.a.c(htcVar2);
-        baseSimpleGlass.l(b6Var, evaVar, cybVar);
-        getBaseSimpleGlass().p = new nh0(this, b6Var, (byte) 4);
-        getBaseSimpleGlass().o = null;
-        b6Var.addView(this.c, l3f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
-        this.d.setBackground(getBaseSimpleGlass().b(this.d));
-        this.simpleActionBar.setBackground(null);
-        this.fragmentView = b6Var;
-        return b6Var;
-    }
-
-    @Override
-    public final cyb getResourceProvider() {
-        return null;
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        if (!this.f) {
-            return super.isLightStatusBar();
-        }
-        if (bm.B(gyb.v0(null, gyb.q8, false)) <= 0.721f) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        if (motionEvent != null) {
-            if (motionEvent.getY() <= bm.M(48.0f) + a.getCurrentActionBarHeight()) {
-                return true;
-            }
-        }
-        if (this.a.getCurrentPosition() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        this.h = i2;
-        this.n = i4;
-        this.c.setTranslationY(oh0.h(i2) - bm.M(9.66f));
-        this.d.getLayoutParams().height = bm.M(44.0f) + a.getCurrentActionBarHeight() + this.h;
-        Iterator it = this.e.iterator();
-        while (it.hasNext()) {
-            sb3 sb3Var = (sb3) it.next();
-            vb3 vb3Var = sb3Var.x3;
-            oh0.i(sb3Var, vb3Var.h, vb3Var.n, bm.M(42.0f) + a.getCurrentActionBarHeight(), 0);
+    public final v03 create(Object obj, v03 v03Var) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                return new vb3((pc3) obj2, v03Var, (byte) 0);
+            default:
+                return new vb3((v66) obj2, v03Var, (byte) 1);
         }
     }
 
     @Override
-    public final void onTransitionAnimationProgress(boolean z, float f) {
-        if (f > 0.5f && !this.f) {
-            this.f = true;
-            uv7.e().k(uv7.w4, new Object[0]);
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fsc fscVar = fsc.a;
+        switch (b) {
+            case 0:
+                return ((vb3) create((eu4) obj, (v03) obj2)).invokeSuspend(fscVar);
+            default:
+                return ((vb3) create((q13) obj, (v03) obj2)).invokeSuspend(fscVar);
         }
-        super.onTransitionAnimationProgress(z, f);
     }
 
     @Override
-    public final boolean useSimpleActionBar() {
-        return true;
-    }
-
-    public final void y0() {
-        View currentView = this.a.getCurrentView();
-        if (!(currentView instanceof sb3)) {
-            return;
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        r13 r13Var = r13.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        wjf.b(obj);
+                    } else {
+                        wzb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    wjf.b(obj);
+                    this.b = true;
+                    if (((pc3) obj2).e(this) == r13Var) {
+                        return r13Var;
+                    }
+                }
+                return fsc.a;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        wjf.b(obj);
+                    } else {
+                        wzb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    wjf.b(obj);
+                    du4 data = ((v66) obj2).c.a.getData();
+                    this.b = true;
+                    obj = b9f.b(data, this);
+                    if (obj == r13Var) {
+                        return r13Var;
+                    }
+                }
+                fw7 fw7Var = (fw7) obj;
+                if (fw7Var != null) {
+                    return fw7Var.a();
+                }
+                return s84.a;
         }
-        sb3 sb3Var = (sb3) currentView;
-        sb3Var.j1(new ob3(sb3Var));
     }
 }

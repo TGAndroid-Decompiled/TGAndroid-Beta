@@ -1,50 +1,51 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class b77 extends m77 {
-    public final byte E = 1;
-    public final Object F;
+import android.app.Dialog;
+import android.content.res.Configuration;
+public class b77 extends dl3 {
+    public boolean E0 = false;
+    public eq F0;
+    public b87 G0;
 
-    public b77(zv0 zv0Var, zv0 zv0Var2, FrameLayout frameLayout, long j) {
-        super(zv0Var2, frameLayout, j, true);
-        this.F = zv0Var;
-    }
-
-    @Override
-    public final void f(String str, boolean z, boolean z2) {
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
-            case 0:
-                if (z2) {
-                    zv0.a0((zv0) obj).setSearchFieldText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
-                    return;
-                }
-            default:
-                u02 u02Var = (u02) obj;
-                zcb zcbVar = u02Var.M1;
-                if (this.e.isEmpty()) {
-                    if (zcbVar.getVisibility() != 4) {
-                        zcbVar.setVisibility(4);
-                        return;
-                    }
-                    return;
-                } else if (z2) {
-                    u02Var.r1.L.setText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
-                    return;
-                }
+    public b77() {
+        this.u0 = true;
+        Dialog dialog = this.z0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
     }
 
-    public b77(u02 u02Var, e eVar, my0 my0Var, long j) {
-        super(eVar, my0Var, j, false);
-        this.F = u02Var;
+    @Override
+    public final void I() {
+        super.I();
+        eq eqVar = this.F0;
+        if (eqVar != null && !this.E0) {
+            ((a77) eqVar).i(false);
+        }
+    }
+
+    @Override
+    public final Dialog P() {
+        if (this.E0) {
+            v77 v77Var = new v77(n());
+            this.F0 = v77Var;
+            v77Var.i(this.G0);
+        } else {
+            this.F0 = new a77(n());
+        }
+        return this.F0;
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.Y = true;
+        eq eqVar = this.F0;
+        if (eqVar != null) {
+            if (this.E0) {
+                ((v77) eqVar).j();
+            } else {
+                ((a77) eqVar).s();
+            }
+        }
     }
 }

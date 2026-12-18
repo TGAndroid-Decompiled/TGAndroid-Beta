@@ -1,20 +1,26 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-public final class lf1 {
-    public static final wa c = new wa((byte) 18);
-    public final h73 a;
-    public final int b;
+import android.os.Bundle;
+import com.google.android.gms.cast.CastDevice;
+import java.util.Arrays;
+import java.util.UUID;
+public final class lf1 implements yo {
+    public final CastDevice a;
+    public final u7g b;
+    public final Bundle c;
+    public final String d = UUID.randomUUID().toString();
 
-    public lf1(SpannableStringBuilder spannableStringBuilder, Layout.Alignment alignment, float f, int i, float f2, int i2, boolean z, int i3, int i4) {
-        int i5;
-        if (z) {
-            i5 = i3;
-        } else {
-            i5 = -16777216;
-        }
-        this.a = new h73(spannableStringBuilder, alignment, null, null, f, 0, i, f2, i2, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, z, i5, Integer.MIN_VALUE, 0.0f, 0);
-        this.b = i4;
+    public lf1(p97 p97Var) {
+        this.a = (CastDevice) p97Var.b;
+        this.b = (u7g) p97Var.c;
+        this.c = (Bundle) p97Var.d;
+    }
+
+    public final boolean equals(java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lf1.equals(java.lang.Object):boolean");
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
     }
 }

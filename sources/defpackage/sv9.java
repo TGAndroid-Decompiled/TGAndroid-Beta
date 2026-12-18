@@ -1,69 +1,37 @@
 package defpackage;
+public final class sv9 implements Runnable {
+    public final byte a;
+    public final yv9 b;
 
-import java.util.Iterator;
-public final class sv9 implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final tv9 e;
-
-    public sv9(tv9 tv9Var) {
-        this.e = tv9Var;
-        this.c = tv9Var.d;
-        this.d = tv9Var.c;
-    }
-
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
-        }
-        tv9 tv9Var = this.e;
-        Object[] objArr = tv9Var.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % tv9Var.b;
-        this.c = i - 1;
-        return true;
+    public sv9(yv9 yv9Var, byte b) {
+        this.a = b;
+        this.b = yv9Var;
     }
 
     @Override
-    public final boolean hasNext() {
+    public final void run() {
         byte b = this.a;
-        if (b != 0) {
-            if (b == 1) {
-                return true;
-            }
-            if (b == 2) {
-                return false;
-            }
-            ji6.j("hasNext called when the iterator is in the FAILED state.");
-            return false;
+        yv9 yv9Var = this.b;
+        switch (b) {
+            case 0:
+                yy9 yy9Var = yv9Var.P2;
+                if (yy9Var != null && yv9Var.j2 != null) {
+                    yv9Var.Q2 = true;
+                    yy9Var.b().a.m(false);
+                    try {
+                        yv9Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    ((jx9) yv9Var.j2).a(yv9Var, yv9Var.P2, true);
+                    return;
+                }
+                return;
+            case 1:
+                yv9Var.L();
+                return;
+            default:
+                yv9Var.Q();
+                return;
         }
-        return a();
-    }
-
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        } else if (b != 2 && a()) {
-            this.a = (byte) 0;
-            return this.b;
-        } else {
-            j95.p();
-            return null;
-        }
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

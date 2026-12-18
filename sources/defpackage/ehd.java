@@ -1,70 +1,41 @@
 package defpackage;
 
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.concurrent.locks.ReentrantLock;
-public final class ehd extends di9 {
+import android.text.SpannableString;
+import android.text.style.ForegroundColorSpan;
+import android.view.View;
+import org.telegram.ui.WallpapersListActivity;
+public final class ehd implements pm9 {
     public final byte a;
     public final Object b;
 
-    public ehd(Object obj, Looper looper, byte b) {
-        super(looper, (byte) 1);
+    public ehd(Object obj, byte b) {
         this.a = b;
         this.b = obj;
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        switch (this.a) {
+    public final void d(int i, View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                ghd ghdVar = (ghd) this.b;
-                int i = message.what;
-                if (i != 1) {
-                    if (i != 2) {
-                        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                        sb.append("Unknown message id: ");
-                        sb.append(i);
-                        Log.w("GoogleApiClientImpl", sb.toString());
-                        return;
-                    }
-                    ghdVar.j();
-                    return;
-                }
-                ReentrantLock reentrantLock = ghdVar.b;
-                reentrantLock.lock();
-                try {
-                    if (ghdVar.h()) {
-                        ghdVar.l();
-                    }
-                    return;
-                } finally {
-                    reentrantLock.unlock();
-                }
+                ((WallpapersListActivity) obj).L0(i);
+                return;
             default:
-                int i2 = message.what;
-                if (i2 != 1) {
-                    if (i2 != 2) {
-                        StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
-                        sb2.append("Unknown message id: ");
-                        sb2.append(i2);
-                        Log.w("GACStateManager", sb2.toString());
-                        return;
-                    }
-                    throw ((RuntimeException) message.obj);
-                }
-                khd khdVar = (khd) message.obj;
-                lhd lhdVar = (lhd) this.b;
-                khdVar.getClass();
-                lhdVar.a.lock();
-                try {
-                    if (lhdVar.m == khdVar.a) {
-                        khdVar.a();
-                    }
-                    return;
-                } finally {
-                    lhdVar.a.unlock();
-                }
+                ohd ohdVar = (ohd) obj;
+                String M0 = on6.M0(2131753724, null);
+                StringBuilder l = y40.l(M0, " ");
+                String[] strArr = WallpapersListActivity.n0;
+                l.append(on6.M0(WallpapersListActivity.o0[i], strArr[i]));
+                SpannableString spannableString = new SpannableString(l.toString());
+                spannableString.setSpan(new ForegroundColorSpan(j6c.v0(null, j6c.v8, false)), M0.length(), spannableString.length(), 33);
+                WallpapersListActivity wallpapersListActivity = ohdVar.I;
+                wallpapersListActivity.N.setSearchFieldCaption(spannableString);
+                wallpapersListActivity.N.setSearchFieldHint(null);
+                wallpapersListActivity.N.P("", true);
+                ohdVar.n = strArr[i];
+                ohdVar.E("", true);
+                return;
         }
     }
 }

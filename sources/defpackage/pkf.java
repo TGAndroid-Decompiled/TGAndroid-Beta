@@ -1,18 +1,17 @@
 package defpackage;
-public enum pkf implements oxd {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
-
-    pkf(int i) {
-        this.a = i;
+public abstract class pkf {
+    public static final bga a(Object obj) {
+        if (obj != dj3.a) {
+            return (bga) obj;
+        }
+        wzb.b("Does not contain segment");
+        return null;
     }
 
-    @Override
-    public final int zza() {
-        return this.a;
+    public static final boolean b(Object obj) {
+        if (obj == dj3.a) {
+            return true;
+        }
+        return false;
     }
 }

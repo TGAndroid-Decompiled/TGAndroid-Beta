@@ -1,34 +1,30 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class ric extends oic {
-    public final int e;
-    public final zwb f;
+import org.telegram.tgnet.TLRPC;
+public final class ric extends na {
+    public final TLRPC.TL_forumTopic c;
 
-    public ric(String str, int i, zwb zwbVar) {
-        super(str, (zwb) null);
-        this.e = i;
-        this.f = zwbVar;
+    public ric(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(gyb.v0(null, gyb.D6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(gyb.v0(null, gyb.Sc, false));
-        } else {
-            textPaint.setColor(gyb.v0(null, gyb.Rc, false));
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
         }
-        zwb zwbVar = this.f;
-        if (zwbVar != null) {
-            zwbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+        if (obj == null || ric.class != obj.getClass()) {
+            return false;
         }
+        ric ricVar = (ric) obj;
+        if (this.a != ricVar.a) {
+            return false;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        if (tL_forumTopic2 == null || (tL_forumTopic = ricVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
+            return true;
+        }
+        return false;
     }
 }

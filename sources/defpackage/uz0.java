@@ -1,124 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class uz0 extends fg9 {
-    public final byte c;
-    public final Context d;
-    public final Object e;
-    public final KeyEvent.Callback f;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+public class uz0 {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public String E;
+    public Bitmap F;
+    public boolean G;
+    public String H;
+    public float I;
+    public o J;
+    public tt0 K;
+    public boolean L;
+    public tkd a;
+    public ix0 b;
+    public m c;
+    public Object d;
+    public boolean e;
+    public String f;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public float k = Float.MAX_VALUE;
+    public boolean l = true;
+    public Bitmap m;
+    public boolean n;
+    public boolean o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public lq w;
+    public String x;
+    public boolean y;
+    public boolean z;
 
-    public uz0(z32 z32Var, Context context) {
-        this.c = (byte) 1;
-        this.f = z32Var;
-        this.e = new ArrayList();
-        this.d = context;
-    }
-
-    @Override
-    public final void B(ng9 ng9Var) {
-        switch (this.c) {
-            case 0:
-                ((fg9) this.e).B(new tz0(this, ng9Var));
-                return;
-            default:
-                super.B(ng9Var);
-                return;
+    public final void a() {
+        try {
+            ix0 ix0Var = this.b;
+            if (ix0Var != null) {
+                ix0Var.destroy();
+                this.b = null;
+            }
+            o oVar = this.J;
+            if (oVar != null) {
+                oVar.p();
+            }
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
     }
 
-    @Override
-    public final boolean D(hh9 hh9Var) {
-        switch (this.c) {
-            case 0:
-                return ((fg9) this.e).D(hh9Var);
-            default:
-                if (hh9Var.f == 0) {
-                    return true;
-                }
-                return false;
+    public String b() {
+        if (this.J != null) {
+            if (TextUtils.isEmpty(this.E)) {
+                return on6.M0(2131742345, null);
+            }
+            return this.E;
         }
-    }
-
-    @Override
-    public final int b() {
-        byte b = this.c;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return ((fg9) obj).b() + 1;
-            default:
-                return ((ArrayList) obj).size();
+        tkd tkdVar = this.a;
+        if (tkdVar == null) {
+            return "";
         }
-    }
-
-    @Override
-    public final int d(int i) {
-        int i2 = 0;
-        switch (this.c) {
-            case 0:
-                wz0 wz0Var = (wz0) this.f;
-                if (wz0Var.F1) {
-                    i2 = b() - 1;
-                }
-                if (i == i2) {
-                    return -1000;
-                }
-                return ((fg9) this.e).d(i - (!wz0Var.F1 ? 1 : 0));
-            default:
-                return 0;
+        if (tkdVar.g == 6) {
+            return tkdVar.e;
         }
-    }
-
-    @Override
-    public final void t(hh9 hh9Var, int i) {
-        byte b = this.c;
-        Object obj = this.e;
-        KeyEvent.Callback callback = this.f;
-        int i2 = 0;
-        switch (b) {
-            case 0:
-                wz0 wz0Var = (wz0) callback;
-                if (wz0Var.F1) {
-                    i2 = b() - 1;
-                }
-                if (i != i2) {
-                    ((fg9) obj).t(hh9Var, i - (!wz0Var.F1 ? 1 : 0));
-                    return;
-                }
-                return;
-            default:
-                f6d f6dVar = (f6d) hh9Var.a;
-                f6dVar.d(1, false, false);
-                f6dVar.setSize(((z32) callback).K);
-                f6dVar.e(((ArrayList) obj).get(i), 1, 0, null);
-                return;
-        }
-    }
-
-    @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        byte b = this.c;
-        Context context = this.d;
-        switch (b) {
-            case 0:
-                if (i == -1000) {
-                    return new hh9(new wb((wz0) this.f, context));
-                }
-                return ((fg9) this.e).x(viewGroup, i);
-            default:
-                y32 y32Var = new y32(this, context);
-                y32Var.b = false;
-                return new hh9(y32Var);
-        }
-    }
-
-    public uz0(wz0 wz0Var, fg9 fg9Var, Context context) {
-        this.c = (byte) 0;
-        this.f = wz0Var;
-        this.e = fg9Var;
-        this.d = context;
+        return muc.r(ep7.s1(tkdVar.a).X1(Long.valueOf(this.a.c)));
     }
 }

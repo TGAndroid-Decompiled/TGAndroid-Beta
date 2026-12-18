@@ -1,17 +1,25 @@
 package defpackage;
-public final class gpf {
-    public final String a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public long f;
 
-    public gpf(hnf hnfVar) {
-        this.a = hnfVar.a;
-        this.b = hnfVar.b;
-        this.c = hnfVar.c;
-        this.d = hnfVar.d;
-        this.e = hnfVar.e;
+import android.os.Build;
+import android.webkit.WebView;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public abstract class gpf {
+    public static InvocationHandler a() {
+        ClassLoader classLoader;
+        if (Build.VERSION.SDK_INT >= 28) {
+            classLoader = hp.v();
+        } else {
+            try {
+                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
+                declaredMethod.setAccessible(true);
+                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
+            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
+                nhc.n(e);
+                return null;
+            }
+        }
+        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
     }
 }

@@ -1,71 +1,97 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class d5b extends xb9 {
-    public static final String d;
-    public static final String e;
-    public final int b;
-    public final float c;
+import java.util.Map;
+public final class d5b implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final c5b c;
 
-    static {
-        String str = smc.a;
-        d = "1";
-        e = "2";
-    }
-
-    public d5b(int i, float f) {
-        boolean z;
-        boolean z2 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        o7f.e("maxStars must be a positive integer", z);
-        if (f >= 0.0f && f <= i) {
-            z2 = true;
-        }
-        o7f.e("starRating is out of range [0, maxStars]", z2);
-        this.b = i;
-        this.c = f;
+    public d5b(c5b c5bVar, Comparable comparable, Object obj) {
+        this.c = c5bVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
     @Override
-    public final boolean b() {
-        if (this.c != -1.0f) {
-            return true;
-        }
-        return false;
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((d5b) obj).a);
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(xb9.a, 2);
-        bundle.putInt(d, this.b);
-        bundle.putFloat(e, this.c);
-        return bundle;
-    }
-
     public final boolean equals(Object obj) {
-        if (!(obj instanceof d5b)) {
-            return false;
-        }
-        d5b d5bVar = (d5b) obj;
-        if (this.b != d5bVar.b || this.c != d5bVar.c) {
+        boolean equals;
+        boolean equals2;
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null) {
+                    if (key == null) {
+                        equals = true;
+                    } else {
+                        equals = false;
+                    }
+                } else {
+                    equals = comparable.equals(key);
+                }
+                if (equals) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null) {
+                        if (value == null) {
+                            equals2 = true;
+                        } else {
+                            equals2 = false;
+                        }
+                    } else {
+                        equals2 = obj2.equals(value);
+                    }
+                    if (equals2) {
+                    }
+                }
+            }
             return false;
         }
         return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
+    @Override
+    public final Object getKey() {
+        return this.a;
     }
 
-    public d5b(int i) {
-        o7f.e("maxStars must be a positive integer", i > 0);
-        this.b = i;
-        this.c = -1.0f;
+    @Override
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Comparable comparable = this.a;
+        if (comparable == null) {
+            hashCode = 0;
+        } else {
+            hashCode = comparable.hashCode();
+        }
+        Object obj = this.b;
+        if (obj != null) {
+            i = obj.hashCode();
+        }
+        return hashCode ^ i;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

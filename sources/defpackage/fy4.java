@@ -1,62 +1,33 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class fy4 extends AbstractList implements RandomAccess {
-    public final nx4[] a;
-    public final pd3 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class fy4 implements Parcelable {
+    public static final Parcelable.Creator<fy4> CREATOR = new g51((byte) 19);
+    public ArrayList a;
+    public ArrayList b;
+    public ff0[] c;
+    public int d;
+    public String e;
+    public ArrayList f;
+    public ArrayList h;
+    public ArrayList n;
 
-    public fy4(nx4[] nx4VarArr, pd3 pd3Var) {
-        this.a = nx4VarArr;
-        this.b = pd3Var;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.b.B(this.a[i]);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        nx4 nx4Var;
-        if (obj instanceof wu6) {
-            nx4Var = this.b.G((wu6) obj);
-        } else {
-            nx4Var = null;
-        }
-        if (nx4Var != null) {
-            v23 v23Var = nx4.k;
-            nx4[] nx4VarArr = this.a;
-            int binarySearch = Arrays.binarySearch(nx4VarArr, nx4Var, v23Var);
-            if (binarySearch >= 0 && nx4VarArr[binarySearch] == nx4Var) {
-                return binarySearch;
-            }
-            for (int i = 0; i < nx4VarArr.length; i++) {
-                if (nx4VarArr[i].a == nx4Var.a) {
-                    return i;
-                }
-            }
-            return -1;
-        }
-        return -1;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
-    }
-
-    @Override
-    public final int size() {
-        return this.a.length;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStringList(this.a);
+        parcel.writeStringList(this.b);
+        parcel.writeTypedArray(this.c, i);
+        parcel.writeInt(this.d);
+        parcel.writeString(this.e);
+        parcel.writeStringList(this.f);
+        parcel.writeTypedList(this.h);
+        parcel.writeTypedList(this.n);
     }
 }

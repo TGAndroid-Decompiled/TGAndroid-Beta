@@ -1,25 +1,17 @@
 package defpackage;
+public final class i4f implements j58 {
+    public static final i4f a = new Object();
 
-import java.util.Map;
-public abstract class i4f {
-    public static int a(int i) {
-        if (i < 3) {
-            w7e.b(i, "expectedSize");
-            return i + 1;
-        } else if (i < 1073741824) {
-            return (int) Math.ceil(i / 0.75d);
-        } else {
-            return Integer.MAX_VALUE;
-        }
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
     }
 
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

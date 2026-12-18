@@ -1,11 +1,12 @@
 package defpackage;
+public final class xj1 extends q9c {
+    @Override
+    public final String c() {
+        return on6.M0(2131752306, null);
+    }
 
-import android.graphics.RectF;
-import android.view.View;
-public interface xj1 {
-    View E();
-
-    void s(boolean z);
-
-    void v(RectF rectF);
+    @Override
+    public final int d() {
+        return 13;
+    }
 }

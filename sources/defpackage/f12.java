@@ -1,37 +1,39 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class f12 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.ui.Components.l;
+public final class f12 implements Runnable {
     public final byte a;
-    public final b32 b;
+    public final l b;
+    public final pr5 c;
 
-    public f12(b32 b32Var, byte b) {
+    public f12(l lVar, pr5 pr5Var, byte b) {
         this.a = b;
-        this.b = b32Var;
+        this.b = lVar;
+        this.c = pr5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        b32 b32Var = this.b;
+        pr5 pr5Var = this.c;
+        l lVar = this.b;
         switch (b) {
             case 0:
-                b32Var.M1.invalidate();
+                lVar.removeView(pr5Var);
+                if (lVar.b == pr5Var) {
+                    lVar.b = null;
+                    return;
+                }
                 return;
             case 1:
-                ((Float) valueAnimator.getAnimatedValue()).getClass();
-                b32Var.H();
-                b32Var.b.invalidate();
-                return;
-            case 2:
-                b32Var.z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b32Var.G(b32Var.o3.a);
-                return;
-            case 3:
-                b32Var.w1();
+                lVar.removeView(pr5Var);
+                if (lVar.b == pr5Var) {
+                    lVar.b = null;
+                    return;
+                }
                 return;
             default:
-                b32Var.w1();
+                lVar.removeView(pr5Var);
                 return;
         }
     }

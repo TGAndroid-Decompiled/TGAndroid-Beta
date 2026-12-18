@@ -1,28 +1,27 @@
 package defpackage;
+public final class fw1 extends k21 {
+    public final bf2 d;
+    public final jw1 e;
 
-import android.app.Activity;
-import org.telegram.ui.Components.NumberTextView;
-public final class fw1 extends yva {
-    public boolean O0;
-    public final gw1 P0;
-
-    public fw1(gw1 gw1Var, Activity activity) {
-        super(activity);
-        this.P0 = gw1Var;
-        this.O0 = true;
+    public fw1(jw1 jw1Var, bf2 bf2Var) {
+        this.e = jw1Var;
+        this.d = bf2Var;
     }
 
     @Override
-    public final void d(int i) {
-        super.d(i);
-        if (this.O0 && getVisibility() == 0) {
-            int M = bm.M(4.0f) + getTextWidth();
-            gw1 gw1Var = this.P0;
-            gw1Var.V2 = M;
-            NumberTextView numberTextView = gw1Var.U2;
-            if (numberTextView != null) {
-                numberTextView.setTranslationX(M);
-            }
+    public final void c(boolean z) {
+        if (!z) {
+            cm.g3(new er1(this.e.a, (byte) 8), 250L);
         }
+    }
+
+    @Override
+    public final void d() {
+        zw1 zw1Var = this.e.a;
+        bf2 bf2Var = this.d;
+        zw1Var.Bc = bf2Var.getMessageObject().f1();
+        zw1Var.Cc = 2;
+        zw1Var.Dc = null;
+        bf2Var.invalidate();
     }
 }

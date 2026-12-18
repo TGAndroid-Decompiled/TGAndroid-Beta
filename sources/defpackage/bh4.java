@@ -1,46 +1,50 @@
 package defpackage;
 
-import java.io.File;
-public final class bh4 extends q56 implements tv4 {
-    public final byte b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+public final class bh4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final int b;
     public final Object c;
+    public final Object d;
 
-    public bh4(Object obj, byte b) {
-        super(0);
-        this.b = b;
-        this.c = obj;
+    public bh4(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = obj2;
     }
 
     @Override
-    public final Object invoke() {
-        switch (this.b) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.c;
+        int i = this.b;
+        Object obj2 = this.d;
+        switch (b) {
             case 0:
-                Object obj = ch4.e;
-                File file = (File) this.c;
-                synchronized (obj) {
-                    ch4.d.remove(file.getAbsolutePath());
+                ih4 ih4Var = (ih4) obj2;
+                ih4Var.K = i;
+                ih4Var.L = 0.0f;
+                ((b24) obj).run();
+                for (int i2 = 0; i2 < ih4Var.getChildCount(); i2++) {
+                    ih4Var.getChildAt(i2).setAlpha(0.0f);
+                    ih4Var.getChildAt(i2).setTranslationY(cm.M(6.0f));
                 }
-                return qjc.a;
-            case 1:
-                ((wk5) this.c).dispose();
-                return qjc.a;
-            case 2:
-                File file2 = (File) ((vs8) this.c).invoke();
-                String name = file2.getName();
-                name.getClass();
-                String str = "";
-                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
-                if (lastIndexOf != -1) {
-                    str = name.substring(lastIndexOf + 1, name.length());
-                }
-                if (str.equals("preferences_pb")) {
-                    File absoluteFile = file2.getAbsoluteFile();
-                    absoluteFile.getClass();
-                    return absoluteFile;
-                }
-                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ih4Var.N = ofFloat;
+                ofFloat.addUpdateListener(new kg4(this, (byte) 2));
+                ofFloat.addListener(new bk2(this, (byte) 25));
+                ofFloat.setDuration(360L);
+                ofFloat.setInterpolator(i83.h);
+                ofFloat.start();
+                return;
             default:
-                return qsd.c((fsc) this.c);
+                lq lqVar = (lq) obj2;
+                ((bn9) lqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
+                lqVar.c = null;
+                return;
         }
     }
 }

@@ -1,19 +1,17 @@
 package defpackage;
+public final class kxe implements j58 {
+    public static final kxe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kxe extends c4 {
-    public static final Parcelable.Creator<kxe> CREATOR = new lxe((byte) 6);
-    public final byte[] a;
-
-    public kxe(byte[] bArr) {
-        this.a = bArr;
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.c(parcel, 2, this.a);
-        q9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

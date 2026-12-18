@@ -1,55 +1,62 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class td0 implements sd6, qh3 {
-    public final ImageReceiver a;
-    public final ad0 b;
-    public long c;
-    public boolean d;
-    public final ud0 e;
+import android.content.Intent;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+public final class td0 implements r18 {
+    public final byte a;
+    public final Object b;
 
-    public td0(ud0 ud0Var, View view) {
-        this.e = ud0Var;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.q0(ud0Var.e / 2);
-        ad0 ad0Var = new ad0((cyb) null);
-        this.b = ad0Var;
-        ad0Var.s(bm.M(22.0f));
+    public td0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a() {
-        if (this.d) {
-            this.d = false;
-            this.a.K();
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ud0 ud0Var = (ud0) obj;
+                if (ud0Var.g && i == ud0Var.e) {
+                    ud0Var.b(objArr);
+                    return;
+                }
+                return;
+            case 1:
+                fr6 fr6Var = (fr6) obj;
+                int intValue = ((Integer) objArr[0]).intValue();
+                ((Integer) objArr[1]).getClass();
+                Intent intent = (Intent) objArr[2];
+                v18.e().n(this, 311);
+                if (intValue == 200) {
+                    try {
+                        fr6Var.J = (GoogleSignInAccount) baf.b(intent).getResult(cp.class);
+                        fr6Var.h(null);
+                        return;
+                    } catch (cp e) {
+                        pj4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                is6 is6Var = (is6) obj;
+                int intValue2 = ((Integer) objArr[0]).intValue();
+                ((Integer) objArr[1]).getClass();
+                Intent intent2 = (Intent) objArr[2];
+                v18.e().n(this, 311);
+                if (intValue2 == 200) {
+                    try {
+                        is6Var.H = (GoogleSignInAccount) baf.b(intent2).getResult(cp.class);
+                        is6Var.h(null);
+                        return;
+                    } catch (cp e2) {
+                        pj4.g(e2, true);
+                        return;
+                    }
+                }
+                return;
         }
-        this.c = 0L;
-    }
-
-    @Override
-    public final int b(boolean z) {
-        if (z) {
-            return 0;
-        }
-        return -this.e.f;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof td0) || this.c != ((td0) obj).c) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int getHeight() {
-        return this.e.e;
-    }
-
-    @Override
-    public final int getWidth() {
-        return this.e.e;
     }
 }

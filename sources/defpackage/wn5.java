@@ -1,15 +1,10 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class wn5 implements hk4 {
+import org.telegram.tgnet.TLRPC;
+public final class wn5 extends TLRPC.TL_contact {
     public final String a;
-    public final List b;
-    public final boolean c;
 
-    public wn5(String str, List list, boolean z) {
+    public wn5(String str) {
         this.a = str;
-        this.b = DesugarCollections.unmodifiableList(list);
-        this.c = z;
     }
 }

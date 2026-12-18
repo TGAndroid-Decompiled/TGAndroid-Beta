@@ -1,20 +1,49 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class wjc implements anc, bnc {
-    public final xjc a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class wjc extends Drawable {
+    public final Drawable a;
+    public final Paint b = new Paint(1);
+    public final RectF c = new RectF();
 
-    @Override
-    public final Boolean i(kic kicVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.d0(kicVar, view));
+    public wjc(Context context) {
+        this.a = y40.e(context, 2131231916);
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.c0((kic) obj, (View) obj2);
+    public final void draw(Canvas canvas) {
+        Paint paint = this.b;
+        canvas.drawRoundRect(this.c, cm.M(10.0f), cm.M(10.0f), paint);
+        this.a.draw(canvas);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.c.set(rect);
+        int centerX = rect.centerX() - cm.M(12.0f);
+        int centerY = rect.centerY() - cm.M(12.0f);
+        this.a.setBounds(centerX, centerY, cm.M(24.0f) + centerX, cm.M(24.0f) + centerY);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

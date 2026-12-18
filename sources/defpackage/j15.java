@@ -1,106 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public final class j15 extends FrameLayout {
-    public final byte a = 0;
-    public float b;
-    public final KeyEvent.Callback c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class j15 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final m15 b;
 
-    public j15(Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = 1.0f;
-        this.c = linearLayout;
-        addView(linearLayout);
-    }
-
-    public final void a(float f) {
-        this.b = f;
-        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
-        requestLayout();
-        invalidate();
+    public j15(m15 m15Var, byte b) {
+        this.a = b;
+        this.b = m15Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        m15 m15Var = this.b;
+        switch (b) {
             case 0:
-                float f = this.b;
-                if (f >= 1.0f) {
-                    return super.drawChild(canvas, view, j);
-                }
-                float max = Math.max(0.01f, f);
-                canvas.save();
-                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
+                super.onAnimationEnd(animator);
+                m15Var.b.d = 0.0f;
+                m15Var.h0 = null;
+                m15Var.j(m15Var.P);
+                return;
             case 1:
-                super.onAttachedToWindow();
-                e41.a(((ecb) this.c).c, new dz(this, (byte) 21));
+                super.onAnimationEnd(animator);
+                m15Var.b.d = 0.0f;
+                m15Var.h0 = null;
+                m15Var.j(m15Var.P);
+                return;
+            case 2:
+                super.onAnimationEnd(animator);
+                m15Var.b.d = 0.0f;
+                m15Var.h0 = null;
+                m15Var.j(m15Var.P);
                 return;
             default:
-                super.onAttachedToWindow();
+                super.onAnimationEnd(animator);
+                m15Var.b.d = 0.0f;
+                m15Var.h0 = null;
+                m15Var.j(m15Var.P);
                 return;
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                super.onDetachedFromWindow();
-                e41.h(((ecb) this.c).c);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int round = Math.round(bm.M(4.0f) * this.b);
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
-                setMeasuredDimension(Math.round((bm.M(4.0f) + linearLayout.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    public j15(ecb ecbVar, Context context, float f) {
-        super(context);
-        this.c = ecbVar;
-        this.b = f;
     }
 }

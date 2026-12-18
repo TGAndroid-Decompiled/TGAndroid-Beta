@@ -1,186 +1,422 @@
 package defpackage;
 
-import java.io.BufferedInputStream;
-import java.io.FilterInputStream;
-import java.io.IOException;
-public final class mp6 extends FilterInputStream {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public class mp6 extends View {
+    public final float H;
+    public float I;
+    public StaticLayout J;
+    public float K;
+    public float L;
+    public final int M;
+    public final int N;
+    public boolean O;
+    public boolean P;
+    public float Q;
+    public float R;
+    public final RectF S;
+    private final Path T;
+    public final hn U;
+    public int a;
+    public String b;
+    public boolean c;
+    public final RectF d;
+    public final TextPaint e;
+    public final Paint f;
+    public final Drawable h;
+    public boolean n;
+    public final ImageReceiver r;
+    public final ImageReceiver s;
+    public TLRPC.Document w;
+    public TLRPC.Document x;
+    public boolean y;
 
-    public mp6(BufferedInputStream bufferedInputStream, byte b) {
-        super(bufferedInputStream);
-        this.a = b;
+    public mp6(Context context, float f) {
+        super(context);
+        this.b = "";
+        this.d = new RectF(4.0f, 4.33f, 7.66f, 3.0f);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        this.f = new Paint(1);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.r = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.s = imageReceiver2;
+        this.I = 1.0f;
+        this.S = new RectF();
+        this.T = new Path();
+        this.U = new hn(350L, this, i83.h);
+        this.H = f;
+        imageReceiver.E0 = true;
+        imageReceiver.N0 = true;
+        imageReceiver2.E0 = true;
+        imageReceiver2.N0 = true;
+        int i = (int) (3.0f * f);
+        this.M = i;
+        int i2 = (int) (1.0f * f);
+        this.N = i2;
+        setPadding(i, i2, i, i2);
+        this.h = y40.e(context, 2131231657);
+        textPaint.setTextSize(f * 24.0f);
+        textPaint.setTypeface(cm.q1("fonts/rcondensedbold.ttf"));
+        v18.i(this);
     }
 
-    public static int a(int i) {
-        if (i >= 48 && i <= 57) {
-            return i - 48;
-        }
-        if (i >= 65 && i <= 70) {
-            return i - 55;
-        }
-        if (i >= 97 && i <= 102) {
-            return i - 87;
-        }
-        return 0;
+    public static org.telegram.tgnet.TLRPC.Document b(org.telegram.tgnet.TLRPC.TL_messages_stickerSet r8, java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mp6.b(org.telegram.tgnet.TLRPC$TL_messages_stickerSet, java.lang.String):org.telegram.tgnet.TLRPC$Document");
     }
 
-    public final void b(int i, byte[] bArr) {
-        int i2 = 0;
-        while (i2 < i) {
-            int read = read(bArr, i2, i - i2);
-            if (read > 0) {
-                i2 += read;
-            } else {
-                throw new qx5(i2);
+    public static or5 c(String str) {
+        i14 f = m14.f(str);
+        if (f instanceof l14) {
+            ((l14) f).a = false;
+        }
+        if (f == null) {
+            return null;
+        }
+        return new or5(f, (byte) 6);
+    }
+
+    public final void a(Canvas canvas) {
+        float f;
+        f();
+        if (this.J == null) {
+            return;
+        }
+        int i = this.M;
+        float f2 = i;
+        int i2 = this.N;
+        float f3 = i2;
+        RectF rectF = this.S;
+        rectF.set(f2, f3, this.Q + f2, this.R + f3);
+        float f4 = this.R * 0.2f;
+        canvas.drawRoundRect(rectF, f4, f4, this.f);
+        boolean z = this.n;
+        float f5 = this.H;
+        RectF rectF2 = this.d;
+        if (z) {
+            float d = this.U.d(this.P);
+            if (d > 0.0f) {
+                float e = cyb.e(rectF2.left, 2.25f, f5, f2);
+                float f6 = f5 * 21.33f;
+                float x = fr1.x(this.R, f6, 2.0f, f3);
+                ImageReceiver imageReceiver = this.s;
+                imageReceiver.h0(e, x, f6, f6);
+                canvas.save();
+                canvas.scale(1.2f, 1.2f, imageReceiver.q(), imageReceiver.r());
+                imageReceiver.setAlpha(d);
+                imageReceiver.g(canvas);
+                canvas.restore();
             }
+            if (d < 1.0f) {
+                float e2 = cyb.e(rectF2.left, 2.25f, f5, f2);
+                float f7 = f5 * 21.33f;
+                float x2 = fr1.x(this.R, f7, 2.0f, f3);
+                ImageReceiver imageReceiver2 = this.r;
+                imageReceiver2.h0(e2, x2, f7, f7);
+                canvas.save();
+                canvas.scale(1.2f, 1.2f, imageReceiver2.q(), imageReceiver2.r());
+                imageReceiver2.setAlpha(1.0f - d);
+                imageReceiver2.g(canvas);
+                canvas.restore();
+            }
+        } else if (!this.y) {
+            float f8 = rectF2.left;
+            float f9 = this.R;
+            float f10 = f5 * 21.33f;
+            Drawable drawable = this.h;
+            drawable.setBounds(((int) (f8 * f5)) + i, ((int) ((f9 - f10) / 2.0f)) + i2, i + ((int) ((f8 + 21.33f) * f5)), i2 + ((int) ((f10 + f9) / 2.0f)));
+            drawable.draw(canvas);
         }
+        canvas.save();
+        float f11 = rectF2.left;
+        if (!this.n && !this.y) {
+            f = 0.0f;
+        } else {
+            f = 2.25f;
+        }
+        canvas.translate(((f11 + f + 21.33f + 3.25f) * f5) + f2, (this.R / 2.0f) + f3);
+        float f12 = this.I;
+        canvas.scale(f12, f12);
+        canvas.translate(-this.L, (-this.J.getHeight()) / 2.0f);
+        this.J.draw(canvas);
+        canvas.restore();
     }
 
-    public final bad c() {
+    public final void d(int i, final String str) {
         boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        byte[] bArr;
-        byte[] bArr2 = new byte[8];
-        try {
-            b(2, bArr2);
-            byte b = bArr2[0];
-            if ((b & 128) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((b & 64) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if ((b & 32) != 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if ((b & 16) != 0) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            int i = b & 15;
-            byte b2 = bArr2[1];
-            if ((b2 & 128) != 0) {
-                z5 = true;
-            } else {
-                z5 = false;
-            }
-            long j = b2 & Byte.MAX_VALUE;
-            if (j == 126) {
-                b(2, bArr2);
-                j = ((bArr2[0] & 255) << 8) | (bArr2[1] & 255);
-            } else if (j == 127) {
-                b(8, bArr2);
-                byte b3 = bArr2[0];
-                if ((b3 & 128) == 0) {
-                    j = ((b3 & 255) << 56) | ((bArr2[1] & 255) << 48) | ((bArr2[2] & 255) << 40) | ((bArr2[3] & 255) << 32) | ((bArr2[4] & 255) << 24) | ((bArr2[5] & 255) << 16) | ((bArr2[6] & 255) << 8) | (bArr2[7] & 255);
-                } else {
-                    throw new y9d(21, "The payload length of a frame is invalid.");
+        boolean isEmpty = TextUtils.isEmpty(str);
+        ImageReceiver imageReceiver = this.s;
+        ImageReceiver imageReceiver2 = this.r;
+        if (isEmpty) {
+            this.n = false;
+            this.w = null;
+            this.x = null;
+            imageReceiver2.f();
+            imageReceiver.f();
+            z = true;
+        } else {
+            this.n = true;
+            this.w = null;
+            this.x = null;
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+            tL_inputStickerSetShortName.short_name = "StaticEmoji";
+            l47.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new yvc(this) {
+                public final mp6 b;
+
+                {
+                    this.b = this;
                 }
-            }
-            byte[] bArr3 = null;
-            if (z5) {
-                bArr = new byte[4];
-                b(4, bArr);
-            } else {
-                bArr = null;
-            }
-            if (2147483647L >= j) {
-                if (j != 0) {
-                    int i2 = (int) j;
-                    try {
-                        byte[] bArr4 = new byte[i2];
-                        b(i2, bArr4);
-                        if (z5 && bArr != null && bArr.length >= 4) {
-                            for (int i3 = 0; i3 < i2; i3++) {
-                                bArr4[i3] = (byte) (bArr4[i3] ^ bArr[i3 % 4]);
+
+                @Override
+                public final void a(Object obj) {
+                    byte b = r3;
+                    String str2 = str;
+                    mp6 mp6Var = this.b;
+                    switch (b) {
+                        case 0:
+                            mp6Var.getClass();
+                            TLRPC.Document b2 = mp6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            mp6Var.w = b2;
+                            mp6Var.r.c0(qy5.b(b2), "80_80", mp6.c(str2), null, null, 0);
+                            mp6Var.s.X(qy5.b(mp6Var.x), "80_80", qy5.b(mp6Var.w), "80_80", null, null, mp6.c(str2), 0L, null, null, 0);
+                            return;
+                        default:
+                            mp6Var.getClass();
+                            TLRPC.Document b3 = mp6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            mp6Var.x = b3;
+                            if (b3 != null) {
+                                mp6Var.s.X(qy5.b(b3), "80_80", qy5.b(mp6Var.w), "80_80", null, null, mp6.c(str2), 0L, null, null, 0);
+                                return;
                             }
-                        }
-                        bArr3 = bArr4;
-                    } catch (OutOfMemoryError e) {
-                        try {
-                            skip(j);
-                        } catch (IOException unused) {
-                        }
-                        throw new y9d(23, "OutOfMemoryError occurred during a trial to allocate a memory area for a frame's payload: " + e.getMessage(), e);
+                            return;
                     }
                 }
-                ?? obj = new Object();
-                obj.a = z;
-                obj.b = z2;
-                obj.c = z3;
-                obj.d = z4;
-                obj.e = i;
-                obj.f = z5;
-                obj.c(bArr3);
-                return obj;
+            });
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
+            tL_inputStickerSetShortName2.short_name = "RestrictedEmoji";
+            l47.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new yvc(this) {
+                public final mp6 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void a(Object obj) {
+                    byte b = r3;
+                    String str2 = str;
+                    mp6 mp6Var = this.b;
+                    switch (b) {
+                        case 0:
+                            mp6Var.getClass();
+                            TLRPC.Document b2 = mp6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            mp6Var.w = b2;
+                            mp6Var.r.c0(qy5.b(b2), "80_80", mp6.c(str2), null, null, 0);
+                            mp6Var.s.X(qy5.b(mp6Var.x), "80_80", qy5.b(mp6Var.w), "80_80", null, null, mp6.c(str2), 0L, null, null, 0);
+                            return;
+                        default:
+                            mp6Var.getClass();
+                            TLRPC.Document b3 = mp6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            mp6Var.x = b3;
+                            if (b3 != null) {
+                                mp6Var.s.X(qy5.b(b3), "80_80", qy5.b(mp6Var.w), "80_80", null, null, mp6.c(str2), 0L, null, null, 0);
+                                return;
+                            }
+                            return;
+                    }
+                }
+            });
+            z = true;
+            imageReceiver2.c0(qy5.b(this.w), "80_80", c(str), null, null, 0);
+            imageReceiver.X(qy5.b(this.x), "80_80", qy5.b(this.w), "80_80", null, null, c(str), 0L, null, null, 0);
+        }
+        this.c = z;
+        requestLayout();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        a(canvas);
+    }
+
+    public final void e(int i, int i2) {
+        int i3 = -16777216;
+        Paint paint = this.f;
+        Drawable drawable = this.h;
+        TextPaint textPaint = this.e;
+        if (i == 0) {
+            paint.setColor(-16777216);
+            textPaint.setColor(-1);
+            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        } else if (i == 1) {
+            paint.setColor(1275068416);
+            textPaint.setColor(-1);
+            drawable.setColorFilter(null);
+        } else if (i == 2) {
+            paint.setColor(-1);
+            textPaint.setColor(-16777216);
+            drawable.setColorFilter(null);
+        } else {
+            paint.setColor(i2);
+            if (cm.B(i2) < 0.721f) {
+                i3 = -1;
             }
-            try {
-                skip(j);
-            } catch (IOException unused2) {
-            }
-            throw new y9d(22, "The payload length of a frame exceeds the maximum array size in Java.");
-        } catch (qx5 e2) {
-            if (e2.b == 0) {
-                throw new y9d(48, "No more WebSocket frame from the server.");
-            }
-            throw e2;
+            textPaint.setColor(i3);
+            drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
+        }
+        invalidate();
+    }
+
+    public final void f() {
+        float f;
+        float f2;
+        float min;
+        if (!this.c) {
+            return;
+        }
+        String str = this.b;
+        TextPaint textPaint = this.e;
+        float measureText = textPaint.measureText(str);
+        int i = this.a;
+        int i2 = this.M;
+        float f3 = (i - i2) - i2;
+        RectF rectF = this.d;
+        float f4 = rectF.left;
+        float f5 = 2.25f;
+        if (!this.n && !this.y) {
+            f = 0.0f;
+        } else {
+            f = 2.25f;
+        }
+        float f6 = this.H;
+        float f7 = f3 - (((((f4 + f) + 21.33f) + 3.25f) + rectF.right) * f6);
+        float min2 = Math.min(1.0f, f7 / measureText);
+        this.I = min2;
+        if (min2 < 0.4f) {
+            f2 = 1.0f;
+            String str2 = this.b;
+            this.J = new StaticLayout(str2, textPaint, pr5.a(str2, textPaint), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        } else {
+            f2 = 1.0f;
+            this.J = new StaticLayout(this.b, textPaint, (int) Math.ceil(measureText), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        this.K = 0.0f;
+        this.L = Float.MAX_VALUE;
+        for (int i3 = 0; i3 < this.J.getLineCount(); i3++) {
+            this.K = Math.max(this.K, this.J.getLineWidth(i3));
+            this.L = Math.min(this.L, this.J.getLineLeft(i3));
+        }
+        if (this.J.getLineCount() > 2) {
+            min = 0.3f;
+            this.I = 0.3f;
+        } else {
+            min = Math.min(f2, f7 / this.K);
+            this.I = min;
+        }
+        float f8 = rectF.left;
+        if (!this.n && !this.y) {
+            f5 = 0.0f;
+        }
+        this.Q = (this.K * min) + ((f8 + f5 + 21.33f + 3.25f + rectF.right) * f6);
+        this.R = Math.max(f6 * 21.33f, this.J.getHeight() * this.I) + ((rectF.top + rectF.bottom) * f6);
+        this.c = false;
+    }
+
+    public TLRPC.Document getCodeEmojiDocument() {
+        TLRPC.Document document;
+        if (this.P && (document = this.x) != null) {
+            return document;
+        }
+        return this.w;
+    }
+
+    public int getHeightInternal() {
+        int round = Math.round(this.R);
+        int i = this.N;
+        return round + i + i;
+    }
+
+    public float getRadius() {
+        return this.R * 0.2f;
+    }
+
+    public String getText() {
+        return this.b;
+    }
+
+    public int getTypesCount() {
+        return 4;
+    }
+
+    public int getWidthInternal() {
+        int round = Math.round(this.Q);
+        int i = this.M;
+        return round + i + i;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.O = true;
+        if (this.P) {
+            this.s.H();
+        } else {
+            this.r.H();
         }
     }
 
     @Override
-    public final int read() {
-        switch (this.a) {
-            case 0:
-                int read = ((FilterInputStream) this).in.read();
-                if (read == 61) {
-                    int read2 = ((FilterInputStream) this).in.read();
-                    int read3 = ((FilterInputStream) this).in.read();
-                    if (read2 == -1 || read3 == -1) {
-                        return -1;
-                    }
-                    if (read2 == 13 && read3 == 10) {
-                        return read();
-                    }
-                    if (read2 != 10 && read3 != 10) {
-                        return a(read3) | (a(read2) << 4);
-                    }
-                    return read3;
-                }
-                return read;
-            default:
-                return super.read();
-        }
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.O = false;
+        this.r.J();
+        this.s.J();
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    int read = read();
-                    if (read == -1) {
-                        if (i3 == 0) {
-                            return -1;
-                        }
-                        return i3;
-                    }
-                    bArr[i + i4] = (byte) read;
-                    i3++;
-                }
-                return i3;
-            default:
-                return super.read(bArr, i, i2);
+    public final void onMeasure(int i, int i2) {
+        f();
+        setMeasuredDimension(getWidthInternal(), getHeightInternal());
+    }
+
+    public void setIsVideo(boolean z) {
+        if (this.P != z && this.O) {
+            ImageReceiver imageReceiver = this.s;
+            ImageReceiver imageReceiver2 = this.r;
+            if (z) {
+                imageReceiver2.J();
+                imageReceiver.H();
+            } else {
+                imageReceiver2.H();
+                imageReceiver.J();
+            }
         }
+        this.P = z;
+        invalidate();
+    }
+
+    public void setMaxWidth(int i) {
+        this.a = i;
+        this.c = true;
+    }
+
+    public void setText(String str) {
+        this.b = str;
+        this.c = true;
+        requestLayout();
     }
 }

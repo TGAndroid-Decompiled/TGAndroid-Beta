@@ -1,25 +1,30 @@
 package defpackage;
-public final class kw3 {
-    public static final kw3 a;
-    public static final kw3 b;
-    public static final kw3 c;
-    public static final kw3[] d;
+public final class kw3 implements i13 {
+    public final i13 a;
+    public final Throwable b;
 
-    static {
-        ?? r0 = new Enum("NONE", 0);
-        a = r0;
-        ?? r1 = new Enum("VERTICAL", 1);
-        b = r1;
-        ?? r3 = new Enum("FULL", 2);
-        c = r3;
-        d = new kw3[]{r0, r1, r3};
+    public kw3(i13 i13Var, Throwable th) {
+        this.a = i13Var;
+        this.b = th;
     }
 
-    public static kw3 valueOf(String str) {
-        return (kw3) Enum.valueOf(kw3.class, str);
+    @Override
+    public final Object fold(Object obj, l05 l05Var) {
+        return this.a.fold(obj, l05Var);
     }
 
-    public static kw3[] values() {
-        return (kw3[]) d.clone();
+    @Override
+    public final g13 get(h13 h13Var) {
+        return this.a.get(h13Var);
+    }
+
+    @Override
+    public final i13 minusKey(h13 h13Var) {
+        return this.a.minusKey(h13Var);
+    }
+
+    @Override
+    public final i13 plus(i13 i13Var) {
+        return this.a.plus(i13Var);
     }
 }

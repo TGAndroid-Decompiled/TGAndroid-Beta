@@ -1,92 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-public final class u0b extends r4b {
-    public final float[] I0;
-    Path J0;
-    public final float[] K0;
-    public final a1b L0;
+import java.util.LinkedHashSet;
+import java.util.Set;
+public final class u0b {
+    public final xb3 a;
+    public final v0b b;
+    public final Context c;
+    public final String d;
+    public final bzb e;
+    public final LinkedHashSet f;
 
-    public u0b(a1b a1bVar, Context context, cyb cybVar, bfa bfaVar, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6) {
-        super(context, cybVar, bfaVar, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
-        this.L0 = a1bVar;
-        this.I0 = new float[3];
-        this.J0 = new Path();
-        this.K0 = new float[8];
-    }
-
-    @Override
-    public final void d(w3b w3bVar) {
-        super.d(w3bVar);
-        this.L0.X0(true);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.J0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getFinalHeight() {
-        return bm.M(315.0f);
-    }
-
-    @Override
-    public final float getRealHeight() {
-        return bm.M(315.0f);
-    }
-
-    @Override
-    public final void k(int i) {
-        p91[] p91VarArr;
-        a1b a1bVar = this.L0;
-        ImageView imageView = a1bVar.e2;
-        ImageView imageView2 = a1bVar.d2;
-        if (imageView2 != null && gyb.F1(imageView2.getBackground(), i, false)) {
-            imageView2.invalidate();
+    public u0b(Context context, String str, Set set, xb3 xb3Var, v0b v0bVar) {
+        LinkedHashSet linkedHashSet;
+        set.getClass();
+        mz8 mz8Var = new mz8((byte) 1, context, str);
+        this.a = xb3Var;
+        this.b = v0bVar;
+        this.c = context;
+        this.d = str;
+        this.e = new bzb(mz8Var);
+        if (set == x0b.a) {
+            linkedHashSet = null;
+        } else {
+            linkedHashSet = new LinkedHashSet(set);
         }
-        if (imageView != null && gyb.F1(imageView.getBackground(), i, false)) {
-            imageView.invalidate();
-        }
-        for (p91 p91Var : a1bVar.Q1) {
-            Drawable background = p91Var.getBackground();
-            jo joVar = (jo) p91Var.d;
-            if (gyb.F1(background, i, false)) {
-                p91Var.invalidate();
-            }
-            int f = hp2.f(0.33f, i, -1);
-            float[] fArr = this.I0;
-            Color.colorToHSV(f, fArr);
-            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
-            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
-            int HSVToColor = Color.HSVToColor(fArr);
-            if (joVar.getSizeableBackground() instanceof h4b) {
-                ((h4b) joVar.getSizeableBackground()).b.setColor(HSVToColor);
-                joVar.invalidate();
-            } else if (gyb.F1(joVar.getSizeableBackground(), HSVToColor, false)) {
-                joVar.invalidate();
-            }
-        }
+        this.f = linkedHashSet;
     }
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = bm.M(12.0f);
-        float[] fArr = this.K0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.J0.rewind();
-        this.J0.addRoundRect(0.0f, 0.0f, i, i2, this.K0, Path.Direction.CW);
+    public final java.lang.Object a(java.lang.Object r5, defpackage.w03 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u0b.a(java.lang.Object, w03):java.lang.Object");
     }
 }

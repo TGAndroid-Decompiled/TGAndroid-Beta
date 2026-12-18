@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class bpe {
-    public static b03 a(b03 b03Var, c03 c03Var) {
-        c03Var.getClass();
-        if (gy5.a(b03Var.getKey(), c03Var)) {
-            return b03Var;
-        }
-        return null;
+public final class bpe implements j58 {
+    public static final bpe a = new Object();
+
+    static {
+        cyb.w(cyb.l(nxd.class, new mwd(1)));
     }
 
-    public static d03 b(b03 b03Var, c03 c03Var) {
-        c03Var.getClass();
-        if (gy5.a(b03Var.getKey(), c03Var)) {
-            return v54.a;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return b03Var;
-    }
-
-    public static d03 c(b03 b03Var, d03 d03Var) {
-        d03Var.getClass();
-        if (d03Var == v54.a) {
-            return b03Var;
-        }
-        return (d03) d03Var.fold(b03Var, new jp2((byte) 1));
+        throw new ClassCastException();
     }
 }

@@ -1,57 +1,88 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.util.ArrayDeque;
-import java.util.Arrays;
-public abstract class v61 {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
-        }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
-        }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+public class v61 {
+    public View a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public byte e;
+    public Runnable f;
+    public ValueAnimator g;
+    public final float h;
+    public boolean i;
+    public float j;
+
+    public v61(hc8 hc8Var) {
+        this.e = (byte) 0;
+        this.h = 1.0f;
+        this.a = hc8Var;
+        this.b = 1.5f;
+        this.c = 1.0f;
+        this.d = 2.0f;
     }
 
-    public static byte[] b(InputStream inputStream) {
-        int i;
-        inputStream.getClass();
-        ArrayDeque arrayDeque = new ArrayDeque(20);
-        int i2 = 128;
-        int i3 = 0;
-        while (i3 < 2147483639) {
-            int min = Math.min(i2, 2147483639 - i3);
-            byte[] bArr = new byte[min];
-            arrayDeque.add(bArr);
-            int i4 = 0;
-            while (i4 < min) {
-                int read = inputStream.read(bArr, i4, min - i4);
-                if (read == -1) {
-                    return a(arrayDeque, i3);
-                }
-                i4 += read;
-                i3 += read;
+    public final float a(float f) {
+        return nk4.z(1.0f, this.j, f, 1.0f - f) * this.h;
+    }
+
+    public void b() {
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
+        }
+        Runnable runnable = this.f;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public final void c(boolean z) {
+        float f;
+        if (this.i != z) {
+            this.i = z;
+            ValueAnimator valueAnimator = this.g;
+            this.g = null;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-            if (i2 < 4096) {
-                i = 4;
+            float f2 = this.j;
+            if (z) {
+                f = 1.0f;
             } else {
-                i = 2;
+                f = 0.0f;
             }
-            i2 = j1f.d(i2 * i);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.g = ofFloat;
+            ofFloat.addUpdateListener(new f0(this, (byte) 23));
+            this.g.addListener(new a8((byte) 8, this, z));
+            boolean z2 = this.i;
+            ValueAnimator valueAnimator2 = this.g;
+            if (z2) {
+                valueAnimator2.setInterpolator(i83.f);
+                this.g.setDuration(this.b * 60.0f);
+                this.g.setStartDelay(0L);
+            } else {
+                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
+                this.g.setDuration(this.c * 350.0f);
+                this.g.setStartDelay(this.e);
+            }
+            this.g.start();
         }
-        if (inputStream.read() == -1) {
-            return a(arrayDeque, 2147483639);
-        }
-        throw new OutOfMemoryError("input is too large to fit in a byte array");
+    }
+
+    public v61(View view, float f, float f2) {
+        this.e = (byte) 0;
+        this.h = 1.0f;
+        this.a = view;
+        this.c = f;
+        this.b = f;
+        this.d = f2;
+    }
+
+    public v61(View view) {
+        this(view, 1.0f, 5.0f);
     }
 }

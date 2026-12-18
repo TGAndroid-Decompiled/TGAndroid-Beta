@@ -1,34 +1,50 @@
 package defpackage;
 
-import android.content.DialogInterface;
 import java.lang.ref.WeakReference;
-public final class vk0 implements DialogInterface.OnClickListener {
-    public final byte a = 1;
-    public final Object b;
+public final class vk0 implements Runnable {
+    public final byte a;
+    public final WeakReference b;
 
-    public vk0(wk0 wk0Var) {
-        this.b = new WeakReference(wk0Var);
-    }
-
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        byte b = this.a;
-        Object obj = this.b;
+    public vk0(hl0 hl0Var, byte b) {
+        this.a = b;
         switch (b) {
-            case 0:
-                WeakReference weakReference = (WeakReference) obj;
-                if (weakReference.get() != null) {
-                    ((wk0) weakReference.get()).e(true);
-                    return;
-                }
+            case 2:
+                this.b = new WeakReference(hl0Var);
                 return;
             default:
-                ((bm4) obj).D0.e(true);
+                this.b = new WeakReference(hl0Var);
                 return;
         }
     }
 
-    public vk0(bm4 bm4Var) {
-        this.b = bm4Var;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        WeakReference weakReference = this.b;
+        switch (b) {
+            case 0:
+                if (weakReference.get() != null) {
+                    ((wk0) weakReference.get()).Y();
+                    return;
+                }
+                return;
+            case 1:
+                if (weakReference.get() != null) {
+                    ((hl0) weakReference.get()).n = false;
+                    return;
+                }
+                return;
+            default:
+                if (weakReference.get() != null) {
+                    ((hl0) weakReference.get()).o = false;
+                    return;
+                }
+                return;
+        }
+    }
+
+    public vk0(wk0 wk0Var) {
+        this.a = (byte) 0;
+        this.b = new WeakReference(wk0Var);
     }
 }

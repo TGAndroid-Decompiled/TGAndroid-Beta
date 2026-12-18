@@ -1,16 +1,22 @@
 package defpackage;
-public final class qn5 {
-    public final long a;
-    public final boolean b;
-    public final long c;
-    public final long d;
-    public final boolean e;
 
-    public qn5(long j, boolean z, long j2, long j3, boolean z2) {
-        this.a = j;
-        this.b = z;
-        this.c = j2;
-        this.d = j3;
-        this.e = z2;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qn5 implements Comparator {
+    public static String a(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.User) {
+            TLRPC.User user = (TLRPC.User) tLObject;
+            return gz2.m(0, user.first_name, user.last_name);
+        } else if (tLObject instanceof TLRPC.Chat) {
+            return ((TLRPC.Chat) tLObject).title;
+        } else {
+            return "";
+        }
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return a((TLObject) obj).compareTo(a((TLObject) obj2));
     }
 }

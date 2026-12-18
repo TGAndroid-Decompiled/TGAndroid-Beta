@@ -1,13 +1,19 @@
 package defpackage;
+public final class ci2 implements rvc {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public interface ci2 {
-    void a(TLRPC.User user);
+    public ci2(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
+    }
 
-    void b(long j);
-
-    void c(long j, TLObject tLObject);
-
-    void d(long j);
+    @Override
+    public final void a(java.lang.Object r12, java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ci2.a(java.lang.Object, java.lang.Object):void");
+    }
 }

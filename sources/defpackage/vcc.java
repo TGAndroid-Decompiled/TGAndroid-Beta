@@ -1,606 +1,159 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.OvalShape;
-import android.os.Build;
-import android.os.SystemClock;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.PathInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.LaunchActivity;
-public final class vcc extends FrameLayout implements zxb {
-    public final Drawable E;
-    public final Drawable F;
-    public final x5d G;
-    public final Paint H;
-    private final Path I;
-    public final GradientDrawable J;
-    public float K;
-    public float L;
-    public pza M;
-    public final z4d N;
-    public long O;
-    public ValueAnimator P;
-    public float Q;
-    public boolean R;
-    public boolean S;
-    public boolean T;
-    public boolean U;
-    public boolean V;
-    public TL_wallet.walletTransaction W;
-    public final int a;
-    public final LinearLayout a0;
-    public final cyb b;
-    public final mf0 b0;
-    public final ad0 c;
-    public Drawable c0;
-    public final ImageView d;
-    public final TextView d0;
-    public final mf0 e;
-    public final TextView e0;
-    public final ImageView f;
-    public boolean f0;
-    public boolean g0;
-    public final GradientDrawable h;
-    public boolean h0;
-    public boolean i0;
-    public ShapeDrawable j0;
-    public boolean k0;
-    public boolean l0;
-    public boolean n;
-    public final wrb r;
-    public final TextView s;
-    public final TextView w;
-    public final TextView x;
-    public final TextView y;
+import java.util.Arrays;
+public final class vcc {
+    public static final char[] r;
+    public static final int[] s = {8364, 129, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, 352, 8249, 338, 141, 381, 143, 144, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 732, 8482, 353, 8250, 339, 157, 382, 376};
+    public final qm1 a;
+    public final kd8 b;
+    public b66 d;
+    public qcc i;
+    public final pcc j;
+    public final occ k;
+    public final kcc l;
+    public final mcc m;
+    public final lcc n;
+    public String o;
+    public final int[] p;
+    public final int[] q;
+    public lfc c = lfc.a;
+    public boolean e = false;
+    public String f = null;
+    public final StringBuilder g = new StringBuilder(1024);
+    public final StringBuilder h = new StringBuilder(1024);
 
-    public vcc(int i, cyb cybVar, Context context) {
-        super(context);
-        this.c = new ad0((cyb) null);
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        this.h = gradientDrawable;
-        this.r = new wrb(this, (byte) 20);
-        this.H = new Paint(1);
-        this.I = new Path();
-        GradientDrawable gradientDrawable2 = new GradientDrawable();
-        this.J = gradientDrawable2;
-        this.N = new z4d();
-        this.a = i;
-        this.b = cybVar;
-        setWillNotDraw(false);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        addView(imageView, l3f.d(46, 46.0f, 51, 13.0f, 12.0f, 0.0f, 15.0f));
-        mf0 mf0Var = new mf0(context);
-        this.e = mf0Var;
-        mf0Var.setRoundRadius(bm.M(23.0f));
-        addView(mf0Var, l3f.d(46, 46.0f, 51, 13.0f, 12.0f, 0.0f, 15.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.f = imageView2;
-        imageView2.setScaleType(scaleType);
-        imageView2.setImageResource(2131232242);
-        imageView2.setColorFilter(-1);
-        imageView2.setVisibility(8);
-        gradientDrawable.setShape(1);
-        gradientDrawable.setColor(-15431455);
-        imageView2.setBackground(gradientDrawable);
-        addView(imageView2, l3f.d(20, 20.0f, 51, 41.0f, 40.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, l3f.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        linearLayout2.setGravity(16);
-        linearLayout.addView(linearLayout2, l3f.l(1.0f, 0, -2));
-        TextView textView = new TextView(context);
-        this.s = textView;
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(16);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(bm.q1("fonts/rmedium.ttf"));
-        textView.setMaxWidth(bm.M(120.0f));
-        TextView m = ft8.m(linearLayout2, textView, l3f.k(0.0f, 9.0f, 0.0f, 0.0f, -1, 18), context);
-        this.w = m;
-        m.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        m.setEllipsize(truncateAt);
-        m.setIncludeFontPadding(false);
-        m.setGravity(16);
-        m.setTextSize(1, 13.0f);
-        TextView m2 = ft8.m(linearLayout2, m, l3f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 16), context);
-        this.x = m2;
-        m2.setSingleLine(true);
-        m2.setEllipsize(truncateAt);
-        m2.setIncludeFontPadding(false);
-        m2.setGravity(16);
-        m2.setTextSize(1, 13.0f);
-        linearLayout2.addView(m2, l3f.k(0.0f, 2.0f, 0.0f, 10.0f, -1, 16));
-        LinearLayout linearLayout3 = new LinearLayout(context);
-        this.a0 = linearLayout3;
-        linearLayout3.setOrientation(0);
-        linearLayout2.addView(linearLayout3, l3f.k(0.0f, -2.0f, 0.0f, 8.0f, -2, -2));
-        mf0 mf0Var2 = new mf0(context);
-        this.b0 = mf0Var2;
-        mf0Var2.setRoundRadius(bm.M(8.0f));
-        linearLayout3.addView(mf0Var2, l3f.t(40, 40, 51, 2, 2, 6, 2));
-        LinearLayout linearLayout4 = new LinearLayout(context);
-        linearLayout4.setOrientation(1);
-        linearLayout3.addView(linearLayout4, l3f.q(0, -1, 1.0f, 51, 0, 2, 10, 2));
-        TextView textView2 = new TextView(context);
-        this.d0 = textView2;
-        ft8.w(textView2, 1, 14.0f);
-        TextView m3 = ft8.m(linearLayout4, textView2, l3f.t(-1, -2, 55, 0, 0, 0, 0), context);
-        this.e0 = m3;
-        m3.setTextSize(1, 14.0f);
-        linearLayout4.addView(m3, l3f.t(-1, -2, 55, 0, 0, 0, 0));
-        x5d x5dVar = new x5d(context);
-        this.G = x5dVar;
-        this.y = x5dVar.a;
-        Drawable e = o40.e(context, 2131232854);
-        this.E = e;
-        e.setBounds(0, 0, bm.M(16.0f), bm.M(16.0f));
-        Drawable e2 = o40.e(context, 2131232870);
-        this.F = e2;
-        e2.setBounds(0, 0, bm.M(16.0f), bm.M(16.0f));
-        linearLayout.addView(x5dVar, l3f.q(-2, -1, 0.0f, 53, 8, 0, 0, 0));
-        setClipChildren(false);
-        setClipToPadding(false);
-        gradientDrawable2.setCornerRadius(bm.M(16.0f));
-        setBackground(gradientDrawable2);
-        updateColors();
+    static {
+        char[] cArr = {'\t', '\n', '\r', '\f', ' ', '<', '&'};
+        r = cArr;
+        Arrays.sort(cArr);
     }
 
-    private void setDateBelowNft(boolean z) {
-        boolean z2;
-        float f;
-        float f2;
-        View view = this.x;
-        LinearLayout linearLayout = (LinearLayout) view.getParent();
-        if (linearLayout != null) {
-            int indexOfChild = linearLayout.indexOfChild(view);
-            View view2 = this.a0;
-            if (indexOfChild > linearLayout.indexOfChild(view2)) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z2 != z) {
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
-                LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) view2.getLayoutParams();
-                linearLayout.removeView(view);
-                linearLayout.addView(view, linearLayout.indexOfChild(view2) + (z ? 1 : 0), layoutParams);
-                if (z) {
-                    f = 4.0f;
-                } else {
-                    f = -2.0f;
-                }
-                layoutParams2.topMargin = bm.M(f);
-                if (z) {
-                    f2 = 2.0f;
-                } else {
-                    f2 = 8.0f;
-                }
-                layoutParams2.bottomMargin = bm.M(f2);
-                layoutParams.topMargin = bm.M(2.0f);
-                layoutParams.bottomMargin = bm.M(10.0f);
-            }
+    public vcc(qm1 qm1Var, kd8 kd8Var) {
+        ?? qccVar = new qcc(2);
+        qccVar.m = new uz();
+        this.j = qccVar;
+        this.k = new qcc(3);
+        this.l = new b66(5, (byte) 2);
+        this.m = new mcc();
+        this.n = new lcc();
+        this.p = new int[1];
+        this.q = new int[2];
+        this.a = qm1Var;
+        this.b = kd8Var;
+    }
+
+    public final void a(lfc lfcVar) {
+        this.a.a();
+        this.c = lfcVar;
+    }
+
+    public final void b(String str) {
+        kd8 kd8Var = this.b;
+        if (kd8Var.size() < 0) {
+            qm1 qm1Var = this.a;
+            kd8Var.add(new tt5(qm1Var.f + qm1Var.e, "Invalid character reference: %s", new Object[]{str}));
         }
     }
 
-    private void setIconColor(bs5 bs5Var) {
-        ShapeDrawable shapeDrawable = new ShapeDrawable(new OvalShape());
-        shapeDrawable.setShaderFactory(new qcc(bs5Var));
-        this.d.setBackground(shapeDrawable);
+    public final int[] c(java.lang.Character r18, boolean r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vcc.c(java.lang.Character, boolean):int[]");
     }
 
-    private void setPendingProgress(float f) {
-        this.K = f;
-        this.J.setColor(gyb.p1(this.K, gyb.u0(gyb.X5, this.b)));
-        c();
-        setElevation(bm.M(8.0f) * f);
-        if (Build.VERSION.SDK_INT >= 28) {
-            setOutlineAmbientShadowColor(1493903946);
-            setOutlineSpotShadowColor(1493903946);
+    public final qcc d(boolean z) {
+        qcc qccVar;
+        if (z) {
+            qccVar = this.j;
+            qccVar.B();
+        } else {
+            qccVar = this.k;
+            qccVar.s();
         }
-        if (!this.R) {
-            f = 0.0f;
-        }
-        x5d x5dVar = this.G;
-        x5dVar.d = f;
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        if (i > 0 && x5dVar.c == null) {
-            t2d t2dVar = new t2d(40, x5dVar.getContext(), true);
-            x5dVar.c = t2dVar;
-            t2dVar.setContinuousRotation(300.0f);
-            x5dVar.addView(x5dVar.c, l3f.c(40.0f, 40));
-        }
-        t2d t2dVar2 = x5dVar.c;
-        if (t2dVar2 != null && i == 0) {
-            t2dVar2.setPaused(true);
-            x5dVar.removeView(x5dVar.c);
-            x5dVar.c = null;
-        }
-        x5dVar.a();
-        x5dVar.requestLayout();
-        invalidate();
+        this.i = qccVar;
+        return qccVar;
     }
 
-    public final CharSequence a(ucc uccVar, String str) {
-        int indexOf;
-        String a = uccVar.a(str);
-        Typeface typeface = n1d.x;
-        if (str != null && a != null && (indexOf = a.indexOf(8230)) > 0 && indexOf < a.length() - 1) {
-            String substring = a.substring(0, indexOf);
-            String substring2 = a.substring(indexOf + 1);
-            int length = str.length();
-            if (str.startsWith(substring) && str.endsWith(substring2)) {
-                if (length >= substring2.length() + substring.length() + 4) {
-                    String substring3 = str.substring(substring.length(), substring.length() + 2);
-                    String substring4 = str.substring((length - substring2.length()) - 2, length - substring2.length());
-                    SpannableString spannableString = new SpannableString(a);
-                    spannableString.setSpan(new n1d(substring, substring3, substring4, substring2, this.b), 0, spannableString.length(), 33);
-                    return spannableString;
-                }
-            }
-        }
-        return a;
+    public final void e() {
+        b66.t(this.h);
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.X5));
-        hashSet.add(Integer.valueOf(gyb.A6));
-        hashSet.add(Integer.valueOf(gyb.U6));
+    public final void f(char c) {
+        h(String.valueOf(c));
     }
 
-    public final void b(boolean z, float f) {
-        TL_wallet.walletTransaction wallettransaction;
-        t2d pendingDiamond;
-        boolean z2;
-        float e;
-        float e2;
-        int i;
-        if (!z || this.P == null || this.Q != f) {
-            this.Q = f;
-            ValueAnimator valueAnimator = this.P;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.P = null;
-            }
-            if (z && f == 0.0f && this.K > 0.0f && !isAttachedToWindow()) {
+    public final void g(b66 b66Var) {
+        if (!this.e) {
+            this.d = b66Var;
+            this.e = true;
+            int i = b66Var.b;
+            if (i == 2) {
+                this.o = ((pcc) b66Var).e;
                 return;
-            }
-            if (z) {
-                float f2 = this.K;
-                if (f2 != f) {
-                    if (f == 0.0f && f2 > 0.0f && (wallettransaction = this.W) != null && !wallettransaction.failed && (pendingDiamond = getPendingDiamond()) != null) {
-                        RectF a = j5d.a(pendingDiamond, this);
-                        float centerX = a.centerX();
-                        float centerY = a.centerY();
-                        z4d z4dVar = this.N;
-                        z4dVar.getClass();
-                        float f3 = bm.p;
-                        for (int i2 = 0; i2 < 56; i2++) {
-                            int i3 = i2 % 10;
-                            if (i3 <= 6) {
-                                e = z4dVar.e(-0.3f, 0.3f) + 3.1415927f;
-                                e2 = z4dVar.e(140.0f, 560.0f);
-                            } else if (i3 <= 8) {
-                                if (z4dVar.b.nextBoolean()) {
-                                    i = 1;
-                                } else {
-                                    i = -1;
-                                }
-                                e = (z4dVar.e(0.5f, 1.4f) * i) + 3.1415927f;
-                                e2 = z4dVar.e(60.0f, 240.0f);
-                            } else {
-                                e = z4dVar.e(0.0f, 6.2831855f);
-                                e2 = z4dVar.e(40.0f, 160.0f);
-                            }
-                            z4dVar.a(centerX, centerY, e, e2 * f3, z4dVar.e(2.2f, 6.5f) * f3, z4dVar.e(0.8f, 1.4f), 2.4f);
-                        }
-                        if (!this.U && this.R) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        this.V = z2;
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.K, f);
-                    this.P = ofFloat;
-                    ofFloat.setDuration(260L);
-                    this.P.setInterpolator(new PathInterpolator(0.4f, 0.0f, 0.2f, 1.0f));
-                    this.P.addUpdateListener(new yjb(this, (byte) 14));
-                    this.P.addListener(new kcb(this, (byte) 18));
-                    this.P.start();
+            } else if (i == 3 && ((occ) b66Var).m != null) {
+                kd8 kd8Var = this.b;
+                if (kd8Var.size() < 0) {
+                    qm1 qm1Var = this.a;
+                    tt5 tt5Var = new tt5();
+                    tt5Var.b = qm1Var.f + qm1Var.e;
+                    tt5Var.c = "Attributes incorrectly present on end tag";
+                    kd8Var.add(tt5Var);
                     return;
                 }
-            }
-            setPendingProgress(f);
-        }
-    }
-
-    public final void c() {
-        float f = (this.K * 0.035f) + 1.0f;
-        setScaleX(((this.L * 0.012f) + 1.0f) * f);
-        setScaleY((1.0f - (this.L * 0.04f)) * f);
-        setTranslationY(bm.M(4.0f) * this.L);
-        float f2 = this.L;
-        x5d x5dVar = this.G;
-        x5dVar.e = f2;
-        x5dVar.a();
-    }
-
-    public final void d() {
-        pza pzaVar = this.M;
-        if (pzaVar != null) {
-            pzaVar.d();
-            this.M = null;
-        }
-        this.L = 0.0f;
-        c();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        t2d pendingDiamond;
-        super.dispatchDraw(canvas);
-        if (this.V && isAttachedToWindow() && getWindowVisibility() == 0 && (getRootView() instanceof ViewGroup) && (pendingDiamond = getPendingDiamond()) != null && pendingDiamond.getWidth() > 0 && pendingDiamond.getHeight() > 0) {
-            this.V = false;
-            this.U = true;
-            RectF a = j5d.a(pendingDiamond, (ViewGroup) getRootView());
-            LaunchActivity.a0(a.centerX(), a.centerY(), 1.5f);
-        }
-        z4d z4dVar = this.N;
-        z4dVar.c(canvas);
-        if (z4dVar.d()) {
-            postInvalidateOnAnimation();
-        }
-        float f = this.K;
-        if (f > 0.0f) {
-            long uptimeMillis = SystemClock.uptimeMillis() - this.O;
-            int i = gyb.xi;
-            cyb cybVar = this.b;
-            int u0 = gyb.u0(i, cybVar);
-            Paint paint = this.H;
-            paint.setShader(null);
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(gyb.u0(gyb.X5, cybVar));
-            float f2 = 255.0f * f;
-            paint.setAlpha(Math.round(f2));
-            canvas.drawCircle(bm.M(52.0f), bm.M(51.0f), bm.M(8.0f) * f, paint);
-            paint.setColor(u0);
-            paint.setAlpha(Math.round(f2));
-            paint.setStrokeWidth(bm.M(1.6f));
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStyle(Paint.Style.STROKE);
-            canvas.drawCircle(bm.M(52.0f), bm.M(51.0f), bm.M(7.0f) * f, paint);
-            e(canvas, ((float) (uptimeMillis % 1000)) * 0.36f, bm.M(4.6f) * f);
-            e(canvas, (((float) (uptimeMillis % 6000)) * 0.06f) + 120.0f, bm.M(3.2f) * f);
-            float f3 = ((float) (uptimeMillis % 1600)) / 1600.0f;
-            float width = getWidth() * 0.5f;
-            float j = ds1.j(width, 2.0f, getWidth(), f3, -width);
-            float f4 = width / 2.0f;
-            float f5 = j - f4;
-            float f6 = j + f4;
-            int i2 = 16777215 & u0;
-            paint.setShader(new LinearGradient(f5, 0.0f, f6, 0.0f, new int[]{i2, u0, -7346433, i2}, new float[]{0.0f, 0.45f, 0.6f, 1.0f}, Shader.TileMode.CLAMP));
-            paint.setAlpha(Math.round(f * 150.0f * ((float) Math.sin(f3 * 3.141592653589793d))));
-            paint.setStrokeWidth(bm.M(1.5f));
-            canvas.drawRoundRect(bm.M(1.0f), bm.M(1.0f), getWidth() - bm.M(1.0f), getHeight() - bm.M(1.0f), bm.M(16.0f), bm.M(16.0f), paint);
-            paint.setShader(null);
-            if (isAttachedToWindow() && isShown() && getWindowVisibility() == 0) {
-                postInvalidateOnAnimation();
+                return;
+            } else {
+                return;
             }
         }
+        nn6.k("There is an unread token pending!");
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.K > 0.0f && (view == this.e || view == this.d)) {
-            int save = canvas.save();
-            this.I.rewind();
-            this.I.addCircle(bm.M(52.0f), bm.M(51.0f), bm.M(10.0f) * this.K, Path.Direction.CW);
-            canvas.clipPath(this.I, Region.Op.DIFFERENCE);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restoreToCount(save);
-            return drawChild;
+    public final void h(String str) {
+        if (this.f == null) {
+            this.f = str;
+            return;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public final void e(Canvas canvas, float f, float f2) {
-        double radians = Math.toRadians(f - 90.0f);
-        canvas.drawLine(bm.M(52.0f), bm.M(51.0f), (((float) Math.cos(radians)) * f2) + bm.M(52.0f), (((float) Math.sin(radians)) * f2) + bm.M(51.0f), this.H);
-    }
-
-    public final void f(boolean z) {
-        float f;
-        this.T = z;
-        x5d x5dVar = this.G;
-        x5dVar.f = z;
-        x5dVar.a();
-        if (!this.S && !z) {
-            f = 0.0f;
-        } else {
-            f = 1.0f;
+        StringBuilder sb = this.g;
+        if (sb.length() == 0) {
+            sb.append(this.f);
         }
-        b(!z, f);
-    }
-
-    public final void g(ValueAnimator valueAnimator) {
-        setPendingProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-    }
-
-    public t2d getPendingDiamond() {
-        return this.G.c;
-    }
-
-    public final void h(org.telegram.tgnet.tl.TL_wallet.walletTransaction r28, defpackage.ucc r29, boolean r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vcc.h(org.telegram.tgnet.tl.TL_wallet$walletTransaction, ucc, boolean):void");
+        sb.append(str);
     }
 
     public final void i() {
-        String M0;
-        wrb wrbVar = this.r;
-        removeCallbacks(wrbVar);
-        if (this.n) {
-            int k = o95.c(this.a).k();
-            if (k > 0) {
-                M0 = ki6.a0(null, null, 2131742505, o95.a(k));
-            } else {
-                M0 = ki6.M0(2131742504, null);
-            }
-            this.x.setText(M0);
-            if (k > 0 && isAttachedToWindow()) {
-                postDelayed(wrbVar, 1000L);
-            }
+        g(this.n);
+    }
+
+    public final void j() {
+        g(this.m);
+    }
+
+    public final void k() {
+        qcc qccVar = this.i;
+        if (qccVar.g != null) {
+            qccVar.A();
+        }
+        g(this.i);
+    }
+
+    public final void l(lfc lfcVar) {
+        kd8 kd8Var = this.b;
+        if (kd8Var.size() < 0) {
+            qm1 qm1Var = this.a;
+            kd8Var.add(new tt5(qm1Var.f + qm1Var.e, "Unexpectedly reached end of file (EOF) in input state [%s]", new Object[]{lfcVar}));
         }
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        float f;
-        super.onAttachedToWindow();
-        if (!this.S && !this.T) {
-            f = 0.0f;
-        } else {
-            f = 1.0f;
-        }
-        b(true, f);
-        if (this.n) {
-            i();
+    public final void m(lfc lfcVar) {
+        kd8 kd8Var = this.b;
+        if (kd8Var.size() < 0) {
+            qm1 qm1Var = this.a;
+            kd8Var.add(new tt5(qm1Var.f + qm1Var.e, "Unexpected character '%s' in input state [%s]", new Object[]{Character.valueOf(qm1Var.i()), lfcVar}));
         }
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.r);
-        d();
-        this.N.a.clear();
-        ValueAnimator valueAnimator = this.P;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.P = null;
+    public final boolean n() {
+        if (this.o != null && this.i.z().equalsIgnoreCase(this.o)) {
+            return true;
         }
-        this.T = false;
-        x5d x5dVar = this.G;
-        x5dVar.f = false;
-        x5dVar.a();
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.f0 && this.K < 1.0f) {
-            Paint.Style style = Paint.Style.FILL;
-            Paint paint = this.H;
-            paint.setStyle(style);
-            paint.setColor(gyb.h0.getColor());
-            paint.setAlpha(Math.round((1.0f - this.K) * gyb.h0.getAlpha()));
-            if (ki6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(71.0f);
-            }
-            float f = M;
-            float height = getHeight() - 1;
-            int width = getWidth();
-            if (ki6.a0) {
-                i = bm.M(71.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f, height, width - i, getHeight(), paint);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z = this.l0;
-        LinearLayout linearLayout = this.a0;
-        int i3 = 0;
-        if (z && linearLayout.getVisibility() == 0) {
-            x5d x5dVar = this.G;
-            if (x5dVar.getVisibility() == 0) {
-                x5dVar.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE), 0);
-                i3 = -(bm.M(8.0f) + x5dVar.getMeasuredWidth());
-            }
-        }
-        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) linearLayout.getLayoutParams();
-        if (layoutParams.rightMargin != i3) {
-            layoutParams.rightMargin = i3;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        int u0;
-        int i = gyb.X5;
-        cyb cybVar = this.b;
-        this.J.setColor(gyb.p1(this.K, gyb.u0(i, cybVar)));
-        this.h.setStroke(bm.M(2.0f), gyb.u0(i, cybVar));
-        int i2 = gyb.A6;
-        this.s.setTextColor(gyb.u0(i2, cybVar));
-        this.w.setTextColor(gyb.u0(i2, cybVar));
-        int i3 = gyb.t6;
-        this.x.setTextColor(gyb.u0(i3, cybVar));
-        if (this.g0 && !this.S) {
-            u0 = gyb.u0(i3, cybVar);
-        } else if (this.h0) {
-            u0 = gyb.u0(gyb.dk, cybVar);
-        } else {
-            u0 = gyb.u0(i2, cybVar);
-        }
-        this.G.a.setTextColor(u0);
-        this.F.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-        int u02 = gyb.u0(gyb.U6, cybVar);
-        LinearLayout linearLayout = this.a0;
-        if (linearLayout.getBackground() instanceof ShapeDrawable) {
-            ShapeDrawable shapeDrawable = (ShapeDrawable) linearLayout.getBackground();
-            if (shapeDrawable.getPaint().getColor() != u02) {
-                shapeDrawable.getPaint().setColor(u02);
-                shapeDrawable.invalidateSelf();
-            }
-        } else {
-            linearLayout.setBackground(gyb.Y(bm.M(10.0f), u02));
-        }
-        this.d0.setTextColor(gyb.u0(i2, cybVar));
-        if (!this.k0) {
-            i2 = i3;
-        }
-        this.e0.setTextColor(gyb.u0(i2, cybVar));
+        return false;
     }
 }

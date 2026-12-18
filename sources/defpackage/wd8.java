@@ -1,37 +1,60 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class wd8 extends lp2 {
-    public final byte E;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.PasscodeActivity;
+public final class wd8 implements TextWatcher {
+    public final byte a;
+    public final PasscodeActivity b;
 
-    public wd8(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    public wd8(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
     }
 
-    public wd8(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                qd8 qd8Var = passcodeActivity.W;
+                if (passcodeActivity.V) {
+                    passcodeActivity.n.removeCallbacks(qd8Var);
+                    qd8Var.run();
+                    return;
+                }
+                return;
+            default:
+                qd8 qd8Var2 = passcodeActivity.W;
+                if (passcodeActivity.V) {
+                    passcodeActivity.n.removeCallbacks(qd8Var2);
+                    qd8Var2.run();
+                    return;
+                }
+                return;
+        }
     }
 
-    private final void a(ColorFilter colorFilter) {
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    private final void b(ColorFilter colorFilter) {
+    private final void a(Editable editable) {
     }
 
-    private final void c(ColorFilter colorFilter) {
+    private final void b(Editable editable) {
     }
 
-    private final void d(ColorFilter colorFilter) {
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    private final void e(ColorFilter colorFilter) {
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

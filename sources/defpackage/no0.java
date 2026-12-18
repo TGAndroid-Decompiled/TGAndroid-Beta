@@ -1,23 +1,36 @@
 package defpackage;
-public final class no0 implements Runnable {
-    public final byte a;
-    public final cp0 b;
 
-    public no0(cp0 cp0Var, byte b) {
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLRPC;
+public final class no0 implements yvc {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final k21 c;
+
+    public no0(AtomicBoolean atomicBoolean, k21 k21Var, byte b) {
         this.a = b;
-        this.b = cp0Var;
+        this.b = atomicBoolean;
+        this.c = k21Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        cp0 cp0Var = this.b;
+        k21 k21Var = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
         switch (b) {
             case 0:
-                cp0Var.a(null);
+                if (!atomicBoolean.get()) {
+                    k21Var.b();
+                    return;
+                }
                 return;
             default:
-                bm.f3(new no0(cp0Var, (byte) 0));
+                if (!atomicBoolean.get() && k21Var != null) {
+                    k21Var.b();
+                    return;
+                }
                 return;
         }
     }

@@ -1,36 +1,63 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ifd extends hfd {
-    public static final ifd s = new ifd(new Object[0]);
-    public final transient Object[] r;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
+import android.view.View;
+public final class ifd implements View.OnClickListener {
+    public final byte a;
+    public final nfd b;
 
-    public ifd(Object[] objArr) {
-        super((byte) 0);
-        this.r = objArr;
+    public ifd(nfd nfdVar, byte b) {
+        this.a = b;
+        this.b = nfdVar;
     }
 
     @Override
-    public final Object get(int i) {
-        yef.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return 0;
+    public final void onClick(View view) {
+        byte b = this.a;
+        nfd nfdVar = this.b;
+        switch (b) {
+            case 0:
+                if (nfdVar.y != null) {
+                    cm.w1(nfdVar.R);
+                    nfdVar.t0(nfdVar.y, null);
+                    return;
+                }
+                return;
+            case 1:
+                if (nfdVar.y != null) {
+                    cm.w1(nfdVar.R);
+                    nfdVar.t0(nfdVar.y, null);
+                    return;
+                }
+                return;
+            case 2:
+                ClipboardManager clipboardManager = (ClipboardManager) nfdVar.getParentActivity().getSystemService("clipboard");
+                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                    ClipData primaryClip = clipboardManager.getPrimaryClip();
+                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
+                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(nfdVar.getParentActivity());
+                        if (!TextUtils.isEmpty(coerceToText)) {
+                            nfdVar.R.setText(coerceToText.toString().trim());
+                            n7 n7Var = nfdVar.R;
+                            n7Var.setSelection(n7Var.length());
+                            return;
+                        }
+                        nfdVar.W = false;
+                        nfdVar.w0(true);
+                        return;
+                    }
+                    nfdVar.W = false;
+                    nfdVar.w0(true);
+                    return;
+                }
+                nfdVar.W = false;
+                nfdVar.w0(true);
+                return;
+            default:
+                nfdVar.p0();
+                return;
+        }
     }
 }

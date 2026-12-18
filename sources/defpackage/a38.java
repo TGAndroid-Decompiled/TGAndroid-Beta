@@ -1,44 +1,81 @@
 package defpackage;
 
+import android.app.AppOpsManager;
+import android.app.Notification;
+import android.app.NotificationManager;
 import android.content.Context;
-import android.graphics.Typeface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class a38 extends b38 {
-    public final n7 M;
+import android.content.pm.ApplicationInfo;
+import android.os.Build;
+import android.os.Bundle;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
+public final class a38 {
+    public static String d;
+    public static z28 g;
+    public final Context a;
+    public final NotificationManager b;
+    public static final Object c = new Object();
+    public static HashSet e = new HashSet();
+    public static final Object f = new Object();
 
     public a38(Context context) {
-        super(context, null);
-        n7 n7Var = new n7((byte) 5, context, this);
-        this.M = n7Var;
-        n7Var.setTextSize(1, 18.0f);
-        izb.X(n7Var, gyb.A6, null);
-        izb.D(n7Var, gyb.B6, null);
-        n7Var.setBackground(null);
-        n7Var.setSingleLine(true);
-        n7Var.setInputType(1);
-        n7Var.setTypeface(Typeface.DEFAULT);
-        izb.l(n7Var, 30, gyb.f6, null);
-        n7Var.setCursorWidth(1.5f);
-        n7Var.setPadding(bm.M(15.0f), 0, bm.M(15.0f), 0);
-        e(n7Var);
-        addView(n7Var, l3f.e(-1, -2, 16));
+        this.a = context;
+        this.b = (NotificationManager) context.getSystemService("notification");
     }
 
-    public EditTextBoldCursor getEditText() {
-        return this.M;
+    public static a38 c(Context context) {
+        return new a38(context);
     }
 
-    public void setHint(String str) {
-        setText(str);
-    }
-
-    @Override
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
+    public final boolean a() {
+        Method method;
+        Integer num;
+        if (Build.VERSION.SDK_INT >= 24) {
+            return gj0.a(this.b);
         }
+        Context context = this.a;
+        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
+        ApplicationInfo applicationInfo = context.getApplicationInfo();
+        String packageName = context.getApplicationContext().getPackageName();
+        int i = applicationInfo.uid;
+        try {
+            Class<?> cls = Class.forName(AppOpsManager.class.getName());
+            Class<?> cls2 = Integer.TYPE;
+            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
+            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
+            num.getClass();
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
+        }
+        if (((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void b(int i, String str) {
+        this.b.cancel(str, i);
+    }
+
+    public final void d(int i, Notification notification) {
+        e(null, i, notification);
+    }
+
+    public final void e(String str, int i, Notification notification) {
+        Bundle bundle = notification.extras;
+        if (bundle != null && bundle.getBoolean("android.support.useSideChannel")) {
+            w28 w28Var = new w28(this.a.getPackageName(), i, str, notification);
+            synchronized (f) {
+                z28 z28Var = g;
+                if (z28Var == null) {
+                    z28Var = new z28(this.a.getApplicationContext());
+                    g = z28Var;
+                }
+                z28Var.b.obtainMessage(0, w28Var).sendToTarget();
+            }
+            this.b.cancel(str, i);
+            return;
+        }
+        this.b.notify(str, i, notification);
     }
 }

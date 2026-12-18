@@ -1,18 +1,18 @@
 package defpackage;
-public final class g4 implements cy3 {
+public final class g4 implements x04 {
     public final byte a;
-    public final nf1 b;
-    public final v68 c;
+    public final eg1 b;
+    public final jd8 c;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public hcc h;
+    public rkc h;
     public byte i;
     public int j;
     public boolean k;
     public long l;
-    public is4 m;
+    public ew4 m;
     public int n;
     public long o;
 
@@ -20,9 +20,9 @@ public final class g4 implements cy3 {
         this.a = b;
         switch (b) {
             case 1:
-                nf1 nf1Var = new nf1(16, new byte[16]);
-                this.b = nf1Var;
-                this.c = new v68(nf1Var.b);
+                eg1 eg1Var = new eg1(16, new byte[16]);
+                this.b = eg1Var;
+                this.c = new jd8(eg1Var.b);
                 this.i = (byte) 0;
                 this.j = 0;
                 this.k = false;
@@ -32,9 +32,9 @@ public final class g4 implements cy3 {
                 this.f = str2;
                 return;
             default:
-                nf1 nf1Var2 = new nf1(128, new byte[128]);
-                this.b = nf1Var2;
-                this.c = new v68(nf1Var2.b);
+                eg1 eg1Var2 = new eg1(128, new byte[128]);
+                this.b = eg1Var2;
+                this.c = new jd8(eg1Var2.b);
                 this.i = (byte) 0;
                 this.o = -9223372036854775807L;
                 this.d = str;
@@ -45,8 +45,8 @@ public final class g4 implements cy3 {
     }
 
     @Override
-    public final void b(defpackage.v68 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.b(v68):void");
+    public final void b(defpackage.jd8 r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.b(jd8):void");
     }
 
     @Override
@@ -90,21 +90,21 @@ public final class g4 implements cy3 {
     }
 
     @Override
-    public final void h(eb4 eb4Var, xgc xgcVar) {
+    public final void h(re4 re4Var, mpc mpcVar) {
         switch (this.a) {
             case 0:
-                xgcVar.a();
-                xgcVar.b();
-                this.g = xgcVar.e;
-                xgcVar.b();
-                this.h = eb4Var.m0(xgcVar.d, 1);
+                mpcVar.a();
+                mpcVar.b();
+                this.g = mpcVar.e;
+                mpcVar.b();
+                this.h = re4Var.I1(mpcVar.d, 1);
                 return;
             default:
-                xgcVar.a();
-                xgcVar.b();
-                this.g = xgcVar.e;
-                xgcVar.b();
-                this.h = eb4Var.m0(xgcVar.d, 1);
+                mpcVar.a();
+                mpcVar.b();
+                this.g = mpcVar.e;
+                mpcVar.b();
+                this.h = re4Var.I1(mpcVar.d, 1);
                 return;
         }
     }

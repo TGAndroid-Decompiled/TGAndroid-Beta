@@ -1,85 +1,60 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.widget.FrameLayout;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.ui.PhotoViewer;
-public final class bl8 extends m56 {
-    public boolean T1;
-    public final PhotoViewer U1;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class bl8 implements gk9 {
+    public final xl8 a;
 
-    public bl8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, nu6 nu6Var, ri8 ri8Var, cyb cybVar) {
-        super(context, activity, i, bitmap, bitmap2, i2, arrayList, nu6Var, ri8Var, cybVar);
-        this.U1 = photoViewer;
+    public bl8(xl8 xl8Var) {
+        this.a = xl8Var;
     }
 
     @Override
-    public final FrameLayout getCaptionsBulletinContainer() {
-        return this.U1.f0;
+    public final boolean A() {
+        return true;
     }
 
     @Override
-    public final long getCaptionsTrimEnd() {
-        PhotoViewer photoViewer = this.U1;
-        fk8 fk8Var = photoViewer.Z7;
-        if (fk8Var == null) {
-            return 0L;
+    public final boolean E() {
+        return this.a.A0();
+    }
+
+    @Override
+    public final void K(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        xl8 xl8Var = this.a;
+        Paint paint = xl8Var.R1;
+        fq fqVar = xl8Var.t1;
+        float f4 = -f2;
+        float f5 = -f3;
+        fqVar.j(f4, f5, xl8Var.getMeasuredWidth() + f4, xl8Var.getMeasuredHeight() + f5);
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, (Paint) fqVar.a);
+            canvas.drawRoundRect(rectF, f, f, paint);
+            return;
         }
-        return fk8Var.getRightProgress() * ((float) photoViewer.z0());
+        canvas.drawRect(rectF, (Paint) fqVar.a);
+        canvas.drawRect(rectF, paint);
     }
 
     @Override
-    public final long getCaptionsTrimStart() {
-        PhotoViewer photoViewer = this.U1;
-        fk8 fk8Var = photoViewer.Z7;
-        if (fk8Var == null) {
-            return 0L;
-        }
-        return fk8Var.getLeftProgress() * ((float) photoViewer.z0());
+    public final void O() {
+        ((bub) this.a.u1).b(false);
     }
 
     @Override
-    public final File getCaptionsVideoFile() {
-        int i;
-        PhotoViewer photoViewer = this.U1;
-        if (photoViewer.s1 && photoViewer.d5 != null && (i = photoViewer.d2) != 1 && i != 11) {
-            return new File(photoViewer.d5);
-        }
-        return null;
+    public final boolean S() {
+        return false;
     }
 
     @Override
-    public final long getCaptionsVideoPosition() {
-        xpc xpcVar = this.U1.G2;
-        if (xpcVar != null) {
-            return xpcVar.S();
-        }
-        return 0L;
-    }
-
-    @Override
-    public final int getPKeyboardHeight() {
-        g46 g46Var = this.U1.L1;
-        if (g46Var != null) {
-            return g46Var.l;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void k0(boolean z) {
-        PhotoViewer photoViewer = this.U1;
-        if (photoViewer.G2 != null) {
-            photoViewer.H2 = false;
-            photoViewer.m();
-            if (z) {
-                photoViewer.G2.f0();
-            } else if (!photoViewer.T0()) {
-                photoViewer.G2.g0();
-            }
+    public final void z(View view, vk9 vk9Var, boolean z, boolean z2) {
+        xl8 xl8Var = this.a;
+        if (!z) {
+            xl8Var.X(new ho7(this, view, vk9Var, z, z2));
+        } else {
+            ek.X(xl8Var.g2, xl8Var.f1, 1, new ay1(this, z, vk9Var, view));
         }
     }
 }

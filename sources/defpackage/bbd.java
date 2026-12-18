@@ -1,80 +1,50 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
-import java.io.IOException;
-public final class bbd implements Continuation {
-    public static void b() {
-        throw new UnsupportedOperationException();
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class bbd implements r18 {
+    public final int a;
+    public final TL_wallet.walletTransaction[] b;
+    public final gr5 c;
 
-    public static void c(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static void d(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static void e(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void f(String str) {
-        throw new NullPointerException(str);
-    }
-
-    public static void g(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
-    public static void h() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
-    }
-
-    public static void i(String str) {
-        throw new IOException(str);
-    }
-
-    public static void j(String str) {
-        throw new zzsx(str);
+    public bbd(int i, TL_wallet.walletTransaction[] wallettransactionArr, gr5 gr5Var) {
+        this.a = i;
+        this.b = wallettransactionArr;
+        this.c = gr5Var;
     }
 
     @Override
-    public final Object then(Task task) {
-        int i;
-        Task forException;
-        String message;
-        task.getClass();
-        ah4 ah4Var = ah4.e;
-        boolean isSuccessful = task.isSuccessful();
-        vi0 vi0Var = bgd.b;
-        if (isSuccessful) {
-            vi0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(ah4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
-        }
-        Log.e(vi0Var.b, vi0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception != null && (message = exception.getMessage()) != null && knb.f(0, 2, message, "test_number_token is invalid") >= 0) {
-            vi0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new fm4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
-        } else {
-            if (exception instanceof bp) {
-                i = ((bp) exception).getStatus().a;
-            } else {
-                i = 55501;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TL_wallet.walletTransaction[] wallettransactionArr;
+        TL_wallet.walletTransaction wallettransaction;
+        if (i == v18.e4 || i == v18.f4) {
+            ArrayList arrayList = c.D(this.a).H().c;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                wallettransactionArr = this.b;
+                if (i3 < size) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    wallettransaction = (TL_wallet.walletTransaction) obj;
+                    TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
+                    if (wallettransaction != wallettransaction2) {
+                        if (c.A0(wallettransaction2, wallettransaction)) {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                } else {
+                    wallettransaction = null;
+                    break;
+                }
             }
-            forException = Tasks.forException(new fm4(i, "Failed to fetch the Verification Support Info"));
+            if (wallettransaction != null) {
+                wallettransactionArr[0] = wallettransaction;
+                this.c.a(wallettransaction);
+            }
         }
-        forException.getClass();
-        return forException;
     }
 }

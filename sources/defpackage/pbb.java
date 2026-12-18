@@ -1,127 +1,65 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class pbb extends LinearLayout implements zxb {
-    public final TextView[] a;
-    public final TextView[] b;
-    public final TextView[] c;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+public final class pbb extends View {
+    public final dcb a;
+    public final ImageReceiver b;
+    public final Drawable c;
 
-    public pbb(Context context, int i) {
+    public pbb(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
         super(context);
-        int i2 = i << 1;
-        this.a = new TextView[i2];
-        this.b = new TextView[i2];
-        this.c = new TextView[i2];
-        setOrientation(1);
-        setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        for (int i3 = 0; i3 < i; i3++) {
-            LinearLayout i4 = ss9.i(context, 0);
-            for (int i5 = 0; i5 < 2; i5++) {
-                LinearLayout i6 = ss9.i(context, 1);
-                LinearLayout i7 = ss9.i(context, 0);
-                int i8 = (i3 << 1) + i5;
-                this.a[i8] = new TextView(context);
-                this.b[i8] = new TextView(context);
-                this.c[i8] = new TextView(context);
-                this.a[i8].setTypeface(bm.o());
-                this.a[i8].setTextSize(1, 17.0f);
-                this.c[i8].setTextSize(1, 13.0f);
-                this.c[i8].setGravity(3);
-                this.b[i8].setTextSize(1, 13.0f);
-                this.b[i8].setPadding(bm.M(4.0f), 0, 0, 0);
-                i7.addView(this.a[i8]);
-                i7.addView(this.b[i8]);
-                i6.addView(i7);
-                i6.addView(this.c[i8]);
-                i4.addView(i6, l3f.l(1.0f, -1, -2));
-            }
-            addView(i4, l3f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
-        }
-    }
-
-    public final void a(String str, int i, String str2, String str3) {
-        this.a[i].setText(str);
-        this.b[i].setText(str2);
-        this.c[i].setText(str3);
-        updateColors();
-    }
-
-    public void setData(rbb rbbVar) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        TextView[] textViewArr = this.a;
-        textViewArr[0].setText(rbbVar.b);
-        textViewArr[1].setText(rbbVar.f);
-        textViewArr[2].setText(rbbVar.j);
-        textViewArr[3].setText(rbbVar.n);
-        TextView[] textViewArr2 = this.b;
-        textViewArr2[0].setText(rbbVar.c);
-        TextView textView = textViewArr2[0];
-        if (rbbVar.d) {
-            i = gyb.r6;
-        } else {
-            i = gyb.j7;
-        }
-        textView.setTag(Integer.valueOf(i));
-        textViewArr2[1].setText(rbbVar.g);
-        TextView textView2 = textViewArr2[1];
-        if (rbbVar.h) {
-            i2 = gyb.r6;
-        } else {
-            i2 = gyb.j7;
-        }
-        textView2.setTag(Integer.valueOf(i2));
-        textViewArr2[2].setText(rbbVar.k);
-        TextView textView3 = textViewArr2[2];
-        if (rbbVar.l) {
-            i3 = gyb.r6;
-        } else {
-            i3 = gyb.j7;
-        }
-        textView3.setTag(Integer.valueOf(i3));
-        textViewArr2[3].setText(rbbVar.o);
-        TextView textView4 = textViewArr2[3];
-        if (rbbVar.p) {
-            i4 = gyb.r6;
-        } else {
-            i4 = gyb.j7;
-        }
-        textView4.setTag(Integer.valueOf(i4));
-        TextView[] textViewArr3 = this.c;
-        textViewArr3[0].setText(rbbVar.a);
-        textViewArr3[1].setText(rbbVar.e);
-        textViewArr3[2].setText(rbbVar.i);
-        textViewArr3[3].setText(rbbVar.m);
-        updateColors();
+        dcb dcbVar = new dcb(this, starGift, 60, 0.27f);
+        this.a = dcbVar;
+        dcbVar.O = (byte) 3;
+        ld0 ld0Var = new ld0((f6c) null);
+        ld0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.p0(cm.M(30.0f));
+        imageReceiver.T(tLObject, ld0Var, null);
+        Drawable mutate = context.getDrawable(2131231006).mutate();
+        this.c = mutate;
+        m7c.x(this, mutate, j6c.t6, null, PorterDuff.Mode.MULTIPLY);
+        mutate.setBounds(cm.M(-12.0f), cm.M(-12.0f), cm.M(12.0f), cm.M(12.0f));
     }
 
     @Override
-    public final void updateColors() {
-        TextView[] textViewArr;
-        TextView[] textViewArr2;
-        TextView[] textViewArr3 = this.a;
-        if (textViewArr3 != null && (textViewArr = this.b) != null && (textViewArr2 = this.c) != null) {
-            for (int i = 0; i < textViewArr3.length; i++) {
-                TextView textView = textViewArr3[i];
-                int i2 = gyb.A6;
-                textView.setTextColor(gyb.v0(null, i2, false));
-                textViewArr2[i].setTextColor(gyb.v0(null, gyb.t6, false));
-                Integer num = (Integer) textViewArr[i].getTag();
-                if (num != null) {
-                    textViewArr[i].setTextColor(gyb.v0(null, num.intValue(), false));
-                } else {
-                    textViewArr[i].setTextColor(gyb.v0(null, i2, false));
-                }
-            }
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.H();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (cm.M(156.0f) / 2);
+        int height = (getHeight() / 2) - cm.M(30.0f);
+        dcb dcbVar = this.a;
+        dcbVar.setBounds(width, height, cm.M(60.0f) + width, cm.M(60.0f) + height);
+        dcbVar.draw(canvas);
+        canvas.save();
+        canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
+        this.c.draw(canvas);
+        canvas.restore();
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.h0(cm.M(96.0f) + width, height, cm.M(60.0f), cm.M(60.0f));
+        imageReceiver.g(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(100.0f), 1073741824));
     }
 }

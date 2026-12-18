@@ -1,21 +1,8 @@
 package defpackage;
-
-import java.util.Iterator;
-import java.util.Map;
 public abstract class hgf {
-    public static final void a(StringBuilder sb, Iterator it, fsd fsdVar) {
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            sb.append(fsd.a(entry.getKey()));
-            sb.append(" : ");
-            sb.append(fsd.a(entry.getValue()));
-            while (it.hasNext()) {
-                sb.append(",\n  ");
-                Map.Entry entry2 = (Map.Entry) it.next();
-                sb.append(fsd.a(entry2.getKey()));
-                sb.append(" : ");
-                sb.append(fsd.a(entry2.getValue()));
-            }
-        }
+    public static long a(long j) {
+        long j2 = (j ^ (j >>> 33)) * (-49064778989728563L);
+        long j3 = (j2 ^ (j2 >>> 33)) * (-4265267296055464877L);
+        return j3 ^ (j3 >>> 33);
     }
 }

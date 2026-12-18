@@ -1,41 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class i5b implements Runnable {
-    public final byte a;
-    public final j5b b;
+import android.content.Context;
+import android.util.DisplayMetrics;
+import android.view.View;
+public final class i5b extends vg6 {
+    public final rbd r;
 
-    public i5b(j5b j5bVar, byte b) {
-        this.a = b;
-        this.b = j5bVar;
+    public i5b(rbd rbdVar, Context context) {
+        super(context);
+        this.r = rbdVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        j5b j5bVar = this.b;
-        switch (b) {
-            case 0:
-                j5bVar.r = false;
-                j5bVar.invalidate();
-                j5bVar.a();
-                j5bVar.c();
-                return;
-            case 1:
-                j5bVar.invalidate();
-                return;
-            default:
-                j5bVar.setMessageCell(null);
-                ArrayList arrayList = j5bVar.K;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((gb9) obj).y(true);
-                }
-                arrayList.clear();
-                return;
+    public final void g(View view, xn9 xn9Var) {
+        za zaVar = this.r.a;
+        if (zaVar != null) {
+            nn9 layoutManager = zaVar.getLayoutManager();
+            layoutManager.getClass();
+            int[] iArr = {0, nn9.y(view) - layoutManager.E()};
+            int i = iArr[0];
+            int i2 = iArr[1];
+            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
+            if (m > 0) {
+                xn9Var.b(i, i2, m, this.j);
+            }
         }
+    }
+
+    @Override
+    public final float l(DisplayMetrics displayMetrics) {
+        return 100.0f / displayMetrics.densityDpi;
     }
 }

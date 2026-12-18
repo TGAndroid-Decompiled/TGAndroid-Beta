@@ -1,124 +1,126 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CancellationException;
-public final class xk5 extends g03 implements rg3 {
-    public final Handler c;
-    public final boolean d;
-    public final xk5 e;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class xk5 extends an9 {
+    public bg2 c;
+    public final int d;
+    public ArrayList h;
+    public mi5 n;
+    public final rk5 r;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public boolean s = false;
 
-    public xk5(Handler handler, boolean z) {
-        xk5 xk5Var;
-        this.c = handler;
-        this.d = z;
-        if (z) {
-            xk5Var = this;
-        } else {
-            xk5Var = new xk5(handler, true);
-        }
-        this.e = xk5Var;
+    public xk5(bg2 bg2Var, int i, rk5 rk5Var) {
+        this.c = bg2Var;
+        this.d = i;
+        this.r = rk5Var;
     }
 
     @Override
-    public final es3 a(long j, z2c z2cVar, d03 d03Var) {
-        if (j > 4611686018427387903L) {
-            j = 4611686018427387903L;
-        }
-        if (this.c.postDelayed(z2cVar, j)) {
-            return new wk5(this, z2cVar, (byte) 0);
-        }
-        f(d03Var, z2cVar);
-        return bv7.a;
-    }
-
-    @Override
-    public final void b(long j, jc1 jc1Var) {
-        p1e p1eVar = new p1e(jc1Var, this, (byte) 5);
-        if (j > 4611686018427387903L) {
-            j = 4611686018427387903L;
-        }
-        if (this.c.postDelayed(p1eVar, j)) {
-            jc1Var.u(new g53(this, p1eVar, (byte) 3));
-        } else {
-            f(jc1Var.e, p1eVar);
-        }
-    }
-
-    @Override
-    public final void c(d03 d03Var, Runnable runnable) {
-        if (!this.c.post(runnable)) {
-            f(d03Var, runnable);
-        }
-    }
-
-    @Override
-    public final boolean d(d03 d03Var) {
-        if (this.d && gy5.a(Looper.myLooper(), this.c.getLooper())) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof xk5) {
-            xk5 xk5Var = (xk5) obj;
-            if (xk5Var.c == this.c && xk5Var.d == this.d) {
-                return true;
-            }
-            return false;
-        }
+    public final boolean D(co9 co9Var) {
         return false;
     }
 
-    public final void f(d03 d03Var, Runnable runnable) {
-        CancellationException cancellationException = new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed");
-        u16 u16Var = (u16) d03Var.get(cm5.c);
-        if (u16Var != null) {
-            u16Var.cancel(cancellationException);
-        }
-        mf3 mf3Var = bs3.a;
-        me3.c.c(d03Var, runnable);
+    public final void E(ArrayList arrayList, mi5 mi5Var) {
+        this.h = arrayList;
+        this.n = mi5Var;
     }
 
-    public final int hashCode() {
-        int i;
-        int identityHashCode = System.identityHashCode(this.c);
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
+    public final void F(ii5 ii5Var, boolean z) {
+        this.s = z;
+        for (int i = 0; i < ii5Var.getChildCount(); i++) {
+            View childAt = ii5Var.getChildAt(i);
+            if (childAt instanceof wk5) {
+                wk5 wk5Var = (wk5) childAt;
+                if (wk5Var.getVideoParticipant() != null) {
+                    wk5Var.b(z);
+                }
+            }
         }
-        return identityHashCode ^ i;
+    }
+
+    public final void G(bn9 bn9Var, boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.f;
+        if (z) {
+            ArrayList arrayList3 = new ArrayList(arrayList2);
+            ArrayList arrayList4 = new ArrayList(arrayList);
+            arrayList2.clear();
+            bg2 bg2Var = this.c;
+            if (!bg2Var.b.rtmp_stream) {
+                arrayList2.addAll(bg2Var.g);
+            }
+            arrayList.clear();
+            bg2 bg2Var2 = this.c;
+            if (!bg2Var2.b.rtmp_stream) {
+                arrayList.addAll(bg2Var2.f);
+            }
+            h18.a(new uk5(this, arrayList4, arrayList3), true).c(this);
+            cm.Y3(bn9Var);
+            return;
+        }
+        arrayList2.clear();
+        bg2 bg2Var3 = this.c;
+        if (!bg2Var3.b.rtmp_stream) {
+            arrayList2.addAll(bg2Var3.g);
+        }
+        arrayList.clear();
+        bg2 bg2Var4 = this.c;
+        if (!bg2Var4.b.rtmp_stream) {
+            arrayList.addAll(bg2Var4.f);
+        }
+        f();
     }
 
     @Override
-    public final String toString() {
-        xk5 xk5Var;
-        String str;
-        mf3 mf3Var = bs3.a;
-        xk5 xk5Var2 = vp6.a;
-        if (this == xk5Var2) {
-            str = "Dispatchers.Main";
+    public final int b() {
+        return this.f.size() + this.e.size();
+    }
+
+    @Override
+    public final void t(co9 co9Var, int i) {
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        cg2 cg2Var;
+        wk5 wk5Var = (wk5) co9Var.a;
+        cg2 cg2Var2 = wk5Var.f;
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            cg2Var = (cg2) arrayList.get(i);
+            groupCallParticipant = ((cg2) arrayList.get(i)).a;
         } else {
-            try {
-                xk5Var = xk5Var2.e;
-            } catch (UnsupportedOperationException unused) {
-                xk5Var = null;
-            }
-            if (this == xk5Var) {
-                str = "Dispatchers.Main.immediate";
+            int size = i - arrayList.size();
+            ArrayList arrayList2 = this.f;
+            if (size < arrayList2.size()) {
+                groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList2.get(i - arrayList.size());
+                cg2Var = null;
             } else {
-                str = null;
+                return;
             }
         }
-        if (str == null) {
-            String handler = this.c.toString();
-            if (this.d) {
-                return jo4.o(handler, ".immediate");
+        wk5Var.e(cg2Var, groupCallParticipant);
+        if (cg2Var2 != null && !cg2Var2.equals(cg2Var) && wk5Var.O && wk5Var.getRenderer() != null) {
+            wk5Var.b(false);
+            if (cg2Var != null) {
+                wk5Var.b(true);
             }
-            return handler;
+        } else if (wk5Var.O) {
+            if (wk5Var.getRenderer() == null && cg2Var != null && this.s) {
+                wk5Var.b(true);
+            } else if (wk5Var.getRenderer() != null && cg2Var == null) {
+                wk5Var.b(false);
+            }
         }
-        return str;
+    }
+
+    @Override
+    public final co9 x(ViewGroup viewGroup, int i) {
+        return new co9(new wk5(this, viewGroup.getContext()));
     }
 }

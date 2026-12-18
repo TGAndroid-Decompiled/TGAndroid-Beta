@@ -1,33 +1,23 @@
 package defpackage;
+public final class yvb extends fwb {
+    public final String c;
+    public final fwb[] d;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class yvb extends nx3 {
-    public final awb i2;
-
-    public yvb(awb awbVar, Context context) {
-        super(context);
-        this.i2 = awbVar;
+    public yvb(String str, fwb[] fwbVarArr) {
+        this.c = str;
+        this.d = fwbVarArr;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        g74 g74Var = this.i2.J;
-        if (g74Var != null && g74Var.getVisibility() == 0) {
-            return super.dispatchTouchEvent(motionEvent);
+    public final java.lang.Object c(defpackage.l55 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yvb.c(l55):java.lang.Object");
+    }
+
+    public final Object i(l55 l55Var, int i) {
+        fwb[] fwbVarArr = this.d;
+        if (i < fwbVarArr.length) {
+            return fwbVarArr[i].c(l55Var);
         }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.i2.m();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.i2.m();
+        return null;
     }
 }

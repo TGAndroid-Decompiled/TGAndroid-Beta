@@ -1,77 +1,44 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class k1a extends n1a implements Iterator {
-    public l1a a;
-    public l1a b;
-    public final byte c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+public final class k1a extends yqc {
+    public static final int b = 0;
 
-    public k1a(l1a l1aVar, l1a l1aVar2, byte b) {
-        this.c = b;
-        this.a = l1aVar2;
-        this.b = l1aVar;
+    static {
+        yqc.h(new yqc());
     }
 
     @Override
-    public final void a(l1a l1aVar) {
-        l1a l1aVar2;
-        l1a l1aVar3 = this.a;
-        l1a l1aVar4 = null;
-        if (l1aVar3 == l1aVar && l1aVar == this.b) {
-            this.b = null;
-            this.a = null;
-            l1aVar3 = null;
-        }
-        l1a l1aVar5 = l1aVar3;
-        if (l1aVar3 == l1aVar) {
-            switch (this.c) {
-                case 0:
-                    l1aVar2 = l1aVar3.d;
-                    break;
-                default:
-                    l1aVar2 = l1aVar3.c;
-                    break;
-            }
-            l1aVar5 = l1aVar2;
-            this.a = l1aVar5;
-        }
-        l1a l1aVar6 = this.b;
-        if (l1aVar6 == l1aVar) {
-            if (l1aVar6 != l1aVar5 && l1aVar5 != null) {
-                l1aVar4 = b(l1aVar6);
-            }
-            this.b = l1aVar4;
-        }
-    }
-
-    public final l1a b(l1a l1aVar) {
-        switch (this.c) {
-            case 0:
-                return l1aVar.c;
-            default:
-                return l1aVar.d;
-        }
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.b != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        l1a l1aVar;
-        l1a l1aVar2 = this.b;
-        l1a l1aVar3 = this.a;
-        if (l1aVar2 != l1aVar3 && l1aVar3 != null) {
-            l1aVar = b(l1aVar2);
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        TL_iv.RichText richText;
+        l1a l1aVar = (l1a) view;
+        mm0 mm0Var = (mm0) zqcVar.H;
+        j1a j1aVar = (j1a) zqcVar.I;
+        yv9 yv9Var = l1aVar.r;
+        l1aVar.a = mm0Var;
+        l1aVar.s = j1aVar;
+        l1aVar.f(cm.M(16.0f), cm.M(1.0f), cm.M(16.0f), cm.M(8.0f));
+        l1aVar.c(mm0Var);
+        if (j1aVar != null) {
+            richText = (TL_iv.RichText) ((qx9) j1aVar).a.y3.get(Long.valueOf(mm0Var.t));
         } else {
-            l1aVar = null;
+            richText = null;
         }
-        this.b = l1aVar;
-        return l1aVar2;
+        if (!String.valueOf(yv9Var.getText()).equals(i2a.l(richText))) {
+            yv9Var.setTextSilently(m14.m(i2a.r(richText, null, true), yv9Var.getPaint().getFontMetricsInt(), false, null, 0));
+            yv9Var.f();
+        }
+    }
+
+    @Override
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new l1a(context, f6cVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

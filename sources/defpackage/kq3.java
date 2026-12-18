@@ -1,28 +1,29 @@
 package defpackage;
+public final class kq3 implements Runnable {
+    public final byte a;
+    public final ar3 b;
+    public final int c;
+    public final String d;
+    public final String e;
 
-import java.util.Locale;
-public final class kq3 {
-    public final String a;
-    public final float b;
-    public final boolean c;
-
-    public kq3(String str, float f, boolean z) {
-        this.a = str;
-        this.b = f;
-        this.c = z;
+    public kq3(ar3 ar3Var, int i, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = ar3Var;
+        this.c = i;
+        this.d = str;
+        this.e = str2;
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append(String.format(Locale.US, " %.2f", Float.valueOf(this.b)));
-        if (this.c) {
-            str = " sure";
-        } else {
-            str = "";
-        }
-        sb.append(str);
-        return sb.toString();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kq3.run():void");
+    }
+
+    public kq3(ar3 ar3Var, String str, int i, String str2, byte b) {
+        this.a = b;
+        this.b = ar3Var;
+        this.d = str;
+        this.c = i;
+        this.e = str2;
     }
 }

@@ -1,46 +1,48 @@
 package defpackage;
-public final class pa5 implements cnc {
-    public final eb5 a;
-    public final boolean[] b;
-    public final o61 c;
-    public final o61 d;
-    public final ib5 e;
-    public final jr7 f;
-    public final boolean[] g;
-    public final cyb h;
+public final class pa5 {
+    public final byte a;
+    public String b;
+    public String c;
 
-    public pa5(eb5 eb5Var, boolean[] zArr, o61 o61Var, o61 o61Var2, ib5 ib5Var, jr7 jr7Var, boolean[] zArr2, cyb cybVar) {
-        this.a = eb5Var;
-        this.b = zArr;
-        this.c = o61Var;
-        this.d = o61Var2;
-        this.e = ib5Var;
-        this.f = jr7Var;
-        this.g = zArr2;
-        this.h = cybVar;
+    public pa5(String str, String str2) {
+        this.a = (byte) 0;
+        mif.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+        this.b = str;
+        this.c = (str2 == null || str2.length() <= 0) ? null : str2;
     }
 
-    @Override
-    public final void a(Object obj) {
-        o61 o61Var;
-        Boolean bool = (Boolean) obj;
-        eb5 eb5Var = this.a;
-        if (!eb5Var.m && !eb5Var.n) {
-            boolean booleanValue = bool.booleanValue();
-            boolean[] zArr = this.b;
-            if (booleanValue || zArr[0]) {
-                o61 o61Var2 = this.c;
-                o61Var2.setEnabled(false);
-                o61 o61Var3 = this.d;
-                o61Var3.setEnabled(false);
-                if (bool.booleanValue()) {
-                    o61Var = o61Var3;
-                } else {
-                    o61Var = o61Var2;
+    public final lg9 a() {
+        if (!"first_party".equals(this.c)) {
+            if (this.b != null) {
+                if (this.c != null) {
+                    return new lg9(this);
                 }
-                o61Var.setLoading(true);
-                this.e.e(eb5Var, bool.booleanValue(), new ua5(o61Var2, o61Var3, this.f, this.g, this.h, eb5Var, zArr));
+                nn6.k("Product type must be provided.");
+                return null;
             }
+            nn6.k("Product id must be provided.");
+            return null;
         }
+        nn6.k("Serialized doc id must be provided for first party products.");
+        return null;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 3:
+                return this.b + ", " + this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public pa5(String str, String str2, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
+    }
+
+    public pa5() {
+        this.a = (byte) 2;
     }
 }

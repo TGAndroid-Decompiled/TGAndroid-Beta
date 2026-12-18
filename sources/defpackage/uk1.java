@@ -1,87 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-public final class uk1 extends FrameLayout {
-    public final cyb a;
-    public final an b;
-    public final TextView c;
-    public final TextView d;
-    public final DecimalFormat e;
-    public boolean f;
+import java.io.Serializable;
+public final class uk1 implements a2b, wd, wvc {
+    public final rl1 a;
 
-    public uk1(Context context, cyb cybVar) {
-        super(context);
-        this.a = cybVar;
-        LinearLayout i = ss9.i(context, 1);
-        addView(i, l3f.d(-1, -2.0f, 119, 17.0f, 9.0f, 130.0f, 9.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        izb.X(textView, gyb.A6, cybVar);
-        i.addView(textView, l3f.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        izb.X(textView2, gyb.s6, cybVar);
-        i.addView(textView2, l3f.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
-        an anVar = new an(context);
-        this.b = anVar;
-        anVar.setTypeface(bm.o());
-        anVar.setTextSize(1, 13.0f);
-        addView(anVar, l3f.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-        decimalFormatSymbols.setDecimalSeparator('.');
-        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-        this.e = decimalFormat;
-        decimalFormat.setMinimumFractionDigits(2);
-        decimalFormat.setMaximumFractionDigits(12);
-        decimalFormat.setGroupingUsed(false);
+    public uk1(rl1 rl1Var) {
+        this.a = rl1Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint;
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.f) {
-            cyb cybVar = this.a;
-            if (cybVar != null) {
-                paint = cybVar.c("paintDivider");
-            } else {
-                paint = gyb.h0;
-            }
-            Paint paint2 = paint;
-            if (paint2 != null) {
-                if (ki6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = bm.M(17.0f);
+    public final int b() {
+        return this.a.U0;
+    }
+
+    @Override
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        rl1 rl1Var = this.a;
+        vk1 vk1Var = rl1Var.v1;
+        int i = rl1Var.r0;
+        long j = rl1Var.s0;
+        int i2 = ((zqc) obj).d;
+        if (i2 == 1) {
+            if (rl1Var.u0 < ep7.s1(i).q4.d2.f()) {
+                if (rl1Var.t0 != null) {
+                    njb njbVar = rl1Var.p0;
+                    ig6 ig6Var = new ig6(30, rl1Var.r0, rl1Var.q0, rl1Var.getContext(), njbVar);
+                    ig6Var.n1(j);
+                    ig6Var.l1(rl1Var.t0, true);
+                    ep7.s1(i).G0().b(j, rl1Var.t0, new x0(rl1Var, ig6Var, (byte) 17));
+                    return;
                 }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (ki6.a0) {
-                    i = bm.M(17.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
+                return;
             }
+            rl1Var.m1 = !rl1Var.m1;
+            cm.r(vk1Var);
+            cm.g3(vk1Var, 1000L);
+            rl1Var.a1.k3.O(true);
+        } else if (i2 == 4) {
+            rl1Var.p0.presentFragment(new ti1(j));
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void p(ee eeVar, int i) {
+        this.a.p0.presentFragment(new mqc(6, null));
     }
 }

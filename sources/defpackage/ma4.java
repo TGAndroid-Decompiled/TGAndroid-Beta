@@ -1,22 +1,20 @@
 package defpackage;
+public enum ma4 {
+    L(1),
+    M(0),
+    Q(3),
+    H(2);
+    
+    public static final ma4[] e;
+    public final byte a;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ma4 extends c4 {
-    public static final Parcelable.Creator<ma4> CREATOR = new p41((byte) 17);
-    public final Bundle a;
-
-    public ma4(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    static {
+        ma4 ma4Var;
+        ma4 ma4Var2 = L;
+        e = new ma4[]{M, ma4Var2, H, ma4Var};
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = q9f.r(parcel, 20293);
-        q9f.b(parcel, 1, this.a);
-        q9f.s(parcel, r);
+    ma4(int i) {
+        this.a = i;
     }
 }

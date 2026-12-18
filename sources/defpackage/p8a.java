@@ -1,104 +1,146 @@
 package defpackage;
 
-import java.util.List;
-public final class p8a {
-    public final byte a;
-    public final List b;
-    public final hcc[] c;
-    public final ty4 d;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteDatabaseLockedException;
+import android.os.SystemClock;
+import android.util.Base64;
+import j$.util.Objects;
+import java.io.Closeable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class p8a implements Closeable {
+    public static final k94 f = new k94("proto");
+    public final xaa a;
+    public final cn2 b;
+    public final cn2 c;
+    public final mb0 d;
+    public final uc9 e;
 
-    public p8a(List list, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = list;
-                this.c = new hcc[list.size()];
-                ty4 ty4Var = new ty4(new h3c(this, (byte) 7));
-                this.d = ty4Var;
-                ty4Var.o(3);
-                return;
-            default:
-                this.b = list;
-                this.c = new hcc[list.size()];
-                this.d = new ty4(new wn9(this, (byte) 24));
-                return;
+    public p8a(cn2 cn2Var, cn2 cn2Var2, mb0 mb0Var, xaa xaaVar, uc9 uc9Var) {
+        this.a = xaaVar;
+        this.b = cn2Var;
+        this.c = cn2Var2;
+        this.d = mb0Var;
+        this.e = uc9Var;
+    }
+
+    public static Long b(SQLiteDatabase sQLiteDatabase, nc0 nc0Var) {
+        Long valueOf;
+        StringBuilder sb = new StringBuilder("backend_name = ? and priority = ?");
+        ArrayList arrayList = new ArrayList(Arrays.asList(nc0Var.a, String.valueOf(j29.a(nc0Var.c))));
+        byte[] bArr = nc0Var.b;
+        if (bArr != null) {
+            sb.append(" and extras = ?");
+            arrayList.add(Base64.encodeToString(bArr, 0));
+        } else {
+            sb.append(" and extras is null");
+        }
+        Cursor query = sQLiteDatabase.query("transport_contexts", new String[]{"_id"}, sb.toString(), (String[]) arrayList.toArray(new String[0]), null, null, null);
+        try {
+            if (!query.moveToNext()) {
+                valueOf = null;
+            } else {
+                valueOf = Long.valueOf(query.getLong(0));
+            }
+            return valueOf;
+        } finally {
+            query.close();
         }
     }
 
-    public final void a(long j, v68 v68Var) {
-        if (v68Var.a() >= 9) {
-            int m = v68Var.m();
-            int m2 = v68Var.m();
-            int A = v68Var.A();
-            if (m == 434 && m2 == 1195456820 && A == 3) {
-                this.d.a(j, v68Var);
+    public static String i(Iterable iterable) {
+        StringBuilder sb = new StringBuilder("(");
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            sb.append(((ac0) it.next()).a);
+            if (it.hasNext()) {
+                sb.append(',');
+            }
+        }
+        sb.append(')');
+        return sb.toString();
+    }
+
+    public static Object k(Cursor cursor, n8a n8aVar) {
+        try {
+            return n8aVar.apply(cursor);
+        } finally {
+            cursor.close();
+        }
+    }
+
+    public final SQLiteDatabase a() {
+        xaa xaaVar = this.a;
+        Objects.requireNonNull(xaaVar);
+        cn2 cn2Var = this.c;
+        long u = cn2Var.u();
+        while (true) {
+            try {
+                return xaaVar.getWritableDatabase();
+            } catch (SQLiteDatabaseLockedException e) {
+                if (cn2Var.u() < this.d.c + u) {
+                    SystemClock.sleep(50L);
+                } else {
+                    throw new RuntimeException("Timed out while trying to open db.", e);
+                }
             }
         }
     }
 
-    public final void b(eb4 eb4Var, xgc xgcVar) {
-        boolean z;
-        boolean z2;
-        byte b = this.a;
-        List list = this.b;
-        hcc[] hccVarArr = this.c;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < hccVarArr.length; i++) {
-                    xgcVar.a();
-                    xgcVar.b();
-                    hcc m0 = eb4Var.m0(xgcVar.d, 3);
-                    is4 is4Var = (is4) list.get(i);
-                    String str = is4Var.t;
-                    if (!"application/cea-608".equals(str) && !"application/cea-708".equals(str)) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    o7f.h(z, "Invalid closed caption MIME type provided: %s", str);
-                    String str2 = is4Var.a;
-                    if (str2 == null) {
-                        xgcVar.b();
-                        str2 = xgcVar.e;
-                    }
-                    hs4 hs4Var = new hs4();
-                    hs4Var.a = str2;
-                    hs4Var.r = wm7.n("video/mp2t");
-                    hs4Var.s = wm7.n(str);
-                    hs4Var.e = is4Var.e;
-                    hs4Var.d = is4Var.d;
-                    hs4Var.S = is4Var.T;
-                    hs4Var.v = is4Var.w;
-                    n4c.v(hs4Var, m0);
-                    hccVarArr[i] = m0;
+    public final Object c(n8a n8aVar) {
+        SQLiteDatabase a = a();
+        a.beginTransaction();
+        try {
+            Object apply = n8aVar.apply(a);
+            a.setTransactionSuccessful();
+            return apply;
+        } finally {
+            a.endTransaction();
+        }
+    }
+
+    @Override
+    public final void close() {
+        this.a.close();
+    }
+
+    public final ArrayList d(SQLiteDatabase sQLiteDatabase, nc0 nc0Var, int i) {
+        ArrayList arrayList = new ArrayList();
+        Long b = b(sQLiteDatabase, nc0Var);
+        if (b == null) {
+            return arrayList;
+        }
+        k(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", "product_id", "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{b.toString()}, null, null, null, String.valueOf(i)), new xj8(this, arrayList, nc0Var, (byte) 9));
+        return arrayList;
+    }
+
+    public final void e(long j, dq6 dq6Var, String str) {
+        c(new mu0(str, dq6Var, j, (byte) 8));
+    }
+
+    public final Object h(azb azbVar) {
+        SQLiteDatabase a = a();
+        cn2 cn2Var = this.c;
+        long u = cn2Var.u();
+        while (true) {
+            try {
+                a.beginTransaction();
+                try {
+                    Object i = azbVar.i();
+                    a.setTransactionSuccessful();
+                    return i;
+                } finally {
+                    a.endTransaction();
                 }
-                return;
-            default:
-                for (int i2 = 0; i2 < hccVarArr.length; i2++) {
-                    xgcVar.a();
-                    xgcVar.b();
-                    hcc m02 = eb4Var.m0(xgcVar.d, 3);
-                    is4 is4Var2 = (is4) list.get(i2);
-                    String str3 = is4Var2.t;
-                    if (!"application/cea-608".equals(str3) && !"application/cea-708".equals(str3)) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    o7f.h(z2, "Invalid closed caption MIME type provided: %s", str3);
-                    hs4 hs4Var2 = new hs4();
-                    xgcVar.b();
-                    hs4Var2.a = xgcVar.e;
-                    hs4Var2.r = wm7.n("video/mp2t");
-                    hs4Var2.s = wm7.n(str3);
-                    hs4Var2.e = is4Var2.e;
-                    hs4Var2.d = is4Var2.d;
-                    hs4Var2.S = is4Var2.T;
-                    hs4Var2.v = is4Var2.w;
-                    n4c.v(hs4Var2, m02);
-                    hccVarArr[i2] = m02;
+            } catch (SQLiteDatabaseLockedException e) {
+                if (cn2Var.u() < this.d.c + u) {
+                    SystemClock.sleep(50L);
+                } else {
+                    throw new RuntimeException("Timed out while trying to acquire the lock.", e);
                 }
-                return;
+            }
         }
     }
 }

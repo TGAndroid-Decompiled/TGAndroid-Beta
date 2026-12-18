@@ -1,31 +1,31 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class or3 implements Executor {
-    public static final or3 a;
-    public static final or3[] b;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class or3 implements Runnable {
+    public final byte a;
+    public final re3 b;
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new or3[]{r0};
-    }
-
-    public static or3 valueOf(String str) {
-        return (or3) Enum.valueOf(or3.class, str);
-    }
-
-    public static or3[] values() {
-        return (or3[]) b.clone();
+    public or3(re3 re3Var, byte b) {
+        this.a = b;
+        this.b = re3Var;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override
-    public final String toString() {
-        return "DirectExecutor";
+    public final void run() {
+        byte b = this.a;
+        re3 re3Var = this.b;
+        switch (b) {
+            case 0:
+                yr3[] yr3VarArr = DictationAsr.a;
+                yr3 yr3Var = (yr3) re3Var.b;
+                if (DictationAsr.i(yr3Var) != 0) {
+                    DictationAsr.h0(yr3Var);
+                    return;
+                }
+                return;
+            default:
+                DictationAsr.C0((yr3) re3Var.b, false, new Object());
+                return;
+        }
     }
 }

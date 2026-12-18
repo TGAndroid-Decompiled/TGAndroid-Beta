@@ -1,65 +1,75 @@
 package defpackage;
-public final class v41 implements hcc {
-    public final int a;
-    public final is4 b;
-    public final pr3 c = new pr3();
-    public is4 d;
-    public hcc e;
-    public long f;
 
-    public v41(int i, int i2, is4 is4Var) {
-        this.a = i2;
-        this.b = is4Var;
-    }
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+public final class v41 extends r31 {
+    public final de0 a;
+    public final mi6 b;
+    public final mi6 c;
+    public final LinearLayout d;
 
-    @Override
-    public final void a(long j, int i, int i2, int i3, gcc gccVar) {
-        long j2 = this.f;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            this.e = this.c;
+    public v41(f6c f6cVar, Context context, boolean z) {
+        super(context, f6cVar);
+        c41 c41Var;
+        de0 de0Var = new de0(context, false);
+        this.a = de0Var;
+        de0Var.setStyle(11);
+        de0Var.setAvatarsTextSize(cm.M(18.0f));
+        addView(de0Var, zdf.i(56.0f, 48.0f, 8388627, 12.0f, 0.0f, 0.0f, 0.0f));
+        if (!z) {
+            c41Var = new c41(context, null, (byte) 1);
+            this.b = c41Var;
+            v18.i(c41Var);
+            c41Var.setTypeface(Typeface.SANS_SERIF);
+            c41Var.setTextSize(1, 15.0f);
+            c41Var.setEllipsize(TextUtils.TruncateAt.END);
+            c41Var.setPadding(0, cm.M(8.0f), 0, cm.M(8.0f));
+            c41Var.setGravity(on6.a0 ? 5 : 3);
+            addView(c41Var, zdf.i(-2.0f, -2.0f, 8388627, 70.0f, 0.0f, 12.0f, 0.0f));
+        } else {
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.d = linearLayout;
+            linearLayout.setOrientation(1);
+            addView(linearLayout, zdf.i(-1.0f, -2.0f, 8388627, 76.0f, 6.0f, 12.0f, 6.0f));
+            c41 c41Var2 = new c41(context, null, (byte) 2);
+            this.b = c41Var2;
+            v18.i(c41Var2);
+            Typeface typeface = Typeface.SANS_SERIF;
+            c41Var2.setTypeface(typeface);
+            c41Var2.setTextSize(1, 14.0f);
+            c41Var2.setTypeface(cm.o());
+            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+            c41Var2.setEllipsize(truncateAt);
+            c41Var2.setMaxLines(1);
+            linearLayout.addView(c41Var2);
+            mi6 mi6Var = new mi6(context, null);
+            this.c = mi6Var;
+            mi6Var.setTypeface(typeface);
+            mi6Var.setTextSize(1, 12.0f);
+            mi6Var.setEllipsize(truncateAt);
+            mi6Var.setSingleLine(false);
+            mi6Var.setMaxLines(3);
+            m7c.G(mi6Var, j6c.pj, f6cVar);
+            linearLayout.addView(mi6Var, zdf.t(-2, -2, 0, 0, 0, 0, 0));
+            c41Var = c41Var2;
         }
-        hcc hccVar = this.e;
-        String str = smc.a;
-        hccVar.a(j, i, i2, i3, gccVar);
+        m7c.G(c41Var, j6c.pj, f6cVar);
+        setTextColor(getThemedColor(j6c.qj));
+        setBackground(getThemedColor(j6c.oj));
     }
 
     @Override
-    public final void b(v68 v68Var, int i, int i2) {
-        hcc hccVar = this.e;
-        String str = smc.a;
-        hccVar.e(i, v68Var);
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 
-    @Override
-    public final int c(u93 u93Var, int i, boolean z) {
-        hcc hccVar = this.e;
-        String str = smc.a;
-        return hccVar.f(u93Var, i, z);
-    }
-
-    @Override
-    public final void e(int i, v68 v68Var) {
-        n4c.b(this, v68Var, i);
-    }
-
-    @Override
-    public final int f(u93 u93Var, int i, boolean z) {
-        return c(u93Var, i, z);
-    }
-
-    @Override
-    public final void g(is4 is4Var) {
-        is4 is4Var2 = this.b;
-        if (is4Var2 != null) {
-            is4Var = is4Var.d(is4Var2);
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
+        mi6 mi6Var = this.c;
+        if (mi6Var != null) {
+            mi6Var.setTextColor(i);
         }
-        this.d = is4Var;
-        hcc hccVar = this.e;
-        String str = smc.a;
-        hccVar.g(is4Var);
-    }
-
-    @Override
-    public final void d(long j) {
     }
 }

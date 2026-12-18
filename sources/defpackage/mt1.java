@@ -1,35 +1,25 @@
 package defpackage;
+public final class mt1 implements Runnable {
+    public final zw1 a;
 
-import android.animation.LayoutTransition;
-import android.view.View;
-import android.view.ViewGroup;
-public final class mt1 implements LayoutTransition.TransitionListener {
-    public nd a;
-    public int b;
-    public final s6 c;
-    public final gw1 d;
-
-    public mt1(gw1 gw1Var, s6 s6Var) {
-        this.d = gw1Var;
-        this.c = s6Var;
+    public mt1(zw1 zw1Var) {
+        this.a = zw1Var;
     }
 
     @Override
-    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        int i2 = this.b - 1;
-        this.b = i2;
-        if (i2 == 0 && this.a != null) {
-            this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
-            this.a = null;
+    public final void run() {
+        String G;
+        zw1 zw1Var = this.a;
+        ug7 ug7Var = zw1Var.y5;
+        if (ug7Var != null && zw1Var.r9 != null) {
+            int max = Math.max(0, ug7Var.k.ttl_period - (zw1Var.getConnectionsManager().getCurrentTime() - zw1Var.y5.k.date));
+            if (max < 86400) {
+                G = cm.h0(max, false, true);
+            } else {
+                G = on6.G(Math.round(max / 86400.0f), "Days", new Object[0]);
+            }
+            zw1Var.r9.setSubtext(on6.a0(null, null, 2131753839, G));
+            cm.g3(zw1Var.s9, 1000L);
         }
-    }
-
-    @Override
-    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        if (this.b == 0 && this.a == null) {
-            this.a = new nd(this, (byte) 2);
-            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
-        }
-        this.b++;
     }
 }

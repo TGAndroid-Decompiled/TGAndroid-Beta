@@ -1,111 +1,66 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
+import android.graphics.Typeface;
+import android.text.TextUtils;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class mx4 extends LinearLayout {
-    public final o61 a;
-    public final o61 b;
-    public final o61 c;
-    public final long d;
+import org.telegram.ui.Components.FragmentContextView;
+public final class mx4 extends t30 {
+    public final byte H;
+    public final Context I;
+    public final FragmentContextView J;
 
-    public mx4(Context context, int i) {
+    public mx4(FragmentContextView fragmentContextView, Context context, Context context2, byte b) {
         super(context);
-        int i2;
-        TLRPC.TL_emojiList a = zc0.a(i);
-        setOrientation(1);
-        mf0 mf0Var = new mf0(context);
-        mf0Var.setImageDrawable(new gb9(2131624320, bm.M(110.0f), bm.M(110.0f)));
-        if (!bm.R1()) {
-            addView(mf0Var, l3f.r(110, 110, 49));
-        }
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 20.0f);
-        izb.X(textView, gyb.A6, null);
-        textView.setGravity(1);
-        textView.setText(ki6.M0(2131750434, null));
-        textView.setTypeface(bm.o());
-        addView(textView, l3f.t(-2, -2, 49, 0, 15, 0, 7));
-        TextView textView2 = new TextView(context);
-        textView2.setTextSize(1, 14.0f);
-        izb.X(textView2, gyb.W6, null);
-        textView2.setGravity(1);
-        if (ilc.h(i).p()) {
-            i2 = 2131750429;
-        } else {
-            i2 = 2131750430;
-        }
-        textView2.setText(ki6.M0(i2, null));
-        textView2.setMaxWidth(bm.M(260.0f));
-        textView2.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView2, l3f.t(-2, -2, 49, 0, 0, 0, 14));
-        o61 o61Var = new o61(null, context, true);
-        this.a = o61Var;
-        o61Var.f();
-        o61Var.i(ki6.M0(2131750433, null), false, true);
-        addView(o61Var, l3f.r(-2, 44, 49));
-        o61 o61Var2 = new o61(null, context, false);
-        this.b = o61Var2;
-        o61Var2.f();
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
-        spannableStringBuilder.setSpan(new ip2(2131232503, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ki6.M0(2131750431, null));
-        o61Var2.i(spannableStringBuilder, false, true);
-        addView(o61Var2, l3f.t(-2, 44, 49, 0, 8, 0, 0));
-        o61 o61Var3 = new o61(null, context, false);
-        this.c = o61Var3;
-        o61Var3.f();
-        o61Var3.setVisibility(8);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("c");
-        ArrayList<Long> arrayList = a.document_id;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            long longValue = a.document_id.get(0).longValue();
-            this.d = longValue;
-            spannableStringBuilder2.setSpan(new bn(longValue, (Paint.FontMetricsInt) null), 0, 1, 33);
-            spannableStringBuilder2.append((CharSequence) "  ");
-        } else {
-            this.d = 0L;
-        }
-        spannableStringBuilder2.append((CharSequence) ki6.M0(2131743355, null));
-        o61Var3.i(spannableStringBuilder2, false, true);
-        addView(o61Var3, l3f.t(-2, 44, 49, 0, 1, 0, 0));
+        this.H = b;
+        this.J = fragmentContextView;
+        this.I = context2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), 1073741824);
-        o61 o61Var = this.a;
-        o61Var.setUseWrapContent(true);
-        o61 o61Var2 = this.b;
-        o61Var2.setUseWrapContent(true);
-        o61 o61Var3 = this.c;
-        o61Var3.setUseWrapContent(true);
-        o61Var.measure(makeMeasureSpec, makeMeasureSpec2);
-        o61Var2.measure(makeMeasureSpec, makeMeasureSpec2);
-        o61Var3.measure(makeMeasureSpec, makeMeasureSpec2);
-        o61Var.setUseWrapContent(false);
-        o61Var2.setUseWrapContent(false);
-        o61Var3.setUseWrapContent(false);
-        int max = Math.max(Math.max(o61Var.getMeasuredWidth(), o61Var2.getMeasuredWidth()), o61Var3.getMeasuredWidth());
-        o61Var.getLayoutParams().width = bm.M(80.0f) + max;
-        o61Var2.getLayoutParams().width = bm.M(80.0f) + max;
-        o61Var3.getLayoutParams().width = bm.M(80.0f) + max;
-        super.onMeasure(i, i2);
-    }
-
-    public void setUseAnEmojiVisible(boolean z) {
-        int i;
-        if (z) {
-            i = 0;
-        } else {
-            i = 8;
+    public final TextView a() {
+        byte b = this.H;
+        FragmentContextView fragmentContextView = this.J;
+        Context context = this.I;
+        switch (b) {
+            case 0:
+                TextView textView = new TextView(context);
+                textView.setMaxLines(1);
+                textView.setLines(1);
+                textView.setSingleLine(true);
+                textView.setEllipsize(TextUtils.TruncateAt.END);
+                textView.setTextSize(1, 15.0f);
+                textView.setGravity(19);
+                f6c f6cVar = fragmentContextView.t0;
+                int i = fragmentContextView.a0;
+                if (i != 0 && i != 2) {
+                    if (i == 4) {
+                        textView.setGravity(51);
+                        m7c.X(textView, j6c.n7, f6cVar);
+                        textView.setTypeface(cm.o());
+                        textView.setTextSize(1, 15.0f);
+                    } else if (i == 1 || i == 3) {
+                        textView.setGravity(19);
+                        m7c.X(textView, j6c.u7, f6cVar);
+                        textView.setTypeface(cm.o());
+                        textView.setTextSize(1, 14.0f);
+                    }
+                } else {
+                    textView.setGravity(19);
+                    textView.setTypeface(Typeface.DEFAULT);
+                    textView.setTextSize(1, 15.0f);
+                }
+                return textView;
+            default:
+                TextView textView2 = new TextView(context);
+                textView2.setMaxLines(1);
+                textView2.setLines(1);
+                textView2.setSingleLine(true);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                textView2.setGravity(3);
+                textView2.setTextSize(1, 13.0f);
+                m7c.X(textView2, j6c.r7, fragmentContextView.t0);
+                return textView2;
         }
-        this.c.setVisibility(i);
     }
 }

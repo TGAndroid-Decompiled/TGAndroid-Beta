@@ -1,65 +1,25 @@
 package defpackage;
 
+import android.graphics.Outline;
 import android.view.View;
-public final class fv1 implements zmc {
-    public final byte a;
-    public final zlb b;
-    public final View c;
-    public final vy0 d;
+import android.view.ViewOutlineProvider;
+public final class fv1 extends ViewOutlineProvider {
+    public final float a;
+    public final float b;
+    public final float c;
 
-    public fv1(vy0 vy0Var, zlb zlbVar, View view, byte b) {
-        this.a = b;
-        this.d = vy0Var;
-        this.b = zlbVar;
-        this.c = view;
+    public fv1(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        slb slbVar = null;
-        View view = this.c;
-        zlb zlbVar = this.b;
-        vy0 vy0Var = this.d;
-        switch (b) {
-            case 0:
-                kv1 kv1Var = (kv1) vy0Var;
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Long l2 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    bm.f3(new hk1(kv1Var, l2, (byte) 22));
-                    kv1Var.dismiss();
-                    zlbVar.Y(null);
-                } else {
-                    if ((view instanceof zna) && view.isAttachedToWindow()) {
-                        slbVar = ulb.b((zna) view);
-                    }
-                    zlbVar.Y(slbVar);
-                }
-                bm.f3(runnable);
-                return;
-            default:
-                v4b v4bVar = (v4b) vy0Var;
-                Long l3 = (Long) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                Long l4 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    bm.f3(new dra(v4bVar, l4, (byte) 10));
-                    zlbVar.Y(null);
-                    u2b u2bVar = v4bVar.U2;
-                    if (u2bVar != null) {
-                        u2bVar.dismiss();
-                        v4bVar.U2 = null;
-                    }
-                } else {
-                    if ((view instanceof zna) && view.isAttachedToWindow()) {
-                        slbVar = ulb.b((zna) view);
-                    }
-                    zlbVar.Y(slbVar);
-                }
-                bm.f3(runnable2);
-                return;
-        }
+    public final void getOutline(View view, Outline outline) {
+        float f = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        outline.setOval((int) (f - f2), (int) (f3 - f2), (int) (f + f2), (int) (f3 + f2));
+        outline.setAlpha(0.28f);
     }
 }

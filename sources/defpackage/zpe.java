@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class zpe {
-    public static final oz2 a(d03 d03Var) {
-        if (d03Var.get(cm5.c) == null) {
-            d03Var = d03Var.plus(new w16());
-        }
-        return new oz2(d03Var);
+public final class zpe implements j58 {
+    public static final zpe a = new Object();
+
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
     }
 
-    public static final Object b(jw4 jw4Var, qz2 qz2Var) {
-        j3a j3aVar = new j3a(qz2Var, qz2Var.getContext());
-        return pdf.a(j3aVar, j3aVar, jw4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

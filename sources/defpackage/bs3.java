@@ -1,8 +1,12 @@
 package defpackage;
-public abstract class bs3 {
-    public static final mf3 a = mf3.d;
+public final class bs3 {
+    public final String a;
+    public final int[] b;
+    public final int c;
 
-    static {
-        int i = yic.c;
+    public bs3(int i, String str, int[] iArr) {
+        this.a = str;
+        this.b = iArr;
+        this.c = i;
     }
 }

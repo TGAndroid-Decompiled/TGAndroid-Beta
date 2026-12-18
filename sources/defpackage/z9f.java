@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class z9f {
-    public static final i8a a(Object obj) {
-        if (obj != pg3.a) {
-            return (i8a) obj;
-        }
-        vrb.b("Does not contain segment");
-        return null;
+public final class z9f implements j58 {
+    public static final z9f a = new Object();
+
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
     }
 
-    public static final boolean b(Object obj) {
-        if (obj == pg3.a) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

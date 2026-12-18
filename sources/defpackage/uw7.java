@@ -1,8 +1,18 @@
 package defpackage;
+public final class uw7 {
+    public final uz5 a;
+    public final int[] b;
 
-import android.app.Notification;
-public abstract class uw7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAuthenticationRequired(z);
+    public uw7(hp9 hp9Var, int[] iArr, byte b) {
+        switch (b) {
+            case 1:
+                this.a = uz5.q(hp9Var);
+                this.b = iArr;
+                return;
+            default:
+                this.a = uz5.q(hp9Var);
+                this.b = iArr;
+                return;
+        }
     }
 }

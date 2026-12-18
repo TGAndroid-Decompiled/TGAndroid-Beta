@@ -1,8 +1,10 @@
 package defpackage;
-public interface omb {
-    void i(boolean z);
 
-    void j0(long j, int i, qe8 qe8Var);
-
-    boolean w(long j, int i, int i2, int i3, pmb pmbVar);
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class omb extends EditTextBoldCursor {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(50.0f), 1073741824));
+    }
 }

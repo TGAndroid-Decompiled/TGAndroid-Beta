@@ -1,4 +1,26 @@
 package defpackage;
-public abstract class t7d {
-    public static final ap a = new ap("Wearable.API", new dy5((byte) 18), new Object());
+
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class t7d extends Drawable {
+    public final int a = -15130842;
+
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.drawColor(this.a);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
 }

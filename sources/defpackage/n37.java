@@ -1,58 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.os.RemoteCallbackList;
+import java.io.Serializable;
 import java.util.ArrayList;
-public class n37 {
-    public final MediaSession a;
-    public final m37 b;
-    public final w37 c;
-    public final Bundle e;
-    public po8 g;
-    public ArrayList h;
-    public xz6 i;
-    public byte j;
-    public int k;
-    public k37 l;
-    public y47 m;
-    public final Object d = new Object();
-    public final RemoteCallbackList f = new RemoteCallbackList();
+import org.telegram.tgnet.TLRPC;
+public final class n37 implements Runnable {
+    public final byte a = 2;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
+    public final Serializable h;
 
-    public n37(Context context, String str, Bundle bundle) {
-        MediaSession a = a(context, str, bundle);
-        this.a = a;
-        m37 m37Var = new m37(this);
-        this.b = m37Var;
-        this.c = new w37(a.getSessionToken(), m37Var);
-        this.e = bundle;
-        a.setFlags(3);
+    public n37(l47 l47Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, int i, String str, boolean z2) {
+        this.e = l47Var;
+        this.c = z;
+        this.f = tL_messages_stickerSet;
+        this.b = i;
+        this.h = str;
+        this.d = z2;
     }
 
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str);
-    }
-
-    public final k37 b() {
-        k37 k37Var;
-        synchronized (this.d) {
-            k37Var = this.l;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        Serializable serializable = this.h;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                l47 l47Var = (l47) obj2;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+                String str = (String) serializable;
+                boolean z = this.c;
+                int i = this.b;
+                if (z) {
+                    long j = 1000;
+                    if (tL_messages_stickerSet == null || Math.abs((System.currentTimeMillis() / 1000) - i) >= 86400) {
+                        cm.g3(new t17(l47Var, str, this.d, (byte) 0), (tL_messages_stickerSet != null || z) ? 0L : 0L);
+                        if (tL_messages_stickerSet == null) {
+                            return;
+                        }
+                    }
+                }
+                if (tL_messages_stickerSet != null) {
+                    if (!z) {
+                        l47Var.J1(str, tL_messages_stickerSet, i);
+                    }
+                    cm.f3(new qs6(l47Var, str, tL_messages_stickerSet, (byte) 5));
+                    return;
+                } else if (!z) {
+                    l47Var.J1(str, null, i);
+                    return;
+                } else {
+                    return;
+                }
+            case 1:
+                ((pd7) obj2).U((CharSequence) obj, this.b, (ArrayList) serializable, this.c, this.d);
+                return;
+            default:
+                cm.f3(new stb(j6c.n1((e6c) obj2, (String) serializable, this.b, this.c, (TLRPC.Document) obj, this.d), (byte) 14));
+                return;
         }
-        return k37Var;
     }
 
-    public y47 c() {
-        y47 y47Var;
-        synchronized (this.d) {
-            y47Var = this.m;
-        }
-        return y47Var;
+    public n37(pd7 pd7Var, CharSequence charSequence, int i, ArrayList arrayList, boolean z, boolean z2) {
+        this.e = pd7Var;
+        this.f = charSequence;
+        this.b = i;
+        this.h = arrayList;
+        this.c = z;
+        this.d = z2;
     }
 
-    public void d(y47 y47Var) {
-        synchronized (this.d) {
-            this.m = y47Var;
-        }
+    public n37(e6c e6cVar, String str, int i, boolean z, TLRPC.Document document, boolean z2) {
+        this.e = e6cVar;
+        this.h = str;
+        this.b = i;
+        this.c = z;
+        this.f = document;
+        this.d = z2;
     }
 }

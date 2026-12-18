@@ -1,103 +1,189 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mm6 implements Runnable {
-    public final byte a = 0;
-    public final pm6 b;
-    public final TLRPC.TL_error c;
-    public final Bundle d;
-    public final TLObject e;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.SystemClock;
+import android.os.Trace;
+import java.io.IOException;
+public final class mm6 extends Handler implements Runnable {
+    public final int a;
+    public final nm6 b;
+    public final long c;
+    public km6 d;
+    public IOException e;
+    public int f;
+    public Thread h;
+    public boolean n;
+    public volatile boolean r;
+    public final p97 s;
 
-    public mm6(pm6 pm6Var, TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error) {
-        this.b = pm6Var;
-        this.e = tLObject;
-        this.d = bundle;
-        this.c = tL_error;
+    public mm6(p97 p97Var, Looper looper, nm6 nm6Var, km6 km6Var, int i, long j) {
+        super(looper);
+        this.s = p97Var;
+        this.b = nm6Var;
+        this.d = km6Var;
+        this.a = i;
+        this.c = j;
+    }
+
+    public final void a(boolean z) {
+        this.r = z;
+        this.e = null;
+        if (hasMessages(1)) {
+            this.n = true;
+            removeMessages(1);
+            if (!z) {
+                sendEmptyMessage(2);
+            }
+        } else {
+            synchronized (this) {
+                this.n = true;
+                this.b.g();
+                Thread thread = this.h;
+                if (thread != null) {
+                    thread.interrupt();
+                }
+            }
+        }
+        if (z) {
+            this.s.c = null;
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            km6 km6Var = this.d;
+            km6Var.getClass();
+            km6Var.o(this.b, elapsedRealtime, elapsedRealtime - this.c, true);
+            this.d = null;
+        }
+    }
+
+    public final void b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.c;
+        km6 km6Var = this.d;
+        km6Var.getClass();
+        km6Var.G(this.b, elapsedRealtime, j, this.f);
+        this.e = null;
+        p97 p97Var = this.s;
+        mm6 mm6Var = (mm6) p97Var.c;
+        mm6Var.getClass();
+        ((pp9) p97Var.b).execute(mm6Var);
+    }
+
+    @Override
+    public final void handleMessage(Message message) {
+        boolean z;
+        if (!this.r) {
+            int i = message.what;
+            if (i == 1) {
+                b();
+            } else if (i != 4) {
+                this.s.c = null;
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                long j = elapsedRealtime - this.c;
+                km6 km6Var = this.d;
+                km6Var.getClass();
+                if (this.n) {
+                    km6Var.o(this.b, elapsedRealtime, j, false);
+                    return;
+                }
+                int i2 = message.what;
+                if (i2 != 2) {
+                    if (i2 == 3) {
+                        IOException iOException = (IOException) message.obj;
+                        this.e = iOException;
+                        int i3 = this.f + 1;
+                        this.f = i3;
+                        lm6 V = km6Var.V(this.b, elapsedRealtime, j, iOException, i3);
+                        byte b = V.a;
+                        if (b == 3) {
+                            this.s.d = this.e;
+                            return;
+                        } else if (b != 2) {
+                            if (b == 1) {
+                                this.f = 1;
+                            }
+                            long j2 = V.b;
+                            if (j2 == -9223372036854775807L) {
+                                j2 = Math.min((this.f - 1) * 1000, 5000);
+                            }
+                            p97 p97Var = this.s;
+                            if (((mm6) p97Var.c) == null) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            nif.q(z);
+                            p97Var.c = this;
+                            if (j2 > 0) {
+                                sendEmptyMessageDelayed(1, j2);
+                                return;
+                            } else {
+                                b();
+                                return;
+                            }
+                        } else {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                try {
+                    km6Var.x(this.b, elapsedRealtime, j);
+                } catch (RuntimeException e) {
+                    v0e.e("LoadTask", "Unexpected exception handling load completed", e);
+                    this.s.d = new pm6(e);
+                }
+            } else {
+                throw ((Error) message.obj);
+            }
+        }
     }
 
     @Override
     public final void run() {
-        String str;
-        byte b = this.a;
-        TLObject tLObject = this.e;
-        Bundle bundle = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        pm6 pm6Var = this.b;
-        switch (b) {
-            case 0:
-                no6 no6Var = pm6Var.b0;
-                pm6Var.N = false;
-                pm6Var.w.invalidate();
-                if (tLObject != null) {
-                    pm6Var.T = bundle;
-                    TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject;
-                    pm6Var.U = tL_auth_sentCode;
-                    no6Var.r1(bundle, tL_auth_sentCode, true);
-                    return;
-                } else if (tL_error != null && (str = tL_error.text) != null) {
-                    if (str.contains("PHONE_NUMBER_INVALID")) {
-                        no6Var.A1(ki6.M0(2131745710, null), ki6.M0(2131748900, null));
-                        return;
-                    } else if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
-                        if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
-                            pm6Var.c(true);
-                            no6Var.L1(0, true, null, true);
-                            no6Var.A1(ki6.M0(2131745710, null), ki6.M0(2131751980, null));
-                            return;
-                        } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                            no6Var.A1(ki6.M0(2131745710, null), ki6.M0(2131750641, null));
-                            return;
-                        } else if (tL_error.code != -1000) {
-                            String M0 = ki6.M0(2131745710, null);
-                            no6Var.A1(M0, ki6.M0(2131751064, null) + "\n" + tL_error.text);
-                            return;
-                        } else {
-                            return;
-                        }
-                    } else {
-                        no6Var.A1(ki6.M0(2131745710, null), ki6.M0(2131748904, null));
-                        return;
-                    }
-                } else {
-                    return;
+        boolean z;
+        try {
+            synchronized (this) {
+                z = this.n;
+                this.h = Thread.currentThread();
+            }
+            if (!z) {
+                Trace.beginSection("load:".concat(this.b.getClass().getSimpleName()));
+                try {
+                    this.b.a();
+                    Trace.endSection();
+                } catch (Throwable th) {
+                    Trace.endSection();
+                    throw th;
                 }
-            default:
-                no6 no6Var2 = pm6Var.b0;
-                pm6Var.S = false;
-                if (tL_error == null) {
-                    no6Var2.r1(bundle, (TLRPC.TL_auth_sentCode) tLObject, true);
-                } else {
-                    String str2 = tL_error.text;
-                    if (str2 != null) {
-                        if (str2.contains("PHONE_NUMBER_INVALID")) {
-                            no6Var2.A1(ki6.M0(2131745710, null), ki6.M0(2131748900, null));
-                        } else if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
-                            if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
-                                pm6Var.c(true);
-                                no6Var2.L1(0, true, null, true);
-                                no6Var2.A1(ki6.M0(2131745710, null), ki6.M0(2131751980, null));
-                            } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                                no6Var2.A1(ki6.M0(2131745710, null), ki6.M0(2131750641, null));
-                            } else if (tL_error.code != -1000) {
-                                String M02 = ki6.M0(2131745710, null);
-                                no6Var2.A1(M02, ki6.M0(2131751064, null) + "\n" + tL_error.text);
-                            }
-                        } else {
-                            no6Var2.A1(ki6.M0(2131745710, null), ki6.M0(2131748904, null));
-                        }
-                    }
-                }
-                no6Var2.z1(false, true);
-                return;
+            }
+            synchronized (this) {
+                this.h = null;
+                Thread.interrupted();
+            }
+            if (!this.r) {
+                sendEmptyMessage(2);
+            }
+        } catch (IOException e) {
+            if (!this.r) {
+                obtainMessage(3, e).sendToTarget();
+            }
+        } catch (Error e2) {
+            if (!this.r) {
+                v0e.e("LoadTask", "Unexpected error loading stream", e2);
+                obtainMessage(4, e2).sendToTarget();
+            }
+            throw e2;
+        } catch (Exception e3) {
+            if (!this.r) {
+                v0e.e("LoadTask", "Unexpected exception loading stream", e3);
+                obtainMessage(3, new pm6(e3)).sendToTarget();
+            }
+        } catch (OutOfMemoryError e4) {
+            if (!this.r) {
+                v0e.e("LoadTask", "OutOfMemory error loading stream", e4);
+                obtainMessage(3, new pm6(e4)).sendToTarget();
+            }
         }
-    }
-
-    public mm6(pm6 pm6Var, TLRPC.TL_error tL_error, Bundle bundle, TLObject tLObject) {
-        this.b = pm6Var;
-        this.c = tL_error;
-        this.d = bundle;
-        this.e = tLObject;
     }
 }

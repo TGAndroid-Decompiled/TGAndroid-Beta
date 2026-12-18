@@ -1,3 +1,4 @@
 package defpackage;
-public final class poe extends ouf {
+public abstract class poe extends jpd implements awe {
+    public static final int b = 0;
 }

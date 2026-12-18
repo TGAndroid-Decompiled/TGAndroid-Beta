@@ -1,54 +1,55 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Locale;
-public final class vi0 {
-    public int a;
-    public String b;
-    public String c;
+import java.nio.ByteBuffer;
+public final class vi0 extends xd3 {
+    public long r;
+    public int s;
+    public byte w;
 
-    public vi0(String str, String... strArr) {
-        String sb;
-        if (strArr.length == 0) {
-            sb = "";
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append('[');
-            for (String str2 : strArr) {
-                if (sb2.length() > 1) {
-                    sb2.append(",");
+    @Override
+    public final void clear() {
+        super.clear();
+        this.s = 0;
+    }
+
+    public final boolean f(xd3 xd3Var) {
+        ByteBuffer byteBuffer;
+        nif.f(!xd3Var.getFlag(1073741824));
+        nif.f(!xd3Var.hasSupplementalData());
+        nif.f(!xd3Var.isEndOfStream());
+        if (g()) {
+            if (this.s < this.w) {
+                ByteBuffer byteBuffer2 = xd3Var.c;
+                if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
+                    if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
+                        return false;
+                    }
                 }
-                sb2.append(str2);
+            } else {
+                return false;
             }
-            sb2.append("] ");
-            sb = sb2.toString();
         }
-        this.c = sb;
-        this.b = str;
-        int i = 2;
-        n7f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        while (i <= 7 && !Log.isLoggable(this.b, i)) {
-            i++;
+        int i = this.s;
+        this.s = i + 1;
+        if (i == 0) {
+            this.e = xd3Var.e;
+            if (xd3Var.isKeyFrame()) {
+                setFlags(1);
+            }
         }
-        this.a = i;
+        ByteBuffer byteBuffer3 = xd3Var.c;
+        if (byteBuffer3 != null) {
+            c(byteBuffer3.remaining());
+            this.c.put(byteBuffer3);
+        }
+        this.r = xd3Var.e;
+        return true;
     }
 
-    public final void a(String str, Object... objArr) {
-        if (this.a <= 3) {
-            Log.d(this.b, b(str, objArr));
+    public final boolean g() {
+        if (this.s > 0) {
+            return true;
         }
-    }
-
-    public final String b(String str, Object... objArr) {
-        if (objArr.length > 0) {
-            str = String.format(Locale.US, str, objArr);
-        }
-        return this.c.concat(str);
-    }
-
-    public vi0(String str, int i, String str2) {
-        this.b = str;
-        this.a = i;
-        this.c = str2;
+        return false;
     }
 }

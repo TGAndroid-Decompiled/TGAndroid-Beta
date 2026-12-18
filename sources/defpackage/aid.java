@@ -1,10 +1,4 @@
 package defpackage;
-public final class aid {
-    public final bid a;
-    public final hza b;
-
-    public aid(bid bidVar, hza hzaVar) {
-        this.a = bidVar;
-        this.b = hzaVar;
-    }
+public abstract class aid {
+    public static final bp a = new bp("Wearable.API", new g36((byte) 18), new Object());
 }

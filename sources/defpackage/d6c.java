@@ -1,29 +1,24 @@
 package defpackage;
-public enum d6c extends e7c {
-    public d6c() {
-        super("Comment", 46);
-    }
+public enum d6c {
+    DEFAULT(j6c.jg, j6c.kg, j6c.lg, j6c.yg, j6c.zg, j6c.Ag),
+    PRIMARY(j6c.mg, j6c.ng, j6c.og, j6c.Bg, j6c.Cg, j6c.Dg),
+    DANGER(j6c.pg, j6c.qg, j6c.rg, j6c.Eg, j6c.Fg, j6c.Gg),
+    SUCCESS(j6c.sg, j6c.tg, j6c.ug, j6c.Hg, j6c.Ig, j6c.Jg),
+    DEFAULT_IN_TEXT(j6c.vg, j6c.wg, j6c.xg, j6c.Kg, j6c.Lg, j6c.Mg);
+    
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        d4c d4cVar = o4cVar.n;
-        char i = ul1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != 65535) {
-                    d4cVar.e.append(ul1Var.g('-', 0));
-                    return;
-                }
-                o4cVar.l(this);
-                o4cVar.i();
-                o4cVar.c = e7c.a;
-                return;
-            }
-            o4cVar.a(e7c.l0);
-            return;
-        }
-        o4cVar.m(this);
-        ul1Var.a();
-        d4cVar.e.append((char) 65533);
+    d6c(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

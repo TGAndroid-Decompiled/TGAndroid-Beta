@@ -1,51 +1,19 @@
 package defpackage;
+public final class k38 implements Runnable {
+    public final byte a;
+    public final t38 b;
+    public final long c;
+    public final int d;
 
-import android.database.DataSetObservable;
-import android.database.DataSetObserver;
-import android.view.View;
-public abstract class k38 {
-    public final DataSetObservable a = new DataSetObservable();
-    public DataSetObserver b;
-
-    public void a(rsc rscVar, Object obj) {
-        rscVar.removeView(((jw) obj).b);
+    public k38(t38 t38Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = t38Var;
+        this.c = j;
+        this.d = i;
     }
 
-    public abstract int b();
-
-    public int c(Object obj) {
-        return -1;
-    }
-
-    public CharSequence d(int i) {
-        return null;
-    }
-
-    public abstract Object e(rsc rscVar, int i);
-
-    public boolean f(View view, Object obj) {
-        if (((jw) obj).b == view) {
-            return true;
-        }
-        return false;
-    }
-
-    public void g() {
-        synchronized (this) {
-            DataSetObserver dataSetObserver = this.b;
-            if (dataSetObserver != null) {
-                dataSetObserver.onChanged();
-            }
-        }
-        this.a.notifyChanged();
-    }
-
-    public final void i(DataSetObserver dataSetObserver) {
-        synchronized (this) {
-            this.b = dataSetObserver;
-        }
-    }
-
-    public void h(int i) {
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k38.run():void");
     }
 }

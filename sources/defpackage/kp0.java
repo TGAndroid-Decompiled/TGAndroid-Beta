@@ -1,45 +1,27 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class kp0 implements Runnable {
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class kp0 implements Comparator {
     public final byte a;
-    public final up0 b;
+    public final Comparator b;
 
-    public kp0(up0 up0Var, byte b) {
+    public kp0(Comparator comparator, byte b) {
         this.a = b;
-        this.b = up0Var;
+        this.b = comparator;
     }
 
     @Override
-    public final void run() {
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        up0 up0Var = this.b;
+        Comparator comparator = this.b;
         switch (b) {
             case 0:
-                up0Var.h0 = false;
-                up0Var.K0(true);
-                return;
+                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
             case 1:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                up0Var.G0(countDownLatch, null);
-                up0Var.H0(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                uv7.f(up0Var.T).d(new kp0(up0Var, (byte) 4));
-                return;
-            case 2:
-                up0Var.h0 = false;
-                up0Var.K0(true);
-                return;
-            case 3:
-                up0Var.h0 = false;
-                up0Var.K0(true);
-                return;
+                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
             default:
-                bm.f3(new kp0(up0Var, (byte) 0));
-                return;
+                return comparator.compare(((c23) obj).a, ((c23) obj2).a);
         }
     }
 }

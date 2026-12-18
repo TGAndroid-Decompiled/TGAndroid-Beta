@@ -1,181 +1,110 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-public final class sw8 extends fg9 {
-    public final Context c;
-    public final tw8 d;
+public final class sw8 extends nw8 implements Drawable.Callback, df4 {
+    public final String b;
+    public final Drawable d;
+    public final ql2 f;
+    public mw8 h;
+    public TLRPC.WebPage n;
+    public final fo0 r;
+    public final fo0 s;
+    public final lq c = new lq((byte) 12, false);
+    public final Paint e = new Paint(1);
 
-    public sw8(tw8 tw8Var, Context context) {
-        this.d = tw8Var;
-        this.c = context;
+    public sw8(String str) {
+        ql2 ql2Var = new ql2(-1);
+        this.f = ql2Var;
+        i83 i83Var = i83.h;
+        this.r = new fo0(0, this, i83Var, 320L, false);
+        this.s = new fo0(0, this, i83Var, 320L, false);
+        this.b = str;
+        this.a.p0(cm.M(7.0f));
+        this.d = y40.e(a.b, 2131231757);
+        ql2Var.setCallback(this);
+        ql2Var.b(j6c.v0(null, j6c.i7, false));
+        ql2Var.a = cm.M(15.0f);
     }
 
     @Override
-    public final boolean D(hh9 hh9Var) {
-        int i = hh9Var.f;
-        if (i != 0 && i != 2 && i != 4) {
-            return false;
+    public final void L(int i, float f, float f2, ef4 ef4Var) {
+        mw8 mw8Var = this.h;
+        if (mw8Var != null) {
+            mw8Var.invalidate();
         }
-        return true;
     }
 
     @Override
-    public final int b() {
-        return this.d.e;
+    public final void a(View view) {
+        super.a(view);
+        this.h = (mw8) view;
     }
 
     @Override
-    public final int d(int i) {
-        tw8 tw8Var = this.d;
-        if (i == tw8Var.x) {
-            return 4;
-        }
-        if (i == tw8Var.n) {
-            return 3;
-        }
-        if (i == tw8Var.f) {
-            return 2;
-        }
-        if (i != tw8Var.h && i != tw8Var.w) {
-            return 0;
-        }
-        return 1;
+    public final void b() {
+        super.b();
+        this.h = null;
     }
 
     @Override
-    public final void t(hh9 hh9Var, int i) {
-        String M0;
-        String M02;
-        tw8 tw8Var = this.d;
-        boolean z = tw8Var.E;
-        int i2 = hh9Var.f;
-        View view = hh9Var.a;
-        boolean z2 = false;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 == 3) {
-                        yl5 yl5Var = (yl5) view;
-                        if (i == tw8Var.n) {
-                            if (z) {
-                                yl5Var.setText(ki6.G(tw8Var.getMessagesController().A0, "BlockedUsersCount", new Object[0]));
-                                return;
-                            } else {
-                                yl5Var.setText(ki6.M0(2131746484, null));
-                                return;
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                }
-                eq6 eq6Var = (eq6) view;
-                eq6Var.a(gyb.p6, gyb.o6);
-                if (z) {
-                    eq6Var.b(2131232109, 5, ki6.M0(2131753678, null), false);
-                    return;
-                } else {
-                    ki6.M0(2131746512, null);
-                    throw null;
-                }
-            }
-            qvb qvbVar = (qvb) view;
-            if (i == tw8Var.h) {
-                if (z) {
-                    qvbVar.setFixedSize(0);
-                    qvbVar.setText(ki6.M0(2131753663, null));
-                    return;
-                }
-                qvbVar.setFixedSize(8);
-                qvbVar.setText(null);
-                return;
-            } else if (i == tw8Var.w) {
-                qvbVar.setFixedSize(12);
-                qvbVar.setText("");
-                return;
-            } else {
-                return;
-            }
+    public final void c(Canvas canvas, int i, int i2) {
+        float f = i;
+        float f2 = i2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.h0(0.0f, 0.0f, f, f2);
+        imageReceiver.g(canvas);
+        ql2 ql2Var = this.f;
+        ql2Var.setBounds(0, 0, i, i2);
+        int v0 = j6c.v0(null, j6c.U6, false);
+        fo0 fo0Var = this.s;
+        int f3 = lq2.f(fo0Var.e, v0, 1073741824);
+        Paint paint = this.e;
+        paint.setColor(f3);
+        canvas.drawRoundRect(0.0f, 0.0f, f, f2, cm.M(7.0f), cm.M(7.0f), paint);
+        int f4 = lq2.f(fo0Var.e, j6c.v0(null, j6c.i7, false), -1);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        lq lqVar = this.c;
+        lqVar.getClass();
+        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) lqVar.c;
+        if (porterDuffColorFilter == null || lqVar.b != f4 || ((PorterDuff.Mode) lqVar.d) != mode) {
+            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
+            lqVar.c = porterDuffColorFilter;
+            lqVar.b = f4;
+            lqVar.d = mode;
         }
-        hq6 hq6Var = (hq6) view;
-        if (z) {
-            long keyAt = tw8Var.getMessagesController().z0.keyAt(i - tw8Var.r);
-            hq6Var.setTag(Long.valueOf(keyAt));
-            if (keyAt > 0) {
-                TLRPC.User X1 = tw8Var.getMessagesController().X1(Long.valueOf(keyAt));
-                if (X1 != null) {
-                    if (X1.bot) {
-                        M02 = ki6.M0(2131753143, null).substring(0, 1).toUpperCase() + ki6.M0(2131753143, null).substring(1);
-                    } else {
-                        String str = X1.phone;
-                        if (str != null && str.length() != 0) {
-                            M02 = n4c.k(new StringBuilder("+"), X1.phone, yf8.g());
-                        } else {
-                            M02 = ki6.M0(2131747474, null);
-                        }
-                    }
-                    if (i != tw8Var.s - 1) {
-                        z2 = true;
-                    }
-                    hq6Var.c(X1, null, M02, z2);
-                    return;
-                }
-                return;
-            }
-            TLRPC.Chat M03 = tw8Var.getMessagesController().M0(Long.valueOf(-keyAt));
-            if (M03 != null) {
-                int i3 = M03.participants_count;
-                if (i3 != 0) {
-                    M0 = ki6.G(i3, "Members", new Object[0]);
-                } else if (M03.has_geo) {
-                    M0 = ki6.M0(2131748360, null);
-                } else if (!bf2.t0(M03)) {
-                    M0 = ki6.M0(2131748359, null);
-                } else {
-                    M0 = ki6.M0(2131748356, null);
-                }
-                if (i != tw8Var.s - 1) {
-                    z2 = true;
-                }
-                hq6Var.c(M03, null, M0, z2);
-                return;
-            }
-            return;
-        }
-        throw null;
+        Drawable drawable = this.d;
+        drawable.setColorFilter(porterDuffColorFilter);
+        rw3.e(this.d, f / 2.0f, f2 / 2.0f, cm.M(24.0f), cm.M(24.0f), 17);
+        fo0 fo0Var2 = this.r;
+        rw3.b(canvas, drawable, 1.0f - fo0Var2.e);
+        rw3.b(canvas, ql2Var, fo0Var2.e);
     }
 
     @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        yl5 yl5Var;
-        if (i != 0) {
-            Context context = this.c;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 4) {
-                        yl5 yl5Var2 = new yl5(this.c, gyb.F6, 21, 11, false, null);
-                        yl5Var2.setHeight(43);
-                        yl5Var = yl5Var2;
-                    } else {
-                        avb avbVar = new avb(viewGroup.getContext());
-                        avbVar.k(ki6.M0(2131747557, null), false);
-                        avbVar.g(-1, gyb.j7);
-                        yl5Var = avbVar;
-                    }
-                } else {
-                    yl5Var = new eq6(context, null);
-                }
-            } else {
-                yl5Var = new qvb(context);
-            }
-        } else {
-            hq6 hq6Var = new hq6(this.c, 7, 6, true, null);
-            hq6Var.setDelegate(new a88(this, (byte) 16));
-            yl5Var = hq6Var;
+    public final void invalidateDrawable(Drawable drawable) {
+        mw8 mw8Var = this.h;
+        if (mw8Var != null) {
+            mw8Var.invalidate();
         }
-        return new hh9(yl5Var);
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override
+    public final void z0(float f, int i) {
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

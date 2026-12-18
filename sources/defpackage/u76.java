@@ -1,74 +1,115 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-public final class u76 implements wl7 {
-    public final LaunchActivity a;
-    public final int b;
-    public final om3 c;
-    public final boolean d;
-    public final ArrayList e;
-    public final Uri f;
-    public final de h;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class u76 extends an9 {
+    public final Context c;
+    public final v76 d;
 
-    public u76(LaunchActivity launchActivity, int i, om3 om3Var, boolean z, ArrayList arrayList, Uri uri, de deVar) {
-        this.a = launchActivity;
-        this.b = i;
-        this.c = om3Var;
-        this.d = z;
-        this.e = arrayList;
-        this.f = uri;
-        this.h = deVar;
+    public u76(v76 v76Var, Context context) {
+        this.d = v76Var;
+        this.c = context;
     }
 
     @Override
-    public final void run(long j) {
-        boolean z;
-        de deVar = this.h;
-        String str = LaunchActivity.D1;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        LaunchActivity launchActivity = this.a;
-        boolean z2 = false;
-        if (i != 0) {
-            Bundle j2 = zu2.j("scrollToTopOnResume", true);
-            if (!bm.R1()) {
-                uv7.f(this.b).k(uv7.s, new Object[0]);
-            }
-            if (si3.D(j)) {
-                j2.putLong("user_id", j);
-            } else {
-                j2.putLong("chat_id", -j);
-            }
-            gw1 gw1Var = new gw1(j2);
-            gw1Var.Q9 = true;
-            ir5 N = launchActivity.N();
-            om3 om3Var = this.c;
-            if (om3Var == null && !this.d) {
-                z = false;
-            } else {
+    public final boolean D(co9 co9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.r1.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        return 0;
+    }
+
+    @Override
+    public final void t(co9 co9Var, int i) {
+        TLObject M0;
+        String str;
+        v76 v76Var = this.d;
+        long C1 = ug7.C1((TLRPC.Peer) v76Var.r1.get(i));
+        int i2 = (C1 > 0L ? 1 : (C1 == 0L ? 0 : -1));
+        int i3 = v76Var.a;
+        if (i2 > 0) {
+            M0 = ep7.s1(i3).X1(Long.valueOf(C1));
+            str = on6.M0(2131742867, null);
+        } else {
+            M0 = ep7.s1(i3).M0(Long.valueOf(-C1));
+            str = null;
+        }
+        int i4 = v76Var.u1;
+        View view = co9Var.a;
+        boolean z = false;
+        if (i4 == 0) {
+            xva xvaVar = (xva) view;
+            if (C1 == ug7.C1(v76Var.v1)) {
                 z = true;
             }
-            if (om3Var == null) {
-                z2 = true;
-            }
-            ((ActionBarLayout) N).T(gw1Var, z, z2);
+            xvaVar.c(C1, z, null);
+            return;
+        }
+        fo5 fo5Var = (fo5) view;
+        if (i != b() - 1) {
+            z = true;
+        }
+        fo5Var.e(M0, null, str, z);
+    }
+
+    @Override
+    public final co9 x(ViewGroup viewGroup, int i) {
+        boolean z;
+        View fo5Var;
+        int i2 = this.d.u1;
+        if (i2 == 0) {
+            fo5Var = new xva(2, null, this.c);
+            fo5Var.setLayoutParams(new on9(cm.M(80.0f), cm.M(100.0f)));
         } else {
-            ArrayList arrayList = this.e;
-            launchActivity.X = arrayList;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                launchActivity.X = arrayList;
+            if (i2 == 2) {
+                z = true;
+            } else {
+                z = false;
             }
-            arrayList.add(0, this.f);
-            launchActivity.j0(true);
+            fo5Var = new fo5(2, 0, null, this.c, false, z);
         }
-        try {
-            deVar.dismiss();
-        } catch (Exception e) {
-            cg4.g(e, true);
+        return new co9(fo5Var);
+    }
+
+    @Override
+    public final void y(co9 co9Var) {
+        long j;
+        co9Var.b();
+        long C1 = ug7.C1(this.d.v1);
+        View view = co9Var.a;
+        boolean z = true;
+        if (view instanceof fo5) {
+            fo5 fo5Var = (fo5) view;
+            Object object = fo5Var.getObject();
+            if (object != null) {
+                if (object instanceof TLRPC.Chat) {
+                    j = -((TLRPC.Chat) object).id;
+                } else {
+                    j = ((TLRPC.User) object).id;
+                }
+            } else {
+                j = 0;
+            }
+            if (C1 != j) {
+                z = false;
+            }
+            fo5Var.c(z, false);
+            return;
         }
+        xva xvaVar = (xva) view;
+        if (C1 != xvaVar.getCurrentDialog()) {
+            z = false;
+        }
+        xvaVar.b(z, false);
     }
 }

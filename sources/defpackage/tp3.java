@@ -1,160 +1,84 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Handler;
-import java.util.concurrent.ExecutorService;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.d;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
-public final class tp3 implements Runnable {
-    public final byte a;
-    public final zp3 b;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.util.ArrayList;
+public class tp3 extends ksc {
+    public final int T;
+    public final int U;
+    public final boolean V;
+    public final sp3 W;
+    public final ArrayList X;
+    public final ArrayList Y;
+    public final ArrayList Z;
+    public boolean a0;
+    public boolean b0;
+    public final SpannableStringBuilder c0;
+    public int d0;
+    public int e0;
+    public boolean f0;
+    public boolean g0;
+    public boolean h0;
+    public int i0;
+    public int j0;
+    public String k0;
+    public final op3 l0;
+    public boolean m0;
+    public final gp3 n0;
 
-    public tp3(zp3 zp3Var, byte b) {
-        this.a = b;
-        this.b = zp3Var;
+    public tp3(bn9 bn9Var, Context context, int i, int i2, boolean z, f6c f6cVar) {
+        super(bn9Var, context, i, 0, true, null, f6cVar);
+        this.X = new ArrayList();
+        this.Y = new ArrayList();
+        this.Z = new ArrayList();
+        this.l0 = new op3(this, (byte) 0);
+        this.m0 = true;
+        this.n0 = new gp3(this, (byte) 1);
+        this.w = new ob2(this, (byte) 19);
+        this.T = i;
+        this.U = i2;
+        this.V = z;
+        this.W = new sp3(i, new op3(this, (byte) 1));
+        this.c0 = cm.G2(cm.Q2(on6.M0(2131754162, null), -1, 0, new bg0(this, f6cVar, context), null), true);
+        O(false);
+        l47.d0(i).P0(true);
     }
 
-    @Override
-    public final void run() {
-        cq3 cq3Var;
-        cq3 cq3Var2;
-        cq3 cq3Var3;
-        byte b = this.a;
-        boolean z = false;
-        zp3 zp3Var = this.b;
-        switch (b) {
-            case 0:
-                byte b2 = zp3Var.r;
-                if ((b2 == 3 || b2 == 4) && !si3.B(zp3Var.f.a.F3)) {
-                    zp3Var.w.setIsland(true);
-                    return;
-                }
-                return;
-            case 1:
-                zp3Var.getClass();
-                DictationAsr.s0(true);
-                if (zp3Var.r == 1 && zp3Var.G != null) {
-                    zp3Var.w.setLanguage(null);
-                    cr3 cr3Var = zp3Var.G;
-                    ar3 ar3Var = cr3Var.I;
-                    Handler handler = cr3Var.f;
-                    if (!cr3Var.i && !cr3Var.h && cr3Var.n && cr3Var.l != null) {
-                        cr3Var.t = true;
-                        cr3Var.x = false;
-                        cr3Var.w = false;
-                        cr3Var.H = null;
-                        cr3Var.G = null;
-                        cr3Var.D = 0;
-                        cr3Var.E = 0;
-                        cr3Var.z = 0;
-                        cr3Var.y = 0;
-                        cr3Var.F = 0L;
-                        cr3Var.C = null;
-                        boolean z2 = cr3Var.A;
-                        Context context = cr3Var.a;
-                        if (z2) {
-                            if (context == null) {
-                                ExecutorService executorService = DictationLid.a;
-                            } else {
-                                DictationLid.a(context, true, true);
-                            }
-                        } else {
-                            ExecutorService executorService2 = DictationLid.a;
-                            if (DictationAsr.H()) {
-                                jp3[] a0 = DictationAsr.a0();
-                                int length = a0.length;
-                                int i = 0;
-                                while (true) {
-                                    if (i < length) {
-                                        jp3 jp3Var = a0[i];
-                                        if (DictationAsr.D(jp3Var) && DictationAsr.L(jp3Var)) {
-                                            z = true;
-                                        } else {
-                                            i++;
-                                        }
-                                    }
-                                }
-                                DictationLid.a(context, z, true);
-                            }
+    public final void W() {
+        boolean isEmpty = TextUtils.isEmpty(this.k0);
+        bn9 bn9Var = this.d;
+        if (!isEmpty) {
+            if (this.h0 && !this.f0 && bn9Var != null) {
+                int i = 0;
+                while (true) {
+                    if (i >= bn9Var.getChildCount()) {
+                        break;
+                    } else if (bn9Var.getChildAt(i) instanceof js4) {
+                        if (this.h0 && !this.f0 && !TextUtils.isEmpty(this.k0)) {
+                            X(true);
                         }
-                        cg4.b("Dictation: tinyasr: Auto-Detect picked, tinylid on (route " + cr3Var.m + ")");
-                        handler.removeCallbacks(ar3Var);
-                        handler.post(ar3Var);
-                        return;
+                    } else {
+                        i++;
                     }
-                    return;
                 }
-                return;
-            case 2:
-                az1 az1Var = zp3Var.f.a.F0;
-                if (az1Var != null) {
-                    az1Var.requestFocus();
-                    return;
+            }
+        } else {
+            if (!this.m0) {
+                if (bn9Var != null) {
+                    for (int i2 = 0; i2 < bn9Var.getChildCount(); i2++) {
+                        if (!(bn9Var.getChildAt(i2) instanceof js4)) {
+                        }
+                    }
                 }
-                return;
-            case 3:
-                ChatActivityEnterView chatActivityEnterView = zp3Var.f.a;
-                chatActivityEnterView.F1 = 0L;
-                chatActivityEnterView.G1 = null;
-                return;
-            case 4:
-                d dVar = zp3Var.f;
-                String B = zp3Var.B();
-                bi3 bi3Var = new bi3(zp3Var, (byte) 4);
-                ChatActivityEnterView chatActivityEnterView2 = dVar.a;
-                int i2 = ChatActivityEnterView.U7;
-                chatActivityEnterView2.m1(B, bi3Var);
-                return;
-            case 5:
-                az1 az1Var2 = zp3Var.f.a.F0;
-                if (az1Var2 != null) {
-                    az1Var2.requestFocus();
-                    return;
-                }
-                return;
-            case 6:
-                if (zp3Var.r == 3 && (cq3Var = zp3Var.s) != null) {
-                    cq3Var.e();
-                    return;
-                }
-                return;
-            case 7:
-                if (zp3Var.r == 1) {
-                    zp3Var.Q(true);
-                    return;
-                }
-                return;
-            case 8:
-                if (zp3Var.r == 1) {
-                    zp3Var.Q(false);
-                    return;
-                }
-                return;
-            case 9:
-                zp3Var.b(0.0f, 320L, f73.h);
-                bm.g3(new tp3(zp3Var, (byte) 12), 360L);
-                return;
-            case 10:
-                if (!zp3Var.s()) {
-                    zp3Var.f.d(null);
-                    zp3Var.b(0.0f, 240L, f73.g);
-                    return;
-                }
-                return;
-            case 11:
-                if (!zp3Var.s() && (cq3Var2 = zp3Var.s) != null) {
-                    cq3Var2.setShown(false);
-                    return;
-                }
-                return;
-            default:
-                if (!zp3Var.s() && (cq3Var3 = zp3Var.s) != null) {
-                    cq3Var3.e();
-                    return;
-                }
-                return;
+            }
+            this.W.a();
+            break;
         }
+        this.m0 = false;
+    }
+
+    public final void X(boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tp3.X(boolean):void");
     }
 }

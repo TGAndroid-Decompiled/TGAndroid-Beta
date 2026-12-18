@@ -1,15 +1,12 @@
 package defpackage;
-
-import android.content.ComponentName;
-import java.util.ArrayDeque;
 public final class xw7 {
-    public final ComponentName a;
-    public lr5 c;
-    public boolean b = false;
-    public final ArrayDeque d = new ArrayDeque();
-    public int e = 0;
+    public final int a;
+    public final byte b;
+    public final int c;
 
-    public xw7(ComponentName componentName) {
-        this.a = componentName;
+    public xw7(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

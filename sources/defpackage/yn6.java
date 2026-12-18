@@ -1,44 +1,56 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
-public final class yn6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final co6 b;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+public final class yn6 implements Runnable {
+    public final byte a = 0;
+    public final uo6 b;
+    public final vo6 c;
+    public final ee d;
 
-    public yn6(co6 co6Var, byte b) {
-        this.a = b;
-        this.b = co6Var;
+    public yn6(uo6 uo6Var, ee eeVar, vo6 vo6Var) {
+        this.b = uo6Var;
+        this.d = eeVar;
+        this.c = vo6Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        co6 co6Var = this.b;
+        ee eeVar = this.d;
+        vo6 vo6Var = this.c;
+        uo6 uo6Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                co6Var.d.setAlpha(floatValue);
-                co6Var.e.setAlpha(floatValue);
-                co6Var.f.setProgress(floatValue);
-                FrameLayout frameLayout = co6Var.x;
-                frameLayout.setAlpha(floatValue);
-                float f = (floatValue * 0.5f) + 0.5f;
-                frameLayout.setScaleX(f);
-                frameLayout.setScaleY(f);
+                eeVar.dismiss();
+                uo6Var.presentFragment(vo6Var);
                 return;
             default:
-                co6Var.getClass();
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                co6Var.f.setProgress(floatValue2);
-                co6Var.d.setAlpha(floatValue2);
-                co6Var.e.setAlpha(floatValue2);
-                FrameLayout frameLayout2 = co6Var.x;
-                frameLayout2.setAlpha(floatValue2);
-                float f2 = (floatValue2 * 0.5f) + 0.5f;
-                frameLayout2.setScaleX(f2);
-                frameLayout2.setScaleY(f2);
+                try {
+                    List<Address> fromLocationName = new Geocoder(uo6Var.getParentActivity(), on6.D0().y).getFromLocationName(uo6Var.y, 1);
+                    if (!fromLocationName.isEmpty()) {
+                        Address address = fromLocationName.get(0);
+                        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
+                        tL_channelLocation.address = uo6Var.y;
+                        TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
+                        tL_channelLocation.geo_point = tL_geoPoint;
+                        tL_geoPoint.lat = address.getLatitude();
+                        tL_channelLocation.geo_point._long = address.getLongitude();
+                        vo6Var.L0 = tL_channelLocation;
+                    }
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                }
+                cm.f3(new yn6(uo6Var, eeVar, vo6Var));
                 return;
         }
+    }
+
+    public yn6(uo6 uo6Var, vo6 vo6Var, ee eeVar) {
+        this.b = uo6Var;
+        this.c = vo6Var;
+        this.d = eeVar;
     }
 }

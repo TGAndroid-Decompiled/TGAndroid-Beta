@@ -1,53 +1,44 @@
 package defpackage;
+public final class qod {
+    public static final qod a;
+    public static final qod b;
+    public static final qod c;
+    public static final qod d;
+    public static final qod e;
+    public static final qod f;
+    public static final qod h;
+    public static final qod n;
+    public static final qod r;
+    public static final qod[] s;
 
-import android.text.TextUtils;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-public abstract class qod {
-    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
+    static {
+        ?? r0 = new Enum("INT", 0);
+        a = r0;
+        ?? r1 = new Enum("LONG", 1);
+        b = r1;
+        ?? r3 = new Enum("FLOAT", 2);
+        c = r3;
+        ?? r5 = new Enum("DOUBLE", 3);
+        d = r5;
+        ?? r7 = new Enum("BOOLEAN", 4);
+        e = r7;
+        ?? r9 = new Enum("STRING", 5);
+        f = r9;
+        q71 q71Var = q71.c;
+        ?? r11 = new Enum("BYTE_STRING", 6);
+        h = r11;
+        ?? r13 = new Enum("ENUM", 7);
+        n = r13;
+        ?? r15 = new Enum("MESSAGE", 8);
+        r = r15;
+        s = new qod[]{r0, r1, r3, r5, r7, r9, r11, r13, r15};
+    }
 
-    public static boolean a() {
-        File file = new File("/proc/bus/input/devices");
-        ArrayList arrayList = null;
-        if (file.canRead()) {
-            try {
-                ArrayList arrayList2 = new ArrayList();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    } else if (readLine.startsWith("N: Name=\"")) {
-                        String substring = readLine.substring(9, readLine.length() - 1);
-                        if (!TextUtils.isEmpty(substring)) {
-                            arrayList2.add(substring);
-                        }
-                    }
-                }
-                bufferedReader.close();
-                arrayList = arrayList2;
-            } catch (IOException e) {
-                cg4.g(e, true);
-            }
-        }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                String str = (String) obj;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    if (str.toLowerCase().contains(a[i2])) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+    public static qod valueOf(String str) {
+        return (qod) Enum.valueOf(qod.class, str);
+    }
+
+    public static qod[] values() {
+        return (qod[]) s.clone();
     }
 }

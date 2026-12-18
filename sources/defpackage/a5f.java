@@ -1,35 +1,121 @@
 package defpackage;
-public abstract class a5f {
-    public static wo8 a(wo8 wo8Var, wo8 wo8Var2) {
-        if (wo8Var != null) {
-            io4 io4Var = wo8Var.a;
-            if (wo8Var2 != null) {
-                vo8 vo8Var = new vo8();
-                for (int i = 0; i < io4Var.a.size(); i++) {
-                    if (wo8Var2.a(io4Var.a(i))) {
-                        vo8Var.a.b(io4Var.a(i));
-                    }
-                }
-                return vo8Var.b();
-            }
-        }
-        return wo8.b;
+
+import sun.misc.Unsafe;
+public final class a5f extends etc {
+    public final byte b;
+
+    public a5f(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public static void b(ap8 ap8Var, e37 e37Var) {
-        int i = e37Var.b;
-        long j = e37Var.c;
-        bv5 bv5Var = e37Var.a;
-        if (i == -1) {
-            if (ap8Var.m0(20)) {
-                ap8Var.N0(bv5Var);
-            } else if (!bv5Var.isEmpty()) {
-                ap8Var.D0((nz6) bv5Var.get(0));
-            }
-        } else if (ap8Var.m0(20)) {
-            ap8Var.T(bv5Var, e37Var.b, j);
-        } else if (!bv5Var.isEmpty()) {
-            ap8Var.r((nz6) bv5Var.get(0), j);
+    @Override
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+        }
+    }
+
+    @Override
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (o5f.g) {
+                    o5f.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    o5f.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (o5f.g) {
+                    o5f.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    o5f.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (o5f.g) {
+                    o5f.c(obj, j, b);
+                    return;
+                } else {
+                    o5f.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (o5f.g) {
+                    o5f.c(obj, j, b);
+                    return;
+                } else {
+                    o5f.d(obj, j, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (o5f.g) {
+                    return o5f.j(obj, j);
+                }
+                return o5f.k(obj, j);
+            default:
+                if (o5f.g) {
+                    return o5f.j(obj, j);
+                }
+                return o5f.k(obj, j);
         }
     }
 }

@@ -1,36 +1,45 @@
 package defpackage;
-public final class e43 implements Runnable {
-    public final byte a;
-    public final k43 b;
 
-    public e43(k43 k43Var, byte b) {
+import android.os.Looper;
+public final class e43 extends x05 implements vz4 {
+    public final byte a;
+
+    public e43(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
         this.a = b;
-        this.b = k43Var;
     }
 
     @Override
-    public final void run() {
+    public final Object invoke() {
         byte b = this.a;
-        k43 k43Var = this.b;
+        boolean z = false;
+        fsc fscVar = fsc.a;
         switch (b) {
             case 0:
-                a53 a53Var = k43Var.f;
-                if (a53Var != null) {
-                    a53Var.M(new n33("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                    return;
-                } else {
-                    gy5.e("callback");
-                    throw null;
+                ((f43) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                if (cvb.f(0, 2, name, "Firebase Background Thread #") >= 0) {
+                    z = true;
                 }
+                return Boolean.valueOf(z);
+            case 1:
+                ((f43) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                if (cvb.f(0, 2, name2, "Firebase Blocking Thread #") >= 0) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 2:
+                ((f43) this.receiver).getClass();
+                return Boolean.valueOf(!Looper.getMainLooper().isCurrentThread());
+            case 3:
+                ((q68) this.receiver).c();
+                return fscVar;
             default:
-                a53 a53Var2 = k43Var.f;
-                if (a53Var2 != null) {
-                    a53Var2.M(new n33("No provider data returned.", (byte) 2));
-                    return;
-                } else {
-                    gy5.e("callback");
-                    throw null;
-                }
+                ((q68) this.receiver).c();
+                return fscVar;
         }
     }
 }

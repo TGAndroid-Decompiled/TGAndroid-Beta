@@ -1,39 +1,23 @@
 package defpackage;
-public final class uj0 implements a8a {
-    public final wj0 a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
 
-    public uj0(wj0 wj0Var, long j, long j2, long j3, long j4, long j5) {
-        this.a = wj0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = j4;
-        this.f = j5;
+import java.util.List;
+public final class uj0 implements xj0, ge9 {
+    public final byte a;
+    public final yj0 b;
+
+    public uj0(yj0 yj0Var, byte b) {
+        this.a = b;
+        this.b = yj0Var;
     }
 
     @Override
-    public final boolean d() {
-        return true;
+    public final void a(bk0 bk0Var, List list) {
+        this.b.m(bk0Var, list, null);
     }
 
     @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final z7a f(long j) {
-        c8a c8aVar = new c8a(j, vj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
-        return new z7a(c8aVar, c8aVar);
-    }
-
-    @Override
-    public final long h() {
-        return this.b;
+    public final void b(bk0 bk0Var, List list) {
+        byte b = this.a;
+        this.b.n(bk0Var, list);
     }
 }

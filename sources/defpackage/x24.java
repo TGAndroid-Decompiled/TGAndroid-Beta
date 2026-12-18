@@ -1,84 +1,104 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import j$.util.Objects;
-public final class x24 extends ig9 {
-    public boolean h3;
-    public final p54 i3;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
+public final class x24 extends PopupWindow {
+    public static Field f;
+    public static final g8 g = new Object();
+    public ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
+    public final w24 c;
+    public boolean d;
+    public final int e;
 
-    public x24(p54 p54Var, Context context) {
-        super(context, null);
-        this.i3 = p54Var;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.i3.n2.g();
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        p54 p54Var = this.i3;
-        if (!p54Var.f) {
-            iz2 e = iz2.e();
-            x24 x24Var = p54Var.E0;
-            p54Var.getMeasuredHeight();
-            boolean h = e.h(motionEvent, x24Var, p54Var.h2, this.o2);
-            if (!super.onInterceptTouchEvent(motionEvent) && !h) {
-                return false;
-            }
-            return true;
+    public x24(w24 w24Var) {
+        super(w24Var);
+        float f2;
+        if (cm.R1()) {
+            f2 = 40.0f;
+        } else {
+            f2 = 32.0f;
         }
-        return false;
+        this.e = cm.M(f2);
+        this.c = w24Var;
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(2);
+        setSoftInputMode(0);
+        w24Var.setFocusableInTouchMode(true);
+        w24Var.setOnKeyListener(new y6(this, (byte) 3));
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        p54 p54Var = this.i3;
-        if (p54Var.J0 && p54Var.z0.b() > 0) {
-            this.h3 = true;
-            p54Var.F0.g1(0, 0);
-            p54Var.J0 = false;
-            this.h3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        p54Var.n(true);
-    }
-
-    @Override
-    public final void p0(int i) {
-        int i2;
-        p54 p54Var = this.i3;
-        k54 k54Var = p54Var.A0;
-        if (p54Var.D0 != null) {
-            c34 c34Var = p54Var.C0;
-            if (p54Var.E0.canScrollVertically(-1)) {
-                i2 = bm.h1();
+    public final void a(View view) {
+        ViewTreeObserver viewTreeObserver;
+        if (this.a != null) {
+            if (view.getWindowToken() != null) {
+                viewTreeObserver = view.getViewTreeObserver();
             } else {
-                i2 = 0;
+                viewTreeObserver = null;
             }
-            c34Var.setUnderlineHeight(i2);
-        }
-        if (k54Var != null && getAdapter() == k54Var && k54Var.d == 0) {
-            k54 k54Var2 = k54Var.P.x;
-            if (!k54Var2.R.H0.G && !k54Var2.E) {
-                if (p54Var.F0.M0() + 50 > k54Var.b()) {
-                    j54 j54Var = k54Var.P;
-                    Objects.requireNonNull(j54Var);
-                    bm.f3(new w24(j54Var, (byte) 0));
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(this.a);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(this.a);
                 }
             }
         }
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.h3) {
-            return;
+    public final void dismiss() {
+        ViewTreeObserver viewTreeObserver;
+        setFocusable(false);
+        try {
+            super.dismiss();
+        } catch (Exception unused) {
         }
-        super.requestLayout();
+        if (this.a != null && (viewTreeObserver = this.b) != null) {
+            if (viewTreeObserver.isAlive()) {
+                this.b.removeOnScrollChangedListener(this.a);
+            }
+            this.b = null;
+        }
+    }
+
+    @Override
+    public final void showAsDropDown(View view, int i, int i2) {
+        try {
+            super.showAsDropDown(view, i, i2);
+            a(view);
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        if (this.a != null && (viewTreeObserver = this.b) != null) {
+            if (viewTreeObserver.isAlive()) {
+                this.b.removeOnScrollChangedListener(this.a);
+            }
+            this.b = null;
+        }
+    }
+
+    @Override
+    public final void update(View view, int i, int i2, int i3, int i4) {
+        super.update(view, i, i2, i3, i4);
+        a(view);
+    }
+
+    @Override
+    public final void update(View view, int i, int i2) {
+        super.update(view, i, i2);
+        a(view);
     }
 }

@@ -1,42 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class wq1 extends t97 {
-    public final gw1 f;
+public final class wq1 implements Runnable {
+    public final byte a;
+    public final zw1 b;
+    public final int c;
+    public final TLObject d;
+    public final TLRPC.TL_error e;
+    public final int f;
+    public final ug7 h;
+    public final TLRPC.TL_messages_getDiscussionMessage n;
+    public final TLRPC.Chat r;
+    public final int s;
+    public final ug7 w;
 
-    public wq1(gw1 gw1Var, Context context, int i, db7 db7Var) {
-        super(context);
-        this.f = gw1Var;
-        this.a = null;
-        if (!db7Var.i4()) {
-            db7Var.R4();
+    public wq1(zw1 zw1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, ug7 ug7Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, ug7 ug7Var2, byte b) {
+        this.a = b;
+        this.b = zw1Var;
+        this.c = i;
+        this.d = tLObject;
+        this.e = tL_error;
+        this.f = i2;
+        this.h = ug7Var;
+        this.n = tL_messages_getDiscussionMessage;
+        this.r = chat;
+        this.s = i3;
+        this.w = ug7Var2;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                zw1 zw1Var = this.b;
+                zw1Var.F6(new wq1(zw1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
+                return;
+            default:
+                zw1 zw1Var2 = this.b;
+                if (this.c == zw1Var2.qd) {
+                    zw1Var2.sd = -1;
+                    TLObject tLObject = this.d;
+                    if (tLObject != null) {
+                        zw1Var2.xd = (TLRPC.messages_Messages) tLObject;
+                    } else if ("CHANNEL_PRIVATE".equals(this.e.text)) {
+                        ep7.g5(on6.M0(2131752413, null), zw1Var2);
+                        zw1Var2.td = 0;
+                        zw1Var2.ud = false;
+                        zw1Var2.D0.m1();
+                        return;
+                    }
+                    zw1Var2.Ta(zw1Var2.wd, zw1Var2.xd, this.f, this.h, this.n, this.r, this.s, this.w);
+                    return;
+                }
+                return;
         }
-        ro4 ro4Var = new ro4(context, null);
-        this.c = ro4Var;
-        ro4Var.e(gyb.A8, gyb.c6, -1);
-        ro4Var.setViewType(13);
-        ro4Var.setIsSingleCell(false);
-        addView(ro4Var, l3f.c(-1.0f, -2));
-        id6 id6Var = new id6(context, null);
-        this.b = id6Var;
-        id6Var.setTextSize(1, 14.0f);
-        id6Var.setGravity(19);
-        izb.X(id6Var, gyb.y8, null);
-        izb.G(id6Var, gyb.Rc, null);
-        id6Var.setEllipsize(TextUtils.TruncateAt.END);
-        id6Var.setSingleLine();
-        id6Var.setLines(1);
-        id6Var.setMaxLines(1);
-        addView(id6Var, l3f.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
-        TLRPC.TL_channels_getMessageAuthor tL_channels_getMessageAuthor = new TLRPC.TL_channels_getMessageAuthor();
-        tL_channels_getMessageAuthor.channel = oj7.s1(i).h1(-db7.B0(db7Var.k));
-        tL_channels_getMessageAuthor.id = db7Var.f1();
-        id6Var.setAlpha(0.0f);
-        ConnectionsManager.getInstance(i).sendRequest(tL_channels_getMessageAuthor, new o32(this, i, (byte) 3));
-        setBackground(gyb.V(gyb.v0(null, gyb.C5, false), 6, 0));
-        setEnabled(false);
     }
 }

@@ -1,19 +1,22 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class h03 {
-    public static final Collection a;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class h03 extends o8 {
+    public final j03 p;
 
-    static {
-        try {
-            Iterator it = Arrays.asList(new yk()).iterator();
-            it.getClass();
-            a = nha.a(new bw2(new oha(it, (byte) 1)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
+    public h03(j03 j03Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = j03Var;
+    }
+
+    @Override
+    public final void dismiss() {
+        d(true);
+        n03 n03Var = this.p.a;
+        n03Var.k = null;
+        n03Var.K = false;
+        if (n03Var.R) {
+            n03Var.b();
         }
     }
 }

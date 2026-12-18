@@ -1,31 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class e1d extends jic {
-    public static final int b = 0;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.AsyncTask;
+import java.util.ArrayList;
+public final class e1d extends AsyncTask {
+    public int a = 0;
+    public final Paint b = new Paint(3);
+    public final h1d c;
 
-    static {
-        jic.h(new jic());
+    public e1d(h1d h1dVar) {
+        this.c = h1dVar;
     }
 
     @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        ((f1d) view).a(kicVar.k, kicVar.m, kicVar.n);
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        h1d h1dVar = this.c;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
+            try {
+                frameAtTime = h1dVar.H.getFrameAtTime(h1dVar.L * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime != null) {
+                        Bitmap createBitmap = Bitmap.createBitmap(h1dVar.M, h1dVar.N, frameAtTime.getConfig());
+                        Canvas canvas = new Canvas(createBitmap);
+                        float max = Math.max(h1dVar.M / frameAtTime.getWidth(), h1dVar.N / frameAtTime.getHeight());
+                        int width = (int) (frameAtTime.getWidth() * max);
+                        int height = (int) (frameAtTime.getHeight() * max);
+                        Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
+                        int i = h1dVar.M;
+                        int i2 = h1dVar.N;
+                        canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
+                        frameAtTime.recycle();
+                        return createBitmap;
+                    }
+                    return frameAtTime;
+                }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                pj4.g(e, true);
+                return bitmap;
+            }
+        }
+        return null;
     }
 
     @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new f1d(context, cybVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (!isCancelled()) {
+            h1d h1dVar = this.c;
+            ArrayList arrayList = h1dVar.J;
+            ?? obj2 = new Object();
+            obj2.a = bitmap;
+            arrayList.add(obj2);
+            h1dVar.invalidate();
+            int i = this.a;
+            if (i < h1dVar.O) {
+                h1dVar.d(i + 1);
+            }
+        }
     }
 }

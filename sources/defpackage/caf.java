@@ -1,19 +1,17 @@
 package defpackage;
+public final class caf implements j58 {
+    public static final caf a = new Object();
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class caf {
-    public static void a(sq5 sq5Var) {
-        if (sq5Var != null) {
-            try {
-                rq5 rq5Var = (rq5) sq5Var;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(0);
-                rq5Var.a.transact(3006, obtain, null, 1);
-                obtain.recycle();
-            } catch (RemoteException unused) {
-            }
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

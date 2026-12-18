@@ -1,42 +1,41 @@
 package defpackage;
 
-import android.app.Activity;
+import android.text.style.URLSpan;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.ui.o;
-public final class jx extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public boolean c;
-    public final boolean d;
+public final class jx extends URLSpan {
+    public final byte a;
+    public final kx b;
 
-    public jx(o oVar, Activity activity, boolean z) {
-        super(activity);
-        int i;
-        this.d = z;
-        setTag(90);
-        TextView textView = new TextView(activity);
-        this.a = textView;
-        if (z) {
-            i = 2131746560;
-        } else {
-            i = 2131746561;
-        }
-        jo4.u(12.0f, i, 1, textView, null);
-        textView.setGravity(17);
-        textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        addView(textView, l3f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        this.b = textView2;
-        textView2.setTextSize(1, 12.0f);
-        textView2.setGravity(19);
-        textView2.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        addView(textView2, l3f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+    public jx(kx kxVar, String str, byte b) {
+        super(str);
+        this.a = b;
+        this.b = kxVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), 1073741824));
+    public final void onClick(View view) {
+        uu uuVar;
+        byte b = this.a;
+        kx kxVar = this.b;
+        switch (b) {
+            case 0:
+                o oVar = kxVar.c;
+                String url = getURL();
+                ni6 ni6Var = oVar.b;
+                ax axVar = oVar.d;
+                HashSet hashSet = o.g1;
+                if (ni6Var == null) {
+                    uuVar = null;
+                } else {
+                    uuVar = new uu(oVar, axVar, ni6Var);
+                }
+                oVar.O(url, null, uuVar);
+                return;
+            default:
+                kxVar.c.O(getURL(), null, null);
+                return;
+        }
     }
 }

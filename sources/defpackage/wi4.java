@@ -1,110 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class wi4 extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public boolean c;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
+public final class wi4 implements Runnable {
+    public final kj4 a;
+    public final ui4[] b;
+    public final TLRPC.Document c;
+    public final qy5 d;
+    public final Object e;
+    public final int f;
+    public final vi4 h;
+    public final long n;
+    public final boolean r;
+    public final int s;
+    public final CountDownLatch w;
 
-    public wi4(Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        izb.X(textView, gyb.k6, null);
-        zu2.p(16.0f, 1, 2131751672, textView, null);
-        if (ki6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i);
-        if (ki6.a0) {
-            i3 = 16;
-            i2 = 0;
-        } else {
-            i2 = 16;
-            i3 = 0;
-        }
-        textView.setPadding(i3, 0, i2, 0);
-        boolean z = ki6.a0;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = 64.0f;
-        }
-        if (z) {
-            f2 = 64.0f;
-        } else {
-            f2 = 0.0f;
-        }
-        addView(textView, l3f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        Drawable drawable = context.getResources().getDrawable(2131232585);
-        Drawable drawable2 = context.getResources().getDrawable(2131232586);
-        int i4 = gyb.xi;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        izb.x(this, drawable, i4, null, mode);
-        izb.x(this, drawable2, gyb.e7, null, mode);
-        imageView.setImageDrawable(new lp2(drawable, drawable2));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        boolean z2 = ki6.a0;
-        int i5 = (z2 ? 5 : 3) | 16;
-        if (z2) {
-            f3 = 0.0f;
-        } else {
-            f3 = 16.0f;
-        }
-        if (z2) {
-            f4 = 16.0f;
-        } else {
-            f4 = 0.0f;
-        }
-        addView(imageView, l3f.d(32, 32.0f, i5, f3, 0.0f, f4, 0.0f));
+    public wi4(kj4 kj4Var, ui4[] ui4VarArr, TLRPC.Document document, qy5 qy5Var, Object obj, int i, vi4 vi4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
+        this.a = kj4Var;
+        this.b = ui4VarArr;
+        this.c = document;
+        this.d = qy5Var;
+        this.e = obj;
+        this.f = i;
+        this.h = vi4Var;
+        this.n = j;
+        this.r = z;
+        this.s = i2;
+        this.w = countDownLatch;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            TextView textView = this.a;
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), gyb.h0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), 1073741824));
-    }
-
-    @Override
-    public final void setEnabled(boolean z) {
-        float f;
-        super.setEnabled(z);
-        float f2 = 0.5f;
-        if (z) {
-            f = 1.0f;
+    public final void run() {
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
+        long j;
+        TLRPC.Document document = this.c;
+        qy5 qy5Var = this.d;
+        String str = null;
+        if (document == null && qy5Var != null) {
+            tL_fileLocationToBeDeprecated = qy5Var.f;
         } else {
-            f = 0.5f;
+            tL_fileLocationToBeDeprecated = null;
         }
-        this.a.setAlpha(f);
-        if (z) {
-            f2 = 1.0f;
+        if (document == null && qy5Var != null) {
+            str = "mp4";
         }
-        this.b.setAlpha(f2);
+        String str2 = str;
+        if (document == null && qy5Var != null) {
+            j = qy5Var.r;
+        } else {
+            j = 0;
+        }
+        this.b[0] = this.a.a0(document, null, null, tL_fileLocationToBeDeprecated, qy5Var, this.e, str2, j, this.f, this.h, this.n, this.r, this.s);
+        this.w.countDown();
     }
 }

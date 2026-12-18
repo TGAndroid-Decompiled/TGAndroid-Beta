@@ -1,43 +1,27 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Message;
-import android.util.Log;
-public final class fid extends di9 {
-    public final Context a;
-    public final g65 b;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class fid extends TLObject {
+    public double a;
+    public double b;
+    public String c;
+    public float d;
 
-    public fid(defpackage.g65 r2, android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fid.<init>(g65, android.content.Context):void");
+    public final String a() {
+        boolean a = gid.a();
+        float f = this.d;
+        if (a) {
+            return Math.round(f) + "°C";
+        }
+        return cyb.h(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        PendingIntent activity;
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
-            return;
-        }
-        int i2 = h65.a;
-        g65 g65Var = this.b;
-        Context context = this.a;
-        int c = g65Var.c(context, i2);
-        int i3 = a75.e;
-        if (c != 1 && c != 2 && c != 3 && c != 9) {
-            return;
-        }
-        Intent a = g65Var.a(c, context, "n");
-        if (a == null) {
-            activity = null;
-        } else {
-            activity = PendingIntent.getActivity(context, 0, a, 201326592);
-        }
-        g65Var.g(context, c, activity);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeDouble(this.a);
+        outputSerializedData.writeDouble(this.b);
+        outputSerializedData.writeString(this.c);
+        outputSerializedData.writeFloat(this.d);
     }
 }

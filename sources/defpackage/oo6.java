@@ -1,71 +1,32 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class oo6 extends View implements zxb {
-    public final TextPaint a;
-    public final Paint b;
-    public final String c;
-    public final Rect d;
-    public View e;
+import org.telegram.tgnet.tl.TL_stories;
+public final class oo6 extends m0b {
+    public final vo6 m2;
 
-    public oo6(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        this.d = new Rect();
-        this.c = ki6.M0(2131748445, null);
-        textPaint.setTextSize(bm.M(14.0f));
-        updateColors();
+    public oo6(vo6 vo6Var, Context context, e0b e0bVar, vo6 vo6Var2, no6 no6Var, f6c f6cVar) {
+        super(context, 0L, e0bVar, 0, null, null, null, 8, 0, vo6Var2, no6Var, 0, f6cVar, null);
+        this.m2 = vo6Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        super.onDraw(canvas);
-        View view = this.e;
-        Rect rect = this.d;
-        if (view != null) {
-            M = ((((getWidth() - rect.width()) - bm.M(8.0f)) - this.e.getPaddingLeft()) - this.e.getPaddingRight()) / 2.0f;
-        } else {
-            M = bm.M(64.0f);
-        }
-        Paint paint = this.b;
-        canvas.drawLine((((getWidth() - rect.width()) / 2.0f) - bm.M(8.0f)) - M, getHeight() / 2.0f, ((getWidth() - rect.width()) / 2.0f) - bm.M(8.0f), getHeight() / 2.0f, paint);
-        canvas.drawLine(((rect.width() + getWidth()) / 2.0f) + bm.M(8.0f), getHeight() / 2.0f, ((rect.width() + getWidth()) / 2.0f) + bm.M(8.0f) + M, getHeight() / 2.0f, paint);
-        int height = getHeight();
-        canvas.drawText(this.c, (getWidth() - rect.width()) / 2.0f, (rect.height() + height) / 2.0f, this.a);
+    public final boolean H() {
+        return true;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view = this.e;
-        if (view != null) {
-            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(view.getMeasuredWidth()), 1073741824);
-        }
-        super.onMeasure(i, i2);
-        String str = this.c;
-        this.a.getTextBounds(str, 0, str.length(), this.d);
-    }
-
-    public void setMeasureAfter(View view) {
-        this.e = view;
+    public final int N0() {
+        return 32;
     }
 
     @Override
-    public final void updateColors() {
-        this.a.setColor(gyb.v0(null, gyb.s6, false));
-        this.b.setColor(gyb.v0(null, gyb.rj, false));
-        invalidate();
+    public final int e1() {
+        return 3;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final TL_stories.MediaArea getStoriesArea() {
+        return this.m2.W0;
     }
 }

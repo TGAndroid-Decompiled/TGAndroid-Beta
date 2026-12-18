@@ -1,285 +1,100 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.opengl.GLSurfaceView;
-import android.os.Build;
-import android.view.Choreographer;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.SurfaceHolder;
-import android.view.View;
-import android.view.ViewParent;
-import android.view.animation.LinearInterpolator;
-import android.view.animation.OvershootInterpolator;
-import java.util.ArrayList;
-public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCallback {
-    public static final int L = 0;
-    public volatile boolean E;
-    public volatile int F;
-    public long G;
-    public volatile int H;
-    public final ArrayList I;
-    public float J;
-    public float K;
-    public final zw4 a;
-    public final GestureDetector b;
-    public c5b c;
-    public ValueAnimator d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public volatile boolean r;
-    public boolean s;
-    public Runnable w;
-    public volatile float x;
-    public volatile boolean y;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class ro3 extends Drawable {
+    public final byte a;
+    public Paint b;
+    public RectF c;
 
-    public ro3(Context context) {
-        super(context);
-        this.f = true;
-        this.x = 1.0f;
-        this.I = new ArrayList();
-        this.J = 1.0f;
-        this.K = 1.0f;
-        setEGLContextClientVersion(3);
-        setEGLConfigChooser(8, 8, 8, 8, 16, 0);
-        getHolder().setFormat(-3);
-        setZOrderOnTop(true);
-        this.a = new zw4(context, 1, 4);
-        setRenderer(new po3(this));
-        setRenderMode(0);
-        this.b = new GestureDetector(context, new qo3(this, (byte) 0));
-    }
-
-    public final void a() {
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator == null) {
-            return;
-        }
-        valueAnimator.removeAllListeners();
-        this.d.cancel();
-        this.d = null;
-    }
-
-    public final void b(ArrayList arrayList) {
-        int i;
-        ArrayList arrayList2 = new ArrayList();
-        synchronized (this.I) {
-            int size = arrayList.size();
-            i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                Runnable runnable = (Runnable) obj;
-                if (this.I.remove(runnable)) {
-                    arrayList2.add(runnable);
-                }
-            }
-        }
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ((Runnable) obj2).run();
-        }
-    }
-
-    public final void c() {
-        a();
-        zw4 zw4Var = this.a;
-        float f = zw4Var.d;
-        float f2 = zw4Var.i;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-        this.d = ofFloat;
-        ofFloat.setDuration(600L);
-        this.d.setInterpolator(new OvershootInterpolator());
-        this.d.addUpdateListener(new nz1(this, f, f2, (byte) 1));
-        this.d.addListener(new zi2(this, (byte) 14));
-        this.d.start();
-        c5b c5bVar = this.c;
-        if (c5bVar != null) {
-            c5bVar.b(Math.abs(f + f2));
-        }
-    }
-
-    public final void d(int i) {
-        if (this.e && i == this.F) {
-            no3 no3Var = new no3(this, i, (byte) 0);
-            if (Build.VERSION.SDK_INT >= 29 && isHardwareAccelerated()) {
-                getViewTreeObserver().registerFrameCommitCallback(no3Var);
-                getRootView().invalidate();
+    public ro3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.c = new RectF();
+                this.b = new Paint(1);
                 return;
-            }
-            postOnAnimation(no3Var);
+            default:
+                return;
         }
     }
 
     @Override
-    public final void doFrame(long j) {
-        float f;
-        if (this.e && !this.f && !this.r) {
-            if (Build.VERSION.SDK_INT < 34) {
-                f = getAlpha();
-            } else {
-                f = 1.0f;
-            }
-            for (ViewParent parent = getParent(); parent instanceof View; parent = parent.getParent()) {
-                f *= ((View) parent).getAlpha();
-            }
-            this.x = f;
-            long j2 = this.G;
-            if (j2 != 0) {
-                if (j >= j2) {
-                    if (j - j2 <= 16666666) {
-                        j = j2;
-                        this.G = j + 16666666;
-                        requestRender();
-                    }
-                }
-                Choreographer.getInstance().postFrameCallback(this);
-            }
-            this.G = j;
-            this.G = j + 16666666;
-            requestRender();
-            Choreographer.getInstance().postFrameCallback(this);
-        }
-    }
-
-    public final void e() {
-        if (this.e && !this.f && this.h && !this.n && this.d == null) {
-            float f = this.a.d;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 360.0f + f);
-            this.d = ofFloat;
-            ofFloat.setDuration(10540L);
-            this.d.setRepeatCount(-1);
-            this.d.setInterpolator(new LinearInterpolator());
-            this.d.addUpdateListener(new h02(this, (byte) 20));
-            this.d.start();
-        }
-    }
-
-    public final void f() {
-        if (this.K == 1.0f) {
-            getHolder().setSizeFromLayout();
-        } else if (getWidth() > 0 && getHeight() > 0) {
-            getHolder().setFixedSize(Math.round(getWidth() * this.K), Math.round(getHeight() * this.K));
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = this.c;
+                rectF.set(getBounds());
+                rectF.inset(0.0f, (rectF.height() - cm.M(28.0f)) / 2.0f);
+                canvas.drawRoundRect(rectF, cm.M(14.0f), cm.M(14.0f), this.b);
+                return;
+            case 1:
+                RectF rectF2 = this.c;
+                rectF2.set(0.0f, 0.0f, cm.M(30.0f), cm.M(30.0f));
+                canvas.drawRoundRect(rectF2, cm.O(8.0f), cm.O(8.0f), this.b);
+                return;
+            default:
+                RectF rectF3 = this.c;
+                rectF3.set(getBounds());
+                float height = rectF3.height() * 0.2f;
+                canvas.drawRoundRect(rectF3, height, height, this.b);
+                return;
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        setPaused(this.f);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        ArrayList arrayList;
-        this.e = false;
-        this.s = false;
-        this.H++;
-        Choreographer.getInstance().removeFrameCallback(this);
-        this.G = 0L;
-        a();
-        super.onDetachedFromWindow();
-        synchronized (this.I) {
-            arrayList = new ArrayList(this.I);
-        }
-        b(arrayList);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (this.K > 1.0f) {
-            f();
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            case 1:
+            default:
+                return -3;
         }
     }
 
     @Override
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            if (getParent() != null) {
-                getParent().requestDisallowInterceptTouchEvent(true);
-            }
-        } else if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-            this.n = false;
-            c();
-            if (getParent() != null) {
-                getParent().requestDisallowInterceptTouchEvent(false);
-            }
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                return;
+            case 1:
+                this.b.setAlpha(i);
+                return;
+            default:
+                this.b.setAlpha(i);
+                return;
         }
-        return this.b.onTouchEvent(motionEvent);
-    }
-
-    public void setIdleAnimationEnabled(boolean z) {
-        this.h = z;
-        if (z) {
-            e();
-        } else {
-            a();
-        }
-    }
-
-    public void setPaused(boolean z) {
-        this.f = z;
-        Choreographer.getInstance().removeFrameCallback(this);
-        this.G = 0L;
-        if (z) {
-            a();
-        } else if (this.e && !this.r) {
-            e();
-            Choreographer.getInstance().postFrameCallback(this);
-        }
-    }
-
-    public void setRenderScale(float f) {
-        float max = Math.max(1.0f, Math.min(this.K, f));
-        if (this.J == max) {
-            return;
-        }
-        this.J = max;
-        this.a.h = max / this.K;
-    }
-
-    public void setStarParticlesView(c5b c5bVar) {
-        this.c = c5bVar;
     }
 
     @Override
-    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
-        this.F++;
-        this.E = false;
-        this.y = false;
-        this.s = false;
-        super.surfaceCreated(surfaceHolder);
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return;
+            default:
+                this.b.setColorFilter(colorFilter);
+                return;
+        }
     }
 
-    @Override
-    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
-        ArrayList arrayList;
-        this.F++;
-        this.E = false;
-        this.y = false;
-        this.s = false;
-        super.surfaceDestroyed(surfaceHolder);
-        synchronized (this.I) {
-            arrayList = new ArrayList(this.I);
-        }
-        b(arrayList);
+    private final void a(ColorFilter colorFilter) {
     }
 
-    @Override
-    public final void surfaceRedrawNeededAsync(SurfaceHolder surfaceHolder, Runnable runnable) {
-        ArrayList arrayList;
-        synchronized (this.I) {
-            this.I.add(new uv2(runnable, (byte) 1));
-            arrayList = new ArrayList(this.I);
-        }
-        super.surfaceRedrawNeededAsync(surfaceHolder, new vj3(this, arrayList, (byte) 10));
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public ro3(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new RectF();
+        paint.setAlpha(45);
+        paint.setColor(i);
     }
 }

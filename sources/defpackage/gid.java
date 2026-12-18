@@ -1,17 +1,15 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class gid extends BasePendingResult {
-    public final Status o;
+import java.util.TimeZone;
+public abstract class gid {
+    public static String a;
+    public static fid b;
 
-    public gid(Status status) {
-        super(null);
-        this.o = status;
-    }
-
-    @Override
-    public final gn9 d(Status status) {
-        return this.o;
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
+            return true;
+        }
+        return false;
     }
 }

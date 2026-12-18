@@ -1,42 +1,31 @@
 package defpackage;
+public final class ks3 implements Runnable {
+    public final byte a = 1;
+    public final String b;
+    public final yvc c;
 
-import org.telegram.tgnet.TLRPC;
-public final class ks3 extends TLRPC.TL_document {
-    public final TLRPC.ThemeSettings a;
-    public final TLRPC.Document b;
-    public final fyb c;
-    public final eyb d;
+    public ks3(yvc yvcVar, String str) {
+        this.c = yvcVar;
+        this.b = str;
+    }
 
-    public ks3(TLRPC.ThemeSettings themeSettings) {
-        this.a = themeSettings;
-        fyb O0 = gyb.O0(gyb.o0(themeSettings));
-        this.c = O0;
-        O0.getClass();
-        eyb eybVar = new eyb();
-        fyb.g(eybVar, themeSettings);
-        eybVar.b = O0;
-        this.d = eybVar;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (wallPaper instanceof TLRPC.TL_wallPaper) {
-            TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
-            this.b = document;
-            this.id = document.id;
-            this.access_hash = document.access_hash;
-            this.file_reference = document.file_reference;
-            this.user_id = document.user_id;
-            this.date = document.date;
-            this.file_name = document.file_name;
-            this.mime_type = document.mime_type;
-            this.size = document.size;
-            this.thumbs = document.thumbs;
-            this.version = document.version;
-            this.dc_id = document.dc_id;
-            this.key = document.key;
-            this.iv = document.iv;
-            this.attributes = document.attributes;
-            return;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        yvc yvcVar = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                yvcVar.a(str);
+                return;
+            default:
+                cm.f3(new of9(yvcVar, se9.c(str, cm.M(240.0f), ma4.M, 0.75f, null), (byte) 3));
+                return;
         }
-        this.id = -2147483648L;
-        this.dc_id = Integer.MIN_VALUE;
+    }
+
+    public ks3(String str, yvc yvcVar) {
+        this.b = str;
+        this.c = yvcVar;
     }
 }

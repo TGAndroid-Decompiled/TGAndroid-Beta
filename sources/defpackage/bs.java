@@ -1,66 +1,152 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.view.View;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public final class bs implements View.OnClickListener {
-    public final View a;
-    public final String b;
-    public Method c;
-    public Context d;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.InputFilter;
+import android.util.AttributeSet;
+import android.widget.ToggleButton;
+public final class bs extends ToggleButton implements ubc {
+    public final u25 a;
+    public final qr b;
+    public jq c;
 
-    public bs(View view, String str) {
-        this.a = view;
-        this.b = str;
+    public bs(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 16842827);
+        s9c.a(getContext(), this);
+        u25 u25Var = new u25(this);
+        this.a = u25Var;
+        u25Var.h(attributeSet, 16842827);
+        qr qrVar = new qr(this);
+        this.b = qrVar;
+        qrVar.f(attributeSet, 16842827);
+        getEmojiTextViewHelper().a(attributeSet, 16842827);
+    }
+
+    private jq getEmojiTextViewHelper() {
+        jq jqVar = this.c;
+        if (jqVar == null) {
+            jq jqVar2 = new jq(this);
+            this.c = jqVar2;
+            return jqVar2;
+        }
+        return jqVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        int id;
-        String str;
-        Method method;
-        Method method2 = this.c;
-        if (method2 == null) {
-            View view2 = this.a;
-            Context context = view2.getContext();
-            while (true) {
-                String str2 = this.b;
-                if (context != null) {
-                    try {
-                        if (!context.isRestricted() && (method = context.getClass().getMethod(str2, View.class)) != null) {
-                            this.c = method;
-                            this.d = context;
-                            method2 = method;
-                            break;
-                        }
-                    } catch (NoSuchMethodException unused) {
-                    }
-                    if (context instanceof ContextWrapper) {
-                        context = ((ContextWrapper) context).getBaseContext();
-                    } else {
-                        context = null;
-                    }
-                } else {
-                    if (view2.getId() == -1) {
-                        str = "";
-                    } else {
-                        str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
-                    }
-                    StringBuilder p = ft8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
-                    p.append(view2.getClass());
-                    p.append(str);
-                    throw new IllegalStateException(p.toString());
-                }
-            }
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            u25Var.b();
         }
-        try {
-            method2.invoke(this.d, view);
-        } catch (IllegalAccessException e) {
-            wu3.f("Could not execute non-public method for android:onClick", e);
-        } catch (InvocationTargetException e2) {
-            wu3.f("Could not execute method for android:onClick", e2);
+        qr qrVar = this.b;
+        if (qrVar != null) {
+            qrVar.b();
         }
+    }
+
+    public ColorStateList getSupportBackgroundTintList() {
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            return u25Var.f();
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            return u25Var.g();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportCompoundDrawablesTintList() {
+        return this.b.d();
+    }
+
+    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
+        return this.b.e();
+    }
+
+    @Override
+    public void setAllCaps(boolean z) {
+        super.setAllCaps(z);
+        getEmojiTextViewHelper().b(z);
+    }
+
+    @Override
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            u25Var.i();
+        }
+    }
+
+    @Override
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            u25Var.j(i);
+        }
+    }
+
+    @Override
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        qr qrVar = this.b;
+        if (qrVar != null) {
+            qrVar.b();
+        }
+    }
+
+    @Override
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        qr qrVar = this.b;
+        if (qrVar != null) {
+            qrVar.b();
+        }
+    }
+
+    public void setEmojiCompatEnabled(boolean z) {
+        getEmojiTextViewHelper().c(z);
+    }
+
+    @Override
+    public void setFilters(InputFilter[] inputFilterArr) {
+        super.setFilters(((f6f) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            u25Var.p(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            u25Var.q(mode);
+        }
+    }
+
+    @Override
+    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
+        qr qrVar = this.b;
+        qrVar.l(colorStateList);
+        qrVar.b();
+    }
+
+    @Override
+    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
+        qr qrVar = this.b;
+        qrVar.m(mode);
+        qrVar.b();
     }
 }

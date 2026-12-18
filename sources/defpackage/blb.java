@@ -1,50 +1,70 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class blb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final zlb b;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class blb {
+    public String a;
+    public String b;
+    public String c;
+    public CharSequence d;
+    public TLRPC.TL_inputStickerSetItem e;
+    public TLRPC.TL_messageMediaDocument f;
+    public TLRPC.InputFile g;
+    public boolean h;
+    public long i;
+    public TLRPC.StickerSet j;
+    public TLRPC.Document k;
+    public String l;
+    public c m;
+    public py1 n;
+    public boolean o;
+    public ArrayList p;
+    public ArrayList q;
+    public ug7 r;
+    public byc s;
+    public float t;
+    public float u;
 
-    public blb(zlb zlbVar, byte b) {
-        this.a = b;
-        this.b = zlbVar;
+    public final void a() {
+        ArrayList arrayList = this.q;
+        ArrayList arrayList2 = this.p;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            try {
+                ((File) obj).delete();
+            } catch (Exception e) {
+                pj4.g(e, true);
+            }
+        }
+        arrayList2.clear();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            try {
+                ((File) obj2).delete();
+            } catch (Exception e2) {
+                pj4.g(e2, true);
+            }
+        }
+        arrayList.clear();
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zlb zlbVar = this.b;
-        switch (b) {
-            case 0:
-                zlbVar.k2 = null;
-                zlbVar.r.setTranslationY(0.0f);
-                zlbVar.r.b(0.0f);
-                return;
-            case 1:
-                zlbVar.n.removeView(zlbVar.N0);
-                zlbVar.N0 = null;
-                zlbVar.o2 = null;
-                zlbVar.q2 = null;
-                g46 g46Var = zlbVar.d1.M;
-                boolean z = true;
-                if (zlbVar.g0 == 1) {
-                    z = false;
-                }
-                g46Var.b(z);
-                return;
-            default:
-                jlb jlbVar = zlbVar.E2;
-                if (jlbVar != null) {
-                    if (jlbVar.getParent() != null) {
-                        ((ViewGroup) zlbVar.E2.getParent()).removeView(zlbVar.E2);
-                    }
-                    zlbVar.E2 = null;
-                }
-                zlbVar.G2 = null;
-                super.onAnimationEnd(animator);
-                return;
+    public final float b() {
+        float f;
+        if (this.m == null) {
+            f = 0.9f;
+        } else {
+            f = 1.0f;
         }
+        if (this.s == null) {
+            return f * this.u;
+        }
+        return cyb.A(this.u, 0.5f, this.t * 0.5f, f);
     }
 }

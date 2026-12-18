@@ -1,17 +1,7 @@
 package defpackage;
 
-import android.app.Activity;
-public final class oc0 extends wc0 {
-    public final nc0 Q;
-
-    public oc0(xc0 xc0Var, Activity activity, nc0 nc0Var) {
-        super(xc0Var, activity);
-        this.Q = nc0Var;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.Q.invalidate();
-    }
+import java.util.regex.Pattern;
+public final class oc0 extends d16 {
+    public static final Pattern e = Pattern.compile("^<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)>");
+    public static final Pattern f = Pattern.compile("^<[a-zA-Z][a-zA-Z0-9.+-]{1,31}:[^<>\u0000- ]*>");
 }

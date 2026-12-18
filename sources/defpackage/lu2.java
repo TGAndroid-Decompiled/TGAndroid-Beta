@@ -1,85 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import java.util.HashMap;
-public abstract class lu2 {
-    public int a = 1;
-    public Object b;
-    public Object c;
+import android.os.StrictMode;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.util.Collections;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+public final class lu2 implements vc9 {
+    public final byte a;
 
-    public abstract int a(View view);
-
-    public abstract int b(View view);
-
-    public abstract int c(View view);
-
-    public abstract int d(View view);
-
-    public abstract int e();
-
-    public abstract int f();
-
-    public abstract int g();
-
-    public abstract int h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract int k();
-
-    public abstract int l(View view);
-
-    public abstract int m(View view);
-
-    public final void n() {
-        this.a = 2;
+    public lu2(byte b) {
+        this.a = b;
     }
 
-    public final void o(String str) {
-        this.b = str;
-    }
-
-    public abstract void p(int i);
-
-    public final void q(yu2 yu2Var, ou2 ou2Var) {
-        String str = (String) this.c;
-        if (str != null && !str.isEmpty()) {
-            ou2Var.b = (String) this.c;
+    @Override
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return Collections.EMPTY_SET;
+            case 1:
+                return ExecutorsRegistrar.a();
+            case 2:
+                ee6 ee6Var = ExecutorsRegistrar.a;
+                return new lj3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new o93("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 3:
+                ee6 ee6Var2 = ExecutorsRegistrar.a;
+                return new lj3(Executors.newCachedThreadPool(new o93("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 4:
+                ee6 ee6Var3 = ExecutorsRegistrar.a;
+                return Executors.newSingleThreadScheduledExecutor(new o93("Firebase Scheduler", 0, null));
+            case 5:
+            default:
+                return null;
         }
-        HashMap hashMap = yu2Var.a;
-        String str2 = ou2Var.a;
-        if (!hashMap.containsKey(str2)) {
-            if (yu2Var.b.add(ou2Var.e())) {
-                hashMap.put(str2, ou2Var);
-                return;
-            } else {
-                j95.q(ou2Var.e(), "Config storage key used twice: ");
-                return;
-            }
-        }
-        vrb.b(o40.j("Config key registered twice: ", str2));
-    }
-
-    public final void r(boolean z, Number number) {
-        if (z) {
-            return;
-        }
-        String s = s();
-        throw new IllegalStateException("Config key " + s + ": default " + number + " is outside its range");
-    }
-
-    public final String s() {
-        String str = (String) this.b;
-        if (str != null && !str.isEmpty()) {
-            return (String) this.b;
-        }
-        vrb.b("Config key without a name");
-        return null;
-    }
-
-    public final void t(String str) {
-        this.c = str;
     }
 }

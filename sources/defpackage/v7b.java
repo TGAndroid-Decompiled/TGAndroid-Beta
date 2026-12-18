@@ -1,62 +1,29 @@
 package defpackage;
+public final class v7b implements v03, s13 {
+    public final v03 a;
+    public final i13 b;
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class v7b implements View.OnClickListener {
-    public final byte a = 1;
-    public final boolean[] b;
-    public final vmc c;
-    public final o61 d;
-    public final EditTextBoldCursor e;
-    public final vy0[] f;
-
-    public v7b(boolean[] zArr, vmc vmcVar, o61 o61Var, EditTextBoldCursor editTextBoldCursor, vy0[] vy0VarArr) {
-        this.b = zArr;
-        this.c = vmcVar;
-        this.d = o61Var;
-        this.e = editTextBoldCursor;
-        this.f = vy0VarArr;
+    public v7b(v03 v03Var, i13 i13Var) {
+        this.a = v03Var;
+        this.b = i13Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        long j = 0;
-        vy0[] vy0VarArr = this.f;
-        EditTextBoldCursor editTextBoldCursor = this.e;
-        o61 o61Var = this.d;
-        vmc vmcVar = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    String obj = editTextBoldCursor.getText().toString();
-                    zArr[0] = true;
-                    o61Var.setLoading(true);
-                    if (!TextUtils.isEmpty(obj)) {
-                        j = Long.parseLong(obj);
-                    }
-                    vmcVar.a(Long.valueOf(j), new x7b(editTextBoldCursor, vy0VarArr, (byte) 2));
-                    return;
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    o61Var.setLoading(true);
-                    vmcVar.a(0L, new mza(zArr, editTextBoldCursor, vy0VarArr, (byte) 12));
-                    return;
-                }
-                return;
+    public final s13 getCallerFrame() {
+        v03 v03Var = this.a;
+        if (v03Var instanceof s13) {
+            return (s13) v03Var;
         }
+        return null;
     }
 
-    public v7b(boolean[] zArr, vmc vmcVar, EditTextBoldCursor editTextBoldCursor, o61 o61Var, vy0[] vy0VarArr) {
-        this.b = zArr;
-        this.c = vmcVar;
-        this.e = editTextBoldCursor;
-        this.d = o61Var;
-        this.f = vy0VarArr;
+    @Override
+    public final i13 getContext() {
+        return this.b;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

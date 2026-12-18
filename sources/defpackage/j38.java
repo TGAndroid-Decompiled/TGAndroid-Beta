@@ -1,51 +1,69 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class j38 extends fg9 {
-    public z77 c;
-    public Integer d;
-    public wb e;
-    public boolean f;
-    public int h;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.PopupNotificationActivity;
+public final class j38 implements Runnable {
+    public final byte a;
+    public final t38 b;
+    public final ArrayList c;
 
-    @Override
-    public final boolean D(hh9 hh9Var) {
-        if (hh9Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(hh9Var);
+    public j38(t38 t38Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = t38Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final int b() {
-        z77 z77Var = this.c;
-        int K = z77Var.K();
-        z77Var.N0 = K;
-        return K + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                t38 t38Var = this.b;
+                t38Var.x = this.c;
+                Intent intent = new Intent(a.b, PopupNotificationActivity.class);
+                intent.putExtra("force", true);
+                intent.putExtra("currentAccount", t38Var.currentAccount);
+                intent.setFlags(268763140);
+                a.b.startActivity(intent);
+                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
+                return;
+            case 1:
+                t38 t38Var2 = this.b;
+                ArrayList arrayList = this.c;
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    t38Var2.w.remove(arrayList.get(i));
+                }
+                v18.e().k(260, new Object[0]);
+                return;
+            case 2:
+                t38 t38Var3 = this.b;
+                ArrayList arrayList2 = this.c;
+                int size2 = arrayList2.size();
+                for (int i2 = 0; i2 < size2; i2++) {
+                    t38Var3.w.remove(arrayList2.get(i2));
+                }
+                v18.e().k(260, new Object[0]);
+                return;
+            case 3:
+                t38 t38Var4 = this.b;
+                ArrayList arrayList3 = this.c;
+                int size3 = arrayList3.size();
+                for (int i3 = 0; i3 < size3; i3++) {
+                    t38Var4.w.remove(arrayList3.get(i3));
+                }
+                v18.e().k(260, new Object[0]);
+                return;
+            default:
+                t38 t38Var5 = this.b;
+                ArrayList arrayList4 = this.c;
+                int size4 = arrayList4.size();
+                for (int i4 = 0; i4 < size4; i4++) {
+                    t38Var5.w.remove(arrayList4.get(i4));
+                }
+                v18.e().k(260, new Object[0]);
+                return;
         }
-        return this.c.d(i - 1);
-    }
-
-    @Override
-    public final void t(hh9 hh9Var, int i) {
-        if (i > 0) {
-            this.c.t(hh9Var, i - 1);
-        }
-    }
-
-    @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        if (i == -983904) {
-            wb wbVar = new wb((byte) 23, viewGroup.getContext(), this);
-            this.e = wbVar;
-            return new hh9(wbVar);
-        }
-        return this.c.x(viewGroup, i);
     }
 }

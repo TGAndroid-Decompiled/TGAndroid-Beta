@@ -1,24 +1,17 @@
 package defpackage;
+public final class r2f implements j58 {
+    public static final r2f a = new Object();
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class r2f extends c4 {
-    public static final Parcelable.Creator<r2f> CREATOR = new lxe((byte) 17);
-    public Bundle a;
-    public yb4[] b;
-    public int c;
-    public ov2 d;
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.b(parcel, 1, this.a);
-        q9f.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        q9f.k(parcel, 4, this.d, i);
-        q9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

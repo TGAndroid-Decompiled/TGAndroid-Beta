@@ -1,45 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public final class kd7 extends aa2 {
-    public final od7 B0;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kd7 implements Comparator {
+    public final cu6 a;
+    public final ArrayList b;
 
-    public kd7(od7 od7Var, Context context) {
-        super(context, null, false, null);
-        this.B0 = od7Var;
+    public kd7(cu6 cu6Var, ArrayList arrayList) {
+        this.a = cu6Var;
+        this.b = arrayList;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        od7 od7Var = this.B0;
-        od7Var.X.i0(od7Var.c0.getAvatarImageView().getX(), od7Var.c0.getAvatarImageView().getY(), od7Var.c0.getAvatarImageView().getWidth(), od7Var.c0.getAvatarImageView().getHeight());
-        if (od7Var.Z) {
-            canvas.save();
-            canvas.scale(0.9f, 0.9f, od7Var.X.r(), od7Var.X.s());
-            od7Var.X.h(canvas, null);
-            canvas.restore();
+    public final int compare(Object obj, Object obj2) {
+        long j;
+        long j2;
+        TLObject tLObject = (TLObject) obj;
+        TLObject tLObject2 = (TLObject) obj2;
+        if (tLObject instanceof TLRPC.User) {
+            j = ((TLRPC.User) tLObject).id;
+        } else {
+            j = -((TLRPC.Chat) tLObject).id;
         }
-        if (od7Var.Y) {
-            int r = (int) (od7Var.X.r() - (gyb.R0.getIntrinsicWidth() / 2));
-            int s = (int) (od7Var.X.s() - (gyb.R0.getIntrinsicHeight() / 2));
-            Drawable drawable = gyb.R0;
-            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, gyb.R0.getIntrinsicHeight() + s);
-            gyb.R0.draw(canvas);
+        if (tLObject2 instanceof TLRPC.User) {
+            j2 = ((TLRPC.User) tLObject2).id;
+        } else {
+            j2 = -((TLRPC.Chat) tLObject2).id;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.B0.X.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.B0.X.K();
+        cu6 cu6Var = this.a;
+        if (cu6Var.h(j) < 0 || cu6Var.h(j2) < 0) {
+            if (cu6Var.h(j) < 0) {
+                if (cu6Var.h(j2) < 0) {
+                    Long valueOf = Long.valueOf(j);
+                    ArrayList arrayList = this.b;
+                    int indexOf = arrayList.indexOf(valueOf);
+                    int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
+                    if (indexOf != -1) {
+                        if (indexOf2 != -1) {
+                            if (indexOf >= indexOf2) {
+                                if (indexOf != indexOf2) {
+                                    return 1;
+                                }
+                                return 0;
+                            }
+                        } else if (indexOf2 != -1) {
+                            return 0;
+                        }
+                    } else if (indexOf2 != -1) {
+                        return 1;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 1;
+                }
+            }
+            return -1;
+        }
+        return 0;
     }
 }

@@ -1,61 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class ujd extends b65 {
-    public final tjd F;
+import android.os.AsyncTask;
+import java.util.concurrent.CountDownLatch;
+public final class ujd extends AsyncTask {
+    public static final int f = 0;
+    public final String a;
+    public final CountDownLatch b = new CountDownLatch(1);
+    public final String[] c = new String[2];
+    public String d;
+    public final vjd e;
 
-    public ujd(Context context, Looper looper, hh4 hh4Var, tjd tjdVar, i65 i65Var, j65 j65Var) {
-        super(68, hh4Var, i65Var, j65Var, context, looper);
-        tjdVar = tjdVar == null ? tjd.c : tjdVar;
-        ugc ugcVar = new ugc((byte) 10, false);
-        ugcVar.b = Boolean.FALSE;
-        tjd tjdVar2 = tjd.c;
-        tjdVar.getClass();
-        ugcVar.b = Boolean.valueOf(tjdVar.a);
-        ugcVar.c = tjdVar.b;
-        ugcVar.c = ojd.a();
-        this.F = new tjd(ugcVar);
+    public ujd(vjd vjdVar, String str) {
+        this.e = vjdVar;
+        this.a = str;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ujd.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String[] strArr = (String[]) obj;
+        String str = strArr[0];
+        vjd vjdVar = this.e;
+        if (str != null) {
+            if (g31.a) {
+                StringBuilder sb = new StringBuilder("start play youtube video ");
+                sb.append(strArr[1]);
+                sb.append(" ");
+                le9.s(strArr[0], sb);
+            }
+            vjdVar.x = true;
+            vjdVar.y = strArr[0];
+            String str2 = strArr[1];
+            vjdVar.H = str2;
+            if (str2.equals("hls")) {
+                vjdVar.L = true;
+            }
+            if (vjdVar.s) {
+                vjdVar.i();
+            }
+            vjdVar.j(false, true);
+            vjdVar.j0.d(true, true);
+        } else if (!isCancelled()) {
+            vjdVar.h();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
-        if (queryLocalInterface instanceof wjd) {
-            return (wjd) queryLocalInterface;
-        }
-        return new yed(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
-    }
-
-    @Override
-    public final Bundle h() {
-        tjd tjdVar = this.F;
-        tjdVar.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("consumer_package", null);
-        bundle.putBoolean("force_save_dialog", tjdVar.a);
-        bundle.putString("log_session_id", tjdVar.b);
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 12800000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.credentials.service.START";
     }
 }

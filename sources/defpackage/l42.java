@@ -1,29 +1,35 @@
 package defpackage;
-public final class l42 implements Runnable {
-    public final byte a;
-    public final n42 b;
 
-    public l42(n42 n42Var, byte b) {
-        this.a = b;
-        this.b = n42Var;
+import android.content.Context;
+import android.view.View;
+public final class l42 extends yqc {
+    static {
+        yqc.h(new yqc());
+    }
+
+    public static zqc i(CharSequence charSequence, String str) {
+        zqc M = zqc.M(l42.class);
+        M.m = str;
+        M.n = charSequence;
+        return M;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        n42 n42Var = this.b;
-        switch (b) {
-            case 0:
-                if (n42Var.f != null) {
-                    n42Var.w = n4c.k(new StringBuilder("+"), n42Var.f.phone, yf8.g());
-                    n42Var.s = n42Var.f;
-                    bm.f3(new l42(n42Var, (byte) 1));
-                    return;
-                }
-                return;
-            default:
-                n42Var.c.l(n42Var.w, false);
-                return;
-        }
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        m42 m42Var = (m42) view;
+        CharSequence charSequence = zqcVar.m;
+        CharSequence charSequence2 = zqcVar.n;
+        m42Var.b.setText(charSequence);
+        m42Var.c.setText(charSequence2);
+    }
+
+    @Override
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new m42(context, f6cVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

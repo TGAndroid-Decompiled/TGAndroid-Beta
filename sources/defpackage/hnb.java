@@ -1,22 +1,24 @@
 package defpackage;
-public final class hnb implements w36 {
-    public static final hnb a = new Object();
-    public static final ov8 b = new ov8("kotlin.String", nv8.f);
 
-    @Override
-    public final void b(k40 k40Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        k40Var.k(str);
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_stories;
+public final class hnb extends TL_stories.StoryItem {
+    public final inb a;
 
-    @Override
-    public final Object c(cwf cwfVar) {
-        return cwfVar.m();
-    }
-
-    @Override
-    public final rha d() {
-        return b;
+    public hnb(inb inbVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
+        this.a = inbVar;
+        this.dialogId = j;
+        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
+        this.media = messageMedia;
+        TLRPC.Document document = messageMedia.document;
+        if (document != null) {
+            document.date = botpreviewmedia.date;
+            return;
+        }
+        TLRPC.Photo photo = messageMedia.photo;
+        if (photo != null) {
+            photo.date = botpreviewmedia.date;
+        }
     }
 }

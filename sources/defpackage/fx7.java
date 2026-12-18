@@ -1,351 +1,292 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
-public class fx7 extends FrameLayout {
-    public final TextView a;
-    public final jo b;
-    public final TextView c;
-    public final ImageView d;
-    public final ex7 e;
-    public boolean f;
-    public boolean h;
+import j$.util.DesugarTimeZone;
+import java.io.BufferedWriter;
+import java.io.Closeable;
+import java.io.FilterOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.io.Writer;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.zip.GZIPOutputStream;
+public final class fx7 implements Closeable {
+    public final int a;
+    public final String b;
+    public final InputStream c;
+    public final long d;
+    public final o12 e = new o12(this, (byte) 1);
+    public final HashMap f = new HashMap();
+    public int h;
     public boolean n;
-    public final byte r;
+    public boolean r;
     public boolean s;
 
-    public fx7(Context context, int i, int i2, boolean z, cyb cybVar) {
-        super(context);
-        int i3;
-        int i4;
-        int i5;
-        float f;
-        float f2;
-        int i6;
-        int i7;
-        int i8;
-        float f3;
-        int i9;
-        float f4;
-        int i10;
-        int i11;
-        int i12;
-        float f5;
-        float f6;
-        int i13;
-        int i14;
-        int i15;
-        this.h = true;
-        setWillNotDraw(false);
-        this.r = i2;
-        if (z) {
-            ImageView imageView = new ImageView(context);
-            this.d = imageView;
-            imageView.setFocusable(false);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            if (ki6.a0) {
-                i15 = 5;
-            } else {
-                i15 = 3;
-            }
-            addView(imageView, l3f.d(48, 48.0f, i15 | 16, 8.0f, 0.0f, 8.0f, 0.0f));
-        }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        izb.X(textView, gyb.A6, cybVar);
-        ft8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (ki6.a0) {
-            i3 = 5;
+    public fx7(int i, String str, InputStream inputStream, long j) {
+        boolean z;
+        this.a = i;
+        this.b = str;
+        this.c = inputStream;
+        this.d = j;
+        if (j < 0) {
+            z = true;
         } else {
-            i3 = 3;
+            z = false;
         }
-        textView.setGravity(i3 | 16);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z2 = ki6.a0;
-        if (z2) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i16 = i4 | 48;
-        if (z2) {
-            f = 80.0f;
-        } else {
-            if (z) {
-                i5 = 64;
-            } else {
-                i5 = i;
-            }
-            f = i5;
-        }
-        int i17 = (i2 - 70) / 2;
-        float f7 = i17 + 13;
-        if (z2) {
-            if (z) {
-                i14 = 64;
-            } else {
-                i14 = i;
-            }
-            f2 = i14;
-        } else {
-            f2 = 80.0f;
-        }
-        addView(textView, l3f.d(-1, -2.0f, i16, f, f7, f2, 0.0f));
-        jo joVar = new jo(context, false, false, false);
-        this.b = joVar;
-        joVar.b(0.55f, 320L, f73.h);
-        int i18 = gyb.t6;
-        izb.U(joVar, i18, cybVar);
-        joVar.setTextSize(bm.M(13.0f));
-        if (ki6.a0) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        joVar.setGravity(i6);
-        joVar.setPadding(0, 0, 0, 0);
-        joVar.setEllipsizeByGradient(true);
-        boolean z3 = ki6.a0;
-        if (z3) {
-            i7 = 5;
-        } else {
-            i7 = 3;
-        }
-        int i19 = i7 | 48;
-        if (z3) {
-            f3 = 80.0f;
-        } else {
-            if (z) {
-                i8 = 64;
-            } else {
-                i8 = i;
-            }
-            f3 = i8;
-        }
-        if (z) {
-            i9 = 2;
-        } else {
-            i9 = 0;
-        }
-        float f8 = (29 - i9) + i17;
-        if (z3) {
-            if (z) {
-                i13 = 64;
-            } else {
-                i13 = i;
-            }
-            f4 = i13;
-        } else {
-            f4 = 80.0f;
-        }
-        addView(joVar, l3f.d(-1, -2.0f, i19, f3, f8, f4, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        izb.X(textView2, i18, cybVar);
-        textView2.setTextSize(1, 13.0f);
-        if (ki6.a0) {
-            i10 = 5;
-        } else {
-            i10 = 3;
-        }
-        textView2.setGravity(i10);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setEllipsize(null);
-        textView2.setPadding(0, 0, 0, 0);
-        textView2.setVisibility(8);
-        boolean z4 = ki6.a0;
-        if (z4) {
-            i11 = 5;
-        } else {
-            i11 = 3;
-        }
-        int i20 = i11 | 48;
-        if (z4) {
-            f5 = 80.0f;
-        } else {
-            if (z) {
-                i12 = 64;
-            } else {
-                i12 = i;
-            }
-            f5 = i12;
-        }
-        float f9 = (38 - (z ? 2 : 0)) + i17;
-        if (z4) {
-            f6 = z ? 64 : i;
-        } else {
-            f6 = 80.0f;
-        }
-        addView(textView2, l3f.d(-2, -2.0f, i20, f5, f9, f6, 0.0f));
-        ex7 ex7Var = new ex7(this, context, cybVar);
-        this.e = ex7Var;
-        int i21 = gyb.G6;
-        int i22 = gyb.H6;
-        int i23 = gyb.X5;
-        ex7Var.d(i21, i22, i23, i23);
-        addView(ex7Var, l3f.d(37, 40.0f, (ki6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        ex7Var.setFocusable(false);
-    }
-
-    public final void b(CharSequence charSequence, CharSequence charSequence2, int i, boolean z, int i2, boolean z2, boolean z3, boolean z4) {
-        this.a.setText(charSequence);
-        ImageView imageView = this.d;
-        if (imageView != null) {
-            imageView.setImageResource(i);
-            izb.s(imageView, gyb.D5, null, PorterDuff.Mode.MULTIPLY);
-        }
-        boolean z5 = this.s;
-        ex7 ex7Var = this.e;
-        ex7Var.b(i2, z, z5);
-        setMultiline(z2);
-        boolean z6 = this.n;
-        jo joVar = this.b;
-        TextView textView = this.c;
-        if (z6) {
-            textView.setText(charSequence2);
-        } else {
-            joVar.c(charSequence2, z4, true);
-        }
-        if (this.n) {
-            joVar = textView;
-        }
-        joVar.setVisibility(0);
-        ex7Var.setContentDescription(charSequence);
-        this.f = z3;
-    }
-
-    public Switch getCheckBox() {
-        return this.e;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int x;
-        int E;
-        float f;
-        float M;
-        int i;
-        if (this.f) {
-            boolean z = ki6.a0;
-            float f2 = 20.0f;
-            ImageView imageView = this.d;
-            if (z) {
-                M = 0.0f;
-            } else {
-                if (imageView != null) {
-                    f = 64.0f;
-                } else {
-                    f = 20.0f;
-                }
-                M = bm.M(f);
-            }
-            float f3 = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ki6.a0) {
-                if (imageView != null) {
-                    f2 = 64.0f;
-                }
-                i = bm.M(f2);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, gyb.h0);
-        }
-        if (this.h) {
-            if (ki6.a0) {
-                x = bm.M(76.0f);
-            } else {
-                x = g37.x(76.0f, getMeasuredWidth(), 1);
-            }
-            canvas.drawRect(x, ft8.E(22.0f, getMeasuredHeight(), 2), x + 2, bm.M(22.0f) + E, gyb.h0);
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        if (this.n) {
-            TextView textView = this.c;
-            if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-                sb.append("\n");
-                sb.append(textView.getText());
-            }
-        } else {
-            jo joVar = this.b;
-            if (joVar != null && !TextUtils.isEmpty(joVar.getText())) {
-                sb.append("\n");
-                sb.append(joVar.getText());
-            }
-        }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.e.h);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.n) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(this.r), 1073741824));
-        }
-    }
-
-    public void setAnimationsEnabled(boolean z) {
-        this.s = z;
-    }
-
-    public void setChecked(boolean z) {
-        this.e.c(z, true);
-    }
-
-    public void setDrawLine(boolean z) {
-        this.h = z;
-    }
-
-    public void setMultiline(boolean z) {
         this.n = z;
-        jo joVar = this.b;
-        TextView textView = this.c;
-        if (z) {
-            textView.setVisibility(0);
-            joVar.setVisibility(8);
-            textView.setPadding(0, 0, 0, bm.M(14.0f));
-            return;
-        }
-        textView.setVisibility(8);
-        joVar.setVisibility(0);
-        joVar.setPadding(0, 0, 0, 0);
+        this.s = true;
     }
 
-    public void setValue(CharSequence charSequence) {
-        if (this.n) {
-            this.c.setText(charSequence);
+    public static void c(PrintWriter printWriter, String str, String str2) {
+        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
+    }
+
+    public final String a(String str) {
+        return (String) this.f.get(str.toLowerCase());
+    }
+
+    public final boolean b() {
+        return "close".equals(a("connection"));
+    }
+
+    @Override
+    public final void close() {
+        InputStream inputStream = this.c;
+        if (inputStream != null) {
+            inputStream.close();
+        }
+    }
+
+    public final void d(OutputStream outputStream) {
+        int i;
+        long j;
+        String str;
+        String str2 = this.b;
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
+        int i2 = this.a;
+        try {
+            if (i2 != 0) {
+                String str3 = new bx7(str2).b;
+                if (str3 == null) {
+                    str3 = "US-ASCII";
+                }
+                PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str3)), false);
+                PrintWriter append = printWriter.append((CharSequence) "HTTP/1.1 ");
+                StringBuilder sb = new StringBuilder("");
+                switch (i2) {
+                    case 1:
+                        i = 101;
+                        break;
+                    case 2:
+                        i = 200;
+                        break;
+                    case 3:
+                        i = 201;
+                        break;
+                    case 4:
+                        i = 202;
+                        break;
+                    case 5:
+                        i = 204;
+                        break;
+                    case 6:
+                        i = 206;
+                        break;
+                    case 7:
+                        i = 207;
+                        break;
+                    case 8:
+                        i = 301;
+                        break;
+                    case 9:
+                        i = 302;
+                        break;
+                    case 10:
+                        i = 303;
+                        break;
+                    case 11:
+                        i = 304;
+                        break;
+                    case 12:
+                        i = 307;
+                        break;
+                    case 13:
+                        i = 400;
+                        break;
+                    case 14:
+                        i = 401;
+                        break;
+                    case 15:
+                        i = 403;
+                        break;
+                    case 16:
+                        i = 404;
+                        break;
+                    case 17:
+                        i = 405;
+                        break;
+                    case 18:
+                        i = 406;
+                        break;
+                    case 19:
+                        i = 408;
+                        break;
+                    case 20:
+                        i = 409;
+                        break;
+                    case 21:
+                        i = 410;
+                        break;
+                    case 22:
+                        i = 411;
+                        break;
+                    case 23:
+                        i = 412;
+                        break;
+                    case 24:
+                        i = 413;
+                        break;
+                    case 25:
+                        i = 415;
+                        break;
+                    case 26:
+                        i = 416;
+                        break;
+                    case 27:
+                        i = 417;
+                        break;
+                    case 28:
+                        i = 429;
+                        break;
+                    case 29:
+                        i = 500;
+                        break;
+                    case 30:
+                        i = 501;
+                        break;
+                    case 31:
+                        i = 503;
+                        break;
+                    case 32:
+                        i = 505;
+                        break;
+                    default:
+                        throw null;
+                }
+                sb.append(i);
+                sb.append(" ");
+                sb.append(ny6.a(i2));
+                append.append((CharSequence) sb.toString()).append((CharSequence) " \r\n");
+                if (str2 != null) {
+                    c(printWriter, "Content-Type", str2);
+                }
+                if (a("date") == null) {
+                    c(printWriter, "Date", simpleDateFormat.format(new Date()));
+                }
+                for (Map.Entry entry : this.e.entrySet()) {
+                    c(printWriter, (String) entry.getKey(), (String) entry.getValue());
+                }
+                if (a("connection") == null) {
+                    if (this.s) {
+                        str = "keep-alive";
+                    } else {
+                        str = "close";
+                    }
+                    c(printWriter, "Connection", str);
+                }
+                if (a("content-length") != null) {
+                    this.r = false;
+                }
+                if (this.r) {
+                    c(printWriter, "Content-Encoding", "gzip");
+                    this.n = true;
+                }
+                InputStream inputStream = this.c;
+                if (inputStream != null) {
+                    j = this.d;
+                } else {
+                    j = 0;
+                }
+                if (this.h != 5 && this.n) {
+                    c(printWriter, "Transfer-Encoding", "chunked");
+                } else if (!this.r) {
+                    j = h(printWriter, j);
+                }
+                printWriter.append((CharSequence) "\r\n");
+                printWriter.flush();
+                if (this.h != 5 && this.n) {
+                    ?? filterOutputStream = new FilterOutputStream(outputStream);
+                    if (this.r) {
+                        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(filterOutputStream);
+                        e(gZIPOutputStream, -1L);
+                        gZIPOutputStream.finish();
+                    } else {
+                        e(filterOutputStream, -1L);
+                    }
+                    filterOutputStream.a();
+                } else if (this.r) {
+                    GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
+                    e(gZIPOutputStream2, -1L);
+                    gZIPOutputStream2.finish();
+                } else {
+                    e(outputStream, j);
+                }
+                outputStream.flush();
+                hx7.c(inputStream);
+                return;
+            }
+            throw new Error("sendResponse(): Status can't be null.");
+        } catch (IOException e) {
+            hx7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
+        }
+    }
+
+    public final void e(OutputStream outputStream, long j) {
+        boolean z;
+        byte[] bArr = new byte[16384];
+        if (j == -1) {
+            z = true;
         } else {
-            this.b.c(charSequence, true, true);
+            z = false;
+        }
+        while (true) {
+            if (j > 0 || z) {
+                long j2 = 16384;
+                if (!z) {
+                    j2 = Math.min(j, 16384L);
+                }
+                int read = this.c.read(bArr, 0, (int) j2);
+                if (read <= 0) {
+                    return;
+                }
+                outputStream.write(bArr, 0, read);
+                if (!z) {
+                    j -= read;
+                }
+            } else {
+                return;
+            }
         }
     }
 
-    public int a(int i) {
-        return i;
-    }
-
-    public fx7(Context context) {
-        this(context, 21, 70, false, null);
+    public final long h(PrintWriter printWriter, long j) {
+        String a = a("content-length");
+        if (a != null) {
+            try {
+                j = Long.parseLong(a);
+            } catch (NumberFormatException unused) {
+                hx7.d.severe("content-length was no number ".concat(a));
+            }
+        }
+        printWriter.print("Content-Length: " + j + "\r\n");
+        return j;
     }
 }

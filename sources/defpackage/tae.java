@@ -1,15 +1,15 @@
 package defpackage;
-public final class tae implements iz7 {
+public final class tae implements j58 {
     public static final tae a = new Object();
 
     static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)));
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
+            k58 k58Var = (k58) obj2;
             throw null;
         }
         throw new ClassCastException();

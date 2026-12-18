@@ -1,144 +1,61 @@
 package defpackage;
-public abstract class hv7 {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', ' ', '$', '%', '*', '+', '-', '.', '/', ':'};
 
-    public static void a(cl0 cl0Var, StringBuilder sb, int i, boolean z) {
-        while (i > 1) {
-            if (cl0Var.d() >= 11) {
-                int f = cl0Var.f(11);
-                sb.append(f(f / 45));
-                sb.append(f(f % 45));
-                i -= 2;
-            } else {
-                throw js4.a();
-            }
-        }
-        if (i == 1) {
-            if (cl0Var.d() >= 6) {
-                sb.append(f(cl0Var.f(6)));
-            } else {
-                throw js4.a();
-            }
-        }
-        if (z) {
-            for (int length = sb.length(); length < sb.length(); length++) {
-                if (sb.charAt(length) == '%') {
-                    if (length < sb.length() - 1) {
-                        int i2 = length + 1;
-                        if (sb.charAt(i2) == '%') {
-                            sb.deleteCharAt(i2);
+import android.os.ParcelFileDescriptor;
+import androidx.datastore.core.NativeSharedCounter;
+import java.io.File;
+import java.io.IOException;
+public final class hv7 extends va6 implements vz4 {
+    public final byte b;
+    public final kv7 c;
+
+    public hv7(kv7 kv7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = kv7Var;
+    }
+
+    @Override
+    public final Object invoke() {
+        ParcelFileDescriptor parcelFileDescriptor;
+        byte b = this.b;
+        kv7 kv7Var = this.c;
+        switch (b) {
+            case 0:
+                System.loadLibrary("datastore_shared_counter");
+                String str = kv7Var.e;
+                File file = new File(kv7Var.b.getAbsolutePath() + str);
+                kv7.f(file);
+                try {
+                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
+                    try {
+                        int fd = parcelFileDescriptor.getFd();
+                        NativeSharedCounter nativeSharedCounter = iwa.b;
+                        if (nativeSharedCounter.nativeTruncateFile(fd) == 0) {
+                            long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
+                            if (nativeCreateSharedCounter >= 0) {
+                                iwa iwaVar = new iwa(nativeCreateSharedCounter);
+                                parcelFileDescriptor.close();
+                                return iwaVar;
+                            }
+                            throw new IOException("Failed to mmap counter file");
                         }
+                        throw new IOException("Failed to truncate counter file");
+                    } catch (Throwable th) {
+                        th = th;
+                        if (parcelFileDescriptor != null) {
+                            parcelFileDescriptor.close();
+                        }
+                        throw th;
                     }
-                    sb.setCharAt(length, (char) 29);
+                } catch (Throwable th2) {
+                    th = th2;
+                    parcelFileDescriptor = null;
                 }
-            }
+            default:
+                String str2 = kv7Var.d;
+                File file2 = new File(kv7Var.b.getAbsolutePath() + str2);
+                kv7.f(file2);
+                return file2;
         }
-    }
-
-    public static void b(defpackage.cl0 r24, java.lang.StringBuilder r25, int r26, defpackage.vl1 r27, java.util.ArrayList r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hv7.b(cl0, java.lang.StringBuilder, int, vl1, java.util.ArrayList):void");
-    }
-
-    public static void c(cl0 cl0Var, StringBuilder sb, int i) {
-        int i2;
-        if (inb.c != null) {
-            if (i * 13 <= cl0Var.d()) {
-                byte[] bArr = new byte[i << 1];
-                int i3 = 0;
-                while (i > 0) {
-                    int f = cl0Var.f(13);
-                    int i4 = ((f / 96) << 8) | (f % 96);
-                    if (i4 < 2560) {
-                        i2 = 41377;
-                    } else {
-                        i2 = 42657;
-                    }
-                    int i5 = i4 + i2;
-                    bArr[i3] = (byte) ((i5 >> 8) & 255);
-                    bArr[i3 + 1] = (byte) (i5 & 255);
-                    i3 += 2;
-                    i--;
-                }
-                sb.append(new String(bArr, inb.c));
-                return;
-            }
-            throw js4.a();
-        }
-        throw js4.a();
-    }
-
-    public static void d(cl0 cl0Var, StringBuilder sb, int i) {
-        int i2;
-        if (inb.b != null) {
-            if (i * 13 <= cl0Var.d()) {
-                byte[] bArr = new byte[i << 1];
-                int i3 = 0;
-                while (i > 0) {
-                    int f = cl0Var.f(13);
-                    int i4 = ((f / 192) << 8) | (f % 192);
-                    if (i4 < 7936) {
-                        i2 = 33088;
-                    } else {
-                        i2 = 49472;
-                    }
-                    int i5 = i4 + i2;
-                    bArr[i3] = (byte) (i5 >> 8);
-                    bArr[i3 + 1] = (byte) i5;
-                    i3 += 2;
-                    i--;
-                }
-                sb.append(new String(bArr, inb.b));
-                return;
-            }
-            throw js4.a();
-        }
-        throw js4.a();
-    }
-
-    public static void e(cl0 cl0Var, StringBuilder sb, int i) {
-        while (i >= 3) {
-            if (cl0Var.d() >= 10) {
-                int f = cl0Var.f(10);
-                if (f < 1000) {
-                    sb.append(f(f / 100));
-                    sb.append(f((f / 10) % 10));
-                    sb.append(f(f % 10));
-                    i -= 3;
-                } else {
-                    throw js4.a();
-                }
-            } else {
-                throw js4.a();
-            }
-        }
-        if (i == 2) {
-            if (cl0Var.d() >= 7) {
-                int f2 = cl0Var.f(7);
-                if (f2 < 100) {
-                    sb.append(f(f2 / 10));
-                    sb.append(f(f2 % 10));
-                    return;
-                }
-                throw js4.a();
-            }
-            throw js4.a();
-        } else if (i == 1) {
-            if (cl0Var.d() >= 4) {
-                int f3 = cl0Var.f(4);
-                if (f3 < 10) {
-                    sb.append(f(f3));
-                    return;
-                }
-                throw js4.a();
-            }
-            throw js4.a();
-        }
-    }
-
-    public static char f(int i) {
-        if (i < 45) {
-            return a[i];
-        }
-        throw js4.a();
     }
 }

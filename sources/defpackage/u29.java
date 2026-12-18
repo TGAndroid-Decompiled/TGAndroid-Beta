@@ -1,30 +1,34 @@
 package defpackage;
+
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
 public final class u29 implements Runnable {
     public final byte a;
-    public final i39 b;
-    public final int c;
+    public final PrivacyControlActivity b;
 
-    public u29(i39 i39Var, int i, byte b) {
+    public u29(PrivacyControlActivity privacyControlActivity, byte b) {
         this.a = b;
-        this.b = i39Var;
-        this.c = i;
+        this.b = privacyControlActivity;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        i39 i39Var = this.b;
+        PrivacyControlActivity privacyControlActivity = this.b;
         switch (b) {
             case 0:
-                i39Var.f.scrollBy(0, i);
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                return;
+            case 1:
+                privacyControlActivity.O0();
+                return;
+            case 2:
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
                 return;
             default:
-                za zaVar = i39Var.f;
-                if (zaVar != null) {
-                    zaVar.setSpanCount(i);
-                    return;
-                }
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
                 return;
         }
     }

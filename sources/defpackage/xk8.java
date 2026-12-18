@@ -1,98 +1,68 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.SurfaceView;
-import android.view.TextureView;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class xk8 extends gy {
-    public final byte h;
-    public final Object n;
+import org.telegram.tgnet.TLRPC;
+public final class xk8 extends tva {
+    public final xl8 T2;
 
-    public xk8(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public xk8(xl8 xl8Var, Context context, String str, String str2, boolean z, mw0 mw0Var) {
+        super(context, null, null, str, null, false, str2, null, false, false, z, null, mw0Var);
+        this.T2 = xl8Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.h) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                super.draw(canvas);
-                return;
-            default:
-                super.draw(canvas);
-                return;
+    public final void C() {
+        super.C();
+        this.T2.D2 = null;
+    }
+
+    @Override
+    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String str;
+        if (!z) {
+            return;
         }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.h) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) this.n;
-                if (view == photoViewer.E3 && photoViewer.g4) {
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                ImageView imageView = photoViewer.x3;
-                if (imageView != null) {
-                    ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
-                    layoutParams.width = getMeasuredWidth();
-                    layoutParams.height = getMeasuredHeight();
-                }
-                TextureView textureView = photoViewer.C2;
-                if (textureView instanceof xoc) {
-                    textureView.setPivotX(textureView.getMeasuredWidth() / 2);
-                    photoViewer.F2.setPivotX(photoViewer.C2.getMeasuredWidth() / 2);
+        xl8 xl8Var = this.T2;
+        d51 d51Var = new d51(xl8Var.G0, this.K0);
+        if (cu6Var.m() == 1) {
+            long j = cu6Var.j(0);
+            if (j == ztc.h(this.a).n) {
+                w41 G = d51Var.G(2131624201, 5000, cm.V2(on6.a0(null, null, 2131743984, new Object[0])));
+                G.s = false;
+                G.j();
+            } else {
+                int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                int i3 = this.a;
+                if (i2 < 0) {
+                    TLRPC.Chat M0 = ep7.s1(i3).M0(Long.valueOf(-j));
+                    if (tL_forumTopic != null) {
+                        str = tL_forumTopic.title;
+                    } else {
+                        str = M0.title;
+                    }
+                    w41 G2 = d51Var.G(2131624029, 5000, cm.V2(on6.a0(null, null, 2131743997, str)));
+                    G2.s = false;
+                    G2.j();
                 } else {
-                    if (textureView != null) {
-                        textureView.setPivotX(0.0f);
-                    }
-                    SurfaceView surfaceView = photoViewer.D2;
-                    if (surfaceView != null) {
-                        surfaceView.setPivotX(0.0f);
-                    }
-                    photoViewer.F2.setPivotX(0.0f);
+                    w41 G3 = d51Var.G(2131624029, 5000, cm.V2(on6.a0(null, null, 2131743997, ep7.s1(i3).X1(Long.valueOf(j)).first_name)));
+                    G3.s = false;
+                    G3.j();
                 }
-                photoViewer.s();
-                return;
-            default:
-                super.onMeasure(i, i2);
-                o9d o9dVar = (o9d) obj;
-                if (o9dVar.f != null) {
-                    ViewGroup.LayoutParams layoutParams2 = o9dVar.d.getLayoutParams();
-                    layoutParams2.width = getMeasuredWidth();
-                    layoutParams2.height = getMeasuredHeight();
-                    ImageView imageView2 = o9dVar.e;
-                    if (imageView2 != null) {
-                        ViewGroup.LayoutParams layoutParams3 = imageView2.getLayoutParams();
-                        layoutParams3.width = getMeasuredWidth();
-                        layoutParams3.height = getMeasuredHeight();
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
+        } else {
+            w41 Q = d51Var.Q(2131624029, 36, cm.V2(on6.G(cu6Var.m(), "StorySharedToManyChats", Integer.valueOf(cu6Var.m()))));
+            Q.s = false;
+            Q.j();
         }
+        try {
+            xl8Var.performHapticFeedback(3);
+        } catch (Exception unused) {
+        }
+    }
+
+    @Override
+    public final void H0(View view) {
+        this.T2.V0();
     }
 }

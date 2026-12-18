@@ -1,49 +1,72 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-public final class ngb implements Runnable {
-    public final byte a;
-    public final pgb b;
-    public final long c;
-    public final int d;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+public final class ngb extends yqc {
+    public static final int b = 0;
 
-    public ngb(pgb pgbVar, long j, int i, byte b) {
-        this.a = b;
-        this.b = pgbVar;
-        this.c = j;
-        this.d = i;
+    static {
+        yqc.h(new yqc());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        pgb pgbVar = this.b;
-        switch (b) {
-            case 0:
-                cm7 cm7Var = pgbVar.b;
-                SQLiteDatabase sQLiteDatabase = cm7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
-                    return;
-                } catch (Throwable th) {
-                    cm7Var.p(th, true);
-                    return;
-                }
-            default:
-                cm7 cm7Var2 = pgbVar.b;
-                SQLiteDatabase sQLiteDatabase2 = cm7Var2.b;
-                try {
-                    Locale locale2 = Locale.US;
-                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
-                    return;
-                } catch (Throwable th2) {
-                    cm7Var2.p(th2, true);
-                    return;
-                }
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        boolean z2;
+        int i;
+        int i2;
+        int i3;
+        ogb ogbVar = (ogb) view;
+        ImageView imageView = ogbVar.b;
+        ko koVar = ogbVar.a;
+        int i4 = ogbVar.c;
+        int i5 = zqcVar.d;
+        if (i4 == i5) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
+        ogbVar.c = i5;
+        koVar.c(zqcVar.m, z2, true);
+        if (zqcVar.r) {
+            i = j6c.i6;
+        } else {
+            i = j6c.A6;
+        }
+        j6c.t0(i);
+        if (zqcVar.r) {
+            i2 = j6c.i6;
+        } else {
+            i2 = j6c.A6;
+        }
+        m7c.U(koVar, i2, null);
+        if (zqcVar.r) {
+            i3 = j6c.i6;
+        } else {
+            i3 = j6c.A6;
+        }
+        m7c.s(imageView, i3, null, PorterDuff.Mode.SRC_IN);
+        float f = 180.0f;
+        if (z2) {
+            ViewPropertyAnimator animate = imageView.animate();
+            if (zqcVar.f) {
+                f = 0.0f;
+            }
+            animate.rotation(f).setDuration(340L).setInterpolator(i83.h);
+        } else {
+            if (zqcVar.f) {
+                f = 0.0f;
+            }
+            imageView.setRotation(f);
+        }
+        ogbVar.d = z;
+        ogbVar.setWillNotDraw(!z);
+    }
+
+    @Override
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new ogb(context);
     }
 }

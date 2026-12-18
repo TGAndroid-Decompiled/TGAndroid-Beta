@@ -1,4 +1,10 @@
 package defpackage;
-public final class wf4 {
-    public of4 a;
+
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class wf4 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
 }

@@ -1,19 +1,16 @@
 package defpackage;
+public final class thd {
+    public final int a;
+    public final long b;
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-public interface thd {
-    void a();
+    public thd(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
 
-    boolean b(rjd rjdVar);
-
-    void c();
-
-    void d(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void e();
-
-    boolean f();
-
-    th0 g(th0 th0Var);
+    public static thd a(tf3 tf3Var, jd8 jd8Var) {
+        tf3Var.l(jd8Var.a, 0, 8, false);
+        jd8Var.N(0);
+        return new thd(jd8Var.m(), jd8Var.r());
+    }
 }

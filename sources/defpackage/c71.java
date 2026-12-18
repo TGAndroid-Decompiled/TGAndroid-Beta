@@ -1,54 +1,76 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-public final class c71 {
-    public static final String c;
-    public static final Set d;
-    public static final c71 e;
-    public static final c71 f;
-    public final String a;
-    public final String b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.SpannableString;
+import android.text.style.ReplacementSpan;
+public final class c71 extends ReplacementSpan {
+    public final f6c a;
+    public final y2c c;
+    public final Runnable d;
+    public v61 e;
+    public Integer f;
+    public int n;
+    public final Paint b = new Paint(1);
+    public float h = 0.15f;
 
-    static {
-        String a = raf.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
-        c = a;
-        String a2 = raf.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
-        String a3 = raf.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
-        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new o64("proto"), new o64("json"))));
-        e = new c71(a, null);
-        f = new c71(a2, a3);
+    public c71(String str, Runnable runnable, f6c f6cVar) {
+        this.a = f6cVar;
+        this.d = runnable;
+        this.c = new y2c(str, 12.0f, null);
     }
 
-    public c71(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public static SpannableString b(String str, Runnable runnable, f6c f6cVar, Integer num) {
+        SpannableString spannableString = new SpannableString("btn");
+        c71 c71Var = new c71(str, runnable, f6cVar);
+        spannableString.setSpan(c71Var, 0, spannableString.length(), 33);
+        c71Var.f = num;
+        return spannableString;
     }
 
-    public static c71 a(byte[] bArr) {
-        String str = new String(bArr, Charset.forName("UTF-8"));
-        String str2 = null;
-        if (str.startsWith("1$")) {
-            String[] split = str.substring(2).split("\\Q\\\\E", 2);
-            if (split.length == 2) {
-                String str3 = split[0];
-                if (!str3.isEmpty()) {
-                    String str4 = split[1];
-                    if (!str4.isEmpty()) {
-                        str2 = str4;
-                    }
-                    return new c71(str3, str2);
-                }
-                ji6.j("Missing endpoint in CCTDestination extras");
-                return null;
-            }
-            ji6.j("Extra is not a valid encoded LegacyFlgDestination");
-            return null;
+    public final int a() {
+        return (int) (this.c.c + cm.M(14.0f));
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float a;
+        int u0;
+        float O = cm.O(17.0f);
+        float f2 = (i3 + i5) / 2.0f;
+        float f3 = f + this.n;
+        RectF rectF = cm.P;
+        float f4 = O / 2.0f;
+        rectF.set(f3, f2 - f4, a() + f3, f2 + f4);
+        v61 v61Var = this.e;
+        if (v61Var == null) {
+            a = 1.0f;
+        } else {
+            a = v61Var.a(0.025f);
         }
-        ji6.j("Version marker missing from extras");
-        return null;
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Integer num = this.f;
+        if (num != null) {
+            u0 = num.intValue();
+        } else {
+            u0 = j6c.u0(j6c.xi, this.a);
+        }
+        int i6 = u0;
+        int p1 = j6c.p1(this.h, i6);
+        Paint paint2 = this.b;
+        paint2.setColor(p1);
+        canvas.drawRoundRect(rectF, f4, f4, paint2);
+        this.c.c(f3 + cm.M(7.0f), f2, 1.0f, i6, canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return a() + this.n;
     }
 }

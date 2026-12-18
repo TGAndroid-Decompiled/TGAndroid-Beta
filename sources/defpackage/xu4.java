@@ -1,28 +1,27 @@
 package defpackage;
+public final class xu4 extends u2 {
+    public final byte d = 1;
+    public final Iterable e;
 
-import android.util.Log;
-public abstract class xu4 {
-    public static final wu4 a = wu4.a;
-
-    public static wu4 a(et4 et4Var) {
-        while (et4Var != null) {
-            if (et4Var.t()) {
-                et4Var.p();
-            }
-            et4Var = et4Var.N;
-        }
-        return a;
+    public xu4(uz5 uz5Var, int i) {
+        super(uz5Var.size(), i);
+        this.e = uz5Var;
     }
 
-    public static void b(nu4 nu4Var) {
-        if (iu4.K(3)) {
-            Log.d("FragmentManager", "StrictMode violation in ".concat(nu4Var.a.getClass().getName()), nu4Var);
+    @Override
+    public final Object a(int i) {
+        byte b = this.d;
+        Iterable iterable = this.e;
+        switch (b) {
+            case 0:
+                return ((yu4) iterable).a[i].iterator();
+            default:
+                return ((uz5) iterable).get(i);
         }
     }
 
-    public static final void c(et4 et4Var, String str) {
-        str.getClass();
-        b(new nu4(et4Var, "Attempting to reuse fragment " + et4Var + " with previous ID " + str));
-        a(et4Var).getClass();
+    public xu4(yu4 yu4Var, int i) {
+        super(i, 0);
+        this.e = yu4Var;
     }
 }

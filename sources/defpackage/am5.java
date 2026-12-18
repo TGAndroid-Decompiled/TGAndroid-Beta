@@ -1,9 +1,17 @@
 package defpackage;
-public final class am5 extends rl0 {
-    public int g;
 
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VoIPService;
+public final class am5 extends FrameLayout {
     @Override
-    public final void a(n1e n1eVar) {
-        n1eVar.g(this);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && dg2.W(sharedInstance.getChat())) {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, on6.M0(2131742985, null)));
+        } else {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, on6.M0(2131742868, null)));
+        }
     }
 }

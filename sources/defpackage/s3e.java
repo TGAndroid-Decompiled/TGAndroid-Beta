@@ -1,25 +1,56 @@
 package defpackage;
-public final class s3e extends p2e {
-    @Override
-    public final void a(long j, Object obj) {
-        ((bqd) ((i0e) pfe.l(j, obj))).a = false;
+
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+public abstract class s3e {
+    public static final Object a = new Object();
+    public static p9d b;
+
+    public static void a(Context context) {
+        if (b == null) {
+            p9d p9dVar = new p9d(context);
+            b = p9dVar;
+            synchronized (p9dVar.a) {
+                p9dVar.g = true;
+            }
+        }
     }
 
-    @Override
-    public final void b(ryd rydVar, ryd rydVar2, long j) {
-        i0e i0eVar = (i0e) pfe.l(j, rydVar);
-        i0e i0eVar2 = (i0e) pfe.l(j, rydVar2);
-        int size = i0eVar.size();
-        int size2 = i0eVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((bqd) i0eVar).a) {
-                i0eVar = i0eVar.f(size2 + size);
+    public static void b(Intent intent) {
+        synchronized (a) {
+            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
+                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+                b.c();
             }
-            i0eVar.addAll(i0eVar2);
         }
-        if (size > 0) {
-            i0eVar2 = i0eVar;
+    }
+
+    public static void c(Context context, tod todVar, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            if (!booleanExtra) {
+                b.a();
+            }
+            todVar.b(intent).addOnCompleteListener(new t6c(intent, (byte) 21));
         }
-        pfe.d(j, rydVar, i0eVar2);
+    }
+
+    public static ComponentName d(Context context, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            ComponentName startService = context.startService(intent);
+            if (startService == null) {
+                return null;
+            }
+            if (!booleanExtra) {
+                b.a();
+            }
+            return startService;
+        }
     }
 }

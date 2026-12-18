@@ -1,58 +1,59 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class gy5 {
-    public static final tc a = new tc((byte) 1);
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+public final class gy5 extends AsyncTask {
+    public final String a;
+    public final File b;
+    public final String c;
+    public int d;
+    public RandomAccessFile e = null;
+    public boolean f = true;
+    public long g;
+    public final int h;
+    public final py5 i;
 
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == null) {
-            if (obj2 == null) {
-                return true;
-            }
-            return false;
-        }
-        return obj.equals(obj2);
+    public gy5(py5 py5Var, String str, File file, String str2, int i) {
+        this.i = py5Var;
+        this.a = str;
+        this.b = file;
+        this.c = str2;
+        this.h = i;
     }
 
-    public static int b(int i, int i2) {
-        if (i < i2) {
-            return -1;
-        }
-        if (i == i2) {
-            return 0;
-        }
-        return 1;
-    }
-
-    public static Task c(Task task, Task task2) {
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        ww2 ww2Var = new ww2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
-        tc tcVar = a;
-        task.continueWithTask(tcVar, ww2Var);
-        task2.continueWithTask(tcVar, ww2Var);
-        return taskCompletionSource.getTask();
-    }
-
-    public static void d(RuntimeException runtimeException, String str) {
-        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
-        int length = stackTrace.length;
-        int i = -1;
-        for (int i2 = 0; i2 < length; i2++) {
-            if (str.equals(stackTrace[i2].getClassName())) {
-                i = i2;
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.g;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
             }
         }
-        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
+        this.g = elapsedRealtime;
+        Utilities.d.b(new fy5(this, j, j2, (byte) 0));
     }
 
-    public static void e(String str) {
-        RuntimeException runtimeException = new RuntimeException(jo4.x("lateinit property ", str, " has not been initialized"));
-        d(runtimeException, gy5.class.getName());
-        throw runtimeException;
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gy5.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onCancelled() {
+        cm.f3(new fj4(this.i, this, 2, (byte) 4));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        int i;
+        if (((Boolean) obj).booleanValue()) {
+            i = 2;
+        } else {
+            i = 1;
+        }
+        cm.f3(new fj4(this.i, this, i, (byte) 4));
     }
 }

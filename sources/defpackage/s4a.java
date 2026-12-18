@@ -1,183 +1,120 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public class s4a {
-    public r4a a;
-    public ArrayList k;
-    public ArrayList l;
-    public String n;
-    public final boolean o;
-    public ArrayList q;
-    public HashMap r;
-    public final ArrayList b = new ArrayList();
-    public String c = null;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final wo6 f = new wo6();
-    public final ArrayList g = new ArrayList();
-    public final wo6 h = new wo6();
-    public final wo6 i = new wo6();
-    public final ArrayList j = new ArrayList();
-    public final int m = ilc.t0;
-    public boolean p = true;
-    public boolean s = false;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class s4a extends Drawable {
+    public long a;
+    public boolean b;
+    public Paint c;
+    public float d;
+    public float e;
+    public float f;
+    public int g;
+    public int h;
+    public int i;
+    public bf2 j;
+    public float k;
+    public int l;
+    public int m;
+    public f6c n;
 
-    public s4a(boolean z) {
-        this.o = z;
-    }
-
-    public final void a(CharSequence charSequence) {
-        if (charSequence != null) {
-            Matcher matcher = Pattern.compile("(^|\\s)#[^0-9][\\w@.]+").matcher(charSequence);
-            boolean z = false;
-            while (matcher.find()) {
-                int start = matcher.start();
-                int end = matcher.end();
-                if (charSequence.charAt(start) != '@' && charSequence.charAt(start) != '#') {
-                    start++;
-                }
-                String charSequence2 = charSequence.subSequence(start, end).toString();
-                if (this.r == null) {
-                    this.r = new HashMap();
-                    this.q = new ArrayList();
-                }
-                q4a q4aVar = (q4a) this.r.get(charSequence2);
-                if (q4aVar == 0) {
-                    q4aVar = new Object();
-                    q4aVar.a = charSequence2;
-                    this.r.put(charSequence2, q4aVar);
-                } else {
-                    this.q.remove((Object) q4aVar);
-                }
-                q4aVar.b = (int) (System.currentTimeMillis() / 1000);
-                this.q.add(0, q4aVar);
-                z = true;
-            }
-            if (z) {
-                cm7.a0(this.m).a.b(new wy9(this, this.q, (byte) 7));
-            }
+    public final void a() {
+        if (this.b) {
+            return;
         }
+        this.a = System.currentTimeMillis();
+        this.b = true;
+        this.j.invalidate();
     }
 
     public final void b() {
-        this.e.clear();
-        this.f.b();
-        this.d.clear();
-    }
-
-    public final void c() {
-        this.q = new ArrayList();
-        this.r = new HashMap();
-        cm7.a0(this.m).a.b(new p4a(this, (byte) 1));
-    }
-
-    public boolean d(TLObject tLObject) {
-        return true;
-    }
-
-    public final boolean e() {
-        if (this.b.size() > 0) {
-            return true;
+        if (!this.b) {
+            return;
         }
-        return false;
+        this.b = false;
     }
 
-    public final void f(ArrayList arrayList, ArrayList arrayList2) {
-        int size;
-        int size2;
-        Object obj;
-        TLRPC.Chat chat;
-        this.k = arrayList;
-        this.l = arrayList2;
-        wo6 wo6Var = this.f;
-        if (wo6Var.m() != 0) {
-            if (arrayList == null) {
-                if (arrayList2 != null) {
-                    size = 0;
-                } else {
-                    return;
-                }
-            } else {
-                size = arrayList.size();
+    @Override
+    public final void draw(Canvas canvas) {
+        Paint paint = this.c;
+        paint.setColor(lq2.f(this.k, j6c.u0(j6c.Tc, this.n), this.l));
+        int i = this.m;
+        if (i != 255) {
+            paint.setAlpha((int) ((paint.getAlpha() / 255.0f) * i));
+        }
+        int i2 = getBounds().left;
+        int i3 = getBounds().top;
+        int i4 = 0;
+        while (i4 < 3) {
+            Canvas canvas2 = canvas;
+            canvas2.drawRect(cm.M(2.0f) + i2, cm.M((this.d * 7.0f) + 2.0f) + i3, cm.M(4.0f) + i2, cm.M(10.0f) + i3, paint);
+            canvas2.drawRect(cm.M(5.0f) + i2, cm.M((this.e * 7.0f) + 2.0f) + i3, cm.M(7.0f) + i2, cm.M(10.0f) + i3, paint);
+            canvas2.drawRect(cm.M(8.0f) + i2, cm.M((this.f * 7.0f) + 2.0f) + i3, cm.M(10.0f) + i2, cm.M(10.0f) + i3, paint);
+            i4++;
+            canvas = canvas2;
+        }
+        if (this.b) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
             }
-            if (arrayList2 == null) {
-                size2 = 0;
-            } else {
-                size2 = arrayList2.size();
+            float f = (float) j;
+            float f2 = ((f / 300.0f) * this.g) + this.d;
+            this.d = f2;
+            if (f2 > 1.0f) {
+                this.g = -1;
+                this.d = 1.0f;
+            } else if (f2 < 0.0f) {
+                this.g = 1;
+                this.d = 0.0f;
             }
-            int i = size2 + size;
-            for (int i2 = 0; i2 < i; i2++) {
-                if (i2 < size) {
-                    obj = arrayList.get(i2);
-                } else {
-                    obj = arrayList2.get(i2 - size);
-                }
-                if (obj instanceof ko3) {
-                    obj = ((ko3) obj).a;
-                }
-                if (obj instanceof kna) {
-                    obj = ((kna) obj).b;
-                }
-                boolean z = obj instanceof TLRPC.User;
-                ArrayList arrayList3 = this.d;
-                ArrayList arrayList4 = this.e;
-                if (z) {
-                    TLRPC.User user = (TLRPC.User) obj;
-                    TLRPC.User user2 = (TLRPC.User) wo6Var.f(user.id);
-                    if (user2 != null) {
-                        arrayList4.remove(user2);
-                        arrayList3.remove(user2);
-                        wo6Var.l(user2.id);
-                    }
-                    long j = user.id;
-                    wo6 wo6Var2 = this.h;
-                    TLObject tLObject = (TLObject) wo6Var2.f(j);
-                    if (tLObject != null) {
-                        this.g.remove(tLObject);
-                        wo6Var2.l(user.id);
-                    }
-                    long j2 = user.id;
-                    wo6 wo6Var3 = this.i;
-                    Object f = wo6Var3.f(j2);
-                    if (f != null) {
-                        this.j.remove(f);
-                        wo6Var3.l(user.id);
-                    }
-                } else if ((obj instanceof TLRPC.Chat) && (chat = (TLRPC.Chat) wo6Var.f(-((TLRPC.Chat) obj).id)) != null) {
-                    arrayList4.remove(chat);
-                    arrayList3.remove(chat);
-                    wo6Var.l(-chat.id);
-                }
+            float f3 = ((f / 310.0f) * this.h) + this.e;
+            this.e = f3;
+            if (f3 > 1.0f) {
+                this.h = -1;
+                this.e = 1.0f;
+            } else if (f3 < 0.0f) {
+                this.h = 1;
+                this.e = 0.0f;
             }
+            float f4 = ((f / 320.0f) * this.i) + this.f;
+            this.f = f4;
+            if (f4 > 1.0f) {
+                this.i = -1;
+                this.f = 1.0f;
+            } else if (f4 < 0.0f) {
+                this.i = 1;
+                this.f = 0.0f;
+            }
+            this.j.invalidate();
         }
     }
 
-    public final void g(String str, boolean z, boolean z2, boolean z3, boolean z4, long j, boolean z5, int i, int i2) {
-        h(str, z, z2, z3, z4, false, j, z5, i, i2, 0L, null);
+    @Override
+    public final int getIntrinsicHeight() {
+        return cm.M(12.0f);
     }
 
-    public final void h(final java.lang.String r22, boolean r23, final boolean r24, final boolean r25, boolean r26, final boolean r27, long r28, boolean r30, int r31, final int r32, final long r33, final java.lang.Runnable r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s4a.h(java.lang.String, boolean, boolean, boolean, boolean, boolean, long, boolean, int, int, long, java.lang.Runnable):void");
+    @Override
+    public final int getIntrinsicWidth() {
+        return cm.M(12.0f);
     }
 
-    public final void i() {
-        wo6 wo6Var = this.f;
-        if (wo6Var.m() != 0) {
-            wo6 wo6Var2 = this.h;
-            int m = wo6Var2.m();
-            for (int i = 0; i < m; i++) {
-                TLRPC.User user = (TLRPC.User) wo6Var.f(wo6Var2.j(i));
-                if (user != null) {
-                    this.e.remove(user);
-                    this.d.remove(user);
-                    wo6Var.l(user.id);
-                }
-            }
-        }
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.m = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

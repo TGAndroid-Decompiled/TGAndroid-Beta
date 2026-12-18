@@ -1,36 +1,15 @@
 package defpackage;
-public enum u6c extends e7c {
-    public u6c() {
-        super("BeforeDoctypeSystemIdentifier", 61);
+
+import org.telegram.ui.ThemeActivity;
+public final class u6c extends d6 {
+    public final ThemeActivity a;
+
+    public u6c(ThemeActivity themeActivity) {
+        this.a = themeActivity;
     }
 
     @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    z4c z4cVar = e7c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            o4cVar.m(this);
-                            o4cVar.c = e7c.D0;
-                            return;
-                        }
-                        o4cVar.l(this);
-                        o4cVar.j();
-                        o4cVar.c = z4cVar;
-                        return;
-                    }
-                    o4cVar.m(this);
-                    o4cVar.j();
-                    o4cVar.c = z4cVar;
-                    return;
-                }
-                o4cVar.c = e7c.B0;
-                return;
-            }
-            o4cVar.c = e7c.A0;
-        }
+    public final void b(int r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u6c.b(int):void");
     }
 }

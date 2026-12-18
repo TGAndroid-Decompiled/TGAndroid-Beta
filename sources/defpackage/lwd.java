@@ -1,27 +1,19 @@
 package defpackage;
+public final class lwd extends mxd {
+    public final transient Object[] e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class lwd {
-    public static final int a = 0;
-
-    static {
-        lwd.class.getClassLoader();
+    public lwd(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lwd.get(java.lang.Object):java.lang.Object");
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+    @Override
+    public final int size() {
+        return 1;
     }
 }

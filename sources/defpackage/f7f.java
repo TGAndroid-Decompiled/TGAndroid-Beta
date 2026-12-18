@@ -1,16 +1,17 @@
 package defpackage;
-public final class f7f {
-    public final Long a;
-    public final s8f b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public final class f7f implements j58 {
+    public static final f7f a = new Object();
 
-    public f7f(mo2 mo2Var) {
-        this.a = (Long) mo2Var.b;
-        this.b = (s8f) mo2Var.c;
-        this.c = (Boolean) mo2Var.d;
-        this.d = (Boolean) mo2Var.e;
-        this.e = (Boolean) mo2Var.f;
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

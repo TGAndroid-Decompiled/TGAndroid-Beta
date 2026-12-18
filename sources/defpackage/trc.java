@@ -1,23 +1,23 @@
 package defpackage;
 
-import android.view.ContentInfo;
 import android.view.View;
-import j$.util.Objects;
-public abstract class trc {
-    public static String[] a(View view) {
-        return view.getReceiveContentMimeTypes();
-    }
+import java.util.ArrayList;
+public final class trc implements yvc {
+    public final byte a;
 
-    public static ry2 b(View view, ry2 ry2Var) {
-        ContentInfo e = ry2Var.a.e();
-        Objects.requireNonNull(e);
-        ContentInfo performReceiveContent = view.performReceiveContent(e);
-        if (performReceiveContent == null) {
-            return null;
+    @Override
+    public final void a(Object obj) {
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                return;
+            default:
+                View view = (View) obj;
+                if (view instanceof djc) {
+                    ((djc) view).a(true);
+                    return;
+                }
+                return;
         }
-        if (performReceiveContent == e) {
-            return ry2Var;
-        }
-        return new ry2(new py2(performReceiveContent));
     }
 }

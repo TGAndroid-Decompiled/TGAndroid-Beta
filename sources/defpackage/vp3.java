@@ -1,106 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
+import android.app.Activity;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class vp3 implements View.OnClickListener {
-    public final byte a = 1;
-    public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+public abstract class vp3 extends ksc {
+    public final int T;
+    public final int U;
+    public final ArrayList V;
+    public final ArrayList W;
+    public final ArrayList X;
+    public final ArrayList Y;
+    public boolean Z;
+    public boolean a0;
+    public final ArrayList b0;
+    public boolean c0;
+    public boolean d0;
+    public boolean e0;
+    public int f0;
+    public int g0;
+    public String h0;
+    public final pi3 i0;
 
-    public vp3(o61 o61Var, boolean z, int i, c81 c81Var, Runnable runnable, Context context, cyb cybVar) {
-        this.d = o61Var;
-        this.b = z;
-        this.c = i;
-        this.e = c81Var;
-        this.f = runnable;
-        this.h = context;
-        this.n = cybVar;
+    public vp3(bn9 bn9Var, Activity activity, int i, int i2) {
+        super(bn9Var, activity, i, 0, false, null, null);
+        this.V = new ArrayList();
+        this.W = new ArrayList();
+        this.X = new ArrayList();
+        this.Y = new ArrayList();
+        this.b0 = new ArrayList();
+        yda ydaVar = (yda) this;
+        this.i0 = new pi3(ydaVar, (byte) 13);
+        this.w = new ob2(ydaVar, (byte) 20);
+        this.T = i;
+        this.U = i2;
+        O(false);
     }
 
-    @Override
-    public final void onClick(View view) {
-        boolean z;
-        byte b = this.a;
-        boolean z2 = false;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        boolean z3 = this.b;
-        Object obj5 = this.d;
-        switch (b) {
-            case 0:
-                zp3 zp3Var = (zp3) obj5;
-                String str = (String) obj3;
-                String[] strArr = (String[]) obj2;
-                r15 r15Var = (r15) obj;
-                zp3Var.getClass();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                String A0 = DictationAsr.A0((jp3) obj4, str);
-                int length = strArr.length;
-                int i = 0;
-                while (i < length) {
-                    String str2 = strArr[i];
-                    Context context = zp3Var.h;
-                    String R = zp3.R(str2);
-                    if (z3 && str2.equals(A0)) {
-                        z = true;
-                    } else {
-                        z = z2;
-                    }
-                    arrayList.add(new m7(context, R, null, this.c, z));
-                    arrayList2.add(new g33(zp3Var, str, str2, (byte) 8));
-                    i++;
-                    z2 = false;
+    public final void W(boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vp3.W(boolean):void");
+    }
+
+    public final void X() {
+        ArrayList arrayList = new ArrayList();
+        int i = this.T;
+        ArrayList arrayList2 = ep7.s1(i).y;
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            TLRPC.Chat M0 = ep7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
+            if (M0 != null && dg2.V(M0) && dg2.t0(M0) && !dg2.r0(M0)) {
+                arrayList.add(M0);
+                if (arrayList.size() >= 100) {
+                    break;
                 }
-                r15Var.h(arrayList, arrayList2);
-                return;
-            default:
-                o61 o61Var = (o61) obj5;
-                c81 c81Var = (c81) obj4;
-                Runnable runnable = (Runnable) obj3;
-                Context context2 = (Context) obj2;
-                cyb cybVar = (cyb) obj;
-                o61Var.setLoading(true);
-                int i2 = this.c;
-                if (z3) {
-                    TL_account.setPrivacy setprivacy = new TL_account.setPrivacy();
-                    setprivacy.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
-                    setprivacy.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new zc5(o61Var, c81Var, runnable, (byte) 13));
-                    return;
-                }
-                TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
-                TLRPC.GlobalPrivacySettings globalPrivacySettings = by2.r(i2).Y;
-                setglobalprivacysettings.settings = globalPrivacySettings;
-                if (globalPrivacySettings == null) {
-                    globalPrivacySettings = new TLRPC.TL_globalPrivacySettings();
-                    setglobalprivacysettings.settings = globalPrivacySettings;
-                }
-                globalPrivacySettings.hide_read_marks = false;
-                ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new ro0(context2, cybVar, o61Var, c81Var, runnable, (byte) 9));
-                return;
+            }
         }
-    }
-
-    public vp3(zp3 zp3Var, jp3 jp3Var, String str, String[] strArr, int i, boolean z, r15 r15Var) {
-        this.d = zp3Var;
-        this.e = jp3Var;
-        this.f = str;
-        this.h = strArr;
-        this.c = i;
-        this.b = z;
-        this.n = r15Var;
+        ArrayList arrayList3 = this.b0;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
     }
 }

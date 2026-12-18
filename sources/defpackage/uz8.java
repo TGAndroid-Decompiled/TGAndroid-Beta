@@ -1,139 +1,100 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class uz8 extends paa {
-    public final eaa[] f2;
-    public final ProfileActivity g2;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Set;
+public final class uz8 extends d35 {
+    private static final uz8 DEFAULT_INSTANCE;
+    private static volatile ld8 PARSER = null;
+    public static final int STRINGS_FIELD_NUMBER = 1;
+    private d36 strings_ = pc9.d;
 
-    public uz8(ProfileActivity profileActivity, ProfileActivity profileActivity2, Activity activity, Integer num, int i, cyb cybVar, int i2, eaa[] eaaVarArr) {
-        super(profileActivity2, activity, true, num, i, true, cybVar, i2);
-        this.g2 = profileActivity;
-        this.f2 = eaaVarArr;
+    static {
+        uz8 uz8Var = new uz8();
+        DEFAULT_INSTANCE = uz8Var;
+        d35.j(uz8.class, uz8Var);
+    }
+
+    public static uz8 m() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static tz8 o() {
+        return (tz8) ((b35) DEFAULT_INSTANCE.c(5));
     }
 
     @Override
-    public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i;
-        if (tL_starGiftUnique != null) {
-            i = ((e) this.g2).currentAccount;
-            if (g7b.v(i, false).k(tL_starGiftUnique.id) != null && oj7.e1().getInt("statusgiftpage", 0) < 2) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final long getDialogId() {
-        return this.g2.a();
-    }
-
-    @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible;
-        Long l2;
-        long j;
-        boolean z;
-        int i;
-        int i2;
-        int i3;
-        eaa[] eaaVarArr = this.f2;
-        ProfileActivity profileActivity = this.g2;
-        if (tL_starGiftUnique != null) {
-            i = ((e) profileActivity).currentAccount;
-            TL_stars.SavedStarGift k = g7b.v(i, false).k(tL_starGiftUnique.id);
-            if (k != null && oj7.e1().getInt("statusgiftpage", 0) < 2) {
-                oj7.e1().edit().putInt("statusgiftpage", oj7.e1().getInt("statusgiftpage", 0) + 1).apply();
-                Context context = getContext();
-                i2 = ((e) profileActivity).currentAccount;
-                i3 = ((e) profileActivity).currentAccount;
-                v4b v4bVar = new v4b(context, i2, ilc.h(i3).e(), profileActivity.A0, null);
-                v4bVar.j2(k, null);
-                v4bVar.p2();
-                v4bVar.show();
-                eaa eaaVar = eaaVarArr[0];
-                if (eaaVar != null) {
-                    profileActivity.k6 = null;
-                    eaaVar.dismiss();
-                    return;
+    public final Object c(int i) {
+        ld8 ld8Var;
+        switch (wz8.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new wi9(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001a", new Object[]{"strings_"});
+            case 3:
+                return new uz8();
+            case 4:
+                return new b35(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                ld8 ld8Var2 = PARSER;
+                if (ld8Var2 == null) {
+                    synchronized (uz8.class) {
+                        ld8 ld8Var3 = PARSER;
+                        ld8Var = ld8Var3;
+                        if (ld8Var3 == null) {
+                            ?? obj = new Object();
+                            PARSER = obj;
+                            ld8Var = obj;
+                        }
+                    }
+                    return ld8Var;
                 }
+                return ld8Var2;
+            default:
+                hpd.a();
+                return null;
+        }
+    }
+
+    public final void l(Set set) {
+        int i;
+        d36 d36Var = this.strings_;
+        boolean z = ((t3) d36Var).a;
+        pc9 pc9Var = d36Var;
+        if (!z) {
+            int size = d36Var.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            pc9 j = ((pc9) d36Var).j(i);
+            this.strings_ = j;
+            pc9Var = j;
+        }
+        Charset charset = e36.a;
+        if (pc9Var instanceof ArrayList) {
+            ((ArrayList) pc9Var).ensureCapacity(set.size() + pc9Var.size());
+        }
+        int size2 = pc9Var.size();
+        for (Object obj : set) {
+            if (obj == null) {
+                String str = "Element at index " + (pc9Var.size() - size2) + " is null.";
+                for (int size3 = pc9Var.size() - 1; size3 >= size2; size3--) {
+                    pc9Var.remove(size3);
+                }
+                ild.c(str);
                 return;
             }
-            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible2 = new TLRPC.TL_inputEmojiStatusCollectible();
-            tL_inputEmojiStatusCollectible2.collectible_id = tL_starGiftUnique.id;
-            tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
-            if (num != null) {
-                tL_inputEmojiStatusCollectible2.flags |= 1;
-                tL_inputEmojiStatusCollectible2.until = num.intValue();
-                tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
-            }
-        } else if (l == null) {
-            tL_inputEmojiStatusCollectible = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = l.longValue();
-            tL_inputEmojiStatusCollectible = tL_emojiStatus;
-            if (num != null) {
-                tL_emojiStatus.flags |= 1;
-                tL_emojiStatus.until = num.intValue();
-                tL_inputEmojiStatusCollectible = tL_emojiStatus;
-            }
+            pc9Var.add(obj);
         }
-        TLRPC.TL_emojiStatus tL_emojiStatus2 = tL_inputEmojiStatusCollectible;
-        if (tL_starGiftUnique != null) {
-            l2 = Long.valueOf(tL_starGiftUnique.id);
-        } else {
-            l2 = null;
-        }
-        profileActivity.F = l2;
-        oj7 messagesController = profileActivity.getMessagesController();
-        TLRPC.Chat chat = profileActivity.F2;
-        if (chat == null) {
-            j = 0;
-        } else {
-            j = -chat.id;
-        }
-        messagesController.v5(j, tL_emojiStatus2, tL_starGiftUnique, null);
-        om omVar = profileActivity.G;
-        if (omVar != null) {
-            if (l == null) {
-                if (profileActivity.F2 == null) {
-                    omVar.g(profileActivity.s2(), true);
-                } else {
-                    omVar.g(null, true);
-                }
-            } else {
-                omVar.j(l.longValue(), true);
-            }
-            om omVar2 = profileActivity.G;
-            if (tL_starGiftUnique != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            omVar2.m(z, true);
-        }
-        if (l != null) {
-            yn ynVar = profileActivity.e0;
-            ?? obj = new Object();
-            long longValue = l.longValue();
-            obj.g = longValue;
-            obj.h = longValue;
-            ynVar.a(obj);
-        }
-        profileActivity.X3();
-        profileActivity.Z3();
-        eaa eaaVar2 = eaaVarArr[0];
-        if (eaaVar2 != null) {
-            profileActivity.k6 = null;
-            eaaVar2.dismiss();
-        }
+    }
+
+    public final d36 n() {
+        return this.strings_;
     }
 }

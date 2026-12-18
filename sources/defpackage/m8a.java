@@ -1,27 +1,24 @@
 package defpackage;
-public final class m8a {
-    public final long a;
-    public final long b;
 
-    public m8a(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
+import java.security.SecureRandom;
+import java.util.List;
+public abstract class m8a {
+    public static final int a = 0;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && m8a.class == obj.getClass()) {
-            m8a m8aVar = (m8a) obj;
-            if (this.a == m8aVar.a && this.b == m8aVar.b) {
-                return true;
+    static {
+        try {
+            Class<?>[] clsArr = {String.class};
+            SecureRandom secureRandom = rs7.a;
+            try {
+                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
+            } catch (Exception unused) {
             }
+            try {
+                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
+            } catch (Exception unused2) {
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

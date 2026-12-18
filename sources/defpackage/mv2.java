@@ -1,153 +1,29 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class mv2 extends c4 {
-    public final int a;
-    public final int b;
-    public final PendingIntent c;
-    public final String d;
-    public final Integer e;
-    public static final mv2 f = new mv2(0, null, null);
-    public static final Parcelable.Creator<mv2> CREATOR = new qkd((byte) 2);
+import org.telegram.messenger.voip.ConferenceCall;
+public final class mv2 implements Runnable {
+    public final byte a;
+    public final ConferenceCall b;
 
-    public mv2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
-        this.a = i;
-        this.b = i2;
-        this.c = pendingIntent;
-        this.d = str;
-        this.e = num;
-    }
-
-    public static String d(int i) {
-        if (i != 99) {
-            if (i != 1500) {
-                switch (i) {
-                    case -1:
-                        return "UNKNOWN";
-                    case 0:
-                        return "SUCCESS";
-                    case 1:
-                        return "SERVICE_MISSING";
-                    case 2:
-                        return "SERVICE_VERSION_UPDATE_REQUIRED";
-                    case 3:
-                        return "SERVICE_DISABLED";
-                    case 4:
-                        return "SIGN_IN_REQUIRED";
-                    case 5:
-                        return "INVALID_ACCOUNT";
-                    case 6:
-                        return "RESOLUTION_REQUIRED";
-                    case 7:
-                        return "NETWORK_ERROR";
-                    case 8:
-                        return "INTERNAL_ERROR";
-                    case 9:
-                        return "SERVICE_INVALID";
-                    case 10:
-                        return "DEVELOPER_ERROR";
-                    case 11:
-                        return "LICENSE_CHECK_FAILED";
-                    default:
-                        switch (i) {
-                            case 13:
-                                return "CANCELED";
-                            case 14:
-                                return "TIMEOUT";
-                            case 15:
-                                return "INTERRUPTED";
-                            case 16:
-                                return "API_UNAVAILABLE";
-                            case 17:
-                                return "SIGN_IN_FAILED";
-                            case 18:
-                                return "SERVICE_UPDATING";
-                            case 19:
-                                return "SERVICE_MISSING_PERMISSION";
-                            case 20:
-                                return "RESTRICTED_PROFILE";
-                            case 21:
-                                return "API_VERSION_UPDATE_REQUIRED";
-                            case 22:
-                                return "RESOLUTION_ACTIVITY_NOT_FOUND";
-                            case 23:
-                                return "API_DISABLED";
-                            case 24:
-                                return "API_DISABLED_FOR_CONNECTION";
-                            case 25:
-                                return "API_INSTALL_REQUIRED";
-                            default:
-                                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                                sb.append("UNKNOWN_ERROR_CODE(");
-                                sb.append(i);
-                                sb.append(")");
-                                return sb.toString();
-                        }
-                }
-            }
-            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
-        }
-        return "UNFINISHED";
-    }
-
-    public final boolean b() {
-        if (this.b != 0 && this.c != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        if (this.b == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof mv2)) {
-            return false;
-        }
-        mv2 mv2Var = (mv2) obj;
-        if (this.b == mv2Var.b && l6f.a(this.c, mv2Var.c) && l6f.a(this.d, mv2Var.d) && l6f.a(this.e, mv2Var.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
-    }
-
-    public final String toString() {
-        yt4 yt4Var = new yt4(this);
-        yt4Var.e(d(this.b), "statusCode");
-        yt4Var.e(this.c, "resolution");
-        yt4Var.e(this.d, "message");
-        yt4Var.e(this.e, "clientMethodKey");
-        return yt4Var.toString();
+    public mv2(ConferenceCall conferenceCall, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        q9f.k(parcel, 3, this.c, i);
-        q9f.l(parcel, 4, this.d);
-        q9f.i(parcel, 5, this.e);
-        q9f.s(parcel, r);
-    }
-
-    public mv2(int i, PendingIntent pendingIntent, String str) {
-        this(1, i, pendingIntent, str, null);
+    public final void run() {
+        byte b = this.a;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                ConferenceCall.e(conferenceCall);
+                return;
+            case 1:
+                ConferenceCall.c(conferenceCall);
+                return;
+            default:
+                ConferenceCall.a(conferenceCall);
+                return;
+        }
     }
 }

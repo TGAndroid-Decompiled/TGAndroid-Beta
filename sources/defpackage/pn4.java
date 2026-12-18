@@ -1,23 +1,16 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class pn4 {
-    public long a;
-    public Object b;
-    public Serializable c;
-    public Object d;
+import android.content.Context;
+public final class pn4 extends vg6 {
+    public final zi2 r;
 
-    public final void a(h46 h46Var, boolean z) {
-        ra5 ra5Var = (ra5) this.d;
-        if (((h46) this.c) != h46Var) {
-            bm.r(ra5Var);
-            this.c = h46Var;
-            if (z) {
-                ((u3d) this.b).a(h46Var);
-            }
-            if (h46Var == h46.b || h46Var == h46.c) {
-                bm.g3(ra5Var, this.a);
-            }
-        }
+    public pn4(zi2 zi2Var, Context context) {
+        super(context);
+        this.r = zi2Var;
+    }
+
+    @Override
+    public final void g(android.view.View r6, defpackage.xn9 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pn4.g(android.view.View, xn9):void");
     }
 }

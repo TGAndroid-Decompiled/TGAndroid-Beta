@@ -1,151 +1,126 @@
 package defpackage;
 
+import android.text.Editable;
 import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class e32 implements vmc {
-    public final byte a;
-    public final l32 b;
-    public final oj7 c;
-    public final int d;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import org.telegram.ui.ActionBar.e;
+public final class e32 implements TextWatcher {
+    public boolean a;
+    public boolean b;
+    public final e c;
+    public final d42 d;
 
-    public e32(l32 l32Var, oj7 oj7Var, int i, byte b) {
-        this.a = b;
-        this.b = l32Var;
-        this.c = oj7Var;
-        this.d = i;
+    public e32(d42 d42Var, e eVar) {
+        this.d = d42Var;
+        this.c = eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        String str;
-        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
-        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2;
-        byte b = this.a;
-        boolean z = false;
-        int i = this.d;
-        oj7 oj7Var = this.c;
-        l32 l32Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                l32Var.p0 = -1;
-                l32Var.y0 = false;
-                if (messages_botresults != null) {
-                    oj7Var.k4(messages_botresults.users, false);
-                    ArrayList<TLRPC.BotInlineResult> arrayList = messages_botresults.results;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.BotInlineResult botInlineResult = arrayList.get(i2);
-                        i2++;
-                        TLRPC.BotInlineResult botInlineResult2 = botInlineResult;
-                        if (botInlineResult2 instanceof TLRPC.TL_botInlineMediaResult) {
-                            TLRPC.TL_botInlineMediaResult tL_botInlineMediaResult = (TLRPC.TL_botInlineMediaResult) botInlineResult2;
-                            if (tL_botInlineMediaResult.document != null) {
-                                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                                tL_message.out = true;
-                                int i3 = l32Var.x0;
-                                l32Var.x0 = i3 - 1;
-                                tL_message.id = i3;
-                                tL_message.peer_id = new TLRPC.TL_peerUser();
-                                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                                tL_message.from_id = tL_peerUser;
-                                TLRPC.Peer peer = tL_message.peer_id;
-                                long e = ilc.h(i).e();
-                                tL_peerUser.user_id = e;
-                                peer.user_id = e;
-                                tL_message.date = (int) (System.currentTimeMillis() / 1000);
-                                tL_message.message = "";
-                                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-                                tL_message.media = tL_messageMediaDocument;
-                                tL_messageMediaDocument.flags |= 3;
-                                tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
-                                tL_message.flags |= 768;
-                                ?? obj3 = new Object();
-                                db7 db7Var = new db7(i, tL_message, false, true);
-                                obj3.e = db7Var;
-                                TLRPC.Document F0 = db7Var.F0();
-                                if (F0 != null) {
-                                    int i4 = 0;
-                                    while (true) {
-                                        if (i4 < F0.attributes.size()) {
-                                            if (F0.attributes.get(i4) instanceof TLRPC.TL_documentAttributeAudio) {
-                                                tL_documentAttributeAudio = (TLRPC.TL_documentAttributeAudio) F0.attributes.get(i4);
-                                            } else {
-                                                i4++;
-                                            }
-                                        } else {
-                                            tL_documentAttributeAudio = null;
-                                        }
-                                    }
-                                    if (tL_documentAttributeAudio != null) {
-                                        obj3.a = tL_documentAttributeAudio.performer;
-                                        obj3.b = tL_documentAttributeAudio.title;
-                                        obj3.c = (int) tL_documentAttributeAudio.duration;
-                                        l32Var.b0.add(obj3);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    l32Var.w0 = messages_botresults.next_offset;
-                    l32Var.s0 = !TextUtils.isEmpty(str);
-                    l32Var.h0();
-                    return;
-                }
-                return;
-            default:
-                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                ArrayList arrayList2 = l32Var.a0;
-                l32Var.j0 = -1;
-                l32Var.l0 = false;
-                if (messages_messages != null) {
-                    oj7Var.k4(messages_messages.users, false);
-                    oj7Var.d4(messages_messages.chats, false);
-                    ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
-                    int size2 = arrayList3.size();
-                    int i5 = 0;
-                    while (i5 < size2) {
-                        TLRPC.Message message = arrayList3.get(i5);
-                        i5++;
-                        ?? obj4 = new Object();
-                        db7 db7Var2 = new db7(i, message, false, true);
-                        obj4.e = db7Var2;
-                        TLRPC.Document F02 = db7Var2.F0();
-                        if (F02 != null) {
-                            int i6 = 0;
-                            while (true) {
-                                if (i6 < F02.attributes.size()) {
-                                    if (F02.attributes.get(i6) instanceof TLRPC.TL_documentAttributeAudio) {
-                                        tL_documentAttributeAudio2 = (TLRPC.TL_documentAttributeAudio) F02.attributes.get(i6);
-                                    } else {
-                                        i6++;
-                                    }
-                                } else {
-                                    tL_documentAttributeAudio2 = null;
-                                }
-                            }
-                            if (tL_documentAttributeAudio2 != null) {
-                                obj4.a = tL_documentAttributeAudio2.performer;
-                                obj4.b = tL_documentAttributeAudio2.title;
-                                obj4.c = (int) tL_documentAttributeAudio2.duration;
-                                arrayList2.add(obj4);
-                            }
-                        }
-                    }
-                    int i7 = messages_messages.next_rate;
-                    l32Var.n0 = i7;
-                    if (i7 != 0 || (messages_messages.count > 0 && arrayList2.size() < messages_messages.count)) {
-                        z = true;
-                    }
-                    l32Var.o0 = z;
-                    l32Var.h0();
-                    return;
-                }
-                return;
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3;
+        d42 d42Var = this.d;
+        f6c f6cVar = d42Var.a;
+        ko koVar = d42Var.D0;
+        d32 d32Var = d42Var.b2;
+        int i2 = d42Var.Q2;
+        ko koVar2 = d42Var.E0;
+        if (this.b != TextUtils.isEmpty(editable)) {
+            r32 r32Var = d42Var.K1;
+            if (r32Var != null) {
+                r32Var.O(r32Var.getSelectedItemsCount());
+            }
+            this.b = !this.b;
         }
+        boolean z4 = false;
+        if (this.a) {
+            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                editable.removeSpan(imageSpan);
+            }
+            m14.l(editable, d32Var.getEditText().getPaint().getFontMetricsInt(), false);
+            this.a = false;
+        }
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        d42Var.P0 = codePointCount;
+        fo0 fo0Var = d42Var.y0;
+        if (codePointCount > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        fo0Var.a(z, true);
+        int i3 = d42Var.O0;
+        if (i3 > 0 && (i = i3 - d42Var.P0) <= 100) {
+            if (i < -9999) {
+                i = -9999;
+            }
+            long j = i;
+            String E = on6.E(j, ',');
+            if (koVar2.getVisibility() == 0) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            koVar2.c(E, z3, true);
+            if (koVar2.getVisibility() != 0) {
+                koVar2.setVisibility(0);
+                koVar2.setAlpha(0.0f);
+                koVar2.setScaleX(0.5f);
+                koVar2.setScaleY(0.5f);
+            }
+            koVar2.animate().setListener(null).cancel();
+            koVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+            if (i < 0) {
+                m7c.U(koVar2, j6c.j7, f6cVar);
+                z2 = false;
+            } else {
+                m7c.U(koVar2, j6c.s6, f6cVar);
+                z2 = true;
+            }
+            koVar.c(on6.E(j, ','), false, true);
+            koVar.setAlpha(1.0f);
+        } else {
+            koVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new fa1(this, (byte) 15));
+            koVar.setAlpha(0.0f);
+            z2 = true;
+        }
+        if (d42Var.g2 != z2) {
+            d42Var.g2 = z2;
+            d42Var.U1.invalidate();
+        }
+        if (!d42Var.l3 && !ep7.s1(i2).N3() && !ztc.h(i2).p() && d42Var.P0 > ep7.s1(i2).q4.q1.f() && d42Var.P0 < ep7.s1(i2).q4.r1.f()) {
+            d42Var.l3 = true;
+            d42Var.b1(this.c);
+        }
+        if (d42Var.k1) {
+            if (d32Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(d32Var.getText().toString().trim())) {
+                z4 = true;
+            }
+            d42Var.Z0(z4);
+        }
+        d42Var.O(true);
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i3 - i2 >= 1) {
+            this.a = true;
+        }
+        d42 d42Var = this.d;
+        if (d42Var.J4 == null) {
+            d42Var.T();
+        }
+        if (d42Var.J4.getAdapter() != null) {
+            d42Var.J4.setReversed(true);
+            d42Var.J4.getAdapter().U(charSequence, d42Var.b2.getEditText().getSelectionStart(), null, false, false);
+            d42Var.l1();
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

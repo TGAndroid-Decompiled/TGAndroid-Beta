@@ -1,270 +1,310 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.security.keystore.KeyGenParameterSpec;
+import android.text.TextUtils;
 import android.util.Pair;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyStore;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.WeakHashMap;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.IvParameterSpec;
 import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
-public final class tq0 extends z21 {
-    public final cyb a;
-    public final rq0 b;
-    public final sq0 c;
-    public final TextView d;
-    public final TextView e;
-    public uq0 f;
-    public int h;
+public final class tq0 {
+    public static final WeakHashMap k = new WeakHashMap();
+    public static KeyStore l;
+    public final Context a;
+    public final int b;
+    public final long c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public String g;
+    public String h;
+    public y2a i;
+    public ai2 j;
 
-    public tq0(Context context, cyb cybVar) {
-        super(context, cybVar);
-        this.h = 0;
-        this.a = cybVar;
-        rq0 rq0Var = new rq0(bm.M(10.0f));
-        rq0Var.a.setColor(gyb.u0(gyb.oj, cybVar));
-        this.b = rq0Var;
-        setBackground(rq0Var);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        sq0 sq0Var = new sq0(context, imageView);
-        this.c = sq0Var;
-        imageView.setImageDrawable(sq0Var);
-        addView(imageView, l3f.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, l3f.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 14.0f);
-        int i = gyb.qj;
-        izb.X(textView, i, cybVar);
-        textView.setTypeface(bm.o());
-        TextView m = ft8.m(linearLayout, textView, l3f.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.e = m;
-        m.setTextSize(1, 13.0f);
-        izb.X(m, i, cybVar);
-        linearLayout.addView(m, l3f.t(-1, -2, 55, 0, 0, 0, 0));
+    public tq0(Context context, int i, long j) {
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        f();
     }
 
-    private void setButton(int i) {
-        if (this.h != i) {
-            this.h = i;
-            if (i == 0) {
-                setButton((y21) null);
-                return;
-            }
-            cyb cybVar = this.a;
-            if (i == 1) {
-                c41 c41Var = new c41(cybVar, getContext(), true);
-                c41Var.e(ki6.M0(2131753061, null));
-                c41Var.b = new Runnable(this) {
-                    public final tq0 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        File file;
-                        byte b = r2;
-                        tq0 tq0Var = this.b;
-                        switch (b) {
-                            case 0:
-                                e41 bulletin = tq0Var.getBulletin();
-                                if (bulletin != null) {
-                                    bulletin.j = 2750;
-                                    bulletin.i(true);
-                                }
-                                uq0 uq0Var = tq0Var.f;
-                                if (uq0Var != null) {
-                                    uq0Var.a();
-                                    return;
-                                }
-                                return;
-                            default:
-                                e41 bulletin2 = tq0Var.getBulletin();
-                                if (bulletin2 != null) {
-                                    bulletin2.b();
-                                }
-                                uq0 uq0Var2 = tq0Var.f;
-                                if (uq0Var2 != null && (file = uq0Var2.d) != null && file.exists()) {
-                                    File file2 = uq0Var2.d;
-                                    bm.v2(file2, file2.getName(), null, LaunchActivity.I1, null, true);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                };
-                if (getBulletin() != null) {
-                    c41Var.d = getBulletin();
-                }
-                setButton(c41Var);
-            } else if (i == 2) {
-                c41 c41Var2 = new c41(cybVar, getContext(), true);
-                c41Var2.e(ki6.M0(2131753060, null));
-                c41Var2.b = new Runnable(this) {
-                    public final tq0 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        File file;
-                        byte b = r2;
-                        tq0 tq0Var = this.b;
-                        switch (b) {
-                            case 0:
-                                e41 bulletin = tq0Var.getBulletin();
-                                if (bulletin != null) {
-                                    bulletin.j = 2750;
-                                    bulletin.i(true);
-                                }
-                                uq0 uq0Var = tq0Var.f;
-                                if (uq0Var != null) {
-                                    uq0Var.a();
-                                    return;
-                                }
-                                return;
-                            default:
-                                e41 bulletin2 = tq0Var.getBulletin();
-                                if (bulletin2 != null) {
-                                    bulletin2.b();
-                                }
-                                uq0 uq0Var2 = tq0Var.f;
-                                if (uq0Var2 != null && (file = uq0Var2.d) != null && file.exists()) {
-                                    File file2 = uq0Var2.d;
-                                    bm.v2(file2, file2.getName(), null, LaunchActivity.I1, null, true);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                };
-                if (getBulletin() != null) {
-                    c41Var2.d = getBulletin();
-                }
-                setButton(c41Var2);
-            }
+    public static void a() {
+        Context context = a.b;
+        if (context == null) {
+            return;
         }
+        for (int i = 0; i < 4; i++) {
+            context.getSharedPreferences("2botbiometry_" + i, 0).edit().clear().apply();
+        }
+        k.clear();
     }
 
-    public final boolean g(uq0 uq0Var) {
-        boolean z;
-        uq0 uq0Var2 = this.f;
-        sq0 sq0Var = this.c;
-        if (uq0Var2 != uq0Var) {
-            gn gnVar = sq0Var.k;
-            sq0Var.h = false;
-            gnVar.getClass();
-            gnVar.e(true, 0.0f);
-            gb9 gb9Var = sq0Var.l;
-            if (gb9Var != null) {
-                gb9Var.y(true);
-                sq0Var.l = null;
-            }
-            gn gnVar2 = sq0Var.i;
-            sq0Var.f = false;
-            gnVar2.getClass();
-            gnVar2.e(true, 0.0f);
+    public static tq0 b(Context context, int i, long j) {
+        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
+        WeakHashMap weakHashMap = k;
+        tq0 tq0Var = (tq0) weakHashMap.get(pair);
+        if (tq0Var == null) {
+            tq0 tq0Var2 = new tq0(context, i, j);
+            weakHashMap.put(pair, tq0Var2);
+            return tq0Var2;
         }
-        this.f = uq0Var;
-        this.d.setText(uq0Var.c);
-        boolean c = uq0Var.c();
-        TextView textView = this.e;
-        if (c) {
-            Pair b = uq0Var.b();
-            sq0Var.getClass();
-            if (((Long) b.second).longValue() > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            sq0Var.f = z;
-            if (z) {
-                sq0Var.g = Utilities.i(((float) ((Long) b.first).longValue()) / ((float) ((Long) b.second).longValue()), 1.0f, 0.0f);
-            }
-            sq0Var.invalidateSelf();
-            if (((Long) b.first).longValue() <= 0) {
-                textView.setText(ki6.M0(2131753058, null));
-            } else {
-                int i = (((Long) b.second).longValue() > 0L ? 1 : (((Long) b.second).longValue() == 0L ? 0 : -1));
-                Object obj = b.first;
-                if (i <= 0) {
-                    textView.setText(bm.j0(((Long) obj).longValue(), false, false));
-                } else {
-                    textView.setText(bm.j0(((Long) obj).longValue(), false, false) + " / " + bm.j0(((Long) b.second).longValue(), false, false));
+        return tq0Var;
+    }
+
+    public static void c(Activity activity, int i, yvc yvcVar) {
+        int i2 = 0;
+        SharedPreferences sharedPreferences = activity.getSharedPreferences("2botbiometry_" + i, 0);
+        ArrayList arrayList = new ArrayList();
+        for (Map.Entry<String, ?> entry : sharedPreferences.getAll().entrySet()) {
+            String key = entry.getKey();
+            if (key.endsWith("_requested")) {
+                try {
+                    arrayList.add(Long.valueOf(Long.parseLong(key.substring(0, key.length() - 10))));
+                } catch (Exception e) {
+                    pj4.g(e, true);
                 }
             }
-            setButton(1);
-            return false;
-        } else if (uq0Var.i) {
-            e41 bulletin = getBulletin();
-            if (bulletin != null) {
-                bulletin.b();
+        }
+        HashMap hashMap = new HashMap();
+        int size = arrayList.size();
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Long l2 = (Long) obj;
+            tq0 b = b(activity, i, l2.longValue());
+            if (b.e && b.f) {
+                hashMap.put(l2, Boolean.valueOf(!b.d));
             }
-            return true;
+        }
+        if (arrayList.isEmpty()) {
+            yvcVar.a(new ArrayList());
         } else {
-            if (uq0Var.h) {
-                textView.setText(ki6.M0(2131753059, null));
-                setButton(2);
-                if (!sq0Var.h) {
-                    sq0Var.h = true;
-                    gb9 gb9Var2 = new gb9(2131623990, bm.M(40.0f), bm.M(40.0f));
-                    sq0Var.l = gb9Var2;
-                    gb9Var2.N(sq0Var.a);
-                    sq0Var.l.F(true);
-                    sq0Var.l.start();
-                    sq0Var.g = 1.0f;
-                }
-                e41 bulletin2 = getBulletin();
-                if (bulletin2 != null) {
-                    bulletin2.i(false);
-                    bulletin2.j = 5000;
-                    bulletin2.i(true);
-                }
-            }
-            return false;
+            sr7.a0(i).a.b(new i17(i, arrayList, hashMap, yvcVar));
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(68.0f), 1073741824));
+    public final SecretKey d() {
+        if (l == null) {
+            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+            l = keyStore;
+            keyStore.load(null);
+        }
+        KeyStore keyStore2 = l;
+        StringBuilder sb = new StringBuilder("9bot_");
+        long j = this.c;
+        sb.append(j);
+        if (keyStore2.containsAlias(sb.toString())) {
+            KeyStore keyStore3 = l;
+            return (SecretKey) keyStore3.getKey("9bot_" + j, null);
+        }
+        KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(ny6.l(j, "9bot_"), 3);
+        builder.setBlockModes("CBC");
+        builder.setEncryptionPaddings("PKCS7Padding");
+        builder.setUserAuthenticationRequired(true);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            builder.setUserAuthenticationParameters(60, 2);
+        }
+        if (i >= 24) {
+            builder.setInvalidatedByBiometricEnrollment(true);
+        }
+        KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+        keyGenerator.init(builder.build());
+        return keyGenerator.generateKey();
     }
 
-    public void setArrow(int i) {
+    public final org.json.JSONObject e() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tq0.e():org.json.JSONObject");
+    }
+
+    public final void f() {
         boolean z;
-        rq0 rq0Var = this.b;
-        rq0Var.getClass();
-        if (i >= 0) {
+        SharedPreferences l2 = fr1.l(new StringBuilder("2botbiometry_"), this.b, this.a, 0);
+        long j = this.c;
+        this.g = l2.getString(String.valueOf(j), null);
+        this.h = l2.getString(String.valueOf(j) + "_iv", null);
+        boolean z2 = true;
+        if (this.g != null) {
             z = true;
         } else {
             z = false;
         }
-        rq0Var.e = z;
-        if (z) {
-            rq0Var.f = i;
-        }
-        rq0Var.invalidateSelf();
-    }
-
-    @Override
-    public final void updateColors() {
-        super.updateColors();
-        rq0 rq0Var = this.b;
-        if (rq0Var != null) {
-            try {
-                rq0Var.a.setColor(gyb.u0(gyb.oj, this.a));
-                rq0Var.invalidateSelf();
-            } catch (Exception e) {
-                cg4.g(e, true);
+        this.e = z;
+        if (!z) {
+            if (!l2.getBoolean(j + "_requested", false)) {
+                z2 = false;
             }
         }
+        this.f = z2;
+        this.d = l2.getBoolean(j + "_disabled", false);
+    }
+
+    public final cl0 g(boolean z) {
+        try {
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+            SecretKey d = d();
+            if (z) {
+                cipher.init(2, d, new IvParameterSpec(Utilities.v(this.h)));
+            } else {
+                cipher.init(1, d);
+            }
+            return new cl0(cipher);
+        } catch (Exception e) {
+            pj4.g(e, true);
+            return null;
+        }
+    }
+
+    public final void h(String str, boolean z, String str2, tvc tvcVar) {
+        cl0 cl0Var;
+        int i;
+        this.j = null;
+        try {
+            if (this.i == null) {
+                this.i = new y2a(LaunchActivity.L1, ud.k(this.a), new rq0(this, (byte) 0));
+            }
+            cl0 g = g(z);
+            TLRPC.User X1 = ep7.s1(this.b).X1(Long.valueOf(this.c));
+            dl0 dl0Var = new dl0();
+            dl0Var.a = muc.r(X1);
+            dl0Var.c = on6.M0(2131753742, null);
+            dl0Var.d = (byte) 15;
+            if (!TextUtils.isEmpty(str)) {
+                dl0Var.b = str;
+            }
+            dl0 a = dl0Var.a();
+            if (g != null) {
+                Cipher cipher = g.b;
+                if (!z && Build.VERSION.SDK_INT >= 30) {
+                    try {
+                        if (TextUtils.isEmpty(str2)) {
+                            this.g = null;
+                        } else {
+                            this.g = Utilities.f(cipher.doFinal(str2.getBytes(StandardCharsets.UTF_8)));
+                            this.h = Utilities.f(cipher.getIV());
+                        }
+                        i();
+                        tvcVar.a(Boolean.TRUE, null, null);
+                        return;
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                        g = g(z);
+                    }
+                }
+            }
+            if (g != null && Build.VERSION.SDK_INT < 30) {
+                cl0Var = g;
+            } else {
+                cl0Var = null;
+            }
+            this.j = new ai2(tvcVar, cl0Var, (byte) 3);
+            if (g != null && (i = Build.VERSION.SDK_INT) < 30) {
+                y2a y2aVar = this.i;
+                y2aVar.getClass();
+                int a2 = bee.a(a, g);
+                if ((a2 & 255) != 255) {
+                    if (i < 30 && bee.b(a2)) {
+                        nn6.k("Crypto-based authentication is not supported for device credential prior to API 30.");
+                        return;
+                    } else {
+                        y2aVar.S(a, g);
+                        return;
+                    }
+                }
+                nn6.k("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
+                return;
+            }
+            this.i.S(a, null);
+        } catch (Exception e2) {
+            pj4.g(e2, true);
+            tvcVar.a(Boolean.FALSE, null, null);
+        }
+    }
+
+    public final void i() {
+        SharedPreferences.Editor edit = this.a.getSharedPreferences("2botbiometry_" + this.b, 0).edit();
+        boolean z = this.f;
+        long j = this.c;
+        if (z) {
+            edit.putBoolean(j + "_requested", true);
+        } else {
+            edit.remove(j + "_requested");
+        }
+        if (this.e) {
+            String valueOf = String.valueOf(j);
+            String str = this.g;
+            String str2 = "";
+            if (str == null) {
+                str = "";
+            }
+            edit.putString(valueOf, str);
+            String str3 = String.valueOf(j) + "_iv";
+            String str4 = this.h;
+            if (str4 != null) {
+                str2 = str4;
+            }
+            edit.putString(str3, str2);
+        } else {
+            edit.remove(String.valueOf(j));
+            edit.remove(String.valueOf(j) + "_iv");
+        }
+        if (this.d) {
+            edit.putBoolean(j + "_disabled", true);
+        } else {
+            edit.remove(j + "_disabled");
+        }
+        edit.apply();
+    }
+
+    public final void j(String str, final String str2, final sd sdVar) {
+        h(str, false, str2, new tvc() {
+            @Override
+            public final void a(Object obj, Object obj2, Object obj3) {
+                String str3 = str2;
+                Boolean bool = (Boolean) obj;
+                bl0 bl0Var = (bl0) obj2;
+                cl0 cl0Var = (cl0) obj3;
+                tq0 tq0Var = tq0.this;
+                tq0Var.getClass();
+                if (bl0Var != null) {
+                    try {
+                        if (TextUtils.isEmpty(str3)) {
+                            tq0Var.g = null;
+                            tq0Var.h = null;
+                        } else {
+                            if (Build.VERSION.SDK_INT >= 30) {
+                                cl0Var = tq0Var.g(false);
+                            }
+                            if (cl0Var != null) {
+                                Cipher cipher = cl0Var.b;
+                                tq0Var.g = Utilities.f(cipher.doFinal(str3.getBytes(StandardCharsets.UTF_8)));
+                                tq0Var.h = Utilities.f(cipher.getIV());
+                            } else {
+                                throw new RuntimeException("No cryptoObject found");
+                            }
+                        }
+                        tq0Var.i();
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                        bool = Boolean.FALSE;
+                    }
+                }
+                sdVar.a(bool);
+            }
+        });
     }
 }

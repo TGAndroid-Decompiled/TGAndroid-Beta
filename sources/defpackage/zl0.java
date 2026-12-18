@@ -1,22 +1,89 @@
 package defpackage;
 
-import java.util.concurrent.locks.LockSupport;
-public final class zl0 extends c2 {
-    public final Thread e;
-    public final y74 f;
+import android.graphics.Bitmap;
+import android.widget.TextView;
+import java.io.File;
+import java.io.RandomAccessFile;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ExternalActionActivity;
+public final class zl0 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public zl0(d03 d03Var, Thread thread, y74 y74Var) {
-        super(d03Var, true);
-        this.e = thread;
-        this.f = y74Var;
+    public zl0(int i, File file, String str, ee eeVar, boolean[] zArr, String str2, yvc yvcVar, boolean[] zArr2) {
+        this.a = (byte) 3;
+        this.b = i;
+        this.c = file;
+        this.d = str;
+        this.e = eeVar;
+        this.f = zArr;
+        this.h = str2;
+        this.n = yvcVar;
+        this.r = zArr2;
     }
 
     @Override
-    public final void f(Object obj) {
-        Thread currentThread = Thread.currentThread();
-        Thread thread = this.e;
-        if (!gy5.a(currentThread, thread)) {
-            LockSupport.unpark(thread);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl0.run():void");
+    }
+
+    public zl0(em0 em0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, mz5 mz5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
+        this.a = (byte) 0;
+        this.c = em0Var;
+        this.d = atomicBoolean;
+        this.e = bitmap;
+        this.f = mz5Var;
+        this.b = i;
+        this.h = randomAccessFile;
+        this.n = arrayList;
+        this.r = countDownLatch;
+    }
+
+    public zl0(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, int i, Object obj6, Object obj7, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = obj5;
+        this.b = i;
+        this.n = obj6;
+        this.r = obj7;
+    }
+
+    public zl0(ExternalActionActivity externalActionActivity, ee eeVar, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2) {
+        this.a = (byte) 1;
+        this.c = externalActionActivity;
+        this.d = eeVar;
+        this.e = tLObject;
+        this.b = i;
+        this.f = authorizationform;
+        this.h = getauthorizationform;
+        this.n = str;
+        this.r = str2;
+    }
+
+    public zl0(Runnable[] runnableArr, TextView[] textViewArr, int i, f6c f6cVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
+        this.a = (byte) 5;
+        this.c = runnableArr;
+        this.d = textViewArr;
+        this.b = i;
+        this.e = f6cVar;
+        this.f = wallettransaction;
+        this.h = strArr;
+        this.n = zArr;
+        this.r = bArr;
     }
 }

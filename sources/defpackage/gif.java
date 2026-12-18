@@ -1,53 +1,32 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public abstract class gif {
-    public static int a(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
-        if (i2 != 0) {
-            int i3 = i / i2;
-            int i4 = i - (i2 * i3);
-            if (i4 != 0) {
-                int i5 = ((i ^ i2) >> 31) | 1;
-                switch (nne.a[roundingMode.ordinal()]) {
-                    case 1:
-                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-                    case 2:
-                        return i3;
-                    case 3:
-                        if (i5 >= 0) {
-                            return i3;
-                        }
-                        break;
-                    case 4:
-                        break;
-                    case 5:
-                        if (i5 <= 0) {
-                            return i3;
-                        }
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int abs = Math.abs(i4);
-                        int abs2 = abs - (Math.abs(i2) - abs);
-                        if (abs2 == 0) {
-                            RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                            RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                            return i3;
-                        } else if (abs2 <= 0) {
-                            return i3;
-                        }
-                        break;
-                    default:
-                        j95.i();
-                        return 0;
-                }
-                return i3 + i5;
-            }
-            return i3;
-        }
-        throw new ArithmeticException("/ by zero");
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class gif extends c4 {
+    public static final Parcelable.Creator<gif> CREATOR = new s7f((byte) 26);
+    public final String a;
+    public final r2g b;
+    public final int c;
+    public final byte[] d;
+
+    static {
+        ArrayList arrayList = new ArrayList();
+        wpf[] wpfVarArr = (wpf[]) arrayList.toArray(new wpf[arrayList.size()]);
+    }
+
+    public gif(java.lang.String r8, defpackage.r2g r9, int r10, byte[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gif.<init>(java.lang.String, r2g, int, byte[]):void");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 1, this.a);
+        hkf.k(parcel, 3, this.b, i);
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        hkf.c(parcel, 5, this.d);
+        hkf.s(parcel, r);
     }
 }

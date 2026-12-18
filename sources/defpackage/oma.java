@@ -1,31 +1,36 @@
 package defpackage;
 
-import android.view.View;
-public final class oma implements rv3 {
+import org.telegram.tgnet.TLRPC;
+public final class oma implements Runnable {
     public final byte a;
-    public final int[] b;
-    public final qv7 c;
-    public final View d;
+    public final noa b;
+    public final TLRPC.Message c;
+    public final boolean d;
 
-    public oma(qv7 qv7Var, View view, int[] iArr, byte b) {
+    public oma(noa noaVar, TLRPC.Message message, boolean z, byte b) {
         this.a = b;
-        this.c = qv7Var;
-        this.d = view;
-        this.b = iArr;
+        this.b = noaVar;
+        this.c = message;
+        this.d = z;
     }
 
     @Override
-    public final void a(pza pzaVar, float f, float f2) {
+    public final void run() {
         byte b = this.a;
-        int[] iArr = this.b;
-        View view = this.d;
-        qv7 qv7Var = this.c;
+        boolean z = this.d;
+        TLRPC.Message message = this.c;
+        noa noaVar = this.b;
         switch (b) {
             case 0:
-                ((wna) qv7Var).F0((zna) view, iArr, f / 1000.0f);
+                noaVar.c0(message.id);
+                noaVar.h0(message.id, z);
+                return;
+            case 1:
+                noaVar.c0(message.id);
+                noaVar.h0(message.id, z);
                 return;
             default:
-                ((dna) qv7Var).d.F0(view, iArr, f / 1000.0f);
+                noaVar.f0(message, z);
                 return;
         }
     }

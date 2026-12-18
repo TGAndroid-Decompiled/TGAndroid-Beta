@@ -1,30 +1,18 @@
 package defpackage;
+public final class tve implements j58 {
+    public static final tve a = new Object();
+    public static final fi4 b = new fi4("imageFormat", y40.o(cyb.o(mae.class, new e9e(1))));
+    public static final fi4 c = new fi4("originalImageSize", y40.o(cyb.o(mae.class, new e9e(2))));
+    public static final fi4 d = new fi4("compressedImageSize", y40.o(cyb.o(mae.class, new e9e(3))));
+    public static final fi4 e = new fi4("isOdmlImage", y40.o(cyb.o(mae.class, new e9e(4))));
 
-import android.content.Context;
-import android.util.Log;
-public abstract class tve {
-    public static String a(Context context, int i) {
-        if (context == null) {
-            return "";
-        }
-        if (i != 1) {
-            if (i != 7) {
-                switch (i) {
-                    case 9:
-                        break;
-                    case 10:
-                        return context.getString(2131689613);
-                    case 11:
-                        return context.getString(2131689612);
-                    case 12:
-                        return context.getString(2131689610);
-                    default:
-                        Log.e("BiometricUtils", "Unknown error code: " + i);
-                        return context.getString(2131689578);
-                }
-            }
-            return context.getString(2131689611);
-        }
-        return context.getString(2131689609);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        ugf ugfVar = (ugf) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, ugfVar.a);
+        k58Var.a(c, ugfVar.b);
+        k58Var.a(d, null);
+        k58Var.a(e, null);
     }
 }

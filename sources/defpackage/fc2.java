@@ -1,68 +1,55 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class fc2 implements jzb {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class fc2 extends b3c {
+    public final byte e0 = 0;
 
-    public fc2(e eVar, byte b) {
-        this.a = b;
+    public fc2(s79 s79Var, Context context, e79 e79Var) {
+        super(18, e79Var, context, false, false);
     }
 
     @Override
-    public final void a(float f) {
-        byte b = this.a;
+    public final int e(int i) {
+        switch (this.e0) {
+            case 1:
+                RectF rectF = ProfileActivity.v7;
+                return i;
+            default:
+                return i;
+        }
     }
 
     @Override
-    public final void b() {
-        byte b = this.a;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        switch (this.e0) {
+            case 0:
+                if (on6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = cm.M(20.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (on6.a0) {
+                    i = cm.M(20.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, j6c.h0);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
-    private final void c() {
-    }
-
-    private final void d() {
-    }
-
-    private final void e() {
-    }
-
-    private final void f() {
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
-    }
-
-    private final void i() {
-    }
-
-    private final void j() {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
+    public fc2(Context context) {
+        super(context);
     }
 }

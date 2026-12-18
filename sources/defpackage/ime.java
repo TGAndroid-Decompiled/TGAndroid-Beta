@@ -1,36 +1,24 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class ime extends lke {
-    public final transient ume s;
-    public final transient ome w;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+public final class ime extends c4 {
+    public static final Parcelable.Creator<ime> CREATOR = new rfe((byte) 26);
+    public final int a;
+    public final ParcelFileDescriptor b;
 
-    public ime(ume umeVar, ome omeVar) {
-        super((byte) 5);
-        this.s = umeVar;
-        this.w = omeVar;
+    public ime(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        hkf.k(parcel, 3, this.b, i | 1);
+        hkf.s(parcel, r);
     }
 }

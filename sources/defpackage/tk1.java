@@ -1,126 +1,87 @@
 package defpackage;
+public final class tk1 {
+    public final int a;
+    public final int b;
+    public final float[] c;
+    public final boolean d;
+    public final boolean e;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.RelativeSizeSpan;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-public final class tk1 extends LinearLayout {
-    public final LinearLayout a;
-    public final LinearLayout[] b;
-    public final an[] c;
-    public final TextView[] d;
-    public final TextView e;
-    public final DecimalFormat f;
-
-    public tk1(Context context, cyb cybVar) {
-        super(context);
-        this.b = new LinearLayout[2];
-        this.c = new an[2];
-        this.d = new TextView[2];
-        setOrientation(1);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setOrientation(1);
-        addView(linearLayout, l3f.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
-        for (int i = 0; i < 2; i++) {
-            this.b[i] = new LinearLayout(context);
-            this.b[i].setOrientation(0);
-            this.a.addView(this.b[i], l3f.p(-1, -2, 1.0f, 119));
-            this.c[i] = new an(context);
-            this.c[i].setTypeface(bm.o());
-            this.c[i].setTextSize(1, 16.0f);
-            izb.X(this.c[i], gyb.A6, cybVar);
-            this.b[i].addView(this.c[i], l3f.t(-2, -2, 80, 0, 0, 5, 0));
-            this.d[i] = new an(context);
-            this.d[i].setTextSize(1, 11.5f);
-            izb.X(this.d[i], gyb.s6, cybVar);
-            this.b[i].addView(this.d[i], l3f.r(-2, -2, 80));
+    public tk1(int i, int i2, float[] fArr) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 13.0f);
-        izb.X(textView, gyb.s6, cybVar);
-        addView(textView, l3f.t(-1, -2, 55, 22, 5, 22, 9));
-        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-        decimalFormatSymbols.setDecimalSeparator('.');
-        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-        this.f = decimalFormat;
-        decimalFormat.setMinimumFractionDigits(2);
-        decimalFormat.setMaximumFractionDigits(12);
-        decimalFormat.setGroupingUsed(false);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void set(sk1 sk1Var) {
-        String str;
-        long j;
-        int i;
-        int indexOf;
-        this.e.setText(sk1Var.c);
-        int i2 = 0;
-        while (i2 < 2) {
-            if (i2 == 0) {
-                str = sk1Var.b;
-                j = sk1Var.e;
-            } else {
-                str = sk1Var.h;
-                j = sk1Var.j;
+        nif.e("Input channel count must be positive.", z);
+        if (i2 > 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        nif.e("Output channel count must be positive.", z2);
+        if (fArr.length == i * i2) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        nif.e("Coefficient array length is invalid.", z3);
+        this.a = i;
+        this.b = i2;
+        for (int i3 = 0; i3 < fArr.length; i3++) {
+            if (fArr[i3] < 0.0f) {
+                nn6.k(nk4.p(i3, "Coefficient at index ", " is negative."));
+                throw null;
             }
-            LinearLayout[] linearLayoutArr = this.b;
-            if (i2 == 0 && !sk1Var.a) {
-                linearLayoutArr[i2].setVisibility(8);
-            } else if (i2 == 1 && !sk1Var.g) {
-                linearLayoutArr[i2].setVisibility(8);
-            } else {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(jo4.o(str, " "));
-                boolean equalsIgnoreCase = "TON".equalsIgnoreCase(str);
-                TextView[] textViewArr = this.c;
-                if (equalsIgnoreCase) {
-                    String format = this.f.format(sk1Var.d / 1.0E9d);
-                    int indexOf2 = format.indexOf(46);
-                    i = i2;
-                    if (indexOf2 >= 0) {
-                        spannableStringBuilder.append((CharSequence) ki6.E((long) Math.floor(sk1Var.d / 1.0E9d), ' '));
-                        spannableStringBuilder.append((CharSequence) format.substring(indexOf2));
-                    } else {
-                        spannableStringBuilder.append((CharSequence) format);
-                    }
-                    spannableStringBuilder = vk1.L(spannableStringBuilder, textViewArr[i].getPaint(), 1.05f, 0.0f, true);
+        }
+        this.c = fArr;
+        boolean z6 = true;
+        boolean z7 = true;
+        boolean z8 = true;
+        for (int i4 = 0; i4 < i; i4++) {
+            for (int i5 = 0; i5 < i2; i5++) {
+                float f = this.c[(this.b * i4) + i5];
+                if (i4 == i5) {
+                    z4 = true;
                 } else {
-                    i = i2;
-                    if ("XTR".equalsIgnoreCase(str)) {
-                        if (i == 0) {
-                            spannableStringBuilder.append((CharSequence) ki6.E(sk1Var.d, ' '));
-                        } else {
-                            spannableStringBuilder.append((CharSequence) m9b.I0(sk1Var.i, 0.8f, ' '));
-                        }
-                        spannableStringBuilder = m9b.c1(false, spannableStringBuilder, 0.7f, null);
-                    } else {
-                        spannableStringBuilder.append((CharSequence) Long.toString(sk1Var.d));
+                    z4 = false;
+                }
+                if (f != 1.0f && z4) {
+                    z8 = false;
+                }
+                if (f != 0.0f) {
+                    z6 = false;
+                    if (!z4) {
+                        z7 = false;
                     }
                 }
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-                if ("TON".equalsIgnoreCase(str) && (indexOf = TextUtils.indexOf(spannableStringBuilder2, ".")) >= 0) {
-                    spannableStringBuilder2.setSpan(new RelativeSizeSpan(0.8125f), indexOf, spannableStringBuilder2.length(), 33);
-                }
-                linearLayoutArr[i].setVisibility(0);
-                textViewArr[i].setText(spannableStringBuilder2);
-                TextView textView = this.d[i];
-                textView.setText("≈" + mj0.h().e(j, sk1Var.f));
-                i2 = i + 1;
             }
-            i = i2;
-            i2 = i + 1;
         }
+        this.d = z6;
+        if (this.a == this.b && z7 && z8) {
+            z5 = true;
+        }
+        this.e = z5;
+    }
+
+    public static tk1 a(int i, int i2) {
+        float[] fArr;
+        if (i == i2) {
+            fArr = new float[i2 * i2];
+            for (int i3 = 0; i3 < i2; i3++) {
+                fArr[(i2 * i3) + i3] = 1.0f;
+            }
+        } else if (i == 1 && i2 == 2) {
+            fArr = new float[]{1.0f, 1.0f};
+        } else if (i == 2 && i2 == 1) {
+            fArr = new float[]{0.5f, 0.5f};
+        } else {
+            throw new UnsupportedOperationException("Default channel mixing coefficients for " + i + "->" + i2 + " are not yet implemented.");
+        }
+        return new tk1(i, i2, fArr);
     }
 }

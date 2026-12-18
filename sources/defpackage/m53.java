@@ -1,39 +1,30 @@
 package defpackage;
-public final class m53 implements Runnable {
+public final class m53 extends x05 implements l05 {
     public final byte a;
-    public final p53 b;
-    public final Throwable c;
 
-    public m53(p53 p53Var, Throwable th, byte b) {
+    public m53(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
         this.a = b;
-        this.b = p53Var;
-        this.c = th;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Throwable th = this.c;
-        p53 p53Var = this.b;
-        switch (b) {
+    public final Object invoke(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                a53 a53Var = p53Var.f;
-                if (a53Var != null) {
-                    a53Var.M(new l43(new i1((byte) 26), th.getMessage()));
-                    return;
-                } else {
-                    gy5.e("callback");
-                    throw null;
-                }
+                ((j63) this.receiver).getClass();
+                return j63.a((String) obj, (String) obj2);
+            case 1:
+                ((j63) this.receiver).getClass();
+                return j63.b((String) obj, (String) obj2);
+            case 2:
+                ((j63) this.receiver).getClass();
+                return j63.a((String) obj, (String) obj2);
+            case 3:
+                ((j63) this.receiver).getClass();
+                return j63.b((String) obj, (String) obj2);
             default:
-                a53 a53Var2 = p53Var.f;
-                if (a53Var2 != null) {
-                    a53Var2.M(new n33(th.getMessage(), (byte) 2));
-                    return;
-                } else {
-                    gy5.e("callback");
-                    throw null;
-                }
+                ((j63) this.receiver).getClass();
+                return j63.b((String) obj, (String) obj2);
         }
     }
 }

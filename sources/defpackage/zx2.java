@@ -1,31 +1,36 @@
 package defpackage;
 
-import android.database.ContentObserver;
-import org.telegram.messenger.Utilities;
-public final class zx2 extends ContentObserver {
-    public final vc a;
-    public final by2 b;
+import org.telegram.ui.ContactsActivity;
+public final class zx2 implements lr7 {
+    public final byte a;
+    public final ContactsActivity b;
 
-    public zx2(by2 by2Var) {
-        super(null);
-        this.b = by2Var;
-        this.a = new vc((byte) 26);
+    public zx2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
     }
 
     @Override
-    public final boolean deliverSelfNotifications() {
-        return false;
-    }
-
-    @Override
-    public final void onChange(boolean z) {
-        super.onChange(z);
-        synchronized (this.b.f) {
-            if (this.b.d) {
+    public final void a(int i) {
+        boolean z;
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                if (i != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                contactsActivity.b0 = z;
+                if (i != 0) {
+                    contactsActivity.i0(false);
+                    return;
+                }
                 return;
-            }
-            Utilities.e.a(this.a);
-            Utilities.e.c(this.a, 500L);
+            default:
+                contactsActivity.p0(i);
+                return;
         }
     }
 }

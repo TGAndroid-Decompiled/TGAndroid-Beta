@@ -1,32 +1,48 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class nr3 implements Executor {
-    public static final nr3 b = new nr3((byte) 0);
-    public static final nr3 c = new nr3((byte) 1);
-    public static final nr3 d = new nr3((byte) 2);
-    public static final nr3 e = new nr3((byte) 3);
+import java.util.Comparator;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class nr3 implements Comparator {
     public final byte a;
+    public final float[] b;
 
-    public nr3(byte b2) {
-        this.a = b2;
+    public nr3(float[] fArr, byte b) {
+        this.a = b;
+        this.b = fArr;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        switch (this.a) {
+    public final int compare(Object obj, Object obj2) {
+        float f;
+        byte b = this.a;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
+        switch (b) {
             case 0:
-                runnable.run();
-                return;
+                yr3[] yr3VarArr = DictationAsr.a;
+                return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);
             case 1:
-                runnable.run();
-                return;
+                return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);
             case 2:
-                runnable.run();
-                return;
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
+            case 3:
+                float f2 = fArr[num.intValue()];
+                float f3 = 0.0f;
+                if (f2 > 0.0f) {
+                    f = (float) Math.log(f2);
+                } else {
+                    f = 0.0f;
+                }
+                float f4 = fArr[num2.intValue()];
+                if (f4 > 0.0f) {
+                    f3 = (float) Math.log(f4);
+                }
+                return Float.compare(f, f3);
+            case 4:
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
             default:
-                runnable.run();
-                return;
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
         }
     }
 }

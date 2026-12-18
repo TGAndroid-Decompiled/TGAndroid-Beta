@@ -1,48 +1,50 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.text.TextPaint;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class lm5 {
-    public final TextPaint a;
-    public final float b;
-    public final HashMap c;
-    public final RectF d;
-    public final RectF e;
-    public final Paint f;
-    public final ArrayList g;
-    public final float h;
+import android.widget.TextView;
+public final class lm5 extends TextView {
+    public final Paint[] a;
+    public final nj5 b;
 
-    public lm5() {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = 1.0f;
-        this.c = new HashMap();
-        this.d = new RectF();
-        this.e = new RectF();
-        Paint paint = new Paint();
-        this.f = paint;
-        this.g = new ArrayList();
-        this.h = 1000.0f / bm.r;
-        textPaint.setTypeface(bm.o());
-        textPaint.setColor(-1);
-        int o = joa.o();
-        if (o != 0) {
-            if (o != 1) {
-                f = 0.75f;
-                this.b = 0.75f;
+    public lm5(nj5 nj5Var, Context context) {
+        super(context);
+        this.b = nj5Var;
+        this.a = new Paint[nj5Var.n1.length];
+        int i = 0;
+        while (true) {
+            Paint[] paintArr = this.a;
+            if (i < paintArr.length) {
+                paintArr[i] = new Paint(1);
+                i++;
             } else {
-                f = 0.5f;
-                this.b = 0.5f;
+                return;
             }
-        } else {
-            f = 0.25f;
-            this.b = 0.25f;
         }
-        textPaint.setTextSize(bm.M(f * 24.0f));
-        paint.setColor(-1);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        RectF rectF = cm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        nj5 nj5Var = this.b;
+        int i2 = nj5Var.p1;
+        Paint[] paintArr = this.a;
+        paintArr[i2].setAlpha(255);
+        canvas.drawRoundRect(rectF, cm.M(6.0f), cm.M(6.0f), paintArr[nj5Var.p1]);
+        float f = nj5Var.o1;
+        if (f > 0.0f && (i = nj5Var.p1 + 1) < paintArr.length) {
+            paintArr[i].setAlpha((int) (f * 255.0f));
+            canvas.drawRoundRect(rectF, cm.M(6.0f), cm.M(6.0f), paintArr[nj5Var.p1 + 1]);
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onSizeChanged(int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lm5.onSizeChanged(int, int, int, int):void");
     }
 }

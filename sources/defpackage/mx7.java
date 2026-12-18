@@ -1,93 +1,113 @@
 package defpackage;
 
-import android.util.SparseArray;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-public final class mx7 implements Runnable {
-    public final byte a;
-    public final sx7 b;
-    public final int c;
+import java.util.Arrays;
+import java.util.List;
+public final class mx7 extends jz0 {
+    public final jt1 k1;
+    public final ArrayList l1;
+    public boolean m1;
+    public FrameLayout n1;
+    public Integer o1;
 
-    public mx7(sx7 sx7Var, int i, byte b) {
-        this.a = b;
-        this.b = sx7Var;
-        this.c = i;
+    public mx7(Context context, f6c f6cVar, View... viewArr) {
+        super(1, f6cVar, context, true);
+        List asList = Arrays.asList(viewArr);
+        ArrayList arrayList = new ArrayList();
+        this.l1 = arrayList;
+        if (asList != null) {
+            arrayList.addAll(asList);
+        }
+        kx7 kx7Var = new kx7(this, context);
+        this.b = kx7Var;
+        jt1 jt1Var = new jt1((byte) 3, context, this);
+        this.k1 = jt1Var;
+        int i = this.v0;
+        jt1Var.setPadding(i, 0, i, cm.n);
+        kx7Var.addView(jt1Var, zdf.e(-1, -1, 119));
+    }
+
+    public final void A0(LinearLayout linearLayout) {
+        FrameLayout frameLayout = this.n1;
+        if (frameLayout == null) {
+            FrameLayout frameLayout2 = new FrameLayout(getContext());
+            this.n1 = frameLayout2;
+            frameLayout2.setClipChildren(false);
+            this.n1.setClipToPadding(false);
+            this.b.addView(this.n1, zdf.e(-1, -2, 80));
+        } else {
+            frameLayout.removeAllViews();
+        }
+        this.n1.addView(linearLayout, zdf.e(-1, -2, 80));
+        jt1 jt1Var = this.k1;
+        int i = this.v0;
+        jt1Var.setPadding(i, 0, i, 0);
+        ((kx7) this.b).requestLayout();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        sx7 sx7Var = this.b;
-        switch (b) {
-            case 0:
-                sx7Var.getClass();
-                uv7.e().k(289, Integer.valueOf(sx7Var.currentAccount));
-                sx7Var.getNotificationCenter().k(150, Integer.valueOf(i));
-                return;
-            case 1:
-                uv7.e().k(289, Integer.valueOf(sx7Var.currentAccount));
-                sx7Var.getNotificationCenter().k(150, Integer.valueOf(i));
-                return;
-            case 2:
-                uv7.e().k(289, Integer.valueOf(sx7Var.currentAccount));
-                sx7Var.getNotificationCenter().k(150, Integer.valueOf(i));
-                return;
-            case 3:
-                uv7.e().k(289, Integer.valueOf(sx7Var.currentAccount));
-                sx7Var.getNotificationCenter().k(150, Integer.valueOf(i));
-                return;
-            case 4:
-                if (sx7Var.J == 0) {
-                    sx7Var.w.clear();
-                    uv7.e().k(260, new Object[0]);
-                }
-                uv7.e().k(289, Integer.valueOf(sx7Var.currentAccount));
-                sx7Var.getNotificationCenter().k(150, Integer.valueOf(i));
-                return;
-            case 5:
-                wo6 wo6Var = sx7Var.c;
-                ArrayList arrayList = sx7Var.a;
-                int i2 = 0;
-                boolean z = false;
-                while (i2 < arrayList.size()) {
-                    db7 db7Var = (db7) arrayList.get(i2);
-                    if (db7Var.J && Math.abs(db7Var.f1()) == i) {
-                        arrayList.remove(i2);
-                        SparseArray sparseArray = (SparseArray) wo6Var.f(db7.B0(db7Var.k));
-                        if (sparseArray != null) {
-                            sparseArray.remove(db7Var.f1());
-                            if (sparseArray.size() <= 0) {
-                                wo6Var.l(db7.B0(db7Var.k));
-                            }
-                        }
-                        ArrayList arrayList2 = new ArrayList();
-                        arrayList2.add(Integer.valueOf(db7Var.f1()));
-                        sx7Var.getMessagesStorage().F(arrayList2, db7.B0(db7Var.k));
-                        i2--;
-                        z = true;
-                    }
-                    i2++;
-                }
-                if (z) {
-                    sx7Var.Z(false);
-                    return;
-                }
-                return;
-            case 6:
-                sx7Var.getClass();
-                wo6 wo6Var2 = new wo6();
-                wo6Var2.k(0L, c4f.a(Integer.valueOf(i)));
-                sx7Var.M(wo6Var2, false);
-                return;
-            case 7:
-                if (o21.a) {
-                    cg4.b("set last online from other device = " + i);
-                }
-                sx7Var.M = i;
-                return;
-            default:
-                sx7Var.h(i);
-                return;
+    public final boolean B(MotionEvent motionEvent) {
+        if (this.k1.getCurrentPosition() == 0) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final void onBackPressed() {
+        View[] viewPages;
+        jt1 jt1Var = this.k1;
+        if (jt1Var.getCurrentPosition() <= 0) {
+            super.onBackPressed();
+            return;
+        }
+        for (View view : jt1Var.getViewPages()) {
+            if (view != null) {
+                cm.w1(view);
+            }
+        }
+        jt1Var.E(jt1Var.getCurrentPosition() - 1);
+    }
+
+    @Override
+    public final void show() {
+        if (!this.m1) {
+            this.m1 = true;
+            this.k1.setAdapter(new cq2(this, (byte) 3));
+        }
+        super.show();
+        Integer num = this.o1;
+        if (num != null) {
+            s0(num.intValue());
+        }
+    }
+
+    public final void x0(lx7 lx7Var) {
+        this.l1.add(lx7Var);
+        if (this.m1) {
+            jt1 jt1Var = this.k1;
+            jt1Var.D(false);
+            jt1Var.o(false);
+        }
+    }
+
+    public final void y0(int i) {
+        this.o1 = Integer.valueOf(i);
+        n0(i);
+        E(i);
+        ((kx7) this.b).invalidate();
+    }
+
+    @Override
+    public final boolean z() {
+        if (this.k1.getCurrentPosition() == 0) {
+            return true;
+        }
+        return false;
     }
 }

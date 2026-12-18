@@ -1,282 +1,261 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import android.net.NetworkRequest;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.lang.reflect.InvocationTargetException;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import org.telegram.messenger.chromecast.ChromecastOptionsProvider;
 public final class nf1 {
-    public final byte a;
-    public byte[] b;
-    public int c;
-    public int d;
-    public int e;
+    public static final jq6 l = new jq6("CastContext", null);
+    public static final Object m = new Object();
+    public static volatile nf1 n;
+    public final Context a;
+    public final txd b;
+    public final gra c;
+    public final gwd d;
+    public final qf1 e;
+    public final di4 f;
+    public final wwd g;
+    public final x0e h;
+    public final List i;
+    public final a4e j;
+    public final lxd k;
 
-    public nf1(int i, int i2) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.d = i2;
-        this.b = new byte[(i2 << 1) - 1];
-        this.e = 0;
-    }
-
-    public final void a() {
-        boolean z;
-        int i;
-        int i2 = this.c;
-        if (i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0))) {
-            z = true;
+    public nf1(Context context, qf1 qf1Var, List list, s2e s2eVar, di4 di4Var) {
+        xyd xydVar;
+        t0e t0eVar;
+        n2g n2gVar;
+        n2g n2gVar2;
+        LinkProperties linkProperties;
+        this.a = context;
+        this.e = qf1Var;
+        this.f = di4Var;
+        this.i = list;
+        this.h = new x0e(context);
+        this.j = s2eVar.e;
+        if (!TextUtils.isEmpty(qf1Var.a)) {
+            this.k = new lxd(context, qf1Var, s2eVar);
         } else {
-            z = false;
+            this.k = null;
         }
-        o7f.p(z);
-    }
-
-    public final int b() {
-        return ((this.e - this.c) << 3) - this.d;
-    }
-
-    public final void c() {
-        if (this.d == 0) {
-            return;
+        HashMap hashMap = new HashMap();
+        lxd lxdVar = this.k;
+        if (lxdVar != null) {
+            hashMap.put(lxdVar.b, lxdVar.c);
         }
-        this.d = 0;
-        this.c++;
-        a();
-    }
-
-    public final int d() {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
+        if (list != null) {
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                lxd lxdVar2 = (lxd) it.next();
+                mif.i(lxdVar2, "Additional SessionProvider must not be null.");
+                String str = lxdVar2.b;
+                mif.g(str, "Category for SessionProvider must not be null or empty string.");
+                mif.a("SessionProvider for category " + str + " already added", !hashMap.containsKey(str));
+                hashMap.put(str, lxdVar2.c);
+            }
         }
-        o7f.p(z);
-        return this.c;
-    }
-
-    public final boolean e() {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 1:
-                if ((this.b[this.c] & (128 >> this.d)) != 0) {
-                    z = true;
+        qf1Var.J = new omf(1);
+        try {
+            txd a = axd.a(context, qf1Var, s2eVar, hashMap);
+            this.b = a;
+            try {
+                jxd jxdVar = (jxd) a;
+                Parcel T = jxdVar.T(jxdVar.R(), 6);
+                IBinder readStrongBinder = T.readStrongBinder();
+                if (readStrongBinder == null) {
+                    xydVar = 0;
                 } else {
-                    z = false;
-                }
-                m();
-                return z;
-            default:
-                if ((((this.b[this.d] & 255) >> this.e) & 1) == 1) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                n(1);
-                return z2;
-        }
-    }
-
-    public final int f(int i) {
-        switch (this.a) {
-            case 1:
-                if (i == 0) {
-                    return 0;
-                }
-                this.d += i;
-                int i2 = 0;
-                while (true) {
-                    int i3 = this.d;
-                    if (i3 > 8) {
-                        int i4 = i3 - 8;
-                        this.d = i4;
-                        byte[] bArr = this.b;
-                        int i5 = this.c;
-                        this.c = i5 + 1;
-                        i2 |= (bArr[i5] & 255) << i4;
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.IDiscoveryManager");
+                    if (queryLocalInterface instanceof xyd) {
+                        xydVar = (xyd) queryLocalInterface;
                     } else {
-                        byte[] bArr2 = this.b;
-                        int i6 = this.c;
-                        int i7 = (i2 | ((bArr2[i6] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
-                        if (i3 == 8) {
-                            this.d = 0;
-                            this.c = i6 + 1;
-                        }
-                        a();
-                        return i7;
+                        xydVar = new kpd(readStrongBinder, "com.google.android.gms.cast.framework.IDiscoveryManager", (byte) 3);
                     }
                 }
-            default:
-                int i8 = this.d;
-                int min = Math.min(i, 8 - this.e);
-                byte[] bArr3 = this.b;
-                int i9 = i8 + 1;
-                int i10 = ((bArr3[i8] & 255) >> this.e) & (255 >> (8 - min));
-                while (min < i) {
-                    i10 |= (bArr3[i9] & 255) << min;
-                    min += 8;
-                    i9++;
+                T.recycle();
+                this.d = new gwd(xydVar);
+                try {
+                    jxd jxdVar2 = (jxd) a;
+                    Parcel T2 = jxdVar2.T(jxdVar2.R(), 5);
+                    IBinder readStrongBinder2 = T2.readStrongBinder();
+                    if (readStrongBinder2 == null) {
+                        t0eVar = 0;
+                    } else {
+                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.cast.framework.ISessionManager");
+                        if (queryLocalInterface2 instanceof t0e) {
+                            t0eVar = (t0e) queryLocalInterface2;
+                        } else {
+                            t0eVar = new kpd(readStrongBinder2, "com.google.android.gms.cast.framework.ISessionManager", (byte) 3);
+                        }
+                    }
+                    T2.recycle();
+                    gra graVar = new gra(t0eVar, context);
+                    this.c = graVar;
+                    mif.g("PrecacheManager", "The log tag cannot be null or empty.");
+                    a4e a4eVar = this.j;
+                    if (a4eVar != null) {
+                        a4eVar.f = graVar;
+                        a4eVar.c.post(new m3e(a4eVar, (byte) 1));
+                    }
+                    ExecutorService newFixedThreadPool = Executors.newFixedThreadPool(3);
+                    if (newFixedThreadPool instanceof n2g) {
+                        n2gVar2 = (n2g) newFixedThreadPool;
+                    } else {
+                        if (newFixedThreadPool instanceof ScheduledExecutorService) {
+                            n2gVar = new a3g((ScheduledExecutorService) newFixedThreadPool);
+                        } else {
+                            n2gVar = new n2g(newFixedThreadPool);
+                        }
+                        n2gVar2 = n2gVar;
+                    }
+                    pee peeVar = new pee(context, n2gVar2);
+                    mif.g("BaseNetUtils", "The log tag cannot be null or empty.");
+                    ConnectivityManager connectivityManager = peeVar.c;
+                    pee.j.b("Start monitoring connectivity changes", new Object[0]);
+                    if (!peeVar.f && connectivityManager != null && ud.b(peeVar.g, "android.permission.ACCESS_NETWORK_STATE") == 0) {
+                        Network activeNetwork = connectivityManager.getActiveNetwork();
+                        if (activeNetwork != null && (linkProperties = connectivityManager.getLinkProperties(activeNetwork)) != null) {
+                            peeVar.a(activeNetwork, linkProperties);
+                        }
+                        connectivityManager.registerNetworkCallback(new NetworkRequest.Builder().addTransportType(1).build(), peeVar.b);
+                        peeVar.f = true;
+                    }
+                    wwd wwdVar = new wwd();
+                    this.g = wwdVar;
+                    try {
+                        jxd jxdVar3 = (jxd) a;
+                        Parcel R = jxdVar3.R();
+                        l6e.d(R, wwdVar);
+                        jxdVar3.V(R, 3);
+                        wwdVar.b.add(this.h.a);
+                        if (!DesugarCollections.unmodifiableList(qf1Var.x).isEmpty()) {
+                            jq6 jq6Var = l;
+                            Log.i(jq6Var.a, jq6Var.d("Setting Route Discovery for appIds: ".concat(String.valueOf(DesugarCollections.unmodifiableList(this.e.x))), new Object[0]));
+                            x0e x0eVar = this.h;
+                            List<String> unmodifiableList = DesugarCollections.unmodifiableList(this.e.x);
+                            x0eVar.getClass();
+                            x0e.f.b(nk4.p(unmodifiableList.size(), "SetRouteDiscovery for ", " IDs"), new Object[0]);
+                            LinkedHashSet<String> linkedHashSet = new LinkedHashSet();
+                            for (String str2 : unmodifiableList) {
+                                linkedHashSet.add(gsf.a(str2));
+                            }
+                            x0e.f.b("resetting routes. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(x0eVar.c.keySet())), new Object[0]);
+                            HashMap hashMap2 = new HashMap();
+                            synchronized (x0eVar.c) {
+                                for (String str3 : linkedHashSet) {
+                                    o0e o0eVar = (o0e) x0eVar.c.get(gsf.a(str3));
+                                    if (o0eVar != null) {
+                                        hashMap2.put(str3, o0eVar);
+                                    }
+                                }
+                                x0eVar.c.clear();
+                                x0eVar.c.putAll(hashMap2);
+                            }
+                            x0e.f.b("Routes reset. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(x0eVar.c.keySet())), new Object[0]);
+                            synchronized (x0eVar.d) {
+                                x0eVar.d.clear();
+                                x0eVar.d.addAll(linkedHashSet);
+                            }
+                            x0eVar.m();
+                        }
+                        di4Var.m(new String[]{"com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_ENABLED", "com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_MODE", "com.google.android.gms.cast.FLAG_FIRELOG_UPLOAD_MODE", "com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE", "com.google.android.gms.cast.FLAG_CLIENT_FEATURE_USAGE_ANALYTICS_ENABLED"}).addOnSuccessListener(new hue(this));
+                        e2c b = f2c.b();
+                        ?? obj = new Object();
+                        obj.a = new String[]{"com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES"};
+                        b.a = obj;
+                        b.c = new lf4[]{r4e.d};
+                        b.b = false;
+                        b.d = (char) 8427;
+                        di4Var.e(0, b.a()).addOnSuccessListener(new l2d(this));
+                    } catch (RemoteException e) {
+                        au3.f("Failed to call addAppVisibilityListener", e);
+                        throw null;
+                    }
+                } catch (RemoteException e2) {
+                    au3.f("Failed to call getSessionManagerImpl", e2);
+                    throw null;
                 }
-                int i11 = i10 & ((-1) >>> (32 - i));
-                n(i);
-                return i11;
+            } catch (RemoteException e3) {
+                au3.f("Failed to call getDiscoveryManagerImpl", e3);
+                throw null;
+            }
+        } catch (RemoteException e4) {
+            au3.f("Failed to call newCastContextImpl", e4);
+            throw null;
         }
     }
 
-    public final void g(int i, byte[] bArr) {
-        int i2 = i >> 3;
-        for (int i3 = 0; i3 < i2; i3++) {
-            byte[] bArr2 = this.b;
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            byte b = bArr2[i4];
-            int i6 = this.d;
-            byte b2 = (byte) (b << i6);
-            bArr[i3] = b2;
-            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
-        }
-        int i7 = i & 7;
-        if (i7 == 0) {
-            return;
-        }
-        byte b3 = (byte) (bArr[i2] & (255 >> i7));
-        bArr[i2] = b3;
-        int i8 = this.d;
-        if (i8 + i7 > 8) {
-            byte[] bArr3 = this.b;
-            int i9 = this.c;
-            this.c = i9 + 1;
-            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
-            i8 -= 8;
-            this.d = i8;
-        }
-        int i10 = i8 + i7;
-        this.d = i10;
-        byte[] bArr4 = this.b;
-        int i11 = this.c;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
-        if (i10 == 8) {
-            this.d = 0;
-            this.c = i11 + 1;
-        }
-        a();
-    }
-
-    public final long h(int i) {
-        if (i <= 32) {
-            int f = f(i);
-            String str = smc.a;
-            return f & 4294967295L;
-        }
-        int f2 = f(i - 32);
-        int f3 = f(32);
-        String str2 = smc.a;
-        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
-    }
-
-    public final void i(int i, byte[] bArr) {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        o7f.p(z);
-        System.arraycopy(this.b, this.c, bArr, 0, i);
-        this.c += i;
-        a();
-    }
-
-    public final void j(int i, byte[] bArr) {
-        this.b = bArr;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-    }
-
-    public final void k(v68 v68Var) {
-        j(v68Var.c, v68Var.a);
-        l(v68Var.b << 3);
-    }
-
-    public final void l(int i) {
-        int i2 = i / 8;
-        this.c = i2;
-        this.d = i - (i2 << 3);
-        a();
-    }
-
-    public final void m() {
-        int i = this.d + 1;
-        this.d = i;
-        if (i == 8) {
-            this.d = 0;
-            this.c++;
-        }
-        a();
-    }
-
-    public final void n(int i) {
-        boolean z;
-        int i2;
-        switch (this.a) {
-            case 1:
-                int i3 = i / 8;
-                int i4 = this.c + i3;
-                this.c = i4;
-                int i5 = (i - (i3 << 3)) + this.d;
-                this.d = i5;
-                if (i5 > 7) {
-                    this.c = i4 + 1;
-                    this.d = i5 - 8;
+    public static nf1 c(Context context) {
+        mif.e("Must be called from the main thread.");
+        if (n == null) {
+            synchronized (m) {
+                if (n == null) {
+                    Context applicationContext = context.getApplicationContext();
+                    ChromecastOptionsProvider d = d(applicationContext);
+                    qf1 castOptions = d.getCastOptions(applicationContext);
+                    ?? ta5Var = new ta5(applicationContext, di4.u, yo.g, sa5.c);
+                    try {
+                        n = new nf1(applicationContext, castOptions, d.getAdditionalSessionProviders(applicationContext), new s2e(applicationContext, j87.d(applicationContext), castOptions, ta5Var), ta5Var);
+                    } catch (it7 e) {
+                        throw new RuntimeException(e);
+                    }
                 }
-                a();
-                return;
-            default:
-                int i6 = i / 8;
-                int i7 = this.d + i6;
-                this.d = i7;
-                int i8 = (i - (i6 << 3)) + this.e;
-                this.e = i8;
-                if (i8 > 7) {
-                    i7++;
-                    this.d = i7;
-                    i8 -= 8;
-                    this.e = i8;
-                }
-                if (i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0))) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                o7f.p(z);
-                return;
+            }
+        }
+        return n;
+    }
+
+    public static ChromecastOptionsProvider d(Context context) {
+        try {
+            zk0 a = wod.a(context);
+            Bundle bundle = a.a.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+            if (bundle == null) {
+                l.c(new Object[0]);
+            }
+            String string = bundle.getString("com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME");
+            if (string != null) {
+                return (ChromecastOptionsProvider) Class.forName(string).asSubclass(ChromecastOptionsProvider.class).getDeclaredConstructor(null).newInstance(null);
+            }
+            throw new IllegalStateException("The fully qualified name of the implementation of OptionsProvider must be provided as a metadata in the AndroidManifest.xml with key com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME.");
+        } catch (PackageManager.NameNotFoundException | ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | NullPointerException | InvocationTargetException e) {
+            au3.f("Failed to initialize CastContext.", e);
+            return null;
         }
     }
 
-    public final void o(int i) {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
+    public final b87 a() {
+        mif.e("Must be called from the main thread.");
+        try {
+            jxd jxdVar = (jxd) this.b;
+            Parcel T = jxdVar.T(jxdVar.R(), 1);
+            T.recycle();
+            return b87.b((Bundle) l6e.a(T, Bundle.CREATOR));
+        } catch (RemoteException e) {
+            l.a(e, "Unable to call %s on %s.", "getMergedSelectorAsBundle", txd.class.getSimpleName());
+            return null;
         }
-        o7f.p(z);
-        this.c += i;
-        a();
     }
 
-    public nf1(byte[] bArr) {
-        this.a = (byte) 2;
-        this.b = bArr;
-        this.c = bArr.length;
-    }
-
-    public nf1(int i, byte[] bArr) {
-        this.a = (byte) 1;
-        this.b = bArr;
-        this.e = i;
-    }
-
-    public nf1() {
-        this.a = (byte) 1;
-        this.b = smc.b;
+    public final gra b() {
+        mif.e("Must be called from the main thread.");
+        return this.c;
     }
 }

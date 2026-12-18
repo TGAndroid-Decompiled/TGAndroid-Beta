@@ -1,22 +1,44 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.accounts.OperationCanceledException;
-import android.content.AbstractThreadedSyncAdapter;
-import android.content.ContentProviderClient;
-import android.content.SyncResult;
-import android.os.Bundle;
-import org.telegram.messenger.ContactsSyncAdapterService;
-public final class fy2 extends AbstractThreadedSyncAdapter {
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ContactsActivity;
+public final class fy2 extends sn9 {
+    public boolean a;
+    public boolean b;
+    public final ContactsActivity c;
+
+    public fy2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
+    }
+
     @Override
-    public final void onPerformSync(Account account, Bundle bundle, String str, ContentProviderClient contentProviderClient, SyncResult syncResult) {
-        try {
-            fy2 fy2Var = ContactsSyncAdapterService.a;
-            if (o21.a) {
-                cg4.b("performSync: " + account.toString());
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            ContactsActivity contactsActivity = this.c;
+            if (contactsActivity.H && contactsActivity.y) {
+                cm.w1(contactsActivity.getParentActivity().getCurrentFocus());
             }
-        } catch (OperationCanceledException e) {
-            cg4.g(e, true);
+            this.b = true;
+            return;
+        }
+        this.b = false;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s != null && !contactsActivity.H) {
+            if (i2 > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (i2 != 0 && this.a && (z || this.b)) {
+                contactsActivity.w = !z;
+                contactsActivity.l0();
+            }
+            this.a = true;
         }
     }
 }

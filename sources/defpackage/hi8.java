@@ -1,92 +1,80 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.p;
 public final class hi8 extends FrameLayout {
-    public mf0 a;
-    public FrameLayout b;
-    public yi2 c;
-    public TextView d;
-    public gi8 e;
-    public int f;
-    public int h;
+    public final Paint a;
+    public float b;
+    public j7b c;
+    public final p d;
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.b(gyb.Q9, gyb.R9, gyb.P9);
+    public hi8(p pVar, Context context) {
+        super(context);
+        this.d = pVar;
+        this.a = new Paint(1);
+        setWillNotDraw(false);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f + this.h, 1073741824), View.MeasureSpec.makeMeasureSpec(this.f, 1073741824));
-    }
-
-    public void setImage(wu6 wu6Var) {
-        gi8 gi8Var = this.e;
-        mf0 mf0Var = this.a;
-        Drawable drawable = getResources().getDrawable(2131232476);
-        String str = wu6Var.c;
-        int i = wu6Var.C;
-        if (str != null) {
-            mf0Var.p(str, null, drawable);
-        } else if (wu6Var.I != null) {
-            mf0Var.s(wu6Var.J, wu6Var.K, true);
-            if (wu6Var.d()) {
-                gi8Var.setVisibility(4);
-                setContentDescription(ki6.M0(2131753947, null));
-                StringBuilder l = ss9.l(i, "thumb://", ":");
-                l.append(wu6Var.I);
-                mf0Var.p(l.toString(), null, drawable);
-            } else if (wu6Var.b) {
-                gi8Var.setVisibility(0);
-                this.d.setText(bm.h0(wu6Var.E, false, false));
-                setContentDescription(ki6.M0(2131753918, null) + ", " + ki6.z(wu6Var.E));
-                mf0Var.p("vthumb://" + i + ":" + wu6Var.I, null, drawable);
-            } else {
-                gi8Var.setVisibility(4);
-                setContentDescription(ki6.M0(2131753933, null));
-                StringBuilder l2 = ss9.l(i, "thumb://", ":");
-                l2.append(wu6Var.I);
-                mf0Var.p(l2.toString(), null, drawable);
+    public final void a(boolean z, boolean z2) {
+        float f;
+        float f2;
+        j7b j7bVar = this.c;
+        if (j7bVar != null) {
+            j7bVar.d();
+        }
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        if (z2) {
+            float f3 = this.b;
+            if (f3 == f) {
+                return;
             }
-        } else {
-            mf0Var.setImageDrawable(drawable);
+            j7b j7bVar2 = new j7b(new ns4(f3 * 100.0f));
+            k7b k7bVar = new k7b(f * 100.0f);
+            if (z) {
+                f2 = 500.0f;
+            } else {
+                f2 = 650.0f;
+            }
+            k7bVar.b(f2);
+            k7bVar.a(1.0f);
+            j7bVar2.m = k7bVar;
+            this.c = j7bVar2;
+            j7bVar2.b(new z20(this, (byte) 10));
+            this.c.a(new ey0(this, (byte) 7));
+            this.c.h();
+            return;
         }
+        this.b = f;
+        TextView textView = this.d.Y;
+        if (textView != null) {
+            textView.setAlpha((f * 0.2f) + 0.8f);
+        }
+        invalidate();
     }
 
-    public void setNum(int i) {
-        this.c.setNum(i);
-    }
-
-    public void setImage(av6 av6Var) {
-        mf0 mf0Var = this.a;
-        Drawable drawable = getResources().getDrawable(2131232476);
-        TLRPC.PhotoSize photoSize = av6Var.M;
-        if (photoSize != null) {
-            mf0Var.n(vt5.i(photoSize, av6Var.K), null, drawable, av6Var);
-            return;
-        }
-        TLRPC.PhotoSize photoSize2 = av6Var.L;
-        if (photoSize2 != null) {
-            mf0Var.n(vt5.i(photoSize2, av6Var.K), "80_80", drawable, av6Var);
-            return;
-        }
-        String str = av6Var.c;
-        if (str != null) {
-            mf0Var.p(str, null, drawable);
-            return;
-        }
-        String str2 = av6Var.D;
-        if (str2 != null && str2.length() > 0) {
-            mf0Var.p(av6Var.D, null, drawable);
-        } else if (db7.Y2(av6Var.J)) {
-            mf0Var.n(vt5.c(xf4.x(av6Var.J.thumbs, 320, false, null, false), av6Var.J), null, drawable, av6Var);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int M;
+        super.onDraw(canvas);
+        int i = j6c.I6;
+        p pVar = this.d;
+        canvas.drawColor(pVar.getThemedColor(i));
+        int themedColor = pVar.getThemedColor(j6c.Ni);
+        Paint paint = this.a;
+        paint.setColor(themedColor);
+        if (on6.a0) {
+            M = getWidth() - cm.M(28.0f);
         } else {
-            mf0Var.setImageDrawable(drawable);
+            M = cm.M(28.0f);
         }
+        canvas.drawCircle(M, -cm.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

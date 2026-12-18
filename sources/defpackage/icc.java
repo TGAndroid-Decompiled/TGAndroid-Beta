@@ -1,115 +1,108 @@
 package defpackage;
-public final class icc {
-    public final zbc a;
+
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class icc extends View implements gs4 {
+    public final Drawable a;
     public final int b;
-    public final long[] c;
-    public final int[] d;
-    public final int e;
-    public final long[] f;
-    public final int[] g;
-    public final int[] h;
-    public final long i;
-    public final boolean j;
+    public Bitmap c;
+    public final Paint d;
+    public final Paint e;
+    public float f;
+    public final hn h;
+    private final Path n;
 
-    public icc(zbc zbcVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
-        boolean z2;
-        boolean z3;
-        if (iArr.length == jArr2.length) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        o7f.f(z2);
-        if (jArr.length == jArr2.length) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        o7f.f(z3);
-        o7f.f(iArr2.length == jArr2.length);
-        this.a = zbcVar;
-        this.c = jArr;
-        this.d = iArr;
-        this.e = i;
-        this.f = jArr2;
-        this.g = iArr2;
-        this.h = iArr3;
-        this.j = z;
-        this.i = j;
-        this.b = i2;
-        if (iArr2.length > 0) {
-            int length = iArr2.length - 1;
-            iArr2[length] = iArr2[length] | 536870912;
+    public icc(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(3);
+        this.e = paint2;
+        this.h = new hn(this, 0L, 350L, i83.h);
+        this.n = new Path();
+        this.a = activity.getResources().getDrawable(2131231753).mutate();
+        this.b = 2131231752;
+        paint.setColor(-1);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.c == null) {
+            this.c = BitmapFactory.decodeResource(getResources(), this.b);
         }
     }
 
-    public final int a(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.c;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.c = null;
         }
-        int i = 0;
-        if (this.j) {
-            return smc.f(jArr, j, false);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i2 = -1;
-        while (i <= length) {
-            int g = ft8.g(length, i, 2, i);
-            if (jArr[iArr[g]] <= j) {
-                i = g + 1;
-                i2 = g;
-            } else {
-                length = g - 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
-                i2--;
-            }
-        }
-        return iArr[i2];
     }
 
-    public final int b(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.h.e(false, this.f);
+        Drawable drawable = this.a;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        Rect rect = cm.Q;
+        rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
+        if (e <= 0.0f) {
+            drawable.setBounds(rect);
+            drawable.draw(canvas);
+        } else if (e < 1.0f) {
+            canvas.save();
+            this.n.rewind();
+            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, cm.M(16.0f) * e, Path.Direction.CW);
+            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
+            drawable.setBounds(rect);
+            drawable.draw(canvas);
+            canvas.restore();
         }
-        if (this.j) {
-            return smc.b(jArr, j, true);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i = 0;
-        int i2 = -1;
-        while (i <= length) {
-            int g = ft8.g(length, i, 2, i);
-            if (jArr[iArr[g]] >= j) {
-                length = g - 1;
-                i2 = g;
-            } else {
-                i = g + 1;
+        if (e > 0.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, cm.M(16.0f) * e, this.d);
+            canvas.save();
+            Bitmap bitmap = this.c;
+            if (bitmap != null) {
+                canvas.drawBitmap(bitmap, (Rect) null, rect, this.e);
             }
+            canvas.restore();
+            canvas.restore();
         }
-        if (i2 == -1) {
-            return -1;
+    }
+
+    @Override
+    public void setInvert(float f) {
+        this.a.setColorFilter(new PorterDuffColorFilter(lq2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        this.d.setColor(lq2.f(f, -1, -16777216));
+    }
+
+    public void setValue(boolean z) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 < iArr.length - 1) {
-                int i3 = i2 + 1;
-                if (jArr[iArr[i3]] != j2) {
-                    break;
-                }
-                i2 = i3;
-            }
-        }
-        return iArr[i2];
+        this.f = f;
+        invalidate();
     }
 }

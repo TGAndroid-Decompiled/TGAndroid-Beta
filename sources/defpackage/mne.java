@@ -1,42 +1,17 @@
 package defpackage;
+public final class mne implements j58 {
+    public static final mne a = new Object();
 
-import java.util.Iterator;
-public final class mne extends lke {
-    public final transient Object s;
-
-    public mne(Object obj) {
-        super((byte) 5);
-        this.s = obj;
+    static {
+        cyb.w(cyb.o(mae.class, new e9e(1)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new qke(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return jo4.x("[", this.s.toString(), "]");
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

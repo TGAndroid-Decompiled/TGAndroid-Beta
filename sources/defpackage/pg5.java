@@ -1,44 +1,70 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.view.View;
-import java.util.List;
-import org.telegram.messenger.voip.GroupCallMessage;
-public final class pg5 extends ve3 {
-    public final rg5 F;
+import java.io.Serializable;
+public final class pg5 implements wd, wvc {
+    public final byte a;
+    public final qg5 b;
 
-    public pg5(rg5 rg5Var) {
-        this.F = rg5Var;
+    public pg5(qg5 qg5Var, byte b) {
+        this.a = b;
+        this.b = qg5Var;
     }
 
     @Override
-    public final float A(View view) {
-        return 0.6f;
-    }
-
-    @Override
-    public final void w(hh9 hh9Var) {
-        ae9 ae9Var;
-        qg5 qg5Var;
-        rg5 rg5Var = this.F;
-        og5 og5Var = rg5Var.T0;
-        int b = hh9Var.b();
-        List list = og5Var.c;
-        GroupCallMessage groupCallMessage = null;
-        if (list != null && b >= 0 && b < list.size()) {
-            groupCallMessage = (GroupCallMessage) og5Var.c.get(b);
-        }
-        if (groupCallMessage != null && (ae9Var = groupCallMessage.visibleReaction) != null) {
-            View view = hh9Var.a;
-            if ((view instanceof jg5) && (qg5Var = rg5Var.Y0) != null) {
-                xf5 xf5Var = ((ae5) qg5Var).a;
-                wd9 wd9Var = new wd9(xf5Var.getContext(), null, xf5Var.z1, (jg5) view, null, 0.0f, 0.0f, ae9Var, xf5Var.a, 1, false);
-                wd9.B = wd9Var;
-                td9 td9Var = wd9Var.i;
-                td9Var.setTag(2131296593, 1);
-                xf5Var.c.addView(td9Var);
-                wd9Var.s = true;
-                wd9Var.y = System.currentTimeMillis();
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        zqc zqcVar = (zqc) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        qg5 qg5Var = this.b;
+        if (!qg5Var.c.h(zqcVar)) {
+            int i = zqcVar.d;
+            if (i != 2 && zqcVar.a != 17) {
+                if (i == 1) {
+                    qg5Var.r = !qg5Var.r;
+                    qg5Var.b.k3.O(true);
+                    qg5Var.g0(true);
+                    return;
+                } else if (i == 3) {
+                    u61 u61Var = qg5Var.c;
+                    qg5Var.s = true;
+                    u61Var.h = true;
+                    qg5Var.b.k3.O(true);
+                    qg5Var.g0(true);
+                    return;
+                } else if (i == 4) {
+                    u61 u61Var2 = qg5Var.c;
+                    qg5Var.s = false;
+                    u61Var2.h = false;
+                    qg5Var.b.k3.O(true);
+                    qg5Var.g0(true);
+                    return;
+                } else {
+                    return;
+                }
             }
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", qg5Var.getUserConfig().e());
+            bundle.putInt("chatMode", 5);
+            bundle.putString("quick_reply", "hello");
+            qg5Var.presentFragment(new zw1(bundle));
+        }
+    }
+
+    @Override
+    public final void p(ee eeVar, int i) {
+        byte b = this.a;
+        qg5 qg5Var = this.b;
+        switch (b) {
+            case 0:
+                qg5Var.j0();
+                return;
+            default:
+                qg5Var.finishFragment();
+                return;
         }
     }
 }

@@ -1,126 +1,182 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.lang.ref.Reference;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.AnimatedArrowDrawable;
-public final class oo9 extends FrameLayout implements zxb, iwb {
-    public final cyb a;
-    public final sz8 b;
-    public final AnimatedArrowDrawable c;
-    public final bp9 d;
-    public final Paint e;
-    public wl0 f;
-    public vq9 h;
-    public boolean n;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
+public final class oo9 implements Iterable {
+    public final boolean a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public boolean e;
+    public final Semaphore f;
+    public oo9 h;
+    public no9 n;
 
-    public oo9(Context context, cyb cybVar) {
-        super(context);
-        this.e = new Paint();
-        this.a = cybVar;
-        setClipToPadding(false);
-        setWillNotDraw(false);
-        AnimatedArrowDrawable animatedArrowDrawable = new AnimatedArrowDrawable(gyb.u0(gyb.ml, cybVar));
-        this.c = animatedArrowDrawable;
-        animatedArrowDrawable.setCallback(new ko(this, (byte) 9));
-        sz8 sz8Var = new sz8((byte) 2, context, this);
-        this.b = sz8Var;
-        sz8Var.setOnClickListener(new su8(this, (byte) 12));
-        addView(sz8Var, l3f.e(53, -1, 51));
-        bp9 bp9Var = new bp9(context, cybVar);
-        this.d = bp9Var;
-        bp9Var.setAllowNewlines(false);
-        bp9Var.setTextSize(1, joa.S0);
-        bp9Var.setHint(ki6.M0(2131754003, null));
-        bp9Var.setPadding(0, bm.M(14.0f), 0, bm.M(12.66f));
-        bp9Var.setListener(new lo9(this));
-        bp9Var.setDelegate(new wn9(this, (byte) 1));
-        addView(bp9Var, l3f.d(-1, -2.0f, 51, 53.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.ml));
-        hashSet.add(Integer.valueOf(gyb.ol));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        jwb jwbVar;
-        vq9 vq9Var = this.h;
-        if (vq9Var != null) {
-            jwbVar = vq9Var.a.getTextSelectionHelper();
+    public oo9(int i, boolean z) {
+        Semaphore semaphore;
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        if (z) {
+            semaphore = new Semaphore(1);
         } else {
-            jwbVar = null;
+            semaphore = null;
         }
-        if (jwbVar != null) {
-            bp9 bp9Var = this.d;
-            if (bp9Var.getLayout() != null) {
-                canvas.save();
-                canvas.translate(bp9Var.getPaddingLeft() + bp9Var.getLeft(), bp9Var.getPaddingTop() + bp9Var.getTop());
-                jwbVar.Y(canvas, this, 0);
-                canvas.restore();
+        this.f = semaphore;
+        this.a = true;
+        this.b = new ArrayList();
+    }
+
+    public final boolean add(Object obj) {
+        Object obj2;
+        synchronized (this.b) {
+            boolean z = false;
+            if (indexOf(obj) != -1) {
+                return false;
+            }
+            if (this.e) {
+                ArrayList arrayList = this.d;
+                boolean z2 = false;
+                for (int size = arrayList.size() - 1; size >= 0; size--) {
+                    Reference reference = (Reference) arrayList.get(size);
+                    if (reference != null) {
+                        obj2 = reference.get();
+                    } else {
+                        obj2 = null;
+                    }
+                    if (obj2 == null) {
+                        arrayList.remove(size);
+                    } else if (obj2 == obj) {
+                        z2 = true;
+                    }
+                }
+                if (!z2) {
+                    arrayList.add(new WeakReference(obj));
+                    z = true;
+                }
+                pjf.a(this.c, obj);
+                return z;
+            }
+            this.b.add(new WeakReference(obj));
+            return true;
+        }
+    }
+
+    public final void clear() {
+        synchronized (this.b) {
+            boolean z = this.e;
+            ArrayList arrayList = this.b;
+            if (z) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    Reference reference = (Reference) obj;
+                    if (!this.c.contains(reference)) {
+                        this.c.add(reference);
+                    }
+                    pjf.a(this.d, reference.get());
+                }
+            } else {
+                arrayList.clear();
             }
         }
-        super.dispatchDraw(canvas);
     }
 
-    public bp9 getEditText() {
-        return this.d;
-    }
-
-    public wl0 getRow() {
-        return this.f;
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        bp9 bp9Var = this.d;
-        Layout layout = bp9Var.getLayout();
-        if (layout == null) {
-            return;
+    public final int indexOf(Object obj) {
+        if (obj != null) {
+            ArrayList arrayList = this.b;
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                if (((Reference) arrayList.get(size)).get() == obj) {
+                    return size;
+                }
+            }
+            return -1;
         }
-        arrayList.add(new mo9(this, layout, bp9Var.getPaddingLeft() + bp9Var.getLeft(), bp9Var.getPaddingTop() + bp9Var.getTop()));
+        return -1;
+    }
+
+    public final boolean isEmpty() {
+        boolean z;
+        synchronized (this.b) {
+            boolean z2 = this.e;
+            ArrayList arrayList = this.b;
+            if (z2) {
+                if (arrayList.isEmpty() && this.d.isEmpty()) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                return z;
+            }
+            if (arrayList != null) {
+                for (int size = arrayList.size() - 2; size >= 0; size--) {
+                    if (((Reference) arrayList.get(size)).get() == null) {
+                        arrayList.remove(size);
+                    }
+                }
+            }
+            return this.b.isEmpty();
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        wl0 wl0Var = this.f;
-        if (wl0Var != null) {
-            TL_iv.PageBlock pageBlock = wl0Var.b;
-            if ((pageBlock instanceof TL_iv.pageBlockDetails) && ((TL_iv.pageBlockDetails) pageBlock).open) {
-                return;
+    public final Iterator iterator() {
+        no9 no9Var;
+        Semaphore semaphore = this.f;
+        if (semaphore != null) {
+            semaphore.acquireUninterruptibly();
+        }
+        synchronized (this.b) {
+            if (this.a) {
+                if (!this.e) {
+                    this.e = true;
+                    no9 no9Var2 = this.n;
+                    if (no9Var2 == null) {
+                        no9Var = new no9(this);
+                        this.n = no9Var;
+                    } else {
+                        no9Var2.a = this.b.size();
+                        no9Var = this.n;
+                        no9Var.b = null;
+                    }
+                    return no9Var;
+                }
+                throw new IllegalStateException();
+            } else if (this.b.isEmpty()) {
+                return Collections.emptyIterator();
+            } else {
+                return new no9(this);
             }
         }
-        int measuredHeight = getMeasuredHeight();
-        canvas.drawRect(0.0f, measuredHeight - 1, getMeasuredWidth(), measuredHeight, this.e);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final boolean remove(Object obj) {
+        synchronized (this.b) {
+            int indexOf = indexOf(obj);
+            if (indexOf == -1) {
+                return false;
+            }
+            boolean z = this.e;
+            ArrayList arrayList = this.b;
+            if (z) {
+                Reference reference = (Reference) arrayList.get(indexOf);
+                if (!this.c.contains(reference)) {
+                    this.c.add(reference);
+                }
+                pjf.a(this.d, reference.get());
+            } else {
+                arrayList.remove(indexOf);
+            }
+            return true;
+        }
     }
 
-    public void setLocked(boolean z) {
-        this.d.setLocked(z);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.d.updateColors();
-        int i = gyb.ml;
-        cyb cybVar = this.a;
-        int u0 = gyb.u0(i, cybVar);
-        AnimatedArrowDrawable animatedArrowDrawable = this.c;
-        animatedArrowDrawable.a.setColor(u0);
-        animatedArrowDrawable.invalidateSelf();
-        this.e.setColor(gyb.u0(gyb.ol, cybVar));
+    public oo9() {
+        this(0, false);
     }
 }

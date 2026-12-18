@@ -1,30 +1,19 @@
 package defpackage;
+public final class ru4 extends w03 {
+    public Object a;
+    public int b;
+    public final lu4 c;
+    public ou4 d;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ru4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final su4 b;
-
-    public ru4(su4 su4Var, byte b) {
-        this.a = b;
-        this.b = su4Var;
+    public ru4(lu4 lu4Var, v03 v03Var) {
+        super(v03Var);
+        this.c = lu4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        su4 su4Var = this.b;
-        switch (b) {
-            case 0:
-                uv7.f(su4Var.r.a).j(su4Var.f);
-                su4Var.requestLayout();
-                return;
-            default:
-                su4Var.d = null;
-                su4Var.a = null;
-                su4Var.b = false;
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.d(null, this);
     }
 }

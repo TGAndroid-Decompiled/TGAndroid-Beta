@@ -1,41 +1,33 @@
 package defpackage;
+public final class fmc implements Runnable {
+    public final byte a;
+    public final rvc b;
+    public final String c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum fmc implements Parcelable {
-    USER_VERIFICATION_REQUIRED("required"),
-    USER_VERIFICATION_PREFERRED("preferred"),
-    USER_VERIFICATION_DISCOURAGED("discouraged");
-    
-    public static final Parcelable.Creator<fmc> CREATOR = new hpd((byte) 21);
-    public final String a;
-
-    fmc(String str) {
-        this.a = str;
+    public fmc(rvc rvcVar, String str, byte b) {
+        this.a = b;
+        this.b = rvcVar;
+        this.c = str;
     }
 
-    public static fmc a(String str) {
-        fmc[] values;
-        for (fmc fmcVar : values()) {
-            if (str.equals(fmcVar.a)) {
-                return fmcVar;
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        rvc rvcVar = this.b;
+        switch (b) {
+            case 0:
+                rvcVar.a(str, Boolean.FALSE);
+                return;
+            case 1:
+                rvcVar.a(null, str);
+                return;
+            case 2:
+                rvcVar.a(null, str);
+                return;
+            default:
+                rvcVar.a(null, str);
+                return;
         }
-        throw new Exception(jo4.x("User verification requirement ", str, " not supported"));
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

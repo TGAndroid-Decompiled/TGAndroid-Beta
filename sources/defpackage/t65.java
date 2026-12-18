@@ -1,22 +1,27 @@
 package defpackage;
 
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.LatLngBounds;
-public final class t65 implements gq5 {
-    public LatLngBounds a;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class t65 extends yqc {
+    public static final int b = 0;
 
-    public final mq5 a() {
-        LatLngBounds latLngBounds = this.a;
-        LatLng latLng = latLngBounds.a;
-        double d = latLng.a;
-        LatLng latLng2 = latLngBounds.b;
-        double d2 = (d + latLng2.a) / 2.0d;
-        double d3 = latLng2.b;
-        double d4 = latLng.b;
-        if (d4 > d3) {
-            d3 += 360.0d;
-        }
-        LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
-        return new mq5(latLng3.a, latLng3.b);
+    static {
+        yqc.h(new yqc());
+    }
+
+    @Override
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        yja yjaVar = (yja) view;
+        yjaVar.setUser((TLRPC.User) zqcVar.H);
+        yjaVar.c(zqcVar.e, false);
+        yjaVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        yja yjaVar = new yja(context, false, true, f6cVar, false);
+        yjaVar.setCellBackgroundVisible(false);
+        return yjaVar;
     }
 }

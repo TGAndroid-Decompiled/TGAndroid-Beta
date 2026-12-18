@@ -1,11 +1,47 @@
 package defpackage;
-public final class km1 {
-    public boolean a;
-    public boolean b;
-    public float c = 1.0f;
-    public final lm1 d;
+public final class km1 extends jm1 {
+    public final byte a;
+    public final char b;
 
-    public km1(lm1 lm1Var) {
-        this.d = lm1Var;
+    public km1(char c, byte b) {
+        this.a = b;
+        this.b = c;
+    }
+
+    @Override
+    public final boolean b(char c) {
+        switch (this.a) {
+            case 0:
+                if (c == this.b) {
+                    return true;
+                }
+                return false;
+            default:
+                if (c != this.b) {
+                    return true;
+                }
+                return false;
+        }
+    }
+
+    @Override
+    public final nm1 c() {
+        switch (this.a) {
+            case 0:
+                return new km1(this.b, (byte) 1);
+            default:
+                return new km1(this.b, (byte) 0);
+        }
+    }
+
+    public final String toString() {
+        byte b = this.a;
+        char c = this.b;
+        switch (b) {
+            case 0:
+                return "CharMatcher.is('" + nm1.d(c) + "')";
+            default:
+                return "CharMatcher.isNot('" + nm1.d(c) + "')";
+        }
     }
 }

@@ -1,10 +1,39 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-public final class na4 extends ByteArrayOutputStream {
-    public final byte[] a() {
-        byte[] bArr = ((ByteArrayOutputStream) this).buf;
-        bArr.getClass();
-        return bArr;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.DialogFragment;
+import android.content.DialogInterface;
+import android.os.Bundle;
+public class na4 extends DialogFragment {
+    public AlertDialog a;
+    public DialogInterface.OnCancelListener b;
+    public AlertDialog c;
+
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.b;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
+    }
+
+    @Override
+    public final Dialog onCreateDialog(Bundle bundle) {
+        AlertDialog alertDialog = this.a;
+        if (alertDialog == null) {
+            setShowsDialog(false);
+            AlertDialog alertDialog2 = this.c;
+            if (alertDialog2 == null) {
+                Activity activity = getActivity();
+                mif.h(activity);
+                AlertDialog create = new AlertDialog.Builder(activity).create();
+                this.c = create;
+                return create;
+            }
+            return alertDialog2;
+        }
+        return alertDialog;
     }
 }

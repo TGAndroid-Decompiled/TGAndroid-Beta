@@ -1,51 +1,81 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
-public abstract class zad {
-    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class zad extends EditTextBoldCursor {
+    public int Q1;
+    public final gm R1;
+    public final jo S1;
+    public final f6c T1;
 
-    public static boolean a(v68 v68Var) {
-        String n = v68Var.n(StandardCharsets.UTF_8);
-        if (n != null && n.startsWith("WEBVTT")) {
-            return true;
-        }
-        return false;
+    public zad(Context context, f6c f6cVar) {
+        super(context);
+        this.T1 = f6cVar;
+        this.Q1 = 960;
+        this.R1 = new gm(this);
+        jo joVar = new jo(false, true, true);
+        this.S1 = joVar;
+        joVar.n(0.2f, 160L, i83.h);
+        joVar.w(cm.M(15.33f));
+        joVar.b = 5;
+        joVar.setCallback(this);
     }
 
-    public static float b(String str) {
-        if (str.endsWith("%")) {
-            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.Q1 <= 0) {
+            i = j6c.j7;
+        } else {
+            i = j6c.J5;
         }
-        throw new NumberFormatException("Percentages must end with %");
+        int a = this.R1.a(j6c.u0(i, this.T1), false);
+        jo joVar = this.S1;
+        joVar.u(a);
+        int scrollX = getScrollX();
+        int M = cm.M(48.0f) + ((getWidth() + scrollX) - getPaddingRight());
+        int height = getHeight() + getScrollY();
+        joVar.setBounds(M - cm.M(48.0f), height - Math.min(cm.M(44.0f), getHeight()), M, height);
+        joVar.draw(canvas);
     }
 
-    public static long c(String str) {
-        String str2 = smc.a;
-        String[] split = str.split("\\.", 2);
-        long j = 0;
-        for (String str3 : split[0].split(":", -1)) {
-            j = (j * 60) + Long.parseLong(str3);
-        }
-        long j2 = j * 1000;
-        if (split.length == 2) {
-            String trim = split[1].trim();
-            if (trim.length() == 3) {
-                j2 += Long.parseLong(trim);
-            } else {
-                ji6.j("Expected 3 decimal places, got: ".concat(trim));
-                return 0L;
-            }
-        }
-        return j2 * 1000;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
+        super.onDraw(canvas);
+        canvas.restore();
     }
 
-    public static void d(v68 v68Var) {
-        int i = v68Var.b;
-        if (a(v68Var)) {
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String str;
+        super.onTextChanged(charSequence, i, i2, i3);
+        jo joVar = this.S1;
+        if (joVar == null) {
             return;
         }
-        v68Var.N(i);
-        throw y68.a("Expected WEBVTT. Got " + v68Var.n(StandardCharsets.UTF_8), null);
+        this.Q1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+        joVar.a();
+        int i4 = this.Q1;
+        if (i4 <= 100) {
+            str = Integer.toString(i4);
+        } else {
+            str = "";
+        }
+        joVar.t(str, isAttachedToWindow(), true);
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.S1 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

@@ -1,4 +1,6 @@
 package defpackage;
-public final class u94 {
-    public final ba4 a;
+public interface u94 {
+    void H();
+
+    ca4 s0();
 }

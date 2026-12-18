@@ -1,24 +1,27 @@
 package defpackage;
+public final class xbc implements Runnable {
+    public final byte a;
+    public final ecc b;
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class xbc {
-    public static final int a = 0;
+    public xbc(ecc eccVar, byte b) {
+        this.a = b;
+        this.b = eccVar;
+    }
 
-    static {
-        if (Build.VERSION.SDK_INT < 29) {
-            try {
-                Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                Class cls = Long.TYPE;
-                Trace.class.getMethod("isTagEnabled", cls);
-                Class cls2 = Integer.TYPE;
-                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
-                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
-                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
-            } catch (Exception e) {
-                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ecc eccVar = this.b;
+        switch (b) {
+            case 0:
+                eccVar.b(false);
+                return;
+            case 1:
+                eccVar.c();
+                return;
+            default:
+                eccVar.b(false);
+                return;
         }
     }
 }

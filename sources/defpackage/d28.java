@@ -1,238 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.InputFilter;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Wallet.c;
-public final class d28 extends vy0 {
-    public static final int[] v1 = {21600, 43200, 86400, 129600, 172800, 259200};
-    public final TL_stars.TL_starGiftUnique h1;
-    public final long i1;
-    public final d1b j1;
-    public final String k1;
-    public final long l1;
-    public final long m1;
-    public final EditTextBoldCursor n1;
-    public final TextView o1;
-    public final id6 p1;
-    public final TextView q1;
-    public final o61 r1;
-    public long s1;
-    public int t1;
-    public int u1;
+import android.app.Notification;
+import java.util.ArrayList;
+public final class d28 extends r28 {
+    public final byte e;
+    public Object f;
 
-    public d28(int i, long j, d1b d1bVar, cyb cybVar, Context context, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(1, cybVar, context, true);
-        this.t1 = 172800;
-        this.a = i;
-        this.h1 = tL_starGiftUnique;
-        this.i1 = j;
-        this.j1 = d1bVar;
-        this.k1 = y18.j(tL_starGiftUnique);
-        HashMap hashMap = g18.a;
-        long j2 = tL_starGiftUnique.offer_min_amount;
-        this.l1 = j2 <= 0 ? 1000000000L : j2;
-        this.m1 = 1000000000000000L;
-        this.O0 = true;
-        this.y = true;
-        int i2 = gyb.U6;
-        p0(i2);
-        I(i2);
-        this.a0 = i2;
-        LinearLayout i3 = ss9.i(context, 1);
-        TextView textView = new TextView(context);
-        textView.setText(ki6.M0(2131749601, null));
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(bm.o());
-        textView.setGravity(8388627);
-        int i4 = gyb.A6;
-        izb.X(textView, i4, cybVar);
-        i3.addView(textView, l3f.k(22.0f, 0.0f, 22.0f, 4.0f, -1, 52));
-        LinearLayout y0 = y0(context, this.H0);
-        i3.addView(y0, l3f.k(12.0f, 0.0f, 12.0f, 0.0f, -1, -2));
-        TextView textView2 = new TextView(context);
-        textView2.setText(ki6.M0(2131749520, null));
-        textView2.setTextSize(1, 15.0f);
-        textView2.setTypeface(bm.o());
-        izb.X(textView2, gyb.F6, cybVar);
-        y0.addView(textView2, l3f.k(18.0f, 15.0f, 18.0f, 0.0f, -1, -2));
-        FrameLayout frameLayout = new FrameLayout(context);
-        y0.addView(frameLayout, l3f.k(0.0f, 2.0f, 0.0f, 4.0f, -1, 52));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(2131231966);
-        frameLayout.addView(imageView, l3f.d(22, 22.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.n1 = editTextBoldCursor;
-        editTextBoldCursor.setCursorSize(bm.M(22.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setImeOptions(268435462);
-        editTextBoldCursor.setTextSize(1, 20.0f);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setBackground(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setInputType(8194);
-        editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(10)});
-        int i5 = gyb.i6;
-        editTextBoldCursor.setCursorColor(gyb.u0(i5, cybVar));
-        editTextBoldCursor.setHintText("0");
-        editTextBoldCursor.setHintColor(gyb.u0(gyb.B6, cybVar));
-        frameLayout.addView(editTextBoldCursor, l3f.d(-1, -1.0f, 119, 50.0f, 0.0f, 120.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.o1 = textView3;
-        textView3.setTextSize(1, 17.0f);
-        textView3.setGravity(21);
-        textView3.setSingleLine(true);
-        int i6 = gyb.s6;
-        izb.X(textView3, i6, cybVar);
-        frameLayout.addView(textView3, l3f.d(-2, -1.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-        id6 id6Var = new id6(context, cybVar);
-        this.p1 = id6Var;
-        id6Var.setTextSize(1, 14.0f);
-        id6Var.setLinkTextColor(gyb.u0(i5, cybVar));
-        i3.addView(id6Var, l3f.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
-        LinearLayout y02 = y0(context, this.H0);
-        y02.setOrientation(0);
-        y02.setGravity(16);
-        i3.addView(y02, l3f.k(12.0f, 20.0f, 12.0f, 0.0f, -1, 50));
-        TextView textView4 = new TextView(context);
-        jo4.u(16.0f, 2131749645, 1, textView4, null);
-        izb.X(textView4, i4, cybVar);
-        TextView m = ft8.m(y02, textView4, l3f.q(0, -2, 1.0f, 16, 18, 0, 8, 0), context);
-        this.q1 = m;
-        m.setTextSize(1, 16.0f);
-        m.setGravity(16);
-        m.setCompoundDrawablePadding(bm.M(4.0f));
-        izb.X(m, i5, cybVar);
-        y02.addView(m, l3f.t(-2, -1, 16, 0, 0, 14, 0));
-        y02.setOnClickListener(new a28(this, (byte) 0));
-        TextView textView5 = new TextView(context);
-        jo4.u(14.0f, 2131749529, 1, textView5, null);
-        izb.X(textView5, i6, cybVar);
-        i3.addView(textView5, l3f.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
-        o61 i7 = n4c.i(24, cybVar, context, true);
-        this.r1 = i7;
-        i7.setOnClickListener(new a28(this, (byte) 1));
-        i3.addView(i7, l3f.k(12.0f, 22.0f, 12.0f, 12.0f, -1, 48));
-        this.N = i3;
-        rf0 rf0Var = new rf0(context, i, jk.b, cybVar);
-        rf0Var.a();
-        v9f.a(rf0Var);
-        rf0Var.setOnClickListener(new f20((byte) 10));
-        this.c.addView(rf0Var, l3f.d(-2, -2.0f, 49, 0.0f, (bm.m / bm.p) + 8.0f, 0.0f, 0.0f));
-        editTextBoldCursor.addTextChangedListener(new c28(this));
-        A0(172800);
-        z0(0L);
-    }
-
-    public static LinearLayout y0(Context context, cyb cybVar) {
-        LinearLayout i = ss9.i(context, 1);
-        int M = bm.M(16.0f);
-        int i2 = gyb.X5;
-        ShapeDrawable Y = gyb.Y(M, gyb.u0(i2, cybVar));
-        ezb M2 = izb.M(i2);
-        i.setBackground(Y);
-        izb.j(i, Y, M2, null, cybVar);
-        return i;
-    }
-
-    public final void A0(int i) {
-        this.t1 = i;
-        String G = ki6.G(i / 3600, "GiftOfferHours", new Object[0]);
-        TextView textView = this.q1;
-        textView.setText(G);
-        Drawable mutate = getContext().getResources().getDrawable(2131230876).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(gyb.u0(gyb.i6, this.H0), PorterDuff.Mode.SRC_IN));
-        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, mutate, (Drawable) null);
+    public d28(byte b) {
+        this.e = b;
+        switch (b) {
+            case 1:
+                this.f = new ArrayList();
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void show() {
-        super.show();
-        bm.g3(new b28(this, (byte) 0), 50L);
+    public final void b(q51 q51Var) {
+        switch (this.e) {
+            case 0:
+                Notification.BigTextStyle bigText = new Notification.BigTextStyle((Notification.Builder) q51Var.c).setBigContentTitle(this.b).bigText((CharSequence) this.f);
+                if (this.d) {
+                    bigText.setSummaryText(this.c);
+                    return;
+                }
+                return;
+            default:
+                Notification.InboxStyle bigContentTitle = new Notification.InboxStyle((Notification.Builder) q51Var.c).setBigContentTitle(this.b);
+                if (this.d) {
+                    bigContentTitle.setSummaryText(this.c);
+                }
+                ArrayList arrayList = (ArrayList) this.f;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    bigContentTitle.addLine((CharSequence) obj);
+                }
+                return;
+        }
     }
 
-    public final void z0(long j) {
-        int i;
-        int i2;
-        int i3;
-        this.s1 = j;
-        boolean z = false;
-        this.u1 = 0;
-        int i4 = (j > this.m1 ? 1 : (j == this.m1 ? 0 : -1));
-        if (i4 > 0) {
-            this.u1 = 2;
-            i = 2;
-        } else {
-            i = 0;
+    @Override
+    public final String c() {
+        switch (this.e) {
+            case 0:
+                return "androidx.core.app.NotificationCompat$BigTextStyle";
+            default:
+                return "androidx.core.app.NotificationCompat$InboxStyle";
         }
-        int i5 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        if (i5 > 0 && j < this.l1) {
-            this.u1 = i | 1;
+    }
+
+    public final void d(String str) {
+        if (str != null) {
+            ((ArrayList) this.f).add(i28.c(str));
         }
-        if (i5 > 0 && i4 <= 0 && c.D(this.a).A() < j) {
-            this.u1 |= 4;
-        }
-        EditTextBoldCursor editTextBoldCursor = this.n1;
-        if (this.u1 == 0) {
-            i2 = gyb.A6;
-        } else {
-            i2 = gyb.k7;
-        }
-        izb.X(editTextBoldCursor, i2, this.H0);
-        TextView textView = this.o1;
-        mj0.h();
-        textView.setText(mj0.f("USD", 2, (long) ((j / 1.0E9d) * oj7.s1(this.a).n4.k.i * 100.0d), false));
-        jk jkVar = jk.b;
-        String str = this.k1;
-        id6 id6Var = this.p1;
-        id6Var.setOnClickListener(null);
-        int i6 = this.u1;
-        float f = 1.0f;
-        if ((i6 & 2) != 0) {
-            id6Var.setText(bm.V2(ki6.a0(null, null, 2131749523, ik.j(this.m1, jkVar).o(2).d(), str)));
-        } else if ((i6 & 1) != 0) {
-            id6Var.setText(bm.V2(ki6.a0(null, null, 2131749521, ik.j(this.l1, jkVar).p().d(), str)));
-        } else if ((i6 & 4) != 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(bm.H2(ki6.M0(2131749517, null), true, bm.M(2.6666667f), bm.M(1.0f)));
-            int indexOf = spannableStringBuilder.toString().indexOf(46) + 1;
-            if (indexOf > 0 && indexOf < spannableStringBuilder.length()) {
-                spannableStringBuilder.setSpan(new ForegroundColorSpan(gyb.u0(gyb.i6, this.H0)), indexOf, spannableStringBuilder.length(), 33);
-            }
-            id6Var.setText(spannableStringBuilder);
-            id6Var.setOnClickListener(new a28(this, (byte) 2));
-        } else {
-            id6Var.setText(bm.V2(ki6.a0(null, null, 2131749522, str)));
-        }
-        if (this.u1 == 0) {
-            i3 = gyb.s6;
-        } else {
-            i3 = gyb.k7;
-        }
-        izb.X(id6Var, i3, this.H0);
-        this.r1.i(ki6.a0(null, null, 2131749537, ik.j(j, jkVar).b()), true, true);
-        if (i5 > 0 && this.u1 == 0) {
-            z = true;
-        }
-        this.r1.setEnabled(z);
-        this.r1.setClickable(z);
-        ViewPropertyAnimator animate = this.r1.animate();
-        if (!z) {
-            f = 0.6f;
-        }
-        ft8.t(animate, f, 180L);
+    }
+
+    public final void e(String str) {
+        this.f = i28.c(str);
+    }
+
+    public final void f(String str) {
+        this.b = i28.c(str);
+    }
+
+    public final void g(String str) {
+        this.c = i28.c(str);
+        this.d = true;
     }
 }

@@ -13,31 +13,31 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
-public class Switch extends View implements zxb {
-    public int E;
-    public int F;
-    public Drawable G;
+public class Switch extends View implements c6c {
     public int H;
-    public boolean I;
-    public zv9 J;
-    public final int[] K;
-    public byte L;
-    public boolean M;
-    public Bitmap[] N;
-    public Canvas[] O;
-    public Bitmap P;
-    public Canvas Q;
-    public float R;
-    public float S;
-    public float T;
-    public Paint U;
-    public Paint V;
-    public final cyb W;
-    public final on0 a;
-    public int a0;
+    public int I;
+    public Drawable J;
+    public int K;
+    public boolean L;
+    public w2a M;
+    public final int[] N;
+    public byte O;
+    public boolean P;
+    public Bitmap[] Q;
+    public Canvas[] R;
+    public Bitmap S;
+    public Canvas T;
+    public float U;
+    public float V;
+    public float W;
+    public final fo0 a;
+    public Paint a0;
     public final RectF b;
+    public Paint b0;
     public float c;
+    public final f6c c0;
     public ObjectAnimator d;
+    public int d0;
     public ObjectAnimator e;
     public boolean f;
     public boolean h;
@@ -48,24 +48,24 @@ public class Switch extends View implements zxb {
     public int x;
     public int y;
 
-    public Switch(Context context, cyb cybVar) {
+    public Switch(Context context, f6c f6cVar) {
         super(context);
-        this.a = new on0(0, new mh0(this, (byte) 3), f73.h, 380L, true);
+        this.a = new fo0(0, new xh0(this, (byte) 3), i83.h, 380L, true);
         this.w = 1.0f;
-        this.x = gyb.l7;
-        this.y = gyb.P6;
-        int i = gyb.X5;
-        this.E = i;
-        this.F = i;
-        this.K = new int[]{16842910, 16842919};
-        this.W = cybVar;
+        this.x = j6c.l7;
+        this.y = j6c.P6;
+        int i = j6c.X5;
+        this.H = i;
+        this.I = i;
+        this.N = new int[]{16842910, 16842919};
+        this.c0 = f6cVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
         this.r = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(bm.M(2.0f));
+        paint.setStrokeWidth(cm.M(2.0f));
         setHapticFeedbackEnabled(true);
     }
 
@@ -85,7 +85,7 @@ public class Switch extends View implements zxb {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f2);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new tqb(this, (byte) 0));
+                this.d.addListener(new uyb(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -115,7 +115,7 @@ public class Switch extends View implements zxb {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", f3);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new tqb(this, (byte) 1));
+                this.e.addListener(new uyb(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -138,8 +138,8 @@ public class Switch extends View implements zxb {
     public final void d(int i, int i2, int i3, int i4) {
         this.x = i;
         this.y = i2;
-        this.E = i3;
-        this.F = i4;
+        this.H = i3;
+        this.I = i4;
     }
 
     public float getIconProgress() {
@@ -187,19 +187,19 @@ public class Switch extends View implements zxb {
         int i2;
         if (i != 0) {
             Drawable mutate = getResources().getDrawable(i).mutate();
-            this.G = mutate;
+            this.J = mutate;
             if (mutate != null) {
                 if (this.h) {
                     i2 = this.y;
                 } else {
                     i2 = this.x;
                 }
-                int u0 = gyb.u0(i2, this.W);
-                this.H = u0;
+                int u0 = j6c.u0(i2, this.c0);
+                this.K = u0;
                 mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
             }
         } else {
-            this.G = null;
+            this.J = null;
         }
         invalidate();
     }
@@ -213,35 +213,35 @@ public class Switch extends View implements zxb {
     }
 
     public void setOverrideColor(int i) {
-        if (this.a0 != i) {
-            if (this.N == null) {
+        if (this.d0 != i) {
+            if (this.Q == null) {
                 try {
-                    this.N = new Bitmap[2];
-                    this.O = new Canvas[2];
+                    this.Q = new Bitmap[2];
+                    this.R = new Canvas[2];
                     for (int i2 = 0; i2 < 2; i2++) {
-                        this.N[i2] = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                        this.O[i2] = new Canvas(this.N[i2]);
+                        this.Q[i2] = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                        this.R[i2] = new Canvas(this.Q[i2]);
                     }
-                    this.P = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                    this.Q = new Canvas(this.P);
+                    this.S = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                    this.T = new Canvas(this.S);
                     Paint paint = new Paint(1);
-                    this.U = paint;
+                    this.a0 = paint;
                     paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
                     Paint paint2 = new Paint(1);
-                    this.V = paint2;
+                    this.b0 = paint2;
                     paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                    this.M = true;
+                    this.P = true;
                 } catch (Throwable unused) {
                     return;
                 }
             }
-            if (!this.M) {
+            if (!this.P) {
                 return;
             }
-            this.a0 = i;
-            this.R = 0.0f;
-            this.S = 0.0f;
-            this.T = 0.0f;
+            this.d0 = i;
+            this.U = 0.0f;
+            this.V = 0.0f;
+            this.W = 0.0f;
             invalidate();
         }
     }
@@ -256,14 +256,14 @@ public class Switch extends View implements zxb {
 
     @Override
     public final void updateColors() {
-        this.L = (byte) 0;
+        this.O = (byte) 0;
     }
 
     @Override
     public final boolean verifyDrawable(Drawable drawable) {
         if (!super.verifyDrawable(drawable)) {
-            zv9 zv9Var = this.J;
-            if (zv9Var == null || drawable != zv9Var) {
+            w2a w2aVar = this.M;
+            if (w2aVar == null || drawable != w2aVar) {
                 return false;
             }
             return true;
@@ -279,6 +279,6 @@ public class Switch extends View implements zxb {
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(uqb uqbVar) {
+    public void setOnCheckedChangeListener(vyb vybVar) {
     }
 }

@@ -1,46 +1,22 @@
 package defpackage;
+public enum tw5 {
+    c(-15431455, "BLUE"),
+    EF4(-15497247, "BLUE_ALT"),
+    d(-13276952, "BLUE_DEEP"),
+    e(-15431455, "BLUE_LIGHT"),
+    f(-1996271, "ORANGE"),
+    h(-1940716, "ORANGE_DEEP"),
+    n(-14175180, "GREEN"),
+    r(-2148011, "RED"),
+    s(-14836538, "CYAN"),
+    w(-6335009, "PURPLE"),
+    x(-9534569, "GRAY");
+    
+    public final int a;
+    public final int b;
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
-public final class tw5 implements uw5 {
-    public final InputContentInfo a;
-
-    public tw5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
-    }
-
-    @Override
-    public final Uri e() {
-        return this.a.getContentUri();
-    }
-
-    @Override
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
-
-    @Override
-    public final void h() {
-        this.a.requestPermission();
-    }
-
-    @Override
-    public final Uri i() {
-        return this.a.getLinkUri();
-    }
-
-    @Override
-    public final Object j() {
-        return this.a;
-    }
-
-    @Override
-    public final void n() {
-        this.a.releasePermission();
-    }
-
-    public tw5(Object obj) {
-        this.a = (InputContentInfo) obj;
+    tw5(int i, String str) {
+        this.a = r2;
+        this.b = i;
     }
 }

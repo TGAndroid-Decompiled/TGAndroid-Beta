@@ -1,31 +1,36 @@
 package defpackage;
+public final class fqd {
+    public final byte a;
+    public final long b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class fqd extends c4 {
-    public static final Parcelable.Creator<fqd> CREATOR = new hpd((byte) 7);
-    public final String a;
-
-    public fqd(String str) {
-        this.a = str;
+    public fqd(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof fqd)) {
+        if (obj != this) {
+            if (obj instanceof fqd) {
+                fqd fqdVar = (fqd) obj;
+                if (this.a == fqdVar.a && this.b == fqdVar.b) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        return l6f.a(this.a, ((fqd) obj).a);
+        return true;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 1, this.a);
-        q9f.s(parcel, r);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return ny6.p(sb, this.b, "}");
     }
 }

@@ -1,136 +1,24 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class js0 extends dc5 {
-    public final byte Q;
-    public final KeyEvent.Callback R;
-
-    public js0(seb sebVar) {
-        super(5);
-        this.Q = (byte) 4;
-        this.R = sebVar;
-    }
-
-    @Override
-    public final boolean X0() {
-        switch (this.Q) {
-            case 4:
-                if (((seb) this.R).M1 != null && ki6.a0) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.X0();
-        }
-    }
-
-    @Override
-    public final void a0(yj2 yj2Var, eh9 eh9Var) {
-        switch (this.Q) {
-            case 3:
-                super.a0(yj2Var, eh9Var);
-                dy4 dy4Var = (dy4) this.R;
-                if (dy4Var.V) {
-                    dy4Var.V = false;
-                    dy4Var.a();
-                    return;
-                }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public abstract class js0 {
+    public static void a(e eVar, int i, TLRPC.User user) {
+        if (eVar != null && user != null) {
+            String r = muc.r(user);
+            if (user.bot && user.bot_can_edit) {
+                String M0 = on6.M0(2131753038, null);
+                String M02 = on6.M0(2131748859, null);
+                is0 is0Var = new is0(i, user, (byte) 0);
+                y65 y65Var = y65.r2;
+                ?? obj = new Object();
+                obj.a = M0;
+                obj.b = M02;
+                obj.c = is0Var;
+                y65.a1(eVar, false, null, obj);
                 return;
-            default:
-                super.a0(yj2Var, eh9Var);
-                return;
+            }
+            d51.b0(eVar).t(cm.V2(on6.a0(null, null, 2131753039, r)), null).j();
         }
-    }
-
-    @Override
-    public final boolean e() {
-        switch (this.Q) {
-            case 2:
-                if (!((ChatAttachAlertPhotoLayout) this.R).n1 && super.e()) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.e();
-        }
-    }
-
-    @Override
-    public final int n0(int i, yj2 yj2Var, eh9 eh9Var) {
-        switch (this.Q) {
-            case 0:
-                if (((ps0) this.R).b) {
-                    i = 0;
-                }
-                return super.n0(i, yj2Var, eh9Var);
-            default:
-                return super.n0(i, yj2Var, eh9Var);
-        }
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, eh9 eh9Var, int i) {
-        switch (this.Q) {
-            case 1:
-                x32 x32Var = new x32(this, recyclerView.getContext());
-                x32Var.a = i;
-                v0(x32Var);
-                return;
-            case 2:
-                f72 f72Var = new f72(this, recyclerView.getContext());
-                f72Var.a = i;
-                v0(f72Var);
-                return;
-            default:
-                super.u0(recyclerView, eh9Var, i);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x0() {
-        switch (this.Q) {
-            case 0:
-            case 1:
-            case 2:
-                return false;
-            default:
-                return super.x0();
-        }
-    }
-
-    @Override
-    public final void y0(eh9 eh9Var, int[] iArr) {
-        switch (this.Q) {
-            case 2:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.R;
-                boolean z = ChatAttachAlertPhotoLayout.W1;
-                if (chatAttachAlertPhotoLayout.D0()) {
-                    int height = chatAttachAlertPhotoLayout.Q.getHeight() / 4;
-                    iArr[1] = height;
-                    iArr[0] = height;
-                    return;
-                }
-                super.y0(eh9Var, iArr);
-                return;
-            default:
-                super.y0(eh9Var, iArr);
-                return;
-        }
-    }
-
-    public js0(FrameLayout frameLayout, byte b) {
-        super(3);
-        this.Q = b;
-        this.R = frameLayout;
-    }
-
-    public js0(p22 p22Var, int i, byte b) {
-        super(i);
-        this.Q = b;
-        this.R = p22Var;
     }
 }

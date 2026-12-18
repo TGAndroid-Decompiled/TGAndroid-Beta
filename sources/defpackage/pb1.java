@@ -1,176 +1,124 @@
 package defpackage;
 
-import android.os.Handler;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import java.util.Collections;
 import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class pb1 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public abstract class pb1 {
+    public static boolean a;
 
-    public pb1(kz2 kz2Var, String str, File file, boolean z, boolean z2) {
-        this.a = (byte) 1;
-        this.d = kz2Var;
-        this.e = str;
-        this.b = z;
-        this.c = z2;
-    }
-
-    @Override
-    public final void run() {
-        oh4 oh4Var;
-        oh4 oh4Var2;
-        String str;
-        NativeInstance nativeInstance;
-        switch (this.a) {
-            case 0:
-                ((CameraController) this.d).lambda$stopVideoRecording$17(this.e, this.b, this.c);
-                return;
-            case 1:
-                String str2 = (String) this.e;
-                boolean z = this.b;
-                boolean z2 = this.c;
-                mz2 mz2Var = ((kz2) this.d).b;
-                mz2Var.f0 = false;
-                mz2Var.g0 = str2;
-                if (str2 == null) {
-                    mz2Var.g0 = "";
+    public static void a(int i, ArrayList arrayList, boolean z) {
+        boolean z2;
+        bg2 bg2Var;
+        int i2;
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        boolean z3;
+        int i3;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && i > 0) {
+            ArrayList arrayList2 = new ArrayList(3);
+            int i4 = 0;
+            if (z && sharedInstance.mutedByAdmin()) {
+                bg2 bg2Var2 = sharedInstance.groupCall;
+                if (bg2Var2 != null) {
+                    groupCallParticipant = (TLRPC.GroupCallParticipant) bg2Var2.d.f(sharedInstance.getSelfId());
+                } else {
+                    groupCallParticipant = null;
                 }
-                mz2Var.h0 = z;
-                mz2Var.f(z2, true);
-                return;
-            case 2:
-                uf4 uf4Var = (uf4) this.d;
-                boolean z3 = this.b;
-                String str3 = (String) this.e;
-                boolean z4 = this.c;
-                xf4 xf4Var = uf4Var.d;
+                if (groupCallParticipant != null && groupCallParticipant.raise_hand_rating != 0) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
                 if (z3) {
-                    xf4Var.n.remove(str3);
+                    i3 = 2131742912;
                 } else {
-                    xf4Var.h.remove(str3);
+                    i3 = 2131742808;
                 }
-                et5 et5Var = uf4Var.d.F;
-                if (et5Var != null) {
-                    Utilities.d.b(new wt1(et5Var, et5Var.a, str3, z3, (byte) 6));
-                }
-                xf4 xf4Var2 = uf4Var.d;
-                if (z4) {
-                    int i = xf4Var2.s - 1;
-                    xf4Var2.s = i;
-                    if (i < 1 && (oh4Var2 = (oh4) xf4Var2.f.poll()) != null) {
-                        uf4Var.d.s++;
-                        oh4Var2.c();
-                        return;
-                    }
-                    return;
-                }
-                int i2 = xf4Var2.r - 1;
-                xf4Var2.r = i2;
-                if (i2 < 1 && (oh4Var = (oh4) xf4Var2.e.poll()) != null) {
-                    uf4Var.d.r++;
-                    oh4Var.c();
-                    return;
-                }
-                return;
-            case 3:
-                c cVar = (c) this.d;
-                cnc cncVar = (cnc) this.e;
-                boolean z5 = this.b;
-                boolean z6 = this.c;
-                TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
-                s95 s95Var = cVar.c;
-                if (s95Var != null && TextUtils.equals(s95Var.c, tL_walletState.address) && cVar.c.f(tL_walletState.public_key)) {
-                    cncVar.a(null);
-                    return;
+                arrayList2.add(new ob1(new vt8(1, 2131232441, on6.M0(i3, null), !z3), 100, 0));
+            } else if (sharedInstance.isMicMute()) {
+                arrayList2.add(new ob1(new vt8(1, 2131232441, on6.M0(2131742748, null), true), 100, 0));
+            } else {
+                arrayList2.add(new ob1(new vt8(1, 2131232445, on6.M0(2131742811, null), true), 100, 0));
+            }
+            int videoState = sharedInstance.getVideoState(false);
+            if (videoState == 2) {
+                arrayList2.add(new ob1(new vt8(2, 2131232571, on6.M0(2131742755, null), true), 90, 1));
+            } else if (a || videoState == 1) {
+                String M0 = on6.M0(2131742756, null);
+                if (a.b.checkSelfPermission("android.permission.CAMERA") != 0 || (z && ((bg2Var = sharedInstance.groupCall) == null || !bg2Var.c()))) {
+                    z2 = false;
                 } else {
-                    cVar.F(z5, z6, false, new p(cVar, cncVar, tL_walletState, (byte) 14));
-                    return;
+                    z2 = true;
                 }
-            case 4:
-                boolean z7 = this.b;
-                String str4 = (String) this.e;
-                boolean z8 = this.c;
-                pt7 pt7Var = ((eu7) this.d).a;
-                if (z7) {
-                    str = str4.substring(7);
-                } else {
-                    str = str4;
-                }
-                bm.g(str);
-                if (str4.startsWith("@")) {
-                    m41.b0(pt7Var).i(ki6.M0(2131743223, null)).j();
-                    return;
-                } else if (z8) {
-                    m41.b0(pt7Var).i(ki6.M0(2131749083, null)).j();
-                    return;
-                } else {
-                    m41.b0(pt7Var).k(false).j();
-                    return;
-                }
-            case 5:
-                ez9 ez9Var = (ez9) this.d;
-                NativeInstance nativeInstance2 = (NativeInstance) this.e;
-                boolean z9 = this.b;
-                boolean z10 = this.c;
-                boolean z11 = ez9Var.w;
-                if (!z11 && (nativeInstance = ez9Var.P) == nativeInstance2 && !z9 && !ez9Var.h) {
-                    if (z10) {
-                        if (!z11 && nativeInstance != null && ez9Var.Y == null) {
-                            p11 p11Var = new p11(ez9Var.e, ez9Var.f, ez9Var.k(), ez9Var.P, new yy9(ez9Var, nativeInstance));
-                            ez9Var.Y = p11Var;
-                            p11Var.b.post(new glc((byte) 6, p11Var, a.o()));
-                            ez9Var.N();
-                            p11 p11Var2 = ez9Var.Y;
-                            Handler handler = p11Var2.b;
-                            g11 g11Var = p11Var2.d;
-                            Objects.requireNonNull(g11Var);
-                            handler.post(new p01(g11Var, (byte) 6));
-                            return;
-                        }
-                        return;
-                    }
-                    p11 p11Var3 = ez9Var.Y;
-                    if (p11Var3 != null) {
-                        p11Var3.k();
-                        ez9Var.Y = null;
-                    }
-                    ez9Var.Z = false;
-                    return;
-                }
-                return;
-            default:
-                boolean z12 = this.b;
-                boolean z13 = this.c;
-                ((AtomicBoolean) this.e).set(false);
-                ((hza) ((hzc) this.d).c).j(z12, z13);
-                return;
+                arrayList2.add(new ob1(new vt8(2, 2131232570, M0, z2), 60, 1));
+            }
+            if (z) {
+                i2 = 2131742882;
+            } else {
+                i2 = 2131742930;
+            }
+            arrayList2.add(new ob1(new vt8(3, 2131232143, on6.M0(i2, null), true), 80, 2));
+            Collections.sort(arrayList2, new wa((byte) 15));
+            while (arrayList2.size() > i) {
+                nk4.v(1, arrayList2);
+            }
+            Collections.sort(arrayList2, new wa((byte) 16));
+            int size = arrayList2.size();
+            while (i4 < size) {
+                Object obj = arrayList2.get(i4);
+                i4++;
+                arrayList.add(((ob1) obj).a);
+            }
         }
     }
 
-    public pb1(Object obj, Object obj2, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = z2;
+    public static void b(int i, boolean z) {
+        bg2 bg2Var;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            if (g31.a) {
+                StringBuilder m = le9.m(i, "call pip: action ", ", camera ");
+                m.append(sharedInstance.getVideoState(false));
+                m.append(", mic muted ");
+                m.append(sharedInstance.isMicMute());
+                pj4.b(m.toString());
+            }
+            if (i == 1) {
+                if (z && sharedInstance.mutedByAdmin()) {
+                    sharedInstance.editCallMember(ztc.h(sharedInstance.getAccount()).f(), null, null, null, Boolean.TRUE, null);
+                } else {
+                    sharedInstance.setMicMute(!sharedInstance.isMicMute(), false, true);
+                }
+            } else if (i == 2) {
+                int videoState = sharedInstance.getVideoState(false);
+                if (videoState == 2) {
+                    sharedInstance.setVideoState(false, 0);
+                } else if (a.b.checkSelfPermission("android.permission.CAMERA") == 0) {
+                    if (!z || ((bg2Var = sharedInstance.groupCall) != null && bg2Var.c())) {
+                        if (videoState == 0) {
+                            sharedInstance.createCaptureDevice(false);
+                            sharedInstance.requestVideoCall(false);
+                        }
+                        sharedInstance.setVideoState(false, 2);
+                    }
+                }
+            } else if (i == 3) {
+                if (z) {
+                    rk5.g1(a.b, null, false, true);
+                } else {
+                    sharedInstance.hangUp();
+                }
+            }
+        }
     }
 
-    public pb1(Object obj, boolean z, String str, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.e = str;
-        this.c = z2;
+    public static long c() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            return 0L;
+        }
+        return (((sharedInstance.getVideoState(false) << 1) + (sharedInstance.isMicMute() ? 1L : 0L)) << 1) + (sharedInstance.mutedByAdmin() ? 1L : 0L);
     }
 }

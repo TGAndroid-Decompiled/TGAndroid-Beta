@@ -1,26 +1,12 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
+import java.util.ArrayList;
+import java.util.HashMap;
 public final class dxc {
-    public float a;
-    public float b;
-
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = cxc.a[scalingType.ordinal()];
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    return 0.5625f;
-                }
-                ld8.h();
-                return 0.0f;
-            }
-            return 0.0f;
-        }
-        return 1.0f;
-    }
-
-    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dxc.b(boolean, int, int, int, int):android.graphics.Point");
-    }
+    public String a;
+    public int b = 4096;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public HashMap f;
 }

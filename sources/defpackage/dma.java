@@ -1,33 +1,32 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class dma {
-    public final gd a;
-    public final long b;
-    public final float c;
-    public final float d;
-    public final float e;
+import org.telegram.tgnet.tl.TL_update;
+public final class dma implements Runnable {
+    public final byte a;
+    public final noa b;
+    public final TL_update.TL_updateNewMessage c;
 
-    public dma(View view) {
-        gd gdVar = new gd(view, (byte) 5);
-        this.b = System.currentTimeMillis();
-        this.a = gdVar;
-        sed sedVar = Utilities.c;
-        this.c = bm.U1(5.0f, 9.0f, Utilities.l(sedVar.nextFloat()));
-        this.d = bm.U1(2.5f, 5.0f, Utilities.l(sedVar.nextFloat()));
-        this.e = bm.U1(2.5f, 5.2f, Utilities.l(sedVar.nextFloat()));
+    public dma(noa noaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+        this.a = b;
+        this.b = noaVar;
+        this.c = tL_updateNewMessage;
     }
 
-    public final void a(Canvas canvas, float f) {
-        float currentTimeMillis = ((float) (System.currentTimeMillis() - this.b)) / 1000.0f;
-        canvas.translate(0.0f, 0.0f);
-        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
-        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * bm.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * bm.M(0.5f) * f);
-        canvas.translate(-0.0f, -0.0f);
-        if (f > 0.0f) {
-            this.a.run();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        noa noaVar = this.b;
+        switch (b) {
+            case 0:
+                noaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+            case 1:
+                noaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+            default:
+                noaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
         }
     }
 }

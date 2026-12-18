@@ -1,44 +1,39 @@
 package defpackage;
-public final class x61 extends z61 {
-    public final int e;
-    public final int f;
 
-    public x61(byte[] bArr, int i, int i2) {
-        super(bArr);
-        z61.i(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+public final class x61 {
+    public float a;
+    public float b;
+    public int c;
+    public StaticLayout d;
+    public TextPaint e;
+    public final ArrayList f = new ArrayList();
+    public final AtomicReference g = new AtomicReference();
+    public ym h;
+    public final y61 i;
+
+    public x61(y61 y61Var) {
+        this.i = y61Var;
     }
 
-    @Override
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(ss9.j(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
+    public final void a(int i, TextPaint textPaint, CharSequence charSequence) {
+        this.e = textPaint;
+        this.c = i;
+        StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
+        this.d = staticLayout;
+        y61 y61Var = this.i;
+        ug7 ug7Var = y61Var.i;
+        ArrayList arrayList = this.f;
+        if (ug7Var != null && ug7Var.N0) {
+            arrayList.clear();
+        } else {
+            b7b.b(y61Var.a, staticLayout, -1, i, null, arrayList);
         }
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.e, bArr, 0, i);
-    }
-
-    @Override
-    public final int l() {
-        return this.e;
-    }
-
-    @Override
-    public final byte m(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final int size() {
-        return this.f;
+        this.h = cn.update(0, (View) y61Var.a, false, this.h, this.d);
     }
 }

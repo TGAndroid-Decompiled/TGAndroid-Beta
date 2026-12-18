@@ -1,24 +1,18 @@
 package defpackage;
-public final class tc4 implements Runnable {
-    public final byte a;
-    public final fd4 b;
 
-    public tc4(fd4 fd4Var, byte b) {
+import java.util.concurrent.Executor;
+public final class tc4 implements Executor {
+    public final byte a;
+    public final fzb b;
+
+    public tc4(fzb fzbVar, byte b) {
         this.a = b;
-        this.b = fd4Var;
+        this.b = fzbVar;
     }
 
     @Override
-    public final void run() {
+    public final void execute(Runnable runnable) {
         byte b = this.a;
-        fd4 fd4Var = this.b;
-        switch (b) {
-            case 0:
-                fd4Var.C();
-                return;
-            default:
-                fd4Var.requestLayout();
-                return;
-        }
+        this.b.f(runnable);
     }
 }

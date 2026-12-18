@@ -1,28 +1,50 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class t3d implements Runnable {
-    public final byte a;
-    public final v3d b;
+import android.view.View;
+import java.lang.ref.WeakReference;
+public final class t3d {
+    public final WeakReference a;
 
-    public t3d(v3d v3dVar, byte b) {
-        this.a = b;
-        this.b = v3dVar;
+    public t3d(View view) {
+        this.a = new WeakReference(view);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        v3d v3dVar = this.b;
-        switch (b) {
-            case 0:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, v3dVar.getResourceProvider(), v3dVar.getParentActivity());
-                alertDialog$Builder.a.U = ki6.M0(2131742677, null);
-                o40.v(null, 2131747473, alertDialog$Builder, null);
-                return;
-            default:
-                v3dVar.e0();
-                return;
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
+        }
+    }
+
+    public final void b() {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
+    }
+
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(w3d w3dVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            if (w3dVar != null) {
+                view.animate().setListener(new sf8((Object) w3dVar, view, (byte) 23));
+            } else {
+                view.animate().setListener(null);
+            }
+        }
+    }
+
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
         }
     }
 }

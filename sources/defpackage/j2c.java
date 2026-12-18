@@ -1,182 +1,218 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.HashMap;
-public final class j2c extends l2c {
-    public final li9 e;
-    public final li9 f;
-    public final int[] g;
-    public final int[] h;
-    public final fv5 i;
+import android.os.Bundle;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+public final class j2c extends b97 {
+    public final k2c g;
 
-    public j2c(li9 li9Var, li9 li9Var2, int[] iArr) {
-        boolean z;
-        int i;
-        int i2;
-        li9 li9Var3 = li9Var;
-        int i3 = li9Var3.d;
-        int i4 = li9Var3.d;
-        int i5 = 1;
-        if (i3 == iArr.length) {
-            z = true;
-        } else {
+    public j2c(k2c k2cVar) {
+        super((byte) 1);
+        this.g = k2cVar;
+    }
+
+    @Override
+    public final void A(String str, Bundle bundle) {
+        t(str);
+    }
+
+    @Override
+    public final void G(long j) {
+        ug7 ug7Var = MediaController.x().y0;
+        if (ug7Var != null) {
+            MediaController.x().f0(ug7Var, (float) ((j / 1000.0d) / ug7Var.M0()));
+        }
+    }
+
+    @Override
+    public final void M(int i) {
+        int i2 = 2;
+        if (i != 1) {
+            if (i != 2 && i != 3) {
+                i2 = 0;
+            } else {
+                i2 = 1;
+            }
+        }
+        hwa.D(i2);
+        this.g.f();
+        cm.f3(new stb(this, (byte) 7));
+    }
+
+    @Override
+    public final void P(int i) {
+        int i2 = 0;
+        boolean z = true;
+        if (i != 1 && i != 2) {
             z = false;
         }
-        o7f.f(z);
-        this.g = iArr;
-        this.h = new int[iArr.length];
-        for (int i6 = 0; i6 < iArr.length; i6++) {
-            this.h[iArr[i6]] = i6;
+        if (z != hwa.J0) {
+            MediaController x = MediaController.x();
+            if (z) {
+                i2 = 2;
+            }
+            x.j0(i2);
         }
-        yu5 p = bv5.p();
-        int i7 = 0;
-        while (i7 < i4) {
-            k2c k2cVar = (k2c) li9Var3.get(i7);
-            if (i4 > i5 && Objects.equals(k2cVar.a, k2c.p)) {
-                k2c k2cVar2 = new k2c();
-                i = i7;
-                i2 = i4;
-                k2cVar2.b(new Object(), k2cVar.b, k2cVar.c, k2cVar.d, k2cVar.e, k2cVar.f, k2cVar.g, k2cVar.h, k2cVar.i, k2cVar.k, k2cVar.l, k2cVar.m, k2cVar.n, k2cVar.o);
-                k2cVar2.j = k2cVar.j;
-                k2cVar = k2cVar2;
+        this.g.b.z0(hwa.J0 ? 1 : 0);
+        cm.f3(new stb(this, (byte) 7));
+    }
+
+    @Override
+    public final void S() {
+        ug7 ug7Var = MediaController.x().y0;
+        if (ug7Var != null && ug7Var.N3()) {
+            MediaController.x().S(false);
+        }
+    }
+
+    @Override
+    public final void V() {
+        ug7 ug7Var = MediaController.x().y0;
+        if (ug7Var != null && ug7Var.N3()) {
+            MediaController.x().T();
+        }
+    }
+
+    @Override
+    public final void Y(long j) {
+        MediaController.x().R((int) j);
+    }
+
+    @Override
+    public final void f(String str) {
+        int i;
+        boolean equals = "org.telegram.android.musicplayer.repeat".equals(str);
+        k2c k2cVar = this.g;
+        if (equals) {
+            hwa.D((hwa.O0 + 1) % 3);
+            k2cVar.f();
+        } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
+            MediaController x = MediaController.x();
+            if (hwa.J0) {
+                i = 0;
             } else {
-                i = i7;
-                i2 = i4;
+                i = 2;
             }
-            p.c(k2cVar);
-            i7 = i + 1;
-            li9Var3 = li9Var;
-            i4 = i2;
-            i5 = 1;
+            x.j0(i);
+            k2cVar.b.z0(hwa.J0 ? 1 : 0);
         }
-        this.e = p.f();
-        yu5 p2 = bv5.p();
-        HashMap hashMap = new HashMap(i4f.a(li9Var2.d));
-        for (int i8 = 0; i8 < li9Var2.d; i8++) {
-            i2c i2cVar = (i2c) li9Var2.get(i8);
-            if (i2cVar.b == null) {
-                i2c i2cVar2 = new i2c();
-                Object obj = i2cVar.a;
-                Object obj2 = new Object();
-                int i9 = i2cVar.c;
-                long j = i2cVar.d;
-                long j2 = i2cVar.e;
-                ha haVar = ha.c;
-                i2cVar2.h(obj, obj2, i9, j, j2, i2cVar.f);
-                i2cVar = i2cVar2;
+    }
+
+    @Override
+    public final void k() {
+        MediaController.x().P(MediaController.x().y0, true);
+    }
+
+    @Override
+    public final void n() {
+        ug7 ug7Var = MediaController.x().y0;
+        if (ug7Var == null) {
+            k2c k2cVar = this.g;
+            if (k2cVar.d != 0) {
+                q(ny6.p(new StringBuilder(), k2cVar.d, "_0"), null);
+                return;
             }
-            p2.c(i2cVar);
-            Object obj3 = i2cVar.b;
-            obj3.getClass();
-            if (!hashMap.containsKey(obj3)) {
-                hashMap.put(obj3, Integer.valueOf(i8));
+            return;
+        }
+        MediaController.x().Q(ug7Var);
+    }
+
+    @Override
+    public final void q(String str, Bundle bundle) {
+        String str2;
+        String str3;
+        k2c k2cVar = this.g;
+        p97 p97Var = k2cVar.b;
+        if (!TextUtils.isEmpty(str)) {
+            String[] split = str.split("_");
+            if (split.length == 2) {
+                try {
+                    long parseLong = Long.parseLong(split[0]);
+                    int parseInt = Integer.parseInt(split[1]);
+                    ArrayList arrayList = (ArrayList) k2cVar.j.f(parseLong);
+                    if (arrayList == null) {
+                        k2cVar.e(new hsb(this, str, bundle, (byte) 3), parseLong);
+                        return;
+                    }
+                    ArrayList arrayList2 = (ArrayList) k2cVar.k.f(parseLong);
+                    if (parseInt >= 0 && parseInt < arrayList.size()) {
+                        k2cVar.d = parseLong;
+                        ep7.s1(k2cVar.c).c4.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
+                        MediaController.x().m0(arrayList, (ug7) arrayList.get(parseInt), 0L, false, null, 0L);
+                        p97Var.v0(arrayList2);
+                        if (gl3.D(parseLong)) {
+                            TLRPC.User user = (TLRPC.User) k2cVar.h.f(parseLong);
+                            if (user != null) {
+                                str3 = gz2.m(0, user.first_name, user.last_name);
+                            } else {
+                                str3 = "DELETED USER";
+                            }
+                            ((c97) p97Var.b).a.setQueueTitle(str3);
+                            return;
+                        }
+                        TLRPC.Chat chat = (TLRPC.Chat) k2cVar.i.f(-parseLong);
+                        if (chat != null) {
+                            str2 = chat.title;
+                        } else {
+                            str2 = "DELETED CHAT";
+                        }
+                        ((c97) p97Var.b).a.setQueueTitle(str2);
+                    }
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                }
             }
         }
-        this.f = p2.f();
-        this.i = fv5.b(hashMap);
     }
 
     @Override
-    public final int a(boolean z) {
-        if (p()) {
-            return -1;
-        }
-        if (!z) {
-            return 0;
-        }
-        return this.g[0];
-    }
-
-    @Override
-    public final int b(Object obj) {
-        Integer num = (Integer) this.i.get(obj);
-        if (num == null) {
-            return -1;
-        }
-        return num.intValue();
-    }
-
-    @Override
-    public final int c(boolean z) {
-        if (p()) {
-            return -1;
-        }
-        li9 li9Var = this.e;
-        if (z) {
-            return this.g[li9Var.d - 1];
-        }
-        return li9Var.d - 1;
-    }
-
-    @Override
-    public final int e(int i, int i2, boolean z) {
-        if (i2 == 1) {
-            return i;
-        }
-        if (i == c(z)) {
-            if (i2 == 2) {
-                return a(z);
+    public final void t(String str) {
+        String str2;
+        String str3;
+        String str4;
+        k2c k2cVar = this.g;
+        ArrayList arrayList = k2cVar.g;
+        if (str != null && str.length() != 0) {
+            String lowerCase = str.toLowerCase();
+            for (int i = 0; i < arrayList.size(); i++) {
+                long longValue = ((Long) arrayList.get(i)).longValue();
+                if (gl3.D(longValue)) {
+                    TLRPC.User user = (TLRPC.User) k2cVar.h.f(longValue);
+                    if (user == null) {
+                        continue;
+                    } else {
+                        String str5 = user.first_name;
+                        if (str5 != null) {
+                            str3 = str5.toLowerCase();
+                        } else {
+                            str3 = null;
+                        }
+                        String str6 = user.last_name;
+                        if (str6 != null) {
+                            str4 = str6.toLowerCase();
+                        } else {
+                            str4 = null;
+                        }
+                        if ((str3 != null && str3.contains(lowerCase)) || (str4 != null && str4.contains(lowerCase))) {
+                            q(longValue + "_0", null);
+                            return;
+                        }
+                    }
+                } else {
+                    TLRPC.Chat chat = (TLRPC.Chat) k2cVar.i.f(-longValue);
+                    if (chat != null && (str2 = chat.title) != null && str2.toLowerCase().contains(lowerCase)) {
+                        q(longValue + "_0", null);
+                        return;
+                    }
+                }
             }
-            return -1;
-        } else if (z) {
-            return this.g[this.h[i] + 1];
-        } else {
-            return i + 1;
         }
     }
 
     @Override
-    public final i2c f(int i, i2c i2cVar, boolean z) {
-        i2c i2cVar2 = (i2c) this.f.get(i);
-        Object obj = i2cVar2.a;
-        Object obj2 = i2cVar2.b;
-        int i2 = i2cVar2.c;
-        long j = i2cVar2.d;
-        long j2 = i2cVar2.e;
-        ha haVar = ha.c;
-        i2cVar.h(obj, obj2, i2, j, j2, i2cVar2.f);
-        return i2cVar;
-    }
-
-    @Override
-    public final int h() {
-        return this.f.d;
-    }
-
-    @Override
-    public final int k(int i, int i2, boolean z) {
-        if (i2 == 1) {
-            return i;
-        }
-        if (i == a(z)) {
-            if (i2 == 2) {
-                return c(z);
-            }
-            return -1;
-        } else if (z) {
-            return this.g[this.h[i] - 1];
-        } else {
-            return i - 1;
-        }
-    }
-
-    @Override
-    public final Object l(int i) {
-        Object obj = ((i2c) this.f.get(i)).b;
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final k2c m(int i, k2c k2cVar, long j) {
-        k2c k2cVar2 = (k2c) this.e.get(i);
-        k2cVar.b(k2cVar2.a, k2cVar2.b, k2cVar2.c, k2cVar2.d, k2cVar2.e, k2cVar2.f, k2cVar2.g, k2cVar2.h, k2cVar2.i, k2cVar2.k, k2cVar2.l, k2cVar2.m, k2cVar2.n, k2cVar2.o);
-        k2cVar.j = k2cVar2.j;
-        return k2cVar;
-    }
-
-    @Override
-    public final int o() {
-        return this.e.d;
+    public final void x(String str, Bundle bundle) {
+        q(str, bundle);
     }
 }

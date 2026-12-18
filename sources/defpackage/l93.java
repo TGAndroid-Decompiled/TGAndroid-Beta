@@ -1,4 +1,4 @@
 package defpackage;
-public final class l93 {
-    public boolean a;
+public abstract class l93 {
+    public static final cv3 a = new cv3("RESUME_TOKEN", (byte) 3);
 }

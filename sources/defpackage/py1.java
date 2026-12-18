@@ -1,50 +1,25 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class py1 implements bk {
-    public final ChatActivityEnterView a;
+import org.telegram.ui.Wallet.c;
+public final class py1 implements yvc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public py1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public py1(c cVar, md5 md5Var, eed eedVar) {
+        this.a = (byte) 29;
+        this.b = md5Var;
+        this.c = eedVar;
     }
 
     @Override
-    public final void H(int i, int i2, boolean z) {
-        this.a.E1(z, i, i2, 0L, true);
+    public final void a(java.lang.Object r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.py1.a(java.lang.Object):void");
     }
 
-    public final void a() {
-        AnimatorSet animatorSet;
-        int i = ChatActivityEnterView.U7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.C5 && (animatorSet = chatActivityEnterView.B5) != null) {
-            chatActivityEnterView.C5 = true;
-            chatActivityEnterView.B5 = null;
-            animatorSet.start();
-        }
-        ValueAnimator valueAnimator = chatActivityEnterView.F5;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        chatActivityEnterView.H5 = 0.0f;
-        chatActivityEnterView.G5 = 0.0f;
-        jb9 jb9Var = chatActivityEnterView.h1;
-        if (jb9Var != null) {
-            jb9Var.setRotation(0.0f);
-            jb9 jb9Var2 = chatActivityEnterView.h1;
-            jb9Var2.setPivotX(jb9Var2.getWidth() / 2.0f);
-            jb9 jb9Var3 = chatActivityEnterView.h1;
-            jb9Var3.setPivotY(jb9Var3.getHeight() / 2.0f);
-            if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
-                chatActivityEnterView.h1.setProgress(0.0f);
-            }
-        }
-        kz1 kz1Var = chatActivityEnterView.A5;
-        chatActivityEnterView.A5 = null;
-        if (kz1Var != null) {
-            kz1Var.run();
-        }
+    public py1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

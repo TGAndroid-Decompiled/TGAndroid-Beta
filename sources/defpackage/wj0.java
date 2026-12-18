@@ -1,4 +1,44 @@
 package defpackage;
-public interface wj0 {
-    long d(long j);
+
+import java.util.concurrent.atomic.AtomicInteger;
+public final class wj0 implements Runnable {
+    public final byte a;
+    public final AtomicInteger b;
+    public final AtomicInteger c;
+    public final e47 d;
+
+    public wj0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, e47 e47Var, byte b) {
+        this.a = b;
+        this.b = atomicInteger;
+        this.c = atomicInteger2;
+        this.d = e47Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        e47 e47Var = this.d;
+        AtomicInteger atomicInteger = this.c;
+        AtomicInteger atomicInteger2 = this.b;
+        switch (b) {
+            case 0:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && e47Var != null) {
+                    e47Var.run();
+                    return;
+                }
+                return;
+            case 1:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && e47Var != null) {
+                    e47Var.run();
+                    return;
+                }
+                return;
+            default:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && e47Var != null) {
+                    e47Var.run();
+                    return;
+                }
+                return;
+        }
+    }
 }

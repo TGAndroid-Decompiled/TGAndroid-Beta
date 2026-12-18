@@ -1,17 +1,24 @@
 package defpackage;
-public final class jef implements iz7 {
-    public static final jef a = new Object();
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
+import java.util.List;
+public abstract class jef {
+    public static void a(owb owbVar, int i, kx2 kx2Var) {
+        long d = owbVar.d(i);
+        List h = owbVar.h(d);
+        if (!h.isEmpty()) {
+            if (i != owbVar.l() - 1) {
+                long d2 = owbVar.d(i + 1) - owbVar.d(i);
+                if (d2 > 0) {
+                    kx2Var.accept(new n83(d, d2, h));
+                    return;
+                }
+                return;
+            }
+            wzb.a();
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static void b(defpackage.owb r12, defpackage.xwb r13, defpackage.kx2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jef.b(owb, xwb, kx2):void");
     }
 }

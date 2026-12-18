@@ -1,18 +1,15 @@
 package defpackage;
-public final class c06 extends y16 {
-    public final vv4 e;
-
-    public c06(vv4 vv4Var) {
-        this.e = vv4Var;
-    }
+public final class c06 extends oz5 {
+    public g58 a;
+    public boolean b;
 
     @Override
-    public final boolean k() {
-        return false;
+    public final oz5 a(Object obj) {
+        c(1, obj);
+        return this;
     }
 
-    @Override
-    public final void l(Throwable th) {
-        this.e.invoke(th);
+    public final void c(int r8, java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c06.c(int, java.lang.Object):void");
     }
 }

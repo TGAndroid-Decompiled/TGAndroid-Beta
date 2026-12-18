@@ -3,178 +3,132 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.Typeface;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.SweepGradient;
 import android.view.View;
-public class ec8 extends View {
-    public final Paint E;
-    public boolean F;
-    public boolean G;
-    public int a;
-    public final cyb b;
-    public float c;
-    public boolean d;
-    public int e;
-    public int f;
-    public final fm h;
-    public final fm n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public RadialGradient y;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class ec8 extends FrameLayout {
+    public float a;
+    public float b;
+    private Path c;
+    public final jm8 d;
+    public final vsb e;
 
-    public ec8(Context context, cyb cybVar) {
+    public ec8(vsb vsbVar, Context context, jm8 jm8Var) {
         super(context);
-        this.c = 0.0f;
-        f73 f73Var = f73.h;
-        this.h = new fm(this, 350L, f73Var);
-        this.n = new fm(this, 350L, f73Var);
-        this.E = new Paint(1);
-        this.b = cybVar;
-        this.a = gyb.u0(gyb.m8, cybVar);
-        b(-1, -1, false);
-    }
-
-    public final void b(int i, int i2, boolean z) {
-        ej7 ej7Var;
-        dj7 dj7Var = null;
-        if (i2 >= 0 && i >= 0 && (ej7Var = oj7.s1(i).I3) != null) {
-            dj7Var = ej7Var.d(i2);
-        }
-        c(dj7Var, z);
-    }
-
-    public final void c(dj7 dj7Var, boolean z) {
-        boolean o;
-        this.d = false;
-        cyb cybVar = this.b;
-        if (dj7Var == null) {
-            this.d = true;
-            int u0 = gyb.u0(gyb.m8, cybVar);
-            this.f = u0;
-            this.e = u0;
-        } else {
-            if (cybVar != null) {
-                o = cybVar.a();
-            } else {
-                o = gyb.I.o();
-            }
-            this.e = dj7Var.c(o);
-            this.f = dj7Var.d(o);
-        }
-        if (!z) {
-            this.h.a(this.e, true);
-            this.n.a(this.f, true);
-        }
-        invalidate();
+        this.e = vsbVar;
+        this.d = jm8Var;
+        this.c = new Path();
+        setWillNotDraw(false);
+        Paint paint = vsbVar.b1;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(cm.M(2.0f));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public final void onDraw(Canvas canvas) {
+        ViewGroup barView;
         Canvas canvas2;
-        int i;
-        int u0;
-        boolean z = this.d;
-        fm fmVar = this.n;
-        fm fmVar2 = this.h;
-        if (z && (this.e != (u0 = gyb.u0(gyb.m8, this.b)) || this.f != u0)) {
-            this.f = u0;
-            this.e = u0;
-            fmVar2.a(u0, true);
-            fmVar.a(u0, true);
+        ViewGroup viewGroup;
+        ViewGroup viewGroup2;
+        super.onDraw(canvas);
+        vsb vsbVar = this.e;
+        qyb qybVar = vsbVar.e1;
+        Paint paint = vsbVar.c1;
+        Paint paint2 = vsbVar.b1;
+        Paint paint3 = vsbVar.d1;
+        barView = vsbVar.getBarView();
+        RectF rectF = cm.P;
+        int left = barView.getLeft();
+        sb8 sb8Var = vsbVar.a1;
+        rectF.set(cm.X1(vsbVar.h1, left, sb8Var.getLeft()), cm.X1(vsbVar.h1, barView.getTop(), sb8Var.getTop()), cm.X1(vsbVar.h1, barView.getRight(), sb8Var.getRight()), cm.X1(vsbVar.h1, barView.getBottom(), sb8Var.getBottom()));
+        float X1 = cm.X1(vsbVar.h1, cm.M(32.0f), cm.M(24.0f));
+        canvas.drawRoundRect(rectF, X1, X1, vsbVar.i1);
+        if (barView.getChildCount() >= 1 && vsbVar.h1 != 1.0f) {
+            canvas.save();
+            canvas.translate(barView.getLeft(), barView.getTop());
+            View childAt = barView.getChildAt(0);
+            if (barView instanceof pa8) {
+                childAt = ((pa8) barView).getColorClickableView();
+            }
+            if (childAt.getAlpha() != 0.0f) {
+                canvas.scale(childAt.getScaleX(), childAt.getScaleY(), childAt.getPivotX(), childAt.getPivotY());
+                paint2.setAlpha((int) (childAt.getAlpha() * (1.0f - vsbVar.h1) * 255.0f));
+                int width = (childAt.getWidth() - childAt.getPaddingLeft()) - childAt.getPaddingRight();
+                int height = (childAt.getHeight() - childAt.getPaddingTop()) - childAt.getPaddingBottom();
+                float x = (width / 2.0f) + childAt.getX() + childAt.getPaddingLeft();
+                float y = (height / 2.0f) + childAt.getY() + childAt.getPaddingTop();
+                int i = qybVar.a;
+                int i2 = vsbVar.D0;
+                View view = childAt;
+                if (i2 != -1) {
+                    if (i2 == 0) {
+                        viewGroup = vsbVar.O0;
+                    } else if (i2 == 2) {
+                        viewGroup = vsbVar.P0;
+                    } else {
+                        viewGroup = null;
+                    }
+                    if (viewGroup == null) {
+                        viewGroup2 = barView;
+                    } else {
+                        viewGroup2 = viewGroup;
+                    }
+                    View childAt2 = viewGroup2.getChildAt(0);
+                    if (viewGroup instanceof pa8) {
+                        childAt2 = ((pa8) viewGroup).getColorClickableView();
+                    }
+                    x = cm.U1(x, (((childAt2.getWidth() - childAt2.getPaddingLeft()) - childAt2.getPaddingRight()) / 2.0f) + childAt2.getX() + childAt2.getPaddingLeft(), vsbVar.E0);
+                    y = cm.U1(y, (((childAt2.getHeight() - childAt2.getPaddingTop()) - childAt2.getPaddingBottom()) / 2.0f) + childAt2.getY() + childAt2.getPaddingTop(), vsbVar.E0);
+                }
+                if (sb8Var != null && sb8Var.getChildCount() > 0) {
+                    View childAt3 = sb8Var.getChildAt(0);
+                    x = cm.U1(x, (childAt3.getWidth() / 2.0f) + childAt3.getX() + (sb8Var.getX() - barView.getLeft()), vsbVar.h1);
+                    y = cm.U1(y, (childAt3.getHeight() / 2.0f) + childAt3.getY() + (sb8Var.getY() - barView.getTop()), vsbVar.h1);
+                    i = lq2.f(vsbVar.h1, qybVar.a, this.d.b(0));
+                }
+                if (x != this.a || y != this.b) {
+                    this.a = x;
+                    this.b = y;
+                    paint2.setShader(new SweepGradient(x, y, new int[]{-1356981, -1146130, -10452764, -16711681, -7352832, -256, -23296, -1356981}, (float[]) null));
+                }
+                float min = (Math.min(width, height) / 2.0f) - cm.M(0.5f);
+                if (sb8Var != null && sb8Var.getChildCount() > 0) {
+                    View childAt4 = sb8Var.getChildAt(0);
+                    min = cm.U1(min, (Math.min((childAt4.getWidth() - childAt4.getPaddingLeft()) - childAt4.getPaddingRight(), (childAt4.getHeight() - childAt4.getPaddingTop()) - childAt4.getPaddingBottom()) / 2.0f) - cm.M(2.0f), vsbVar.h1);
+                }
+                float f = min;
+                rectF.set(x - f, y - f, x + f, y + f);
+                canvas2 = canvas;
+                canvas2.drawArc(rectF, 0.0f, 360.0f, false, paint2);
+                paint.setColor(i);
+                paint.setAlpha((int) (view.getAlpha() * paint.getAlpha()));
+                paint3.setColor(i);
+                paint3.setAlpha((int) (view.getAlpha() * 255.0f));
+                float M = f - cm.M(3.0f);
+                if (sb8Var != null && sb8Var.getSelectedColorIndex() != 0) {
+                    M = cm.U1(f - cm.M(3.0f), cm.M(2.0f) + f, vsbVar.h1);
+                }
+                ia8.H1(x, y, M, paint.getColor(), canvas2);
+                if (sb8Var != null && sb8Var.getSelectedColorIndex() == 0) {
+                    paint3.setAlpha((int) (view.getAlpha() * paint3.getAlpha() * vsbVar.h1));
+                    canvas2.drawCircle(x, y, le9.e(1.0f, vsbVar.h1, paint3.getStrokeWidth() + cm.M(3.0f), f), paint3);
+                }
+            } else {
+                canvas2 = canvas;
+            }
+            canvas2.restore();
         }
-        int a = fmVar2.a(this.e, false);
-        int a2 = fmVar.a(this.f, false);
-        RadialGradient radialGradient = this.y;
-        Paint paint = this.E;
-        if (radialGradient == null || this.r != a || this.s != a2 || this.w != getWidth() || this.x != getHeight()) {
-            this.w = getWidth();
-            this.x = getHeight();
-            float f = this.w;
-            float f2 = f / 2.0f;
-            float f3 = this.x;
-            float f4 = f3 * 0.4f;
-            Typeface typeface = bm.a;
-            float f5 = f - 0.0f;
-            float f6 = f3 - 0.0f;
-            this.s = a2;
-            this.r = a;
-            RadialGradient radialGradient2 = new RadialGradient(f2, f4, ((float) Math.sqrt((f6 * f6) + (f5 * f5))) * 0.75f, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            this.y = radialGradient2;
-            paint.setShader(radialGradient2);
-            a();
-        }
-        if (this.c < 1.0f && !this.F) {
-            canvas2 = canvas;
-            canvas2.drawColor(this.a);
-        } else {
-            canvas2 = canvas;
-        }
-        if (this.F) {
-            i = 255;
-        } else {
-            i = (int) (this.c * 255.0f);
-        }
-        paint.setAlpha(i);
-        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-    }
-
-    public int getActionBarButtonColor() {
-        int i;
-        int i2 = gyb.p8;
-        cyb cybVar = this.b;
-        int u0 = gyb.u0(i2, cybVar);
-        if (this.d) {
-            i = gyb.u0(i2, cybVar);
-        } else {
-            i = -1;
-        }
-        return hp2.f(this.c, u0, i);
-    }
-
-    public int getColor() {
-        return hp2.f(this.c, gyb.u0(gyb.m8, this.b), hp2.f(0.75f, this.h.c, this.n.c));
-    }
-
-    public int getTabsViewBackgroundColor() {
-        int a;
-        int a2;
-        int i = gyb.m8;
-        cyb cybVar = this.b;
-        if (bm.B(gyb.u0(i, cybVar)) > 0.721f) {
-            a = gyb.u0(gyb.p8, cybVar);
-        } else {
-            a = gyb.a(0.08f, -0.08f, gyb.u0(i, cybVar));
-        }
-        fm fmVar = this.h;
-        int i2 = fmVar.c;
-        fm fmVar2 = this.n;
-        if (bm.B(hp2.f(0.75f, i2, fmVar2.c)) > 0.721f) {
-            a2 = gyb.u0(gyb.p6, cybVar);
-        } else {
-            a2 = gyb.a(0.08f, -0.08f, hp2.f(0.75f, fmVar.c, fmVar2.c));
-        }
-        return hp2.f(this.c, a, a2);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (!this.G) {
-            i2 = View.MeasureSpec.makeMeasureSpec(bm.M(230.0f) + bm.m, 1073741824);
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        rb8 rb8Var = this.e.y0;
+        if (rb8Var != null) {
+            rb8Var.invalidate();
         }
-        super.onMeasure(i, i2);
-    }
-
-    public void setProgressToGradient(float f) {
-        if (Math.abs(this.c - f) > 0.001f) {
-            this.c = f;
-            a();
-            invalidate();
-        }
-    }
-
-    public void a() {
     }
 }

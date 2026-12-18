@@ -1,37 +1,15 @@
 package defpackage;
-
-import android.content.DialogInterface;
-public final class pj3 implements DialogInterface.OnDismissListener {
+public final class pj3 implements rvc {
     public final byte a;
-    public final om3 b;
+    public final wj3 b;
 
-    public pj3(om3 om3Var, byte b) {
+    public pj3(wj3 wj3Var, byte b) {
         this.a = b;
-        this.b = om3Var;
+        this.b = wj3Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        om3 om3Var = this.b;
-        switch (b) {
-            case 0:
-                om3Var.Y3();
-                return;
-            case 1:
-                if (om3Var.Y3 != null) {
-                    om3Var.getMessagesController().w4(0L, om3Var.Y3);
-                    om3Var.Y3 = null;
-                    om3Var.h5();
-                    return;
-                }
-                return;
-            case 2:
-                om3Var.A3(true);
-                return;
-            default:
-                om3Var.A3(true);
-                return;
-        }
+    public final void a(java.lang.Object r13, java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pj3.a(java.lang.Object, java.lang.Object):void");
     }
 }

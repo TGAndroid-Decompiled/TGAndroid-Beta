@@ -1,4 +1,19 @@
 package defpackage;
-public interface gq6 {
-    boolean d(hq6 hq6Var, boolean z);
+
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class gq6 {
+    public static final int c = 0;
+    public final String a;
+    public final List b;
+
+    static {
+        DesugarCollections.unmodifiableList(new ArrayList());
+    }
+
+    public gq6(String str, List list) {
+        this.a = str;
+        this.b = list;
+    }
 }

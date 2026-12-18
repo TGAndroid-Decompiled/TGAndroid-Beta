@@ -1,31 +1,51 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class skb implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final zlb b;
+import android.content.Context;
+public final class skb extends xf0 implements r18 {
+    public final int K;
+    public int L;
+    public String M;
 
-    public skb(zlb zlbVar, byte b) {
-        this.a = b;
-        this.b = zlbVar;
+    public skb(Context context, int i) {
+        super(context);
+        this.M = "tg_placeholders_android";
+        this.K = i;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        zlb zlbVar = this.b;
-        switch (b) {
-            case 0:
-                zlbVar.Y0.x(3, false);
-                zlbVar.r0 = null;
-                return;
-            default:
-                olb olbVar = zlbVar.Y0;
-                if (olbVar != null) {
-                    olbVar.x(4, false);
-                    return;
-                }
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v18.A0) {
+            if (this.M.equals((String) objArr[0])) {
+                v();
+            }
         }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        v18.f(this.K).b(this, v18.A0);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        v18.f(this.K).n(this, v18.A0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.L != i) {
+            this.L = i;
+            v();
+        }
+    }
+
+    public void setStickerPackName(String str) {
+        this.M = str;
+    }
+
+    public final void v() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.skb.v():void");
     }
 }

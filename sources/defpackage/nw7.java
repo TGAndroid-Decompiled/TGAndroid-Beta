@@ -1,14 +1,6 @@
 package defpackage;
-
-import android.app.Notification;
-import android.app.Person;
-import android.os.Parcelable;
-public abstract class nw7 {
-    public static Parcelable a(Person person) {
-        return person;
-    }
-
-    public static Notification.MessagingStyle.Message b(CharSequence charSequence, long j, Person person) {
-        return new Notification.MessagingStyle.Message(charSequence, j, person);
+public final class nw7 extends Exception {
+    static {
+        h57.a("media3.muxer");
     }
 }

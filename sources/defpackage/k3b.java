@@ -1,110 +1,111 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
+import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class k3b extends Drawable {
-    public final Paint a;
-    public final LinearGradient[] b;
-    public final Matrix c;
-    public final gn d;
-    private final Path e;
-    public final x9b f;
-    public int g;
-    public int h;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+public final class k3b extends View {
+    public final ImageReceiver a;
+    public final ld0 b;
+    public final Paint c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
 
-    public k3b() {
+    public k3b(Context context) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        this.b = new ld0((f6c) null);
         Paint paint = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.a = new Paint(1);
-        this.b = new LinearGradient[2];
-        this.c = new Matrix();
-        this.d = new gn(1.0f, new bfa(this, (byte) 23), 0L, 420L, f73.h);
-        this.e = new Path();
-        this.f = new x9b(1, 45);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(117440511);
-        paint.setStrokeWidth(bm.O(1.0f));
-        paint2.setStyle(style);
-        paint2.setColor(301989887);
-        paint2.setStrokeWidth(bm.O(0.6666667f));
+        this.c = paint;
+        imageReceiver.p0(cm.M(28.0f));
+        paint.setStrokeWidth(cm.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final void a(int i, int i2) {
-        if (this.g == i && this.h == i2) {
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f = 0.0f;
+        if (z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            ValueAnimator duration = ValueAnimator.ofFloat(this.d, f).setDuration(200L);
+            duration.setInterpolator(i83.f);
+            duration.addUpdateListener(new vha(this, (byte) 12));
+            duration.addListener(new t79(this, (byte) 25));
+            duration.start();
+            this.f = duration;
             return;
         }
-        LinearGradient[] linearGradientArr = this.b;
-        linearGradientArr[0] = linearGradientArr[1];
-        this.g = i;
-        this.h = i2;
-        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.d.e(true, 0.0f);
-        invalidateSelf();
+        if (z) {
+            f = 1.0f;
+        }
+        this.d = f;
+        invalidate();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        bm.P.set(getBounds());
-        float M = bm.M(24.0f);
-        int i = 0;
-        float e = this.d.e(false, 1.0f);
-        while (true) {
-            LinearGradient[] linearGradientArr = this.b;
-            if (i < linearGradientArr.length) {
-                if (linearGradientArr[i] != null) {
-                    float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.5d);
-                    if (pow > 0.0f) {
-                        Matrix matrix = this.c;
-                        matrix.reset();
-                        RectF rectF = bm.P;
-                        matrix.postScale(rectF.width() / 100.0f, 1.0f);
-                        linearGradientArr[i].setLocalMatrix(matrix);
-                        LinearGradient linearGradient = linearGradientArr[i];
-                        Paint paint = this.a;
-                        paint.setShader(linearGradient);
-                        paint.setAlpha((int) (pow * 255.0f));
-                        canvas.drawRoundRect(rectF, M, M, paint);
-                    }
-                }
-                i++;
-            } else {
-                this.e.rewind();
-                Path path = this.e;
-                RectF rectF2 = bm.P;
-                path.addRoundRect(rectF2, M, M, Path.Direction.CW);
-                canvas.save();
-                canvas.clipPath(this.e);
-                x9b x9bVar = this.f;
-                x9bVar.g(rectF2);
-                x9bVar.h = 30.0f;
-                x9bVar.d();
-                x9bVar.a(canvas, gyb.p1(0.6f, -1));
-                invalidateSelf();
-                canvas.restore();
-                bm.Q(canvas, rectF2, M);
-                return;
-            }
+    public final boolean isSelected() {
+        if (this.d == 1.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        float f = (this.d * 0.1f) + 0.9f;
+        canvas.scale(f, f);
+        int v0 = j6c.v0(null, j6c.g5, false);
+        Paint paint = this.c;
+        paint.setColor(v0);
+        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = cm.P;
+        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
+        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
+        canvas.restore();
+        if (!this.e) {
+            float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
+            float f2 = 2.0f * strokeWidth2;
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.h0(strokeWidth2, strokeWidth2, getWidth() - f2, getHeight() - f2);
+            imageReceiver.g(canvas);
         }
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public void setAvatar(TLObject tLObject) {
+        ld0 ld0Var = this.b;
+        ld0Var.k(tLObject);
+        this.a.T(tLObject, ld0Var, null);
     }
 
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setHideAvatar(boolean z) {
+        this.e = z;
+        invalidate();
     }
 }

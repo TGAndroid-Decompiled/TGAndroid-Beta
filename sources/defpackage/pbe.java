@@ -1,17 +1,13 @@
 package defpackage;
-public final class pbe implements iz7 {
-    public static final pbe a = new Object();
-
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+public abstract class pbe {
+    public static void a(int i, int i2, int i3) {
+        if (i >= 0 && i2 <= i3) {
+            if (i <= i2) {
+                return;
+            }
+            nn6.k(y40.h(i, i2, "fromIndex: ", " > toIndex: "));
+            return;
         }
-        throw new ClassCastException();
+        nn6.h(i3, xv2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
     }
 }

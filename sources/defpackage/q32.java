@@ -1,85 +1,39 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public class q32 extends View implements zxb {
-    public final vva a;
-    public final Paint b;
-    public float c;
-    public pza d;
-    public final cyb e;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class q32 {
+    public final byte a;
+    public final r32 b;
 
-    public q32(Context context, cyb cybVar) {
-        super(context);
-        vva vvaVar = new vva(new p32((byte) 0), new p32((byte) 1));
-        vvaVar.c = 100.0f;
-        this.a = vvaVar;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = cybVar;
-        paint.setColor(gyb.u0(gyb.xi, cybVar));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public q32(r32 r32Var, byte b) {
+        this.a = b;
+        this.b = r32Var;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.c > 0.0f) {
-            Paint paint = this.b;
-            float height = getHeight() - (paint.getStrokeWidth() / 2.0f);
-            canvas.drawLine(0.0f, height, getWidth() * this.c, height, paint);
+    public final void a(Canvas canvas, RectF rectF) {
+        byte b = this.a;
+        r32 r32Var = this.b;
+        switch (b) {
+            case 0:
+                r32Var.g(canvas, rectF);
+                return;
+            case 1:
+                bn9 bn9Var = (bn9) r32Var.y;
+                int width = bn9Var.getWidth();
+                int height = bn9Var.getHeight();
+                if ((bn9Var.getParent() instanceof ViewGroup) && ((ViewGroup) bn9Var.getParent()).getClipChildren()) {
+                    canvas.clipRect(0, 0, width, height);
+                }
+                if (bn9Var.getClipToPadding()) {
+                    canvas.clipRect(bn9Var.getPaddingLeft(), bn9Var.getPaddingTop(), width - bn9Var.getPaddingRight(), height - bn9Var.getPaddingBottom());
+                }
+                bn9Var.e(canvas, rectF);
+                return;
+            default:
+                r32Var.f(canvas, rectF);
+                return;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pza pzaVar = new pza(this, this.a);
-        qza qzaVar = new qza();
-        qzaVar.b(400.0f);
-        qzaVar.a(1.0f);
-        pzaVar.m = qzaVar;
-        this.d = pzaVar;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.d();
-        this.d = null;
-    }
-
-    public void setLoadProgress(float f) {
-        this.c = f;
-        invalidate();
-    }
-
-    public void setLoadProgressAnimated(float f) {
-        pza pzaVar = this.d;
-        if (pzaVar == null) {
-            setLoadProgress(f);
-            return;
-        }
-        pzaVar.m.i = f * 100.0f;
-        pzaVar.h();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.b.setColor(gyb.u0(gyb.xi, this.e));
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,85 +1,112 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.view.Choreographer;
-import org.telegram.utils.twidget.z;
-import org.webrtc.RenderSynchronizer;
-public final class kv4 implements Choreographer.FrameCallback {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.Drawable;
+public final class kv4 extends Drawable {
+    public final Drawable a;
+    private final Path b;
+    public boolean c = true;
+    public final Paint d;
+    public final Paint e;
 
-    public kv4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public kv4(Context context, int i, int i2) {
+        this.a = context.getResources().getDrawable(i);
+        if (i2 >= 0) {
+            this.b = new Path();
+            Paint paint = new Paint(1);
+            this.d = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setColor(-16777216);
+            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+            paint.setPathEffect(new CornerPathEffect(cm.M(1.0f)));
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+            Paint paint2 = new Paint(1);
+            this.e = paint2;
+            paint2.setStyle(Paint.Style.FILL);
+            int[] iArr = j6c.l8;
+            paint2.setColor(j6c.v0(null, iArr[i2 % iArr.length], false));
+            paint2.setPathEffect(new CornerPathEffect(cm.M(1.0f)));
+            return;
+        }
+        this.b = null;
+        this.d = null;
+        this.e = null;
+    }
+
+    public final int a(float f) {
+        return cm.X1(f, getBounds().left, getBounds().right);
+    }
+
+    public final int b(float f) {
+        return cm.X1(f, getBounds().top, getBounds().bottom);
     }
 
     @Override
-    public final void doFrame(long j) {
-        boolean z;
-        boolean z2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                nv4 nv4Var = (nv4) obj;
-                if (nv4Var.G.get()) {
-                    long j2 = nv4Var.b;
-                    if (j2 == 0) {
-                        nv4Var.b = j;
-                    } else {
-                        int i = ((j - j2) > 1000000000L ? 1 : ((j - j2) == 1000000000L ? 0 : -1));
-                        int i2 = nv4Var.a;
-                        if (i >= 0) {
-                            nv4Var.c = i2;
-                            nv4Var.f = nv4Var.e.getAndSet(0);
-                            nv4Var.a = 0;
-                            nv4Var.b = j;
-                        } else {
-                            nv4Var.a = i2 + 1;
-                        }
-                    }
-                    Choreographer.getInstance().postFrameCallback(nv4Var.d);
-                    return;
-                }
-                return;
-            case 1:
-                fr6 fr6Var = (fr6) obj;
-                fr6Var.j = false;
-                fr6Var.e();
-                return;
-            case 2:
-                ((Runnable) obj).run();
-                return;
-            case 3:
-                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
-                return;
-            default:
-                z zVar = (z) obj;
-                zVar.J = false;
-                long j3 = zVar.v;
-                if (!zVar.A && j3 != 0 && zVar.o.compareAndSet(false, true)) {
-                    if (zVar.L && (zVar.r.getAndSet(false) | zVar.q.get())) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (zVar.L && zVar.p.getAndSet(false)) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (z2) {
-                        zVar.c0 = j;
-                    }
-                    zVar.Z = SystemClock.uptimeMillis();
-                    if (!zVar.a0) {
-                        zVar.a0 = true;
-                        zVar.a.postDelayed(zVar.b0, 5000L);
-                    }
-                    zVar.c.j(j3, ((float) (j - zVar.m)) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
-                    return;
-                }
-                return;
+    public final void draw(Canvas canvas) {
+        Path path = this.b;
+        Drawable drawable = this.a;
+        if (path != null) {
+            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, 255);
+            drawable.setBounds(getBounds());
+            drawable.draw(canvas);
+            boolean z = this.c;
+            Paint paint = this.d;
+            if (z) {
+                this.b.rewind();
+                this.b.moveTo(a(0.4871f), b(0.6025f));
+                this.b.lineTo(a(0.8974f), b(0.6025f));
+                this.b.lineTo(a(1.0f), b(0.7564f));
+                this.b.lineTo(a(0.8974f), b(0.9102f));
+                this.b.lineTo(a(0.4871f), b(0.9102f));
+                this.b.close();
+                this.c = false;
+                paint.setStrokeWidth(cm.M(3.0f));
+            }
+            canvas.drawPath(this.b, paint);
+            canvas.drawPath(this.b, this.e);
+            canvas.restore();
+            return;
         }
+        drawable.setBounds(getBounds());
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return this.a.getOpacity();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.c = true;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

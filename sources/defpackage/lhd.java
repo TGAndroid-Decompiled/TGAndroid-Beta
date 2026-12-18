@@ -1,123 +1,137 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Looper;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.ReentrantLock;
-public final class lhd implements thd, i65 {
-    public final ReentrantLock a;
-    public final Condition b;
-    public final Context c;
-    public final h65 d;
-    public final ehd e;
-    public final pt f;
-    public final HashMap i = new HashMap();
-    public final hh4 j;
-    public final pt k;
-    public final dy5 l;
-    public volatile jhd m;
-    public int n;
-    public final ghd o;
-    public final shd p;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class lhd {
+    public String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public int f;
+    public TLRPC.TL_wallPaper g;
+    public float h;
+    public final boolean i;
+    public final boolean j;
+    public TLRPC.WallPaper k;
+    public Bitmap l;
 
-    public lhd(Context context, ghd ghdVar, ReentrantLock reentrantLock, Looper looper, h65 h65Var, pt ptVar, hh4 hh4Var, pt ptVar2, dy5 dy5Var, ArrayList arrayList, shd shdVar) {
-        this.c = context;
-        this.a = reentrantLock;
-        this.d = h65Var;
-        this.f = ptVar;
-        this.j = hh4Var;
-        this.k = ptVar2;
-        this.l = dy5Var;
-        this.o = ghdVar;
-        this.p = shdVar;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((cjd) arrayList.get(i)).c = this;
+    public lhd(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
+        int i6;
+        int i7;
+        this.a = str;
+        this.b = i | (-16777216);
+        if (i2 == 0) {
+            i6 = 0;
+        } else {
+            i6 = i2 | (-16777216);
         }
-        this.e = new ehd(this, looper, (byte) 1);
-        this.b = reentrantLock.newCondition();
-        this.m = new lv8(this, (byte) 28);
-    }
-
-    @Override
-    public final void a() {
-        this.m.a();
-    }
-
-    @Override
-    public final boolean b(rjd rjdVar) {
-        return false;
-    }
-
-    @Override
-    public final void c() {
-        if (this.m.c1()) {
-            this.i.clear();
+        this.c = i6;
+        if (i3 == 0) {
+            i7 = 0;
+        } else {
+            i7 = i3 | (-16777216);
         }
+        this.d = i7;
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.f = i6 == 0 ? 45 : i5;
+        this.h = f;
+        this.i = z;
     }
 
-    @Override
-    public final void d(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        printWriter.append((CharSequence) str).append("mState=").println(this.m);
-        Iterator it = ((nt) this.k.keySet()).iterator();
-        while (it.hasNext()) {
-            ap apVar = (ap) it.next();
-            printWriter.append((CharSequence) str).append((CharSequence) apVar.c).println(":");
-            b65 b65Var = (b65) this.f.get(apVar.b);
-            n7f.h(b65Var);
-            b65Var.e(str.concat("  "), fileDescriptor, printWriter, strArr);
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.valueOf(this.b));
+        sb.append(this.c);
+        sb.append(this.d);
+        sb.append(this.e);
+        sb.append(this.f);
+        sb.append(this.h);
+        String str = this.a;
+        if (str == null) {
+            str = "";
         }
+        sb.append(str);
+        return Utilities.a(sb.toString());
     }
 
-    @Override
-    public final boolean f() {
-        return this.m instanceof xgd;
-    }
-
-    @Override
-    public final th0 g(th0 th0Var) {
-        th0Var.l();
-        return this.m.g(th0Var);
-    }
-
-    public final void h() {
-        this.a.lock();
-        try {
-            this.m = new lv8(this, (byte) 28);
-            this.m.x1();
-            this.b.signalAll();
-        } finally {
-            this.a.unlock();
+    public final String b() {
+        String str;
+        String str2;
+        String str3 = null;
+        int i = this.c;
+        if (i != 0) {
+            str = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & 255))).toLowerCase();
+        } else {
+            str = null;
         }
-    }
-
-    @Override
-    public final void onConnected(Bundle bundle) {
-        this.a.lock();
-        try {
-            this.m.O(bundle);
-        } finally {
-            this.a.unlock();
+        int i2 = this.b;
+        String lowerCase = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & 255))).toLowerCase();
+        int i3 = this.d;
+        if (i3 != 0) {
+            str2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & 255))).toLowerCase();
+        } else {
+            str2 = null;
         }
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
-        this.a.lock();
-        try {
-            this.m.J0(i);
-        } finally {
-            this.a.unlock();
+        int i4 = this.e;
+        if (i4 != 0) {
+            str3 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & 255))).toLowerCase();
         }
+        if (str != null) {
+            if (str2 != null) {
+                if (str3 != null) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(lowerCase);
+                    sb.append("~");
+                    sb.append(str);
+                    sb.append("~");
+                    sb.append(str2);
+                    lowerCase = y40.k(sb, "~", str3);
+                } else {
+                    lowerCase = lowerCase + "~" + str + "~" + str2;
+                }
+            } else {
+                String r = nk4.r(lowerCase, "-", str);
+                if (this.g != null) {
+                    StringBuilder l = y40.l(r, "&rotation=");
+                    l.append(cm.t1(this.f, true));
+                    lowerCase = l.toString();
+                } else {
+                    StringBuilder l2 = y40.l(r, "?rotation=");
+                    l2.append(cm.t1(this.f, true));
+                    lowerCase = l2.toString();
+                }
+            }
+        }
+        TLRPC.TL_wallPaper tL_wallPaper = this.g;
+        int i5 = ztc.w0;
+        if (tL_wallPaper != null) {
+            String str4 = "https://" + ep7.s1(i5).S2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase;
+            if (this.i) {
+                return str4.concat("&mode=motion");
+            }
+            return str4;
+        }
+        return ny6.o(ep7.s1(i5).S2, "/bg/", lowerCase, new StringBuilder("https://"));
     }
 
-    @Override
-    public final void e() {
+    public lhd(int i, int i2, int i3, int i4, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        this.c = i2 == 0 ? 0 : i2 | (-16777216);
+        this.d = i3 == 0 ? 0 : i3 | (-16777216);
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.h = 1.0f;
+        this.j = true;
+    }
+
+    public lhd(int i, int i2, int i3, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
+        this.c = i4;
+        this.f = i4 == 0 ? 0 : i3;
+        this.h = 1.0f;
     }
 }

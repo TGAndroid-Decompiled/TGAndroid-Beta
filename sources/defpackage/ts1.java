@@ -1,30 +1,31 @@
 package defpackage;
+public final class ts1 implements q7, jv1 {
+    public final zw1 a;
 
-import android.content.Context;
-public final class ts1 extends ag2 {
-    public final gw1 f;
-
-    public ts1(gw1 gw1Var, Context context) {
-        super(context);
-        this.f = gw1Var;
+    public ts1(zw1 zw1Var) {
+        this.a = zw1Var;
     }
 
     @Override
-    public final void a(boolean z) {
-        gw1 gw1Var = this.f;
-        gw1Var.E5();
-        gw1Var.C5();
-        gw1Var.F5();
-        gw1Var.G5();
-        nt1 nt1Var = gw1Var.Yb;
-        if (nt1Var != null) {
-            nt1Var.setTranslationY(gw1Var.V9 + getCurrentHeight());
-        }
-        if (z) {
-            gw1Var.fa = true;
-            gw1Var.Qc();
-            return;
-        }
-        gw1Var.K7();
+    public final void U() {
+        cba.d(new tn1(this.a, (byte) 0));
+    }
+
+    @Override
+    public final void u(String str) {
+        this.a.wa(str, false);
+    }
+
+    @Override
+    public final void z(int i) {
+        this.a.l(i, 0, true, 0, true, 0);
+    }
+
+    @Override
+    public final void w() {
+    }
+
+    @Override
+    public final void q(boolean z, boolean z2) {
     }
 }

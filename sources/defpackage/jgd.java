@@ -1,19 +1,13 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class jgd extends nfd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            sfd.b(parcel);
-            b((Bundle) sfd.a(parcel));
-            return true;
-        }
-        return false;
-    }
+import android.graphics.Bitmap;
+import java.util.List;
+public final class jgd {
+    public final Bitmap a;
+    public final List b;
 
-    public abstract void b(Bundle bundle);
+    public jgd(Bitmap bitmap, int i, List list) {
+        this.b = list;
+        this.a = bitmap;
+    }
 }

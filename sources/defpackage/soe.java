@@ -1,17 +1,19 @@
 package defpackage;
-public final class soe implements iz7 {
-    public static final soe a = new Object();
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class soe extends c4 {
+    public static final Parcelable.Creator<soe> CREATOR = new roe((byte) 8);
+    public final String a;
+
+    public soe(String str) {
+        this.a = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 2, this.a);
+        hkf.s(parcel, r);
     }
 }

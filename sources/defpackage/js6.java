@@ -1,92 +1,131 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class js6 {
-    public static final js6 j = new js6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final js6 k = new js6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final js6 l = new js6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final js6 m = new js6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public final double a;
-    public final double b;
-    public final double c;
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final double h;
-    public final double i;
+import android.view.View;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class js6 implements Runnable {
+    public final byte a;
+    public final ys6 b;
 
-    public js6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
-        this.a = d5;
-        this.b = d6;
-        this.c = d7;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = d8;
-        this.i = d9;
+    public js6(ys6 ys6Var, byte b) {
+        this.a = b;
+        this.b = ys6Var;
     }
 
-    public static js6 a(ByteBuffer byteBuffer) {
-        double d = k1f.d(byteBuffer);
-        double d2 = k1f.d(byteBuffer);
-        double c = k1f.c(byteBuffer);
-        return new js6(d, d2, k1f.d(byteBuffer), k1f.d(byteBuffer), c, k1f.c(byteBuffer), k1f.c(byteBuffer), k1f.d(byteBuffer), k1f.d(byteBuffer));
-    }
-
-    public final void b(ByteBuffer byteBuffer) {
-        l1f.b(byteBuffer, this.d);
-        l1f.b(byteBuffer, this.e);
-        l1f.a(byteBuffer, this.a);
-        l1f.b(byteBuffer, this.f);
-        l1f.b(byteBuffer, this.g);
-        l1f.a(byteBuffer, this.b);
-        l1f.b(byteBuffer, this.h);
-        l1f.b(byteBuffer, this.i);
-        l1f.a(byteBuffer, this.c);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        co2[] co2VarArr;
+        View view;
+        byte b = this.a;
+        int i = 0;
+        ys6 ys6Var = this.b;
+        switch (b) {
+            case 0:
+                ei9 ei9Var = ys6Var.K;
+                on2 on2Var = ys6Var.f;
+                byte b2 = ys6Var.l0;
+                if (b2 != 3 && (co2VarArr = on2Var.f) != null) {
+                    for (int length = co2VarArr.length - 1; length >= 0; length--) {
+                        if (length == 0 || on2Var.f[length].length() != 0) {
+                            on2Var.f[length].requestFocus();
+                            co2 co2Var = on2Var.f[length];
+                            co2Var.setSelection(co2Var.length());
+                            ys6Var.y0.V1(on2Var.f[length]);
+                        }
+                    }
+                }
+                bi9 bi9Var = ys6Var.a;
+                if (bi9Var != null) {
+                    bi9Var.start();
+                }
+                if (b2 == 15) {
+                    ei9Var.getAnimatedDrawable().J(0, false, false);
+                    ei9Var.getAnimatedDrawable().start();
+                    return;
+                }
+                return;
+            case 1:
+                cm.f3(new js6(ys6Var, (byte) 6));
+                return;
+            case 2:
+                er6 er6Var = ys6Var.x;
+                ys6Var.w0 = false;
+                while (true) {
+                    co2[] co2VarArr2 = ys6Var.f.f;
+                    if (i < co2VarArr2.length) {
+                        co2VarArr2[i].B(0.0f);
+                        i++;
+                    } else {
+                        if (ys6Var.l0 == 15) {
+                            view = ys6Var.J;
+                        } else {
+                            view = ys6Var.H;
+                        }
+                        if (er6Var.getCurrentView() != view) {
+                            er6Var.showNext();
+                            return;
+                        }
+                        return;
+                    }
+                }
+            case 3:
+                cm.f3(new js6(ys6Var, (byte) 4));
+                return;
+            case 4:
+                ei9 ei9Var2 = ys6Var.s;
+                ei9Var2.setAutoRepeat(true);
+                bi9 bi9Var2 = ys6Var.U;
+                bi9Var2.J(0, false, false);
+                bi9Var2.G(1);
+                ei9Var2.setAnimation(bi9Var2);
+                ei9Var2.d();
+                return;
+            case 5:
+                try {
+                    ys6Var.y0.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ys6Var.getContext());
+                String M0 = on6.M0(2131742217, null);
+                ee eeVar = alertDialog$Builder.a;
+                eeVar.V = M0;
+                eeVar.X = on6.a0(null, null, 2131752509, cyb.i(new StringBuilder("+"), ys6Var.d, om8.g()));
+                alertDialog$Builder.j(on6.M0(2131747437, null), null);
+                eeVar.setOnDismissListener(new ts6(ys6Var, (byte) 1));
+                alertDialog$Builder.o();
+                return;
+            case 6:
+                bi9 bi9Var3 = ys6Var.V;
+                bi9Var3.v0 = new js6(ys6Var, (byte) 8);
+                ei9 ei9Var3 = ys6Var.s;
+                ei9Var3.setAutoRepeat(false);
+                bi9Var3.J(0, false, false);
+                ei9Var3.setAnimation(bi9Var3);
+                ei9Var3.d();
+                return;
+            case 7:
+                ys6Var.postDelayed(new js6(ys6Var, (byte) 9), 150L);
+                return;
+            case 8:
+                cm.f3(new js6(ys6Var, (byte) 10));
+                return;
+            case 9:
+                on2 on2Var2 = ys6Var.f;
+                on2Var2.e = false;
+                on2Var2.f[0].requestFocus();
+                while (true) {
+                    co2[] co2VarArr3 = on2Var2.f;
+                    if (i < co2VarArr3.length) {
+                        co2VarArr3[i].B(0.0f);
+                        i++;
+                    } else {
+                        return;
+                    }
+                }
+            default:
+                ei9 ei9Var4 = ys6Var.s;
+                ei9Var4.setAutoRepeat(false);
+                ei9Var4.setAnimation(ys6Var.a);
+                return;
         }
-        if (obj == null || js6.class != obj.getClass()) {
-            return false;
-        }
-        js6 js6Var = (js6) obj;
-        if (Double.compare(js6Var.d, this.d) == 0 && Double.compare(js6Var.e, this.e) == 0 && Double.compare(js6Var.f, this.f) == 0 && Double.compare(js6Var.g, this.g) == 0 && Double.compare(js6Var.h, this.h) == 0 && Double.compare(js6Var.i, this.i) == 0 && Double.compare(js6Var.a, this.a) == 0 && Double.compare(js6Var.b, this.b) == 0 && Double.compare(js6Var.c, this.c) == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long doubleToLongBits = Double.doubleToLongBits(this.a);
-        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
-        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
-        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
-        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
-        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
-        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
-        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
-        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
-        return (((((((((((((((((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)))) * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)))) * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)))) * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)))) * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)))) * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)))) * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)))) * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
-    }
-
-    public final String toString() {
-        if (equals(j)) {
-            return "Rotate 0°";
-        }
-        if (equals(k)) {
-            return "Rotate 90°";
-        }
-        if (equals(l)) {
-            return "Rotate 180°";
-        }
-        if (equals(m)) {
-            return "Rotate 270°";
-        }
-        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
     }
 }

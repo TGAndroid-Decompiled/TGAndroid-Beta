@@ -1,84 +1,95 @@
 package defpackage;
 
-import android.os.Parcelable;
-import com.google.android.gms.cast.MediaError;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.identity.intents.model.UserAddress;
-public final class hpd implements Parcelable.Creator {
-    public final byte a;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
+import java.io.IOException;
+public final class hpd implements Continuation {
+    public static void a() {
+        throw new UnsupportedOperationException();
+    }
 
-    public hpd(byte b) {
-        this.a = b;
+    public static void b(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
+    }
+
+    public static void c(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void d(int i, int i2, Throwable th) {
+        throw new zzdm(i, i2, th);
+    }
+
+    public static void e(int i, Object obj) {
+        String obj2 = obj.toString();
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
+    }
+
+    public static void f(int i, String str) {
+        throw new IllegalStateException(str + i);
+    }
+
+    public static void g(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
+    }
+
+    public static void h(String str) {
+        throw new IOException(str);
+    }
+
+    public static void i(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static void j() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
+    }
+
+    public static void k(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    }
+
+    public static void l(String str) {
+        throw new zzsx(str);
     }
 
     @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hpd.createFromParcel(android.os.Parcel):java.lang.Object");
-    }
-
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new a63[i];
-            case 1:
-                return new i79[i];
-            case 2:
-                return new j79[i];
-            case 3:
-                return new kpd[i];
-            case 4:
-                return new qpd[i];
-            case 5:
-                return new mm9[i];
-            case 6:
-                return new zpd[i];
-            case 7:
-                return new fqd[i];
-            case 8:
-                return new k4c[i];
-            case 9:
-                return new m4c[i];
-            case 10:
-                return new nz[i];
-            case 11:
-                return new UserAddress[i];
-            case 12:
-                return new l84[i];
-            case 13:
-                return new pkd[i];
-            case 14:
-                return new ig0[i];
-            case 15:
-                return new skd[i];
-            case 16:
-                return new xkd[i];
-            case 17:
-                return new d3e[i];
-            case 18:
-                return new yb4[i];
-            case 19:
-                return new da[i];
-            case 20:
-                return new emc[i];
-            case 21:
-                return new fmc[i];
-            case 22:
-                return new jnc[i];
-            case 23:
-                return new knc[i];
-            case 24:
-                return new rsd[i];
-            case 25:
-                return new kud[i];
-            case 26:
-                return new x86[i];
-            case 27:
-                return new nvd[i];
-            case 28:
-                return new MediaError[i];
-            default:
-                return new MediaInfo[i];
+    public final Object then(Task task) {
+        int i;
+        Task forException;
+        String message;
+        task.getClass();
+        pk4 pk4Var = pk4.e;
+        boolean isSuccessful = task.isSuccessful();
+        hj0 hj0Var = nqd.b;
+        if (isSuccessful) {
+            hj0Var.a("Successfully completed the operation", new Object[0]);
+            Task forResult = Tasks.forResult(pk4Var.invoke(task.getResult()));
+            forResult.getClass();
+            return forResult;
         }
+        Log.e(hj0Var.b, hj0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
+        Exception exception = task.getException();
+        if (exception != null && (message = exception.getMessage()) != null && cvb.f(0, 2, message, "test_number_token is invalid") >= 0) {
+            hj0Var.a("Backend rejected the test number token.", new Object[0]);
+            forException = Tasks.forException(new wp4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
+        } else {
+            if (exception instanceof cp) {
+                i = ((cp) exception).getStatus().a;
+            } else {
+                i = 55501;
+            }
+            forException = Tasks.forException(new wp4(i, "Failed to fetch the Verification Support Info"));
+        }
+        forException.getClass();
+        return forException;
     }
 }

@@ -1,36 +1,59 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class ewa implements zx5 {
-    public final mq7 a = new mq7();
-    public final ekd b = new ekd((byte) 7);
-    public final c09 c = new c09(new fqb(2, null), (byte) 9);
+import android.content.Context;
+import android.view.View;
+public final class ewa extends yqc {
+    public static final int b = 0;
 
-    public ewa(String str) {
+    static {
+        yqc.h(new yqc());
+    }
+
+    public static zqc i(g07 g07Var, zvc zvcVar) {
+        zqc M = zqc.M(ewa.class);
+        M.H = g07Var;
+        M.I = zvcVar;
+        return M;
     }
 
     @Override
-    public final Object a(ib3 ib3Var) {
-        return new Integer(((AtomicInteger) this.b.a).incrementAndGet());
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        fwa fwaVar = (fwa) view;
+        Object obj = zqcVar.H;
+        if (obj instanceof ug7) {
+            fwaVar.f((ug7) obj, z);
+        } else if (obj instanceof g07) {
+            g07 g07Var = (g07) obj;
+            fwaVar.setTag(g07Var);
+            fwaVar.f(g07Var.e, z);
+        }
+        Object obj2 = zqcVar.I;
+        if (obj2 instanceof zvc) {
+            fwaVar.setNeedPlayMessageListener((zvc) obj2);
+        }
+        fwaVar.e(zqcVar.e, false);
     }
 
     @Override
-    public final Object b(qz2 qz2Var) {
-        return new Integer(((AtomicInteger) this.b.a).get());
+    public final boolean c(zqc zqcVar, zqc zqcVar2) {
+        if (zqcVar.d == zqcVar2.d && zqcVar.H == zqcVar2.H) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final java.lang.Object c(defpackage.vv4 r7, defpackage.qz2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ewa.c(vv4, qz2):java.lang.Object");
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        fwa fwaVar = new fwa(0, f6cVar, context);
+        fwaVar.setCheckForButtonPress(true);
+        return fwaVar;
     }
 
     @Override
-    public final kq4 d() {
-        return this.c;
-    }
-
-    @Override
-    public final java.lang.Object e(defpackage.jw4 r6, defpackage.qz2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ewa.e(jw4, qz2):java.lang.Object");
+    public final boolean e(zqc zqcVar, zqc zqcVar2) {
+        if (zqcVar.d == zqcVar2.d && zqcVar.H == zqcVar2.H) {
+            return true;
+        }
+        return false;
     }
 }

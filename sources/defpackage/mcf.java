@@ -1,33 +1,33 @@
 package defpackage;
-public final class mcf {
-    public final kte a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+public final class mcf extends dse {
+    private static final mcf zzb;
+    private int zzd;
+    private int zze;
 
-    public mcf(kte kteVar, String str, Object[] objArr) {
-        this.a = kteVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
+    static {
+        ?? dseVar = new dse();
+        zzb = dseVar;
+        dse.k(mcf.class, dseVar);
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new fqe(zzb);
+                }
+                return new dse();
             }
+            return new v0f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", yge.g});
         }
+        return (byte) 1;
     }
 }

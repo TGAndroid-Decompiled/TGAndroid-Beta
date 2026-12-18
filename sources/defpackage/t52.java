@@ -1,74 +1,59 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-public final class t52 implements TextWatcher {
-    public final byte a = 0;
-    public boolean b;
-    public final TextView c;
+import java.io.File;
+import java.util.Comparator;
+public final class t52 implements Comparator {
+    public final byte a;
+    public final j62 b;
 
-    public t52(s52 s52Var, TextView textView) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(s52Var.getText());
+    public t52(j62 j62Var, byte b) {
+        this.a = b;
+        this.b = j62Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        int i = 2131754479;
-        TextView textView = this.c;
+        j62 j62Var = this.b;
+        c62 c62Var = (c62) obj;
+        c62 c62Var2 = (c62) obj2;
         switch (b) {
             case 0:
-                boolean isEmpty = TextUtils.isEmpty(editable);
-                if (isEmpty != this.b) {
-                    this.b = isEmpty;
-                    if (isEmpty) {
-                        i = 2131745963;
+                File file = c62Var.f;
+                if (file != null) {
+                    if (c62Var2.f == null) {
+                        return 1;
                     }
-                    textView.setText(ki6.M0(i, null));
-                    return;
+                    boolean isDirectory = file.isDirectory();
+                    if (isDirectory != c62Var2.f.isDirectory()) {
+                        if (!isDirectory) {
+                            return 1;
+                        }
+                    } else if (!isDirectory && !j62Var.t0) {
+                        int i = (c62Var.f.lastModified() > c62Var2.f.lastModified() ? 1 : (c62Var.f.lastModified() == c62Var2.f.lastModified() ? 0 : -1));
+                        if (i == 0) {
+                            return 0;
+                        }
+                        if (i <= 0) {
+                            return 1;
+                        }
+                    } else {
+                        return c62Var.f.getName().compareToIgnoreCase(c62Var2.f.getName());
+                    }
                 }
-                return;
+                return -1;
             default:
-                boolean isEmpty2 = TextUtils.isEmpty(editable);
-                if (isEmpty2 != this.b) {
-                    this.b = isEmpty2;
-                    if (isEmpty2) {
-                        i = 2131745963;
-                    }
-                    textView.setText(ki6.M0(i, null));
-                    return;
+                if (j62Var.t0) {
+                    return c62Var.f.getName().compareToIgnoreCase(c62Var2.f.getName());
                 }
-                return;
+                int i2 = (c62Var.f.lastModified() > c62Var2.f.lastModified() ? 1 : (c62Var.f.lastModified() == c62Var2.f.lastModified() ? 0 : -1));
+                if (i2 == 0) {
+                    return 0;
+                }
+                if (i2 <= 0) {
+                    return 1;
+                }
+                return -1;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public t52(s52 s52Var, TextView textView, byte b) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(s52Var.getText());
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

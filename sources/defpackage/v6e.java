@@ -1,78 +1,55 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.util.AbstractCollection;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.Arrays;
-import java.util.Collection;
-public abstract class v6e extends AbstractCollection implements Serializable {
-    public static final Object[] a = new Object[0];
+public final class v6e extends c4 {
+    public static final Parcelable.Creator<v6e> CREATOR = new k6e((byte) 18);
+    public final boolean a;
+    public final long b;
+    public final long c;
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public v6e(long j, long j2, boolean z) {
+        this.a = z;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public abstract int i();
-
-    public int j() {
-        return 0;
-    }
-
-    public boolean k() {
-        return true;
-    }
-
-    public abstract Object[] l();
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] l = l();
-            if (l == null) {
-                objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size);
-            } else {
-                return Arrays.copyOfRange(l, j(), i(), objArr.getClass());
-            }
-        } else if (length > size) {
-            objArr[size] = null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        h(objArr);
-        return objArr;
+        if (obj instanceof v6e) {
+            v6e v6eVar = (v6e) obj;
+            if (this.a == v6eVar.a && this.b == v6eVar.b && this.c == v6eVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
+        sb.append(this.a);
+        sb.append(",collectForDebugStartTimeMillis: ");
+        sb.append(this.b);
+        sb.append(",collectForDebugExpiryTimeMillis: ");
+        return ny6.p(sb, this.c, "]");
     }
 
     @Override
-    public final Object[] toArray() {
-        return toArray(a);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        hkf.q(parcel, 2, 8);
+        parcel.writeLong(this.c);
+        hkf.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        hkf.s(parcel, r);
     }
 }

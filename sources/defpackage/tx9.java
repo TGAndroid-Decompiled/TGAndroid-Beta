@@ -1,98 +1,144 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.io.File;
-import java.io.IOException;
-public final class tx9 implements Runnable {
-    public final byte a;
-    public final iy9 b;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class tx9 implements d2a {
+    public final ky9 a;
 
-    public tx9(iy9 iy9Var, byte b) {
-        this.a = b;
-        this.b = iy9Var;
+    public tx9(ky9 ky9Var) {
+        this.a = ky9Var;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                iy9 iy9Var = this.b;
-                cx9 cx9Var = iy9Var.V;
-                File file = iy9Var.W;
-                if (cx9Var != null) {
-                    try {
-                        synchronized (cx9Var) {
-                            cx9Var.x = true;
-                            try {
-                                cx9Var.g();
-                            } finally {
-                                cx9Var.x = false;
-                            }
-                        }
-                    } catch (IOException unused) {
-                    }
-                    l9f.c(cx9Var.a);
-                }
-                if (file != null) {
-                    l9f.c(file);
-                    return;
-                }
-                return;
+    public final int a(mm0 mm0Var) {
+        float f;
+        int i;
+        ArrayList arrayList = this.a.x3;
+        int indexOf = arrayList.indexOf(mm0Var);
+        if (indexOf >= 0 && (i = indexOf + 1) < arrayList.size() && ((mm0) arrayList.get(i)).c > 0) {
+            f = 5.0f;
+        } else {
+            f = 11.0f;
+        }
+        return cm.M(f);
+    }
+
+    public final int b(mm0 mm0Var) {
+        float f;
+        ArrayList arrayList = this.a.x3;
+        int indexOf = arrayList.indexOf(mm0Var);
+        if (indexOf > 0 && ((mm0) arrayList.get(indexOf - 1)).c > 0) {
+            f = 2.0f;
+        } else {
+            f = 8.0f;
+        }
+        return cm.M(f);
+    }
+
+    public final void c(mm0 mm0Var, int i) {
+        ky9 ky9Var = this.a;
+        iy9 iy9Var = ky9Var.t3;
+        if (i == 7) {
+            ky9Var.b5(mm0Var, new TL_iv.pageBlockButtonRow(), 0, 0, false, false);
+            return;
+        }
+        ky9Var.n4 = null;
+        ky9Var.o4 = mm0Var;
+        xw9 xw9Var = ky9Var.V3;
+        if (xw9Var != null) {
+            xw9Var.d();
+        }
+        if (mm0Var != null) {
+            g2a.c(mm0Var.b, "");
+            View J1 = ky9Var.J1(mm0Var);
+            if (J1 instanceof g2a) {
+                ((g2a) J1).getEditText().setTextSilently("");
+            }
+        }
+        xw9 xw9Var2 = ky9Var.V3;
+        if (xw9Var2 != null) {
+            xw9Var2.h();
+        }
+        switch (i) {
             case 1:
-                iy9 iy9Var2 = this.b;
-                if (iy9Var2.b0 == 3) {
-                    iy9Var2.q();
-                    return;
-                }
+                iy9Var.m(3);
                 return;
             case 2:
-                iy9 iy9Var3 = this.b;
-                int i = iy9Var3.b0;
-                if (i == 2 || i == 6) {
-                    iy9Var3.K = SystemClock.elapsedRealtime();
-                    tw9 tw9Var = iy9Var3.m;
-                    tw9Var.b("recording started: retainedDurationMs=" + iy9Var3.J);
-                    iy9Var3.x(3);
-                    long j = ((long) iy9Var3.r) - iy9Var3.J;
-                    if (j > 0 && !iy9Var3.E) {
-                        iy9Var3.i.postDelayed(iy9Var3.Y, j);
+                iy9Var.m(6);
+                return;
+            case 3:
+                ta2.o0(ky9Var.getContext(), "", new nx9(ky9Var, (byte) 0), ky9Var.s3);
+                return;
+            case 4:
+            case 5:
+                iy9Var.m(1);
+                return;
+            case 6:
+                ky9Var.w3();
+                return;
+            default:
+                return;
+        }
+    }
+
+    public final void d(mm0 mm0Var, TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
+        boolean z3;
+        boolean z4 = pageBlock instanceof TL_iv.pageBlockBlockquote;
+        ky9 ky9Var = this.a;
+        if (z4) {
+            if (mm0Var == null) {
+                mm0Var = ky9Var.h5();
+            }
+            if (mm0Var != null) {
+                ArrayList arrayList = mm0Var.k;
+                if (ky9Var.x3.indexOf(mm0Var) >= 0 && !ky9.A3(mm0Var) && !mm0Var.i) {
+                    xw9 xw9Var = ky9Var.V3;
+                    if (xw9Var != null) {
+                        xw9Var.d();
+                    }
+                    if (arrayList.isEmpty() && !g2a.n(mm0Var.b)) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    if (z3) {
+                        TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                        pageblockblockquote.caption = new TL_iv.textEmpty();
+                        mm0Var.b = pageblockblockquote;
+                    } else {
+                        if (g2a.n(mm0Var.b)) {
+                            long a = hv9.a();
+                            TL_iv.RichText h = g2a.h(mm0Var.b);
+                            if (h != null && !(h instanceof TL_iv.textEmpty)) {
+                                ky9Var.y3.put(Long.valueOf(a), h);
+                            }
+                            arrayList.add(Long.valueOf(a));
+                        }
+                        mm0Var.b = new TL_iv.pageBlockParagraph();
+                        arrayList.add(Long.valueOf(hv9.a()));
+                    }
+                    ky9Var.A4();
+                    if (z3 && (ky9Var.findFocus() instanceof yv9)) {
+                        ky9Var.a2();
+                        xw9 xw9Var2 = ky9Var.V3;
+                        if (xw9Var2 != null) {
+                            xw9Var2.h();
+                        }
+                        ky9Var.g3(mm0Var);
                         return;
                     }
-                    iy9Var3.E = false;
-                    iy9Var3.q();
+                    ky9Var.k3.O(false);
+                    xw9 xw9Var3 = ky9Var.V3;
+                    if (xw9Var3 != null) {
+                        xw9Var3.h();
+                    }
+                    ky9Var.post(new ox9(ky9Var, mm0Var, (byte) 5));
                     return;
                 }
                 return;
-            default:
-                iy9 iy9Var4 = this.b;
-                iy9Var4.F = false;
-                tw9 tw9Var2 = iy9Var4.m;
-                tw9Var2.b("recording segment stopped: state=" + ss9.A(iy9Var4.b0) + ", retainedDurationMs=" + iy9Var4.J);
-                if (iy9Var4.D) {
-                    iy9Var4.D = false;
-                    iy9Var4.i();
-                    return;
-                } else if (iy9Var4.B) {
-                    iy9Var4.B = false;
-                    boolean z = iy9Var4.C;
-                    iy9Var4.j.execute(new qi7(iy9Var4, iy9Var4.V, z, iy9Var4.U, (byte) 13));
-                    return;
-                } else if (iy9Var4.b0 == 4) {
-                    try {
-                        File d = iy9Var4.d("round_video_preview_");
-                        iy9Var4.W = d;
-                        iy9Var4.O = System.nanoTime();
-                        tw9 tw9Var3 = iy9Var4.m;
-                        tw9Var3.b("preview snapshot started: file=" + d.getName());
-                        iy9Var4.j.execute(new hq9(iy9Var4, iy9Var4.V, d, (byte) 7));
-                        return;
-                    } catch (IOException e) {
-                        iy9Var4.h(e);
-                        return;
-                    }
-                } else {
-                    return;
-                }
+            }
+            return;
         }
+        ky9Var.b5(mm0Var, pageBlock, i, i2, z, z2);
     }
 }

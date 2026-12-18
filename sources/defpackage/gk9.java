@@ -1,17 +1,18 @@
 package defpackage;
-public final class gk9 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public gk9(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public interface gk9 {
+    boolean A();
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gk9.run():void");
-    }
+    boolean E();
+
+    void K(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+
+    void O();
+
+    boolean S();
+
+    void z(View view, vk9 vk9Var, boolean z, boolean z2);
 }

@@ -1,125 +1,57 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-public final class obd {
-    public long A;
-    public boolean B;
-    public boolean C;
-    public int D;
-    public int E;
-    public int F;
-    public int G;
-    public double H;
-    public double I;
-    public double J;
-    public long K;
-    public boolean L;
-    public int M;
-    public boolean N;
-    public final Runnable O;
-    public final String a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
-    public final boolean i;
-    public final boolean j;
-    public final boolean k;
-    public final long l;
-    public final String m;
-    public final long n;
-    public final boolean o;
-    public at0 p;
-    public String q;
-    public String r;
-    public long s;
-    public TLRPC.TL_messageMediaWidget t;
-    public String u;
-    public xbd v;
-    public mv9 w;
-    public final ArrayList x;
-    public mv9 y;
-    public int z;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class obd extends FrameLayout implements c6c {
+    public final f6c a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
 
-    public obd(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
-        boolean z2;
-        boolean z3;
-        this.x = new ArrayList();
-        this.O = new i2d(this, (byte) 13);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-        this.n = j2;
-        this.e = Math.max(0, tL_messageMediaWidget.width);
-        this.f = Math.max(0, tL_messageMediaWidget.height);
-        this.g = tL_messageMediaWidget.payload;
-        this.k = z;
-        boolean z4 = true;
-        if (!z && tL_messageMediaWidget.is_copy) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.h = z2;
-        if (!z && tL_messageMediaWidget.can_query && i2 > 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.i = z3;
-        this.j = (z || !tL_messageMediaWidget.background_query || i2 <= 0) ? false : z4;
-        this.l = tL_messageMediaWidget.widget_id;
-        String str2 = null;
-        if (!z && !z2) {
-            if (si3.D(j)) {
-                str2 = "private";
-            } else {
-                TLRPC.Chat M0 = oj7.s1(i).M0(Long.valueOf(-j));
-                if (M0 != null) {
-                    str2 = !bf2.T(M0) ? "group" : M0.megagroup ? "supergroup" : "channel";
-                }
-            }
-        }
-        this.m = str2;
-        this.t = tL_messageMediaWidget;
-        this.q = rbd.D(tL_messageMediaWidget.chat_data);
-        this.r = rbd.D(tL_messageMediaWidget.public_data);
-        this.s = tL_messageMediaWidget.public_data_hash;
-        this.o = false;
+    public obd(Context context, f6c f6cVar) {
+        super(context);
+        this.a = f6cVar;
+        setPadding(cm.M(36.0f), cm.M(8.0f), cm.M(36.0f), cm.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, zdf.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, zdf.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        xv2.t(textView, 1, 14.0f);
+        TextView m = wz8.m(linearLayout, textView, zdf.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, zdf.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
     }
 
-    public final String a() {
-        long j = this.c;
-        return rbd.C(this.b, this.d, j);
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
     }
 
-    public obd(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
-        this.x = new ArrayList();
-        this.O = new i2d(this, (byte) 13);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = 0;
-        this.n = j;
-        this.e = 0;
-        this.f = 0;
-        this.g = tL_botProfileWidget.payload;
-        this.k = false;
-        this.h = false;
-        this.i = tL_botProfileWidget.can_query;
-        this.j = tL_botProfileWidget.background_query;
-        this.l = 0L;
-        this.m = null;
-        this.t = null;
-        this.q = rbd.D(tL_botProfileWidget.chat_data);
-        this.r = rbd.D(tL_botProfileWidget.public_data);
-        this.s = tL_botProfileWidget.public_data_hash;
-        this.o = true;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.A6));
+        hashSet.add(Integer.valueOf(j6c.t6));
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = j6c.A6;
+        f6c f6cVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(j6c.u0(i, f6cVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(j6c.u0(i, f6cVar));
+        this.d.setTextColor(j6c.u0(j6c.t6, f6cVar));
     }
 }

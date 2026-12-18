@@ -1,89 +1,60 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.Window;
-public class sdd extends sef {
-    public final Window a;
-    public final nx8 b;
+public final class sdd extends View {
+    public final zdd a;
 
-    public sdd(Window window, nx8 nx8Var) {
-        this.a = window;
-        this.b = nx8Var;
+    public sdd(zdd zddVar, Context context) {
+        super(context);
+        this.a = zddVar;
     }
 
     @Override
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((lv8) this.b.b).v2();
-                        }
-                    } else {
-                        h(2);
-                    }
+    public final void onDraw(Canvas canvas) {
+        float pow;
+        float f;
+        Canvas canvas2;
+        float f2;
+        float f3;
+        zdd zddVar = this.a;
+        if (zddVar.c1 > 0.0f) {
+            boolean z = zddVar.b1;
+            float f4 = zddVar.Y0;
+            if (z) {
+                pow = cyb.B(f4, 2.0f, 3.0f, f4 * f4);
+            } else {
+                pow = 1.0f - ((float) Math.pow(1.0f - f4, 4.0d));
+            }
+            boolean z2 = zddVar.b1;
+            if (!z2 && pow < 1.0f) {
+                f = zddVar.c1 * 1.2f * pow;
+            } else {
+                f = -1.0f;
+            }
+            float f5 = f;
+            ydd yddVar = zddVar.W0;
+            if (yddVar != null && pow < 1.0f) {
+                if (z2) {
+                    f3 = 1.0f - pow;
                 } else {
-                    h(4);
+                    f3 = 1.0f;
                 }
+                canvas2 = canvas;
+                zddVar.t(canvas2, yddVar, f3, f5, true);
+            } else {
+                canvas2 = canvas;
+            }
+            ydd yddVar2 = zddVar.X0;
+            if (yddVar2 != null) {
+                if (zddVar.b1) {
+                    f2 = pow;
+                } else {
+                    f2 = 1.0f;
+                }
+                zddVar.t(canvas2, yddVar2, f2, f5, false);
             }
         }
-    }
-
-    @Override
-    public final boolean c() {
-        if ((this.a.getDecorView().getSystemUiVisibility() & 8192) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void e(boolean z) {
-        if (z) {
-            Window window = this.a;
-            window.clearFlags(67108864);
-            window.addFlags(Integer.MIN_VALUE);
-            h(8192);
-            return;
-        }
-        i(8192);
-    }
-
-    @Override
-    public final void f() {
-        this.a.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(4096);
-    }
-
-    @Override
-    public final void g() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((lv8) this.b.b).P2();
-                        }
-                    } else {
-                        i(2);
-                    }
-                } else {
-                    i(4);
-                    this.a.clearFlags(1024);
-                }
-            }
-        }
-    }
-
-    public final void h(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

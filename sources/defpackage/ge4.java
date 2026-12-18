@@ -1,39 +1,15 @@
 package defpackage;
-public final class ge4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final fe4 j;
+public abstract class ge4 {
+    public static final fe4 a = new Object();
+    public static final fe4 b;
 
-    public ge4(long j, int i, long j2, float f, float f2, float f3, float f4, fe4 fe4Var) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = f;
-        this.g = f2;
-        this.h = f3;
-        this.i = f4;
-        this.j = fe4Var;
-    }
-
-    public final String a() {
-        Object valueOf;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.c);
-        sb.append(":");
-        long j = this.d;
-        if (j != 0) {
-            valueOf = g37.n(j, "g");
-        } else {
-            valueOf = Integer.valueOf(this.e);
+    static {
+        oc9 oc9Var = oc9.c;
+        fe4 fe4Var = null;
+        try {
+            fe4Var = (fe4) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        sb.append(valueOf);
-        return sb.toString();
+        b = fe4Var;
     }
 }

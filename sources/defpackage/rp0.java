@@ -1,172 +1,91 @@
 package defpackage;
 
-import android.app.Activity;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class rp0 extends FrameLayout {
-    public final up0 a;
+public final class rp0 implements ck, n4b, jb2, s94 {
+    public final zp0 a;
 
-    public rp0(up0 up0Var, Activity activity) {
-        super(activity);
-        this.a = up0Var;
-        setWillNotDraw(false);
-        sp0 sp0Var = new sp0(up0Var, getContext());
-        sp0 sp0Var2 = new sp0(up0Var, getContext());
-        sp0 sp0Var3 = new sp0(up0Var, getContext());
-        sp0Var.b(2131231088, ki6.M0(2131753651, null));
-        sp0Var2.b(2131231121, ki6.M0(2131749291, null));
-        sp0Var3.b(2131231131, ki6.M0(2131750789, null));
-        sp0Var.setOnClickListener(new View.OnClickListener(this) {
-            public final rp0 b;
+    public rp0(zp0 zp0Var) {
+        this.a = zp0Var;
+    }
 
-            {
-                this.b = this;
-            }
+    @Override
+    public final void B(int i, int i2, boolean z) {
+        zp0 zp0Var = this.a;
+        zp0Var.g2 = i * 1000;
+        zp0Var.a1(false, true);
+    }
 
-            @Override
-            public final void onClick(View view) {
-                cyb cybVar;
-                byte b = r2;
-                rp0 rp0Var = this.b;
-                switch (b) {
-                    case 0:
-                        up0 up0Var2 = rp0Var.a;
-                        long j = up0Var2.S;
-                        ii1 ii1Var = up0Var2.V;
-                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = up0Var2.U;
-                        int i = eb6.N2;
-                        if (ii1Var != null && tL_premium_boostsStatus != null && up0Var2.getParentActivity() != null) {
-                            eb6 eb6Var = new eb6(19, up0Var2.getCurrentAccount(), up0Var2.getResourceProvider(), up0Var2.getParentActivity(), up0Var2);
-                            eb6Var.m1(ii1Var);
-                            eb6Var.l1(tL_premium_boostsStatus, true);
-                            eb6Var.n1(j);
-                            eb6Var.X1 = null;
-                            up0Var2.showDialog(eb6Var);
-                            return;
-                        }
-                        return;
-                    case 1:
-                        up0 up0Var3 = rp0Var.a;
-                        up0Var3.z0(true);
-                        long j2 = up0Var3.S;
-                        cybVar = ((e) up0Var3).resourceProvider;
-                        mo0.y0(up0Var3, cybVar, j2, null);
-                        mo0.k1.G0 = new o1(rp0Var, (byte) 5);
-                        return;
-                    default:
-                        up0 up0Var4 = rp0Var.a;
-                        eb6 eb6Var2 = new eb6(31, up0Var4.T, up0Var4.getResourceProvider(), rp0Var.getContext(), up0Var4);
-                        eb6Var2.l1(up0Var4.U, true);
-                        eb6Var2.n1(up0Var4.S);
-                        up0Var4.showDialog(eb6Var2);
-                        return;
-                }
-            }
-        });
-        sp0Var2.setOnClickListener(new View.OnClickListener(this) {
-            public final rp0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                cyb cybVar;
-                byte b = r2;
-                rp0 rp0Var = this.b;
-                switch (b) {
-                    case 0:
-                        up0 up0Var2 = rp0Var.a;
-                        long j = up0Var2.S;
-                        ii1 ii1Var = up0Var2.V;
-                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = up0Var2.U;
-                        int i = eb6.N2;
-                        if (ii1Var != null && tL_premium_boostsStatus != null && up0Var2.getParentActivity() != null) {
-                            eb6 eb6Var = new eb6(19, up0Var2.getCurrentAccount(), up0Var2.getResourceProvider(), up0Var2.getParentActivity(), up0Var2);
-                            eb6Var.m1(ii1Var);
-                            eb6Var.l1(tL_premium_boostsStatus, true);
-                            eb6Var.n1(j);
-                            eb6Var.X1 = null;
-                            up0Var2.showDialog(eb6Var);
-                            return;
-                        }
-                        return;
-                    case 1:
-                        up0 up0Var3 = rp0Var.a;
-                        up0Var3.z0(true);
-                        long j2 = up0Var3.S;
-                        cybVar = ((e) up0Var3).resourceProvider;
-                        mo0.y0(up0Var3, cybVar, j2, null);
-                        mo0.k1.G0 = new o1(rp0Var, (byte) 5);
-                        return;
-                    default:
-                        up0 up0Var4 = rp0Var.a;
-                        eb6 eb6Var2 = new eb6(31, up0Var4.T, up0Var4.getResourceProvider(), rp0Var.getContext(), up0Var4);
-                        eb6Var2.l1(up0Var4.U, true);
-                        eb6Var2.n1(up0Var4.S);
-                        up0Var4.showDialog(eb6Var2);
-                        return;
-                }
-            }
-        });
-        sp0Var3.setOnClickListener(new View.OnClickListener(this) {
-            public final rp0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                cyb cybVar;
-                byte b = r2;
-                rp0 rp0Var = this.b;
-                switch (b) {
-                    case 0:
-                        up0 up0Var2 = rp0Var.a;
-                        long j = up0Var2.S;
-                        ii1 ii1Var = up0Var2.V;
-                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = up0Var2.U;
-                        int i = eb6.N2;
-                        if (ii1Var != null && tL_premium_boostsStatus != null && up0Var2.getParentActivity() != null) {
-                            eb6 eb6Var = new eb6(19, up0Var2.getCurrentAccount(), up0Var2.getResourceProvider(), up0Var2.getParentActivity(), up0Var2);
-                            eb6Var.m1(ii1Var);
-                            eb6Var.l1(tL_premium_boostsStatus, true);
-                            eb6Var.n1(j);
-                            eb6Var.X1 = null;
-                            up0Var2.showDialog(eb6Var);
-                            return;
-                        }
-                        return;
-                    case 1:
-                        up0 up0Var3 = rp0Var.a;
-                        up0Var3.z0(true);
-                        long j2 = up0Var3.S;
-                        cybVar = ((e) up0Var3).resourceProvider;
-                        mo0.y0(up0Var3, cybVar, j2, null);
-                        mo0.k1.G0 = new o1(rp0Var, (byte) 5);
-                        return;
-                    default:
-                        up0 up0Var4 = rp0Var.a;
-                        eb6 eb6Var2 = new eb6(31, up0Var4.T, up0Var4.getResourceProvider(), rp0Var.getContext(), up0Var4);
-                        eb6Var2.l1(up0Var4.U, true);
-                        eb6Var2.n1(up0Var4.S);
-                        up0Var4.showDialog(eb6Var2);
-                        return;
-                }
-            }
-        });
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(0);
-        linearLayout.addView(sp0Var, l3f.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
-        if (oj7.s1(up0Var.T).n4.X1.f && bf2.N(up0Var.j0)) {
-            linearLayout.addView(sp0Var2, l3f.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
+    @Override
+    public final void n(int i) {
+        String str;
+        int i2;
+        String M0;
+        String str2;
+        String G;
+        zp0 zp0Var = this.a;
+        int i3 = zp0Var.b2;
+        int i4 = op0.w;
+        if (i3 == 2) {
+            zp0Var.h2 = i;
+        } else {
+            zp0Var.i2 = i;
         }
-        linearLayout.addView(sp0Var3, l3f.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
-        addView(linearLayout, l3f.d(-2, -2.0f, 1, 0.0f, 19.0f, 0.0f, 0.0f));
+        zp0Var.k2.a.c(zp0Var.V0(), true);
+        if (zp0Var.b2 == 3) {
+            zp0Var.a1(true, true);
+        } else {
+            zp0Var.a1(false, false);
+        }
+        ko0 ko0Var = zp0Var.a2;
+        int V0 = zp0Var.V0();
+        for (int i5 = 0; i5 < ko0Var.f.getChildCount(); i5++) {
+            View childAt = ko0Var.f.getChildAt(i5);
+            if (childAt instanceof axb) {
+                ko koVar = ((axb) childAt).r;
+                if (V0 <= 0) {
+                    G = "";
+                } else {
+                    G = on6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
+                }
+                koVar.a();
+                koVar.c(G, true, true);
+            }
+            if (childAt instanceof kb2) {
+                kb2 kb2Var = (kb2) childAt;
+                int F = ko0Var.F(kb2Var.getChat());
+                boolean V = dg2.V(kb2Var.x);
+                if (kb2Var.y) {
+                    if (F >= 1) {
+                        if (V) {
+                            str2 = "Subscribers";
+                        } else {
+                            str2 = "Members";
+                        }
+                        M0 = on6.G(F, str2, new Object[0]);
+                    } else {
+                        if (V) {
+                            i2 = 2131751349;
+                        } else {
+                            i2 = 2131754872;
+                        }
+                        M0 = on6.M0(i2, null);
+                    }
+                    kb2Var.setSubtitle(M0);
+                } else {
+                    if (V) {
+                        str = "BoostingChannelWillReceiveBoost";
+                    } else {
+                        str = "BoostingGroupWillReceiveBoost";
+                    }
+                    kb2Var.setSubtitle(on6.G(V0, str, new Object[0]));
+                }
+            }
+        }
+        ko0Var.g(8);
+        ko0Var.m(ko0Var.e.size() - 12, 12);
+    }
+
+    @Override
+    public final void q() {
     }
 }

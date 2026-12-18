@@ -1,199 +1,74 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ResolveInfo;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import java.lang.reflect.Field;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import org.telegram.messenger.NotificationBadge$AdwHomeBadger;
-import org.telegram.messenger.NotificationBadge$ApexHomeBadger;
-import org.telegram.messenger.NotificationBadge$AsusHomeBadger;
-import org.telegram.messenger.NotificationBadge$DefaultBadger;
-import org.telegram.messenger.NotificationBadge$HuaweiHomeBadger;
-import org.telegram.messenger.NotificationBadge$NewHtcHomeBadger;
-import org.telegram.messenger.NotificationBadge$NovaHomeBadger;
-import org.telegram.messenger.NotificationBadge$OPPOHomeBader;
-import org.telegram.messenger.NotificationBadge$SamsungHomeBadger;
-import org.telegram.messenger.NotificationBadge$SonyHomeBadger;
-import org.telegram.messenger.NotificationBadge$VivoHomeBadger;
-import org.telegram.messenger.NotificationBadge$XiaomiHomeBadger;
-import org.telegram.messenger.NotificationBadge$ZukHomeBadger;
-import org.telegram.messenger.a;
-public abstract class kv7 {
-    public static final LinkedList a;
-    public static boolean b;
-    public static iv7 c;
-    public static ComponentName d;
+import java.io.File;
+public final class kv7 implements c36 {
+    public static final bt7 j = new Object();
+    public final i13 a;
+    public final File b;
+    public final pk1 c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final lw7 g;
+    public final bzb h;
+    public final bzb i;
 
-    static {
-        LinkedList linkedList = new LinkedList();
-        a = linkedList;
-        linkedList.add(NotificationBadge$AdwHomeBadger.class);
-        linkedList.add(NotificationBadge$ApexHomeBadger.class);
-        linkedList.add(NotificationBadge$NewHtcHomeBadger.class);
-        linkedList.add(NotificationBadge$NovaHomeBadger.class);
-        linkedList.add(NotificationBadge$SonyHomeBadger.class);
-        linkedList.add(NotificationBadge$XiaomiHomeBadger.class);
-        linkedList.add(NotificationBadge$AsusHomeBadger.class);
-        linkedList.add(NotificationBadge$HuaweiHomeBadger.class);
-        linkedList.add(NotificationBadge$OPPOHomeBader.class);
-        linkedList.add(NotificationBadge$SamsungHomeBadger.class);
-        linkedList.add(NotificationBadge$ZukHomeBadger.class);
-        linkedList.add(NotificationBadge$VivoHomeBadger.class);
+    public kv7(i13 i13Var, File file) {
+        i13Var.getClass();
+        this.a = i13Var;
+        this.b = file;
+        Object obj = nv7.b;
+        this.c = new pk1(new bc3(file, null, (byte) 1), o84.a, -2, y21.a, (byte) 0);
+        this.d = ".lock";
+        this.e = ".version";
+        this.f = "fcntl failed: EAGAIN";
+        this.g = new lw7();
+        this.h = new bzb(new hv7(this, (byte) 1));
+        this.i = new bzb(new hv7(this, (byte) 0));
     }
 
-    public static boolean a(Intent intent) {
-        List<ResolveInfo> queryBroadcastReceivers = a.b.getPackageManager().queryBroadcastReceivers(intent, 0);
-        if (queryBroadcastReceivers == null || queryBroadcastReceivers.size() <= 0) {
-            return false;
+    public static void f(File file) {
+        File parentFile = file.getCanonicalFile().getParentFile();
+        if (parentFile != null) {
+            parentFile.mkdirs();
+            if (!parentFile.isDirectory()) {
+                wg.e(file, "Unable to create parent directories of ");
+                return;
+            }
         }
-        return true;
+        if (!file.exists()) {
+            file.createNewFile();
+        }
     }
 
-    public static void b() {
-        iv7 iv7Var;
-        iv7 iv7Var2;
-        Context context = a.b;
-        Intent launchIntentForPackage = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
-        if (launchIntentForPackage != null) {
-            d = launchIntentForPackage.getComponent();
-            Intent intent = new Intent("android.intent.action.MAIN");
-            intent.addCategory("android.intent.category.HOME");
-            ResolveInfo resolveActivity = context.getPackageManager().resolveActivity(intent, 65536);
-            if (resolveActivity != null) {
-                String str = resolveActivity.activityInfo.packageName;
-                Iterator it = a.iterator();
-                while (true) {
-                    if (!it.hasNext()) {
-                        break;
-                    }
-                    try {
-                        iv7Var2 = (iv7) ((Class) it.next()).newInstance();
-                    } catch (Exception unused) {
-                        iv7Var2 = null;
-                    }
-                    if (iv7Var2 != null && iv7Var2.b().contains(str)) {
-                        c = iv7Var2;
-                        break;
-                    }
-                }
-                if (c != null) {
-                    return;
-                }
-            }
-            List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 65536);
-            if (queryIntentActivities != null) {
-                for (int i = 0; i < queryIntentActivities.size(); i++) {
-                    String str2 = queryIntentActivities.get(i).activityInfo.packageName;
-                    Iterator it2 = a.iterator();
-                    while (true) {
-                        if (!it2.hasNext()) {
-                            break;
-                        }
-                        try {
-                            iv7Var = (iv7) ((Class) it2.next()).newInstance();
-                        } catch (Exception unused2) {
-                            iv7Var = null;
-                        }
-                        if (iv7Var != null && iv7Var.b().contains(str2)) {
-                            c = iv7Var;
-                            break;
-                        }
-                    }
-                    if (c != null) {
-                        break;
-                    }
-                }
-            }
-            if (c == null) {
-                String str3 = Build.MANUFACTURER;
-                if (str3.equalsIgnoreCase("Xiaomi")) {
-                    c = new iv7() {
-                        @Override
-                        public final void a(int i2) {
-                            Integer valueOf;
-                            Object obj = "";
-                            try {
-                                Object newInstance = Class.forName("android.app.MiuiNotification").newInstance();
-                                Field declaredField = newInstance.getClass().getDeclaredField("messageCount");
-                                declaredField.setAccessible(true);
-                                if (i2 == 0) {
-                                    valueOf = "";
-                                } else {
-                                    valueOf = Integer.valueOf(i2);
-                                }
-                                declaredField.set(newInstance, String.valueOf(valueOf));
-                            } catch (Throwable unused3) {
-                                Intent intent2 = new Intent("android.intent.action.APPLICATION_MESSAGE_UPDATE");
-                                intent2.putExtra("android.intent.extra.update_application_component_name", kv7.d.getPackageName() + "/" + kv7.d.getClassName());
-                                if (i2 != 0) {
-                                    obj = Integer.valueOf(i2);
-                                }
-                                intent2.putExtra("android.intent.extra.update_application_message_text", String.valueOf(obj));
-                                if (kv7.a(intent2)) {
-                                    bm.f3(new jd7(intent2, (byte) 3));
-                                }
-                            }
-                        }
-
-                        @Override
-                        public final List b() {
-                            return Arrays.asList("com.miui.miuilite", "com.miui.home", "com.miui.miuihome", "com.miui.miuihome2", "com.miui.mihome", "com.miui.mihome2");
-                        }
-                    };
-                } else if (str3.equalsIgnoreCase("ZUK")) {
-                    c = new NotificationBadge$ZukHomeBadger();
-                } else if (str3.equalsIgnoreCase("OPPO")) {
-                    c = new iv7() {
-                        public int a = -1;
-
-                        @Override
-                        public final void a(int i2) {
-                            if (this.a != i2) {
-                                this.a = i2;
-                                try {
-                                    Bundle bundle = new Bundle();
-                                    bundle.putInt("app_badge_count", i2);
-                                    a.b.getContentResolver().call(Uri.parse("content://com.android.badge/badge"), "setAppBadgeCount", (String) null, bundle);
-                                } catch (Throwable unused3) {
-                                }
-                            }
-                        }
-
-                        @Override
-                        public final List b() {
-                            return Collections.singletonList("com.oppo.launcher");
-                        }
-                    };
-                } else if (str3.equalsIgnoreCase("VIVO")) {
-                    c = new iv7() {
-                        @Override
-                        public final void a(int i2) {
-                            Intent intent2 = new Intent("launcher.action.CHANGE_APPLICATION_NOTIFICATION_NUM");
-                            intent2.setPackage("com.vivo.launcher");
-                            intent2.putExtra("packageName", a.b.getPackageName());
-                            intent2.putExtra("className", kv7.d.getClassName());
-                            intent2.putExtra("notificationNum", i2);
-                            a.b.sendBroadcast(intent2);
-                        }
-
-                        @Override
-                        public final List b() {
-                            return Arrays.asList("com.vivo.launcher");
-                        }
-                    };
-                } else {
-                    c = new NotificationBadge$DefaultBadger();
-                }
-            }
+    @Override
+    public final Object a(oc3 oc3Var) {
+        if (this.i.b != ewe.c) {
+            return new Integer(iwa.b.nativeIncrementAndGetCounterValue(((iwa) this.i.getValue()).a));
         }
+        return lge.c(this.a, new gv7(this, null, (byte) 1), oc3Var);
+    }
+
+    @Override
+    public final Object b(v03 v03Var) {
+        if (this.i.b != ewe.c) {
+            return new Integer(iwa.b.nativeGetCounterValue(((iwa) this.i.getValue()).a));
+        }
+        return lge.c(this.a, new gv7(this, null, (byte) 0), v03Var);
+    }
+
+    @Override
+    public final java.lang.Object c(defpackage.xz4 r9, defpackage.v03 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kv7.c(xz4, v03):java.lang.Object");
+    }
+
+    @Override
+    public final du4 d() {
+        return this.c;
+    }
+
+    @Override
+    public final java.lang.Object e(defpackage.l05 r18, defpackage.v03 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kv7.e(l05, v03):java.lang.Object");
     }
 }

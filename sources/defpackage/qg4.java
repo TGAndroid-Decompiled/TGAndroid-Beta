@@ -1,33 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class qg4 implements Runnable {
-    public final byte a;
-    public final yg4 b;
-    public final TLRPC.TL_messages_sendMultiMedia c;
-    public final Object[] d;
+import android.graphics.Paint;
+import android.text.style.LineHeightSpan;
+public final class qg4 implements LineHeightSpan {
+    public final int a;
+    public final int b;
 
-    public qg4(yg4 yg4Var, TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = yg4Var;
-        this.c = tL_messages_sendMultiMedia;
-        this.d = objArr;
+    public qg4(Paint.FontMetricsInt fontMetricsInt, int i) {
+        this.a = fontMetricsInt.ascent - i;
+        this.b = fontMetricsInt.top - i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        yg4 yg4Var = this.b;
-        switch (b) {
-            case 0:
-                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
-                yg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (fga) objArr[4], booleanValue);
-                return;
-            default:
-                yg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (fga) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                return;
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (i4 == i3) {
+            return;
         }
+        int i5 = this.a;
+        fontMetricsInt.ascent = i5;
+        fontMetricsInt.top = Math.min(this.b, i5);
     }
 }

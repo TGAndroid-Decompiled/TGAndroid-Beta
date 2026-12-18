@@ -1,15 +1,6 @@
 package defpackage;
-
-import java.net.Socket;
-public final class v9d {
-    public final int a;
-    public final Socket b;
-    public long c = 4194304;
-    public long d = 4194304;
-    public boolean e;
-
-    public v9d(int i, Socket socket) {
-        this.a = i;
-        this.b = socket;
+public final class v9d implements r18 {
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
     }
 }

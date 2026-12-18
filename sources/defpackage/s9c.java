@@ -1,64 +1,74 @@
 package defpackage;
-public final class s9c extends ve3 {
-    public Runnable F;
-    public int G;
-    public final dac H;
 
-    public s9c(dac dacVar) {
-        this.H = dacVar;
-    }
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
+import android.graphics.Color;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.View;
+public abstract class s9c {
+    public static final ThreadLocal a = new ThreadLocal();
+    public static final int[] b = {-16842910};
+    public static final int[] c = {16842908};
+    public static final int[] d = {16842919};
+    public static final int[] e = {16842912};
+    public static final int[] f = new int[0];
+    public static final int[] g = new int[1];
 
-    @Override
-    public final void F() {
-        if (this.G == -1) {
-            this.G = this.H.getNotificationCenter().p(null, this.G, false);
-            Runnable runnable = this.F;
-            if (runnable != null) {
-                bm.r(runnable);
-                this.F = null;
+    public static void a(Context context, View view) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(wh9.j);
+        try {
+            if (!obtainStyledAttributes.hasValue(117)) {
+                Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
             }
+        } finally {
+            obtainStyledAttributes.recycle();
         }
     }
 
-    @Override
-    public final void N() {
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.F = null;
+    public static int b(Context context, int i) {
+        ColorStateList d2 = d(context, i);
+        if (d2 != null && d2.isStateful()) {
+            return d2.getColorForState(b, d2.getDefaultColor());
         }
-        r9c r9cVar = new r9c(this, (byte) 0);
-        this.F = r9cVar;
-        bm.f3(r9cVar);
+        ThreadLocal threadLocal = a;
+        TypedValue typedValue = (TypedValue) threadLocal.get();
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            threadLocal.set(typedValue);
+        }
+        context.getTheme().resolveAttribute(16842803, typedValue, true);
+        float f2 = typedValue.getFloat();
+        int c2 = c(context, i);
+        return lq2.o(c2, Math.round(Color.alpha(c2) * f2));
     }
 
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            bm.r(runnable);
+    public static int c(Context context, int i) {
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            return obtainStyledAttributes.getColor(0, 0);
+        } finally {
+            obtainStyledAttributes.recycle();
         }
-        r9c r9cVar = new r9c(this, (byte) 1);
-        this.F = r9cVar;
-        bm.f3(r9cVar);
     }
 
-    @Override
-    public final void z(hh9 hh9Var) {
-        dac dacVar = this.H;
-        aac aacVar = dacVar.d1;
-        if (aacVar == hh9Var.a) {
-            aacVar.setTranslationX(0.0f);
-            j9c j9cVar = dacVar.P;
-            if (j9cVar != null) {
-                j9cVar.G.clear();
+    public static ColorStateList d(Context context, int i) {
+        ColorStateList colorStateList;
+        int resourceId;
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = ud.g(context, resourceId)) == null) {
+                colorStateList = obtainStyledAttributes.getColorStateList(0);
             }
-            aac aacVar2 = dacVar.d1;
-            if (ft8.B(aacVar2)) {
-                aacVar2.setTopicIcon(aacVar2.c5);
-            }
-            dacVar.d1 = null;
+            return colorStateList;
+        } finally {
+            obtainStyledAttributes.recycle();
         }
     }
 }

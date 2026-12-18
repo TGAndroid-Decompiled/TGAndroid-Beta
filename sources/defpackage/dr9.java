@@ -1,68 +1,48 @@
 package defpackage;
+public final class dr9 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final yvc c;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class dr9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final mr9 e;
-
-    public dr9(mr9 mr9Var, int i, int i2, int i3, int i4) {
-        this.e = mr9Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public dr9(afb afbVar, boolean[] zArr, yvc yvcVar) {
+        this.a = (byte) 2;
+        this.b = zArr;
+        this.c = yvcVar;
     }
 
-    public final TL_iv.RichMessage a() {
-        int i;
-        TL_iv.PageBlock R4;
-        mr9 mr9Var = this.e;
-        ArrayList arrayList = mr9Var.u3;
-        int i2 = this.a;
-        wl0 wl0Var = (wl0) arrayList.get(i2);
-        ArrayList arrayList2 = mr9Var.u3;
-        int i3 = this.b;
-        wl0 wl0Var2 = (wl0) arrayList2.get(i3);
-        TL_iv.PageBlock pageBlock = wl0Var.b;
-        TL_iv.PageBlock pageBlock2 = wl0Var2.b;
-        int i4 = this.d;
-        if (i2 == i3) {
-            i = i4;
-        } else {
-            i = -1;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        yvc yvcVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0] && yvcVar != null) {
+                    zArr[0] = true;
+                    yvcVar.a(Boolean.FALSE);
+                    return;
+                }
+                return;
+            case 1:
+                if (!zArr[0] && yvcVar != null) {
+                    zArr[0] = true;
+                    yvcVar.a(Boolean.TRUE);
+                }
+                cm.g3(new us6((byte) 19), 220L);
+                return;
+            default:
+                if (!zArr[0] && yvcVar != null) {
+                    yvcVar.a("cancelled");
+                    zArr[0] = true;
+                    return;
+                }
+                return;
         }
-        TL_iv.PageBlock R42 = mr9Var.R4(wl0Var, this.c, i);
-        if (i2 == i3) {
-            R4 = null;
-        } else {
-            R4 = mr9Var.R4(wl0Var2, 0, i4);
-        }
-        if (R42 != null) {
-            wl0Var.b = R42;
-        }
-        if (R4 != null) {
-            wl0Var2.b = R4;
-        }
-        try {
-            ArrayList<TL_iv.PageBlock> b3 = mr9Var.b3(i2, i3 + 1, 0, false);
-            ArrayList<TLRPC.Photo> D2 = mr9Var.D2(i2, i3);
-            ArrayList<TLRPC.Document> C2 = mr9Var.C2(i2, i3);
-            wl0Var.b = pageBlock;
-            wl0Var2.b = pageBlock2;
-            TL_iv.RichMessage richMessage = new TL_iv.RichMessage();
-            richMessage.blocks = b3;
-            richMessage.photos = D2;
-            richMessage.documents = C2;
-            return richMessage;
-        } catch (Throwable th) {
-            wl0Var.b = pageBlock;
-            wl0Var2.b = pageBlock2;
-            throw th;
-        }
+    }
+
+    public dr9(byte b, yvc yvcVar, boolean[] zArr) {
+        this.a = b;
+        this.b = zArr;
+        this.c = yvcVar;
     }
 }

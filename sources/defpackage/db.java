@@ -5,7 +5,7 @@ import android.graphics.ColorFilter;
 import android.graphics.drawable.Drawable;
 public final class db extends Drawable {
     public final byte a;
-    public final xub b;
+    public final y2c b;
     public final fb c;
 
     public db(fb fbVar, String str, byte b) {
@@ -13,11 +13,11 @@ public final class db extends Drawable {
         switch (b) {
             case 1:
                 this.c = fbVar;
-                this.b = new xub(str, 14.0f, bm.o());
+                this.b = new y2c(str, 14.0f, cm.o());
                 return;
             default:
                 this.c = fbVar;
-                this.b = new xub(str, 14.0f, bm.o());
+                this.b = new y2c(str, 14.0f, cm.o());
                 return;
         }
     }
@@ -26,15 +26,15 @@ public final class db extends Drawable {
     public final void draw(Canvas canvas) {
         byte b = this.a;
         fb fbVar = this.c;
-        xub xubVar = this.b;
+        y2c y2cVar = this.b;
         switch (b) {
             case 0:
                 int i = fbVar.s;
-                this.b.c(getBounds().centerX() - (xubVar.c / 2.0f), getBounds().centerY(), 1.0f, i, canvas);
+                this.b.c(getBounds().centerX() - (y2cVar.c / 2.0f), getBounds().centerY(), 1.0f, i, canvas);
                 return;
             default:
                 int i2 = fbVar.s;
-                this.b.c(getBounds().centerX() - (xubVar.c / 2.0f), getBounds().centerY(), 1.0f, i2, canvas);
+                this.b.c(getBounds().centerX() - (y2cVar.c / 2.0f), getBounds().centerY(), 1.0f, i2, canvas);
                 return;
         }
     }

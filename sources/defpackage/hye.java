@@ -1,11 +1,17 @@
 package defpackage;
-public final class hye {
-    public static final zid a;
+public final class hye implements j58 {
+    public static final hye a = new Object();
 
     static {
-        int i = iyd.r;
-        Object[] objArr = r1e.F;
-        new v2e("FIDO");
-        a = new zid(Boolean.FALSE, (byte) 3);
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

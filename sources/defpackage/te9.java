@@ -1,19 +1,23 @@
 package defpackage;
+public final class te9 implements Runnable {
+    public final byte a = 0;
+    public final df9 b;
 
-import android.content.Context;
-import android.view.View;
-public final class te9 extends jic {
-    public static final int b = 0;
-
-    static {
-        jic.h(new jic());
+    public te9(df9 df9Var) {
+        this.b = df9Var;
     }
 
     @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        ro4 ro4Var = new ro4(context, null);
-        ro4Var.setViewType(16);
-        ro4Var.setMinimumHeight(bm.M(48.0f));
-        return ro4Var;
+    public final void run() {
+        byte b = this.a;
+        df9 df9Var = this.b;
+        switch (b) {
+            case 0:
+                df9Var.e();
+                return;
+            default:
+                df9Var.e();
+                return;
+        }
     }
 }

@@ -1,47 +1,35 @@
 package defpackage;
+public final class vxf extends v4g {
+    private static final vxf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private exf zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class vxf extends c4 {
-    public static final Parcelable.Creator<vxf> CREATOR = new qkd((byte) 6);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-
-    public vxf(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof vxf)) {
-            return false;
-        }
-        vxf vxfVar = (vxf) obj;
-        if (this.a == vxfVar.a && this.b == vxfVar.b && this.c == vxfVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
+    static {
+        ?? v4gVar = new v4g();
+        zzb = v4gVar;
+        v4g.e(vxf.class, v4gVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        q9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        q9f.s(parcel, r);
+    public final Object h(int i, v4g v4gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new u4g(zzb);
+                }
+                return new v4g();
+            }
+            return new s6g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

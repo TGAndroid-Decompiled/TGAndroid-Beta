@@ -1,22 +1,26 @@
 package defpackage;
 
-import org.telegram.ui.PhotoViewer;
-public final class zj8 extends d6 {
-    public final cyb a;
-    public final PhotoViewer b;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class zj8 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStreamTrack.MediaType b;
 
-    public zj8(PhotoViewer photoViewer, cyb cybVar) {
-        this.b = photoViewer;
-        this.a = cybVar;
+    public zj8(MediaStreamTrack.MediaType mediaType, byte b) {
+        this.a = b;
+        this.b = mediaType;
     }
 
     @Override
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zj8.a():boolean");
-    }
-
-    @Override
-    public final void b(int r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zj8.b(int):void");
+    public final Object call(long j) {
+        byte b = this.a;
+        MediaStreamTrack.MediaType mediaType = this.b;
+        switch (b) {
+            case 0:
+                return PeerConnectionFactory.f(mediaType, j);
+            default:
+                return PeerConnectionFactory.b(mediaType, j);
+        }
     }
 }

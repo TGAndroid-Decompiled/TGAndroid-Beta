@@ -1,17 +1,6 @@
 package defpackage;
-public final class ote implements iz7 {
-    public static final ote a = new Object();
-
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public final class ote extends ute {
+    public ote() {
+        super("Protocol message tag had invalid wire type.");
     }
 }

@@ -1,110 +1,50 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.animation.AnimatorSet;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class bq8 extends wp8 implements Drawable.Callback, qb4 {
-    public final String b;
-    public final Drawable d;
-    public final nk2 f;
-    public vp8 h;
-    public TLRPC.WebPage n;
-    public final on0 r;
-    public final on0 s;
-    public final kq c = new kq((byte) 11, false);
-    public final Paint e = new Paint(1);
+import org.telegram.ui.PhotoViewer;
+public final class bq8 implements Runnable {
+    public final PhotoViewer a;
+    public final View b;
+    public final er8 c;
+    public final float d;
+    public final float e;
+    public final AnimatorSet f;
 
-    public bq8(String str) {
-        nk2 nk2Var = new nk2(-1);
-        this.f = nk2Var;
-        f73 f73Var = f73.h;
-        this.r = new on0(0, this, f73Var, 320L, false);
-        this.s = new on0(0, this, f73Var, 320L, false);
-        this.b = str;
-        this.a.q0(bm.M(7.0f));
-        this.d = o40.e(a.b, 2131231753);
-        nk2Var.setCallback(this);
-        nk2Var.b(gyb.v0(null, gyb.i7, false));
-        nk2Var.a = bm.M(15.0f);
+    public bq8(PhotoViewer photoViewer, View view, er8 er8Var, float f, float f2, AnimatorSet animatorSet) {
+        this.a = photoViewer;
+        this.b = view;
+        this.c = er8Var;
+        this.d = f;
+        this.e = f2;
+        this.f = animatorSet;
     }
 
     @Override
-    public final void a(View view) {
-        super.a(view);
-        this.h = (vp8) view;
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.h = null;
-    }
-
-    @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        float f = i;
-        float f2 = i2;
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, f, f2);
-        imageReceiver.h(canvas, null);
-        nk2 nk2Var = this.f;
-        nk2Var.setBounds(0, 0, i, i2);
-        int v0 = gyb.v0(null, gyb.U6, false);
-        on0 on0Var = this.s;
-        int f3 = hp2.f(on0Var.e, v0, 1073741824);
-        Paint paint = this.e;
-        paint.setColor(f3);
-        canvas.drawRoundRect(0.0f, 0.0f, f, f2, bm.M(7.0f), bm.M(7.0f), paint);
-        int f4 = hp2.f(on0Var.e, gyb.v0(null, gyb.i7, false), -1);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        kq kqVar = this.c;
-        kqVar.getClass();
-        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) kqVar.c;
-        if (porterDuffColorFilter == null || kqVar.b != f4 || ((PorterDuff.Mode) kqVar.d) != mode) {
-            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
-            kqVar.c = porterDuffColorFilter;
-            kqVar.b = f4;
-            kqVar.d = mode;
+    public final void run() {
+        Drawable[] drawableArr = PhotoViewer.i9;
+        View view = this.b;
+        er8 er8Var = this.c;
+        view.setOutlineProvider(er8Var);
+        view.setClipToOutline(true);
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A3.setOutlineProvider(er8Var);
+        photoViewer.A3.setClipToOutline(true);
+        ks8 ks8Var = photoViewer.I2;
+        if (ks8Var != null) {
+            ks8Var.setOutlineProvider(er8Var);
+            photoViewer.I2.setClipToOutline(true);
         }
-        Drawable drawable = this.d;
-        drawable.setColorFilter(porterDuffColorFilter);
-        bu3.e(this.d, f / 2.0f, f2 / 2.0f, bm.M(24.0f), bm.M(24.0f), 17);
-        on0 on0Var2 = this.r;
-        bu3.b(canvas, drawable, 1.0f - on0Var2.e);
-        bu3.b(canvas, nk2Var, on0Var2.e);
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        vp8 vp8Var = this.h;
-        if (vp8Var != null) {
-            vp8Var.invalidate();
+        photoViewer.A3.setTranslationY(this.d);
+        float f = this.e;
+        view.setTranslationY(f);
+        ks8 ks8Var2 = photoViewer.I2;
+        if (ks8Var2 != null) {
+            ks8Var2.setTranslationY(f);
         }
-    }
-
-    @Override
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        vp8 vp8Var = this.h;
-        if (vp8Var != null) {
-            vp8Var.invalidate();
-        }
-    }
-
-    @Override
-    public final void E(float f, int i) {
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        photoViewer.a6 = 0.0f;
+        photoViewer.i0.invalidate();
+        this.f.start();
     }
 }

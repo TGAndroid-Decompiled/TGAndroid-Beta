@@ -1,84 +1,86 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class tk7 implements Runnable {
-    public final byte a;
-    public final cm7 b;
-    public final int c;
-    public final ArrayList d;
-    public final long e;
+    public final byte a = 0;
+    public final ep7 b;
+    public final TLObject c;
+    public final long d;
 
-    public tk7(cm7 cm7Var, ArrayList arrayList, int i, long j) {
-        this.a = (byte) 2;
-        this.b = cm7Var;
-        this.d = arrayList;
-        this.c = i;
-        this.e = j;
+    public tk7(ep7 ep7Var, long j, TLObject tLObject) {
+        this.b = ep7Var;
+        this.d = j;
+        this.c = tLObject;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.e;
-        int i = this.c;
-        ArrayList arrayList = this.d;
-        cm7 cm7Var = this.b;
+        long j = this.d;
+        TLObject tLObject = this.c;
+        ep7 ep7Var = this.b;
         switch (b) {
             case 0:
-                cm7Var.getMessagesController().y4(i, j, arrayList);
-                return;
-            case 1:
-                cm7Var.getMessagesController().c(null, this.c, -1, this.d, this.e);
+                ep7Var.p0.l(j);
+                if (tLObject != null) {
+                    TLRPC.TL_messages_peerSettings tL_messages_peerSettings = (TLRPC.TL_messages_peerSettings) tLObject;
+                    TLRPC.PeerSettings peerSettings = tL_messages_peerSettings.settings;
+                    ep7Var.k4(tL_messages_peerSettings.users, false);
+                    ep7Var.d4(tL_messages_peerSettings.chats, false);
+                    ep7Var.G4(j, peerSettings);
+                    return;
+                }
                 return;
             default:
-                SQLiteDatabase sQLiteDatabase = cm7Var.b;
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLiteDatabase.executeFast("DELETE FROM star_gifts2").stepThis().dispose();
-                        if (arrayList != null) {
-                            sQLitePreparedStatement = sQLiteDatabase.executeFast("REPLACE INTO star_gifts2 VALUES(?, ?, ?, ?, ?)");
-                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                TL_stars.StarGift starGift = (TL_stars.StarGift) arrayList.get(i2);
-                                sQLitePreparedStatement.requery();
-                                sQLitePreparedStatement.bindLong(1, starGift.id);
-                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(starGift.getObjectSize());
-                                starGift.serializeToStream(nativeByteBuffer);
-                                sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer);
-                                sQLitePreparedStatement.bindLong(3, i);
-                                sQLitePreparedStatement.bindLong(4, j);
-                                sQLitePreparedStatement.bindInteger(5, i2);
-                                sQLitePreparedStatement.step();
-                                nativeByteBuffer.reuse();
-                            }
-                        }
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    } catch (Exception e) {
-                        cg4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    return;
-                } finally {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
+                TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+                TLRPC.User X1 = ep7Var.X1(Long.valueOf(ep7Var.getUserConfig().e()));
+                if (X1 == null) {
+                    X1 = ep7Var.getUserConfig().f();
+                    ep7Var.j4(X1, false, false);
+                } else {
+                    ep7Var.getUserConfig().v(X1);
                 }
+                if (X1 != null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(X1);
+                    ep7Var.getMessagesStorage().q1(arrayList, null, false, true);
+                    if (tL_photos_photo.photo instanceof TLRPC.TL_photo) {
+                        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+                        X1.photo = tL_userProfilePhoto;
+                        tL_userProfilePhoto.has_video = !tL_photos_photo.photo.video_sizes.isEmpty();
+                        TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
+                        TLRPC.Photo photo = tL_photos_photo.photo;
+                        userProfilePhoto.photo_id = photo.id;
+                        userProfilePhoto.photo_small = kj4.x(photo.sizes, 150, false, null, false).location;
+                        X1.photo.photo_big = kj4.x(tL_photos_photo.photo.sizes, 800, false, null, false).location;
+                        X1.photo.dc_id = tL_photos_photo.photo.dc_id;
+                    } else {
+                        X1.photo = new TLRPC.TL_userProfilePhotoEmpty();
+                    }
+                    TLRPC.UserFull Y1 = ep7Var.Y1(j);
+                    if (Y1 != null) {
+                        Y1.profile_photo = tL_photos_photo.photo;
+                        ep7Var.getMessagesStorage().p2(Y1, false);
+                    }
+                    ep7Var.getUserConfig().f().photo = X1.photo;
+                    ep7Var.j4(X1, false, false);
+                    ep7Var.getNotificationCenter().k(49, new Object[0]);
+                    v18 notificationCenter = ep7Var.getNotificationCenter();
+                    int i = ep7.z5;
+                    notificationCenter.k(2, 1050111);
+                    ep7Var.getNotificationCenter().k(2, 2);
+                    ep7Var.getUserConfig().u(true);
+                    return;
+                }
+                return;
         }
     }
 
-    public tk7(cm7 cm7Var, int i, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = cm7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = j;
+    public tk7(ep7 ep7Var, TLObject tLObject, long j) {
+        this.b = ep7Var;
+        this.c = tLObject;
+        this.d = j;
     }
 }

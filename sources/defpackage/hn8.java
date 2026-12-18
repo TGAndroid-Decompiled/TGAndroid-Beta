@@ -1,49 +1,46 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.EglRenderer;
-import org.webrtc.GlRectDrawer;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class hn8 implements VideoSink {
-    public final EglRenderer a;
-    public SurfaceTexture b;
-    public boolean c;
-
-    public hn8(kn8 kn8Var) {
-        EglRenderer eglRenderer = new EglRenderer("pip-egl");
-        this.a = eglRenderer;
-        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
-        kn8Var.setSurfaceTextureListener(new jy5(this, (byte) 1));
-        SurfaceTexture surfaceTexture = kn8Var.getSurfaceTexture();
-        if (surfaceTexture != null && kn8Var.a != null) {
-            int width = kn8Var.getWidth();
-            int height = kn8Var.getHeight();
-            if (!this.c && this.b != surfaceTexture) {
-                this.b = surfaceTexture;
-                if (width > 0 && height > 0) {
-                    eglRenderer.setLayoutAspectRatio(width / height);
-                }
-                eglRenderer.createEglSurface(surfaceTexture);
-            }
-        }
-    }
-
-    public final void a() {
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        this.a.release();
-        this.b = null;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class hn8 extends FrameLayout {
+    public ImageView a;
+    public ImageView b;
+    public TextView c;
+    public int d;
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        if (!this.c) {
-            this.a.onFrame(videoFrame);
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        if (View.MeasureSpec.getMode(i) == 1073741824) {
+            i3 = View.MeasureSpec.getSize(i);
+        } else {
+            i3 = this.d;
         }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+    }
+
+    public void setItemSize(int i) {
+        this.d = i;
+    }
+
+    public void setType(int i) {
+        TextView textView = this.c;
+        ImageView imageView = this.b;
+        ImageView imageView2 = this.a;
+        if (i == 0) {
+            imageView2.setImageResource(2131232544);
+            imageView.setImageResource(2131232545);
+            textView.setText(on6.M0(2131752568, null));
+            imageView2.setLayoutParams(zdf.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            imageView.setLayoutParams(zdf.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            return;
+        }
+        imageView2.setImageResource(2131232546);
+        imageView.setImageResource(2131232547);
+        textView.setText(on6.M0(2131750403, null));
+        imageView2.setLayoutParams(zdf.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        imageView.setLayoutParams(zdf.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
     }
 }

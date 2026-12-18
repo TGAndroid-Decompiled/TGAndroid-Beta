@@ -1,86 +1,152 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public final class k69 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final Paint c;
-    public final RectF d;
-    public int e;
-    public long f;
-    public float g;
-    public boolean h;
-    public boolean i;
+import android.view.TextureView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class k69 implements nt8, zm0 {
+    public final ProfileActivity a;
 
-    public k69(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RectF();
-        this.e = 0;
-        this.a = o40.e(context, 2131232533);
-        this.b = o40.e(context, 2131232532);
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.f = SystemClock.elapsedRealtime();
+    public k69(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    public final void a(Drawable drawable) {
-        Rect bounds = getBounds();
-        drawable.setBounds(ds1.A(2, bounds.centerX(), drawable), ds1.z(2, bounds.centerY(), drawable), ds1.x(2, bounds.centerX(), drawable), ds1.m(2, bounds.centerY(), drawable));
-    }
-
-    public final void b(boolean z, boolean z2, boolean z3) {
-        float f;
-        this.i = z;
-        this.h = z2;
-        this.f = SystemClock.elapsedRealtime();
-        if (!z3) {
-            if (this.h) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.g = f;
+    @Override
+    public final int C1() {
+        zm0 a = a();
+        if (a != null) {
+            return a.C1();
         }
-        invalidateSelf();
+        return 0;
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k69.draw(android.graphics.Canvas):void");
+    public final int G0() {
+        z2b z2bVar;
+        z2b z2bVar2;
+        zm0 a = a();
+        if (a != null) {
+            ProfileActivity profileActivity = this.a;
+            z2bVar = ((e) profileActivity).simpleActionBar;
+            if (z2bVar != null) {
+                z2bVar2 = ((e) profileActivity).simpleActionBar;
+                if (z2bVar2.D0) {
+                    return a.G0();
+                }
+                return 0;
+            }
+            return 0;
+        }
+        return 0;
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+    public final float J0() {
+        zm0 a = a();
+        if (a != null) {
+            return a.J0();
+        }
+        return -1.0f;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+    public final float K0() {
+        zm0 a = a();
+        if (a != null) {
+            return a.K0();
+        }
+        return -1.0f;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final TextureView N() {
+        return null;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
+    public final int O() {
+        z2b z2bVar;
+        z2b z2bVar2;
+        zm0 a = a();
+        if (a != null) {
+            ProfileActivity profileActivity = this.a;
+            z2bVar = ((e) profileActivity).simpleActionBar;
+            if (z2bVar != null) {
+                z2bVar2 = ((e) profileActivity).simpleActionBar;
+                if (z2bVar2.D0) {
+                    return a.O();
+                }
+                return 0;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    public final zm0 a() {
+        z2b z2bVar;
+        z2b z2bVar2;
+        ProfileActivity profileActivity = this.a;
+        z2bVar = ((e) profileActivity).simpleActionBar;
+        if (z2bVar != null) {
+            z2bVar2 = ((e) profileActivity).simpleActionBar;
+            return z2bVar2.getMenuGlassColorProvider();
+        }
+        return null;
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final void i0(ug7 ug7Var) {
+        w89 w89Var = this.a.q0;
+        if (w89Var != null && w89Var.a) {
+            w89Var.O.e(true, 0.0f);
+            w89Var.invalidate();
+        }
+    }
+
+    @Override
+    public final int j() {
+        zm0 a = a();
+        if (a != null) {
+            return a.j();
+        }
+        return j6c.u0(j6c.A8, this.a.D0);
+    }
+
+    @Override
+    public final void l(ug7 ug7Var) {
+        ProfileActivity profileActivity = this.a;
+        profileActivity.a.O0(true);
+        s59 s59Var = profileActivity.R;
+        if (s59Var != null && s59Var.getCurrentListView() != null) {
+            profileActivity.R.getCurrentListView().O0(true);
+        }
+        profileActivity.g1.setBackgroundColor(lq2.f(0.1f, profileActivity.m2(profileActivity.c5.f), j6c.u0(j6c.U6, profileActivity.D0)));
+    }
+
+    @Override
+    public final float n1() {
+        zm0 a = a();
+        if (a != null) {
+            return a.n1();
+        }
+        return 0.0f;
+    }
+
+    @Override
+    public final int o1() {
+        zm0 a = a();
+        if (a != null) {
+            return a.o1();
+        }
+        return 0;
+    }
+
+    @Override
+    public final int z0() {
+        zm0 a = a();
+        if (a != null) {
+            return a.z0();
+        }
+        return 0;
     }
 }

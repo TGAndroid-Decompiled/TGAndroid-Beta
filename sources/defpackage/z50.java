@@ -1,35 +1,50 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public abstract class z50 {
-    public static void a() {
-        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
-        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
+import android.media.AudioDeviceInfo;
+import android.media.AudioRouting;
+import android.media.AudioTrack;
+import android.os.Handler;
+public final class z50 {
+    public final AudioTrack a;
+    public final uu6 b;
+    public final Handler c;
+    public x50 d;
+
+    public z50(AudioTrack audioTrack, uu6 uu6Var) {
+        this.a = audioTrack;
+        this.b = uu6Var;
+        Handler r = ovc.r(null);
+        this.c = r;
+        ?? r0 = new AudioRouting.OnRoutingChangedListener() {
+            @Override
+            public final void onRoutingChanged(final AudioRouting audioRouting) {
+                final z50 z50Var = z50.this;
+                if (z50Var.d == null) {
+                    return;
+                }
+                lf0.a().execute(new Runnable() {
+                    @Override
+                    public final void run() {
+                        z50.this.a(audioRouting);
+                    }
+                });
+            }
+        };
+        this.d = r0;
+        audioTrack.addOnRoutingChangedListener((AudioRouting.OnRoutingChangedListener) r0, r);
     }
 
-    public static ArrayList b() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
-        int i = sharedPreferences.getInt("count", 0);
-        if (i == 0) {
-            return null;
+    public final void a(AudioRouting audioRouting) {
+        AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
+        if (routedDevice != null) {
+            this.c.post(new n40(this, routedDevice, (byte) 4));
         }
-        ArrayList arrayList = new ArrayList();
-        for (int i2 = 0; i2 < i; i2++) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_in_token_" + i2, "")));
-                TLRPC.auth_Authorization TLdeserialize = TLRPC.auth_Authorization.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                if (TLdeserialize instanceof TLRPC.TL_auth_authorization) {
-                    arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
-                }
-            } catch (Exception e) {
-                cg4.g(e, true);
-            }
-        }
-        return arrayList;
+    }
+
+    public final void b() {
+        x50 x50Var = this.d;
+        x50Var.getClass();
+        this.a.removeOnRoutingChangedListener(x50Var);
+        this.d = null;
     }
 }

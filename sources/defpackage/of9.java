@@ -1,28 +1,17 @@
 package defpackage;
-public abstract class of9 extends fg9 {
-    public boolean E(gg9 gg9Var) {
-        return true;
+public final class of9 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public of9(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public String F(int i) {
-        return null;
-    }
-
-    public void G(gg9 gg9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    public float H(gg9 gg9Var) {
-        return gg9Var.computeVerticalScrollOffset() / ((e() * gg9Var.getChildAt(0).getMeasuredHeight()) - gg9Var.getMeasuredHeight());
-    }
-
-    public void I() {
-    }
-
-    public void J(gg9 gg9Var) {
-    }
-
-    public void K() {
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.of9.run():void");
     }
 }

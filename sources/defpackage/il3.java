@@ -1,15 +1,13 @@
 package defpackage;
-public final class il3 extends eaa {
-    public final om3 e;
 
-    public il3(om3 om3Var, hl3 hl3Var) {
-        super(hl3Var);
-        this.e = om3Var;
-    }
+import android.view.animation.Interpolator;
+public final class il3 implements Interpolator {
+    public final byte a;
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.e.N0 = null;
+    public final float getInterpolation(float f) {
+        byte b = this.a;
+        float f2 = f - 1.0f;
+        return (f2 * f2 * f2 * f2 * f2) + 1.0f;
     }
 }

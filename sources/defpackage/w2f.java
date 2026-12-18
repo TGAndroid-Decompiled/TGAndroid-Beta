@@ -1,14 +1,17 @@
 package defpackage;
+public final class w2f implements j58 {
+    public static final w2f a = new Object();
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class w2f {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)));
+    }
 
-    public static boolean a(defpackage.e46 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w2f.a(e46, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

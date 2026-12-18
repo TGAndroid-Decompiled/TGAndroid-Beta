@@ -16,12 +16,12 @@ public final class u5 extends s6 {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         a aVar = this.h;
-        Paint paint = aVar.N0;
-        Rect rect = aVar.O0;
-        if (aVar.M0 && this.a && aVar.x != 0) {
+        Paint paint = aVar.Q0;
+        Rect rect = aVar.R0;
+        if (aVar.P0 && this.a && aVar.x != 0) {
             rect.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
             paint.setColor(aVar.x);
-            aVar.L0.i(canvas, 0.0f, rect, paint);
+            aVar.O0.i(canvas, 0.0f, rect, paint);
         }
         super.dispatchDraw(canvas);
     }
@@ -31,7 +31,7 @@ public final class u5 extends s6 {
         super.setAlpha(f);
         a aVar = this.h;
         aVar.invalidate();
-        Runnable runnable = aVar.e1;
+        Runnable runnable = aVar.h1;
         if (runnable != null) {
             runnable.run();
         }
@@ -41,7 +41,7 @@ public final class u5 extends s6 {
     public final void setBackgroundColor(int i) {
         a aVar = this.h;
         aVar.x = i;
-        if (!aVar.M0) {
+        if (!aVar.P0) {
             super.setBackgroundColor(i);
         }
     }

@@ -1,36 +1,12 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class wu8 extends View implements zxb {
-    public TextPaint a;
-    public int b;
+import android.media.MediaRouter;
+public final class wu8 {
+    public final h87 a;
+    public final MediaRouter.UserRouteInfo b;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        TextPaint textPaint = this.a;
-        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
-        yt8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(1.5f), yt8.d().e());
-        float descent = textPaint.descent();
-        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + descent) / 2.0f)), textPaint);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(gyb.v0(null, gyb.U6, false));
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public wu8(h87 h87Var, MediaRouter.UserRouteInfo userRouteInfo) {
+        this.a = h87Var;
+        this.b = userRouteInfo;
     }
 }

@@ -1,39 +1,28 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class cjd implements i65, j65 {
-    public final ap a;
-    public final boolean b;
-    public lhd c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class cjd implements RequestDelegate {
+    public final byte a;
+    public final Object b;
 
-    public cjd(ap apVar, boolean z) {
-        this.a = apVar;
-        this.b = z;
+    public cjd(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onConnected(Bundle bundle) {
-        n7f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override
-    public final void onConnectionFailed(mv2 mv2Var) {
-        ap apVar = this.a;
-        boolean z = this.b;
-        n7f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        lhd lhdVar = this.c;
-        lhdVar.a.lock();
-        try {
-            lhdVar.m.h1(mv2Var, apVar, z);
-        } finally {
-            lhdVar.a.unlock();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                cm.f3(new mad((djd) obj, tLObject, (byte) 22));
+                return;
+            default:
+                cm.f3(new uld(tLObject, (zld) obj, (byte) 3));
+                return;
         }
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
-        n7f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
     }
 }

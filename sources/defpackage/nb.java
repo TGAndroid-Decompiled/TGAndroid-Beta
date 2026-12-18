@@ -8,16 +8,16 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class nb extends FrameLayout implements zxb {
-    public final mf0 a;
-    public final yva b;
-    public final yva c;
-    public final ad0 d;
+public final class nb extends FrameLayout implements c6c {
+    public final xf0 a;
+    public final t3b b;
+    public final t3b c;
+    public final ld0 d;
     public final ImageView e;
     public TLRPC.Chat f;
     public boolean h;
     public final int n;
-    public final yi2 r;
+    public final ck2 r;
     public int s;
 
     public nb(Context context, View.OnClickListener onClickListener, boolean z, int i) {
@@ -37,12 +37,12 @@ public final class nb extends FrameLayout implements zxb {
         int i7;
         float f8;
         float f9;
-        this.n = ilc.t0;
-        this.d = new ad0((cyb) null);
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        mf0Var.setRoundRadius(bm.M(24.0f));
-        boolean z2 = ki6.a0;
+        this.n = ztc.w0;
+        this.d = new ld0((f6c) null);
+        xf0 xf0Var = new xf0(context);
+        this.a = xf0Var;
+        xf0Var.setRoundRadius(cm.M(24.0f));
+        boolean z2 = on6.a0;
         if (z2) {
             i2 = 5;
         } else {
@@ -59,14 +59,14 @@ public final class nb extends FrameLayout implements zxb {
         } else {
             f2 = 0.0f;
         }
-        addView(mf0Var, l3f.d(48, 48.0f, i8, f, 6.0f, f2, 6.0f));
+        addView(xf0Var, zdf.d(48, 48.0f, i8, f, 6.0f, f2, 6.0f));
         if (z) {
-            yi2 yi2Var = new yi2(21, null, context);
-            this.r = yi2Var;
-            yi2Var.b(-1, gyb.X5, gyb.e7);
-            yi2Var.setDrawUnchecked(false);
-            yi2Var.setDrawBackgroundAsArc(3);
-            boolean z3 = ki6.a0;
+            ck2 ck2Var = new ck2(21, null, context);
+            this.r = ck2Var;
+            ck2Var.b(-1, j6c.X5, j6c.e7);
+            ck2Var.setDrawUnchecked(false);
+            ck2Var.setDrawBackgroundAsArc(3);
+            boolean z3 = on6.a0;
             if (z3) {
                 i7 = 5;
             } else {
@@ -83,19 +83,19 @@ public final class nb extends FrameLayout implements zxb {
             } else {
                 f9 = 0.0f;
             }
-            addView(yi2Var, l3f.d(24, 24.0f, i9, f8, 32.0f, f9, 0.0f));
+            addView(ck2Var, zdf.d(24, 24.0f, i9, f8, 32.0f, f9, 0.0f));
         }
-        yva yvaVar = new yva(context);
-        this.b = yvaVar;
-        izb.W(yvaVar, gyb.A6, null);
-        yvaVar.setTextSize(17);
-        if (ki6.a0) {
+        t3b t3bVar = new t3b(context);
+        this.b = t3bVar;
+        m7c.W(t3bVar, j6c.A6, null);
+        t3bVar.setTextSize(17);
+        if (on6.a0) {
             i3 = 5;
         } else {
             i3 = 3;
         }
-        yvaVar.setGravity(i3 | 48);
-        boolean z4 = ki6.a0;
+        t3bVar.setGravity(i3 | 48);
+        boolean z4 = on6.a0;
         if (z4) {
             i4 = 5;
         } else {
@@ -113,20 +113,20 @@ public final class nb extends FrameLayout implements zxb {
         } else {
             f4 = 62;
         }
-        addView(yvaVar, l3f.d(-1, 20.0f, i10, f10, 9.5f, f4, 0.0f));
-        yva yvaVar2 = new yva(context);
-        this.c = yvaVar2;
-        yvaVar2.setTextSize(14);
-        int i11 = gyb.s6;
-        izb.W(yvaVar2, i11, null);
-        yvaVar2.setLinkTextColor(gyb.v0(null, gyb.D6, false));
-        if (ki6.a0) {
+        addView(t3bVar, zdf.d(-1, 20.0f, i10, f10, 9.5f, f4, 0.0f));
+        t3b t3bVar2 = new t3b(context);
+        this.c = t3bVar2;
+        t3bVar2.setTextSize(14);
+        int i11 = j6c.s6;
+        m7c.W(t3bVar2, i11, null);
+        t3bVar2.setLinkTextColor(j6c.v0(null, j6c.D6, false));
+        if (on6.a0) {
             i5 = 5;
         } else {
             i5 = 3;
         }
-        yvaVar2.setGravity(i5 | 48);
-        boolean z5 = ki6.a0;
+        t3bVar2.setGravity(i5 | 48);
+        boolean z5 = on6.a0;
         if (z5) {
             i6 = 5;
         } else {
@@ -138,19 +138,19 @@ public final class nb extends FrameLayout implements zxb {
         } else {
             f5 = i + 73;
         }
-        addView(yvaVar2, l3f.d(-1, 20.0f, i12, f5, 32.5f, z5 ? i + 73 : 62, 6.0f));
+        addView(t3bVar2, zdf.d(-1, 20.0f, i12, f5, 32.5f, z5 ? i + 73 : 62, 6.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131232281);
+        imageView.setImageResource(2131232285);
         imageView.setOnClickListener(onClickListener);
-        int i13 = gyb.c6;
-        zv9 c0 = gyb.c0(gyb.v0(null, i13, false), 1, -1);
-        ezb M = izb.M(i13);
+        int i13 = j6c.c6;
+        w2a c0 = j6c.c0(j6c.v0(null, i13, false), 1, -1);
+        i7c M = m7c.M(i13);
         imageView.setBackground(c0);
-        izb.j(imageView, c0, null, M, null);
-        izb.s(imageView, i11, null, PorterDuff.Mode.MULTIPLY);
-        boolean z6 = ki6.a0;
+        m7c.j(imageView, c0, null, M, null);
+        m7c.s(imageView, i11, null, PorterDuff.Mode.MULTIPLY);
+        boolean z6 = on6.a0;
         int i14 = (z6 ? 3 : 5) | 48;
         if (z6) {
             f6 = 7.0f;
@@ -162,19 +162,19 @@ public final class nb extends FrameLayout implements zxb {
         } else {
             f7 = 7.0f;
         }
-        addView(imageView, l3f.d(48, 48.0f, i14, f6, 6.0f, f7, 0.0f));
+        addView(imageView, zdf.d(48, 48.0f, i14, f6, 6.0f, f7, 0.0f));
     }
 
     public final void a(TLRPC.Chat chat, boolean z) {
-        String l = o40.l(new StringBuilder(), oj7.s1(this.n).P2, "/");
+        String k = y40.k(new StringBuilder(), ep7.s1(this.n).S2, "/");
         this.f = chat;
-        ad0 ad0Var = this.d;
-        ad0Var.p(chat);
+        ld0 ld0Var = this.d;
+        ld0Var.p(chat);
         this.b.l(chat.title, false);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(l + bf2.K(chat, false));
-        spannableStringBuilder.setSpan(new oic("", (zwb) null), l.length(), spannableStringBuilder.length(), 33);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k + dg2.K(chat, false));
+        spannableStringBuilder.setSpan(new drc("", (a5c) null), k.length(), spannableStringBuilder.length(), 33);
         this.c.l(spannableStringBuilder, false);
-        this.a.g(chat, ad0Var);
+        this.a.g(chat, ld0Var);
         this.h = z;
     }
 
@@ -186,11 +186,11 @@ public final class nb extends FrameLayout implements zxb {
         return this.e;
     }
 
-    public yva getNameTextView() {
+    public t3b getNameTextView() {
         return this.b;
     }
 
-    public yva getStatusTextView() {
+    public t3b getStatusTextView() {
         return this.c;
     }
 
@@ -208,7 +208,7 @@ public final class nb extends FrameLayout implements zxb {
         } else {
             i3 = 0;
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(bm.M(i3 + 60), 1073741824));
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(cm.M(i3 + 60), 1073741824));
     }
 
     @Override
@@ -217,14 +217,14 @@ public final class nb extends FrameLayout implements zxb {
         int i2 = 0;
         while (true) {
             try {
-                int[] iArr = gyb.j8;
+                int[] iArr = j6c.j8;
                 if (i >= iArr.length) {
                     break;
                 }
-                i2 = (i2 * 31) + gyb.v0(null, iArr[i], false);
+                i2 = (i2 * 31) + j6c.v0(null, iArr[i], false);
                 i++;
             } catch (Exception e) {
-                cg4.g(e, true);
+                pj4.g(e, true);
                 return;
             }
         }
@@ -236,9 +236,9 @@ public final class nb extends FrameLayout implements zxb {
                 this.a.invalidate();
             }
         }
-        yva yvaVar = this.c;
-        if (yvaVar != null) {
-            yvaVar.setLinkTextColor(gyb.v0(null, gyb.D6, false));
+        t3b t3bVar = this.c;
+        if (t3bVar != null) {
+            t3bVar.setLinkTextColor(j6c.v0(null, j6c.D6, false));
         }
     }
 

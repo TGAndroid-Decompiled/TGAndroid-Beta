@@ -1,84 +1,71 @@
 package defpackage;
 
-import java.io.Serializable;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ux6 implements Runnable {
-    public final byte a = 2;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final Serializable h;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+public final class ux6 {
+    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
+    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
+    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", "video")));
+    public final ArrayList a = new ArrayList(0);
+    public lt5 b = new lt5("", 0, Collections.EMPTY_MAP, null);
+    public boolean c;
+    public boolean d;
 
-    public ux6(sy6 sy6Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, int i, String str, boolean z2) {
-        this.e = sy6Var;
-        this.c = z;
-        this.f = tL_messages_stickerSet;
-        this.b = i;
-        this.h = str;
-        this.d = z2;
+    public ux6(jsf jsfVar, c5g c5gVar) {
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        Serializable serializable = this.h;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                sy6 sy6Var = (sy6) obj2;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-                String str = (String) serializable;
-                boolean z = this.c;
-                int i = this.b;
-                if (z) {
-                    long j = 1000;
-                    if (tL_messages_stickerSet == null || Math.abs((System.currentTimeMillis() / 1000) - i) >= 86400) {
-                        bm.g3(new aw6(sy6Var, str, this.d, (byte) 0), (tL_messages_stickerSet != null || z) ? 0L : 0L);
-                        if (tL_messages_stickerSet == null) {
-                            return;
-                        }
-                    }
-                }
-                if (tL_messages_stickerSet != null) {
-                    if (!z) {
-                        sy6Var.J1(str, tL_messages_stickerSet, i);
-                    }
-                    bm.f3(new wn6(sy6Var, str, tL_messages_stickerSet, (byte) 4));
-                    return;
-                } else if (!z) {
-                    sy6Var.J1(str, null, i);
-                    return;
+    public static Map a(pcc pccVar) {
+        boolean z;
+        uz uzVar = pccVar.m;
+        int i = uzVar.a;
+        if (i > 0) {
+            HashMap hashMap = new HashMap(i);
+            int i2 = 0;
+            while (true) {
+                if (i2 < uzVar.a) {
+                    z = true;
                 } else {
-                    return;
+                    z = false;
                 }
-            case 1:
-                ((z77) obj2).U((CharSequence) obj, this.b, (ArrayList) serializable, this.c, this.d);
-                return;
-            default:
-                bm.f3(new wrb(gyb.n1((byb) obj2, (String) serializable, this.b, this.c, (TLRPC.Document) obj, this.d), (byte) 9));
-                return;
+                if (z) {
+                    String str = uzVar.c[i2];
+                    String str2 = uzVar.b[i2];
+                    if (str == null) {
+                        str = "";
+                    }
+                    ?? obj = new Object();
+                    if (str2 != null) {
+                        obj.a = str2.trim();
+                        if (str2.length() != 0) {
+                            obj.b = str;
+                            obj.c = uzVar;
+                            i2++;
+                            hashMap.put(obj.a.toLowerCase(Locale.US), obj.b);
+                        } else {
+                            nn6.k("String must not be empty");
+                            return null;
+                        }
+                    } else {
+                        nn6.k("Object must not be null");
+                        return null;
+                    }
+                } else {
+                    return DesugarCollections.unmodifiableMap(hashMap);
+                }
+            }
+        } else {
+            return Collections.EMPTY_MAP;
         }
     }
 
-    public ux6(z77 z77Var, CharSequence charSequence, int i, ArrayList arrayList, boolean z, boolean z2) {
-        this.e = z77Var;
-        this.f = charSequence;
-        this.b = i;
-        this.h = arrayList;
-        this.c = z;
-        this.d = z2;
-    }
-
-    public ux6(byb bybVar, String str, int i, boolean z, TLRPC.Document document, boolean z2) {
-        this.e = bybVar;
-        this.h = str;
-        this.b = i;
-        this.c = z;
-        this.f = document;
-        this.d = z2;
+    public final void b(java.lang.Appendable r17, java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ux6.b(java.lang.Appendable, java.lang.String):void");
     }
 }

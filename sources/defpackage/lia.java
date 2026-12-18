@@ -1,24 +1,27 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-public final class lia implements View.OnClickListener {
-    public final j02 a;
-    public final TLRPC.TL_authorization b;
-    public final nia c;
+import android.os.Build;
+public final class lia implements y85, x85 {
+    public final mia a;
 
-    public lia(nia niaVar, j02 j02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = niaVar;
-        this.a = j02Var;
-        this.b = tL_authorization;
+    public lia(mia miaVar) {
+        this.a = miaVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        Switch r3 = (Switch) this.a.f;
-        r3.c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
-        this.c.z0();
+    public final int h() {
+        return j6c.u0(j6c.X5, this.a.K0);
+    }
+
+    @Override
+    public final void r(int i) {
+        mia miaVar = this.a;
+        jw3 jw3Var = miaVar.f2;
+        if (Build.VERSION.SDK_INT >= 31 && jw3Var != null) {
+            if (dfe.a(i, 4)) {
+                jw3Var.h(miaVar.Y0.e());
+            }
+            jw3Var.e(miaVar.h2, miaVar.b.getWidth(), miaVar.b.getHeight());
+        }
     }
 }

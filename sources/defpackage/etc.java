@@ -1,63 +1,123 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class etc extends View {
-    public dtc a;
-    public int b;
-    public final RectF c;
-    public CharSequence d;
-    public xub e;
-    public boolean f;
-    public dma h;
-    public final gn n;
-    public final gtc r;
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
+public abstract class etc {
+    public final Unsafe a;
 
-    public etc(gtc gtcVar, Context context) {
-        super(context);
-        this.r = gtcVar;
-        this.c = new RectF();
-        this.n = new gn(360L, this, f73.h);
+    public double A(Object obj, long j) {
+        return this.a.getDouble(obj, j);
     }
 
-    @Override
-    public int getId() {
-        return this.a.a;
+    public byte B(long j, Object obj) {
+        return this.a.getByte(obj, j);
     }
 
-    @Override
-    public final void onDraw(android.graphics.Canvas r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.etc.onDraw(android.graphics.Canvas):void");
+    public boolean a(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        int i;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        dtc dtcVar = this.a;
-        if (dtcVar != null && (i = this.r.H) != -1 && dtcVar.a == i) {
-            z = true;
-        } else {
-            z = false;
+    public double b(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public float c(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public void d(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public void e(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
+    }
+
+    public void f(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void g(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public boolean h() {
+        Unsafe unsafe = this.a;
+        if (unsafe == null) {
+            return false;
         }
-        accessibilityNodeInfo.setSelected(z);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        dtc dtcVar = this.a;
-        gtc gtcVar = this.r;
-        setMeasuredDimension(bm.M(gtcVar.r << 1) + dtcVar.a(gtcVar.c) + gtcVar.J, View.MeasureSpec.getSize(i2));
-    }
-
-    public void setReordering(boolean z) {
-        if (this.f == z) {
-            return;
+        try {
+            Class<?> cls = unsafe.getClass();
+            cls.getMethod("objectFieldOffset", Field.class);
+            cls.getMethod("arrayBaseOffset", Class.class);
+            cls.getMethod("arrayIndexScale", Class.class);
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getInt", Object.class, cls2);
+            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
+            cls.getMethod("getLong", Object.class, cls2);
+            cls.getMethod("putLong", Object.class, cls2, cls2);
+            cls.getMethod("getObject", Object.class, cls2);
+            cls.getMethod("putObject", Object.class, cls2, Object.class);
+            return true;
+        } catch (Throwable th) {
+            ftc.i(th);
+            return false;
         }
-        this.f = z;
-        invalidate();
+    }
+
+    public abstract boolean i();
+
+    public byte j(long j, Object obj) {
+        return this.a.getByte(obj, j);
+    }
+
+    public abstract double k(Object obj, long j);
+
+    public void l(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
+    }
+
+    public void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public abstract float p(Object obj, long j);
+
+    public boolean q(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float r(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public abstract void s(Object obj, long j, boolean z);
+
+    public double t(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public abstract void u(Object obj, long j, byte b);
+
+    public abstract void v(Object obj, long j, double d);
+
+    public abstract void w(Object obj, long j, float f);
+
+    public abstract boolean x(Object obj, long j);
+
+    public boolean y(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float z(long j, Object obj) {
+        return this.a.getFloat(obj, j);
     }
 }

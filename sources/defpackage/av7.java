@@ -1,22 +1,8 @@
 package defpackage;
-public final class av7 extends rk6 implements tv5 {
-    @Override
-    public final boolean i() {
-        return false;
-    }
+public final class av7 {
+    public final vc9 a;
 
-    @Override
-    public final boolean isActive() {
-        return true;
-    }
-
-    @Override
-    public final String toString() {
-        return super.toString();
-    }
-
-    @Override
-    public final av7 b() {
-        return this;
+    public av7(vc9 vc9Var) {
+        this.a = vc9Var;
     }
 }

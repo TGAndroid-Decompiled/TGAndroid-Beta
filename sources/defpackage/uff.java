@@ -1,19 +1,18 @@
 package defpackage;
+public final class uff {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class uff extends c4 {
-    public static final Parcelable.Creator<uff> CREATOR = new wff((byte) 4);
-    public final byte[] a;
-
-    public uff(byte[] bArr) {
-        this.a = bArr;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.c(parcel, 1, this.a);
-        q9f.s(parcel, r);
+    public uff(iff iffVar) {
+        this.a = iffVar.a;
+        this.b = iffVar.b;
+        this.c = iffVar.c;
+        this.d = iffVar.d;
+        this.e = iffVar.e;
+        this.f = iffVar.f;
     }
 }

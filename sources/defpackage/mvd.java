@@ -2,14 +2,14 @@ package defpackage;
 
 import java.util.Iterator;
 import java.util.Map;
-public final class mvd extends ysd {
-    public final transient cnd h;
+public final class mvd extends j7g {
+    public final transient mxd h;
     public final transient Object[] n;
     public final transient boolean r;
 
-    public mvd(cnd cndVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = cndVar;
+    public mvd(mxd mxdVar, Object[] objArr) {
+        super((byte) 3);
+        this.h = mxdVar;
         this.n = objArr;
         this.r = true;
     }
@@ -28,23 +28,13 @@ public final class mvd extends ysd {
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        lsd lsdVar = this.f;
-        if (lsdVar == null) {
-            lsdVar = new ivd(this);
-            this.f = lsdVar;
-        }
-        return lsdVar.h(objArr);
+    public final int f(Object[] objArr) {
+        return l().f(objArr);
     }
 
     @Override
     public final Iterator iterator() {
-        lsd lsdVar = this.f;
-        if (lsdVar == null) {
-            lsdVar = new ivd(this);
-            this.f = lsdVar;
-        }
-        return lsdVar.listIterator(0);
+        return l().listIterator(0);
     }
 
     @Override

@@ -1,3 +1,3 @@
 package defpackage;
-public final class is7 {
+public final class is7 extends i0c {
 }

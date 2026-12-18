@@ -1,28 +1,17 @@
 package defpackage;
+public final class fge implements j58 {
+    public static final fge a = new Object();
 
-import java.lang.ref.WeakReference;
-public final class fge extends WeakReference {
-    public final int a;
-
-    public fge(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == fge.class) {
-            if (this == obj) {
-                return true;
-            }
-            fge fgeVar = (fge) obj;
-            if (this.a == fgeVar.a && get() == fgeVar.get()) {
-                return true;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+        throw new ClassCastException();
     }
 }

@@ -1,18 +1,64 @@
 package defpackage;
-public final class hbe implements iz7 {
-    public static final hbe a = new Object();
-    public static final se4 b = new se4("errorCode", o40.o(n4c.q(g0e.class, new yyd(1))));
-    public static final se4 c = new se4("isColdCall", o40.o(n4c.q(g0e.class, new yyd(2))));
-    public static final se4 d = new se4("imageInfo", o40.o(n4c.q(g0e.class, new yyd(3))));
-    public static final se4 e = new se4("detectorOptions", o40.o(n4c.q(g0e.class, new yyd(4))));
+public abstract class hbe {
+    public boolean a(t2 t2Var, k2 k2Var, k2 k2Var2) {
+        synchronized (t2Var) {
+            if (t2Var.b == k2Var) {
+                t2Var.b = k2Var2;
+                return true;
+            }
+            return false;
+        }
+    }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        x4e x4eVar = (x4e) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, x4eVar.a);
-        jz7Var.a(c, x4eVar.b);
-        jz7Var.a(d, null);
-        jz7Var.a(e, x4eVar.c);
+    public boolean b(t2 t2Var, Object obj, Object obj2) {
+        synchronized (t2Var) {
+            if (t2Var.a == obj) {
+                t2Var.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public boolean c(t2 t2Var, s2 s2Var, s2 s2Var2) {
+        synchronized (t2Var) {
+            if (t2Var.c == s2Var) {
+                t2Var.c = s2Var2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public k2 d(t2 t2Var) {
+        k2 k2Var;
+        k2 k2Var2 = k2.d;
+        synchronized (t2Var) {
+            k2Var = t2Var.b;
+            if (k2Var != k2Var2) {
+                t2Var.b = k2Var2;
+            }
+        }
+        return k2Var;
+    }
+
+    public s2 e(t2 t2Var) {
+        s2 s2Var;
+        s2 s2Var2 = s2.c;
+        synchronized (t2Var) {
+            s2Var = t2Var.c;
+            if (s2Var != s2Var2) {
+                t2Var.c = s2Var2;
+            }
+        }
+        return s2Var;
+    }
+
+    public void f(s2 s2Var, s2 s2Var2) {
+        s2Var.b = s2Var2;
+    }
+
+    public void g(s2 s2Var, Thread thread) {
+        s2Var.a = thread;
     }
 }

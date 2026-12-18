@@ -1,15 +1,84 @@
 package defpackage;
 
-import dalvik.system.PathClassLoader;
-public final class k3e extends PathClassLoader {
-    @Override
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
-            }
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+public final class k3e {
+    public final s0e a;
+    public boolean b;
+    public long c;
+    public long d;
+
+    public k3e(s0e s0eVar) {
+        if (s0eVar != null) {
+            this.a = s0eVar;
+        } else {
+            ild.c("ticker");
+            throw null;
         }
-        return super.loadClass(str, z);
+    }
+
+    public final void a() {
+        if (!this.b) {
+            this.b = true;
+            this.d = this.a.a();
+            return;
+        }
+        wzb.b("This stopwatch is already running.");
+    }
+
+    public final String toString() {
+        long j;
+        TimeUnit timeUnit;
+        String str;
+        if (this.b) {
+            j = (this.a.a() - this.d) + this.c;
+        } else {
+            j = this.c;
+        }
+        int i = ((j / 86400000000000L) > 0L ? 1 : ((j / 86400000000000L) == 0L ? 0 : -1));
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        if (i > 0) {
+            timeUnit = TimeUnit.DAYS;
+        } else if (j / 3600000000000L > 0) {
+            timeUnit = TimeUnit.HOURS;
+        } else if (j / 60000000000L > 0) {
+            timeUnit = TimeUnit.MINUTES;
+        } else if (j / 1000000000 > 0) {
+            timeUnit = TimeUnit.SECONDS;
+        } else if (j / 1000000 > 0) {
+            timeUnit = TimeUnit.MILLISECONDS;
+        } else if (j / 1000 > 0) {
+            timeUnit = TimeUnit.MICROSECONDS;
+        } else {
+            timeUnit = timeUnit2;
+        }
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(j / timeUnit2.convert(1L, timeUnit)));
+        switch (f3e.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                wd5.i();
+                return null;
+        }
+        return ny6.m(format, " ", str);
     }
 }

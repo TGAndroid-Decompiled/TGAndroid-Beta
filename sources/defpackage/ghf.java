@@ -1,16 +1,12 @@
 package defpackage;
 public abstract class ghf {
-    public static int a(iyd iydVar) {
-        int i;
-        int i2 = 0;
-        for (Object obj : iydVar) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
         }
-        return i2;
+        if (obj != null && obj.equals(obj2)) {
+            return true;
+        }
+        return false;
     }
 }

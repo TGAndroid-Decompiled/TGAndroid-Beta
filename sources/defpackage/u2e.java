@@ -1,7 +1,3 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface u2e extends Future {
-    void c(Runnable runnable, Executor executor);
+public final class u2e extends r2e {
 }

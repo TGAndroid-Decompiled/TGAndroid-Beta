@@ -1,33 +1,19 @@
 package defpackage;
 
-import android.widget.SeekBar;
-public final class g17 implements SeekBar.OnSeekBarChangeListener {
-    public final ex3 a = new ex3(this, (byte) 28);
-    public final i17 b;
-
-    public g17(i17 i17Var) {
-        this.b = i17Var;
-    }
-
-    @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            short s = i17.G0;
-            ((p27) seekBar.getTag()).j(i);
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class g17 extends Binder implements kv5 {
+    public static kv5 a(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-    }
-
-    @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        i17 i17Var = this.b;
-        if (i17Var.d0 != null) {
-            i17Var.b0.removeCallbacks(this.a);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("androidx.media3.session.IMediaController");
+        if (queryLocalInterface != null && (queryLocalInterface instanceof kv5)) {
+            return (kv5) queryLocalInterface;
         }
-        i17Var.d0 = (p27) seekBar.getTag();
-    }
-
-    @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.b0.postDelayed(this.a, 500L);
+        ?? obj = new Object();
+        obj.a = iBinder;
+        return obj;
     }
 }

@@ -2,24 +2,24 @@ package defpackage;
 
 import java.util.Arrays;
 import java.util.Collections;
-public final class pb implements cy3 {
+public final class pb implements x04 {
     public static final byte[] x = {73, 68, 51};
     public final boolean a;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public hcc h;
-    public hcc i;
+    public rkc h;
+    public rkc i;
     public boolean m;
     public boolean n;
     public int q;
     public boolean r;
     public int t;
-    public hcc v;
+    public rkc v;
     public long w;
-    public final nf1 b = new nf1(7, new byte[7]);
-    public final v68 c = new v68(Arrays.copyOf(x, 10));
+    public final eg1 b = new eg1(7, new byte[7]);
+    public final jd8 c = new jd8(Arrays.copyOf(x, 10));
     public int o = -1;
     public int p = -1;
     public long s = -9223372036854775807L;
@@ -36,7 +36,7 @@ public final class pb implements cy3 {
     }
 
     @Override
-    public final void b(v68 v68Var) {
+    public final void b(jd8 jd8Var) {
         int i;
         int i2;
         byte b;
@@ -47,12 +47,12 @@ public final class pb implements cy3 {
         boolean z;
         int i4;
         this.h.getClass();
-        String str = smc.a;
-        while (v68Var.a() > 0) {
+        String str = ovc.a;
+        while (jd8Var.a() > 0) {
             byte b4 = this.j;
-            v68 v68Var2 = this.c;
+            jd8 jd8Var2 = this.c;
             byte b5 = 3;
-            nf1 nf1Var = this.b;
+            eg1 eg1Var = this.b;
             int i5 = 0;
             int i6 = 4;
             boolean z2 = true;
@@ -62,15 +62,15 @@ public final class pb implements cy3 {
                     if (b4 != 2) {
                         if (b4 != 3) {
                             if (b4 == 4) {
-                                int min = Math.min(v68Var.a(), this.t - this.k);
-                                this.v.e(min, v68Var);
+                                int min = Math.min(jd8Var.a(), this.t - this.k);
+                                this.v.e(min, jd8Var);
                                 int i8 = this.k + min;
                                 this.k = i8;
                                 if (i8 == this.t) {
                                     if (this.u == -9223372036854775807L) {
                                         z2 = false;
                                     }
-                                    o7f.p(z2);
+                                    nif.q(z2);
                                     this.v.a(this.u, 1, this.t, 0, null);
                                     this.u += this.w;
                                     this.j = (byte) 0;
@@ -78,7 +78,7 @@ public final class pb implements cy3 {
                                     this.l = (short) 256;
                                 }
                             } else {
-                                vrb.a();
+                                wzb.a();
                                 return;
                             }
                         } else {
@@ -87,77 +87,77 @@ public final class pb implements cy3 {
                             } else {
                                 i = 5;
                             }
-                            byte[] bArr = nf1Var.b;
-                            int min2 = Math.min(v68Var.a(), i - this.k);
-                            v68Var.k(this.k, min2, bArr);
+                            byte[] bArr = eg1Var.b;
+                            int min2 = Math.min(jd8Var.a(), i - this.k);
+                            jd8Var.k(this.k, min2, bArr);
                             int i9 = this.k + min2;
                             this.k = i9;
                             if (i9 == i) {
-                                nf1Var.l(0);
+                                eg1Var.l(0);
                                 if (!this.r) {
-                                    int f = nf1Var.f(2) + 1;
+                                    int f = eg1Var.f(2) + 1;
                                     if (f != 2) {
-                                        nqd.f("AdtsReader", "Detected audio object type: " + f + ", but assuming AAC LC.");
+                                        v0e.g("AdtsReader", "Detected audio object type: " + f + ", but assuming AAC LC.");
                                         f = 2;
                                     }
-                                    nf1Var.n(5);
-                                    int f2 = nf1Var.f(3);
+                                    eg1Var.n(5);
+                                    int f2 = eg1Var.f(3);
                                     int i10 = this.p;
                                     byte[] bArr2 = {(byte) (((f << 3) & 248) | ((i10 >> 1) & 7)), (byte) (((i10 << 7) & 128) | ((f2 << 3) & 120))};
-                                    h1 j = up2.j(new nf1(2, bArr2), false);
-                                    hs4 hs4Var = new hs4();
-                                    hs4Var.a = this.g;
-                                    hs4Var.r = wm7.n(this.f);
-                                    hs4Var.s = wm7.n("audio/mp4a-latm");
-                                    hs4Var.k = j.c;
-                                    hs4Var.M = j.b;
-                                    hs4Var.O = j.a;
-                                    hs4Var.v = Collections.singletonList(bArr2);
-                                    hs4Var.d = this.d;
-                                    hs4Var.f = this.e;
-                                    is4 is4Var = new is4(hs4Var);
-                                    this.s = 1024000000 / is4Var.P;
-                                    this.h.g(is4Var);
+                                    g1 j = yq2.j(new eg1(2, bArr2), false);
+                                    dw4 dw4Var = new dw4();
+                                    dw4Var.a = this.g;
+                                    dw4Var.r = ns7.n(this.f);
+                                    dw4Var.s = ns7.n("audio/mp4a-latm");
+                                    dw4Var.k = j.c;
+                                    dw4Var.M = j.b;
+                                    dw4Var.O = j.a;
+                                    dw4Var.v = Collections.singletonList(bArr2);
+                                    dw4Var.d = this.d;
+                                    dw4Var.f = this.e;
+                                    ew4 ew4Var = new ew4(dw4Var);
+                                    this.s = 1024000000 / ew4Var.P;
+                                    this.h.g(ew4Var);
                                     this.r = true;
                                 } else {
-                                    nf1Var.n(10);
+                                    eg1Var.n(10);
                                 }
-                                nf1Var.n(4);
-                                int f3 = nf1Var.f(13);
+                                eg1Var.n(4);
+                                int f3 = eg1Var.f(13);
                                 int i11 = f3 - 7;
                                 if (this.m) {
                                     i11 = f3 - 9;
                                 }
-                                hcc hccVar = this.h;
+                                rkc rkcVar = this.h;
                                 long j2 = this.s;
                                 this.j = (byte) 4;
                                 this.k = 0;
-                                this.v = hccVar;
+                                this.v = rkcVar;
                                 this.w = j2;
                                 this.t = i11;
                             }
                         }
                     } else {
-                        byte[] bArr3 = v68Var2.a;
-                        int min3 = Math.min(v68Var.a(), 10 - this.k);
-                        v68Var.k(this.k, min3, bArr3);
+                        byte[] bArr3 = jd8Var2.a;
+                        int min3 = Math.min(jd8Var.a(), 10 - this.k);
+                        jd8Var.k(this.k, min3, bArr3);
                         int i12 = this.k + min3;
                         this.k = i12;
                         if (i12 == 10) {
-                            this.i.e(10, v68Var2);
-                            v68Var2.N(6);
-                            hcc hccVar2 = this.i;
+                            this.i.e(10, jd8Var2);
+                            jd8Var2.N(6);
+                            rkc rkcVar2 = this.i;
                             this.j = (byte) 4;
                             this.k = 10;
-                            this.v = hccVar2;
+                            this.v = rkcVar2;
                             this.w = 0L;
-                            this.t = v68Var2.z() + 10;
+                            this.t = jd8Var2.z() + 10;
                         }
                     }
-                } else if (v68Var.a() != 0) {
-                    nf1Var.b[0] = v68Var.a[v68Var.b];
-                    nf1Var.l(2);
-                    int f4 = nf1Var.f(4);
+                } else if (jd8Var.a() != 0) {
+                    eg1Var.b[0] = jd8Var.a[jd8Var.b];
+                    eg1Var.l(2);
+                    int f4 = eg1Var.f(4);
                     int i13 = this.p;
                     if (i13 != -1 && f4 != i13) {
                         this.n = false;
@@ -175,9 +175,9 @@ public final class pb implements cy3 {
                     }
                 }
             } else {
-                byte[] bArr4 = v68Var.a;
-                int i14 = v68Var.b;
-                int i15 = v68Var.c;
+                byte[] bArr4 = jd8Var.a;
+                int i14 = jd8Var.b;
+                int i15 = jd8Var.c;
                 while (true) {
                     if (i14 < i15) {
                         i2 = i14 + 1;
@@ -189,38 +189,38 @@ public final class pb implements cy3 {
                                 break;
                             }
                             int i17 = i14 - 1;
-                            v68Var.N(i14);
-                            byte[] bArr5 = nf1Var.b;
-                            if (v68Var.a() >= i7) {
-                                v68Var.k(i5, i7, bArr5);
-                                nf1Var.l(i6);
-                                int f5 = nf1Var.f(i7);
+                            jd8Var.N(i14);
+                            byte[] bArr5 = eg1Var.b;
+                            if (jd8Var.a() >= i7) {
+                                jd8Var.k(i5, i7, bArr5);
+                                eg1Var.l(i6);
+                                int f5 = eg1Var.f(i7);
                                 int i18 = this.o;
                                 if (i18 == -1 || f5 == i18) {
                                     if (this.p != -1) {
-                                        byte[] bArr6 = nf1Var.b;
-                                        if (v68Var.a() < i7) {
+                                        byte[] bArr6 = eg1Var.b;
+                                        if (jd8Var.a() < i7) {
                                             break;
                                         }
-                                        v68Var.k(i5, i7, bArr6);
-                                        nf1Var.l(2);
+                                        jd8Var.k(i5, i7, bArr6);
+                                        eg1Var.l(2);
                                         i4 = 4;
-                                        if (nf1Var.f(4) == this.p) {
-                                            v68Var.N(i2);
+                                        if (eg1Var.f(4) == this.p) {
+                                            jd8Var.N(i2);
                                         }
                                     } else {
                                         i4 = 4;
                                     }
-                                    byte[] bArr7 = nf1Var.b;
-                                    if (v68Var.a() < i4) {
+                                    byte[] bArr7 = eg1Var.b;
+                                    if (jd8Var.a() < i4) {
                                         break;
                                     }
-                                    v68Var.k(i5, i4, bArr7);
-                                    nf1Var.l(14);
-                                    int f6 = nf1Var.f(13);
+                                    jd8Var.k(i5, i4, bArr7);
+                                    eg1Var.l(14);
+                                    int f6 = eg1Var.f(13);
                                     if (f6 >= 7) {
-                                        byte[] bArr8 = v68Var.a;
-                                        int i19 = v68Var.c;
+                                        byte[] bArr8 = jd8Var.a;
+                                        int i19 = jd8Var.c;
                                         int i20 = i17 + f6;
                                         if (i20 < i19) {
                                             byte b6 = bArr8[i20];
@@ -278,8 +278,8 @@ public final class pb implements cy3 {
                                         this.j = (byte) 2;
                                         this.k = 3;
                                         this.t = 0;
-                                        v68Var2.N(0);
-                                        v68Var.N(i2);
+                                        jd8Var2.N(0);
+                                        jd8Var.N(i2);
                                         break;
                                     }
                                 } else {
@@ -303,7 +303,7 @@ public final class pb implements cy3 {
                         i5 = i3;
                         b5 = b3;
                     } else {
-                        v68Var.N(i14);
+                        jd8Var.N(i14);
                         break;
                     }
                 }
@@ -321,7 +321,7 @@ public final class pb implements cy3 {
                     this.j = b;
                     this.k = 0;
                 }
-                v68Var.N(i2);
+                jd8Var.N(i2);
             }
         }
     }
@@ -341,28 +341,28 @@ public final class pb implements cy3 {
     }
 
     @Override
-    public final void h(eb4 eb4Var, xgc xgcVar) {
-        xgcVar.a();
-        xgcVar.b();
-        this.g = xgcVar.e;
-        xgcVar.b();
-        hcc m0 = eb4Var.m0(xgcVar.d, 1);
-        this.h = m0;
-        this.v = m0;
+    public final void h(re4 re4Var, mpc mpcVar) {
+        mpcVar.a();
+        mpcVar.b();
+        this.g = mpcVar.e;
+        mpcVar.b();
+        rkc I1 = re4Var.I1(mpcVar.d, 1);
+        this.h = I1;
+        this.v = I1;
         if (this.a) {
-            xgcVar.a();
-            xgcVar.b();
-            hcc m02 = eb4Var.m0(xgcVar.d, 5);
-            this.i = m02;
-            hs4 hs4Var = new hs4();
-            xgcVar.b();
-            hs4Var.a = xgcVar.e;
-            hs4Var.r = wm7.n(this.f);
-            hs4Var.s = wm7.n("application/id3");
-            n4c.v(hs4Var, m02);
+            mpcVar.a();
+            mpcVar.b();
+            rkc I12 = re4Var.I1(mpcVar.d, 5);
+            this.i = I12;
+            dw4 dw4Var = new dw4();
+            mpcVar.b();
+            dw4Var.a = mpcVar.e;
+            dw4Var.r = ns7.n(this.f);
+            dw4Var.s = ns7.n("application/id3");
+            cyb.t(dw4Var, I12);
             return;
         }
-        this.i = new pr3();
+        this.i = new eu3();
     }
 
     @Override

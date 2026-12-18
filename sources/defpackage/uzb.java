@@ -1,91 +1,88 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class uzb implements RequestDelegate {
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tgnet.tl.TL_communities;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tgnet.tl.TL_stars;
+public final class uzb implements Vector.TLDeserializer {
     public final byte a;
-    public final a1c b;
 
-    public uzb(a1c a1cVar, byte b) {
+    public uzb(byte b) {
         this.a = b;
-        this.b = a1cVar;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final a1c a1cVar = this.b;
-        switch (b) {
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
             case 0:
-                a1cVar.getClass();
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        a1c a1cVar2 = a1cVar;
-                        switch (b2) {
-                            case 0:
-                                a1cVar2.b1(tLObject2);
-                                return;
-                            default:
-                                a1cVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        a1cVar2.Y0 = tL_wallPaper;
-                                        a1cVar2.h1(false);
-                                        a1cVar2.p1();
-                                        a1cVar2.W0.add(0, a1cVar2.Y0);
-                                        y0c y0cVar = a1cVar2.S0;
-                                        if (y0cVar != null) {
-                                            y0cVar.f();
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
+                return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TLRPC.SecureValueError.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TLRPC.TL_authorization.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TL_account.TL_connectedBot.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_account.TL_contactBirthday.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_account.RequirementToContact.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_account.inputSimBindDiagnosticSubscription.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.PrivacyRule.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.TL_webAuthorization.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_aicompose.AiComposeTone.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.BotCommand.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_bots.botPreviewMedia.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TL_communities.CommunityPeerRequest.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_feed.FeedItem.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_feed.HiddenChannel.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TL_feed.InterestCategory.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TL_iv.PageBlock.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.InputPhoto.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_keyboard.PageButton.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TL_iv.PageListItem.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_iv.PageListOrderedItem.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_iv.pageRelatedArticle.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_iv.pageTableRow.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_iv.pageTableCell.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_keyboard.KeyboardButton.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_keyboard.KeyboardInlineButton.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_stars.TL_StarGiftAuctionAcquiredGift.TLdeserialize(inputSerializedData, i, z);
             default:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        a1c a1cVar2 = a1cVar;
-                        switch (b2) {
-                            case 0:
-                                a1cVar2.b1(tLObject2);
-                                return;
-                            default:
-                                a1cVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        a1cVar2.Y0 = tL_wallPaper;
-                                        a1cVar2.h1(false);
-                                        a1cVar2.p1();
-                                        a1cVar2.W0.add(0, a1cVar2.Y0);
-                                        y0c y0cVar = a1cVar2.S0;
-                                        if (y0cVar != null) {
-                                            y0cVar.f();
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
+                return TL_stars.TL_StarGiftActiveAuctionState.TLdeserialize(inputSerializedData, i, z);
         }
     }
 }

@@ -1,15 +1,17 @@
 package defpackage;
+public final class w8f implements j58 {
+    public static final w8f a = new Object();
 
-import android.view.View;
-public abstract class w8f {
-    public abstract void a();
-
-    public void b() {
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)));
     }
 
-    public void c() {
-    }
-
-    public void d(View view) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

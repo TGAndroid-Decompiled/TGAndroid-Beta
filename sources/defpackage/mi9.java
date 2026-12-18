@@ -1,35 +1,63 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class mi9 extends bv5 {
-    public final ni9 c;
+import java.io.Serializable;
+public final class mi9 implements dz8, Serializable {
+    public static final int c = 0;
+    public final r93 a;
+    public final r93 b;
 
-    public mi9(ni9 ni9Var) {
-        this.c = ni9Var;
+    static {
+        new mi9(p93.d, p93.c);
+    }
+
+    public mi9(r93 r93Var, r93 r93Var2) {
+        this.a = r93Var;
+        this.b = r93Var2;
+        if (r93Var.compareTo(r93Var2) <= 0 && r93Var != p93.c && r93Var2 != p93.d) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder(16);
+        r93Var.b(sb);
+        sb.append("..");
+        r93Var2.c(sb);
+        nn6.k("Invalid range: ".concat(sb.toString()));
+        throw null;
+    }
+
+    public static mi9 a(Long l, Long l2) {
+        return new mi9(new p93(l, (byte) 2), new r93(l2));
     }
 
     @Override
-    public final Object get(int i) {
-        ni9 ni9Var = this.c;
-        o7f.j(i, ni9Var.h);
-        Object[] objArr = ni9Var.e;
-        int i2 = i << 1;
-        boolean z = ni9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final boolean apply(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        comparable.getClass();
+        if (this.a.e(comparable) && !this.b.e(comparable)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final boolean m() {
-        return true;
+    public final boolean equals(Object obj) {
+        if (obj instanceof mi9) {
+            mi9 mi9Var = (mi9) obj;
+            if (this.a.equals(mi9Var.a) && this.b.equals(mi9Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    @Override
-    public final int size() {
-        return this.c.h;
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(16);
+        this.a.b(sb);
+        sb.append("..");
+        this.b.c(sb);
+        return sb.toString();
     }
 }

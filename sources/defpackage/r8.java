@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Intent;
 import android.net.Uri;
 import org.telegram.messenger.a;
-public final class r8 implements vd {
+public final class r8 implements wd {
     public final byte a;
     public final x8 b;
 
@@ -13,7 +13,7 @@ public final class r8 implements vd {
     }
 
     @Override
-    public final void o(de deVar, int i) {
+    public final void p(ee eeVar, int i) {
         byte b = this.a;
         x8 x8Var = this.b;
         switch (b) {
@@ -24,13 +24,13 @@ public final class r8 implements vd {
                     x8Var.getParentActivity().startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    cg4.g(e, true);
+                    pj4.g(e, true);
                     return;
                 }
             default:
-                no6 no6Var = new no6();
-                no6Var.G = (byte) 2;
-                x8Var.presentFragment(no6Var, true);
+                ut6 ut6Var = new ut6();
+                ut6Var.J = (byte) 2;
+                x8Var.presentFragment(ut6Var, true);
                 return;
         }
     }

@@ -1,37 +1,56 @@
 package defpackage;
+public final class wrc extends zaa {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.ViewConfiguration;
-import java.lang.reflect.Method;
-public abstract class wrc {
-    public static final Method a;
-
-    static {
-        if (Build.VERSION.SDK_INT == 25) {
-            try {
-                a = ViewConfiguration.class.getDeclaredMethod("getScaledScrollFactor", null);
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
-            }
-        }
+    public wrc(defpackage.v03 r3, defpackage.i13 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wrc.<init>(v03, i13):void");
     }
 
-    public static float a(ViewConfiguration viewConfiguration, Context context) {
-        Method method;
-        if (Build.VERSION.SDK_INT >= 25 && (method = a) != null) {
-            try {
-                return ((Integer) method.invoke(viewConfiguration, null)).intValue();
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
+    public final boolean S() {
+        boolean z;
+        if (this.threadLocalIsSet && this.f.get() == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.f.remove();
+        return !z;
+    }
+
+    public final void T(i13 i13Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new wc8(i13Var, obj));
+    }
+
+    @Override
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            wc8 wc8Var = (wc8) this.f.get();
+            if (wc8Var != null) {
+                r3e.a((i13) wc8Var.a, wc8Var.b);
             }
+            this.f.remove();
         }
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(16842829, typedValue, true)) {
-            return typedValue.getDimension(context.getResources().getDisplayMetrics());
+        Object a = hze.a(obj);
+        v03 v03Var = this.e;
+        i13 context = v03Var.getContext();
+        wrc wrcVar = null;
+        Object c = r3e.c(context, null);
+        if (c != r3e.a) {
+            wrcVar = l0f.c(v03Var, context, c);
         }
-        return 0.0f;
+        try {
+            this.e.resumeWith(a);
+            if (wrcVar != null && !wrcVar.S()) {
+                return;
+            }
+            r3e.a(context, c);
+        } catch (Throwable th) {
+            if (wrcVar == null || wrcVar.S()) {
+                r3e.a(context, c);
+            }
+            throw th;
+        }
     }
 }

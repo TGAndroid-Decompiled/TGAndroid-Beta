@@ -1,106 +1,42 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class ls3 {
-    public static nqb a(int i) {
-        try {
-            nqb nqbVar = new nqb();
-            gqb gqbVar = new gqb(256.0f, 256.0f, 204.8f);
-            nqbVar.a.add(gqbVar);
-            nqbVar.b.put(gqbVar, new Paint(1));
-            nqbVar.e = 512;
-            nqbVar.f = 512;
-            nqbVar.e(i, null, 0.65f, false);
-            return nqbVar;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return null;
-        }
+import android.text.style.ReplacementSpan;
+public final class ls3 extends ReplacementSpan {
+    public final Paint a;
+    private final Path b;
+    public final float c;
+
+    public ls3() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = 3.25f;
+        fr1.r(paint, Paint.Style.STROKE, 1.25f);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    public static nqb b(int i) {
-        Path path = new Path();
-        path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
-        path.close();
-        nqb nqbVar = new nqb();
-        nqbVar.a.add(path);
-        nqbVar.b.put(path, new Paint(1));
-        nqbVar.e = 512;
-        nqbVar.f = 512;
-        nqbVar.e(i, null, 1.0f, false);
-        return nqbVar;
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + cm.M(3.0f);
+        float textSize = i4 - (paint.getTextSize() * 0.36f);
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        paint2.setColor(color);
+        this.b.rewind();
+        Path path = this.b;
+        float f2 = this.c;
+        path.moveTo(M, textSize - cm.M(f2));
+        this.b.lineTo(cm.M(f2) + M, textSize);
+        this.b.lineTo(M, textSize + cm.M(f2));
+        canvas.drawPath(this.b, paint2);
     }
 
-    public static nqb c(float f, int i) {
-        nqb g = oqb.g(2131624086, -65536);
-        if (g != null) {
-            g.e(i, null, f, false);
-        }
-        return g;
-    }
-
-    public static nqb d(ArrayList arrayList, int i, float f, boolean z) {
-        int size = arrayList.size();
-        int i2 = 512;
-        int i3 = 512;
-        TLRPC.TL_photoPathSize tL_photoPathSize = null;
-        for (int i4 = 0; i4 < size; i4++) {
-            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) arrayList.get(i4);
-            if (photoSize instanceof TLRPC.TL_photoPathSize) {
-                tL_photoPathSize = (TLRPC.TL_photoPathSize) photoSize;
-            } else if ((photoSize instanceof TLRPC.TL_photoSize) && z) {
-                i2 = photoSize.w;
-                i3 = photoSize.h;
-            }
-        }
-        if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
-            return null;
-        }
-        nqb i5 = oqb.i(i2, i3, tL_photoPathSize.svgPath);
-        if (i5 != null) {
-            i5.e(i, null, f, false);
-        }
-        return i5;
-    }
-
-    public static nqb e(TLRPC.Document document, int i, float f) {
-        return f(document, i, f, null);
-    }
-
-    public static nqb f(TLRPC.Document document, int i, float f, cyb cybVar) {
-        int i2;
-        int i3;
-        if (document != null) {
-            int size = document.thumbs.size();
-            for (int i4 = 0; i4 < size; i4++) {
-                TLRPC.PhotoSize photoSize = document.thumbs.get(i4);
-                if (photoSize instanceof TLRPC.TL_photoPathSize) {
-                    int size2 = document.attributes.size();
-                    for (int i5 = 0; i5 < size2; i5++) {
-                        TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i5);
-                        if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                            i2 = documentAttribute.w;
-                            i3 = documentAttribute.h;
-                            break;
-                        }
-                    }
-                    i2 = 512;
-                    i3 = 512;
-                    if (i2 != 0 && i3 != 0) {
-                        nqb i6 = oqb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
-                        if (i6 != null) {
-                            i6.e(i, cybVar, f, false);
-                        }
-                        return i6;
-                    }
-                    return null;
-                }
-            }
-            return null;
-        }
-        return null;
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return cm.M(this.c + 3.0f + 1.0f);
     }
 }

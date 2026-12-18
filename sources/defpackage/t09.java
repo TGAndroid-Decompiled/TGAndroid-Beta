@@ -1,52 +1,51 @@
 package defpackage;
 
-import android.text.TextPaint;
 import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
-import org.telegram.ui.ProfileActivity;
-public final class t09 extends ClickableSpan {
-    public final TLRPC.TL_username a;
-    public final String b;
-    public final b19 c;
+import android.text.style.URLSpan;
+import android.view.KeyEvent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class t09 implements li6 {
+    public final byte a;
+    public final KeyEvent.Callback b;
 
-    public t09(b19 b19Var, TLRPC.TL_username tL_username, String str) {
-        this.c = b19Var;
-        this.a = tL_username;
-        this.b = str;
+    public t09(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
     @Override
-    public final void onClick(View view) {
-        TLRPC.TL_username tL_username = this.a;
-        boolean z = tL_username.editable;
-        ProfileActivity profileActivity = this.c.f;
-        if (!z) {
-            if (profileActivity.o5 != this) {
-                profileActivity.H3(this);
-                TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo = new TL_fragment.TL_getCollectibleInfo();
-                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
-                tL_inputCollectibleUsername.username = tL_username.username;
-                tL_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
-                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tL_getCollectibleInfo, new fs7(this, tL_username, (byte) 15)), profileActivity.getClassGuid());
+    public final void a(ClickableSpan clickableSpan) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                z09 z09Var = (z09) callback;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(z09Var.w2);
+                nw0 nw0Var = new nw0(z09Var, (byte) 10);
+                e eVar = z09Var.n2;
+                if (eVar != null) {
+                    nw0Var.setParentFragment(eVar);
+                }
+                new w09(z09Var, nw0Var, z09Var.getContext(), z09Var.K0, arrayList).show();
                 return;
-            }
-            return;
+            case 1:
+                v2c v2cVar = (v2c) callback;
+                if (clickableSpan instanceof URLSpan) {
+                    l21.o(v2cVar.getContext(), ((URLSpan) clickableSpan).getURL(), false, null);
+                    return;
+                } else {
+                    clickableSpan.onClick(v2cVar.a);
+                    return;
+                }
+            default:
+                bnc bncVar = (bnc) callback;
+                if (clickableSpan != null) {
+                    clickableSpan.onClick(bncVar.b);
+                    return;
+                }
+                return;
         }
-        profileActivity.H3(null);
-        String str = profileActivity.getMessagesController().P2 + "/" + this.b;
-        TLRPC.Chat chat = profileActivity.F2;
-        if (chat != null && chat.noforwards) {
-            return;
-        }
-        bm.g(str);
-        profileActivity.M.j(56, 0L, null);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(textPaint.linkColor);
     }
 }

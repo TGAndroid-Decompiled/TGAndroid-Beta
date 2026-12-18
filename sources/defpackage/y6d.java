@@ -1,21 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.WallpapersListActivity;
-public final class y6d implements vd, z0c {
-    public final WallpapersListActivity a;
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+public final class y6d implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final AudioManager c;
 
-    public y6d(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    public y6d(VoIPService voIPService, AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = audioManager;
     }
 
     @Override
-    public final void a(TLRPC.WallPaper wallPaper) {
-        this.a.removeSelfFromStack();
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        this.a.D0();
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                return;
+            default:
+                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                return;
+        }
     }
 }

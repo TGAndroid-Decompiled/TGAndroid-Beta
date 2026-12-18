@@ -1,11 +1,32 @@
 package defpackage;
-public abstract class b0e {
-    public static final yb4 a;
-    public static final yb4[] b;
 
-    static {
-        yb4 yb4Var = new yb4("register", -1, 1L, true);
-        a = yb4Var;
-        b = new yb4[]{yb4Var, new yb4("unregister", -1, 1L, true)};
+import android.content.Context;
+public final class b0e implements Runnable {
+    public final byte a;
+    public final x0e b;
+
+    public b0e(x0e x0eVar, byte b) {
+        this.a = b;
+        this.b = x0eVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        x0e x0eVar = this.b;
+        switch (b) {
+            case 0:
+                hsa hsaVar = x0eVar.e;
+                j87 j87Var = (j87) hsaVar.c;
+                if (j87Var == null) {
+                    j87Var = j87.d((Context) hsaVar.b);
+                    hsaVar.c = j87Var;
+                }
+                j87Var.h(x0eVar);
+                return;
+            default:
+                x0eVar.n();
+                return;
+        }
     }
 }

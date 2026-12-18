@@ -1,42 +1,68 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class ss2 implements u2a {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
+public final class ss2 implements rvc {
     public final byte a;
-    public final Object b;
+    public final vs2 b;
 
-    public ss2(Object obj, byte b) {
+    public ss2(vs2 vs2Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = vs2Var;
     }
 
     @Override
-    public final Bundle c() {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Object obj = this.b;
+        boolean z = false;
+        vs2 vs2Var = this.b;
         switch (b) {
             case 0:
-                Bundle bundle = new Bundle();
-                us2 us2Var = ((at2) obj).x;
-                us2Var.getClass();
-                HashMap hashMap = us2Var.b;
-                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(us2Var.d));
-                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) us2Var.g.clone());
-                return bundle;
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                vs2Var.q.dismiss();
+                vs2Var.q = null;
+                vs2Var.r = 0;
+                if (tL_error != null) {
+                    vs2Var.c.g0(tL_error, false);
+                    return;
+                }
+                us2 us2Var = vs2Var.h;
+                if (us2Var != null) {
+                    us2Var.close();
+                    return;
+                }
+                return;
             case 1:
-                ht4 ht4Var = (ht4) obj;
-                do {
-                } while (ht4.u(ht4Var.t()));
-                ht4Var.L.e(q96.ON_STOP);
-                return new Bundle();
-            case 2:
-                return ((iu4) obj).Y();
+                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                vs2Var.m = false;
+                if (peerLinkRequests != null) {
+                    vs2Var.j.addAll(peerLinkRequests.requests);
+                    String str = peerLinkRequests.next_offset;
+                    vs2Var.k = str;
+                    vs2Var.l = peerLinkRequests.total_count;
+                    if (str == null) {
+                        z = true;
+                    }
+                    vs2Var.n = z;
+                    vs2Var.a();
+                    us2 us2Var2 = vs2Var.h;
+                    if (us2Var2 != null) {
+                        us2Var2.y();
+                        return;
+                    }
+                    return;
+                }
+                return;
             default:
-                return o2a.a((o2a) obj);
+                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (tL_error3 != null) {
+                    vs2Var.c.g0(tL_error3, false);
+                    return;
+                }
+                return;
         }
     }
 }

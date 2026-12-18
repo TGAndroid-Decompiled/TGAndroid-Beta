@@ -1,48 +1,48 @@
 package defpackage;
 
-import java.util.Map;
-import java.util.Set;
-public abstract class end implements nud {
-    public transient ald a;
-    public transient e3 b;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import java.util.WeakHashMap;
+public final class end extends x3d {
+    public final byte a;
+    public final gnd b;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            gnd gndVar = (gnd) this;
-            e3 e3Var2 = new e3(gndVar, gndVar.c, (byte) 2);
-            this.b = e3Var2;
-            return e3Var2;
-        }
-        return e3Var;
+    public end(gnd gndVar, byte b) {
+        this.a = b;
+        this.b = gndVar;
     }
 
-    public final Set b() {
-        ald aldVar = this.a;
-        if (aldVar == null) {
-            gnd gndVar = (gnd) this;
-            ald aldVar2 = new ald(gndVar, gndVar.c);
-            this.a = aldVar2;
-            return aldVar2;
+    @Override
+    public final void c() {
+        View view;
+        byte b = this.a;
+        gnd gndVar = this.b;
+        switch (b) {
+            case 0:
+                if (gndVar.o && (view = gndVar.g) != null) {
+                    view.setTranslationY(0.0f);
+                    gndVar.d.setTranslationY(0.0f);
+                }
+                gndVar.d.setVisibility(8);
+                gndVar.d.setTransitioning(false);
+                gndVar.s = null;
+                yk2 yk2Var = gndVar.k;
+                if (yk2Var != null) {
+                    yk2Var.N(gndVar.j);
+                    gndVar.j = null;
+                    gndVar.k = null;
+                }
+                ActionBarOverlayLayout actionBarOverlayLayout = gndVar.c;
+                if (actionBarOverlayLayout != null) {
+                    WeakHashMap weakHashMap = c2d.a;
+                    s1d.c(actionBarOverlayLayout);
+                    return;
+                }
+                return;
+            default:
+                gndVar.s = null;
+                gndVar.d.requestLayout();
+                return;
         }
-        return aldVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof nud)) {
-            return false;
-        }
-        return a().equals(((end) ((nud) obj)).a());
-    }
-
-    public final int hashCode() {
-        return ((wr2) ((e3) a()).d).hashCode();
-    }
-
-    public final String toString() {
-        return ((wr2) ((e3) a()).d).toString();
     }
 }

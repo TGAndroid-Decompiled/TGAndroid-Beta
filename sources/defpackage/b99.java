@@ -1,7 +1,6 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class b99 {
-    public TLRPC.ShareTheme a;
-    public long b;
+    public boolean a;
+    public c99 b;
+    public z89 c;
 }

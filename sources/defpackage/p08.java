@@ -1,8 +1,18 @@
 package defpackage;
+public final class p08 implements za6, ya6 {
+    public final hw0 a;
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface p08 {
-    q96 value();
+    public p08(hw0 hw0Var) {
+        this.a = hw0Var;
+    }
+
+    @Override
+    public final void a(String str) {
+        cm.f3(new dq7(this.a, str, (byte) 27));
+    }
+
+    @Override
+    public final void j(Exception exc) {
+        cm.f3(new vf7(this.a, (byte) 23));
+    }
 }

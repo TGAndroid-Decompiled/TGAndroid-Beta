@@ -1,22 +1,34 @@
 package defpackage;
-public final class kdc implements u56, t56 {
-    public final String a;
-    public final String b;
-    public final vmc c;
-
-    public kdc(vmc vmcVar, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = vmcVar;
+public enum kdc extends lfc {
+    public kdc() {
+        super("ScriptDataEscapedDash", 22);
     }
 
     @Override
-    public final void a(String str) {
-        bec.y0(this.a, str, this.b, this.c);
-    }
-
-    @Override
-    public final void k(Exception exc) {
-        bec.y0(this.a, "en", this.b, this.c);
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        if (qm1Var.j()) {
+            vccVar.l(this);
+            vccVar.c = lfc.a;
+            return;
+        }
+        char d = qm1Var.d();
+        jdc jdcVar = lfc.O;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    vccVar.f(d);
+                    vccVar.c = jdcVar;
+                    return;
+                }
+                vccVar.c = lfc.R;
+                return;
+            }
+            vccVar.f(d);
+            vccVar.c = lfc.Q;
+            return;
+        }
+        vccVar.m(this);
+        vccVar.f((char) 65533);
+        vccVar.c = jdcVar;
     }
 }

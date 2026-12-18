@@ -1,10 +1,11 @@
 package defpackage;
-
-import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
 public final class s16 {
-    public final JsReplyProxyBoundaryInterface a;
+    public final pu2 a;
+    public lh3 b;
+    public n51 c;
+    public boolean d;
 
-    public s16(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
-        this.a = jsReplyProxyBoundaryInterface;
+    public s16(pu2 pu2Var) {
+        this.a = pu2Var;
     }
 }

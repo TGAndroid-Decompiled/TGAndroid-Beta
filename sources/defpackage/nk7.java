@@ -1,28 +1,25 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class nk7 implements Runnable {
     public final byte a;
-    public final cm7 b;
-    public final int c;
-    public final ArrayList d;
+    public final ep7 b;
+    public final long c;
+    public final int d;
+    public final boolean e;
+    public final int f;
+    public final int h;
 
-    public nk7(cm7 cm7Var, ArrayList arrayList, int i) {
-        this.a = (byte) 2;
-        this.b = cm7Var;
-        this.d = arrayList;
-        this.c = i;
+    public nk7(ep7 ep7Var, long j, int i, boolean z, int i2, int i3, byte b) {
+        this.a = b;
+        this.b = ep7Var;
+        this.c = j;
+        this.d = i;
+        this.e = z;
+        this.f = i2;
+        this.h = i3;
     }
 
     @Override
     public final void run() {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.nk7.run():void");
-    }
-
-    public nk7(cm7 cm7Var, int i, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = cm7Var;
-        this.c = i;
-        this.d = arrayList;
     }
 }

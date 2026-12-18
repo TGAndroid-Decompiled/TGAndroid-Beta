@@ -1,4 +1,6 @@
 package defpackage;
-public interface gw5 {
-    fw5 v1(yt4 yt4Var);
+
+import android.os.IInterface;
+public interface gw5 extends IInterface {
+    public static final String h = "android$support$v4$os$IResultReceiver".replace('$', '.');
 }

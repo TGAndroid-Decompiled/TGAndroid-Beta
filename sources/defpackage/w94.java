@@ -1,16 +1,20 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class w94 {
-    public final ArrayList a;
-    public final cua b;
-    public final int c;
-    public final long d;
+import java.util.regex.Pattern;
+public final class w94 extends d16 {
+    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
 
-    public w94(ArrayList arrayList, cua cuaVar, int i, long j) {
-        this.a = arrayList;
-        this.b = cuaVar;
-        this.c = i;
-        this.d = j;
+    @Override
+    public final bv6 b() {
+        String a = a(e);
+        if (a != null) {
+            return e(ht5.a(a));
+        }
+        return null;
+    }
+
+    @Override
+    public final char c() {
+        return '&';
     }
 }

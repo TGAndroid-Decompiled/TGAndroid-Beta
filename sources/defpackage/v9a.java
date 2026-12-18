@@ -1,36 +1,47 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class v9a extends AnimatorListenerAdapter {
-    public final byte a;
-    public final x9a b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+public final class v9a extends ko {
+    public boolean s;
+    public final hn w;
+    public final SaveToGallerySettingsActivity x;
 
-    public v9a(x9a x9aVar, byte b) {
-        this.a = b;
-        this.b = x9aVar;
+    public v9a(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new hn(this);
+        getDrawable().K = true;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        x9a x9aVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                x9aVar.J = null;
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                x9aVar.J = null;
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                x9aVar.O = 0.0f;
-                x9aVar.J = null;
-                x9aVar.N = false;
-                x9aVar.d(true, false);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        if (this.s) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        hn hnVar = this.w;
+        hnVar.e(false, f);
+        int i = j6c.s6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(lq2.f(hnVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(j6c.h6)));
+        super.dispatchDraw(canvas);
+    }
+
+    public final void e(boolean z, boolean z2) {
+        float f;
+        if (this.s != z) {
+            this.s = z;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.w.e(z2, f);
+            invalidate();
         }
     }
 }

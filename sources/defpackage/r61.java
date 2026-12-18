@@ -1,80 +1,120 @@
 package defpackage;
 
-import android.net.Uri;
-public final class r61 extends ah0 {
-    public final q61 a;
-    public Uri b;
-    public byte[] c;
-    public int d;
-    public int e;
-    public boolean f;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+public final class r61 {
+    public static volatile r61[] e = new r61[4];
+    public static final Object[] f = new Object[4];
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c = false;
+    public boolean d = false;
 
-    public r61(byte[] bArr) {
-        super(false);
-        q61 q61Var = new q61(bArr);
-        this.a = q61Var;
-        o7f.f(bArr.length > 0);
-    }
-
-    @Override
-    public final void close() {
-        if (this.f) {
-            this.f = false;
-            transferEnded();
+    static {
+        for (int i = 0; i < 4; i++) {
+            f[i] = new Object();
         }
-        this.b = null;
-        this.c = null;
     }
 
-    @Override
-    public final Uri getUri() {
-        return this.b;
+    public r61(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final long open(ia3 ia3Var) {
-        transferInitializing(ia3Var);
-        Uri uri = ia3Var.a;
-        long j = ia3Var.f;
-        this.b = uri;
-        byte[] bArr = this.a.a;
-        this.c = bArr;
-        long j2 = ia3Var.e;
-        if (j2 <= bArr.length) {
-            int i = (int) j2;
-            this.d = i;
-            int length = bArr.length - i;
-            this.e = length;
-            int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
-            if (i2 != 0) {
-                this.e = (int) Math.min(length, j);
+    public static r61 d(int i) {
+        r61 r61Var;
+        r61 r61Var2 = e[i];
+        if (r61Var2 == null) {
+            synchronized (f[i]) {
+                r61Var = e[i];
+                if (r61Var == null) {
+                    r61[] r61VarArr = e;
+                    r61 r61Var3 = new r61(i);
+                    r61VarArr[i] = r61Var3;
+                    r61Var = r61Var3;
+                }
             }
-            this.f = true;
-            transferStarted(ia3Var);
-            if (i2 != 0) {
-                return j;
-            }
-            return this.e;
+            return r61Var;
         }
-        throw new fa3(2008);
+        return r61Var2;
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+    public final void a(n61 n61Var, String str) {
+        TL_account.TL_businessChatLink c = c(str);
+        if (c != null) {
+            ArrayList arrayList = this.b;
+            int indexOf = arrayList.indexOf(c);
+            arrayList.remove(c);
+            v18.f(this.a).k(v18.L1, new Object[0]);
+            d51.b0(n61Var).U(on6.M0(2131752690, null), true, new ir7(this, indexOf, c, (byte) 8), new lx0(this, str, c, (byte) 7)).j();
         }
-        int i3 = this.e;
-        if (i3 == 0) {
-            return -1;
+    }
+
+    public final void b(TL_account.TL_businessChatLink tL_businessChatLink, TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink, iy1 iy1Var) {
+        TL_account.editBusinessChatLink editbusinesschatlink = new TL_account.editBusinessChatLink();
+        editbusinesschatlink.slug = tL_businessChatLink.link;
+        if (!tL_inputBusinessChatLink.entities.isEmpty()) {
+            tL_inputBusinessChatLink.flags |= 1;
         }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.c;
-        bArr2.getClass();
-        System.arraycopy(bArr2, this.d, bArr, i, min);
-        this.d += min;
-        this.e -= min;
-        bytesTransferred(min);
-        return min;
+        if (!TextUtils.isEmpty(tL_inputBusinessChatLink.title)) {
+            tL_inputBusinessChatLink.flags |= 2;
+        }
+        editbusinesschatlink.link = tL_inputBusinessChatLink;
+        ConnectionsManager.getInstance(this.a).sendRequest(editbusinesschatlink, new ep0(this, tL_businessChatLink, iy1Var, (byte) 9));
+    }
+
+    public final TL_account.TL_businessChatLink c(String str) {
+        TL_account.TL_businessChatLink tL_businessChatLink;
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                tL_businessChatLink = (TL_account.TL_businessChatLink) arrayList.get(i);
+                if (!TextUtils.equals(tL_businessChatLink.link, str)) {
+                    String str2 = tL_businessChatLink.link;
+                    if (!TextUtils.equals(str2, "https://" + str)) {
+                        String str3 = tL_businessChatLink.link;
+                        if (!TextUtils.equals(str3, "https://t.me/m/" + str)) {
+                            String str4 = tL_businessChatLink.link;
+                            if (TextUtils.equals(str4, "tg://message?slug=" + str)) {
+                                break;
+                            }
+                            i++;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            } else {
+                return null;
+            }
+        }
+        return tL_businessChatLink;
+    }
+
+    public final void e(boolean z, boolean z2) {
+        if (!this.c) {
+            if (!this.d || (z2 && !z)) {
+                this.c = true;
+                int i = this.a;
+                if (z) {
+                    sr7 a0 = sr7.a0(i);
+                    a0.a.b(new hm7(this, a0, z2, (byte) 6));
+                    return;
+                }
+                ConnectionsManager.getInstance(i).sendRequest(new TL_account.getBusinessChatLinks(), new p61(this, (byte) 0));
+            }
+        }
+    }
+
+    public final void f() {
+        ArrayList arrayList = new ArrayList(this.b);
+        sr7 a0 = sr7.a0(this.a);
+        a0.a.b(new q61(a0, arrayList, (byte) 0));
     }
 }

@@ -1,147 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.net.Uri;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class cic extends kdf {
-    public static final Class a;
-    public static final Constructor b;
-    public static final Method c;
-    public static final Method d;
+import android.app.Activity;
+import android.view.View;
+import java.util.HashMap;
+public final class cic extends View {
+    public final HashMap a;
+    public final dic b;
 
-    static {
-        Class<?> cls;
-        Method method;
-        Method method2;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            Class<?> cls2 = Integer.TYPE;
-            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
-            cls = null;
-            method = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
-    }
-
-    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
-        try {
-            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
-        }
-    }
-
-    public static Typeface g(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(a, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) d.invoke(null, newInstance);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
-        }
+    public cic(dic dicVar, Activity activity) {
+        super(activity);
+        this.b = dicVar;
+        this.a = new HashMap();
     }
 
     @Override
-    public final Typeface a(Context context, as4 as4Var, Resources resources, int i) {
-        Object obj;
-        bs4[] bs4VarArr;
-        MappedByteBuffer mappedByteBuffer;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            for (bs4 bs4Var : as4Var.a) {
-                int i2 = bs4Var.f;
-                File c2 = ldf.c(context);
-                if (c2 != null) {
-                    try {
-                        if (ldf.a(c2, resources, i2)) {
-                            try {
-                                FileInputStream fileInputStream = new FileInputStream(c2);
-                                try {
-                                    FileChannel channel = fileInputStream.getChannel();
-                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                                    fileInputStream.close();
-                                } finally {
-                                    break;
-                                }
-                            } catch (IOException unused2) {
-                                mappedByteBuffer = null;
-                            }
-                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, bs4Var.e, bs4Var.b, bs4Var.c)) {
-                            }
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        float f;
+        int M;
+        boolean z;
+        int i5;
+        lic licVar = this.b.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M2 = cm.M(64.0f);
+        int i6 = 0;
+        int i7 = 0;
+        for (int i8 = 0; i8 < licVar.b.size(); i8++) {
+            if (licVar.b.get(i8) != null && ((eic) licVar.b.get(i8)).c != null) {
+                String str = ((eic) licVar.b.get(i8)).c.title;
+                HashMap hashMap = this.a;
+                Boolean bool = (Boolean) hashMap.get(str);
+                if (bool == null) {
+                    int i9 = 50;
+                    if (!on6.a0) {
+                        if (licVar.isInPreviewMode()) {
+                            i5 = 11;
+                        } else {
+                            i5 = 50;
                         }
-                    } finally {
-                        c2.delete();
+                        f = i5 + 4;
+                    } else {
+                        f = 18.0f;
                     }
+                    int M3 = size - cm.M(f);
+                    if (!on6.a0) {
+                        M = cm.M(22.0f);
+                    } else {
+                        if (licVar.isInPreviewMode()) {
+                            i9 = 11;
+                        }
+                        M = cm.M(i9 + 13);
+                    }
+                    if (j6c.y0[0].measureText(str) <= (M3 - M) - ((int) Math.ceil(j6c.F0.measureText("00:00")))) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    bool = Boolean.valueOf(z);
+                    hashMap.put(str, bool);
                 }
-                mappedByteBuffer = null;
-                if (mappedByteBuffer != null) {
-                }
-            }
-            return g(obj);
-        }
-        return null;
-    }
-
-    @Override
-    public final Typeface b(Context context, es4[] es4VarArr, int i) {
-        Object obj;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            int i2 = 0;
-            ova ovaVar = new ova(0);
-            int length = es4VarArr.length;
-            while (true) {
-                if (i2 < length) {
-                    es4 es4Var = es4VarArr[i2];
-                    Uri uri = es4Var.a;
-                    ByteBuffer byteBuffer = (ByteBuffer) ovaVar.get(uri);
-                    if (byteBuffer == null) {
-                        byteBuffer = ldf.d(context, uri);
-                        ovaVar.put(uri, byteBuffer);
-                    }
-                    if (byteBuffer == null || !f(obj, byteBuffer, es4Var.b, es4Var.c, es4Var.d)) {
-                        break;
-                    }
-                    i2++;
+                if (!bool.booleanValue()) {
+                    i4 = 20;
                 } else {
-                    Typeface g = g(obj);
-                    if (g != null) {
-                        return Typeface.create(g, i);
-                    }
+                    i4 = 0;
                 }
+                int M4 = cm.M(i4 + 64);
+                if (((eic) licVar.b.get(i8)).c.id == 1) {
+                    M2 = M4;
+                }
+                if (((eic) licVar.b.get(i8)).c.hidden) {
+                    i6++;
+                }
+                i7 += M4;
             }
         }
-        return null;
+        if (i6 > 0) {
+            i3 = (((licVar.R.getMeasuredHeight() - licVar.R.getPaddingTop()) - licVar.R.getPaddingBottom()) - i7) + M2;
+        } else {
+            i3 = 0;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3), 1073741824));
     }
 }

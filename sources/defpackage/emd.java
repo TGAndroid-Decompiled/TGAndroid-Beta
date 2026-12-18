@@ -1,83 +1,65 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class emd extends fkc implements ListIterator {
-    public final int b;
-    public int c;
-    public final xmd d;
+import android.os.Parcel;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ScheduledFuture;
+public final class emd implements OnCompleteListener, azb, qp9 {
+    public final byte a;
+    public final Object b;
 
-    public emd(xmd xmdVar, int i) {
-        super((byte) 5);
-        int size = xmdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = xmdVar;
-            return;
-        }
-        wu3.g(lkf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public emd(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void accept(Object obj, Object obj2) {
+        qqd qqdVar = (qqd) obj;
+        qqdVar.getClass();
+        drd drdVar = new drd((TaskCompletionSource) obj2);
+        jp jpVar = new jp(new st2(-1, -1, 0, true), false);
+        jpVar.c = false;
+        xqd xqdVar = (xqd) ((brd) qqdVar.k());
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.firebase.pnv.internal.IFpnvService");
+        int i = ypd.a;
+        obtain.writeStrongBinder(drdVar);
+        obtain.writeInt(1);
+        ((uqd) this.b).writeToParcel(obtain, 0);
+        obtain.writeInt(1);
+        jpVar.writeToParcel(obtain, 0);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            xqdVar.a.transact(3, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
+        }
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final Object i() {
+        zjd zjdVar = (zjd) this.b;
+        for (nc0 nc0Var : (Iterable) ((p8a) zjdVar.c).c(new xt9((byte) 23))) {
+            ((re3) zjdVar.d).C(nc0Var, 1, false);
         }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        j95.p();
         return null;
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
+    public final void onComplete(Task task) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 2:
+                ((sod) obj).b.trySetResult(null);
+                return;
+            default:
+                ((ScheduledFuture) obj).cancel(false);
+                return;
         }
-        j95.p();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

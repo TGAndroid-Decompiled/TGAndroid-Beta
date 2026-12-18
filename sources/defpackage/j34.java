@@ -1,37 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class j34 extends m14 {
-    public final TLRPC.StickerSet M1;
-    public final p54 N1;
+import android.text.InputFilter;
+import android.widget.TextView;
+public final class j34 implements InputFilter {
+    public final TextView a;
+    public i34 b;
 
-    public j34(p54 p54Var, e eVar, Context context, cyb cybVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
-        super(eVar, context, cybVar, arrayList);
-        this.N1 = p54Var;
-        this.M1 = stickerSet;
+    public j34(TextView textView) {
+        this.a = textView;
     }
 
     @Override
-    public final void A0(boolean z) {
-        p54 p54Var = this.N1;
-        ArrayList arrayList = p54Var.q1;
-        TLRPC.StickerSet stickerSet = this.M1;
-        if (z) {
-            if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
-                arrayList.add(Long.valueOf(stickerSet.id));
-            }
-        } else {
-            arrayList.remove(Long.valueOf(stickerSet.id));
-        }
-        p54Var.U();
-    }
-
-    @Override
-    public final void dismiss() {
-        this.N1.w2 = false;
-        super.dismiss();
+    public final java.lang.CharSequence filter(java.lang.CharSequence r4, int r5, int r6, android.text.Spanned r7, int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j34.filter(java.lang.CharSequence, int, int, android.text.Spanned, int, int):java.lang.CharSequence");
     }
 }

@@ -1,48 +1,53 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class uk0 extends d60 {
-    public final WeakReference a;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+public final class uk0 implements Executor {
+    public final byte a;
+    public final Handler b;
 
-    public uk0(wk0 wk0Var) {
-        this.a = new WeakReference(wk0Var);
-    }
-
-    @Override
-    public final void a(int i, CharSequence charSequence) {
-        WeakReference weakReference = this.a;
-        if (weakReference.get() != null && !((wk0) weakReference.get()).m && ((wk0) weakReference.get()).l) {
-            wk0 wk0Var = (wk0) weakReference.get();
-            ak0 ak0Var = new ak0(i, charSequence);
-            fq7 fq7Var = wk0Var.q;
-            if (fq7Var == null) {
-                fq7Var = new fq7();
-                wk0Var.q = fq7Var;
-            }
-            wk0.f(fq7Var, ak0Var);
+    public uk0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new Handler(Looper.getMainLooper());
+                return;
+            default:
+                this.b = new Handler(Looper.getMainLooper());
+                return;
         }
     }
 
     @Override
-    public final void b(qk0 qk0Var) {
-        WeakReference weakReference = this.a;
-        if (weakReference.get() != null && ((wk0) weakReference.get()).l) {
-            int i = -1;
-            if (qk0Var.b == -1) {
-                rk0 rk0Var = qk0Var.a;
-                int c = ((wk0) weakReference.get()).c();
-                if ((c & 32767) != 0 && !p3e.b(c)) {
-                    i = 2;
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Handler handler = this.b;
+        switch (b) {
+            case 0:
+                handler.post(runnable);
+                return;
+            case 1:
+                handler.post(runnable);
+                return;
+            case 2:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
                 }
-                qk0Var = new qk0(rk0Var, i);
-            }
-            wk0 wk0Var = (wk0) weakReference.get();
-            fq7 fq7Var = wk0Var.p;
-            if (fq7Var == null) {
-                fq7Var = new fq7();
-                wk0Var.p = fq7Var;
-            }
-            wk0.f(fq7Var, qk0Var);
+                throw new RejectedExecutionException(handler + " is shutting down");
+            default:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
         }
+    }
+
+    public uk0(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 }

@@ -1,12 +1,10 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class umd extends yed {
-    public umd(IBinder iBinder) {
-        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
-    }
-
-    public final void Z() {
-        W(R(), 1);
-    }
+import java.util.ArrayList;
+public final class umd {
+    public float c;
+    public float a = Float.MAX_VALUE;
+    public float b = -3.4028235E38f;
+    public final StringBuilder d = new StringBuilder();
+    public final ArrayList e = new ArrayList();
 }

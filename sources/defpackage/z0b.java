@@ -1,76 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-public final class z0b extends t55 implements qb4 {
-    public static final int w = 0;
-    public final rb4 f;
-    public final kp9 h;
-    public final s55[] n;
-    public final cyb r;
-    public int s;
+import android.util.Log;
+public final class z0b extends gyb implements n05 {
+    public boolean a;
+    public eu4 b;
+    public Throwable c;
+    public final e1b d;
 
-    public z0b(Context context, cyb cybVar, kp9 kp9Var) {
-        super(context);
-        this.f = new rb4(0, this, f73.h, 1600L);
-        this.h = kp9Var;
-        this.r = cybVar;
-        int i = gyb.Fl;
-        int p1 = gyb.p1(0.09411765f, gyb.u0(i, cybVar));
-        gyb.p1(0.1254902f, gyb.u0(i, cybVar));
-        this.e.setColor(p1);
-        this.n = new s55[]{s55.c(context, cybVar, r55.I, 2131749381), s55.c(context, cybVar, r55.x, 2131749398), s55.c(context, cybVar, r55.L, 2131749379)};
-        int i2 = 0;
-        while (true) {
-            s55[] s55VarArr = this.n;
-            if (i2 < s55VarArr.length) {
-                this.a.addView(s55VarArr[i2], l3f.l(1.0f, 0, -1));
-                this.n[i2].setOnClickListener(new w0(this, i2, (byte) 27));
-                i2++;
+    public z0b(e1b e1bVar, v03 v03Var) {
+        super(3, v03Var);
+        this.d = e1bVar;
+    }
+
+    @Override
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        z0b z0bVar = new z0b(this.d, (v03) obj3);
+        z0bVar.b = (eu4) obj;
+        z0bVar.c = (Throwable) obj2;
+        return z0bVar.invokeSuspend(fsc.a);
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        boolean z = this.a;
+        if (z) {
+            if (z) {
+                wjf.b(obj);
             } else {
-                s55VarArr[0].f(true, false);
-                return;
+                wzb.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+        } else {
+            wjf.b(obj);
+            eu4 eu4Var = this.b;
+            Throwable th = this.c;
+            xqa a = this.d.b.a(null);
+            tqa tqaVar = new tqa(a, null, null);
+            Log.d("FirebaseSessions", "Init session datastore failed with exception message: " + th.getMessage() + ". Emit fallback session " + a.a);
+            this.b = null;
+            this.a = true;
+            Object c = eu4Var.c(tqaVar, this);
+            r13 r13Var = r13.a;
+            if (c == r13Var) {
+                return r13Var;
             }
         }
-    }
-
-    public final void a(int i) {
-        int i2 = this.s;
-        if (i2 != i) {
-            s55[] s55VarArr = this.n;
-            s55VarArr[i2].f(false, true);
-            s55VarArr[i].f(true, true);
-            this.s = i;
-            this.f.a(i);
-            this.h.a(Integer.valueOf(i));
-        }
-    }
-
-    public final void b() {
-        float f = this.f.f;
-        int measuredHeight = getMeasuredHeight() - bm.M(8.0f);
-        Rect rect = this.c;
-        rect.set(bm.X1(f / 3.0f, bm.M(8.0f), getMeasuredWidth() - bm.M(8.0f)), bm.M(8.0f), bm.X1((f + 1.0f) / 3.0f, bm.M(8.0f), getMeasuredWidth() - bm.M(8.0f)), measuredHeight);
-        int M = bm.M(this.b * 7.0f);
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        b();
-    }
-
-    @Override
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        b();
-        invalidate();
-    }
-
-    @Override
-    public final void E(float f, int i) {
+        return fsc.a;
     }
 }

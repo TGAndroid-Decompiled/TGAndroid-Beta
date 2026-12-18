@@ -18,18 +18,18 @@ public final class h5 implements DialogInterface.OnDismissListener {
             case 1:
                 return;
             case 2:
-                haf.a.edit().putInt("dismissed_count", haf.a.getInt("dismissed_count", 0) + 1).apply();
+                xkf.a.edit().putInt("dismissed_count", xkf.a.getInt("dismissed_count", 0) + 1).apply();
                 return;
             case 3:
             case 4:
                 return;
             case 5:
-                MediaController.N1 = false;
+                MediaController.Q1 = false;
                 return;
             case 6:
                 return;
             default:
-                rbd.i = false;
+                amd.i = false;
                 return;
         }
     }

@@ -1,20 +1,30 @@
 package defpackage;
-public final class jrc {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final byte e;
 
-    public jrc(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+public final class jrc implements Executor {
+    public static final jrc a;
+    public static final Handler b;
+    public static final jrc[] c;
+
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        c = new jrc[]{r0};
+        b = new Handler(Looper.getMainLooper());
     }
 
-    public final void a(android.view.View r7, java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jrc.a(android.view.View, java.lang.Object):void");
+    public static jrc valueOf(String str) {
+        return (jrc) Enum.valueOf(jrc.class, str);
+    }
+
+    public static jrc[] values() {
+        return (jrc[]) c.clone();
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        b.post(runnable);
     }
 }

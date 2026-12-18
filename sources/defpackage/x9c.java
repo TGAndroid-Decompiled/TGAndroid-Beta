@@ -1,9 +1,15 @@
 package defpackage;
-public final class x9c {
-    public final byte a;
-    public byte b;
 
-    public x9c(int i) {
-        this.a = i;
+import android.os.Handler;
+import android.os.Looper;
+public abstract class x9c {
+    public static final Handler a = new Handler(Looper.getMainLooper());
+
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
+        }
     }
 }

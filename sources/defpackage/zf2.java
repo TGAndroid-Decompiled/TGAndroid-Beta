@@ -1,92 +1,59 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public abstract class zf2 extends LinearLayout {
-    public md9 a;
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public FrameLayout c;
-    public int d;
-    public float e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
+import android.os.SystemClock;
+import android.util.Log;
+import org.telegram.tgnet.TLRPC;
+public final class zf2 implements Runnable {
+    public final bg2 a;
 
-    public final void a() {
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY(this.h + this.n + this.r);
-        }
-    }
-
-    public final void b() {
-        float f = (1.0f - this.f) * this.e;
-        this.b.setTranslationX(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationX(f);
-        }
+    public zf2(bg2 bg2Var) {
+        this.a = bg2Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onMeasure(int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zf2.onMeasure(int, int):void");
-    }
-
-    public void setExpandSize(float f) {
-        this.b.setTranslationY(f);
-        this.n = f;
-        a();
-    }
-
-    public void setMaxHeight(int i) {
-        this.d = i;
-    }
-
-    public void setPopupAlpha(float f) {
-        this.b.setAlpha(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
+    public final void run() {
+        int i;
+        bg2 bg2Var = this.a;
+        cu6 cu6Var = bg2Var.P;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int i2 = 0;
+        boolean z = false;
+        while (i2 < cu6Var.m()) {
+            long j = cu6Var.j(i2);
+            if (uptimeMillis - ((TLRPC.GroupCallParticipant) cu6Var.f(j)).lastSpeakTime >= 500) {
+                cu6Var.l(j);
+                int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                k5 k5Var = bg2Var.C;
+                String str = null;
+                if (i3 > 0) {
+                    TLRPC.User X1 = ep7.s1(k5Var.a).X1(Long.valueOf(j));
+                    StringBuilder o = wz8.o(j, "remove from speaking ", " ");
+                    if (X1 != null) {
+                        str = X1.first_name;
+                    }
+                    o.append(str);
+                    Log.d("GroupCall", o.toString());
+                    i = i2;
+                } else {
+                    i = i2;
+                    TLRPC.Chat M0 = ep7.s1(k5Var.a).M0(Long.valueOf(-j));
+                    StringBuilder o2 = wz8.o(j, "remove from speaking ", " ");
+                    if (M0 != null) {
+                        str = M0.title;
+                    }
+                    o2.append(str);
+                    Log.d("GroupCall", o2.toString());
+                }
+                i2 = i - 1;
+                z = true;
+            }
+            i2++;
         }
-    }
-
-    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new l92(this, actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-            ds8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
-            swipeBack.y.add(new yf2(this, (byte) 0));
+        if (cu6Var.m() > 0) {
+            cm.g3(bg2Var.Q, 550L);
         }
-    }
-
-    public void setReactionsLayout(md9 md9Var) {
-        this.a = md9Var;
-        if (md9Var != null) {
-            md9Var.setChatScrimView(this);
-        }
-    }
-
-    public void setReactionsTransitionProgress(float f) {
-        this.b.setReactionsTransitionProgress(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
-            float f2 = (f * 0.5f) + 0.5f;
-            FrameLayout frameLayout2 = this.c;
-            frameLayout2.setPivotX(frameLayout2.getMeasuredWidth());
-            this.c.setPivotY(0.0f);
-            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
-            a();
-            this.c.setScaleX(f2);
-            this.c.setScaleY(f2);
+        if (z) {
+            v18.f(bg2Var.C.a).k(v18.z2, Long.valueOf(bg2Var.c), Long.valueOf(bg2Var.b.id), Boolean.FALSE);
         }
     }
 }

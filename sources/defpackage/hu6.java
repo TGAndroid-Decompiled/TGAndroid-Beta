@@ -1,16 +1,10 @@
 package defpackage;
 
-import android.telephony.PhoneStateListener;
-import org.telegram.messenger.MediaController;
-public final class hu6 extends PhoneStateListener {
-    public final MediaController a;
-
-    public hu6(MediaController mediaController) {
-        this.a = mediaController;
-    }
-
-    @Override
-    public final void onCallStateChanged(int i, String str) {
-        bm.f3(new f33(this, i, (byte) 24));
+import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
+import android.media.MediaCodec;
+import android.os.Bundle;
+public final class hu6 implements LoudnessCodecController$OnLoudnessCodecUpdateListener {
+    public final Bundle onLoudnessCodecUpdate(MediaCodec mediaCodec, Bundle bundle) {
+        return bundle;
     }
 }

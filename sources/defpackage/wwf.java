@@ -1,29 +1,16 @@
 package defpackage;
-public final class wwf {
-    public static final wwf e = new wwf(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
 
-    public wwf(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+import android.util.Log;
+public abstract class wwf {
+    public static void a(String str) {
+        boolean isLoggable;
+        if (Log.isLoggable("FirebaseAppIndex", 3)) {
+            isLoggable = true;
+        } else {
+            isLoggable = Log.isLoggable("FirebaseAppIndex", 3);
         }
-        if (obj == null || !(obj instanceof wwf)) {
-            return false;
+        if (isLoggable) {
+            Log.d("FirebaseAppIndex", str);
         }
-        wwf wwfVar = (wwf) obj;
-        return true;
-    }
-
-    public final int hashCode() {
-        return 506991;
     }
 }

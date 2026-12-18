@@ -1,30 +1,37 @@
 package defpackage;
 
-import android.util.Log;
-public final class gtd implements Runnable {
-    public final byte a;
-    public final utd b;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class gtd extends frd {
+    public final byte c;
+    public final TaskCompletionSource d;
 
-    public gtd(utd utdVar, byte b) {
-        this.a = b;
-        this.b = utdVar;
+    public gtd(di4 di4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        utd utdVar = this.b;
-        switch (b) {
+    public final void T(Status status, et7 et7Var) {
+        switch (this.c) {
             case 0:
-                el6 el6Var = utd.i;
-                Log.i(el6Var.a, el6Var.d("transfer with type = %d has timed out", Integer.valueOf(utdVar.e)));
-                utdVar.b(101);
+                amf.b(status, et7Var, this.d);
                 return;
             default:
-                c09 c09Var = new c09(utdVar, (byte) 29);
-                jja jjaVar = utdVar.f;
-                n7f.h(jjaVar);
-                jjaVar.a(c09Var);
+                super.T(status, et7Var);
+                return;
+        }
+    }
+
+    @Override
+    public final void V(Status status, gt7 gt7Var) {
+        switch (this.c) {
+            case 1:
+                amf.b(status, gt7Var, this.d);
+                return;
+            default:
+                super.V(status, gt7Var);
                 return;
         }
     }

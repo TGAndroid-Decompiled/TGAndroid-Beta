@@ -1,77 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-public final class w29 extends Drawable {
+import org.telegram.ui.PrivacyControlActivity;
+public final class w29 implements wd {
     public final byte a;
-    public final ShapeDrawable b;
-    public final Rect c;
+    public final PrivacyControlActivity b;
 
-    public w29(rpa rpaVar) {
-        this.a = (byte) 1;
-        int M = bm.M(16.0f);
-        int M2 = bm.M(16.0f);
-        cyb cybVar = rpaVar.c;
-        this.b = gyb.Z(M, M2, gyb.s(gyb.r0(cybVar), gyb.p1(0.04f, gyb.u0(gyb.A6, cybVar))));
-        this.c = new Rect();
+    public w29(PrivacyControlActivity privacyControlActivity, byte b) {
+        this.a = b;
+        this.b = privacyControlActivity;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
+    public final void p(ee eeVar, int i) {
         byte b = this.a;
-        ShapeDrawable shapeDrawable = this.b;
-        Rect rect = this.c;
+        PrivacyControlActivity privacyControlActivity = this.b;
         switch (b) {
             case 0:
-                rect.set(getBounds());
-                rect.inset(bm.M(2.0f), bm.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
+                privacyControlActivity.R0();
+                return;
+            case 1:
+                privacyControlActivity.finishFragment();
                 return;
             default:
-                rect.set(getBounds());
-                rect.inset(bm.M(2.0f), bm.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
+                privacyControlActivity.finishFragment();
                 return;
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            default:
-                this.b.setAlpha(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public w29(opa opaVar) {
-        this.a = (byte) 0;
-        this.b = gyb.Z(bm.M(16.0f), bm.M(16.0f), 0);
-        this.c = new Rect();
     }
 }

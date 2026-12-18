@@ -1,38 +1,26 @@
 package defpackage;
 
-import java.util.Map;
-public final class f84 {
-    public final String a;
-    public final long b;
-    public final Map c;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.TLRPC;
+public final class f84 extends xf0 {
+    public final g84 K;
 
-    public f84(String str, long j, Map map) {
-        map.getClass();
-        this.a = str;
-        this.b = j;
-        this.c = map;
+    public f84(g84 g84Var, Context context) {
+        super(context);
+        this.K = g84Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof f84) {
-                f84 f84Var = (f84) obj;
-                if (!this.a.equals(f84Var.a) || this.b != f84Var.b || !gy5.a(this.c, f84Var.c)) {
-                    return false;
-                }
-                return true;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        g84 g84Var = this.K;
+        i84 i84Var = g84Var.d;
+        boolean z = g84Var.c;
+        if (!z) {
+            if (l47.d0(i84Var.g1).y0[z ? 1 : 0].contains(Long.valueOf(((TLRPC.StickerSetCovered) getTag()).set.id)) && i84Var.w1 != null) {
+                canvas.drawCircle(canvas.getWidth() - cm.M(8.0f), cm.M(14.0f), cm.M(3.0f), i84Var.w1);
             }
-            return false;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return this.c.hashCode() + (((this.a.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31);
-    }
-
-    public final String toString() {
-        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
     }
 }

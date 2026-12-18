@@ -1,90 +1,81 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-public final class rt1 extends fc7 {
-    public final gw1 I;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class rt1 extends FrameLayout {
+    public final byte a;
+    public final zw1 b;
 
-    public rt1(gw1 gw1Var, Context context, gw1 gw1Var2, tm0 tm0Var, hb7 hb7Var, TLRPC.User user, TLRPC.Chat chat, int i, bc7 bc7Var, int i2, boolean z) {
-        super(context, gw1Var2, tm0Var, hb7Var, user, chat, i, bc7Var, i2, z);
-        this.I = gw1Var;
+    public rt1(zw1 zw1Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = zw1Var;
     }
 
     @Override
-    public final void b() {
-        db7 db7Var;
-        vv1 vv1Var;
-        gw1 gw1Var = this.I;
-        vv1 vv1Var2 = gw1Var.D5;
-        if (vv1Var2 != null && (db7Var = vv1Var2.a) != null && ((vv1Var = gw1Var.x5.d) == null || vv1Var.a == null || db7Var.f1() == gw1Var.x5.d.a.f1())) {
-            return;
-        }
-        gw1Var.D5 = gw1Var.x5.d;
-    }
-
-    @Override
-    public final void c(boolean z) {
-        int i;
-        boolean z2;
-        boolean z3;
-        fb7 fb7Var;
-        int i2 = 0;
-        a(false);
-        gw1 gw1Var = this.I;
-        hb7 hb7Var = gw1Var.x5;
-        if (hb7Var != null) {
-            if (!z) {
-                gw1Var.E5 = true;
-            }
-            fb7 fb7Var2 = hb7Var.b;
-            if (fb7Var2 != null) {
-                int size = fb7Var2.e.size();
-                i = 0;
-                z2 = false;
-                for (int i3 = 0; i3 < size; i3++) {
-                    db7 db7Var = (db7) gw1Var.x5.b.e.get(i3);
-                    if (db7Var.E4()) {
-                        i = 3;
-                    } else if (db7Var.U3()) {
-                        if (i != 2) {
-                            if (db7Var.a4()) {
-                                i = 2;
-                            } else {
-                                i = 1;
-                            }
-                        }
-                    } else if (db7Var.B3()) {
-                        z2 = true;
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        int i5;
+        switch (this.a) {
+            case 1:
+                zw1 zw1Var = this.b;
+                if (view == zw1Var.m3) {
+                    ImageView imageView = zw1Var.k3;
+                    if (imageView != null && imageView.getVisibility() != 8) {
+                        i5 = 66;
+                    } else {
+                        i5 = 18;
                     }
-                    gw1Var.o6[0].put(db7Var.f1(), db7Var);
+                    ImageView imageView2 = zw1Var.l3;
+                    if (imageView2 != null && imageView2.getVisibility() != 8) {
+                        i5 += 48;
+                    }
+                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = cm.M(i5);
                 }
-            } else {
-                i = 0;
-                z2 = false;
-            }
-            Bundle j = jo4.j(3, "onlySelect", "dialogsType", true);
-            j.putBoolean("quote", !z);
-            if (!z && (fb7Var = gw1Var.x5.a) != null && !fb7Var.e.isEmpty() && gw1Var.x5.d == null) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            j.putBoolean("reply_to", z3);
-            if (z3) {
-                gw1Var.Ta(j, (db7) gw1Var.x5.a.e.get(0));
-            }
-            j.putInt("hasPoll", i);
-            j.putBoolean("hasInvoice", z2);
-            fb7 fb7Var3 = gw1Var.x5.b;
-            if (fb7Var3 != null) {
-                i2 = fb7Var3.e.size();
-            }
-            j.putInt("messagesCount", i2);
-            j.putBoolean("canSelectTopics", true);
-            om3 om3Var = new om3(j);
-            om3Var.E2 = gw1Var;
-            gw1Var.presentFragment(om3Var);
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                return;
+            default:
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 2:
+                super.setTranslationY(f);
+                this.b.p1.invalidate();
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                i6g i6gVar = this.b.Nd;
+                boolean z2 = false;
+                if (i == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (getMeasuredWidth() > 0) {
+                    z2 = true;
+                }
+                i6gVar.s(2, z, z2);
+                return;
+            default:
+                super.setVisibility(i);
+                return;
         }
     }
 }

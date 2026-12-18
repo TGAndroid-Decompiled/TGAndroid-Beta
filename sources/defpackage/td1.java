@@ -1,391 +1,204 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
-import android.text.Layout;
 import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.io.File;
-public final class td1 {
-    public final sd1 a;
-    public final xhb b;
-    public ud1 c;
-    public Runnable d;
-    public od1 e;
-    public yd1 f;
+public final class td1 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public final sd1 c;
+    public final sd1 d;
+    public boolean e;
+    public final hn f;
+    private final Path g;
+    public final byte h;
     public float i;
-    public final float[] g = new float[2];
-    public final float[] h = new float[3];
-    public final p1 j = new p1(this, (byte) 14);
+    public float j;
+    public float k;
+    public int l;
+    public boolean m;
+    public float n;
+    public float o;
+    public boolean p;
+    public long q;
+    public boolean r;
+    public final float[] s;
+    public final float[] t;
+    public final float[] u;
+    public final boolean[] v;
+    public int w;
 
-    public td1(File file, sd1 sd1Var) {
-        this.a = sd1Var;
-        this.b = new xhb(file, sd1Var.T(), sd1Var.K(), new ct0(this, (byte) 23));
+    public td1(int i) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        sd1 sd1Var = new sd1(this, (byte) 0);
+        this.c = sd1Var;
+        sd1 sd1Var2 = new sd1(this, (byte) 1);
+        this.d = sd1Var2;
+        this.e = false;
+        rt0 rt0Var = new rt0(this, (byte) 21);
+        i83 i83Var = i83.h;
+        this.f = new hn(rt0Var, 350L, i83Var, 0);
+        this.g = new Path();
+        this.i = 21.0f;
+        this.s = new float[12];
+        this.t = new float[12];
+        this.u = new float[12];
+        this.v = new boolean[12];
+        this.w = 1831565813;
+        this.h = i;
+        fr1.r(paint, Paint.Style.STROKE, 1.66f);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        sd1Var.n(0.3f, 250L, i83Var);
+        sd1Var.x(cm.q1("fonts/num.otf"));
+        sd1Var.w(cm.O(12.0f));
+        sd1Var.b = 17;
+        sd1Var2.n(0.3f, 250L, i83Var);
+        sd1Var2.x(cm.q1("fonts/num.otf"));
+        sd1Var2.w(cm.O(12.0f));
+        sd1Var2.b = 17;
+        g(-1, -15033089, -1);
     }
 
-    public static void e(View view, float[] fArr) {
-        while (view != null) {
-            view.getMatrix().mapPoints(fArr);
-            fArr[0] = fArr[0] + view.getLeft();
-            fArr[1] = fArr[1] + view.getTop();
-            if (view.getParent() instanceof View) {
-                view = (View) view.getParent();
-                fArr[0] = fArr[0] - view.getScrollX();
-                fArr[1] = fArr[1] - view.getScrollY();
+    public static float a(float f) {
+        if (f < 0.0f) {
+            return 0.0f;
+        }
+        if (f > 1.0f) {
+            return 1.0f;
+        }
+        return f;
+    }
+
+    public final void b(android.graphics.Canvas r33, float r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.td1.b(android.graphics.Canvas, float):void");
+    }
+
+    public final float c() {
+        int i = this.w;
+        int i2 = i ^ (i << 13);
+        int i3 = i2 ^ (i2 >>> 17);
+        int i4 = i3 ^ (i3 << 5);
+        this.w = i4;
+        return (i4 >>> 8) / 1.6777216E7f;
+    }
+
+    public final void d(boolean z) {
+        PorterDuffXfermode porterDuffXfermode;
+        if (this.m != z) {
+            this.m = z;
+            PorterDuffXfermode porterDuffXfermode2 = null;
+            if (z) {
+                porterDuffXfermode = new PorterDuffXfermode(PorterDuff.Mode.CLEAR);
             } else {
-                return;
+                porterDuffXfermode = null;
             }
+            this.a.setXfermode(porterDuffXfermode);
+            TextPaint textPaint = this.c.a;
+            if (z) {
+                porterDuffXfermode2 = new PorterDuffXfermode(PorterDuff.Mode.CLEAR);
+            }
+            textPaint.setXfermode(porterDuffXfermode2);
         }
     }
 
-    public static void g(yd1 yd1Var, float[] fArr) {
-        float extendedPaddingTop;
-        nx3 editText = yd1Var.getEditText();
-        Layout layout = editText.getLayout();
-        if (layout != null && layout.getLineCount() > 0) {
-            extendedPaddingTop = editText.getBaseline() - layout.getLineBaseline(0);
-        } else {
-            extendedPaddingTop = editText.getExtendedPaddingTop();
-        }
-        fArr[0] = ((editText.getCompoundPaddingLeft() + editText.getLeft()) - editText.getScrollX()) - (yd1Var.getWidth() / 2.0f);
-        fArr[1] = (editText.getTop() + extendedPaddingTop) - (yd1Var.getHeight() / 2.0f);
-        fArr[2] = (editText.getWidth() - editText.getCompoundPaddingLeft()) - editText.getCompoundPaddingRight();
+    @Override
+    public final void draw(Canvas canvas) {
+        b(canvas, 1.0f);
     }
 
-    public final void a() {
-        String t;
-        if (!c()) {
+    public final void e(float f) {
+        this.d.w(cm.O(f));
+        this.c.w(cm.O(f));
+    }
+
+    public final void f(int i, boolean z, boolean z2) {
+        boolean z3;
+        this.c.t(String.valueOf(i), z2, true);
+        this.d.t(String.valueOf(i), z2, true);
+        boolean z4 = this.p;
+        hn hnVar = this.f;
+        if (z4 && z2 && z != this.e) {
+            this.q = SystemClock.uptimeMillis();
+            this.r = z;
+            if (z) {
+                for (int i2 = 0; i2 < 12; i2++) {
+                    this.s[i2] = (float) Math.toRadians((((c() * 2.0f) - 1.0f) * 12.0f) + ((i2 * 360.0f) / 12.0f));
+                    this.t[i2] = cm.O((c() * 5.0f) + 7.0f);
+                    this.u[i2] = cm.O((c() * 0.8f) + 1.0f) / 2.0f;
+                    if ((i2 & 1) == 1) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    this.v[i2] = z3;
+                }
+            }
+            this.e = z;
+            hnVar.f(z, true);
+            invalidateSelf();
             return;
         }
-        sd1 sd1Var = this.a;
-        yd1 r = sd1Var.r();
-        r.setLoading(true);
-        xhb xhbVar = this.b;
-        Objects.requireNonNull(xhbVar);
-        r.setPendingProvider(new mh0(xhbVar, (byte) 29));
-        sd1Var.W(r);
-        xhbVar.r();
-        xhbVar.x = new qd1(sd1Var, (byte) 0);
-        xhbVar.p(new rd1(new TextPaint(r.getEditText().getPaint()), (byte) 0), r.getLineWidth() * 0.96f, 1);
-        ud1 ud1Var = this.c;
-        if (ud1Var != null) {
-            ud1Var.e();
-            this.c = null;
+        if (z4 && !z2) {
+            this.q = 0L;
         }
-        Context context = r.getContext();
-        FrameLayout o = sd1Var.o();
-        cyb q = sd1Var.q();
-        lp3 lp3Var = xhbVar.f;
-        if (lp3Var == null) {
-            t = "";
-        } else {
-            t = zp3.t(lp3Var.s());
+        this.e = z;
+        if (!z2) {
+            hnVar.f(z, true);
         }
-        ud1 ud1Var2 = new ud1(context, o, q, t, new i41(this, r, (byte) 16));
-        this.c = ud1Var2;
-        this.b.q(sd1Var.T(), sd1Var.K(), new y37(this, ud1Var2, r, (byte) 14));
+        invalidateSelf();
     }
 
-    public final void b(yd1 yd1Var) {
-        sd1 sd1Var = this.a;
-        yd1Var.setPositionProvider(new qd1(sd1Var, (byte) 1));
-        yd1Var.setOnEditing(new y0(this, yd1Var, (byte) 13));
-        yd1Var.setOnSeek(new ah2(sd1Var, (byte) 13));
-        yd1Var.setRangeProvider(new ekd(this));
+    public final void g(int i, int i2, int i3) {
+        this.l = i;
+        this.a.setColor(i);
+        this.c.u(i);
+        this.d.u(i3);
+        this.b.setColor(i2);
     }
 
-    public final boolean c() {
-        if (this.b.f != null && this.a.x() == null) {
-            return true;
-        }
-        return false;
+    @Override
+    public final int getIntrinsicHeight() {
+        return cm.M(24.0f);
     }
 
-    public final float d(yd1 yd1Var, float f, float f2) {
-        float[] fArr = this.g;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        e(this.e, fArr);
-        float f3 = fArr[0];
-        float f4 = fArr[1];
-        fArr[0] = f;
-        fArr[1] = f2;
-        e(yd1Var, fArr);
-        fArr[1] = fArr[1] - f4;
-        float f5 = fArr[0] - f3;
-        fArr[0] = f5;
-        return f5;
+    @Override
+    public final int getIntrinsicWidth() {
+        return cm.M(24.0f);
     }
 
-    public final void f(yd1 yd1Var) {
-        od1 od1Var = this.e;
-        p1 p1Var = this.j;
-        if (od1Var != null) {
-            od1Var.b();
-            this.e.removeCallbacks(p1Var);
-        }
-        this.f = yd1Var;
-        od1 od1Var2 = this.e;
-        if (yd1Var == null) {
-            if (od1Var2 != null) {
-                od1Var2.e(null, null);
-                this.e.setVisibility(8);
-                return;
-            }
-            return;
-        }
-        if (od1Var2 == null) {
-            od1 od1Var3 = new od1(yd1Var.getContext());
-            this.e = od1Var3;
-            od1Var3.setOnClick(new cnc(this) {
-                public final td1 b;
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
 
-                {
-                    this.b = this;
-                }
+    @Override
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        this.n = getBounds().centerX();
+        this.o = getBounds().centerY();
+    }
 
-                @Override
-                public final void a(Object obj) {
-                    uhb uhbVar;
-                    char c;
-                    String charSequence;
-                    boolean z;
-                    byte b = r2;
-                    td1 td1Var = this.b;
-                    switch (b) {
-                        case 0:
-                            int intValue = ((Integer) obj).intValue();
-                            yd1 yd1Var2 = td1Var.f;
-                            if (yd1Var2 != null && td1Var.e != null && yd1Var2.x(intValue) != null) {
-                                td1Var.e.b();
-                                String charSequence2 = yd1Var2.getText().toString();
-                                td1Var.i = yd1Var2.getMeasuredWidth();
-                                float[] fArr = new float[3];
-                                td1.g(yd1Var2, fArr);
-                                String str = null;
-                                if (yd1Var2.G0) {
-                                    uhbVar = yd1Var2.w(intValue);
-                                } else {
-                                    uhbVar = null;
-                                }
-                                if (uhbVar != null) {
-                                    yd1Var2.E0 = uhbVar;
-                                    yd1Var2.H0 = true;
-                                    CharSequence charSequence3 = uhbVar.c;
-                                    String str2 = "";
-                                    if (charSequence3 == null) {
-                                        charSequence3 = "";
-                                    }
-                                    yd1Var2.setText(charSequence3);
-                                    yd1Var2.H0 = false;
-                                    yd1Var2.getEditText().setSelection(yd1Var2.getEditText().length());
-                                    cnc cncVar = yd1Var2.M0;
-                                    if (cncVar != null) {
-                                        xd1 xd1Var = yd1Var2.O0;
-                                        long j = uhbVar.a;
-                                        if (xd1Var != null) {
-                                            j = Math.max(j, ((td1) ((ekd) xd1Var).a).a.T());
-                                        }
-                                        cncVar.a(Long.valueOf(j));
-                                    }
-                                    od1 od1Var4 = td1Var.e;
-                                    float f = fArr[0];
-                                    float f2 = fArr[1];
-                                    float f3 = fArr[2];
-                                    CharSequence x = yd1Var2.x(-1);
-                                    CharSequence x2 = yd1Var2.x(1);
-                                    od1Var4.b();
-                                    od1Var4.K = f;
-                                    od1Var4.L = f2;
-                                    od1Var4.M = f3;
-                                    nd1[] nd1VarArr = od1Var4.a;
-                                    if (intValue < 0) {
-                                        c = 0;
-                                    } else {
-                                        c = 1;
-                                    }
-                                    nd1 nd1Var = nd1VarArr[c];
-                                    for (nd1 nd1Var2 : nd1VarArr) {
-                                        xub xubVar = nd1Var2.h;
-                                        nd1Var2.i = xubVar;
-                                        if (xubVar != null) {
-                                            z = true;
-                                        } else {
-                                            z = false;
-                                        }
-                                        nd1Var2.k = z;
-                                        nd1Var2.j = nd1Var2.e.c;
-                                    }
-                                    od1Var4.S = nd1Var.g;
-                                    if (charSequence2 != null) {
-                                        str2 = charSequence2.toString();
-                                    }
-                                    od1Var4.T = str2;
-                                    nd1 nd1Var3 = nd1VarArr[0];
-                                    if (x == null) {
-                                        charSequence = null;
-                                    } else {
-                                        charSequence = x.toString();
-                                    }
-                                    nd1Var3.b(charSequence);
-                                    nd1 nd1Var4 = nd1VarArr[1];
-                                    if (x2 != null) {
-                                        str = x2.toString();
-                                    }
-                                    nd1Var4.b(str);
-                                    od1Var4.R = nd1Var;
-                                    od1Var4.Q = SystemClock.elapsedRealtime();
-                                    od1Var4.invalidate();
-                                    yd1Var2.getEditText().setAlpha(0.0f);
-                                    yd1Var2.setSelectionWidth(td1Var.i);
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        default:
-                            Float f4 = (Float) obj;
-                            yd1 yd1Var3 = td1Var.f;
-                            if (yd1Var3 != null) {
-                                if (f4.floatValue() >= 1.0f) {
-                                    yd1Var3.getEditText().setAlpha(1.0f);
-                                    yd1Var3.setSelectionWidth(-1.0f);
-                                    return;
-                                }
-                                yd1Var3.setSelectionWidth(bm.U1(td1Var.i, yd1Var3.getMeasuredWidth(), f4.floatValue()));
-                                return;
-                            }
-                            return;
-                    }
-                }
-            });
-            this.e.setOnSwitchProgress(new cnc(this) {
-                public final td1 b;
+    @Override
+    public final void setAlpha(int i) {
+    }
 
-                {
-                    this.b = this;
-                }
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
 
-                @Override
-                public final void a(Object obj) {
-                    uhb uhbVar;
-                    char c;
-                    String charSequence;
-                    boolean z;
-                    byte b = r2;
-                    td1 td1Var = this.b;
-                    switch (b) {
-                        case 0:
-                            int intValue = ((Integer) obj).intValue();
-                            yd1 yd1Var2 = td1Var.f;
-                            if (yd1Var2 != null && td1Var.e != null && yd1Var2.x(intValue) != null) {
-                                td1Var.e.b();
-                                String charSequence2 = yd1Var2.getText().toString();
-                                td1Var.i = yd1Var2.getMeasuredWidth();
-                                float[] fArr = new float[3];
-                                td1.g(yd1Var2, fArr);
-                                String str = null;
-                                if (yd1Var2.G0) {
-                                    uhbVar = yd1Var2.w(intValue);
-                                } else {
-                                    uhbVar = null;
-                                }
-                                if (uhbVar != null) {
-                                    yd1Var2.E0 = uhbVar;
-                                    yd1Var2.H0 = true;
-                                    CharSequence charSequence3 = uhbVar.c;
-                                    String str2 = "";
-                                    if (charSequence3 == null) {
-                                        charSequence3 = "";
-                                    }
-                                    yd1Var2.setText(charSequence3);
-                                    yd1Var2.H0 = false;
-                                    yd1Var2.getEditText().setSelection(yd1Var2.getEditText().length());
-                                    cnc cncVar = yd1Var2.M0;
-                                    if (cncVar != null) {
-                                        xd1 xd1Var = yd1Var2.O0;
-                                        long j = uhbVar.a;
-                                        if (xd1Var != null) {
-                                            j = Math.max(j, ((td1) ((ekd) xd1Var).a).a.T());
-                                        }
-                                        cncVar.a(Long.valueOf(j));
-                                    }
-                                    od1 od1Var4 = td1Var.e;
-                                    float f = fArr[0];
-                                    float f2 = fArr[1];
-                                    float f3 = fArr[2];
-                                    CharSequence x = yd1Var2.x(-1);
-                                    CharSequence x2 = yd1Var2.x(1);
-                                    od1Var4.b();
-                                    od1Var4.K = f;
-                                    od1Var4.L = f2;
-                                    od1Var4.M = f3;
-                                    nd1[] nd1VarArr = od1Var4.a;
-                                    if (intValue < 0) {
-                                        c = 0;
-                                    } else {
-                                        c = 1;
-                                    }
-                                    nd1 nd1Var = nd1VarArr[c];
-                                    for (nd1 nd1Var2 : nd1VarArr) {
-                                        xub xubVar = nd1Var2.h;
-                                        nd1Var2.i = xubVar;
-                                        if (xubVar != null) {
-                                            z = true;
-                                        } else {
-                                            z = false;
-                                        }
-                                        nd1Var2.k = z;
-                                        nd1Var2.j = nd1Var2.e.c;
-                                    }
-                                    od1Var4.S = nd1Var.g;
-                                    if (charSequence2 != null) {
-                                        str2 = charSequence2.toString();
-                                    }
-                                    od1Var4.T = str2;
-                                    nd1 nd1Var3 = nd1VarArr[0];
-                                    if (x == null) {
-                                        charSequence = null;
-                                    } else {
-                                        charSequence = x.toString();
-                                    }
-                                    nd1Var3.b(charSequence);
-                                    nd1 nd1Var4 = nd1VarArr[1];
-                                    if (x2 != null) {
-                                        str = x2.toString();
-                                    }
-                                    nd1Var4.b(str);
-                                    od1Var4.R = nd1Var;
-                                    od1Var4.Q = SystemClock.elapsedRealtime();
-                                    od1Var4.invalidate();
-                                    yd1Var2.getEditText().setAlpha(0.0f);
-                                    yd1Var2.setSelectionWidth(td1Var.i);
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        default:
-                            Float f4 = (Float) obj;
-                            yd1 yd1Var3 = td1Var.f;
-                            if (yd1Var3 != null) {
-                                if (f4.floatValue() >= 1.0f) {
-                                    yd1Var3.getEditText().setAlpha(1.0f);
-                                    yd1Var3.setSelectionWidth(-1.0f);
-                                    return;
-                                }
-                                yd1Var3.setSelectionWidth(bm.U1(td1Var.i, yd1Var3.getMeasuredWidth(), f4.floatValue()));
-                                return;
-                            }
-                            return;
-                    }
-                }
-            });
-            this.a.J().addView(this.e, l3f.c(-1.0f, -1));
-        }
-        this.e.setVisibility(0);
-        p1Var.run();
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.n = getBounds().centerX();
+        this.o = getBounds().centerY();
     }
 }

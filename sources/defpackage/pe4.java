@@ -1,61 +1,18 @@
 package defpackage;
-public final class pe4 extends y1 {
-    public final oe4 a;
-    public String b;
-    public final StringBuilder c;
 
-    public pe4(char c, int i, int i2) {
-        ?? up6Var = new up6();
-        this.a = up6Var;
-        this.c = new StringBuilder();
-        up6Var.g = c;
-        up6Var.h = i;
-        up6Var.i = i2;
-    }
+import java.util.List;
+public interface pe4 {
+    pe4 a();
 
-    @Override
-    public final void a(CharSequence charSequence) {
-        if (this.b == null) {
-            this.b = charSequence.toString();
-            return;
-        }
-        StringBuilder sb = this.c;
-        sb.append(charSequence);
-        sb.append('\n');
-    }
+    int b(qe4 qe4Var, w31 w31Var);
 
-    @Override
-    public final void d() {
-        String a = u74.a(this.b.trim());
-        oe4 oe4Var = this.a;
-        oe4Var.j = a;
-        oe4Var.k = this.c.toString();
-    }
+    boolean c(qe4 qe4Var);
 
-    @Override
-    public final rl0 e() {
-        return this.a;
-    }
+    void d(long j, long j2);
 
-    @Override
-    public final cn2 h(ms3 ms3Var) {
-        int i = ms3Var.e;
-        int i2 = ms3Var.b;
-        String str = ms3Var.a;
-        int i3 = ms3Var.g;
-        oe4 oe4Var = this.a;
-        if (i3 < 4) {
-            char c = oe4Var.g;
-            int i4 = oe4Var.h;
-            int b = v6f.b(c, str, i, str.length()) - i;
-            if (b >= i4 && v6f.c(i + b, str.length(), str) == str.length()) {
-                return new cn2(-1, -1, true);
-            }
-        }
-        int length = str.length();
-        for (int i5 = oe4Var.i; i5 > 0 && i2 < length && str.charAt(i2) == ' '; i5--) {
-            i2++;
-        }
-        return cn2.a(i2);
-    }
+    List e();
+
+    void f(re4 re4Var);
+
+    void release();
 }

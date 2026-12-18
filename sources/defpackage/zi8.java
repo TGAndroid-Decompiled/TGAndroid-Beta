@@ -1,30 +1,30 @@
 package defpackage;
-
-import android.graphics.drawable.Drawable;
-import android.text.style.ClickableSpan;
-import android.widget.TextView;
-import org.telegram.ui.PhotoViewer;
-public final class zi8 implements vmc {
+public final class zi8 implements Runnable {
     public final byte a;
-    public final PhotoViewer b;
+    public final jj8 b;
 
-    public zi8(PhotoViewer photoViewer, byte b) {
+    public zi8(jj8 jj8Var, byte b) {
         this.a = b;
-        this.b = photoViewer;
+        this.b = jj8Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        PhotoViewer photoViewer = this.b;
+        jj8 jj8Var = this.b;
         switch (b) {
             case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.b1((ClickableSpan) obj, (TextView) obj2);
+                if (jj8Var.K) {
+                    jj8Var.b.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                jj8Var.h();
                 return;
             default:
-                Drawable[] drawableArr2 = PhotoViewer.f9;
-                photoViewer.x(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
+                int i = jj8.u0;
+                jj8Var.h();
                 return;
         }
     }

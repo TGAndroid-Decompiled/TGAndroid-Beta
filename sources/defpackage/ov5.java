@@ -1,22 +1,11 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ov5 extends c4 {
-    public static final Parcelable.Creator<ov5> CREATOR = new p41((byte) 22);
-    public final Bundle a;
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
+public interface ov5 extends IInterface {
+    void N(PlaybackStateCompat playbackStateCompat);
 
-    public ov5(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
+    void g(int i);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = q9f.r(parcel, 20293);
-        q9f.b(parcel, 1, this.a);
-        q9f.s(parcel, r);
-    }
+    void i(int i);
 }

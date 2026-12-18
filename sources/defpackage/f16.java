@@ -1,37 +1,29 @@
 package defpackage;
+public final class f16 implements Runnable {
+    public final byte a;
+    public final i16 b;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class f16 implements Iterator {
-    public static final f16 a;
-    public static final f16[] b;
-
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new f16[]{r0};
-    }
-
-    public static f16 valueOf(String str) {
-        return (f16) Enum.valueOf(f16.class, str);
-    }
-
-    public static f16[] values() {
-        return (f16[]) b.clone();
+    public f16(i16 i16Var, byte b) {
+        this.a = b;
+        this.b = i16Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final void remove() {
-        o7f.o("no calls to next() since the last call to remove()", false);
+    public final void run() {
+        byte b = this.a;
+        i16 i16Var = this.b;
+        switch (b) {
+            case 0:
+                v21 v21Var = i16Var.A;
+                if (v21Var != null) {
+                    i16Var.a.g(v21Var);
+                    i16Var.A = null;
+                    return;
+                }
+                return;
+            default:
+                i16Var.a(null, true, null);
+                return;
+        }
     }
 }

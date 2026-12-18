@@ -1,48 +1,39 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-public final class yc2 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final float b;
-    public final cd2 c;
-    public final View d;
-
-    public yc2(cd2 cd2Var, View view, float f, byte b) {
-        this.a = b;
-        this.c = cd2Var;
-        this.d = view;
-        this.b = f;
+import org.telegram.messenger.ImageReceiver;
+public final class yc2 extends hb2 {
+    @Override
+    public ImageReceiver getAvatarImage() {
+        return null;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.b;
-        float f2 = 0.0f;
-        View view = this.d;
-        cd2 cd2Var = this.c;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gw1 gw1Var = cd2Var.F;
-                nr0 nr0Var = (nr0) view;
-                float measuredHeight = ((((cd2Var.G.getMeasuredHeight() - gw1Var.R9) - gw1Var.db) / 2.0f) - (nr0Var.getMeasuredHeight() / 2.0f)) + gw1Var.R9;
-                if (nr0Var.getTop() > measuredHeight) {
-                    f2 = measuredHeight - nr0Var.getTop();
-                }
-                nr0Var.setTranslationY((f2 * floatValue) + ((1.0f - floatValue) * f));
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gw1 gw1Var2 = cd2Var.F;
-                qlc qlcVar = (qlc) view;
-                float measuredHeight2 = ((((cd2Var.G.getMeasuredHeight() - gw1Var2.R9) - gw1Var2.db) / 2.0f) - (qlcVar.getMeasuredHeight() / 2.0f)) + gw1Var2.R9;
-                if (qlcVar.getTop() > measuredHeight2) {
-                    f2 = measuredHeight2 - qlcVar.getTop();
-                }
-                qlcVar.setTranslationY((f2 * floatValue2) + ((1.0f - floatValue2) * f));
-                return;
-        }
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override
+    public mg7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override
+    public ed2 getItemType() {
+        return ed2.H;
+    }
+
+    @Override
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override
+    public final y61 l0() {
+        return new k45(this, getCurrentAccount(), getResourcesProvider());
     }
 }

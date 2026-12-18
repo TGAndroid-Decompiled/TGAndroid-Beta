@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class vdf {
-    public static boolean a(byte b) {
-        if (b > -65) {
-            return true;
+public final class vdf implements j58 {
+    public static final vdf a = new Object();
+
+    static {
+        cyb.w(cyb.n(i8e.class, new d6e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

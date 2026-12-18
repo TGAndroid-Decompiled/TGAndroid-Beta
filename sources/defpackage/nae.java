@@ -1,17 +1,11 @@
 package defpackage;
-public final class nae implements iz7 {
-    public static final nae a = new Object();
+public abstract class nae {
+    public static final lf4 a;
+    public static final lf4[] b;
 
     static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        lf4 lf4Var = new lf4("register", -1, 1L, true);
+        a = lf4Var;
+        b = new lf4[]{lf4Var, new lf4("unregister", -1, 1L, true)};
     }
 }

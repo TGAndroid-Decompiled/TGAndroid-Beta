@@ -1,38 +1,17 @@
 package defpackage;
+public final class eue implements j58 {
+    public static final eue a = new Object();
 
-import android.content.Context;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.ui.Dictation.DictationAsr;
-public abstract class eue {
-    public static boolean a(Context context) {
-        if (context != null && DictationAsr.P()) {
-            ArrayList arrayList = new ArrayList();
-            ArrayList h = fq3.h(context);
-            int size = h.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = h.get(i);
-                i++;
-                String language = Locale.forLanguageTag((String) obj).getLanguage();
-                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
-                    arrayList.add(language);
-                }
-            }
-            if (arrayList.size() > 1) {
-                arrayList.remove("en");
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                if (DictationAsr.Z((String) obj2) != null) {
-                    return true;
-                }
-            }
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

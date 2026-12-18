@@ -1,4 +1,3 @@
 package defpackage;
-public interface kuf {
-    oy zza();
+public final class kuf extends u4g {
 }

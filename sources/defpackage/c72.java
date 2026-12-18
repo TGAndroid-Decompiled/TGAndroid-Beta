@@ -1,42 +1,31 @@
 package defpackage;
+public final class c72 implements Runnable {
+    public final byte a;
+    public final k72 b;
+    public final bv5 c;
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class c72 extends t7 {
-    public final byte C0;
-    public final qv7 D0;
-
-    public c72(FrameLayout frameLayout, Context context, s6 s6Var, cyb cybVar, byte b) {
-        super(context, s6Var, 0, 0, false, cybVar);
-        this.C0 = b;
-        this.D0 = (qv7) frameLayout;
+    public c72(k72 k72Var, bv5 bv5Var, byte b) {
+        this.a = b;
+        this.b = k72Var;
+        this.c = bv5Var;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        byte b = this.C0;
-        qv7 qv7Var = this.D0;
+    public final void run() {
+        byte b = this.a;
+        bv5 bv5Var = this.c;
+        k72 k72Var = this.b;
         switch (b) {
             case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) qv7Var).O.getText());
-                return;
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((dy4) qv7Var).E.getText());
+                try {
+                    ((pp2) bv5Var).x();
+                } catch (Exception unused) {
+                }
+                cm.f3(new c72(k72Var, bv5Var, (byte) 1));
                 return;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((a1c) qv7Var).h.getText());
+                k72Var.i0(bv5Var);
                 return;
         }
-    }
-
-    public c72(a1c a1cVar, Context context, s6 s6Var) {
-        super(context, s6Var, 0);
-        this.C0 = (byte) 2;
-        this.D0 = a1cVar;
     }
 }

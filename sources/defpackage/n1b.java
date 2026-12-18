@@ -1,103 +1,136 @@
 package defpackage;
 
+import android.app.Person;
+import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.os.Build;
+import android.os.PersistableBundle;
 import android.text.TextUtils;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class n1b implements Runnable {
-    public final byte a;
-    public final v4b b;
-    public final String c;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+public final class n1b {
+    public Context a;
+    public String b;
+    public Intent[] c;
+    public ComponentName d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public IconCompat h;
+    public km8[] i;
+    public Set j;
+    public aq6 k;
+    public boolean l;
+    public int m;
+    public PersistableBundle n;
 
-    public n1b(v4b v4bVar, String str, byte b) {
-        this.a = b;
-        this.b = v4bVar;
-        this.c = str;
+    public static ArrayList a(Context context, List list) {
+        ArrayList arrayList = new ArrayList(list.size());
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            arrayList.add(new m1b(context, (ShortcutInfo) it.next()).a());
+        }
+        return arrayList;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                v4b v4bVar = this.b;
-                String str = this.c;
-                Context context = v4bVar.getContext();
-                v11.w(context, oj7.s1(v4bVar.a).n4.P1.f + str, false);
-                return;
-            case 1:
-                v4b v4bVar2 = this.b;
-                String str2 = this.c;
-                Context context2 = v4bVar2.getContext();
-                v11.w(context2, oj7.s1(v4bVar2.a).n4.P1.f + str2, false);
-                return;
-            case 2:
-                v4b v4bVar3 = this.b;
-                String str3 = this.c;
-                Context context3 = v4bVar3.getContext();
-                v11.w(context3, oj7.s1(v4bVar3.a).n4.P1.f + str3, false);
-                return;
-            case 3:
-                v4b v4bVar4 = this.b;
-                String str4 = this.c;
-                Context context4 = v4bVar4.getContext();
-                v11.w(context4, oj7.s1(v4bVar4.a).n4.P1.f + str4, false);
-                return;
-            case 4:
-                v4b v4bVar5 = this.b;
-                String str5 = this.c;
-                long j = v4bVar5.O1;
-                v4bVar5.b2.setLoading(false);
-                if (!TextUtils.isEmpty(str5)) {
-                    v4bVar5.dismiss();
-                    e Q = LaunchActivity.Q();
-                    if (Q != null) {
-                        if (Q instanceof gw1) {
-                            gw1 gw1Var = (gw1) Q;
-                            if (gw1Var.a() == j) {
-                                m41.b0(gw1Var).I(2131624034, ki6.M0(2131744656, null), bm.V2(ki6.a0(null, null, 2131744654, si3.s(j)))).k(true);
-                                return;
-                            }
-                        }
-                        uv7 f = uv7.f(v4bVar5.a);
-                        Long valueOf = Long.valueOf(j);
-                        Boolean bool = Boolean.FALSE;
-                        f.k(6, valueOf, bool);
-                        uv7.f(v4bVar5.a).k(5, Long.valueOf(j), bool);
-                        gw1 da = gw1.da(j);
-                        da.whenFullyVisible(new dra(v4bVar5, da, (byte) 17));
-                        Q.presentFragment(da);
-                        return;
-                    }
-                    return;
-                }
-                v4bVar5.w2(0, true, null);
-                return;
-            case 5:
-                v4b v4bVar6 = this.b;
-                bm.g(this.c);
-                e41 k = v4bVar6.j().k(false);
-                k.u = true;
-                k.j();
-                return;
-            case 6:
-                v4b v4bVar7 = this.b;
-                String str6 = this.c;
-                v4bVar7.dismiss();
-                Context context5 = v4bVar7.getContext();
-                v11.u(context5, "https://" + oj7.s1(v4bVar7.a).P2 + "/" + str6);
-                return;
-            case 7:
-                v4b v4bVar8 = this.b;
-                String str7 = this.c;
-                Context context6 = v4bVar8.getContext();
-                v11.w(context6, oj7.s1(v4bVar8.a).n4.P1.f + str7, false);
-                return;
-            default:
-                v4b v4bVar9 = this.b;
-                String str8 = this.c;
-                Context context7 = v4bVar9.getContext();
-                v11.w(context7, oj7.s1(v4bVar9.a).n4.P1.f + str8, false);
-                return;
+    public final Intent b() {
+        Intent[] intentArr = this.c;
+        return intentArr[intentArr.length - 1];
+    }
+
+    public final ShortcutInfo c() {
+        String str;
+        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
+        IconCompat iconCompat = this.h;
+        if (iconCompat != null) {
+            intents.setIcon(kbf.a(iconCompat, this.a));
         }
+        if (!TextUtils.isEmpty(this.f)) {
+            intents.setLongLabel(this.f);
+        }
+        if (!TextUtils.isEmpty(this.g)) {
+            intents.setDisabledMessage(this.g);
+        }
+        ComponentName componentName = this.d;
+        if (componentName != null) {
+            intents.setActivity(componentName);
+        }
+        Set<String> set = this.j;
+        if (set != null) {
+            intents.setCategories(set);
+        }
+        intents.setRank(this.m);
+        PersistableBundle persistableBundle = this.n;
+        if (persistableBundle != null) {
+            intents.setExtras(persistableBundle);
+        }
+        int i = 0;
+        if (Build.VERSION.SDK_INT >= 29) {
+            km8[] km8VarArr = this.i;
+            if (km8VarArr != null && km8VarArr.length > 0) {
+                int length = km8VarArr.length;
+                Person[] personArr = new Person[length];
+                while (i < length) {
+                    km8 km8Var = this.i[i];
+                    km8Var.getClass();
+                    personArr[i] = hp.G(km8Var);
+                    i++;
+                }
+                intents.setPersons(personArr);
+            }
+            aq6 aq6Var = this.k;
+            if (aq6Var != null) {
+                intents.setLocusId(aq6Var.b);
+            }
+            intents.setLongLived(this.l);
+        } else {
+            PersistableBundle persistableBundle2 = this.n;
+            if (persistableBundle2 == null) {
+                persistableBundle2 = new PersistableBundle();
+                this.n = persistableBundle2;
+            }
+            km8[] km8VarArr2 = this.i;
+            if (km8VarArr2 != null && km8VarArr2.length > 0) {
+                persistableBundle2.putInt("extraPersonCount", km8VarArr2.length);
+                while (i < this.i.length) {
+                    PersistableBundle persistableBundle3 = this.n;
+                    StringBuilder sb = new StringBuilder("extraPerson_");
+                    int i2 = i + 1;
+                    sb.append(i2);
+                    String sb2 = sb.toString();
+                    km8 km8Var2 = this.i[i];
+                    km8Var2.getClass();
+                    PersistableBundle persistableBundle4 = new PersistableBundle();
+                    CharSequence charSequence = km8Var2.a;
+                    if (charSequence != null) {
+                        str = charSequence.toString();
+                    } else {
+                        str = null;
+                    }
+                    persistableBundle4.putString("name", str);
+                    persistableBundle4.putString("uri", km8Var2.c);
+                    persistableBundle4.putString("key", km8Var2.d);
+                    persistableBundle4.putBoolean("isBot", km8Var2.e);
+                    persistableBundle4.putBoolean("isImportant", km8Var2.f);
+                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
+                    i = i2;
+                }
+            }
+            aq6 aq6Var2 = this.k;
+            if (aq6Var2 != null) {
+                this.n.putString("extraLocusId", aq6Var2.a);
+            }
+            this.n.putBoolean("extraLongLived", this.l);
+            intents.setExtras(this.n);
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            t4.l(intents);
+        }
+        return intents.build();
     }
 }

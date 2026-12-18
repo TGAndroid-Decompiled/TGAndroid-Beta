@@ -1,53 +1,52 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class xd9 implements Comparator {
-    public long a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class xd9 extends c4 {
+    public static final Parcelable.Creator<xd9> CREATOR = new evd((byte) 28);
+    public final ae9 a;
+    public final w71 b;
+
+    public xd9(String str, int i) {
+        mif.h(str);
+        try {
+            this.a = ae9.a(str);
+            try {
+                this.b = w71.a(i);
+            } catch (v71 e) {
+                throw new IllegalArgumentException(e);
+            }
+        } catch (zd9 e2) {
+            throw new IllegalArgumentException(e2);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof xd9) {
+            xd9 xd9Var = (xd9) obj;
+            if (this.a.equals(xd9Var.a) && this.b.equals(xd9Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return y40.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        yd9 yd9Var = (yd9) obj;
-        yd9 yd9Var2 = (yd9) obj2;
-        if (this.a >= 0) {
-            boolean z = yd9Var.l;
-            if (z != yd9Var2.l) {
-                if (z) {
-                    return -1;
-                }
-                return 1;
-            }
-            boolean z2 = yd9Var.P;
-            if (z2 != yd9Var2.P) {
-                if (z2) {
-                    return -1;
-                }
-                return 1;
-            } else if (z2 && (i3 = yd9Var.j) != (i4 = yd9Var2.j)) {
-                return i3 - i4;
-            } else {
-                i = yd9Var.a.lastDrawnPosition;
-                i2 = yd9Var2.a.lastDrawnPosition;
-            }
-        } else {
-            boolean z3 = yd9Var.l;
-            if (z3 != yd9Var2.l) {
-                if (z3) {
-                    return -1;
-                }
-                return 1;
-            }
-            int i5 = yd9Var.i;
-            int i6 = yd9Var2.i;
-            if (i5 != i6) {
-                return i6 - i5;
-            }
-            i = yd9Var.a.lastDrawnPosition;
-            i2 = yd9Var2.a.lastDrawnPosition;
-        }
-        return i - i2;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        this.a.getClass();
+        hkf.l(parcel, 2, "public-key");
+        hkf.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        hkf.s(parcel, r);
     }
 }

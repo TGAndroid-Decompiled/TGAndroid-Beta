@@ -1,24 +1,40 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-public final class g7e extends c4 {
-    public static final Parcelable.Creator<g7e> CREATOR = new m5e((byte) 5);
-    public final int a;
-    public final ParcelFileDescriptor b;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.SparseArray;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class g7e implements OnCompleteListener, Runnable {
+    public static final yo9 d = new Handler(Looper.getMainLooper());
+    public static final SparseArray e = new SparseArray(2);
+    public static final AtomicInteger f = new AtomicInteger();
+    public int a;
+    public hde b;
+    public Task c;
 
-    public g7e(int i, ParcelFileDescriptor parcelFileDescriptor) {
-        this.a = i;
-        this.b = parcelFileDescriptor;
+    public final void a() {
+        if (this.c != null && this.b != null) {
+            e.delete(this.a);
+            d.removeCallbacks(this);
+            hde hdeVar = this.b;
+            if (hdeVar != null) {
+                Task task = this.c;
+                int i = hde.d;
+                hdeVar.a(task);
+            }
+        }
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.k(parcel, 3, this.b, i);
-        q9f.s(parcel, r);
+    public final void onComplete(Task task) {
+        this.c = task;
+        a();
+    }
+
+    @Override
+    public final void run() {
+        e.delete(this.a);
     }
 }

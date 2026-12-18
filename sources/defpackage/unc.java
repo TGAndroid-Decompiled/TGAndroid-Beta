@@ -1,16 +1,9 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class unc extends ImageReceiver {
-    public final vnc K1;
-
-    public unc(vnc vncVar) {
-        super(null);
-        this.K1 = vncVar;
-    }
-
-    @Override
-    public final void invalidate() {
-        this.K1.invalidate();
-    }
+import org.telegram.tgnet.TLRPC;
+public final class unc {
+    public int a;
+    public String b;
+    public String c;
+    public TLRPC.TL_textWithEntities d;
 }

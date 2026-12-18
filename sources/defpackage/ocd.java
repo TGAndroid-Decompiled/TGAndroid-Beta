@@ -1,12 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public interface ocd {
-    void Q();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ocd extends AnimatorListenerAdapter {
+    public final d42 a;
+    public final add b;
+    public final pcd c;
 
-    View S();
+    public ocd(pcd pcdVar, d42 d42Var, add addVar) {
+        this.c = pcdVar;
+        this.a = d42Var;
+        this.b = addVar;
+    }
 
-    void p(rdd rddVar);
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        this.c.a(false);
+    }
 
-    void x();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        this.c.a(true);
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            cm.w1(this.b);
+        }
+    }
 }

@@ -1,22 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class uq2 extends jic {
-    public static final int b = 0;
+import java.lang.reflect.Field;
+import java.util.Collections;
+import java.util.Map;
+public abstract class uq2 {
+    public static final Map a;
 
     static {
-        jic.h(new jic());
-    }
-
-    @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        long j = kicVar.C;
-        ((vq2) view).a((int) j, (int) (j >>> 32), kicVar.k, kicVar.m, kicVar.o, kicVar.r);
-    }
-
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new vq2(cybVar, context, false);
+        Map map;
+        try {
+            Field declaredField = ht5.class.getDeclaredField("a");
+            declaredField.setAccessible(true);
+            map = (Map) declaredField.get(null);
+        } catch (Throwable th) {
+            Map map2 = Collections.EMPTY_MAP;
+            th.printStackTrace();
+            map = map2;
+        }
+        a = map;
     }
 }

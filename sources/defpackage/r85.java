@@ -1,30 +1,60 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
-public final class r85 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final String c;
-    public final long d;
-    public final String e;
-    public final byte[] f;
-    public final vmc h;
-    public final c n;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public abstract class r85 extends Drawable {
+    public final Rect a = new Rect();
+    public s95 b = b95.f();
+    public int c = 255;
+    public float d;
+    public float e;
 
-    public r85(c cVar, String str, long j, String str2, byte[] bArr, vmc vmcVar) {
-        this.n = cVar;
-        this.c = str;
-        this.d = j;
-        this.e = str2;
-        this.f = bArr;
-        this.h = vmcVar;
+    public abstract void a();
+
+    public void b(Rect rect) {
+        rect.set(getBounds());
     }
 
+    public int c() {
+        return 0;
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public abstract boolean e();
+
+    public abstract void f(int i);
+
+    public abstract void g(s95 s95Var);
+
     @Override
-    public final synchronized void run() {
-        if (this.a) {
+    public final int getAlpha() {
+        return this.c;
+    }
+
+    public final void i(float f, float f2) {
+        if (this.d == f && this.e == f2) {
             return;
         }
-        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new xg2(this, this.h, (byte) 19));
+        this.d = f;
+        this.e = f2;
+        h();
+    }
+
+    public abstract boolean j();
+
+    @Override
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            f(i);
+        }
+    }
+
+    public abstract void updateColors();
+
+    public void h() {
     }
 }

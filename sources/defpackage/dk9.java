@@ -1,18 +1,32 @@
 package defpackage;
 
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class dk9 extends FrameLayout {
-    public View a;
-    public TextView b;
+import org.telegram.messenger.ImageReceiver;
+public final class dk9 extends ImageReceiver {
+    public final byte Q1;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), 1073741824));
+    public dk9(View view, byte b) {
+        super(view);
+        this.Q1 = b;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.Q1) {
+            case 0:
+                if (drawable instanceof bi9) {
+                    ((bi9) drawable).J(0, false, true);
+                }
+                return super.g0(drawable, str, i, z, i2);
+            default:
+                boolean g0 = super.g0(drawable, str, i, z, i2);
+                if (g0 && (drawable instanceof bi9)) {
+                    bi9 bi9Var = (bi9) drawable;
+                    bi9Var.J(0, false, true);
+                    bi9Var.stop();
+                }
+                return g0;
+        }
     }
 }

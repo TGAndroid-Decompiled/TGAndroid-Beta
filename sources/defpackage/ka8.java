@@ -1,161 +1,33 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class ka8 extends mf0 implements jt3 {
-    public RectF H;
-    public RadialProgress2 I;
-    public TLRPC.TL_wallPaper J;
-    public int K;
-    public LinearGradient L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public Paint R;
-    public ao7 S;
-    public int T;
-    public x0c U;
-    public int V;
+import android.view.View;
+public final class ka8 extends View {
+    public final Paint a;
+    public float b;
 
-    @Override
-    public final void C(boolean z) {
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
-            if (z) {
-                this.I.setIcon(4, false, true);
-            } else {
-                v(tL_wallPaper2, true, z);
-            }
-        }
+    public ka8(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(cm.M(2.0f));
     }
 
     @Override
-    public final void O(String str) {
-        this.I.n(true, 1.0f);
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
-            v(tL_wallPaper2, false, true);
-        }
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + cm.M(cm.U1(-6.7f, -7.0f, this.b)), (getHeight() / 2.0f) + cm.M(cm.U1(0.71f, 0.0f, this.b)), (getWidth() / 2.0f) + cm.M(cm.U1(-2.45f, 7.0f, this.b)), (getHeight() / 2.0f) + cm.M(cm.U1(4.79f, 0.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + cm.M(cm.U1(-2.45f, 0.0f, this.b)), (getHeight() / 2.0f) + cm.M(cm.U1(4.79f, 7.0f, this.b)), (getWidth() / 2.0f) + cm.M(cm.U1(6.59f, 0.0f, this.b)), (getHeight() / 2.0f) + cm.M(cm.U1(-4.27f, -7.0f, this.b)), paint);
     }
 
-    @Override
-    public int getObserverTag() {
-        return this.T;
-    }
-
-    @Override
-    public final void i(long j, long j2) {
-        RadialProgress2 radialProgress2 = this.I;
-        radialProgress2.n(true, Math.min(1.0f, ((float) j) / ((float) j2)));
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if (((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) && radialProgress2.i.q != 10) {
-            v(tL_wallPaper2, false, true);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        w(false);
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka8.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(100.0f), bm.M(100.0f));
-    }
-
-    public void setPattern(TLRPC.TL_wallPaper tL_wallPaper) {
-        ka8 ka8Var;
-        this.J = tL_wallPaper;
-        if (tL_wallPaper != null) {
-            ka8Var = this;
-            ka8Var.h(1, 0L, vt5.c(xf4.x(tL_wallPaper.document.thumbs, bm.M(100.0f), false, null, false), tL_wallPaper.document), null, tL_wallPaper, "100_100", null, "png");
-        } else {
-            ka8Var = this;
-            ka8Var.setImageDrawable(null);
-        }
-        ka8Var.w(false);
-    }
-
-    public final void v(Object obj, boolean z, boolean z2) {
-        File L;
-        String str;
-        int i = this.K;
-        RadialProgress2 radialProgress2 = this.I;
-        if (!(obj instanceof TLRPC.TL_wallPaper)) {
-            if (obj instanceof av6) {
-                av6 av6Var = (av6) obj;
-                TLRPC.Photo photo = av6Var.K;
-                if (photo != null) {
-                    TLRPC.PhotoSize x = xf4.x(photo.sizes, this.V, true, null, false);
-                    xf4.H(i);
-                    L = xf4.L(x, null, true, true);
-                    str = xf4.s(null, x);
-                } else {
-                    L = ut5.w(av6Var.C);
-                    str = L.getName();
-                }
-                if (TextUtils.isEmpty(str)) {
-                    return;
-                }
-            } else {
-                radialProgress2.setIcon(6, z, z2);
-                return;
-            }
-        } else {
-            TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj;
-            String s = xf4.s(null, tL_wallPaper.document);
-            if (TextUtils.isEmpty(s)) {
-                return;
-            }
-            xf4.H(i);
-            L = xf4.L(tL_wallPaper.document, null, true, true);
-            str = s;
-        }
-        if (L.exists()) {
-            lt3.q(i).v(this);
-            radialProgress2.n(z2, 1.0f);
-            radialProgress2.setIcon(6, z, z2);
-            return;
-        }
-        lt3.q(i).a(str, null, this);
-        xf4.H(i).U(str);
-        Float s2 = ut5.z().s(str);
-        if (s2 != null) {
-            radialProgress2.n(z2, s2.floatValue());
-        } else {
-            radialProgress2.n(z2, 0.0f);
-        }
-        radialProgress2.setIcon(10, z, z2);
-    }
-
-    public final void w(boolean z) {
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
-            v(tL_wallPaper, false, z);
-        } else {
-            this.I.setIcon(4, false, z);
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final void m(long j, long j2) {
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
     }
 }

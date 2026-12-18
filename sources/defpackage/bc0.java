@@ -1,90 +1,29 @@
 package defpackage;
 public final class bc0 {
-    public final String a;
-    public final long b;
-    public final int c;
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public bc0(String str, long j, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof bc0) {
-                bc0 bc0Var = (bc0) obj;
-                String str = bc0Var.a;
-                String str2 = this.a;
-                if (str2 == null) {
-                    if (str != null) {
-                        return false;
-                    }
-                } else if (!str2.equals(str)) {
-                    return false;
-                }
-                if (this.b == bc0Var.b) {
-                    int i = bc0Var.c;
-                    int i2 = this.c;
-                    if (i2 == 0) {
-                        if (i == 0) {
-                            return true;
-                        }
-                        return false;
-                    } else if (ft8.c(i2, i)) {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            return false;
+    public final cc0 a() {
+        if (this.h == 3 && this.b != 0) {
+            return new cc0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
+        StringBuilder sb = new StringBuilder();
+        if (this.b == 0) {
+            sb.append(" registrationStatus");
         }
-        long j = this.b;
-        int i2 = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        int i3 = this.c;
-        if (i3 != 0) {
-            i = ft8.F(i3);
+        if ((this.h & 1) == 0) {
+            sb.append(" expiresInSecs");
         }
-        return i2 ^ i;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("TokenResult{token=");
-        sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
-        sb.append(this.b);
-        sb.append(", responseCode=");
-        int i = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    str = "null";
-                } else {
-                    str = "AUTH_ERROR";
-                }
-            } else {
-                str = "BAD_CONFIG";
-            }
-        } else {
-            str = "OK";
+        if ((this.h & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
         }
-        sb.append(str);
-        sb.append("}");
-        return sb.toString();
+        wzb.b(xv2.o("Missing required properties:", sb));
+        return null;
     }
 }

@@ -1,10 +1,7 @@
 package defpackage;
 public final class rhb {
-    public int a;
-    public String b;
-    public long c = -1;
-    public long d = -1;
-    public long e = -1;
-    public String f;
-    public int[] g;
+    public boolean a;
+    public boolean b;
+    public long c;
+    public long d;
 }

@@ -1,38 +1,34 @@
 package defpackage;
+public final class sv2 extends rv2 {
+    public double d;
+    public double e;
+    public double f;
+    public double g;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class sv2 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final int d;
-
-    public sv2(boolean z, int i, int i2) {
-        this.a = (byte) 1;
-        this.b = z;
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
-                return;
-            case 1:
-                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
-                return;
-            default:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
-                return;
+    public final tv2 u(fw2 fw2Var) {
+        boolean z;
+        double d = this.d;
+        if (d >= this.e && d <= this.f) {
+            z = true;
+        } else {
+            z = false;
         }
+        r(z, Double.valueOf(d));
+        tv2 tv2Var = new tv2(s(), this.d, this.e, this.f, this.g, this.a);
+        q(fw2Var, tv2Var);
+        return tv2Var;
     }
 
-    public sv2(int i, boolean z, int i2, byte b) {
-        this.a = b;
-        this.c = i;
-        this.b = z;
-        this.d = i2;
+    public final void v(double d) {
+        if (d >= 0.0d) {
+            this.g = d;
+            return;
+        }
+        throw new IllegalArgumentException("precision " + d);
+    }
+
+    public final void w() {
+        this.e = 0.0d;
+        this.f = Double.MAX_VALUE;
     }
 }

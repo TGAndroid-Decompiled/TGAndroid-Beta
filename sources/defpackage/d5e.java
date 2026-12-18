@@ -1,6 +1,11 @@
 package defpackage;
-public abstract class d5e {
-    public static final void a(int i) {
-        new Integer(i);
+public final class d5e {
+    public static final int a = 0;
+
+    static {
+        try {
+            Class.forName("com.google.protobuf.Extension");
+        } catch (ClassNotFoundException unused) {
+        }
     }
 }

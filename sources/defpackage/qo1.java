@@ -1,43 +1,37 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class qo1 implements View.OnClickListener {
+import org.telegram.tgnet.TLObject;
+public final class qo1 implements Runnable {
     public final byte a;
-    public final v06 b;
+    public final long b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public qo1(v06 v06Var, vc vcVar) {
-        this.a = (byte) 1;
-        this.b = v06Var;
+    public qo1(Object obj, Object obj2, long j, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = obj5;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        v06 v06Var = this.b;
-        switch (b) {
-            case 0:
-                v06Var.s();
-                return;
-            case 1:
-                if (v06Var.Q) {
-                    v06Var.v();
-                    return;
-                }
-                return;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                v06Var.s();
-                return;
-            default:
-                v06Var.s();
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo1.run():void");
     }
 
-    public qo1(v06 v06Var, byte b) {
+    public qo1(Object obj, Object obj2, Object obj3, TLObject tLObject, Object obj4, long j, byte b) {
         this.a = b;
-        this.b = v06Var;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = tLObject;
+        this.h = obj4;
+        this.b = j;
     }
 }

@@ -1,126 +1,130 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ObjectAnimator;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class h82 implements v22 {
-    public final e a;
-    public final cnc b;
-    public final o51 c;
+public final class h82 extends sn9 {
+    public final byte a;
+    public boolean b;
+    public final Object c;
 
-    public h82(o51 o51Var, cnc cncVar, e eVar) {
-        this.a = eVar;
-        this.b = cncVar;
-        this.c = o51Var;
+    public h82(rbd rbdVar) {
+        this.a = (byte) 1;
+        this.c = rbdVar;
+        this.b = false;
     }
 
     @Override
-    public final void A(p1 p1Var) {
-        uv7.f(this.a.getCurrentAccount()).d(p1Var);
-    }
-
-    @Override
-    public final void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        o51 o51Var = this.c;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = o51Var.p1;
-        cnc cncVar = this.b;
-        if (i == 15) {
-            e eVar = this.a;
-            dk.d0(eVar.getContext(), eVar.getResourceProvider(), null, null, new g82(cncVar, (byte) 0), null);
-        } else if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            if (selectedPhotosOrder.size() > 0) {
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(0));
-                ?? obj2 = new Object();
-                String str = null;
-                if (obj instanceof wu6) {
-                    wu6 wu6Var = (wu6) obj;
-                    String str2 = wu6Var.h;
-                    if (str2 != null) {
-                        obj2.c = str2;
-                    } else {
-                        obj2.c = wu6Var.I;
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b;
+        byte b2 = this.a;
+        boolean z = false;
+        Object obj = this.c;
+        switch (b2) {
+            case 0:
+                if (i == 0) {
+                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                    zg5 zg5Var = chatAttachAlertPhotoLayout.d1;
+                    if (zg5Var == null || (zg5Var.e == 0 && (b = zg5Var.d.e) != 1 && b != 2)) {
+                        chatAttachAlertPhotoLayout.T0();
+                        return;
                     }
-                    obj2.e = wu6Var.c;
-                    obj2.f = wu6Var.g;
-                    obj2.k = wu6Var.s;
-                    obj2.p = wu6Var.d();
-                    obj2.z = wu6Var.m;
-                    obj2.q = true;
-                    obj2.o = wu6Var.b;
-                    CharSequence charSequence = wu6Var.a;
-                    if (charSequence != null) {
-                        str = charSequence.toString();
-                    }
-                    obj2.d = str;
-                    obj2.i = wu6Var.n;
-                    obj2.j = wu6Var.r;
-                    obj2.h = wu6Var.x;
-                    obj2.v = wu6Var.S;
-                    obj2.y = wu6Var;
-                } else if (obj instanceof av6) {
-                    av6 av6Var = (av6) obj;
-                    String str3 = av6Var.h;
-                    if (str3 != null) {
-                        obj2.c = str3;
-                    } else {
-                        obj2.l = av6Var;
-                    }
-                    obj2.e = av6Var.c;
-                    obj2.f = av6Var.g;
-                    obj2.k = av6Var.s;
-                    CharSequence charSequence2 = av6Var.I;
-                    if (charSequence2 != null) {
-                        str = charSequence2.toString();
-                    }
-                    obj2.d = str;
-                    obj2.i = av6Var.n;
-                    obj2.j = av6Var.r;
-                    obj2.h = av6Var.x;
-                    TLRPC.BotInlineResult botInlineResult = av6Var.N;
-                    if (botInlineResult != null && av6Var.H) {
-                        obj2.m = botInlineResult;
-                        obj2.n = av6Var.O;
-                    }
-                    System.currentTimeMillis();
+                    return;
                 }
-                cncVar.a(new aq8(obj2));
-            }
+                return;
+            case 1:
+                if (i == 0 && this.b) {
+                    this.b = false;
+                    ((rbd) obj).g();
+                    return;
+                }
+                return;
+            default:
+                prb prbVar = (prb) obj;
+                bn9 bn9Var = prbVar.f;
+                if (i == 1) {
+                    urb urbVar = prbVar.d0;
+                    int i2 = urb.W1;
+                    if (urbVar.d && prbVar.y != null) {
+                        urbVar.A0();
+                    }
+                }
+                if (i == 0) {
+                    prbVar.W = !bn9Var.canScrollVertically(-1);
+                    bn9Var.canScrollVertically(1);
+                } else {
+                    z = true;
+                }
+                prbVar.Q = z;
+                return;
         }
-        o51Var.W(true);
     }
 
     @Override
-    public final boolean U1() {
-        return false;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                d42 d42Var = chatAttachAlertPhotoLayout.d;
+                a82 a82Var = chatAttachAlertPhotoLayout.T;
+                if (a82Var.getChildCount() > 0 && !chatAttachAlertPhotoLayout.C0()) {
+                    d42Var.q1(chatAttachAlertPhotoLayout, i2);
+                    float f = 0.0f;
+                    if (chatAttachAlertPhotoLayout.V.b() > 30) {
+                        boolean z = this.b;
+                        boolean z2 = d42Var.V0;
+                        if (z != z2) {
+                            this.b = z2;
+                            if (z2) {
+                                f = 1.0f;
+                            }
+                            chatAttachAlertPhotoLayout.f0(f);
+                        }
+                    } else {
+                        ObjectAnimator objectAnimator = chatAttachAlertPhotoLayout.J1;
+                        if (objectAnimator != null) {
+                            objectAnimator.cancel();
+                        }
+                        a82Var.getFastScroll().setAlpha(0.0f);
+                    }
+                    if (i2 != 0) {
+                        chatAttachAlertPhotoLayout.l0();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                if (i != 0 || i2 != 0) {
+                    this.b = true;
+                    return;
+                }
+                return;
+            default:
+                prb prbVar = (prb) obj;
+                urb urbVar = prbVar.d0;
+                bn9 bn9Var = prbVar.f;
+                boolean canScrollVertically = bn9Var.canScrollVertically(1);
+                if (canScrollVertically != this.b) {
+                    prbVar.r.invalidate();
+                    this.b = canScrollVertically;
+                }
+                prbVar.e.invalidate();
+                int i3 = urb.W1;
+                urbVar.b.invalidate();
+                if (prbVar.a == 6 && bn9Var.getChildCount() > 0 && RecyclerView.U(bn9Var.getChildAt(0)) >= ep7.s1(urbVar.a).O1().L.size()) {
+                    ep7.s1(urbVar.a).O1().R();
+                    return;
+                }
+                return;
+        }
     }
 
-    @Override
-    public final boolean V() {
-        return false;
-    }
-
-    @Override
-    public final void B0() {
-    }
-
-    @Override
-    public final void M0() {
-    }
-
-    @Override
-    public final void T0(Object obj) {
-    }
-
-    @Override
-    public final void i1(TLRPC.User user) {
-    }
-
-    @Override
-    public final void V0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public h82(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.c = frameLayout;
     }
 }

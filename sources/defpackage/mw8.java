@@ -2,170 +2,94 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class mw8 extends FrameLayout {
-    public gf0 a;
-    public final yd2 b;
-    public Drawable c;
-    public final Drawable d;
-    public final db7 e;
-    public final PrivacyControlActivity f;
+import android.view.View;
+public final class mw8 extends View {
+    public final Drawable a;
+    public final fo0 b;
+    public final byte c;
+    public nw8 d;
 
-    public mw8(PrivacyControlActivity privacyControlActivity, Context context) {
+    public mw8(Context context, int i) {
         super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        this.f = privacyControlActivity;
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        this.d = gyb.W0(context, 2131231236, gyb.V6);
-        setPadding(0, bm.M(11.0f), 0, bm.M(11.0f));
-        i = ((e) privacyControlActivity).currentAccount;
-        oj7 s1 = oj7.s1(i);
-        i2 = ((e) privacyControlActivity).currentAccount;
-        TLRPC.User X1 = s1.X1(Long.valueOf(ilc.h(i2).e()));
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.message = ki6.M0(2131746476, null);
-        tL_message.date = ((int) (System.currentTimeMillis() / 1000)) - 3540;
-        tL_message.dialog_id = 1L;
-        tL_message.flags = 261;
-        tL_message.from_id = new TLRPC.TL_peerUser();
-        tL_message.id = 1;
-        TLRPC.TL_messageFwdHeader tL_messageFwdHeader = new TLRPC.TL_messageFwdHeader();
-        tL_message.fwd_from = tL_messageFwdHeader;
-        tL_messageFwdHeader.from_name = by2.m(0, X1.first_name, X1.last_name);
-        tL_message.media = new TLRPC.TL_messageMediaEmpty();
-        tL_message.out = false;
-        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-        tL_message.peer_id = tL_peerUser;
-        i3 = ((e) privacyControlActivity).currentAccount;
-        tL_peerUser.user_id = ilc.h(i3).e();
-        i4 = ((e) privacyControlActivity).currentAccount;
-        db7 db7Var = new db7(i4, tL_message, true, false);
-        this.e = db7Var;
-        db7Var.T = 1L;
-        db7Var.S1 = false;
-        i5 = ((e) privacyControlActivity).currentAccount;
-        yd2 yd2Var = new yd2(context, i5);
-        this.b = yd2Var;
-        yd2Var.setDelegate(new ilf((byte) 23));
-        yd2Var.i6 = false;
-        yd2Var.setFullyDraw(true);
-        yd2Var.B3(db7Var, null, false, false, false, false);
-        addView(yd2Var, l3f.o(-1, -2));
+        this.b = new fo0(380L, this, i83.h);
+        this.c = i;
+        Drawable e = y40.e(context, 2131232519);
+        this.a = e;
+        m7c.x(this, e, j6c.i7, null, PorterDuff.Mode.SRC_IN);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.f.Q0();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
+    public final void a(nw8 nw8Var, boolean z) {
+        boolean z2;
+        nw8 nw8Var2;
+        nw8 nw8Var3;
+        if (nw8Var != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.b.a(z2, z);
+        if (isAttachedToWindow() && (nw8Var3 = this.d) != null) {
+            nw8Var3.b();
+        }
+        this.d = nw8Var;
+        if (isAttachedToWindow() && (nw8Var2 = this.d) != null) {
+            nw8Var2.a(this);
+        }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.f.Q0();
+        nw8 nw8Var = this.d;
+        if (nw8Var != null) {
+            nw8Var.a(this);
+        }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.f.Q0();
-        gf0 gf0Var = this.a;
-        if (gf0Var != null) {
-            gf0Var.dispose();
-            this.a = null;
+        nw8 nw8Var = this.d;
+        if (nw8Var != null) {
+            nw8Var.b();
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        Drawable q0 = gyb.q0();
-        if (q0 != null && this.c != q0) {
-            gf0 gf0Var = this.a;
-            if (gf0Var != null) {
-                gf0Var.dispose();
-                this.a = null;
-            }
-            this.c = q0;
+        super.onDraw(canvas);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f = this.b.e;
+        if (f < 1.0f) {
+            canvas.save();
+            float f2 = 1.0f - f;
+            canvas.scale(f2, f2, width, height);
+            this.a.draw(canvas);
+            canvas.restore();
         }
-        Drawable drawable = this.c;
-        if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof ao7)) {
-            if (drawable instanceof BitmapDrawable) {
-                if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
-                    canvas.save();
-                    float f = 2.0f / bm.p;
-                    canvas.scale(f, f);
-                    this.c.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-                } else {
-                    int measuredHeight = getMeasuredHeight();
-                    float max = Math.max(getMeasuredWidth() / this.c.getIntrinsicWidth(), measuredHeight / this.c.getIntrinsicHeight());
-                    int ceil = (int) Math.ceil(this.c.getIntrinsicWidth() * max);
-                    int ceil2 = (int) Math.ceil(this.c.getIntrinsicHeight() * max);
-                    int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                    int i = (measuredHeight - ceil2) / 2;
-                    canvas.save();
-                    canvas.clipRect(0, 0, ceil, getMeasuredHeight());
-                    this.c.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
-                }
-                this.c.draw(canvas);
-                canvas.restore();
-            } else {
-                super.onDraw(canvas);
+        if (f > 0.0f) {
+            float f3 = this.c;
+            int M = cm.M(f3);
+            canvas.save();
+            canvas.translate((getWidth() - M) / 2, (getHeight() - M) / 2);
+            canvas.scale(f, f, cm.M(f3) / 2.0f, cm.M(f3) / 2.0f);
+            nw8 nw8Var = this.d;
+            if (nw8Var != null) {
+                nw8Var.c(canvas, cm.M(f3), cm.M(f3));
             }
-        } else {
-            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            Drawable drawable2 = this.c;
-            if (drawable2 instanceof hf0) {
-                this.a = ((hf0) drawable2).b(canvas, this);
-            } else {
-                drawable2.draw(canvas);
-            }
+            canvas.restore();
         }
-        if ((getParent() instanceof gg9) && ((gg9) getParent()).g1()) {
-            return;
-        }
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        Drawable drawable3 = this.d;
-        drawable3.setBounds(0, 0, measuredWidth2, measuredHeight2);
-        drawable3.draw(canvas);
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void dispatchSetPressed(boolean z) {
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = cm.M(24.0f);
+        int i5 = (i - M) / 2;
+        int i6 = (i2 - M) / 2;
+        this.a.setBounds(i5, i6, i5 + M, M + i6);
     }
 }

@@ -1,22 +1,17 @@
 package defpackage;
-public final class s34 extends w8f {
-    public final p54 a;
+public final class s34 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public s34(p54 p54Var) {
-        this.a = p54Var;
+    public s34(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void a() {
-        p54 p54Var = this.a;
-        p54Var.g0 = false;
-        p54Var.Q.I1();
-    }
-
-    @Override
-    public final void b() {
-        p54 p54Var = this.a;
-        p54Var.Q.I1();
-        p54Var.g0 = true;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s34.run():void");
     }
 }

@@ -1,78 +1,150 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class ek2 {
-    public final de0 a;
-    public final hcc b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final boolean f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public long m;
-    public long[] n;
-    public int[] o;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class ek2 extends ko {
+    public final byte s;
+    public Object w;
 
-    public ek2(int i, de0 de0Var, hcc hccVar, boolean z) {
-        int i2;
-        int i3;
-        int i4 = de0Var.d;
-        this.a = de0Var;
-        this.f = z;
-        int a = de0Var.a();
-        boolean z2 = true;
-        if (a != 1 && a != 2) {
-            z2 = false;
-        }
-        o7f.f(z2);
-        if (a == 2) {
-            i2 = 1667497984;
-        } else {
-            i2 = 1651965952;
-        }
-        int i5 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
-        this.c = i2 | i5;
-        long j = de0Var.c;
-        String str = smc.a;
-        this.e = smc.b0(i4, de0Var.b * 1000000, j, RoundingMode.DOWN);
-        this.b = hccVar;
-        if (a == 2) {
-            i3 = i5 | 1650720768;
-        } else {
-            i3 = -1;
-        }
-        this.d = i3;
-        this.m = -1L;
-        this.n = new long[512];
-        this.o = new int[512];
-        this.g = i4;
+    public ek2(FrameLayout frameLayout, Context context, byte b) {
+        super(context, false, false, false);
+        this.s = b;
+        this.w = frameLayout;
     }
 
-    public final c8a a(int i) {
-        return new c8a((this.e / this.g) * this.o[i], this.n[i]);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.s) {
+            case 4:
+                int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - cm.M(20.0f));
+                Drawable drawable = (Drawable) this.w;
+                drawable.setBounds(measuredWidth, wz8.E(17.0f, getMeasuredHeight(), 2), cm.M(17.0f) + measuredWidth, (cm.M(17.0f) + getMeasuredHeight()) / 2);
+                drawable.draw(canvas);
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
     }
 
-    public final z7a b(long j) {
-        if (this.l == 0) {
-            c8a c8aVar = new c8a(0L, this.m);
-            return new z7a(c8aVar, c8aVar);
+    @Override
+    public final void invalidate() {
+        switch (this.s) {
+            case 3:
+                super.invalidate();
+                hy8 hy8Var = (hy8) this.w;
+                jy8 jy8Var = hy8Var.d;
+                if (hy8Var == jy8Var.k1.getPinnedHeader()) {
+                    jy8Var.k1.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
         }
-        int i = (int) (j / (this.e / this.g));
-        int e = smc.e(this.o, i, true, true);
-        if (this.o[e] == i) {
-            c8a a = a(e);
-            return new z7a(a, a);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int p1;
+        switch (this.s) {
+            case 0:
+                super.onDraw(canvas);
+                ((gk2) this.w).f();
+                return;
+            case 1:
+                ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
+                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (p1 = j6c.p1(0.15f, j6c.v0(null, j6c.F6, false)))) {
+                    shapeDrawable.getPaint().setColor(p1);
+                }
+                shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
+                shapeDrawable.draw(canvas);
+                super.onDraw(canvas);
+                return;
+            case 5:
+                canvas.save();
+                canvas.translate(cm.M(15.0f), 0.0f);
+                super.onDraw(canvas);
+                canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - cm.M(30.0f), cm.M(11.0f));
+                ((mtc) this.w).b.draw(canvas);
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        c8a a2 = a(e);
-        int i2 = e + 1;
-        if (i2 < this.n.length) {
-            return new z7a(a2, a(i2));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.s) {
+            case 2:
+                lk6 lk6Var = (lk6) this.w;
+                TextView textView = lk6Var.f;
+                TextView textView2 = lk6Var.d;
+                int size = View.MeasureSpec.getSize(i);
+                if (size <= 0) {
+                    size = cm.q.x - cm.M(20.0f);
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) ((size - textView2.getPaint().measureText(textView2.getText().toString())) - textView.getPaint().measureText(textView.getText().toString())), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(24.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        return new z7a(a2, a2);
+    }
+
+    @Override
+    public final boolean post(Runnable runnable) {
+        switch (this.s) {
+            case 3:
+                jy8 jy8Var = ((hy8) this.w).d;
+                qn qnVar = jy8.K1;
+                return jy8Var.b.post(runnable);
+            default:
+                return super.post(runnable);
+        }
+    }
+
+    @Override
+    public final boolean postDelayed(Runnable runnable, long j) {
+        switch (this.s) {
+            case 3:
+                jy8 jy8Var = ((hy8) this.w).d;
+                qn qnVar = jy8.K1;
+                return jy8Var.b.postDelayed(runnable, j);
+            default:
+                return super.postDelayed(runnable, j);
+        }
+    }
+
+    public ek2(Context context, boolean z, boolean z2, boolean z3) {
+        super(context, z, z2, z3);
+        this.s = (byte) 1;
+    }
+
+    public ek2(mtc mtcVar, Context context) {
+        super(context, true, true, true);
+        this.s = (byte) 5;
+        this.w = mtcVar;
+    }
+
+    public ek2(lk6 lk6Var, Context context) {
+        super(context, false, true, true);
+        this.s = (byte) 2;
+        this.w = lk6Var;
+    }
+
+    public ek2(tgb tgbVar, Context context, Drawable drawable) {
+        super(context, false, false, false);
+        this.s = (byte) 4;
+        this.w = drawable;
     }
 }

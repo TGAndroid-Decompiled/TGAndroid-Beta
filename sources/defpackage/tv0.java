@@ -1,41 +1,46 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class tv0 implements cnc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-
-    public tv0(ChatActivityEnterView chatActivityEnterView, db7 db7Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, TLRPC.User user) {
-        this.a = (byte) 3;
-        this.b = chatActivityEnterView;
-        this.c = db7Var;
-        this.e = tL_buttonTypeRequestPeer;
-        this.d = user;
-    }
-
-    @Override
-    public final void a(java.lang.Object r37) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tv0.a(java.lang.Object):void");
-    }
-
-    public tv0(Object obj, String str, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = str;
-        this.c = obj2;
-        this.e = obj3;
-    }
-
-    public tv0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public abstract class tv0 implements r18, uh0, a01 {
+    public static void l(int i, long j) {
+        TL_bots.BotInfo botInfo;
+        TLRPC.UserFull Y1 = ep7.s1(i).Y1(j);
+        if (Y1 != null && (botInfo = Y1.bot_info) != null) {
+            String str = botInfo.privacy_policy_url;
+            if (str == null && str == null) {
+                ArrayList<TLRPC.BotCommand> arrayList = botInfo.commands;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        TLRPC.BotCommand botCommand = arrayList.get(i2);
+                        i2++;
+                        if ("privacy".equals(botCommand.command)) {
+                            break;
+                        }
+                    } else {
+                        str = on6.M0(2131753085, null);
+                        break;
+                    }
+                }
+            }
+            if (str != null) {
+                l21.u(a.b, str);
+                return;
+            }
+            e S = LaunchActivity.S();
+            if (S == null) {
+                return;
+            }
+            if (!(S instanceof zw1) || ((zw1) S).a() != j) {
+                S.presentFragment(zw1.ka(j));
+            }
+            cm.g3(new bo0(i, j, (byte) 1), 150L);
+        }
     }
 }

@@ -1,53 +1,12 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class ze6 extends AbstractList implements RandomAccess, Serializable {
-    public final List a;
-    public final fw4 b;
-
-    public ze6(List list, fw4 fw4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = fw4Var;
-    }
-
+import android.app.Activity;
+import android.os.Bundle;
+public final class ze6 extends l84 {
     @Override
-    public final Object get(int i) {
-        return this.b.apply(this.a.get(i));
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator();
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return new ye6(this, this.a.listIterator(i), (byte) 0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        return this.b.apply(this.a.remove(i));
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        int i = rr9.b;
+        pr9.b(activity);
     }
 }

@@ -1,28 +1,30 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class rd1 implements x1d {
-    public final byte a;
-    public final TextPaint b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.ImageView;
+public final class rd1 extends ImageView {
+    public final float a;
+    public final v61 b;
 
-    public rd1(TextPaint textPaint, byte b) {
-        this.a = b;
-        this.b = textPaint;
-    }
-
-    public final float a(CharSequence charSequence) {
-        byte b = this.a;
-        TextPaint textPaint = this.b;
-        switch (b) {
-            case 0:
-                return textPaint.measureText(charSequence, 0, charSequence.length());
-            default:
-                return textPaint.measureText(charSequence, 0, charSequence.length());
-        }
+    public rd1(Context context) {
+        super(context);
+        this.b = new v61(this);
+        this.a = 0.2f;
     }
 
     @Override
-    public final void d(float f, float f2, int i) {
-        this.b.setShadowLayer(f, 0.0f, f2, i);
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float a = this.b.a(this.a);
+        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.b.c(z);
     }
 }

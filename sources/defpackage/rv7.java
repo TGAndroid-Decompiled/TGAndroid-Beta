@@ -1,4 +1,4 @@
 package defpackage;
-public interface rv7 {
-    void a();
+public final class rv7 {
+    public final uv7 a;
 }

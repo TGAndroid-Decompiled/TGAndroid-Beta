@@ -1,22 +1,39 @@
 package defpackage;
+public final class cr1 implements Runnable {
+    public final byte a = 1;
+    public final byte b;
+    public final zw1 c;
+    public final boolean d;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class cr1 extends zb2 {
-    public final gw1 O;
-
-    public cr1(gw1 gw1Var, Activity activity, int i, TLRPC.Document document, cyb cybVar) {
-        super(activity, i, document, cybVar);
-        this.O = gw1Var;
+    public cr1(int i, zw1 zw1Var, boolean z) {
+        this.b = i;
+        this.c = zw1Var;
+        this.d = z;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        gw1 gw1Var = this.O;
-        float y2 = gw1Var.g1.getY() + y;
-        this.L = gw1Var.m1.getBackgroundSizeY();
-        this.K = y2;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        zw1 zw1Var = this.c;
+        byte b2 = this.b;
+        switch (b) {
+            case 0:
+                zw1Var.od(b2, z);
+                return;
+            default:
+                if (b2 != 2) {
+                    zw1Var.na();
+                    zw1Var.Jc();
+                }
+                ws2.f(d51.b0(zw1Var), b2, z);
+                return;
+        }
+    }
+
+    public cr1(zw1 zw1Var, boolean z, int i) {
+        this.c = zw1Var;
+        this.d = z;
+        this.b = i;
     }
 }

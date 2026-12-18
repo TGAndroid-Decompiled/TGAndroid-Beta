@@ -1,90 +1,27 @@
 package defpackage;
+public final class qi3 implements Runnable {
+    public final byte a;
+    public final wi3 b;
+    public final InterruptedException c;
 
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class qi3 extends rg0 {
-    public boolean E;
-    public int F;
-    public boolean G;
-    public int H;
-    public TLRPC.RecentMeUrl e;
-    public ImageReceiver f;
-    public ad0 h;
-    public int n;
-    public StaticLayout r;
-    public int s;
-    public int w;
-    public int x;
-    public StaticLayout y;
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f.I();
+    public qi3(wi3 wi3Var, InterruptedException interruptedException, byte b) {
+        this.a = b;
+        this.b = wi3Var;
+        this.c = interruptedException;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.G) {
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), gyb.r0);
-        } else {
-            canvas2 = canvas;
+    public final void run() {
+        byte b = this.a;
+        InterruptedException interruptedException = this.c;
+        wi3 wi3Var = this.b;
+        switch (b) {
+            case 0:
+                wi3Var.h.c(kyc.a(interruptedException, -9223372036854775807L));
+                return;
+            default:
+                wi3Var.h.c(new kyc(interruptedException));
+                return;
         }
-        if (this.r != null) {
-            canvas2.save();
-            canvas2.translate(this.n, bm.M(13.0f));
-            this.r.draw(canvas2);
-            canvas2.restore();
-        }
-        if (this.y != null) {
-            canvas2.save();
-            canvas2.translate(this.x, this.w);
-            try {
-                this.y.draw(canvas2);
-            } catch (Exception e) {
-                cg4.g(e, true);
-            }
-            canvas2.restore();
-        }
-        if (this.E) {
-            rg0.r(this.s, bm.M(16.5f), gyb.c1);
-            rg0.r(this.s, bm.M(16.5f), gyb.g1);
-            gyb.c1.draw(canvas2);
-            gyb.g1.draw(canvas2);
-        }
-        this.f.h(canvas2, null);
-    }
-
-    @Override
-    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qi3.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(72.0f));
-    }
-
-    public void setDialogSelected(boolean z) {
-        if (this.G != z) {
-            invalidate();
-        }
-        this.G = z;
-    }
-
-    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
-        this.e = recentMeUrl;
-        requestLayout();
     }
 }

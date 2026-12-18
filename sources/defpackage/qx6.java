@@ -1,31 +1,6 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class qx6 implements cnc {
-    public final byte a;
-    public final sy6 b;
-    public final TLRPC.StickerSet c;
-
-    public qx6(sy6 sy6Var, TLRPC.StickerSet stickerSet, byte b) {
-        this.a = b;
-        this.b = sy6Var;
-        this.c = stickerSet;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        sy6 sy6Var = this.b;
-        ArrayList arrayList = (ArrayList) obj;
-        switch (b) {
-            case 0:
-                sy6Var.h1(stickerSet.id, false);
-                return;
-            default:
-                sy6Var.i1(stickerSet.id, false);
-                return;
-        }
-    }
+import org.telegram.tgnet.tl.TL_iv;
+public final class qx6 extends TL_iv.RichText {
+    public int a;
 }

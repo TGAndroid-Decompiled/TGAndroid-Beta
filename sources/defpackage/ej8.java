@@ -1,62 +1,50 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-public final class ej8 implements Runnable {
-    public final byte a;
-    public final PhotoViewer b;
-    public final Bitmap c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class ej8 extends k9c {
+    public final byte N = 1;
 
-    public ej8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-        this.c = bitmap;
+    public ej8(Context context, aw5 aw5Var, int i) {
+        super(context, aw5Var, i);
+    }
+
+    public final void c(Canvas canvas) {
+        super.draw(canvas);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Bitmap bitmap = this.c;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
+    public final void draw(Canvas canvas) {
+        switch (this.N) {
             case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                bm.f3(new ej8(photoViewer, bitmap, (byte) 5));
-                return;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                bm.f3(new ej8(photoViewer, bitmap, (byte) 4));
-                return;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                bm.f3(new ej8(photoViewer, bitmap, (byte) 6));
-                return;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                return;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.f9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
-                return;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.f9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
-                return;
+                if (canvas.isHardwareAccelerated()) {
+                    super.draw(canvas);
+                    return;
+                } else {
+                    t2d.a(canvas, this, new hi7(this, (byte) 11));
+                    return;
+                }
             default:
-                Drawable[] drawableArr7 = PhotoViewer.f9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
+                super.draw(canvas);
                 return;
         }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.N) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    public ej8(Context context, aw5 aw5Var, int i, long j, f6c f6cVar) {
+        super(context, aw5Var, i, j, f6cVar);
     }
 }

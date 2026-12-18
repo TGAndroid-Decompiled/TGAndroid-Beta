@@ -1,29 +1,16 @@
 package defpackage;
 
-import org.telegram.messenger.voip.ConferenceCall;
-public final class gu2 implements Runnable {
-    public final byte a;
-    public final ConferenceCall b;
+import java.util.Set;
+public interface gu2 {
+    Object b(Class cls);
 
-    public gu2(ConferenceCall conferenceCall, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-    }
+    Set c(kg9 kg9Var);
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                ConferenceCall.e(conferenceCall);
-                return;
-            case 1:
-                ConferenceCall.c(conferenceCall);
-                return;
-            default:
-                ConferenceCall.a(conferenceCall);
-                return;
-        }
-    }
+    vc9 e(Class cls);
+
+    b98 f(kg9 kg9Var);
+
+    vc9 g(kg9 kg9Var);
+
+    Object i(kg9 kg9Var);
 }

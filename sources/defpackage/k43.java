@@ -1,20 +1,23 @@
 package defpackage;
+public final class k43 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class k43 extends k53 {
-    public final Context e;
-    public a53 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final j43 i;
+    public k43(int i, Object obj, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+    }
 
-    public k43(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new j43(this, new Handler(Looper.getMainLooper()), (byte) 0);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k43.run():void");
+    }
+
+    public k43(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

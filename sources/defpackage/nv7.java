@@ -1,24 +1,22 @@
 package defpackage;
 
-import android.view.View;
-public final class nv7 implements View.OnAttachStateChangeListener {
-    public final mv7 a;
-    public final int b;
-    public final uv7 c;
+import android.os.FileObserver;
+import java.util.LinkedHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class nv7 extends FileObserver {
+    public static final Object b = new Object();
+    public static final LinkedHashMap c = new LinkedHashMap();
+    public final CopyOnWriteArrayList a;
 
-    public nv7(uv7 uv7Var, mv7 mv7Var, int i) {
-        this.c = uv7Var;
-        this.a = mv7Var;
-        this.b = i;
+    public nv7(String str) {
+        super(str, 128);
+        this.a = new CopyOnWriteArrayList();
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.c.a(this.a, this.b);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.c.n(this.a, this.b);
+    public final void onEvent(int i, String str) {
+        for (xz4 xz4Var : this.a) {
+            xz4Var.invoke(str);
+        }
     }
 }

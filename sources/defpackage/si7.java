@@ -1,17 +1,45 @@
 package defpackage;
+public final class si7 extends fe2 {
+    public Runnable W;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-public final class si7 {
-    public final TL_communities.CommunityPeer a;
-    public final TLRPC.Chat b;
-    public final TLRPC.User c;
-    public final TLRPC.Dialog d;
+    @Override
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cm.r(runnable);
+            this.W = null;
+        }
+        ri7 ri7Var = new ri7(this, (byte) 0);
+        this.W = ri7Var;
+        cm.f3(ri7Var);
+    }
 
-    public si7(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
-        this.a = communityPeer;
-        this.b = chat;
-        this.c = user;
-        this.d = dialog;
+    @Override
+    public final void V() {
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cm.r(runnable);
+            this.W = null;
+        }
+        if (g31.a) {
+            pj4.b("chatItemAnimator disable notifications");
+        }
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cm.r(runnable);
+        }
+        ri7 ri7Var = new ri7(this, (byte) 1);
+        this.W = ri7Var;
+        cm.f3(ri7Var);
+    }
+
+    @Override
+    public final void F() {
     }
 }

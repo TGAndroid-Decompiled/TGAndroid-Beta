@@ -1,72 +1,184 @@
 package defpackage;
 
-import java.io.File;
 import java.util.ArrayList;
-public final class wt3 implements cnc {
-    public final byte a;
-    public final au3 b;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Locale;
+public final class wt3 {
+    public static final HashSet h = new HashSet(Arrays.asList("a", "an", "and", "the", "but", "so", "or", "to", "of", "in", "on", "at", "for", "with", "it", "it's", "that", "this", "these", "those", "then", "than", "also", "because", "which", "who", "if", "when", "while", "just", "like", "is", "are", "was", "were", "be", "been", "we", "you", "they", "he", "she", "my", "our", "your", "their", "his", "her", "not", "as", "what", "how", "why", "where", "there", "here", "now", "do", "does", "did", "have", "has", "had", "will", "would", "can", "could", "should", "maybe", "really", "very", "too", "и", "а", "но", "что", "как", "это", "в", "во", "на", "с", "со", "к", "по", "за", "из", "у", "о", "об", "от", "до", "для", "что-то", "где", "почему", "зачем", "сейчас", "не", "ни", "же", "ли", "бы", "то", "так", "там", "тут", "вот", "ну", "или", "если", "когда", "потому", "чтобы", "мы", "вы", "он", "она", "они", "оно", "ты", "я", "мой", "моя", "мне", "меня", "его", "её", "их", "был", "была", "было", "были", "будет", "уже", "ещё", "еще", "тоже", "очень", "просто", "наверное", "может"));
+    public boolean d;
+    public boolean f;
+    public ie3 g;
+    public final StringBuilder a = new StringBuilder();
+    public String b = "";
+    public String c = "";
+    public int e = -1;
 
-    public wt3(au3 au3Var, byte b) {
-        this.a = b;
-        this.b = au3Var;
+    public static String b(String str) {
+        if (str == null) {
+            return "null";
+        }
+        return "<" + str.length() + " chars>";
     }
 
-    @Override
-    public final void a(Object obj) {
-        File file;
-        File file2;
-        byte b = this.a;
-        au3 au3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                long currentTimeMillis = System.currentTimeMillis();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    iib a = ((zt3) arrayList.get(i)).a();
-                    if ((!a.v() && ((file = a.L) == null || !file.exists())) || currentTimeMillis - a.d > 604800000) {
-                        arrayList3.add(a);
-                    } else {
-                        arrayList4.add(a);
-                        arrayList2.add(Long.valueOf(a.b));
-                    }
-                }
-                au3Var.c(arrayList3);
-                au3Var.f = false;
-                au3Var.e = true;
-                egb O1 = oj7.s1(au3Var.a).O1();
-                int size = arrayList4.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList4.get(i2);
-                    i2++;
-                    dgb dgbVar = new dgb(O1, (iib) obj2);
-                    O1.c(dgbVar.K, dgbVar, O1.b, false);
-                }
-                uv7.f(O1.a).k(330, new Object[0]);
-                return;
-            default:
-                ArrayList arrayList5 = (ArrayList) obj;
-                au3Var.getClass();
-                long currentTimeMillis2 = System.currentTimeMillis();
-                ArrayList arrayList6 = new ArrayList();
-                ArrayList arrayList7 = new ArrayList();
-                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                    iib a2 = ((zt3) arrayList5.get(i3)).a();
-                    if ((!a2.v() && ((file2 = a2.L) == null || !file2.exists())) || (!a2.g ? currentTimeMillis2 - a2.d > 604800000 : currentTimeMillis2 > a2.J)) {
-                        arrayList7.add(a2);
-                    } else {
-                        au3Var.b.add(a2);
-                        arrayList6.add(Long.valueOf(a2.b));
-                    }
-                }
-                au3Var.c(arrayList7);
-                au3Var.d = false;
-                au3Var.c = true;
-                uv7.f(au3Var.a).k(333, new Object[0]);
-                return;
+    public static java.lang.String d(java.lang.String r7, java.lang.String r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wt3.d(java.lang.String, java.lang.String):java.lang.String");
+    }
+
+    public static String e(int i, String str) {
+        String[] split = str.trim().split("\\s+");
+        int i2 = 0;
+        int i3 = 0;
+        while (i2 < split.length && i3 < i) {
+            if (!j(split[i2]).isEmpty()) {
+                i3++;
+            }
+            i2++;
         }
+        StringBuilder sb = new StringBuilder();
+        while (i2 < split.length) {
+            if (sb.length() > 0) {
+                sb.append(' ');
+            }
+            sb.append(split[i2]);
+            i2++;
+        }
+        return sb.toString();
+    }
+
+    public static String h(String str, String str2) {
+        String trim;
+        String str3 = "";
+        if (str == null) {
+            trim = "";
+        } else {
+            trim = str.trim();
+        }
+        if (str2 != null) {
+            str3 = str2.trim();
+        }
+        if (trim.isEmpty()) {
+            return str3;
+        }
+        if (str3.isEmpty()) {
+            return trim;
+        }
+        boolean z = true;
+        char charAt = trim.charAt(trim.length() - 1);
+        if (charAt != '.' && charAt != '?' && charAt != '!' && charAt != 8230) {
+            z = false;
+        }
+        int codePointAt = str3.codePointAt(0);
+        if (z) {
+            if (Character.isLowerCase(codePointAt)) {
+                str3 = new String(Character.toChars(Character.toUpperCase(codePointAt))).concat(str3.substring(Character.charCount(codePointAt)));
+            }
+        } else if (Character.isUpperCase(codePointAt)) {
+            int i = 0;
+            while (true) {
+                if ((i >= str3.length() || !Character.isLetter(str3.charAt(i))) && (i >= str3.length() || str3.charAt(i) != '\'')) {
+                    break;
+                }
+                i++;
+            }
+            String substring = str3.substring(0, i);
+            Locale locale = Locale.ROOT;
+            String lowerCase = substring.toLowerCase(locale);
+            if (str3.substring(Character.charCount(codePointAt), i).equals(str3.substring(Character.charCount(codePointAt), i).toLowerCase(locale)) && h.contains(lowerCase)) {
+                str3 = new String(Character.toChars(Character.toLowerCase(codePointAt))).concat(str3.substring(Character.charCount(codePointAt)));
+            }
+        }
+        return ny6.m(trim, " ", str3);
+    }
+
+    public static String j(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isLetterOrDigit(charAt) || charAt == '\'') {
+                sb.append(Character.toLowerCase(charAt));
+            }
+        }
+        return sb.toString();
+    }
+
+    public static boolean k(String str, String str2) {
+        if (str.length() < 3 || str2.length() < 3 || !str.regionMatches(0, str2, 0, Math.min(3, Math.min(str.length(), str2.length()))) || Math.abs(str.length() - str2.length()) > 4) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean l(ArrayList arrayList, ArrayList arrayList2, int i) {
+        if (i > 0 && arrayList.size() >= i && arrayList2.size() >= i) {
+            for (int i2 = 0; i2 < i; i2++) {
+                if (((String) arrayList.get(i2)).equals(arrayList2.get(i2))) {
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public static ArrayList n(String str) {
+        ArrayList arrayList = new ArrayList();
+        if (str != null) {
+            for (String str2 : str.trim().split("\\s+")) {
+                String j = j(str2);
+                if (!j.isEmpty()) {
+                    arrayList.add(j);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public final void a(java.lang.String r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wt3.a(java.lang.String, boolean):void");
+    }
+
+    public final void c(String str) {
+        String h2 = h(this.b, this.c);
+        this.b = "";
+        this.c = "";
+        this.d = false;
+        this.f = false;
+        if (!h2.isEmpty()) {
+            StringBuilder sb = this.a;
+            String d = d(sb.toString(), h2);
+            if (!d.isEmpty()) {
+                String h3 = h(sb.toString(), d);
+                sb.setLength(0);
+                sb.append(h3);
+            }
+            i("session " + this.e + " close(" + str + ") +\"" + b(d) + "\" → " + sb.length() + " chars");
+            return;
+        }
+        i("session " + this.e + " close(" + str + ") empty");
+    }
+
+    public final void f(int i, String str) {
+        if (!g(i)) {
+            i("session " + i + " end(" + str + ") for a closed session ignored");
+            return;
+        }
+        c(str);
+    }
+
+    public final boolean g(int i) {
+        if (this.f && i == this.e) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void i(String str) {
+        if (this.g != null) {
+            pj4.b("Dictation: ".concat(str));
+        }
+    }
+
+    public final String m() {
+        return h(h(this.a.toString(), this.b), this.c);
     }
 }

@@ -1,60 +1,128 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class pbc extends jic {
-    public static final int b = 0;
+import java.math.RoundingMode;
+public final class pbc {
+    public long a;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
 
-    static {
-        jic.h(new jic());
+    public pbc(long j) {
+        g(j);
     }
 
-    @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        boolean z2;
-        int i;
-        qbc qbcVar = (qbc) view;
-        boolean z3 = false;
-        if (kicVar.s) {
-            qbcVar.f();
-        } else {
-            Object obj = kicVar.H;
-            if (obj == null) {
-                if (kicVar.d == -2) {
-                    qbcVar.c();
-                } else {
-                    if ((kicVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    qbcVar.d(z2, kicVar.r, kicVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z4 = kicVar.J;
-                long j = kicVar.y;
-                if (!z4) {
-                    qbcVar.g(j, (TLRPC.TL_forumTopic) obj, kicVar.e);
-                } else {
-                    qbcVar.b(j, (TLRPC.TL_forumTopic) obj, kicVar.e);
-                }
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
+            }
+            this.b = j2 - j;
+            notifyAll();
+        }
+        this.c = j;
+        return j + this.b;
+    }
+
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = ovc.a;
+            long g0 = ovc.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + g0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            if (Math.abs(j4 - g0) < Math.abs(j5 - g0)) {
+                j = j4;
+            } else {
+                j = j5;
             }
         }
-        if (n4e.a(kicVar.z, 8)) {
-            i = bm.M(10.0f);
-        } else {
-            i = 0;
-        }
-        qbcVar.M = i;
-        if (akcVar != null && akcVar.l3 && qbcVar.s) {
-            z3 = true;
-        }
-        qbcVar.setReorder(z3);
+        long j6 = j;
+        String str2 = ovc.a;
+        return a(ovc.g0(j6, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new qbc(i, cybVar, context);
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = ovc.a;
+            long g0 = ovc.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = g0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            long j5 = ((j3 + 1) * 8589934592L) + j;
+            if (j4 >= g0) {
+                j = j4;
+            } else {
+                j = j5;
+            }
+        }
+        long j6 = j;
+        String str2 = ovc.a;
+        return a(ovc.g0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        return (j == Long.MAX_VALUE || j == 9223372036854775806L) ? -9223372036854775807L : -9223372036854775807L;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        boolean z;
+        if (this.b != -9223372036854775807L) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return z;
+    }
+
+    public final synchronized void g(long j) {
+        long j2;
+        this.a = j;
+        if (j == Long.MAX_VALUE) {
+            j2 = 0;
+        } else {
+            j2 = -9223372036854775807L;
+        }
+        this.b = j2;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        boolean z2;
+        if (this.a == 9223372036854775806L) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        nif.q(z2);
+        if (f()) {
+            return;
+        }
+        if (z) {
+            this.d.set(Long.valueOf(j));
+        } else {
+            while (!f()) {
+                wait();
+            }
+        }
     }
 }

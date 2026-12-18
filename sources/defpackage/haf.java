@@ -1,6 +1,6 @@
 package defpackage;
-
-import android.content.SharedPreferences;
 public abstract class haf {
-    public static SharedPreferences a;
+    public static boolean a(defpackage.tf3 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.haf.a(tf3, boolean):boolean");
+    }
 }

@@ -1,33 +1,42 @@
 package defpackage;
-public final class xcc implements Runnable {
-    public final byte a;
-    public final db7 b;
-    public final long c;
-    public final String d;
 
-    public xcc(db7 db7Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = db7Var;
-        this.c = j;
-        this.d = str;
+import java.util.Locale;
+public enum xcc extends lfc {
+    public xcc() {
+        super("RcdataLessthanSign", 10);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        db7 db7Var = this.b;
-        switch (b) {
-            case 0:
-                uv7 f = uv7.f(db7Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(118, db7Var, valueOf, str, bool, bool);
-                return;
-            default:
-                edc.h(db7Var, j, str);
-                return;
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        String str;
+        if (qm1Var.m('/')) {
+            vccVar.e();
+            vccVar.a(lfc.w);
+            return;
         }
+        if (qm1Var.o() && vccVar.o != null) {
+            String str2 = "</" + vccVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str2.toLowerCase(locale);
+            String upperCase = str2.toUpperCase(locale);
+            if (qm1Var.p(lowerCase) <= -1 && qm1Var.p(upperCase) <= -1) {
+                qcc d = vccVar.d(false);
+                String str3 = vccVar.o;
+                d.e = str3;
+                if (str3 != null) {
+                    str = str3.toLowerCase(locale);
+                } else {
+                    str = "";
+                }
+                d.f = str;
+                vccVar.i = d;
+                vccVar.k();
+                qm1Var.q();
+                vccVar.c = lfc.a;
+                return;
+            }
+        }
+        vccVar.h("<");
+        vccVar.c = lfc.c;
     }
 }

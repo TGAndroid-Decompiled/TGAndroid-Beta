@@ -1,43 +1,33 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class jdd extends idd {
-    public xw5 n;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class jdd implements Runnable {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final rvc c;
 
-    public jdd(rdd rddVar, WindowInsets windowInsets) {
-        super(rddVar, windowInsets);
-        this.n = null;
+    public jdd(AtomicBoolean atomicBoolean, rvc rvcVar, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = rvcVar;
     }
 
     @Override
-    public rdd b() {
-        return rdd.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override
-    public rdd c() {
-        return rdd.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override
-    public final xw5 i() {
-        xw5 xw5Var = this.n;
-        if (xw5Var == null) {
-            WindowInsets windowInsets = this.c;
-            xw5 b = xw5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-            this.n = b;
-            return b;
+    public final void run() {
+        byte b = this.a;
+        rvc rvcVar = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$20(atomicBoolean, rvcVar);
+                return;
+            case 1:
+                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, rvcVar);
+                return;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, rvcVar);
+                return;
         }
-        return xw5Var;
-    }
-
-    @Override
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override
-    public void s(xw5 xw5Var) {
-        this.n = xw5Var;
     }
 }

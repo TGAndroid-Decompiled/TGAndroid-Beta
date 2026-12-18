@@ -1,17 +1,24 @@
 package defpackage;
-public final class dge implements iz7 {
-    public static final dge a = new Object();
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class dge extends c4 {
+    public static final Parcelable.Creator<dge> CREATOR = new rfe((byte) 1);
+    public final int a;
+    public final int b;
+
+    public dge(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        hkf.s(parcel, r);
     }
 }

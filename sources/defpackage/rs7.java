@@ -1,27 +1,48 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class rs7 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final pt7 b;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
+public abstract class rs7 {
+    public static final SecureRandom a = new SecureRandom();
 
-    public rs7(pt7 pt7Var, byte b) {
-        this.a = b;
-        this.b = pt7Var;
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException unused) {
+            return null;
+        }
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        pt7 pt7Var = this.b;
-        switch (b) {
-            case 0:
-                pt7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pt7Var.f2();
-                return;
-            default:
-                pt7Var.q1();
-                return;
+    public static String b(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        while (true) {
+            int read = inputStream.read();
+            if (read == -1) {
+                if (byteArrayOutputStream.size() == 0) {
+                    return null;
+                }
+            } else if (read == 10) {
+                break;
+            } else if (read != 13) {
+                byteArrayOutputStream.write(read);
+            } else {
+                int read2 = inputStream.read();
+                if (read2 == -1) {
+                    byteArrayOutputStream.write(read);
+                    break;
+                } else if (read2 == 10) {
+                    break;
+                } else {
+                    byteArrayOutputStream.write(read);
+                    byteArrayOutputStream.write(read2);
+                }
+            }
         }
+        return byteArrayOutputStream.toString("UTF-8");
     }
 }

@@ -1,27 +1,15 @@
 package defpackage;
+public final class lla implements rvc {
+    public final byte a;
+    public final wla b;
 
-import android.content.Context;
-import android.view.View;
-public final class lla extends jic {
-    public static final int b = 0;
-
-    static {
-        jic.h(new jic());
+    public lla(wla wlaVar, byte b) {
+        this.a = b;
+        this.b = wlaVar;
     }
 
     @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        Object obj = kicVar.H;
-        if (obj instanceof l19) {
-            l19 l19Var = (l19) obj;
-            ((nla) view).b(kicVar.m, l19Var.d, l19Var.e, z);
-        } else if (obj instanceof aj7) {
-            ((nla) view).a(kicVar.m, ((aj7) obj).b, true, z);
-        }
-    }
-
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new nla(context);
+    public final void a(java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lla.a(java.lang.Object, java.lang.Object):void");
     }
 }

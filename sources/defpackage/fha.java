@@ -1,216 +1,104 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class fha extends View implements zxb {
-    public static final vva x;
-    public ImageReceiver a;
-    public ad0 b;
-    public zv9 c;
-    public Paint d;
-    public Paint e;
-    public pza f;
-    public ValueAnimator h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public int w;
+import android.content.Context;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+public final class fha extends kha {
+    public final int p3;
+    public final iia q3;
 
-    static {
-        vva vvaVar = new vva(new jy9((byte) 26), new jy9((byte) 27));
-        vvaVar.c = 100.0f;
-        x = vvaVar;
+    public fha(iia iiaVar, Context context, int i) {
+        super(iiaVar, context);
+        this.q3 = iiaVar;
+        this.p3 = i;
     }
 
-    public final void a(boolean z, boolean z2, float f) {
-        if (z) {
-            pza pzaVar = this.f;
-            if (pzaVar != null) {
-                pzaVar.d();
-            }
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            final boolean z3 = false;
-            this.s = false;
-            this.r = false;
-            float f2 = this.n;
-            if (z2) {
-                final float f3 = f2 * 100.0f;
-                pza pzaVar2 = new pza(this, x);
-                pzaVar2.b = f3;
-                pzaVar2.c = true;
-                this.f = pzaVar2;
-                if (f < this.n) {
-                    z3 = true;
+    @Override
+    public final void p0(int i) {
+        int i2;
+        iia iiaVar = this.q3;
+        zga zgaVar = iiaVar.j0;
+        if (i == 0) {
+            iiaVar.B1 = false;
+            if (iiaVar.a != -1 && zgaVar.getVisibility() == 0 && zgaVar.getTranslationY() > (-cm.M(51.0f))) {
+                if (zgaVar.getTranslationY() > (-cm.M(16.0f))) {
+                    i2 = 0;
+                } else {
+                    i2 = 1;
                 }
-                final float f4 = f * 100.0f;
-                this.s = z3;
-                this.r = !z3;
-                qza qzaVar = new qza(f4);
-                qzaVar.i = f4;
-                qzaVar.b(450.0f);
-                qzaVar.a(1.0f);
-                pzaVar2.m = qzaVar;
-                this.f.b(new rv3() {
-                    @Override
-                    public final void a(pza pzaVar3, float f5, float f6) {
-                        fha fhaVar = fha.this;
-                        boolean z4 = z3;
-                        if (z4) {
-                            if (f5 > f3 / 2.0f || !fhaVar.s) {
-                                return;
-                            }
-                        } else if (f5 < f4 / 2.0f || !fhaVar.r) {
-                            return;
+                iiaVar.t(i2, 0);
+            }
+        }
+    }
+
+    @Override
+    public final void q0(int i) {
+        int i2;
+        w64 w64Var;
+        int min;
+        int i3;
+        int i4;
+        iia iiaVar = this.q3;
+        iiaVar.f();
+        boolean z = false;
+        if (!iiaVar.B1) {
+            int H0 = iiaVar.v0.H0();
+            ArrayList arrayList = iiaVar.H0;
+            SparseIntArray sparseIntArray = iiaVar.A0;
+            if (H0 != -1) {
+                int i5 = 40;
+                if (arrayList.size() <= 40 || iiaVar.G0) {
+                    i5 = arrayList.size() + (iiaVar.R0 ? 1 : 0);
+                }
+                if (H0 > i5 && H0 > iiaVar.M0.size()) {
+                    int i6 = 0;
+                    while (true) {
+                        if (i6 >= sparseIntArray.size()) {
+                            break;
                         }
-                        fhaVar.s = !z4;
-                        fhaVar.r = z4;
+                        int keyAt = sparseIntArray.keyAt(i6);
+                        int valueAt = sparseIntArray.valueAt(i6);
+                        if (valueAt >= 0) {
+                            w64Var = (w64) iiaVar.Q0.get(valueAt);
+                        } else {
+                            w64Var = null;
+                        }
+                        if (w64Var != null) {
+                            boolean z2 = w64Var.h;
+                            ArrayList arrayList2 = w64Var.c;
+                            if (z2) {
+                                min = arrayList2.size();
+                            } else {
+                                min = Math.min(24, arrayList2.size());
+                            }
+                            if (H0 > keyAt && H0 <= keyAt + 1 + min) {
+                                t44 t44Var = iiaVar.h0;
+                                if (t44Var.y != null) {
+                                    i3 = 1;
+                                } else {
+                                    i3 = 0;
+                                }
+                                if (t44Var.H != null && t44Var.e0) {
+                                    i4 = 1;
+                                } else {
+                                    i4 = 0;
+                                }
+                                t44Var.j(i4 + i3 + valueAt, true);
+                            }
+                        }
+                        i6++;
                     }
-                });
-                this.f.a(new qx0(this, (byte) 10));
-                this.f.h();
-                return;
+                } else {
+                    iiaVar.h0.j(0, true);
+                }
             }
-            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
-            this.h = duration;
-            duration.setInterpolator(f73.f);
-            this.h.addUpdateListener(new gaa(this, (byte) 4));
-            this.h.addListener(new c19(this, (byte) 19));
-            this.h.start();
-            return;
         }
-        this.n = f;
-        invalidate();
-    }
-
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        this.c.setState(getDrawableState());
-    }
-
-    public float getProgress() {
-        return this.n;
-    }
-
-    @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        this.c.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.d;
-        Paint paint2 = this.e;
-        canvas.save();
-        float f = 1.0f;
-        if (this.r) {
-            f = 1.0f - this.n;
-        } else if (this.s) {
-            f = this.n;
-        }
-        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.onDraw(canvas);
-        this.a.h(canvas, null);
-        int i = (int) (this.n * 255.0f);
-        paint.setAlpha(i);
-        canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth(), getHeight()) / 2.0f, paint);
-        canvas.save();
-        paint2.setAlpha(i);
-        float strokeWidth = paint2.getStrokeWidth() + bm.M(10.0f);
-        canvas.drawLine(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth, paint2);
-        canvas.drawLine(strokeWidth, getHeight() - strokeWidth, getWidth() - strokeWidth, strokeWidth, paint2);
-        canvas.restore();
-        this.c.setBounds(0, 0, getWidth(), getHeight());
-        this.c.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getLayoutParams().width, 1073741824), View.MeasureSpec.makeMeasureSpec(getLayoutParams().height, 1073741824));
-        this.a.i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-    }
-
-    public void setAvatar(TLObject tLObject) {
-        String str;
-        ad0 ad0Var = this.b;
-        if (tLObject instanceof TLRPC.User) {
-            str = wlc.k((TLRPC.User) tLObject, true);
-        } else if (tLObject instanceof TLRPC.Chat) {
-            str = ((TLRPC.Chat) tLObject).title;
-        } else if (tLObject instanceof TLRPC.ChatInvite) {
-            str = ((TLRPC.ChatInvite) tLObject).title;
-        } else {
-            str = "";
-        }
-        setContentDescription(ki6.a0("AccDescrSendAsPeer", null, 2131754770, str));
-        ad0Var.k(tLObject);
-        this.a.U(tLObject, ad0Var, null);
-    }
-
-    public void setProgress(float f) {
-        boolean z;
-        if (f != 0.0f) {
+        iiaVar.B();
+        aha ahaVar = iiaVar.i0;
+        if (iiaVar.l0.computeVerticalScrollOffset() != 0 || (i2 = this.p3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6) {
             z = true;
-        } else {
-            z = false;
         }
-        a(true, z, f);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.d.setColor(gyb.v0(null, gyb.Of, false));
-        this.e.setColor(gyb.v0(null, gyb.Nf, false));
-        if (this.c != null) {
-            int p1 = gyb.p1(0.2f, gyb.v0(null, gyb.X5, false));
-            if (p1 != this.w) {
-                this.w = p1;
-                gyb.F1(this.c, p1, true);
-            }
-            invalidate();
-            return;
-        }
-        this.w = gyb.p1(0.2f, gyb.v0(null, gyb.X5, false));
-        int M = bm.M(18.0f);
-        int i = this.w;
-        zv9 g0 = gyb.g0(M, M, M, M, 0, i, i);
-        this.c = g0;
-        g0.setCallback(this);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && this.c != drawable) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        cm.W3(ahaVar, z, 1.0f, true, true);
+        iiaVar.k();
     }
 }

@@ -1,64 +1,63 @@
 package defpackage;
-public final class lr1 extends u11 {
-    public final byte d;
-    public final int e;
-    public final yd2 f;
-    public final gw1 g;
 
-    public lr1(gw1 gw1Var, int i, yd2 yd2Var, byte b) {
-        this.d = b;
-        this.g = gw1Var;
-        this.e = i;
-        this.f = yd2Var;
+import android.view.ViewTreeObserver;
+public final class lr1 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a = 1;
+    public boolean b;
+    public final Object c;
+    public final Object d;
+
+    public lr1(rk5 rk5Var, cg2 cg2Var, boolean z) {
+        this.d = rk5Var;
+        this.c = cg2Var;
+        this.b = z;
     }
 
     @Override
-    public final void c(boolean z) {
-        switch (this.d) {
-            case 0:
-                if (!z) {
-                    bm.g3(new be(this, this.e, (byte) 17), 240L);
-                    return;
-                }
-                return;
-            case 1:
-                if (!z) {
-                    bm.g3(new be(this, this.e, (byte) 19), 240L);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    bm.g3(new be(this, this.e, (byte) 20), 240L);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void d() {
-        byte b = this.d;
-        yd2 yd2Var = this.f;
-        int i = this.e;
-        gw1 gw1Var = this.g;
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.d;
         switch (b) {
             case 0:
-                gw1Var.xc = i;
-                gw1Var.yc = 6;
-                yd2Var.invalidate();
-                return;
-            case 1:
-                gw1Var.xc = i;
-                gw1Var.yc = 5;
-                gw1Var.Ac = null;
-                yd2Var.invalidate();
-                return;
+                zw1 zw1Var = (zw1) obj2;
+                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
+                if (viewTreeObserver.isAlive()) {
+                    viewTreeObserver.removeOnPreDrawListener(this);
+                }
+                ss1 ss1Var = zw1Var.s1;
+                if (ss1Var != null) {
+                    ss1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                if (this.b) {
+                    return true;
+                }
+                this.b = true;
+                return zw1Var.U6();
             default:
-                gw1Var.xc = i;
-                gw1Var.yc = 7;
-                yd2Var.invalidate();
-                return;
+                rk5 rk5Var = (rk5) obj2;
+                zj5 zj5Var = rk5Var.I1;
+                zj5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                rk5Var.h4 = null;
+                cg2 cg2Var = (cg2) obj;
+                rk5Var.S3.h(cg2Var);
+                if (rk5Var.k2) {
+                    rk5Var.k2 = false;
+                    rk5Var.x0(true);
+                    if (this.b && cg2Var != null) {
+                        zj5Var.B0(0);
+                    }
+                    rk5Var.k2 = true;
+                } else {
+                    rk5Var.x0(true);
+                }
+                rk5Var.b.requestLayout();
+                return false;
         }
+    }
+
+    public lr1(zw1 zw1Var, ViewTreeObserver viewTreeObserver) {
+        this.d = zw1Var;
+        this.c = viewTreeObserver;
     }
 }

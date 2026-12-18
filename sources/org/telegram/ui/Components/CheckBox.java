@@ -13,14 +13,14 @@ import android.text.TextPaint;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 public class CheckBox extends View {
-    public static Paint I;
-    public static Paint J;
-    public static Paint K;
     public static Paint L;
-    public int E;
-    public int F;
-    public int G;
-    public String H;
+    public static Paint M;
+    public static Paint N;
+    public static Paint O;
+    public int H;
+    public int I;
+    public int J;
+    public String K;
     public final Drawable a;
     public final TextPaint b;
     public Bitmap c;
@@ -38,33 +38,33 @@ public class CheckBox extends View {
     public CheckBox(Context context, int i) {
         super(context);
         this.w = true;
-        this.E = 22;
-        if (I == null) {
-            I = new Paint(1);
+        this.H = 22;
+        if (L == null) {
+            L = new Paint(1);
             Paint paint = new Paint(1);
-            J = paint;
+            M = paint;
             paint.setColor(0);
-            Paint paint2 = J;
+            Paint paint2 = M;
             PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
             paint2.setXfermode(new PorterDuffXfermode(mode));
             Paint paint3 = new Paint(1);
-            K = paint3;
+            N = paint3;
             paint3.setColor(0);
-            Paint paint4 = K;
+            Paint paint4 = N;
             Paint.Style style = Paint.Style.STROKE;
             paint4.setStyle(style);
-            K.setXfermode(new PorterDuffXfermode(mode));
+            N.setXfermode(new PorterDuffXfermode(mode));
             Paint paint5 = new Paint(1);
-            L = paint5;
+            O = paint5;
             paint5.setColor(-1);
-            L.setStyle(style);
+            O.setStyle(style);
         }
-        K.setStrokeWidth(bm.M(28.0f));
-        L.setStrokeWidth(bm.M(2.0f));
+        N.setStrokeWidth(cm.M(28.0f));
+        O.setStrokeWidth(cm.M(2.0f));
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
-        textPaint.setTextSize(bm.M(18.0f));
-        textPaint.setTypeface(bm.o());
+        textPaint.setTextSize(cm.M(18.0f));
+        textPaint.setTypeface(cm.o());
         this.a = context.getResources().getDrawable(i).mutate();
     }
 
@@ -85,7 +85,7 @@ public class CheckBox extends View {
             }
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f);
             this.s = ofFloat;
-            ofFloat.addListener(new o91(this, (byte) 29));
+            ofFloat.addListener(new bk2(this, (byte) 0));
             this.s.setDuration(300L);
             this.s.start();
             return;
@@ -102,7 +102,7 @@ public class CheckBox extends View {
     }
 
     public final void c(int i, int i2) {
-        this.G = i;
+        this.J = i;
         this.a.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
         this.b.setColor(i2);
         invalidate();
@@ -144,7 +144,7 @@ public class CheckBox extends View {
 
     @Override
     public void setBackgroundColor(int i) {
-        this.G = i;
+        this.J = i;
         invalidate();
     }
 
@@ -155,7 +155,7 @@ public class CheckBox extends View {
     }
 
     public void setCheckOffset(int i) {
-        this.F = i;
+        this.I = i;
     }
 
     public void setDrawBackground(boolean z) {
@@ -168,9 +168,9 @@ public class CheckBox extends View {
 
     public void setNum(int i) {
         if (i >= 0) {
-            this.H = String.valueOf(i + 1);
+            this.K = String.valueOf(i + 1);
         } else if (this.s == null) {
-            this.H = null;
+            this.K = null;
         }
         invalidate();
     }
@@ -184,14 +184,14 @@ public class CheckBox extends View {
     }
 
     public void setSize(int i) {
-        this.E = i;
+        this.H = i;
         if (i == 40) {
-            this.b.setTextSize(bm.M(24.0f));
+            this.b.setTextSize(cm.M(24.0f));
         }
     }
 
     public void setStrokeWidth(int i) {
-        L.setStrokeWidth(i);
+        O.setStrokeWidth(i);
     }
 
     @Override
@@ -199,12 +199,12 @@ public class CheckBox extends View {
         super.setVisibility(i);
         if (i == 0 && this.c == null) {
             try {
-                int M = bm.M(this.E);
-                int M2 = bm.M(this.E);
+                int M2 = cm.M(this.H);
+                int M3 = cm.M(this.H);
                 Bitmap.Config config = Bitmap.Config.ARGB_4444;
-                this.c = Bitmap.createBitmap(M, M2, config);
+                this.c = Bitmap.createBitmap(M2, M3, config);
                 this.e = new Canvas(this.c);
-                this.d = Bitmap.createBitmap(bm.M(this.E), bm.M(this.E), config);
+                this.d = Bitmap.createBitmap(cm.M(this.H), cm.M(this.H), config);
                 this.f = new Canvas(this.d);
             } catch (Throwable unused) {
             }

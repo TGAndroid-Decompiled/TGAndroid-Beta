@@ -1,42 +1,20 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-public final class ykf extends b65 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
-        if (queryLocalInterface instanceof knd) {
-            return (knd) queryLocalInterface;
-        }
-        return new yed(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
-    }
+public final class ykf implements j58 {
+    public static final ykf a = new Object();
+    public static final fi4 b = new fi4("inferenceCommonLogEvent", y40.o(cyb.n(i8e.class, new d6e(1))));
+    public static final fi4 c = new fi4("imageInfo", y40.o(cyb.n(i8e.class, new d6e(2))));
+    public static final fi4 d = new fi4("subjectSegmenterOptions", y40.o(cyb.n(i8e.class, new d6e(3))));
+    public static final fi4 e = new fi4("subjectInfos", y40.o(cyb.n(i8e.class, new d6e(4))));
+    public static final fi4 f = new fi4("qualityScores", y40.o(cyb.n(i8e.class, new d6e(5))));
 
     @Override
-    public final yb4[] f() {
-        return hud.e;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final void a(Object obj, Object obj2) {
+        j1g j1gVar = (j1g) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, j1gVar.a);
+        k58Var.a(c, j1gVar.b);
+        k58Var.a(d, j1gVar.c);
+        k58Var.a(e, j1gVar.d);
+        k58Var.a(f, j1gVar.e);
     }
 }

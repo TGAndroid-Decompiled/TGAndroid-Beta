@@ -1,38 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-public final class u38 extends View {
-    public int a;
-    public float b;
-    public final v38 c;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+public final class u38 implements Runnable {
+    public final byte a;
+    public final NotificationsCustomSettingsActivity b;
+    public final g48 c;
+    public final View d;
 
-    public u38(v38 v38Var, Context context) {
-        super(context);
-        this.c = v38Var;
-        setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-        setLayoutParams(new tg9(-2, 0));
+    public u38(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, g48 g48Var, View view, int i, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = g48Var;
+        this.d = view;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        v38 v38Var = this.c;
-        Paint paint = v38Var.h3;
-        v38Var.g3.setColor(this.a);
-        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
-        if (this.b != 0.0f) {
-            min -= (paint.getStrokeWidth() + bm.M(3.0f)) * this.b;
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        g48 g48Var = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                notificationsCustomSettingsActivity.w0(g48Var, view, false);
+                return;
+            case 1:
+                notificationsCustomSettingsActivity.m0(g48Var, view);
+                return;
+            case 2:
+                notificationsCustomSettingsActivity.s0(g48Var, view);
+                return;
+            case 3:
+                notificationsCustomSettingsActivity.t0(g48Var, view);
+                return;
+            case 4:
+                notificationsCustomSettingsActivity.m0(g48Var, view);
+                return;
+            default:
+                notificationsCustomSettingsActivity.w0(g48Var, view, true);
+                return;
         }
-        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
-        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
-        v38.H1(width, height, min, this.a, canvas);
-        if (this.b != 0.0f) {
-            paint.setColor(this.a);
-            paint.setAlpha(255);
-            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - bm.M(2.0f), paint);
-        }
+    }
+
+    public u38(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, g48 g48Var, View view, boolean z, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = g48Var;
+        this.d = view;
     }
 }

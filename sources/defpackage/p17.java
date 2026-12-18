@@ -1,17 +1,36 @@
 package defpackage;
-public final class p17 {
-    public final Object a;
-    public final byte b;
+public final class p17 implements Runnable {
+    public final byte a;
+    public final l47 b;
+    public final long c;
+    public final long d;
+    public final int[] e;
 
-    public p17(Object obj) {
-        this.a = obj;
-        if (obj instanceof String) {
-            this.b = (byte) 1;
-        } else if (obj instanceof p27) {
-            this.b = (byte) 2;
-        } else {
-            ld8.h();
-            throw null;
+    public p17(l47 l47Var, long j, long j2, int[] iArr, byte b) {
+        this.a = b;
+        this.b = l47Var;
+        this.c = j;
+        this.d = j2;
+        this.e = iArr;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int[] iArr = this.e;
+        long j = this.d;
+        long j2 = this.c;
+        l47 l47Var = this.b;
+        switch (b) {
+            case 0:
+                l47Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                return;
+            case 1:
+                l47Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                return;
+            default:
+                l47Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                return;
         }
     }
 }

@@ -1,37 +1,36 @@
 package defpackage;
-public abstract class p96 {
-    public static final int[] a;
+public final class p96 implements Comparable {
+    public static final p96 b = new p96();
+    public final int a = 131594;
 
-    static {
-        int[] iArr = new int[q96.values().length];
-        try {
-            iArr[q96.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    @Override
+    public final int compareTo(Object obj) {
+        p96 p96Var = (p96) obj;
+        p96Var.getClass();
+        return this.a - p96Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        p96 p96Var;
+        if (this == obj) {
+            return true;
         }
-        try {
-            iArr[q96.ON_STOP.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (obj instanceof p96) {
+            p96Var = (p96) obj;
+        } else {
+            p96Var = null;
         }
-        try {
-            iArr[q96.ON_START.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+        if (p96Var != null && this.a == p96Var.a) {
+            return true;
         }
-        try {
-            iArr[q96.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[q96.ON_RESUME.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[q96.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[q96.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "2.2.10";
     }
 }

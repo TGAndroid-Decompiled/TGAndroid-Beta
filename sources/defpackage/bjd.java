@@ -1,37 +1,41 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.TimeUnit;
-public final class bjd implements kf8 {
-    public final BasePendingResult a;
-    public final TaskCompletionSource b;
-    public final lf8 c;
+import org.telegram.tgnet.TLRPC;
+public final class bjd implements yvc {
+    public final byte a;
+    public final djd b;
 
-    public bjd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, lf8 lf8Var) {
-        this.a = basePendingResult;
-        this.b = taskCompletionSource;
-        this.c = lf8Var;
+    public bjd(djd djdVar, byte b) {
+        this.a = b;
+        this.b = djdVar;
     }
 
     @Override
-    public final void a(Status status) {
-        if (status.b()) {
-            BasePendingResult basePendingResult = this.a;
-            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-            n7f.j("Result has already been consumed.", !basePendingResult.j);
-            try {
-                if (!basePendingResult.d.await(0L, timeUnit)) {
-                    basePendingResult.e(Status.n);
+    public final void a(Object obj) {
+        byte b = this.a;
+        djd djdVar = this.b;
+        fjd fjdVar = (fjd) obj;
+        switch (b) {
+            case 0:
+                djdVar.l = null;
+                djdVar.i = true;
+                TLRPC.TL_webPage tL_webPage = djdVar.j;
+                if (tL_webPage != null) {
+                    fjd.o(tL_webPage);
                 }
-            } catch (InterruptedException unused) {
-                basePendingResult.e(Status.f);
-            }
-            n7f.j("Result is not ready.", basePendingResult.g());
-            this.b.setResult(this.c.w(basePendingResult.j()));
-            return;
+                djdVar.j = fjdVar.c;
+                djdVar.c();
+                return;
+            default:
+                djdVar.l = null;
+                djdVar.i = true;
+                TLRPC.TL_webPage tL_webPage2 = djdVar.j;
+                if (tL_webPage2 != null) {
+                    fjd.o(tL_webPage2);
+                }
+                djdVar.j = fjdVar.c;
+                djdVar.c();
+                return;
         }
-        this.b.setException(d2e.a(status));
     }
 }

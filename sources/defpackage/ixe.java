@@ -1,4 +1,17 @@
 package defpackage;
-public interface ixe {
-    byte[] a(int i, int i2, byte[] bArr);
+public final class ixe implements j58 {
+    public static final ixe a = new Object();
+
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,201 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public class ax3 extends FrameLayout implements zxb {
-    public boolean E;
-    public final cyb a;
-    public int b;
-    public boolean c;
-    public final zw3 d;
-    public final int e;
-    public boolean f;
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public final fm w;
-    public int x;
-    public final io y;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class ax3 {
+    public final int a;
+    public final sb7 b;
+    public final CopyOnWriteArrayList c;
 
-    public ax3(Context context, String str, boolean z, boolean z2, int i, cyb cybVar) {
-        super(context);
-        int i2;
-        int i3;
-        this.h = -1;
-        this.w = new fm(this);
-        io ioVar = new io(false, true, true);
-        this.y = ioVar;
-        ioVar.n(0.2f, 160L, f73.h);
-        ioVar.w(bm.M(15.33f));
-        ioVar.b = 5;
-        this.e = i;
-        zw3 zw3Var = new zw3(this, context, cybVar, i, cybVar, z2);
-        this.d = zw3Var;
-        ioVar.setCallback(zw3Var);
-        zw3Var.setTextSize(1, 17.0f);
-        izb.D(zw3Var, gyb.B6, cybVar);
-        int i4 = gyb.A6;
-        izb.X(zw3Var, i4, cybVar);
-        zw3Var.setBackground(null);
-        if (z) {
-            zw3Var.setMaxLines(5);
-            zw3Var.setSingleLine(false);
-        } else {
-            zw3Var.setMaxLines(1);
-            zw3Var.setSingleLine(true);
-        }
-        int M = bm.M(21.0f);
-        int M2 = bm.M(15.0f);
-        if (i > 0) {
-            i2 = 42;
-        } else {
-            i2 = 0;
-        }
-        zw3Var.setPadding(M, M2, bm.M(i2 + 21), bm.M(15.0f));
-        zw3Var.setGravity((ki6.a0 ? 5 : 3) | 48);
-        if (z) {
-            i3 = 131072;
-        } else {
-            i3 = 0;
-        }
-        zw3Var.setInputType(i3 | 573441);
-        zw3Var.setRawInputType((z ? 131072 : 0) | 573441);
-        zw3Var.setHint(str);
-        this.a = cybVar;
-        int u0 = gyb.u0(i4, cybVar);
-        this.b = u0;
-        zw3Var.setCursorColor(u0);
-        zw3Var.setCursorSize(bm.M(19.0f));
-        zw3Var.setCursorWidth(1.5f);
-        zw3Var.addTextChangedListener(new aj(this, i, z));
-        zw3Var.setOnFocusChangeListener(new ow3(this, (byte) 1));
-        addView(zw3Var, l3f.e(-1, -1, 48));
-        c();
+    public ax3(CopyOnWriteArrayList copyOnWriteArrayList, int i, sb7 sb7Var) {
+        this.c = copyOnWriteArrayList;
+        this.a = i;
+        this.b = sb7Var;
     }
 
-    public final void c() {
-        int i;
-        String valueOf;
-        if (this.d == null) {
-            return;
-        }
-        this.x = this.e - getText().length();
-        if ((TextUtils.isEmpty(getText()) && !this.f) || ((this.n && (!this.s || this.r)) || ((i = this.h) != -1 && this.x > i))) {
-            valueOf = "";
-        } else {
-            valueOf = String.valueOf(this.x);
-        }
-        this.y.t(valueOf, true, true);
-    }
-
-    public final void d(Runnable runnable) {
-        zw3 zw3Var = this.d;
-        zw3Var.setImeOptions(6);
-        zw3Var.setOnEditorActionListener(new cz1(runnable, (byte) 2));
-    }
-
-    public CharSequence getText() {
-        return this.d.getText();
-    }
-
-    public TLRPC.TL_textWithEntities getTextWithEntities() {
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {getText()};
-        tL_textWithEntities.entities = sy6.d0(ilc.t0).Y(charSequenceArr, true, true);
-        tL_textWithEntities.text = charSequenceArr[0].toString();
-        return tL_textWithEntities;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.E) {
-            if (ki6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(22.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ki6.a0) {
-                i = bm.M(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, gyb.h0);
+    public final void a(c5g c5gVar) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            zw3 zw3Var = (zw3) it.next();
+            ovc.c0(zw3Var.a, new l43(this, zw3Var.b, c5gVar, (byte) 13));
         }
     }
 
-    public void setDivider(boolean z) {
-        this.E = z;
-        setWillNotDraw(!z);
-    }
-
-    public void setShowLimitOnFocus(boolean z) {
-        this.n = z;
-    }
-
-    public void setShowLimitWhenEmpty(boolean z) {
-        this.f = z;
-        if (z) {
-            c();
+    public final void b() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            zw3 zw3Var = (zw3) it.next();
+            ovc.c0(zw3Var.a, new yw3(this, zw3Var.b, (byte) 1));
         }
     }
 
-    public void setShowLimitWhenNear(int i) {
-        this.h = i;
-        c();
-    }
-
-    public void setText(TLRPC.TL_textWithEntities tL_textWithEntities) {
-        this.c = true;
-        CharSequence h0 = db7.h0(tL_textWithEntities, false);
-        zw3 zw3Var = this.d;
-        zw3Var.setText(h0);
-        zw3Var.setSelection(zw3Var.getText().length());
-        this.c = false;
-    }
-
-    @Override
-    public final void updateColors() {
-        zw3 zw3Var = this.d;
-        if (zw3Var != null) {
-            try {
-                int u0 = gyb.u0(gyb.A6, this.a);
-                if (u0 != this.b) {
-                    this.b = u0;
-                    zw3Var.setCursorColor(u0);
-                }
-            } catch (Exception e) {
-                cg4.g(e, true);
-            }
+    public final void c(int i) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            zw3 zw3Var = (zw3) it.next();
+            ovc.c0(zw3Var.a, new fj4(this, zw3Var.b, i, (byte) 2));
         }
     }
 
-    public void a(boolean z) {
+    public final void d(Exception exc) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            zw3 zw3Var = (zw3) it.next();
+            ovc.c0(zw3Var.a, new l43(this, zw3Var.b, exc, (byte) 12));
+        }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void b(Editable editable) {
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.c = true;
-        zw3 zw3Var = this.d;
-        zw3Var.setText(charSequence);
-        zw3Var.setSelection(zw3Var.getText().length());
-        this.c = false;
+    public final void e() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            zw3 zw3Var = (zw3) it.next();
+            ovc.c0(zw3Var.a, new yw3(this, zw3Var.b, (byte) 0));
+        }
     }
 }

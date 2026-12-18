@@ -1,479 +1,270 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.media.MediaCodecInfo;
-import android.media.MediaCodecList;
-import android.os.CancellationSignal;
-import android.util.SparseBooleanArray;
 import android.view.View;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.PhotoViewer;
-public final class w41 implements oe6, lz7, pt6, vpc, t99 {
-    public final byte a;
-    public boolean b;
-    public Object c;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
+public class w41 {
+    public static w41 x;
+    public int a;
+    public int b;
+    public j31 c;
+    public j7b d;
+    public final a41 e;
+    public final m31 f;
+    public final e g;
+    public final FrameLayout h;
+    public final Runnable i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public int p;
+    public s31 q;
+    public z31 r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public Runnable w;
 
-    public w41(boolean z, boolean z2, boolean z3) {
-        boolean z4;
-        this.a = (byte) 8;
-        if (!z && !z2 && !z3) {
-            z4 = false;
+    public w41(e eVar, FrameLayout frameLayout, a41 a41Var, int i) {
+        this.i = new l31(this, (byte) 2);
+        this.s = true;
+        this.v = true;
+        this.e = a41Var;
+        this.o = !(a41Var instanceof b41);
+        this.f = new m31(this, a41Var, frameLayout);
+        this.g = eVar;
+        this.h = frameLayout;
+        this.j = i;
+    }
+
+    public static void a(FrameLayout frameLayout, s31 s31Var) {
+        if (frameLayout != null) {
+            frameLayout.setTag(2131296353, s31Var);
+        }
+    }
+
+    public static void d(FrameLayout frameLayout) {
+        w41 w41Var;
+        int childCount = frameLayout.getChildCount();
+        int i = 0;
+        while (true) {
+            if (i < childCount) {
+                View childAt = frameLayout.getChildAt(i);
+                if (childAt instanceof a41) {
+                    w41Var = ((a41) childAt).bulletin;
+                    break;
+                }
+                i++;
+            } else {
+                w41Var = null;
+                break;
+            }
+        }
+        if (w41Var != null) {
+            w41Var.c(0L, ep7.e1().getBoolean("view_animations", true));
+        }
+    }
+
+    public static void e() {
+        w41 w41Var = x;
+        if (w41Var != null) {
+            w41Var.b();
+        }
+    }
+
+    public static w41 f(FrameLayout frameLayout, a41 a41Var, int i) {
+        if (frameLayout == null) {
+            return new w41();
+        }
+        return new w41(null, frameLayout, a41Var, i);
+    }
+
+    public static w41 g(e eVar, a41 a41Var, int i) {
+        if (eVar == null) {
+            return new w41();
+        }
+        if (eVar instanceof zw1) {
+            ls4 ls4Var = a41.IN_OUT_OFFSET_Y;
+            a41Var.e(-2, 1);
+        } else if (eVar instanceof bp3) {
+            ls4 ls4Var2 = a41.IN_OUT_OFFSET_Y;
+            a41Var.e(-1, 0);
+        }
+        return new w41(eVar, eVar.getBulletinLayoutContainer(), a41Var, i);
+    }
+
+    public static void h(FrameLayout frameLayout) {
+        if (frameLayout != null) {
+            frameLayout.setTag(2131296353, null);
+        }
+    }
+
+    public final void b() {
+        c(0L, ep7.e1().getBoolean("view_animations", true));
+    }
+
+    public final void c(long j, boolean z) {
+        a41 a41Var = this.e;
+        if (a41Var != null && this.m) {
+            this.m = false;
+            if (x == this) {
+                x = null;
+            }
+            WeakHashMap weakHashMap = c2d.a;
+            if (a41Var.isLaidOut() || this.u) {
+                a41Var.removeCallbacks(this.i);
+                if (z) {
+                    a41Var.transitionRunningExit = true;
+                    a41Var.delegate = this.q;
+                    a41Var.invalidate();
+                    if (j >= 0 && !this.l) {
+                        ?? obj = new Object();
+                        obj.a = j;
+                        this.r = obj;
+                    } else if (a41Var != null && this.r == null) {
+                        this.r = a41Var.createTransition();
+                    }
+                    z31 z31Var = this.r;
+                    Objects.requireNonNull(a41Var);
+                    z31Var.C0(a41Var, new k31(a41Var, (byte) 0), new l31(this, (byte) 0), new fx(this, (byte) 2));
+                    return;
+                }
+            }
+            s31 s31Var = this.q;
+            if (s31Var != null && !a41Var.top) {
+                s31Var.b(0.0f);
+                this.q.c(this);
+            }
+            a41Var.onExitTransitionStart();
+            a41Var.onExitTransitionEnd();
+            a41Var.onHide();
+            if (this.h != null) {
+                cm.f3(new l31(this, (byte) 1));
+            }
+            a41Var.onDetach();
+            Runnable runnable = this.w;
+            if (runnable != null) {
+                runnable.run();
+            }
+        }
+    }
+
+    public final void i(boolean z) {
+        boolean z2;
+        a41 a41Var;
+        if (z && this.o) {
+            z2 = true;
         } else {
-            z4 = true;
+            z2 = false;
         }
-        this.b = z4;
-    }
-
-    @Override
-    public final void A2(Object obj) {
-        this.b = true;
-        Void r2 = (Void) obj;
-        SignInHubActivity signInHubActivity = (SignInHubActivity) ((ejd) this.c).b;
-        signInHubActivity.setResult(signInHubActivity.S, signInHubActivity.T);
-        signInHubActivity.finish();
-    }
-
-    @Override
-    public final boolean U() {
-        return true;
-    }
-
-    @Override
-    public final void a(s99 s99Var, int i) {
-        StringBuilder sb = (StringBuilder) this.c;
-        if (this.b) {
-            this.b = false;
-        } else {
-            sb.append(", ");
-        }
-        sb.append(i);
-    }
-
-    public final void b(int i) {
-        o7f.p(!this.b);
-        ((SparseBooleanArray) this.c).append(i, true);
-    }
-
-    public final void c(io4 io4Var) {
-        for (int i = 0; i < io4Var.a.size(); i++) {
-            b(io4Var.a(i));
-        }
-    }
-
-    @Override
-    public final MediaCodecInfo d(int i) {
-        MediaCodecInfo[] mediaCodecInfoArr = (MediaCodecInfo[]) this.c;
-        if (mediaCodecInfoArr == null) {
-            mediaCodecInfoArr = new MediaCodecList(this.b ? 1 : 0).getCodecInfos();
-            this.c = mediaCodecInfoArr;
-        }
-        return mediaCodecInfoArr[i];
-    }
-
-    public final void e(int... iArr) {
-        for (int i : iArr) {
-            b(i);
-        }
-    }
-
-    @Override
-    public final void e2(int i, int i2) {
-        ((lg9) this.c).n(i, i2, null);
-    }
-
-    public final io4 f() {
-        o7f.p(!this.b);
-        this.b = true;
-        return new io4((SparseBooleanArray) this.c);
-    }
-
-    public final void g() {
-        synchronized (this) {
-            if (this.b) {
+        if (this.n != z2 && (a41Var = this.e) != null) {
+            this.n = z2;
+            Runnable runnable = this.i;
+            if (z2) {
+                int i = this.j;
+                if (i >= 0) {
+                    a41Var.postDelayed(runnable, i);
+                    return;
+                }
                 return;
             }
-            this.b = true;
-            CancellationSignal cancellationSignal = (CancellationSignal) this.c;
-            if (cancellationSignal != null) {
-                try {
-                    cancellationSignal.cancel();
-                } catch (Throwable th) {
-                    synchronized (this) {
-                        notifyAll();
-                        throw th;
-                    }
+            a41Var.removeCallbacks(runnable);
+        }
+    }
+
+    public w41 j() {
+        k(false);
+        return this;
+    }
+
+    public final void k(final boolean z) {
+        FrameLayout frameLayout;
+        if (!this.m && (frameLayout = this.h) != 0) {
+            this.m = true;
+            a41 a41Var = this.e;
+            a41Var.setTop(z);
+            CharSequence accessibilityText = a41Var.getAccessibilityText();
+            if (accessibilityText != null) {
+                cm.j2(accessibilityText);
+            }
+            ViewParent parent = a41Var.getParent();
+            m31 m31Var = this.f;
+            if (parent == m31Var) {
+                w41 w41Var = x;
+                if (w41Var != null) {
+                    w41Var.b();
                 }
-            }
-            synchronized (this) {
-                notifyAll();
-            }
-        }
-    }
-
-    public final boolean h() {
-        return this.b;
-    }
-
-    @Override
-    public final boolean i(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities) {
-        return codecCapabilities.isFeatureSupported(str);
-    }
-
-    public final boolean j(int i, CharSequence charSequence) {
-        if (charSequence != null && i >= 0 && charSequence.length() - i >= 0) {
-            if (((bm2) this.c) == null) {
-                return h();
-            }
-            boolean z = true;
-            for (int i2 = 0; i2 < i && z; i2++) {
-                byte directionality = Character.getDirectionality(charSequence.charAt(i2));
-                w41 w41Var = mvb.a;
-                if (directionality != 0) {
-                    if (directionality != 1 && directionality != 2) {
-                        switch (directionality) {
-                            case 14:
-                            case 15:
-                                break;
-                            case 16:
-                            case 17:
-                                break;
-                            default:
-                                z = true;
-                                break;
-                        }
-                    }
-                    z = false;
-                }
-                z = true;
-            }
-            if (!z) {
-                return true;
-            }
-            if (z) {
-                return false;
-            }
-            return h();
-        }
-        ld8.h();
-        return false;
-    }
-
-    @Override
-    public final boolean k(String str, MediaCodecInfo.CodecCapabilities codecCapabilities) {
-        return codecCapabilities.isFeatureRequired(str);
-    }
-
-    @Override
-    public final int l() {
-        MediaCodecInfo[] mediaCodecInfoArr = (MediaCodecInfo[]) this.c;
-        if (mediaCodecInfoArr == null) {
-            mediaCodecInfoArr = new MediaCodecList(this.b ? 1 : 0).getCodecInfos();
-            this.c = mediaCodecInfoArr;
-        }
-        return mediaCodecInfoArr.length;
-    }
-
-    @Override
-    public final void l1(int i, int i2) {
-        this.b = true;
-        ((lg9) this.c).q(i, i2);
-    }
-
-    public final void m() {
-        this.b = false;
-    }
-
-    public final void n(char c) {
-        il1 il1Var = (il1) this.c;
-        il1Var.a(il1Var.c, 1);
-        char[] cArr = il1Var.b;
-        int i = il1Var.c;
-        il1Var.c = i + 1;
-        cArr[i] = c;
-    }
-
-    public final void o(String str) {
-        int i;
-        str.getClass();
-        il1 il1Var = (il1) this.c;
-        il1Var.a(il1Var.c, str.length() + 2);
-        char[] cArr = il1Var.b;
-        int i2 = il1Var.c;
-        int i3 = i2 + 1;
-        cArr[i2] = '\"';
-        int length = str.length();
-        str.getChars(0, length, cArr, i3);
-        int i4 = length + i3;
-        int i5 = i3;
-        while (i5 < i4) {
-            char c = cArr[i5];
-            byte[] bArr = gnb.b;
-            if (c < bArr.length && bArr[c] != 0) {
-                int length2 = str.length();
-                for (int i6 = i5 - i3; i6 < length2; i6++) {
-                    il1Var.a(i5, 2);
-                    char charAt = str.charAt(i6);
-                    byte[] bArr2 = gnb.b;
-                    if (charAt < bArr2.length) {
-                        byte b = bArr2[charAt];
-                        if (b == 0) {
-                            i = i5 + 1;
-                            il1Var.b[i5] = charAt;
-                        } else {
-                            if (b == 1) {
-                                String str2 = gnb.a[charAt];
-                                str2.getClass();
-                                il1Var.a(i5, str2.length());
-                                str2.getChars(0, str2.length(), il1Var.b, i5);
-                                int length3 = str2.length() + i5;
-                                il1Var.c = length3;
-                                i5 = length3;
+                x = this;
+                a41Var.onAttach(this);
+                ?? r2 = new View.OnLayoutChangeListener() {
+                    @Override
+                    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+                        int i9;
+                        w41 w41Var2 = w41.this;
+                        s31 s31Var = w41Var2.q;
+                        if ((s31Var == null || s31Var.a()) && !z) {
+                            s31 s31Var2 = w41Var2.q;
+                            if (s31Var2 != null) {
+                                i9 = s31Var2.e(w41Var2.a);
                             } else {
-                                char[] cArr2 = il1Var.b;
-                                cArr2[i5] = '\\';
-                                cArr2[i5 + 1] = (char) b;
-                                i5 += 2;
-                                il1Var.c = i5;
+                                i9 = 0;
+                            }
+                            int i10 = w41Var2.p;
+                            if (i10 != i9) {
+                                j7b j7bVar = w41Var2.d;
+                                if (j7bVar != null && j7bVar.f) {
+                                    j7bVar.m.i = i9;
+                                } else {
+                                    j7b j7bVar2 = new j7b(new ns4(i10));
+                                    k7b k7bVar = new k7b();
+                                    k7bVar.i = i9;
+                                    k7bVar.b(900.0f);
+                                    k7bVar.a(1.0f);
+                                    j7bVar2.m = k7bVar;
+                                    w41Var2.d = j7bVar2;
+                                    j7bVar2.b(new z20(w41Var2, (byte) 1));
+                                    w41Var2.d.a(new ey0(w41Var2, (byte) 1));
+                                }
+                                w41Var2.d.h();
                             }
                         }
-                    } else {
-                        i = i5 + 1;
-                        il1Var.b[i5] = charAt;
                     }
-                    i5 = i;
+                };
+                this.c = r2;
+                frameLayout.addOnLayoutChangeListener(r2);
+                a41Var.addOnLayoutChangeListener(new n31(this, z));
+                if (!this.u) {
+                    a41Var.addOnAttachStateChangeListener(new jd(this, (byte) 4));
                 }
-                il1Var.a(i5, 1);
-                il1Var.b[i5] = '\"';
-                il1Var.c = i5 + 1;
+                frameLayout.addView(m31Var);
                 return;
             }
-            i5++;
-        }
-        cArr[i4] = '\"';
-        il1Var.c = i4 + 1;
-    }
-
-    @Override
-    public final void onError(xpc xpcVar, Exception exc) {
-        View findViewWithTag;
-        PhotoViewer photoViewer = (PhotoViewer) this.c;
-        if (photoViewer.G2 == xpcVar) {
-            cg4.g(exc, true);
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = photoViewer.p0.b;
-            if (actionBarPopupWindow$ActionBarPopupWindowLayout != null && (findViewWithTag = actionBarPopupWindow$ActionBarPopupWindowLayout.findViewWithTag(10)) != null && findViewWithTag.getVisibility() == 0) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, photoViewer.w2, photoViewer.E);
-                String M0 = ki6.M0(2131689472, "AppName");
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = ki6.M0(2131752537, null);
-                alertDialog$Builder.j(ki6.M0(2131747459, "Open"), new a88(this, (byte) 6));
-                alertDialog$Builder.g(ki6.M0(2131752564, "Cancel"), null);
-                photoViewer.b2(alertDialog$Builder);
-            }
+            wzb.b("Layout has incorrect parent");
         }
     }
 
-    @Override
-    public final void onRenderedFirstFrame() {
-        PhotoViewer photoViewer = (PhotoViewer) this.c;
-        if (!photoViewer.H3) {
-            photoViewer.H3 = true;
-            photoViewer.f0.invalidate();
+    public final void l() {
+        a41 a41Var = this.e;
+        if (a41Var != null) {
+            a41Var.updatePosition();
         }
-        if (!photoViewer.E2) {
-            photoViewer.D0();
-            photoViewer.q(false);
-        }
-        if (photoViewer.F2 != null) {
-            xpc xpcVar = photoViewer.G2;
-            if (xpcVar == null || !xpcVar.X) {
-                bm.g3(new vk8(this, (byte) 1), 64L);
-            }
-        }
-    }
-
-    @Override
-    public final void onStateChanged(boolean z, int i) {
-        xpc xpcVar;
-        int i2;
-        bpc bpcVar;
-        xpc xpcVar2;
-        boolean z2;
-        PhotoViewer photoViewer = (PhotoViewer) this.c;
-        xpc xpcVar3 = photoViewer.G2;
-        if (xpcVar3 != null) {
-            if (!gp.w() && !photoViewer.r) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            xpcVar3.s0(z2);
-        }
-        if (this.b && (xpcVar = photoViewer.G2) != null && xpcVar.U() != -9223372036854775807L) {
-            this.b = false;
-            if (photoViewer.X6.isEmpty() && photoViewer.d7.isEmpty() && photoViewer.Z6.isEmpty() && !photoViewer.g7.isEmpty() && (i2 = photoViewer.P4) >= 0 && i2 < photoViewer.g7.size()) {
-                Object obj = photoViewer.g7.get(photoViewer.P4);
-                if (obj instanceof wu6) {
-                    wu6 wu6Var = (wu6) obj;
-                    if (wu6Var.b && (bpcVar = wu6Var.s) != null) {
-                        photoViewer.G2.o0(bpcVar.d * ((float) xpcVar2.U()));
-                        fk8 fk8Var = photoViewer.Z7;
-                        if (fk8Var != null) {
-                            fk8Var.setProgress(wu6Var.s.d);
-                        }
-                    }
-                }
-            }
-        }
-        photoViewer.M2(i, z);
-    }
-
-    @Override
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        return false;
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        bm.f3(new vk8(this, (byte) 0));
-    }
-
-    @Override
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        float f2;
-        PhotoViewer photoViewer = (PhotoViewer) this.c;
-        if (photoViewer.z2 != null) {
-            float f3 = i * f;
-            int i4 = (int) f3;
-            photoViewer.V = i4;
-            float f4 = i2;
-            photoViewer.W = (int) (f * f4);
-            photoViewer.I0();
-            xk8 xk8Var = photoViewer.z2;
-            if (i2 == 0) {
-                f2 = 1.0f;
-            } else {
-                f2 = f3 / f4;
-            }
-            xk8Var.a(f2, 0);
-            if (photoViewer.C2 instanceof xoc) {
-                ((xoc) photoViewer.C2).setHDRInfo(photoViewer.G2.V(null));
-                xoc xocVar = (xoc) photoViewer.C2;
-                xocVar.d = i4;
-                xocVar.e = i2;
-                sj4 sj4Var = xocVar.b;
-                if (sj4Var != null) {
-                    sj4Var.postRunnable(new oj4(sj4Var, i4, i2, (byte) 0));
-                }
-                if (photoViewer.d2 == 1) {
-                    photoViewer.I1();
-                }
-            }
-            photoViewer.I3 = true;
-        }
-    }
-
-    @Override
-    public final void q0(int i, int i2) {
-        this.b = true;
-        ((lg9) this.c).p(i, i2);
-    }
-
-    public final void r(n4f n4fVar) {
-        if (this.b) {
-            swd.h("BillingLogger", "Skipping logging since initialization failed.");
-            return;
-        }
-        try {
-            ((sfc) this.c).a(ya0.a(n4fVar), new rfc((byte) 0));
-        } catch (Throwable unused) {
-            swd.h("BillingLogger", "logging failed.");
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 6:
-                return ((ejd) this.c).toString();
-            default:
-                return super.toString();
-        }
-    }
-
-    @Override
-    public final void z(int i, int i2) {
-        this.b = true;
-        ((lg9) this.c).j(i, i2);
-    }
-
-    public w41(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-    }
-
-    public w41(Object obj, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = true;
-    }
-
-    public final void p() {
-    }
-
-    public final void q() {
     }
 
     public w41() {
-        this.a = (byte) 5;
-        this.c = new SparseBooleanArray();
-    }
-
-    public w41(bm2 bm2Var, boolean z) {
-        this((byte) 11, (Object) bm2Var, false);
-        this.a = (byte) 11;
-        this.b = z;
-    }
-
-    public w41(bq6 bq6Var, boolean z) {
-        this.a = (byte) 7;
-        this.c = bq6Var;
-        this.b = z;
-    }
-
-    public w41(rjd rjdVar, ejd ejdVar) {
-        this.a = (byte) 6;
-        this.b = false;
-        this.c = ejdVar;
-    }
-
-    @Override
-    public final void onSeekFinished(ok okVar) {
-    }
-
-    @Override
-    public final void onSeekStarted(ok okVar) {
-    }
-
-    public w41(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void onRenderedFirstFrame(ok okVar) {
-        long j = okVar.e;
-        PhotoViewer photoViewer = (PhotoViewer) this.c;
-        if (j == photoViewer.e8) {
-            photoViewer.d8 = j;
-            photoViewer.e8 = -1L;
-            photoViewer.n();
-        }
-        if (photoViewer.F2 != null) {
-            xpc xpcVar = photoViewer.G2;
-            if (xpcVar == null || !xpcVar.X) {
-                bm.g3(new vk8(this, (byte) 2), 64L);
-            }
-        }
+        this.i = new l31(this, (byte) 2);
+        this.o = true;
+        this.s = true;
+        this.v = true;
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        this.h = null;
     }
 }

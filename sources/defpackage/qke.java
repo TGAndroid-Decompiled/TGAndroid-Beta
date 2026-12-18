@@ -1,28 +1,17 @@
 package defpackage;
-public final class qke extends fkc {
-    public boolean b;
-    public final Object c;
+public final class qke implements j58 {
+    public static final qke a = new Object();
 
-    public qke(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        j95.p();
-        return null;
+        throw new ClassCastException();
     }
 }

@@ -1,95 +1,76 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class s8b extends c5b {
-    public Paint[] r;
-    public final short s;
-    public final byte w;
+import android.graphics.Rect;
+public final class s8b extends ga5 implements df4 {
+    public static final int w = 0;
+    public final ef4 f;
+    public final nx9 h;
+    public final fa5[] n;
+    public final f6c r;
+    public int s;
 
-    public s8b(Context context, int i, int i2) {
+    public s8b(Context context, f6c f6cVar, nx9 nx9Var) {
         super(context);
-        this.s = i;
-        this.w = i2;
-        c();
-    }
-
-    @Override
-    public final void a() {
-        int i;
-        int f;
-        float f2;
-        int i2;
-        int i3;
-        b5b b5bVar = new b5b(this.s);
-        this.a = b5bVar;
-        b5bVar.N = 105;
-        int i4 = 0;
-        b5bVar.L = false;
-        b5bVar.G = false;
-        b5bVar.J = true;
-        b5bVar.H = true;
-        b5bVar.I = false;
-        b5bVar.m = true;
-        b5bVar.h = true;
-        byte b = this.w;
-        if (b == 1) {
-            b5bVar.k = bm.M(24.0f);
-        }
-        if (b == 2) {
-            i = 40;
-        } else {
-            i = 20;
-        }
-        this.r = new Paint[i];
+        this.f = new ef4(0, this, i83.h, 1600L);
+        this.h = nx9Var;
+        this.r = f6cVar;
+        int i = j6c.Fl;
+        int p1 = j6c.p1(0.09411765f, j6c.u0(i, f6cVar));
+        j6c.p1(0.1254902f, j6c.u0(i, f6cVar));
+        this.e.setColor(p1);
+        this.n = new fa5[]{fa5.c(context, f6cVar, ea5.L, 2131749357), fa5.c(context, f6cVar, ea5.x, 2131749374), fa5.c(context, f6cVar, ea5.O, 2131749355)};
+        int i2 = 0;
         while (true) {
-            Paint[] paintArr = this.r;
-            if (i4 >= paintArr.length) {
-                break;
-            }
-            paintArr[i4] = new Paint(1);
-            if (b == 2) {
-                if (i4 >= 20) {
-                    f2 = (i4 - 20) / 19.0f;
-                    i2 = -1005568;
-                    i3 = -2062336;
-                } else if (i4 % 5 == 0) {
-                    f = -2340;
-                } else {
-                    f2 = i4 / 19.0f;
-                    i2 = -10645;
-                    i3 = -20165;
-                }
-                f = hp2.f(f2, i2, i3);
+            fa5[] fa5VarArr = this.n;
+            if (i2 < fa5VarArr.length) {
+                this.a.addView(fa5VarArr[i2], zdf.l(1.0f, 0, -1));
+                this.n[i2].setOnClickListener(new v0(this, i2, (byte) 27));
+                i2++;
             } else {
-                f = hp2.f(i4 / (this.r.length - 1), -371690, -14281);
+                fa5VarArr[0].f(true, false);
+                return;
             }
-            this.r[i4].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-            i4++;
         }
-        b5b b5bVar2 = this.a;
-        b5bVar2.l = new d32(this, (byte) 10);
-        b5bVar2.r = (byte) 17;
-        b5bVar2.s = (byte) 18;
-        b5bVar2.t = (byte) 19;
-        if (b == 2) {
-            b5bVar2.M = true;
-            b5bVar2.r = (byte) 9;
-            b5bVar2.s = (byte) 11;
-            b5bVar2.t = (byte) 13;
-            b5bVar2.o = 1.6f;
-            b5bVar2.x = (short) 1400;
-            b5bVar2.y = (short) 1600;
-            b5bVar2.K = true;
-        }
-        b5bVar2.P = gyb.A6;
-        b5bVar2.c();
     }
 
     @Override
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    public final void L(int i, float f, float f2, ef4 ef4Var) {
+        b();
+        invalidate();
+    }
+
+    public final void a(int i) {
+        int i2 = this.s;
+        if (i2 != i) {
+            fa5[] fa5VarArr = this.n;
+            fa5VarArr[i2].f(false, true);
+            fa5VarArr[i].f(true, true);
+            this.s = i;
+            this.f.a(i);
+            this.h.a(Integer.valueOf(i));
+        }
+    }
+
+    public final void b() {
+        float f = this.f.f;
+        int measuredHeight = getMeasuredHeight() - cm.M(8.0f);
+        Rect rect = this.c;
+        rect.set(cm.X1(f / 3.0f, cm.M(8.0f), getMeasuredWidth() - cm.M(8.0f)), cm.M(8.0f), cm.X1((f + 1.0f) / 3.0f, cm.M(8.0f), getMeasuredWidth() - cm.M(8.0f)), measuredHeight);
+        int M = cm.M(this.b * 7.0f);
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        b();
+    }
+
+    @Override
+    public final void z0(float f, int i) {
     }
 }

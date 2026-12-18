@@ -1,76 +1,79 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class qh8 implements TextureView.SurfaceTextureListener {
-    public final boolean a;
-    public final cn0 b;
-    public final uh8 c;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class qh8 extends LinearLayout {
+    public boolean a;
+    public final int b;
+    public final int[] c;
+    public final int[] d;
 
-    public qh8(uh8 uh8Var, boolean z, cn0 cn0Var) {
-        this.c = uh8Var;
-        this.a = z;
-        this.b = cn0Var;
+    public qh8(Context context, int i, int[] iArr, int[] iArr2) {
+        super(context);
+        this.b = i;
+        this.c = iArr;
+        this.d = iArr2;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        uh8 uh8Var = this.c;
-        TextureView textureView = uh8Var.j0;
-        if (uh8Var.m0 == null && surfaceTexture != null) {
-            sj4 sj4Var = new sj4(surfaceTexture, uh8Var.D0, uh8Var.I0, uh8Var.x0, this.a, this.b, i, i2);
-            uh8Var.m0 = sj4Var;
-            if (!this.a) {
-                sj4Var.f(uh8Var.K0, uh8Var.L0);
-                sj4 sj4Var2 = uh8Var.m0;
-                Matrix transform = textureView.getTransform(null);
-                int width = textureView.getWidth();
-                int height = textureView.getHeight();
-                hn0 hn0Var = sj4Var2.J;
-                if (hn0Var != null) {
-                    Matrix matrix = hn0Var.v;
-                    transform.invert(matrix);
-                    float f = width;
-                    float f2 = height;
-                    matrix.preScale(f, f2);
-                    matrix.postScale(1.0f / f, 1.0f / f2);
-                    hn0Var.c(matrix);
-                    sj4Var2.b(false, false, false);
+    public final void onMeasure(int i, int i2) {
+        View childAt;
+        int size = View.MeasureSpec.getSize(i);
+        this.a = true;
+        int M = cm.M(9.0f);
+        int i3 = this.b;
+        int i4 = i3 - 1;
+        int i5 = M * i4;
+        int[] iArr = this.c;
+        int i6 = (iArr[0] * i3) + i5;
+        float f = 1.0f;
+        if (i6 <= size) {
+            setWeightSum(1.0f);
+            int childCount = getChildCount();
+            for (int i7 = 0; i7 < childCount; i7++) {
+                getChildAt(i7).getLayoutParams().width = 0;
+                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
+            }
+        } else if (this.d[0] + i5 <= size) {
+            setWeightSum(1.0f);
+            int i8 = size - i5;
+            int childCount2 = getChildCount();
+            for (int i9 = 0; i9 < childCount2; i9++) {
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
+                layoutParams.width = 0;
+                float intValue = ((Integer) childAt.getTag(2131296741)).intValue() / i8;
+                layoutParams.weight = intValue;
+                f -= intValue;
+            }
+            float f2 = f / i4;
+            if (f2 > 0.0f) {
+                int childCount3 = getChildCount();
+                for (int i10 = 0; i10 < childCount3; i10++) {
+                    View childAt2 = getChildAt(i10);
+                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt2.getLayoutParams();
+                    if (((Integer) childAt2.getTag(2131296741)).intValue() != iArr[0]) {
+                        layoutParams2.weight += f2;
+                    }
                 }
             }
-            uh8Var.m0.c(uh8Var);
-            sj4 sj4Var3 = uh8Var.m0;
-            sj4Var3.getClass();
-            sj4Var3.postRunnable(new oj4(sj4Var3, i, i2, (byte) 1));
-            uh8Var.m0.b(true, true, false);
+        } else {
+            setWeightSum(0.0f);
+            int childCount4 = getChildCount();
+            for (int i11 = 0; i11 < childCount4; i11++) {
+                getChildAt(i11).getLayoutParams().width = -2;
+                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
+            }
         }
+        this.a = false;
+        super.onMeasure(i, i2);
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        uh8 uh8Var = this.c;
-        sj4 sj4Var = uh8Var.m0;
-        if (sj4Var != null) {
-            sj4Var.postRunnable(new qj4(sj4Var, (byte) 0));
-            uh8Var.m0 = null;
-            return true;
+    public final void requestLayout() {
+        if (this.a) {
+            return;
         }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        uh8 uh8Var = this.c;
-        sj4 sj4Var = uh8Var.m0;
-        if (sj4Var != null) {
-            sj4Var.postRunnable(new oj4(sj4Var, i, i2, (byte) 1));
-            uh8Var.m0.b(false, true, false);
-            uh8Var.m0.postRunnable(new j28(this, (byte) 20));
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        super.requestLayout();
     }
 }

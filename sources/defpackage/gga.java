@@ -1,15 +1,16 @@
 package defpackage;
+public final class gga extends hga {
+    public final long d;
+    public final long e;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-public final class gga {
-    public TLObject a;
-    public db7 b;
-    public ArrayList c;
-    public String d;
-    public ArrayList e;
-    public ArrayList f;
-    public fga g;
-    public Object h;
-    public boolean i;
+    public gga(oi9 oi9Var, long j, long j2, long j3, long j4) {
+        super(oi9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
+    }
+
+    @Override
+    public final hga a() {
+        return new gga(this.a, this.b, 0L, this.d, this.e);
+    }
 }

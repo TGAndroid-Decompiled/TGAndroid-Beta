@@ -1,41 +1,29 @@
 package defpackage;
+public final class mq6 implements wd {
+    public final byte a;
+    public final ut6 b;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class mq6 implements wf9, vd {
-    public final yq6 a;
-
-    public mq6(yq6 yq6Var) {
-        this.a = yq6Var;
+    public mq6(ut6 ut6Var, byte b) {
+        this.a = b;
+        this.b = ut6Var;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        yq6 yq6Var = this.a;
-        if ((i < yq6Var.E || i >= yq6Var.F) && (i < yq6Var.I || i >= yq6Var.J)) {
-            return false;
+    public final void p(ee eeVar, int i) {
+        byte b = this.a;
+        ut6 ut6Var = this.b;
+        switch (b) {
+            case 0:
+                ut6Var.b[ut6Var.a].d();
+                ut6Var.G1(true, true);
+                return;
+            default:
+                ut6Var.r0 = true;
+                if (ut6Var.a != 0) {
+                    ut6Var.S1(0, true, null, true);
+                    return;
+                }
+                return;
         }
-        ((vq6) view).y.callOnClick();
-        try {
-            view.performHapticFeedback(0, 2);
-            return true;
-        } catch (Exception unused) {
-            return true;
-        }
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        TLRPC.TL_messages_deleteRevokedExportedChatInvites tL_messages_deleteRevokedExportedChatInvites = new TLRPC.TL_messages_deleteRevokedExportedChatInvites();
-        yq6 yq6Var = this.a;
-        tL_messages_deleteRevokedExportedChatInvites.peer = yq6Var.getMessagesController().j1(-yq6Var.n);
-        long j = yq6Var.f;
-        if (j == yq6Var.getUserConfig().e()) {
-            tL_messages_deleteRevokedExportedChatInvites.admin_id = yq6Var.getMessagesController().q1(yq6Var.getUserConfig().f());
-        } else {
-            tL_messages_deleteRevokedExportedChatInvites.admin_id = yq6Var.getMessagesController().o1(j);
-        }
-        yq6Var.d0 = true;
-        yq6Var.getConnectionsManager().sendRequest(tL_messages_deleteRevokedExportedChatInvites, new jq6(yq6Var, (byte) 0));
     }
 }

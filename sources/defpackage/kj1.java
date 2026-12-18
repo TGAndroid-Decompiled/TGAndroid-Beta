@@ -1,37 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class kj1 implements RequestDelegate {
-    public final byte a;
-    public final sj1 b;
+import org.telegram.tgnet.tl.TL_stars;
+public final class kj1 extends iia {
+    public final fj1 i2;
+    public final zha[] j2;
+    public final ck1 k2;
 
-    public kj1(sj1 sj1Var, byte b) {
-        this.a = b;
-        this.b = sj1Var;
+    public kj1(ck1 ck1Var, ck1 ck1Var2, Activity activity, Integer num, int i, f6c f6cVar, int i2, int i3, fj1 fj1Var, zha[] zhaVarArr) {
+        super(ck1Var2, activity, true, num, i, true, f6cVar, i2, i3);
+        this.k2 = ck1Var;
+        this.i2 = fj1Var;
+        this.j2 = zhaVarArr;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        sj1 sj1Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new i41(sj1Var, tLObject, (byte) 27));
-                return;
-            case 1:
-                bm.f3(new i41(sj1Var, tL_error, (byte) 26));
-                return;
-            case 2:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    bm.f3(new jj1(sj1Var, (byte) 5));
-                    return;
-                }
-                return;
-            default:
-                bm.f3(new xw0(sj1Var, tL_error, tLObject, (byte) 19));
-                return;
+    public final long getDialogId() {
+        return this.k2.a;
+    }
+
+    @Override
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        long longValue;
+        if (l == null) {
+            longValue = 0;
+        } else {
+            longValue = l.longValue();
+        }
+        this.i2.a(Long.valueOf(longValue), num, tL_starGiftUnique);
+        zha zhaVar = this.j2[0];
+        if (zhaVar != null) {
+            this.k2.U = null;
+            zhaVar.dismiss();
         }
     }
 }

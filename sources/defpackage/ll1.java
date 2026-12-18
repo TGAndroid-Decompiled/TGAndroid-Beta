@@ -1,50 +1,42 @@
 package defpackage;
-public final class ll1 extends nl1 {
-    public static final ll1 c = new ll1("CharMatcher.any()", (byte) 0);
-    public static final ll1 d = new ll1("CharMatcher.ascii()", (byte) 1);
-    public static final ll1 e = new ll1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final ll1 f = new ll1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final byte b;
 
-    public ll1(String str, byte b) {
-        this.b = b;
-        this.a = str;
-    }
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class ll1 extends FrameLayout {
+    public final qsc a;
+    public final f6c b;
+    public final int c;
+    public final int d;
+    public final ce e;
+    public final nl1 f;
 
-    @Override
-    public final boolean b(char c2) {
-        switch (this.b) {
-            case 0:
-                return true;
-            case 1:
-                if (c2 <= 127) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (c2 > 31 && (c2 < 127 || c2 > 159)) {
-                    return false;
-                }
-                return true;
-            default:
-                return false;
+    public ll1(nl1 nl1Var, Activity activity, int i, int i2, int i3, ce ceVar, f6c f6cVar) {
+        super(activity);
+        this.f = nl1Var;
+        this.d = i;
+        this.c = i2;
+        this.b = f6cVar;
+        this.e = ceVar;
+        qsc qscVar = new qsc(activity, i2, i3, true, new c(this, (byte) 25), new wf1(this, (byte) 3), null, f6cVar);
+        this.a = qscVar;
+        setClipChildren(false);
+        setClipToPadding(false);
+        qscVar.setClipToPadding(false);
+        qscVar.z1(cm.M(12.0f), cm.M(16.0f), false);
+        qscVar.k3.r = false;
+        qscVar.setCaptureSectionsDecoratorAllowed(true);
+        qscVar.setOverScrollMode(0);
+        addView(qscVar, zdf.c(-1.0f, -1));
+        qscVar.setOnScrollListener(new kl1(this, ceVar, (byte) 0));
+        b95 b95Var = nl1Var.y.g1;
+        if (b95Var != null) {
+            b95Var.b(qscVar);
         }
     }
 
     @Override
-    public final rl1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
-            case 3:
-                return c;
-            default:
-                return super.c();
-        }
-    }
-
-    public final String toString() {
-        return this.a;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.k3.O(false);
     }
 }

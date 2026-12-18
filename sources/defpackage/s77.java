@@ -1,45 +1,63 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class s77 implements Runnable {
-    public final String a;
-    public final String b;
-    public final oj7 c;
-    public final cm7 d;
-    public final z77 e;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+public final class s77 extends n77 {
+    public final ImageView A;
+    public final ProgressBar B;
+    public final TextView C;
+    public final RelativeLayout D;
+    public final CheckBox E;
+    public final float F;
+    public final int G;
+    public final h6 H;
+    public final t77 I;
+    public final View z;
 
-    public s77(z77 z77Var, String str, String str2, oj7 oj7Var, cm7 cm7Var) {
-        this.e = z77Var;
-        this.a = str;
-        this.b = str2;
-        this.c = oj7Var;
-        this.d = cm7Var;
+    public s77(defpackage.t77 r4, android.view.View r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s77.<init>(t77, android.view.View):void");
     }
 
-    @Override
-    public final void run() {
-        z77 z77Var = this.e;
-        if (z77Var.z0 == this) {
-            z77Var.z0 = null;
-            TLRPC.User user = z77Var.x0;
-            if (user == null && !z77Var.w0) {
-                String str = this.b;
-                z77Var.r0 = str;
-                oj7 oj7Var = this.c;
-                TLObject c2 = oj7Var.c2(str);
-                if (c2 instanceof TLRPC.User) {
-                    z77Var.R((TLRPC.User) c2);
-                    return;
+    public final boolean v(h87 h87Var) {
+        int i;
+        if (!h87Var.g()) {
+            ah3 b = this.I.x.r.b(h87Var);
+            if (b != null) {
+                x77 x77Var = (x77) b.a;
+                if (x77Var != null) {
+                    i = x77Var.b;
+                } else {
+                    i = 1;
                 }
-                TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-                tL_contacts_resolveUsername.username = z77Var.r0;
-                z77Var.u0 = ConnectionsManager.getInstance(z77Var.f).sendRequest(tL_contacts_resolveUsername, new jv0((Object) this, str, (Object) oj7Var, (Object) this.d, (byte) 9));
-            } else if (z77Var.w0) {
+                if (i != 3) {
+                    return false;
+                }
             } else {
-                z77Var.T(true, user, this.a, "");
+                return false;
             }
+        }
+        return true;
+    }
+
+    public final void w(boolean z, boolean z2) {
+        CheckBox checkBox = this.E;
+        int i = 0;
+        checkBox.setEnabled(false);
+        this.z.setEnabled(false);
+        checkBox.setChecked(z);
+        if (z) {
+            this.A.setVisibility(4);
+            this.B.setVisibility(0);
+        }
+        if (z2) {
+            if (z) {
+                i = this.G;
+            }
+            this.I.D(i, this.D);
         }
     }
 }

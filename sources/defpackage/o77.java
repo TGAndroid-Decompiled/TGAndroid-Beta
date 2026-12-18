@@ -1,35 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class o77 implements py6, lz2 {
-    public final z77 a;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+public final class o77 extends co9 {
+    public h87 A;
+    public final t77 B;
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final float z;
 
-    public o77(z77 z77Var) {
-        this.a = z77Var;
-    }
-
-    @Override
-    public final void i(String str, ArrayList arrayList) {
-        boolean z;
-        z77 z77Var = this.a;
-        z77Var.O = arrayList;
-        z77Var.J = null;
-        z77Var.B0 = null;
-        z77Var.y = null;
-        z77Var.E = null;
-        z77Var.K = null;
-        z77Var.R = null;
-        z77Var.N = null;
-        z77Var.L = null;
-        z77Var.Q = null;
-        z77Var.f();
-        e87 e87Var = z77Var.W;
-        ArrayList arrayList2 = z77Var.O;
-        if (arrayList2 != null && !arrayList2.isEmpty()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        e87Var.a(z);
+    public o77(t77 t77Var, View view) {
+        super(view);
+        this.B = t77Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(2131296522);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296524);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(2131296523);
+        v77 v77Var = t77Var.x;
+        this.z = nff.c(v77Var.H);
+        nff.i(v77Var.H, progressBar);
     }
 }

@@ -1,70 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.TextView;
-public final class b48 extends TextView {
-    public boolean a;
-    public Drawable b;
+import j$.util.Objects;
+public final class b48 extends na {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public g48 g;
+    public int h;
+    public boolean i;
 
-    public b48(Context context) {
-        super(context);
-        setTextColor(-1);
-        setTextSize(1, 14.0f);
-        setCurrent(false);
-        setEllipsize(TextUtils.TruncateAt.END);
-        setSingleLine();
+    public static b48 b(int i, String str, boolean z) {
+        ?? naVar = new na(1, true);
+        naVar.c = i;
+        naVar.e = str;
+        naVar.i = z;
+        return naVar;
+    }
+
+    public static b48 c(int i, String str, String str2) {
+        ?? naVar = new na(5, true);
+        naVar.c = i;
+        naVar.e = str;
+        naVar.f = str2;
+        return naVar;
+    }
+
+    public static b48 d(int i, String str) {
+        ?? naVar = new na(4, true);
+        naVar.c = i;
+        naVar.e = str;
+        return naVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, bm.M(-1.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        if (this.a) {
-            int E = ft8.E(16.0f, getHeight(), 2);
-            boolean z = ki6.a0;
-            Drawable drawable = this.b;
-            if (z) {
-                drawable.setBounds(bm.M(7.0f), E, bm.M(23.0f), bm.M(16.0f) + E);
-            } else {
-                drawable.setBounds(getWidth() - bm.M(23.0f), E, getWidth() - bm.M(7.0f), bm.M(16.0f) + E);
+    public final boolean a(na naVar) {
+        if (this != naVar) {
+            if (b48.class == naVar.getClass()) {
+                b48 b48Var = (b48) naVar;
+                if (this.c == b48Var.c && this.d == b48Var.d && this.h == b48Var.h && this.i == b48Var.i && Objects.equals(this.e, b48Var.e) && Objects.equals(this.f, b48Var.f) && this.g == b48Var.g) {
+                    return true;
+                }
+                return false;
             }
-            this.b.draw(canvas);
+            return false;
         }
+        return true;
     }
 
-    public void setCurrent(boolean z) {
-        float f;
-        this.a = z;
-        if (z) {
-            float f2 = 12.0f;
-            if (ki6.a0) {
-                f = 27.0f;
-            } else {
-                f = 12.0f;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && b48.class == obj.getClass()) {
+                b48 b48Var = (b48) obj;
+                if (this.c == b48Var.c && this.h == b48Var.h) {
+                    if (this.a != 8) {
+                        if (this.d == b48Var.d && Objects.equals(this.e, b48Var.e)) {
+                            if (this.a != 6 && !Objects.equals(this.f, b48Var.f)) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    if (this.g == b48Var.g) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
             }
-            int M = bm.M(f);
-            int M2 = bm.M(6.0f);
-            if (!ki6.a0) {
-                f2 = 27.0f;
-            }
-            setPadding(M, M2, bm.M(f2), bm.M(6.0f));
-            setBackground(yxb.d(0, yxb.b(1090519039), bm.M(32.0f)));
-        } else {
-            setPadding(bm.M(24.0f), bm.M(14.0f), bm.M(24.0f), bm.M(14.0f));
-            setBackground(yxb.d(0, yxb.b(-14145495), 0.0f));
+            return false;
         }
-        if (this.a && this.b == null) {
-            Drawable drawable = getContext().getDrawable(2131232548);
-            this.b = drawable;
-            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        }
-        invalidate();
+        return true;
     }
 }

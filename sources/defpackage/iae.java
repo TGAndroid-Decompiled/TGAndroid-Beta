@@ -1,17 +1,30 @@
 package defpackage;
-public final class iae implements iz7 {
-    public static final iae a = new Object();
+public final class iae extends xsc {
+    public static final Object c = new Object();
+    public Object b;
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)));
+    public iae(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final boolean hasNext() {
+        if (this.b != c) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        wd5.o();
+        return null;
     }
 }

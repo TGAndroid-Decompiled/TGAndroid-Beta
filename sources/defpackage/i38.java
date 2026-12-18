@@ -1,24 +1,31 @@
 package defpackage;
+public final class i38 implements Runnable {
+    public final byte a;
+    public final t38 b;
+    public final long c;
+    public final long d;
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-public final class i38 {
-    public Paint a;
-    public Paint b;
-    public View c;
-    public ir1 d;
-    public long e;
-    public RectF f;
-    public float g;
-    public float h;
-    public float i;
-    private Path j;
-    public boolean k;
-    public boolean l;
+    public i38(t38 t38Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = t38Var;
+        this.c = j;
+        this.d = j2;
+    }
 
-    public final void a(android.graphics.Canvas r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i38.a(android.graphics.Canvas, int):void");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        long j2 = this.c;
+        t38 t38Var = this.b;
+        switch (b) {
+            case 0:
+                t38Var.J = j2;
+                t38Var.K = j;
+                return;
+            default:
+                t38Var.i(j2, j);
+                return;
+        }
     }
 }

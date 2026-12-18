@@ -1,26 +1,62 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-public final class sz1 extends gw1 {
-    public boolean Yd;
-    public final TLRPC.User Zd;
-    public final TLRPC.User ae;
-    public final long be;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class sz1 implements View.OnTouchListener {
+    public final byte a = 1;
+    public final Rect b = new Rect();
+    public final r18 c;
 
-    public sz1(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
-        super(bundle);
-        this.Zd = user;
-        this.ae = user2;
-        this.be = j;
+    public sz1(fn8 fn8Var) {
+        this.c = fn8Var;
     }
 
     @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.Yd) {
-            this.Yd = true;
-            m41.b0(this).I(2131623990, ki6.a0(null, null, 2131751698, wlc.r(this.Zd)), bm.Q2(ki6.a0(null, null, 2131751699, wlc.r(this.ae)), -1, 0, new hu(this, this.be, (byte) 6), null)).j();
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        tz1 tz1Var;
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        r18 r18Var = this.c;
+        Rect rect = this.b;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) r18Var;
+                if (motionEvent.getActionMasked() == 0 && (tz1Var = chatActivityEnterView.R0) != null && tz1Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        chatActivityEnterView.R0.dismiss();
+                    }
+                }
+                return false;
+            case 1:
+                fn8 fn8Var = (fn8) r18Var;
+                if (motionEvent.getActionMasked() == 0 && (o8Var = fn8Var.O) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        fn8Var.O.d(true);
+                    }
+                }
+                return false;
+            default:
+                so8 so8Var = (so8) r18Var;
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = so8Var.q0) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        so8Var.q0.d(true);
+                    }
+                }
+                return false;
         }
+    }
+
+    public sz1(so8 so8Var) {
+        this.c = so8Var;
+    }
+
+    public sz1(ChatActivityEnterView chatActivityEnterView) {
+        this.c = chatActivityEnterView;
     }
 }

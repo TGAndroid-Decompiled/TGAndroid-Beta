@@ -1,6 +1,87 @@
 package defpackage;
-public interface k6e {
-    boolean zza(Class cls);
 
-    aae zzb(Class cls);
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaTrack;
+import com.google.android.gms.common.api.Scope;
+import com.google.android.gms.vision.face.internal.client.FaceParcel;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
+public final class k6e implements Parcelable.Creator {
+    public final byte a;
+
+    public k6e(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final java.lang.Object createFromParcel(android.os.Parcel r43) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k6e.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new e6e[i];
+            case 1:
+                return new j57[i];
+            case 2:
+                return new ml2[i];
+            case 3:
+                return new sp5[i];
+            case 4:
+                return new fvd[i];
+            case 5:
+                return new CommonWalletObject[i];
+            case 6:
+                return new st2[i];
+            case 7:
+                return new s60[i];
+            case 8:
+                return new ea[i];
+            case 9:
+                return new l57[i];
+            case 10:
+                return new e8e[i];
+            case 11:
+                return new n57[i];
+            case 12:
+                return new b67[i];
+            case 13:
+                return new t8e[i];
+            case 14:
+                return new c67[i];
+            case 15:
+                return new d67[i];
+            case 16:
+                return new gc7[i];
+            case 17:
+                return new MediaTrack[i];
+            case 18:
+                return new v6e[i];
+            case 19:
+                return new jb4[i];
+            case 20:
+                return new ig0[i];
+            case 21:
+                return new FaceParcel[i];
+            case 22:
+                return new ta6[i];
+            case 23:
+                return new ConnectionConfiguration[i];
+            case 24:
+                return new h7e[i];
+            case 25:
+                return new Scope[i];
+            case 26:
+                return new r60[i];
+            case 27:
+                return new ws[i];
+            case 28:
+                return new kee[i];
+            default:
+                return new DataItemAssetParcelable[i];
+        }
+    }
 }

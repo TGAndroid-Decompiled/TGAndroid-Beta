@@ -1,36 +1,31 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.List;
-public final class tz4 {
-    public final List a;
-    public final boolean b;
+import android.os.Build;
+public abstract class tz4 implements mw7 {
+    public static final String a;
 
-    public tz4(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (!list.isEmpty()) {
-            if (list.size() > 1) {
-                List<d53> list2 = list;
-                int i = 0;
-                if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                    for (d53 d53Var : list2) {
-                        if ((d53Var instanceof vz4) && (i = i + 1) < 0) {
-                            throw new ArithmeticException("Count overflow has happened.");
-                        }
-                    }
-                }
-                if (i > 0 && i != this.a.size()) {
-                    ji6.j("Digital Credential Option cannot be used with other credential option.");
-                    throw null;
-                }
-                for (d53 d53Var2 : this.a) {
-                }
-                return;
-            }
-            return;
+    static {
+        StringBuilder sb = new StringBuilder("android.media:");
+        int i = Build.VERSION.SDK_INT;
+        sb.append(i);
+        a = sb.toString();
+        ?? nz5Var = new nz5(4);
+        nz5Var.f("video/avc", "video/3gpp", "video/mp4v-es");
+        if (i >= 24) {
+            nz5Var.c("video/hevc");
         }
-        ji6.j("credentialOptions should not be empty");
-        throw null;
+        if (i >= 33) {
+            nz5Var.c("video/dolby-vision");
+        }
+        if (i >= 34) {
+            nz5Var.c("video/av01");
+        }
+        if (i >= 36) {
+            nz5Var.c("video/apv");
+        }
+        nz5Var.g();
+        Object[] objArr = {"audio/mp4a-latm", "audio/3gpp", "audio/amr-wb"};
+        ygf.a(3, objArr);
+        uz5.o(3, objArr);
     }
 }

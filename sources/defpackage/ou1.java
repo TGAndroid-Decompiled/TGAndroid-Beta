@@ -1,69 +1,63 @@
 package defpackage;
 
-import android.view.View;
-public final class ou1 extends so {
-    public final byte b;
-    public final nu1 c;
+import java.util.ArrayList;
+public final class ou1 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
 
-    public ou1(nu1 nu1Var, byte b) {
-        super("p2", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = nu1Var;
-                super("progress", (byte) 0);
-                return;
-            case 2:
-                this.c = nu1Var;
-                super("alpha", (byte) 0);
-                return;
-            default:
-                this.c = nu1Var;
-                return;
-        }
+    public ou1(l47 l47Var, int i, boolean z, yvc yvcVar) {
+        this.a = (byte) 8;
+        this.d = l47Var;
+        this.c = i;
+        this.b = z;
+        this.e = yvcVar;
     }
 
     @Override
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        nu1 nu1Var = this.c;
-        switch (b) {
-            case 0:
-                ((za7) obj).e = f;
-                View view = nu1Var.c.R.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                ((za7) obj).g = f;
-                View view2 = nu1Var.c.R.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    return;
-                }
-                return;
-            default:
-                ((za7) obj).f = f;
-                View view3 = nu1Var.c.R.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ou1.run():void");
     }
 
-    @Override
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((za7) obj).e);
-            case 1:
-                return Float.valueOf(((za7) obj).g);
-            default:
-                return Float.valueOf(((za7) obj).f);
-        }
+    public ou1(pu1 pu1Var, boolean z, ArrayList arrayList, int i) {
+        this.a = (byte) 0;
+        this.d = pu1Var;
+        this.b = z;
+        this.e = arrayList;
+        this.c = i;
+    }
+
+    public ou1(z4b z4bVar, boolean z, int i, bf2 bf2Var) {
+        this.a = (byte) 10;
+        this.d = z4bVar;
+        this.b = z;
+        this.c = i;
+        this.e = bf2Var;
+    }
+
+    public ou1(Object obj, int i, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.e = obj2;
+        this.b = z;
+    }
+
+    public ou1(Object obj, Object obj2, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = i;
+        this.b = z;
+    }
+
+    public ou1(Object obj, Object obj2, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = i;
     }
 }

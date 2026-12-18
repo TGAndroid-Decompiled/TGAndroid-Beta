@@ -1,100 +1,195 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.util.SparseArray;
-import android.view.View;
+import java.util.AbstractCollection;
 import java.util.ArrayList;
-import java.util.HashSet;
-public abstract class jsa extends mra {
-    public final HashSet l3;
-    public final ArrayList m3;
-    public final ArrayList n3;
-    public final ArrayList o3;
-    public TextPaint p3;
-    public StaticLayout q3;
-    public float r3;
-    public float s3;
-    public slc t3;
-    public int u3;
-    public final ArrayList v3;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.Set;
+public class jsa extends AbstractCollection implements Set {
+    public final Set a;
+    public final dz8 b;
 
-    public jsa(Context context) {
-        super(context, null);
-        this.l3 = new HashSet();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.o3 = new ArrayList();
-        this.v3 = new ArrayList();
+    public jsa(Set set, dz8 dz8Var) {
+        this.a = set;
+        this.b = dz8Var;
     }
 
-    public abstract boolean H1();
-
-    public boolean I1() {
-        return true;
+    @Override
+    public final boolean add(Object obj) {
+        nif.f(this.b.apply(obj));
+        return this.a.add(obj);
     }
 
-    public boolean J1() {
+    @Override
+    public final boolean addAll(Collection collection) {
+        for (Object obj : collection) {
+            nif.f(this.b.apply(obj));
+        }
+        return this.a.addAll(collection);
+    }
+
+    @Override
+    public final void clear() {
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        dz8 dz8Var = this.b;
+        if (z && (set instanceof List)) {
+            List list = (List) set;
+            dz8Var.getClass();
+            int i = 0;
+            for (int i2 = 0; i2 < list.size(); i2++) {
+                Object obj = list.get(i2);
+                if (!dz8Var.apply(obj)) {
+                    if (i2 > i) {
+                        try {
+                            list.set(i, obj);
+                        } catch (IllegalArgumentException unused) {
+                            kcf.d(list, dz8Var, i, i2);
+                            return;
+                        } catch (UnsupportedOperationException unused2) {
+                            kcf.d(list, dz8Var, i, i2);
+                            return;
+                        }
+                    }
+                    i++;
+                }
+            }
+            list.subList(i, list.size()).clear();
+            return;
+        }
+        Iterator it = set.iterator();
+        dz8Var.getClass();
+        while (it.hasNext()) {
+            if (dz8Var.apply(it.next())) {
+                it.remove();
+            }
+        }
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
+        }
+        if (!z) {
+            return false;
+        }
+        return this.b.apply(obj);
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        for (Object obj : collection) {
+            if (!contains(obj)) {
+                return false;
+            }
+        }
         return true;
     }
 
     @Override
-    public void dispatchDraw(android.graphics.Canvas r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jsa.dispatchDraw(android.graphics.Canvas):void");
+    public final boolean equals(Object obj) {
+        return vkf.a(this, obj);
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        of9 movingAdapter = getMovingAdapter();
-        if (J1() && getAdapter() == movingAdapter && H1() && (view instanceof wsa)) {
+    public final int hashCode() {
+        return vkf.c(this);
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return !kcf.a(this.a, this.b);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        dz8 dz8Var = this.b;
+        dz8Var.getClass();
+        return new g66(it, dz8Var);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        if (contains(obj) && this.a.remove(obj)) {
             return true;
         }
-        return super.drawChild(canvas, view, j);
+        return false;
     }
 
-    public int getAnimateToColumnsCount() {
-        return 3;
+    @Override
+    public final boolean removeAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
     }
 
-    public float getChangeColumnsProgress() {
-        return 0.0f;
+    @Override
+    public final boolean retainAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
     }
 
-    public int getColumnsCount() {
-        return 3;
+    @Override
+    public final int size() {
+        int i = 0;
+        for (Object obj : this.a) {
+            if (this.b.apply(obj)) {
+                i++;
+            }
+        }
+        return i;
     }
 
-    public SparseArray<Float> getMessageAlphaEnter() {
-        return null;
+    @Override
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            g66 g66Var = (g66) it;
+            if (g66Var.hasNext()) {
+                arrayList.add(g66Var.next());
+            } else {
+                return arrayList.toArray();
+            }
+        }
     }
 
-    public of9 getMovingAdapter() {
-        return null;
-    }
-
-    public int getPinchCenterPosition() {
-        return 0;
-    }
-
-    public of9 getSupportingAdapter() {
-        return null;
-    }
-
-    public mra getSupportingListView() {
-        return null;
-    }
-
-    public void G1(wsa wsaVar) {
-    }
-
-    public jsa(Context context, cyb cybVar) {
-        super(context, cybVar);
-        this.l3 = new HashSet();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.o3 = new ArrayList();
-        this.v3 = new ArrayList();
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            g66 g66Var = (g66) it;
+            if (g66Var.hasNext()) {
+                arrayList.add(g66Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
+        }
     }
 }

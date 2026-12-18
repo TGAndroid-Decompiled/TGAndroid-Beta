@@ -1,147 +1,65 @@
 package defpackage;
 
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class o2b implements cnc {
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_account;
+public final class o2b implements Runnable {
     public final byte a;
-    public final v4b b;
-    public final w25[] c;
+    public final q2b b;
 
-    public o2b(v4b v4bVar, w25[] w25VarArr, byte b) {
+    public o2b(q2b q2bVar, byte b) {
         this.a = b;
-        this.b = v4bVar;
-        this.c = w25VarArr;
+        this.b = q2bVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        w25[] w25VarArr = this.c;
+        q2b q2bVar = this.b;
         switch (b) {
             case 0:
-                Long l = (Long) obj;
-                w25 w25Var = w25VarArr[0];
-                if (w25Var != null) {
-                    w25Var.dismiss();
+                s2b s2bVar = q2bVar.a;
+                if (s2bVar.e()) {
+                    TL_account.inputSimBindDiagnosticEvent a = q2bVar.a("background");
+                    if (!s2bVar.g && s2bVar.e()) {
+                        s2bVar.c(a);
+                        s2bVar.j();
+                        return;
+                    }
+                    return;
                 }
-                this.b.J1(l.longValue());
+                return;
+            case 1:
+                q2bVar.b = null;
+                q2bVar.c = 0;
+                if (q2bVar.d != null) {
+                    Utilities.d.a(q2bVar.d);
+                    q2bVar.d = null;
+                }
+                s2b s2bVar2 = q2bVar.a;
+                s2bVar2.i = null;
+                s2bVar2.f = 0;
+                s2bVar2.e = 0;
+                if (!s2bVar2.g) {
+                    s2bVar2.a();
+                    return;
+                }
+                return;
+            case 2:
+                q2bVar.d = null;
+                s2b s2bVar3 = q2bVar.a;
+                if (s2bVar3.e()) {
+                    TL_account.inputSimBindDiagnosticEvent a2 = q2bVar.a("subscription_changed");
+                    if (!s2bVar3.g && s2bVar3.e()) {
+                        s2bVar3.c(a2);
+                        s2bVar3.j();
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                Long l2 = (Long) obj;
-                int i = (l2.longValue() > (-97L) ? 1 : (l2.longValue() == (-97L) ? 0 : -1));
-                v4b v4bVar = this.b;
-                if (i == 0) {
-                    w25 w25Var2 = w25VarArr[0];
-                    TL_stars.TL_starGiftUnique x1 = v4bVar.x1();
-                    if (v4bVar.B2() != null && x1 != null && !TextUtils.isEmpty(x1.slug)) {
-                        long e = ilc.h(v4bVar.a).e();
-                        TextView textView = new TextView(v4bVar.getContext());
-                        textView.setTextSize(1, 13.0f);
-                        int i2 = gyb.l5;
-                        izb.X(textView, i2, v4bVar.H0);
-                        textView.setGravity(17);
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
-                        spannableStringBuilder.setSpan(new th6(bm.M(160.0f), textView), 0, spannableStringBuilder.length(), 33);
-                        textView.setText(spannableStringBuilder);
-                        TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr = new TL_stars.starGiftDepositPayload[1];
-                        long[] jArr = new long[1];
-                        Runnable[] runnableArr = new Runnable[1];
-                        boolean[] zArr = new boolean[1];
-                        TL_stars.depositStarGift depositstargift = new TL_stars.depositStarGift();
-                        depositstargift.peer = oj7.s1(v4bVar.a).j1(e);
-                        depositstargift.slug = x1.slug;
-                        ConnectionsManager.getInstance(v4bVar.a).sendRequestTyped(depositstargift, new tc((byte) 0), new ha5(v4bVar, zArr, textView, stargiftdepositpayloadArr, runnableArr, jArr, (byte) 5));
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, v4bVar.H0, v4bVar.getContext());
-                        String M0 = ki6.M0(2131750056, null);
-                        de deVar = alertDialog$Builder.a;
-                        deVar.S = M0;
-                        deVar.U = ki6.M0(2131750054, null);
-                        TLRPC.User f = ilc.h(v4bVar.a).f();
-                        LinearLayout linearLayout = new LinearLayout(v4bVar.getContext());
-                        linearLayout.setOrientation(1);
-                        FrameLayout frameLayout = new FrameLayout(v4bVar.getContext());
-                        int M = bm.M(20.0f);
-                        int i3 = gyb.d5;
-                        ShapeDrawable Y = gyb.Y(M, gyb.p1(0.045f, gyb.u0(i3, v4bVar.H0)));
-                        ezb K = izb.K(0.045f, i3);
-                        cyb cybVar = v4bVar.H0;
-                        frameLayout.setBackground(Y);
-                        izb.j(frameLayout, Y, K, null, cybVar);
-                        mf0 mf0Var = new mf0(v4bVar.getContext());
-                        mf0Var.setRoundRadius(bm.M(21.0f));
-                        ad0 ad0Var = new ad0((cyb) null);
-                        ad0Var.q(f);
-                        mf0Var.g(f, ad0Var);
-                        frameLayout.addView(mf0Var, l3f.d(42, 42.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
-                        TextView textView2 = new TextView(v4bVar.getContext());
-                        zu2.r(textView2, 1, 16.0f);
-                        izb.X(textView2, i3, v4bVar.H0);
-                        textView2.setSingleLine();
-                        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                        textView2.setEllipsize(truncateAt);
-                        textView2.setText(ry3.m(wlc.r(f), textView2.getPaint().getFontMetricsInt(), false, null, 0));
-                        frameLayout.addView(textView2, l3f.d(-1, -2.0f, 51, 66.0f, 11.0f, 12.0f, 0.0f));
-                        TextView textView3 = new TextView(v4bVar.getContext());
-                        textView3.setTextSize(1, 14.0f);
-                        izb.X(textView3, i2, v4bVar.H0);
-                        textView3.setSingleLine();
-                        textView3.setEllipsize(truncateAt);
-                        if (f != null) {
-                            if (!TextUtils.isEmpty(f.phone)) {
-                                yf8 g = yf8.g();
-                                textView3.setText(g.f("+" + f.phone));
-                            } else if (wlc.p(f) != null) {
-                                textView3.setText("@" + wlc.p(f));
-                            }
-                        }
-                        frameLayout.addView(textView3, l3f.d(-1, -2.0f, 51, 66.0f, 33.0f, 12.0f, 0.0f));
-                        linearLayout.addView(frameLayout, l3f.k(20.0f, 0.0f, 20.0f, 16.0f, -1, 62));
-                        TextView textView4 = new TextView(v4bVar.getContext());
-                        textView4.setTextSize(1, 15.0f);
-                        izb.X(textView4, i3, v4bVar.H0);
-                        ss9.p(textView4, 17, null, 2131750057);
-                        linearLayout.addView(textView4, l3f.k(24.0f, 0.0f, 24.0f, 0.0f, -1, -2));
-                        LinearLayout linearLayout2 = new LinearLayout(v4bVar.getContext());
-                        linearLayout2.setOrientation(0);
-                        linearLayout2.setGravity(16);
-                        v4bVar.W0(linearLayout2, 2131232276, 14, i2, ki6.M0(2131748013, null), true);
-                        v4bVar.W0(linearLayout2, 2131231835, 14, i2, ki6.M0(2131746318, null), false);
-                        linearLayout.addView(linearLayout2, l3f.t(-2, -2, 1, 0, 7, 0, 3));
-                        linearLayout.addView(textView, l3f.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
-                        alertDialog$Builder.n(linearLayout);
-                        deVar.H = (byte) 20;
-                        alertDialog$Builder.j(ki6.M0(2131750058, null), new xp1(v4bVar, e, stargiftdepositpayloadArr, jArr, w25Var2));
-                        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-                        deVar.setOnDismissListener(new bg(zArr, runnableArr, (byte) 15));
-                        deVar.show();
-                        return;
-                    }
-                    return;
-                } else if (l2.longValue() != -99 && l2.longValue() != -98) {
-                    long longValue = l2.longValue();
-                    w25 w25Var3 = w25VarArr[0];
-                    TL_stars.TL_starGiftUnique x12 = v4bVar.x1();
-                    if (v4bVar.B2() != null && x12 != null && !TextUtils.isEmpty(x12.slug)) {
-                        de deVar2 = new de(3, v4bVar.H0, v4bVar.getContext());
-                        deVar2.r(300L);
-                        TL_stars.depositStarGift depositstargift2 = new TL_stars.depositStarGift();
-                        depositstargift2.peer = oj7.s1(v4bVar.a).j1(longValue);
-                        depositstargift2.slug = x12.slug;
-                        ConnectionsManager.getInstance(v4bVar.a).sendRequestTyped(depositstargift2, new tc((byte) 0), new so3(v4bVar, deVar2, w25Var3, longValue));
-                        return;
-                    }
-                    return;
-                } else {
-                    return;
-                }
+                q2bVar.a.i = q2bVar.a("login");
+                return;
         }
     }
 }

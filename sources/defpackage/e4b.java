@@ -1,40 +1,50 @@
 package defpackage;
+public final class e4b extends g06 {
+    public final transient Object d;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stars;
-public final class e4b extends b4b {
-    public final boolean c;
-    public final ImageReceiver d;
-
-    public e4b(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        m9b.f1(imageReceiver, stargiftattributemodel.document, 160);
+    public e4b(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
     @Override
-    public final void a() {
-        if (this.c) {
-            this.d.K();
-        }
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
     }
 
     @Override
-    public final boolean b() {
-        if (this.d.y() != null) {
-            return true;
-        }
+    public final uz5 f() {
+        return uz5.u(this.d);
+    }
+
+    @Override
+    public final int g(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override
+    public final boolean m() {
         return false;
     }
 
-    public e4b(mf0 mf0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = false;
-        this.d = mf0Var.getImageReceiver();
+    @Override
+    public final xsc iterator() {
+        return new l66(this.d);
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
+    public final String toString() {
+        return "[" + this.d.toString() + ']';
     }
 }

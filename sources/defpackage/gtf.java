@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class gtf {
+public final class gtf extends u4g {
 }

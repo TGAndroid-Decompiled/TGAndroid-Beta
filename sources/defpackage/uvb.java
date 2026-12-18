@@ -1,67 +1,64 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class uvb extends ReplacementSpan {
-    public ImageReceiver a;
-    public int b;
+import android.os.SystemClock;
+import j$.util.Objects;
+public final class uvb {
+    public final int a;
+    public Object b;
     public int c;
-    public final boolean d;
-    public final int e;
+    public int d;
+    public long e;
+    public boolean f;
+    public long g;
+    public final kb0 h;
 
-    public uvb(View view, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.b = i;
-        this.c = i2;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.K0 = true;
-        imageReceiver.f0(bitmap);
-        imageReceiver.p1 = new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN);
-        this.e = i4;
-        this.d = true;
+    public uvb(kb0 kb0Var, int i) {
+        this.h = kb0Var;
+        this.a = i;
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = this.b;
-        int i7 = this.c;
-        ImageReceiver imageReceiver = this.a;
-        canvas.save();
-        if (this.d) {
-            imageReceiver.i0((int) f, i4 - (i7 - this.e), i6, i7);
-        } else {
-            imageReceiver.i0((int) f, ft8.g(g37.x(4.0f, i5, i3), i7, 2, i3), i6, i7);
-        }
-        imageReceiver.h(canvas, null);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        int i3 = this.c;
-        if (fontMetricsInt != null) {
-            if (this.d) {
-                int i4 = this.e;
-                int i5 = -(i3 - i4);
-                fontMetricsInt.ascent = i5;
-                fontMetricsInt.top = i5;
-                fontMetricsInt.descent = i4;
-                fontMetricsInt.bottom = i4;
-            } else {
-                int M = ((-i3) / 2) - bm.M(4.0f);
-                fontMetricsInt.ascent = M;
-                fontMetricsInt.top = M;
-                int M2 = (i3 - (i3 / 2)) - bm.M(4.0f);
-                fontMetricsInt.descent = M2;
-                fontMetricsInt.bottom = M2;
+    public final void a() {
+        Object l;
+        kb0 kb0Var = this.h;
+        fzb fzbVar = (fzb) kb0Var.f;
+        vc4 vc4Var = (vc4) kb0Var.a;
+        if (!vc4Var.g()) {
+            if (this.f) {
+                fzbVar.i(2);
             }
+            this.f = false;
+            return;
         }
-        return this.b;
+        uac y0 = vc4Var.y0();
+        if (y0.p()) {
+            l = null;
+        } else {
+            l = y0.l(vc4Var.A());
+        }
+        int k0 = vc4Var.k0();
+        int L = vc4Var.L();
+        long k = vc4Var.k();
+        if (l != null && k0 == -1) {
+            k -= ovc.n0(y0.g(l, (rac) kb0Var.e).e);
+        }
+        ((dzb) kb0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.f;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
+            if (elapsedRealtime - this.g >= i) {
+                ((pc4) kb0Var.c).a.w1(new dc4(2, new xvb(2, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.f = true;
+        this.g = elapsedRealtime;
+        this.b = l;
+        this.c = k0;
+        this.d = L;
+        this.e = k;
+        fzbVar.i(2);
+        fzbVar.k(2, i);
     }
 }

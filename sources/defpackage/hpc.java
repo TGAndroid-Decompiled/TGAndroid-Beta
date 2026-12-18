@@ -1,149 +1,70 @@
 package defpackage;
-
-import android.content.Context;
-import android.hardware.display.DisplayManager;
-import android.os.Build;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import android.view.Surface;
 public final class hpc {
-    public final wt6 a;
-    public final mpc b;
-    public final short c;
-    public boolean d;
-    public long g;
-    public boolean i;
-    public boolean l;
-    public boolean m;
-    public int e = 0;
-    public long f = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public float j = 1.0f;
-    public crb k = crb.a;
+    public final byte[] a = new byte[10];
+    public boolean b;
+    public int c;
+    public long d;
+    public int e;
+    public int f;
+    public int g;
 
-    public hpc(Context context, wt6 wt6Var, long j) {
-        this.a = wt6Var;
-        this.c = (int) j;
-        this.b = new mpc(context);
+    public final void a(rkc rkcVar, qkc qkcVar) {
+        if (this.c > 0) {
+            rkcVar.a(this.d, this.e, this.f, this.g, qkcVar);
+            this.c = 0;
+        }
     }
 
-    public final int a(long r29, long r31, long r33, long r35, boolean r37, boolean r38, long r39, long r41, defpackage.a01 r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hpc.a(long, long, long, long, boolean, boolean, long, long, a01):int");
-    }
-
-    public final boolean b(boolean z) {
-        if (z && (this.e == 3 || (this.m && !this.l))) {
-            this.h = -9223372036854775807L;
-            return true;
-        } else if (this.h == -9223372036854775807L) {
-            return false;
+    public final void b(rkc rkcVar, long j, int i, int i2, int i3, qkc qkcVar) {
+        boolean z;
+        if (this.g <= i2 + i3) {
+            z = true;
         } else {
-            this.k.getClass();
-            if (SystemClock.elapsedRealtime() < this.h) {
-                return true;
+            z = false;
+        }
+        nif.p("TrueHD chunk samples must be contiguous in the sample queue.", z);
+        if (this.b) {
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            if (i4 == 0) {
+                this.d = j;
+                this.e = i;
+                this.f = 0;
             }
-            this.h = -9223372036854775807L;
-            return false;
+            this.f += i2;
+            this.g = i3;
+            if (i5 >= 16) {
+                a(rkcVar, qkcVar);
+            }
         }
     }
 
-    public final void c(boolean z) {
-        long j;
-        this.i = z;
-        long j2 = this.c;
-        if (j2 > 0) {
-            this.k.getClass();
-            j = SystemClock.elapsedRealtime() + j2;
-        } else {
-            j = -9223372036854775807L;
-        }
-        this.h = j;
-    }
-
-    public final void d() {
-        jpc jpcVar;
-        this.d = true;
-        this.k.getClass();
-        this.g = smc.T(SystemClock.elapsedRealtime());
-        mpc mpcVar = this.b;
-        mpcVar.d = true;
-        mpcVar.b();
-        if (!mpcVar.b) {
-            DisplayManager displayManager = (DisplayManager) mpcVar.a.getSystemService("display");
-            jpc jpcVar2 = null;
-            if (displayManager != null) {
-                try {
-                    Choreographer choreographer = Choreographer.getInstance();
-                    if (Build.VERSION.SDK_INT >= 33) {
-                        jpcVar = new lpc(choreographer, displayManager);
-                    } else {
-                        jpcVar = new jpc(choreographer, displayManager);
+    public final void c(qe4 qe4Var) {
+        char c;
+        if (!this.b) {
+            int i = 0;
+            byte[] bArr = this.a;
+            qe4Var.e(0, 10, bArr);
+            qe4Var.t();
+            if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
+                byte b = bArr[7];
+                if ((b & 254) == 186) {
+                    if ((b & 255) == 187) {
+                        i = 1;
                     }
-                    jpcVar2 = jpcVar;
-                } catch (RuntimeException e) {
-                    nqd.g("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
+                    if (i != 0) {
+                        c = '\t';
+                    } else {
+                        c = '\b';
+                    }
+                    i = 40 << ((bArr[c] >> 4) & 7);
                 }
             }
-            mpcVar.c = jpcVar2;
-            mpcVar.b = true;
-        }
-        jpc jpcVar3 = mpcVar.c;
-        if (jpcVar3 != null) {
-            jpcVar3.a();
-        }
-        mpcVar.c(false);
-    }
-
-    public final void e(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    this.e = Math.min(this.e, 2);
-                } else {
-                    vrb.a();
-                    return;
-                }
-            } else {
-                this.e = 0;
+            if (i == 0) {
+                return;
             }
-        } else {
-            this.e = 1;
+            this.b = true;
         }
-        this.b.b();
-    }
-
-    public final void f(Surface surface) {
-        boolean z;
-        if (surface != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.l = z;
-        this.m = false;
-        mpc mpcVar = this.b;
-        if (mpcVar.e != surface) {
-            mpcVar.a();
-            mpcVar.e = surface;
-            mpcVar.c(true);
-        }
-        this.e = Math.min(this.e, 1);
-    }
-
-    public final void g(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        o7f.f(z);
-        if (f == this.j) {
-            return;
-        }
-        this.j = f;
-        mpc mpcVar = this.b;
-        mpcVar.h = f;
-        mpcVar.c(false);
     }
 }

@@ -1,10 +1,6 @@
 package defpackage;
 
-import java.io.Closeable;
-public final class erd implements Closeable {
-    public static final erd a = new Object();
-
-    @Override
-    public final void close() {
-    }
+import android.os.IBinder;
+public interface erd {
+    Object a(IBinder iBinder);
 }

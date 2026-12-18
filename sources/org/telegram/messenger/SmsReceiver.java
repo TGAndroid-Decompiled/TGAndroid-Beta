@@ -19,8 +19,8 @@ public class SmsReceiver extends BroadcastReceiver {
                 SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
                 String string = sharedPreferences.getString("sms_hash", null);
                 if ("com.google.android.gms.auth.api.phone.SMS_RETRIEVED".equals(intent.getAction())) {
-                    synchronized (bm.k) {
-                        z = bm.j;
+                    synchronized (cm.k) {
+                        z = cm.j;
                     }
                     if (z) {
                         str = (String) intent.getExtras().get("com.google.android.gms.auth.api.phone.EXTRA_SMS_MESSAGE");
@@ -37,12 +37,12 @@ public class SmsReceiver extends BroadcastReceiver {
                                 SharedPreferences.Editor edit = sharedPreferences.edit();
                                 edit.putString("sms_hash_code", string + "|" + replace).commit();
                             }
-                            bm.f3(new ix2(replace, (byte) 7));
+                            cm.f3(new my2(replace, (byte) 7));
                         }
                     }
                 }
             } catch (Throwable th) {
-                cg4.g(th, true);
+                pj4.g(th, true);
             }
         }
     }

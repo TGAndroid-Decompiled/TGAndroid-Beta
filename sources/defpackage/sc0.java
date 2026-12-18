@@ -1,39 +1,38 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class sc0 {
-    public int a;
-    public boolean b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class sc0 implements Runnable {
+    public final byte a;
+    public final id0 b;
 
-    public final sc0 a() {
-        ?? obj = new Object();
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.b = this.b;
-        return obj;
+    public sc0(id0 id0Var, byte b) {
+        this.a = b;
+        this.b = id0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        id0 id0Var = this.b;
+        switch (b) {
+            case 0:
+                if (!id0Var.W) {
+                    if (id0Var.Q > 0.0f) {
+                        if (id0Var.P != null) {
+                            id0Var.I = 1.0f;
+                            id0Var.J = true;
+                        }
+                        cm.w1(id0Var.fragmentView);
+                        return;
+                    }
+                    id0Var.u0(!id0Var.a.w, true, false);
+                    return;
+                }
+                return;
+            default:
+                id0Var.getClass();
+                id0Var.presentFragment(new PremiumPreviewFragment(0, "avatar"));
+                return;
         }
-        if (!(obj instanceof sc0)) {
-            return false;
-        }
-        sc0 sc0Var = (sc0) obj;
-        if (this.c == sc0Var.c && this.d == sc0Var.d && this.e == sc0Var.e && this.f == sc0Var.f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f));
     }
 }

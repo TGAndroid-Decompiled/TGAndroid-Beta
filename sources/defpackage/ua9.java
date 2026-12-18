@@ -1,9 +1,15 @@
 package defpackage;
+public final class ua9 implements wd {
+    public final za9 a;
+    public final String b;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class ua9 extends CharacterStyle {
+    public ua9(za9 za9Var, String str) {
+        this.a = za9Var;
+        this.b = str;
+    }
+
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
+    public final void p(ee eeVar, int i) {
+        this.a.t0(this.b);
     }
 }

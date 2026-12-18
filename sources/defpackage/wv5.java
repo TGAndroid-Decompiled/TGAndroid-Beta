@@ -1,9 +1,19 @@
 package defpackage;
-public final class wv5 extends rl0 {
-    public String g;
 
-    @Override
-    public final void a(n1e n1eVar) {
-        n1eVar.j(this);
-    }
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+public interface wv5 {
+    void a(float f);
+
+    void b(ActionBarLayout actionBarLayout, boolean z);
+
+    void e(int[] iArr);
+
+    boolean h(e eVar, ActionBarLayout actionBarLayout);
+
+    boolean j();
+
+    boolean k(ActionBarLayout actionBarLayout);
+
+    boolean l(ActionBarLayout actionBarLayout, xv5 xv5Var);
 }

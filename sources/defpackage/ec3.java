@@ -1,20 +1,20 @@
 package defpackage;
+public final class ec3 extends w03 {
+    public pc3 a;
+    public lw7 b;
+    public Object c;
+    public final pc3 d;
+    public int e;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class ec3 extends wna {
-    public final fc3 Q2;
-
-    public ec3(fc3 fc3Var, Activity activity, String str) {
-        super(activity, null, str, false, null, false, null);
-        this.Q2 = fc3Var;
+    public ec3(pc3 pc3Var, w03 w03Var) {
+        super(w03Var);
+        this.d = pc3Var;
     }
 
     @Override
-    public final void G0(wo6 wo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        bm.g3(new ty2(this, wo6Var, i), 250L);
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.e(this);
     }
 }

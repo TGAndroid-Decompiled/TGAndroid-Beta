@@ -1,135 +1,128 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class k77 extends ViewGroup {
-    public final GestureDetector a;
-    private final Path b;
-    public final RectF c;
-    public boolean d;
-    public final l77 e;
+import android.widget.ImageButton;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Collections;
+public final class k77 extends eq {
+    public h87 H;
+    public final long I;
+    public long J;
+    public final c1 K;
+    public final j87 f;
+    public final l67 h;
+    public final Context n;
+    public b87 r;
+    public ArrayList s;
+    public j77 w;
+    public RecyclerView x;
+    public boolean y;
 
-    public k77(l77 l77Var, Context context) {
-        super(context);
-        this.e = l77Var;
-        this.a = new GestureDetector(getContext(), new qo3(this, (byte) 1));
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = true;
+    public k77(android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k77.<init>(android.content.Context):void");
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        this.e.c.draw(canvas);
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int height = getHeight();
-        l77 l77Var = this.e;
-        int i5 = l77Var.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = l77Var.f;
-        int i6 = l77Var.b;
-        int c = (height - l77Var.c()) / 2;
-        int width = getWidth();
-        n29 n29Var = l77Var.h;
-        int measuredWidth = (width - n29Var.getMeasuredWidth()) / 2;
-        n29Var.layout(measuredWidth, c, n29Var.getMeasuredWidth() + measuredWidth, n29Var.getMeasuredHeight() + c);
-        i77 i77Var = l77Var.n;
-        i77Var.layout(n29Var.getLeft(), n29Var.getTop(), n29Var.getRight(), i77Var.getMeasuredHeight() + n29Var.getTop());
-        int v = ss9.v(12.0f, n29Var.getMeasuredHeight(), c);
-        TextView textView = l77Var.d;
-        textView.layout(bm.M(16.0f) + n29Var.getLeft(), v, n29Var.getRight() - bm.M(16.0f), textView.getMeasuredHeight() + v);
-        int measuredHeight = textView.getMeasuredHeight() + v;
-        TextView textView2 = l77Var.e;
-        int i7 = 8;
-        if (textView2.getVisibility() != 8) {
-            int M = bm.M(4.0f) + measuredHeight;
-            textView2.layout(textView.getLeft(), M, textView.getRight(), textView2.getMeasuredHeight() + M);
-            measuredHeight = textView2.getMeasuredHeight() + M;
-        }
-        int M2 = bm.M(12.0f) + measuredHeight;
-        l77Var.c.setBounds(n29Var.getLeft() - i6, n29Var.getTop() - i5, n29Var.getRight() + i6, i5 + M2);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.layout((n29Var.getRight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + i6, M2, n29Var.getRight() + i6, actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight() + M2);
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getBottom() < i4) {
-            i7 = 0;
-        }
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setVisibility(i7);
-        int M3 = bm.M(6.0f);
-        RectF rectF = this.c;
-        rectF.set(n29Var.getLeft(), n29Var.getTop(), n29Var.getRight(), n29Var.getTop() + (M3 << 1));
-        this.b.reset();
-        Path path = this.b;
-        float f = M3;
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, f, f, direction);
-        rectF.set(i, n29Var.getTop() + M3, i3, i4);
-        this.b.addRect(rectF, direction);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setWillNotDraw(false);
-        super.onMeasure(i, i2);
-        int min = Math.min(Math.min(getMeasuredWidth(), getMeasuredHeight()), (int) (getMeasuredHeight() * 0.66d)) - (bm.M(12.0f) << 1);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE);
-        l77 l77Var = this.e;
-        n29 n29Var = l77Var.h;
-        n29Var.measure(makeMeasureSpec, makeMeasureSpec);
-        l77Var.n.measure(makeMeasureSpec, makeMeasureSpec);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(min - (bm.M(16.0f) << 1), 1073741824);
-        l77Var.d.measure(makeMeasureSpec2, 0);
-        l77Var.e.measure(makeMeasureSpec2, 0);
-        l77Var.f.measure(View.MeasureSpec.makeMeasureSpec(n29Var.getMeasuredWidth() + (l77Var.b << 1), Integer.MIN_VALUE), 0);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Point point = bm.q;
-        int i5 = point.x;
-        int i6 = point.y;
-        l77 l77Var = this.e;
-        if (i5 > i6) {
-            super/*android.app.Dialog*/.dismiss();
-        }
-        if (i != i3 && i2 != i4) {
-            if (!this.d) {
-                l77Var.f();
+    public final void e() {
+        if (this.H == null && this.y) {
+            this.f.getClass();
+            j87.b();
+            ArrayList arrayList = new ArrayList(j87.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
+                }
+                h87 h87Var = (h87) arrayList.get(i);
+                if (h87Var.d() || !h87Var.g || !h87Var.h(this.r)) {
+                    arrayList.remove(i);
+                }
+                size = i;
             }
-            this.d = false;
+            Collections.sort(arrayList, n67.c);
+            long uptimeMillis = SystemClock.uptimeMillis() - this.J;
+            long j = this.I;
+            if (uptimeMillis >= j) {
+                this.J = SystemClock.uptimeMillis();
+                this.s.clear();
+                this.s.addAll(arrayList);
+                this.w.D();
+                return;
+            }
+            c1 c1Var = this.K;
+            c1Var.removeMessages(1);
+            c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.J + j);
         }
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.onTouchEvent(motionEvent);
+    public final void f(b87 b87Var) {
+        if (b87Var != null) {
+            if (!this.r.equals(b87Var)) {
+                this.r = b87Var;
+                if (this.y) {
+                    j87 j87Var = this.f;
+                    l67 l67Var = this.h;
+                    j87Var.h(l67Var);
+                    j87Var.a(b87Var, l67Var, 1);
+                }
+                e();
+                return;
+            }
+            return;
+        }
+        nn6.k("selector must not be null");
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.e.c && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y = true;
+        this.f.a(this.r, this.h, 1);
+        e();
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        int i;
+        int a;
+        super.onCreate(bundle);
+        setContentView(2131492932);
+        View decorView = getWindow().getDecorView();
+        Context context = this.n;
+        if (nff.h(context)) {
+            i = 2131099761;
+        } else {
+            i = 2131099760;
         }
-        return true;
+        decorView.setBackgroundColor(context.getColor(i));
+        this.s = new ArrayList();
+        ((ImageButton) findViewById(2131296567)).setOnClickListener(new h6(this, (byte) 9));
+        this.w = new j77(this);
+        RecyclerView recyclerView = (RecyclerView) findViewById(2131296569);
+        this.x = recyclerView;
+        recyclerView.setAdapter(this.w);
+        this.x.setLayoutManager(new ug6());
+        int i2 = -1;
+        if (!context.getResources().getBoolean(2131034115)) {
+            a = -1;
+        } else {
+            a = mff.a(context);
+        }
+        if (context.getResources().getBoolean(2131034115)) {
+            i2 = -2;
+        }
+        getWindow().setLayout(a, i2);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.y = false;
+        this.f.h(this.h);
+        this.K.removeMessages(1);
     }
 }

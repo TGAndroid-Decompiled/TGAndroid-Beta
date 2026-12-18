@@ -1,66 +1,25 @@
 package defpackage;
-public final class bq0 extends i4e {
+
+import org.telegram.tgnet.tl.TL_stories;
+public final class bq0 implements yvc {
     public final byte a;
-    public final Object b;
+    public final kq0 b;
 
-    public bq0(Object obj, byte b) {
+    public bq0(kq0 kq0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = kq0Var;
     }
 
     @Override
-    public final void a(int i, CharSequence charSequence) {
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.b;
+        kq0 kq0Var = this.b;
         switch (b) {
             case 0:
-                cg4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                dq0 dq0Var = (dq0) obj;
-                xg2 xg2Var = dq0Var.j;
-                if (xg2Var != null) {
-                    dq0Var.j = null;
-                    xg2Var.a(Boolean.FALSE, null);
-                    return;
-                }
+                kq0Var.Y = (cj1) obj;
                 return;
             default:
-                cg4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                ((w78) obj).o(true);
-                return;
-        }
-    }
-
-    @Override
-    public final void b() {
-        switch (this.a) {
-            case 0:
-                cg4.b("BotBiometry onAuthenticationFailed");
-                return;
-            default:
-                cg4.b("PasscodeView onAuthenticationFailed");
-                ((w78) this.b).o(true);
-                return;
-        }
-    }
-
-    @Override
-    public final void c(qk0 qk0Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                cg4.b("BotBiometry onAuthenticationSucceeded");
-                dq0 dq0Var = (dq0) obj;
-                xg2 xg2Var = dq0Var.j;
-                if (xg2Var != null) {
-                    dq0Var.j = null;
-                    xg2Var.a(Boolean.TRUE, qk0Var);
-                    return;
-                }
-                return;
-            default:
-                cg4.b("PasscodeView onAuthenticationSucceeded");
-                ((w78) obj).n(true);
+                cm.f3(new n40(kq0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 16));
                 return;
         }
     }

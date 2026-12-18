@@ -1,17 +1,8 @@
 package defpackage;
-public final class coe implements iz7 {
-    public static final coe a = new Object();
+public abstract class coe {
+    public static final qtd a = new Object();
 
     static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        j0f j0fVar = j0f.c;
     }
 }

@@ -1,38 +1,27 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
-public abstract class lgc {
-    public String[] a = new String[0];
+import org.telegram.ui.ActionBar.e;
+public final class lgc implements Runnable {
+    public final byte a;
+    public final qgc b;
 
-    public boolean a() {
-        return false;
+    public lgc(qgc qgcVar, byte b) {
+        this.a = b;
+        this.b = qgcVar;
     }
 
-    public String[] b() {
-        return this.a;
-    }
-
-    public boolean c() {
-        return false;
-    }
-
-    public boolean d(egc egcVar, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean e(egc egcVar, jc9 jc9Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        qgc qgcVar = this.b;
+        switch (b) {
+            case 0:
+                new m09((e) qgcVar, 11, false).show();
+                return;
+            default:
+                qgcVar.e.requestFocus();
+                cm.H3(qgcVar.e);
+                return;
+        }
     }
 }

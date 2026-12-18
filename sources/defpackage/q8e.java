@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class q8e {
-    public static final j8e a;
-    public static final j8e b;
+public final class q8e implements j58 {
+    public static final q8e a = new Object();
 
     static {
-        j8e j8eVar = null;
-        try {
-            j8eVar = (j8e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        a = j8eVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

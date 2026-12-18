@@ -1,41 +1,40 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
+import java.util.ArrayList;
 public final class cdb implements Runnable {
     public final byte a;
-    public final ldb b;
+    public final ddb b;
 
-    public cdb(ldb ldbVar, byte b) {
+    public cdb(ddb ddbVar, byte b) {
         this.a = b;
-        this.b = ldbVar;
+        this.b = ddbVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ldb ldbVar = this.b;
+        int i = 0;
+        ddb ddbVar = this.b;
         switch (b) {
             case 0:
-                pxb pxbVar = ldbVar.T;
-                if (pxbVar != null) {
-                    ldbVar.T = null;
-                    ldbVar.removeView(pxbVar);
-                    return;
-                }
+                ddbVar.r = false;
+                ddbVar.invalidate();
+                ddbVar.a();
+                ddbVar.c();
+                return;
+            case 1:
+                ddbVar.invalidate();
                 return;
             default:
-                jdb jdbVar = ldbVar.a0;
-                if (jdbVar != null) {
-                    if (jdbVar.r != null) {
-                        MediaController.y().c(ldbVar.a0.r);
-                        xf4.H(ldbVar.a).b(ldbVar.a0.b, false);
-                        ldbVar.a0.getClass();
-                    }
-                    ldbVar.a0.a();
-                    ldbVar.a0 = null;
+                ddbVar.setMessageCell(null);
+                ArrayList arrayList = ddbVar.N;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((bi9) obj).y(true);
                 }
-                ldbVar.e0.a();
-                ldbVar.e0 = null;
+                arrayList.clear();
                 return;
         }
     }

@@ -1,46 +1,30 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class d72 implements ug9 {
+import org.telegram.tgnet.TLRPC;
+public final class d72 implements ck {
     public final byte a;
-    public final Object b;
+    public final k72 b;
+    public final TLRPC.TL_messageMediaVenue c;
 
-    public d72(Object obj, byte b) {
+    public d72(k72 k72Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = k72Var;
+        this.c = tL_messageMediaVenue;
     }
 
     @Override
-    public final void b(View view) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                ((o45) this.b).i++;
-                return;
-        }
-    }
-
-    @Override
-    public final void c(View view) {
+    public final void B(int i, int i2, boolean z) {
         byte b = this.a;
-        Object obj = this.b;
+        k72 k72Var = this.b;
         switch (b) {
             case 0:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                if ((view instanceof wg8) && (view.getTag() instanceof Integer)) {
-                    chatAttachAlertPhotoLayout.S.L((wg8) view, ((Integer) view.getTag()).intValue());
-                }
-                boolean z = ChatAttachAlertPhotoLayout.W1;
-                chatAttachAlertPhotoLayout.W0(view, chatAttachAlertPhotoLayout.s0());
+                k72Var.I0.b(this.c, k72Var.J0, z, i, 0L);
+                k72Var.d.V(true);
                 return;
             default:
-                ((o45) obj).i++;
+                k72Var.I0.b(this.c, k72Var.J0, z, i, 0L);
+                k72Var.d.V(true);
                 return;
         }
-    }
-
-    private final void a(View view) {
     }
 }

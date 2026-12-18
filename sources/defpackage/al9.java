@@ -1,9 +1,21 @@
 package defpackage;
+public abstract class al9 extends Exception {
+    public static final boolean a;
+    public static final StackTraceElement[] b;
 
-import java.util.concurrent.ThreadFactory;
-public final class al9 implements ThreadFactory {
+    static {
+        boolean z;
+        if (System.getProperty("surefire.test.class.path") != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a = z;
+        b = new StackTraceElement[0];
+    }
+
     @Override
-    public final Thread newThread(Runnable runnable) {
-        return new zk9(runnable);
+    public final synchronized Throwable fillInStackTrace() {
+        return null;
     }
 }

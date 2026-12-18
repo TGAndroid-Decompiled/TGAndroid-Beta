@@ -1,67 +1,15 @@
 package defpackage;
+public final class sxa extends zp {
+    public final qxa c;
+    public final m0b d;
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import javax.net.SocketFactory;
-public final class sxa {
-    public final SocketFactory a;
-    public final ua b;
-    public final short c;
-    public final int d;
-    public final short e;
-
-    public sxa(SocketFactory socketFactory, ua uaVar, int i, int i2, int i3) {
-        this.a = socketFactory;
-        this.b = uaVar;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    public sxa(m0b m0bVar, qxa qxaVar) {
+        this.d = m0bVar;
+        this.c = qxaVar;
     }
 
-    public final Socket a(InetAddress[] inetAddressArr) {
-        ?? obj = new Object();
-        ArrayList arrayList = new ArrayList(inetAddressArr.length);
-        int length = inetAddressArr.length;
-        int i = 0;
-        qd qdVar = null;
-        short s = 0;
-        int i2 = 0;
-        while (i2 < length) {
-            InetAddress inetAddress = inetAddressArr[i2];
-            int i3 = this.d;
-            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
-                int i4 = s + this.e;
-                qd qdVar2 = new qd(i4, (byte) 16);
-                arrayList.add(new rxa(obj, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, qdVar, qdVar2));
-                qdVar = qdVar2;
-                s = i4;
-            }
-            i2++;
-            s = s;
-        }
-        obj.b = arrayList;
-        obj.a = new CountDownLatch(((ArrayList) obj.b).size());
-        ArrayList arrayList2 = (ArrayList) obj.b;
-        int size = arrayList2.size();
-        while (i < size) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ((rxa) obj2).start();
-        }
-        ((CountDownLatch) obj.a).await();
-        Socket socket = (Socket) obj.c;
-        if (socket != null) {
-            return socket;
-        }
-        Exception exc = (Exception) obj.d;
-        if (exc != null) {
-            throw exc;
-        }
-        throw new y9d(44, "No viable interface to connect");
+    @Override
+    public final int i(int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sxa.i(int):int");
     }
 }

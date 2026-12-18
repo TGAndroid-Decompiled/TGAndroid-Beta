@@ -1,81 +1,94 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.android.gms.tasks.TaskExecutors;
-import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
+import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
-import java.util.concurrent.Executor;
-public final class cn7 {
-    public static final Object b = new Object();
-    public static cn7 c;
-    public it2 a;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class cn7 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public static cn7 c() {
-        boolean z;
-        cn7 cn7Var;
-        synchronized (b) {
-            if (c != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            n7f.j("MlKitContext has not been initialized", z);
-            cn7Var = c;
-            n7f.h(cn7Var);
-        }
-        return cn7Var;
+    public cn7(ep7 ep7Var, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_channels_editAdmin tL_channels_editAdmin, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = ep7Var;
+        this.f = tL_error;
+        this.d = eVar;
+        this.h = tL_channels_editAdmin;
+        this.b = z;
+        this.c = z2;
     }
 
-    public static void d(Context context) {
-        synchronized (b) {
-            e(context, TaskExecutors.MAIN_THREAD);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.h;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                ek.c0(((ep7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLRPC.TL_channels_editAdmin) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
+                return;
+            case 1:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
+                e eVar = (e) obj2;
+                e eVar2 = (e) obj;
+                Drawable drawable = ActionBarLayout.z1;
+                if (z2) {
+                    actionBarLayout.h = true;
+                    actionBarLayout.N = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                    actionBarLayout.e0 = false;
+                    actionBarLayout.s.setScaleX(1.0f);
+                    actionBarLayout.s.setScaleY(1.0f);
+                } else {
+                    actionBarLayout.U(eVar, z);
+                    actionBarLayout.s.setTranslationX(0.0f);
+                }
+                if (eVar != null) {
+                    eVar.onTransitionAnimationEnd(false, false);
+                }
+                eVar2.onTransitionAnimationEnd(true, false);
+                eVar2.onBecomeFullyVisible();
+                return;
+            case 2:
+                ((t38) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
+                return;
+            default:
+                ((TwoStepVerificationActivity) obj4).s0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
+                return;
         }
     }
 
-    public static cn7 e(Context context, Executor executor) {
-        boolean z;
-        cn7 cn7Var;
-        synchronized (b) {
-            if (c == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            n7f.j("MlKitContext is already initialized", z);
-            ?? obj = new Object();
-            c = obj;
-            Context applicationContext = context.getApplicationContext();
-            if (applicationContext != null) {
-                context = applicationContext;
-            }
-            ArrayList A = new x37(context, new pv2(MlKitComponentDiscoveryService.class), false, (byte) 15).A();
-            ArrayList arrayList = new ArrayList();
-            ArrayList arrayList2 = new ArrayList();
-            p32 p32Var = ft2.q;
-            arrayList.addAll(A);
-            arrayList2.add(qs2.c(context, Context.class, new Class[0]));
-            arrayList2.add(qs2.c(obj, cn7.class, new Class[0]));
-            it2 it2Var = new it2(executor, arrayList, arrayList2, p32Var);
-            obj.a = it2Var;
-            it2Var.n(true);
-            cn7Var = c;
-        }
-        return cn7Var;
+    public cn7(r18 r18Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
+        this.a = b;
+        this.e = r18Var;
+        this.f = obj;
+        this.d = obj2;
+        this.b = z;
+        this.c = z2;
+        this.h = obj3;
     }
 
-    public final Object a(Class cls) {
-        boolean z;
-        if (c == this) {
-            z = true;
-        } else {
-            z = false;
-        }
-        n7f.j("MlKitContext has been deleted", z);
-        n7f.h(this.a);
-        return this.a.a(cls);
-    }
-
-    public final Context b() {
-        return (Context) a(Context.class);
+    public cn7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
+        this.a = (byte) 1;
+        this.e = actionBarLayout;
+        this.b = z;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = z2;
+        this.d = eVar;
+        this.h = eVar2;
     }
 }

@@ -1,16 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-public final class zj4 extends rb6 {
-    public final wh2 r;
+import java.io.FileInputStream;
+public final class zj4 extends w03 {
+    public Object a;
+    public FileInputStream b;
+    public Object c;
+    public final ak4 d;
+    public int e;
 
-    public zj4(wh2 wh2Var, Context context) {
-        super(context);
-        this.r = wh2Var;
+    public zj4(ak4 ak4Var, w03 w03Var) {
+        super(w03Var);
+        this.d = ak4Var;
     }
 
     @Override
-    public final void g(android.view.View r6, defpackage.ch9 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zj4.g(android.view.View, ch9):void");
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return ak4.a(this.d, this);
     }
 }

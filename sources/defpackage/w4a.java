@@ -1,83 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class w4a extends fue {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final ArrayList f;
-    public final int g;
-    public final int h;
-    public final ArrayList i;
-    public final a5a j;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.messenger.camera.CameraView;
+public final class w4a extends CameraView {
+    private final Path a;
+    public final x4a b;
 
-    public w4a(a5a a5aVar, int i, int i2, int i3, int i4, int i5, ArrayList arrayList, int i6, int i7, ArrayList arrayList2) {
-        this.j = a5aVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = arrayList;
-        this.g = i6;
-        this.h = i7;
-        this.i = arrayList2;
+    public w4a(x4a x4aVar, Context context) {
+        super(context, true, false);
+        this.b = x4aVar;
+        this.a = new Path();
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        db7 db7Var;
-        a5a a5aVar = this.j;
-        if (i >= 0 && i2 >= 0) {
-            if (i != this.b || i2 != a5aVar.s) {
-                if (i == this.c && i2 == a5aVar.y) {
-                    return true;
-                }
-            } else {
-                return true;
-            }
-        }
-        db7 db7Var2 = null;
-        int i3 = this.d;
-        if (i >= i3 && i < this.e) {
-            db7Var = (db7) this.f.get(i - i3);
-        } else {
-            int i4 = this.g;
-            if (i >= i4 && i < this.h) {
-                db7Var = (db7) this.i.get(i - i4);
-            } else {
-                db7Var = null;
-            }
-        }
-        int i5 = a5aVar.w;
-        if (i2 >= i5 && i2 < a5aVar.x) {
-            db7Var2 = (db7) a5aVar.e.get(i2 - i5);
-        } else {
-            int i6 = a5aVar.E;
-            if (i2 >= i6 && i2 < a5aVar.F) {
-                db7Var2 = (db7) a5aVar.f.get(i2 - i6);
-            }
-        }
-        if (db7Var2 != null && db7Var != null && db7Var2.F0() != null && db7Var.F0() != null && db7Var2.F0().id == db7Var.F0().id) {
-            return true;
-        }
-        return false;
+    public final void receivedAmplitude(double d) {
+        ((be1) this.b).J.setAmplitude(d);
     }
 
     @Override
-    public final int c() {
-        return this.j.r;
-    }
-
-    @Override
-    public final int d() {
-        return this.a;
+    public final boolean square() {
+        return true;
     }
 }

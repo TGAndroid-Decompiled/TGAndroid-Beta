@@ -1,65 +1,52 @@
 package defpackage;
 
+import android.content.SharedPreferences;
 import android.util.Log;
-public final class qa3 extends fqb implements jw4 {
-    public final byte a;
-    public Object b;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class qa3 {
+    public final SharedPreferences a;
+    public final aq4 b;
+    public final Object c;
+    public TaskCompletionSource d;
+    public boolean e;
+    public boolean f;
+    public Boolean g;
+    public final TaskCompletionSource h;
 
-    public qa3(tia tiaVar, qz2 qz2Var) {
-        super(2, qz2Var);
-        this.a = (byte) 2;
-        this.b = tiaVar;
+    public qa3(defpackage.aq4 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qa3.<init>(aq4):void");
     }
 
-    @Override
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        switch (this.a) {
-            case 0:
-                qa3 qa3Var = new qa3(2, qz2Var, (byte) 0);
-                qa3Var.b = obj;
-                return qa3Var;
-            case 1:
-                qa3 qa3Var2 = new qa3(2, qz2Var, (byte) 1);
-                qa3Var2.b = obj;
-                return qa3Var2;
-            default:
-                return new qa3((tia) this.b, qz2Var);
+    public final synchronized boolean a() {
+        boolean z;
+        String str;
+        String str2;
+        Boolean bool = this.g;
+        if (bool != null) {
+            z = bool.booleanValue();
+        } else {
+            try {
+                z = this.b.h();
+            } catch (IllegalStateException unused) {
+                z = false;
+            }
         }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        qjc qjcVar = qjc.a;
-        switch (b) {
-            case 0:
-                return ((qa3) create((hab) obj, (qz2) obj2)).invokeSuspend(qjcVar);
-            case 1:
-                ((qa3) create((String) obj, (qz2) obj2)).invokeSuspend(qjcVar);
-                return qjcVar;
-            default:
-                return ((qa3) create((tia) obj, (qz2) obj2)).invokeSuspend(qjcVar);
+        if (z) {
+            str = "ENABLED";
+        } else {
+            str = "DISABLED";
         }
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        switch (this.a) {
-            case 0:
-                e9f.b(obj);
-                return Boolean.valueOf(!(((hab) this.b) instanceof tl4));
-            case 1:
-                e9f.b(obj);
-                Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return qjc.a;
-            default:
-                e9f.b(obj);
-                return (tia) this.b;
+        if (this.g == null) {
+            str2 = "global Firebase setting";
+        } else if (this.f) {
+            str2 = "firebase_crashlytics_collection_enabled manifest flag";
+        } else {
+            str2 = "API";
         }
-    }
-
-    public qa3(int i, qz2 qz2Var, byte b) {
-        super(i, qz2Var);
-        this.a = b;
+        String j = y40.j("Crashlytics automatic data collection ", str, " by ", str2, ".");
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", j, null);
+        }
+        return z;
     }
 }

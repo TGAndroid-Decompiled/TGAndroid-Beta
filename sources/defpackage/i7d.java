@@ -1,8 +1,19 @@
 package defpackage;
-public interface i7d {
-    boolean a(yd3 yd3Var, long j);
 
-    void b(long j);
+import org.webrtc.VideoFrame;
+public abstract class i7d {
+    public static final int[] a;
 
-    void c(int i, long j);
+    static {
+        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
+        a = iArr;
+        try {
+            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+    }
 }

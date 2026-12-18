@@ -1,181 +1,166 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcelable;
-import android.util.Size;
-import android.util.SizeF;
-import android.util.SparseArray;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.SweepGradient;
+import android.os.Build;
 public final class o2a {
-    public static final Class[] f = {Boolean.TYPE, boolean[].class, Double.TYPE, double[].class, Integer.TYPE, int[].class, Long.TYPE, long[].class, String.class, String[].class, Binder.class, Bundle.class, Byte.TYPE, byte[].class, Character.TYPE, char[].class, CharSequence.class, CharSequence[].class, ArrayList.class, Float.TYPE, float[].class, Parcelable.class, Parcelable[].class, Serializable.class, Short.TYPE, short[].class, SparseArray.class, Size.class, SizeF.class};
-    public final LinkedHashMap a;
-    public final LinkedHashMap b;
-    public final LinkedHashMap c;
-    public final LinkedHashMap d;
-    public final u2a e;
-
-    public o2a(HashMap hashMap) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        this.a = linkedHashMap;
-        this.b = new LinkedHashMap();
-        this.c = new LinkedHashMap();
-        this.d = new LinkedHashMap();
-        this.e = new ss2(this, (byte) 3);
-        linkedHashMap.putAll(hashMap);
-    }
-
-    public static final Bundle a(o2a o2aVar) {
-        Map map;
-        LinkedHashMap linkedHashMap = o2aVar.a;
-        LinkedHashMap linkedHashMap2 = o2aVar.b;
-        linkedHashMap2.getClass();
-        int size = linkedHashMap2.size();
-        if (size != 0) {
-            if (size != 1) {
-                map = new LinkedHashMap(linkedHashMap2);
-            } else {
-                Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
-                map = Collections.singletonMap(entry.getKey(), entry.getValue());
-                map.getClass();
-            }
-        } else {
-            map = z54.a;
-        }
-        Iterator it = map.entrySet().iterator();
-        while (true) {
-            fq7 fq7Var = null;
-            int i = 0;
-            if (it.hasNext()) {
-                Map.Entry entry2 = (Map.Entry) it.next();
-                String str = (String) entry2.getKey();
-                Bundle c = ((u2a) entry2.getValue()).c();
-                str.getClass();
-                if (c != null) {
-                    while (i < 29) {
-                        Class cls = f[i];
-                        cls.getClass();
-                        if (!cls.isInstance(c)) {
-                            i++;
-                        }
-                    }
-                    Class<?> cls2 = c.getClass();
-                    throw new IllegalArgumentException("Can't put value with type " + cls2 + " into saved state");
-                }
-                Object obj = o2aVar.c.get(str);
-                if (obj instanceof fq7) {
-                    fq7Var = (fq7) obj;
-                }
-                if (fq7Var != null) {
-                    fq7Var.i(c);
-                } else {
-                    linkedHashMap.put(str, c);
-                }
-                jab jabVar = (jab) o2aVar.d.get(str);
-                if (jabVar != null) {
-                    jabVar.b(c);
-                }
-            } else {
-                Set<String> keySet = linkedHashMap.keySet();
-                ArrayList arrayList = new ArrayList(keySet.size());
-                ArrayList arrayList2 = new ArrayList(arrayList.size());
-                for (String str2 : keySet) {
-                    arrayList.add(str2);
-                    arrayList2.add(linkedHashMap.get(str2));
-                }
-                i68[] i68VarArr = {new i68("keys", arrayList), new i68("values", arrayList2)};
-                Bundle bundle = new Bundle(2);
-                while (i < 2) {
-                    i68 i68Var = i68VarArr[i];
-                    String str3 = (String) i68Var.a;
-                    Object obj2 = i68Var.b;
-                    if (obj2 == null) {
-                        bundle.putString(str3, null);
-                    } else if (obj2 instanceof Boolean) {
-                        bundle.putBoolean(str3, ((Boolean) obj2).booleanValue());
-                    } else if (obj2 instanceof Byte) {
-                        bundle.putByte(str3, ((Number) obj2).byteValue());
-                    } else if (obj2 instanceof Character) {
-                        bundle.putChar(str3, ((Character) obj2).charValue());
-                    } else if (obj2 instanceof Double) {
-                        bundle.putDouble(str3, ((Number) obj2).doubleValue());
-                    } else if (obj2 instanceof Float) {
-                        bundle.putFloat(str3, ((Number) obj2).floatValue());
-                    } else if (obj2 instanceof Integer) {
-                        bundle.putInt(str3, ((Number) obj2).intValue());
-                    } else if (obj2 instanceof Long) {
-                        bundle.putLong(str3, ((Number) obj2).longValue());
-                    } else if (obj2 instanceof Short) {
-                        bundle.putShort(str3, ((Number) obj2).shortValue());
-                    } else if (obj2 instanceof Bundle) {
-                        bundle.putBundle(str3, (Bundle) obj2);
-                    } else if (obj2 instanceof CharSequence) {
-                        bundle.putCharSequence(str3, (CharSequence) obj2);
-                    } else if (obj2 instanceof Parcelable) {
-                        bundle.putParcelable(str3, (Parcelable) obj2);
-                    } else if (obj2 instanceof boolean[]) {
-                        bundle.putBooleanArray(str3, (boolean[]) obj2);
-                    } else if (obj2 instanceof byte[]) {
-                        bundle.putByteArray(str3, (byte[]) obj2);
-                    } else if (obj2 instanceof char[]) {
-                        bundle.putCharArray(str3, (char[]) obj2);
-                    } else if (obj2 instanceof double[]) {
-                        bundle.putDoubleArray(str3, (double[]) obj2);
-                    } else if (obj2 instanceof float[]) {
-                        bundle.putFloatArray(str3, (float[]) obj2);
-                    } else if (obj2 instanceof int[]) {
-                        bundle.putIntArray(str3, (int[]) obj2);
-                    } else if (obj2 instanceof long[]) {
-                        bundle.putLongArray(str3, (long[]) obj2);
-                    } else if (obj2 instanceof short[]) {
-                        bundle.putShortArray(str3, (short[]) obj2);
-                    } else if (obj2 instanceof Object[]) {
-                        Class<?> componentType = obj2.getClass().getComponentType();
-                        componentType.getClass();
-                        if (Parcelable.class.isAssignableFrom(componentType)) {
-                            bundle.putParcelableArray(str3, (Parcelable[]) obj2);
-                        } else if (String.class.isAssignableFrom(componentType)) {
-                            bundle.putStringArray(str3, (String[]) obj2);
-                        } else if (CharSequence.class.isAssignableFrom(componentType)) {
-                            bundle.putCharSequenceArray(str3, (CharSequence[]) obj2);
-                        } else if (Serializable.class.isAssignableFrom(componentType)) {
-                            bundle.putSerializable(str3, (Serializable) obj2);
-                        } else {
-                            String canonicalName = componentType.getCanonicalName();
-                            throw new IllegalArgumentException("Illegal value array type " + canonicalName + " for key \"" + str3 + '\"');
-                        }
-                    } else if (obj2 instanceof Serializable) {
-                        bundle.putSerializable(str3, (Serializable) obj2);
-                    } else if (obj2 instanceof IBinder) {
-                        bundle.putBinder(str3, (IBinder) obj2);
-                    } else if (obj2 instanceof Size) {
-                        bundle.putSize(str3, (Size) obj2);
-                    } else if (obj2 instanceof SizeF) {
-                        bundle.putSizeF(str3, (SizeF) obj2);
-                    } else {
-                        String canonicalName2 = obj2.getClass().getCanonicalName();
-                        throw new IllegalArgumentException("Illegal value type " + canonicalName2 + " for key \"" + str3 + '\"');
-                    }
-                    i++;
-                }
-                return bundle;
-            }
-        }
-    }
+    public static float i;
+    public static float j;
+    public final Paint a = new Paint(1);
+    public final Paint b;
+    public final SweepGradient[] c;
+    public int d;
+    public final Matrix e;
+    private final Path f;
+    public final RectF g;
+    public final RectF h;
 
     public o2a() {
-        this.a = new LinkedHashMap();
-        this.b = new LinkedHashMap();
-        this.c = new LinkedHashMap();
-        this.d = new LinkedHashMap();
-        this.e = new ss2(this, (byte) 3);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new SweepGradient[4];
+        this.d = -1;
+        this.e = new Matrix();
+        this.f = new Path();
+        this.g = new RectF();
+        this.h = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
+    }
+
+    public final void a(float f, float f2, int i2, Canvas canvas, RectF rectF) {
+        int i3;
+        float f3;
+        float f4;
+        float f5;
+        float f6 = 0.004f;
+        if (f2 > 0.004f && !ff9.a(f, f2, i2, canvas, rectF)) {
+            int i4 = this.d;
+            float[][] fArr = w2e.a;
+            int i5 = 4;
+            SweepGradient[] sweepGradientArr = this.c;
+            int i6 = 1;
+            if (i4 != 1) {
+                this.d = 1;
+                int i7 = 0;
+                while (i7 < i5) {
+                    float[] fArr2 = fArr[i7];
+                    int[] iArr = new int[73];
+                    float f7 = f6;
+                    float[] fArr3 = new float[73];
+                    int i8 = i5;
+                    int i9 = 0;
+                    for (int i10 = 73; i9 < i10; i10 = 73) {
+                        int i11 = i6;
+                        double radians = Math.toRadians(i9 * 5);
+                        int[] iArr2 = iArr;
+                        SweepGradient[] sweepGradientArr2 = sweepGradientArr;
+                        float pow = (float) Math.pow(Math.abs(Math.cos(radians)), fArr2[6]);
+                        if (((float) Math.sin(radians)) < 0.0f) {
+                            f5 = fArr2[11];
+                        } else {
+                            f5 = fArr2[12];
+                        }
+                        float f8 = f5 / 100.0f;
+                        iArr2[i9] = ((int) ((Math.max(0.0f, Math.min(1.0f, (((fArr2[5] / 100.0f) - f8) * pow) + f8)) * 255.0f) + 0.5f)) << 24;
+                        fArr3[i9] = i9 / 72.0f;
+                        i9++;
+                        i6 = i11;
+                        iArr = iArr2;
+                        sweepGradientArr = sweepGradientArr2;
+                    }
+                    SweepGradient[] sweepGradientArr3 = sweepGradientArr;
+                    sweepGradientArr3[i7] = new SweepGradient(0.0f, 0.0f, iArr, fArr3);
+                    i7++;
+                    f6 = f7;
+                    i5 = i8;
+                    sweepGradientArr = sweepGradientArr3;
+                }
+            }
+            float f9 = f6;
+            int i12 = i5;
+            SweepGradient[] sweepGradientArr4 = sweepGradientArr;
+            int i13 = i6;
+            float[] fArr4 = fArr[i2];
+            float f10 = i;
+            float f11 = j;
+            float O = cm.O(fArr4[8]);
+            RectF rectF2 = this.g;
+            rectF2.set(rectF);
+            rectF2.inset(O, O);
+            float max = Math.max(0.0f, f - O);
+            Matrix matrix = this.e;
+            matrix.setRotate(f10);
+            matrix.postScale(rectF2.width() / Math.max(1.0f, rectF2.height()), 1.0f);
+            matrix.postTranslate(rectF2.centerX(), rectF2.centerY());
+            float O2 = cm.O(fArr4[i12]);
+            int i14 = (O2 > 0.05f ? 1 : (O2 == 0.05f ? 0 : -1));
+            RectF rectF3 = this.h;
+            if (i14 > 0) {
+                sweepGradientArr4[i2].setLocalMatrix(matrix);
+                SweepGradient sweepGradient = sweepGradientArr4[i2];
+                Paint paint = this.b;
+                paint.setShader(sweepGradient);
+                paint.setColor(-1);
+                paint.setAlpha((int) (f2 * 255.0f));
+                paint.setStrokeWidth(O2);
+                rectF3.set(rectF2);
+                float f12 = (-O2) / 2.0f;
+                rectF3.inset(f12, f12);
+                float f13 = (O2 / 2.0f) + max;
+                canvas.drawRoundRect(rectF3, f13, f13, paint);
+                paint.setShader(null);
+            }
+            double radians2 = Math.toRadians(f10);
+            float f14 = (float) (-Math.sin(radians2));
+            float cos = (float) Math.cos(radians2);
+            float O3 = cm.O(fArr4[0]);
+            float O4 = cm.O(fArr4[2]);
+            float min = Math.min(1.0f, (fArr4[i13] / 100.0f) * (f11 + 1.0f));
+            float min2 = Math.min(1.0f, (1.0f - f11) * (fArr4[3] / 100.0f));
+            if (Build.VERSION.SDK_INT >= 29) {
+                i3 = i13;
+            } else {
+                i3 = 0;
+            }
+            float min3 = Math.min(max, Math.min(rectF2.width(), rectF2.height()) / 2.0f);
+            int i15 = 0;
+            for (int i16 = 2; i15 < i16; i16 = 2) {
+                if (i15 == 0) {
+                    f3 = O3;
+                    f4 = min;
+                } else {
+                    f3 = -O4;
+                    f4 = min2;
+                }
+                if (f4 > f9 && Math.abs(f3) >= 0.1f) {
+                    rectF3.set(rectF2);
+                    rectF3.offset(f14 * f3, f3 * cos);
+                    this.f.rewind();
+                    this.f.addRoundRect(rectF3, min3, min3, Path.Direction.CW);
+                    canvas.save();
+                    kz.f(canvas, this.f);
+                    Paint paint2 = this.a;
+                    if (i3 != 0) {
+                        int round = Math.round(Math.min(1.0f, f4) * 255.0f);
+                        paint2.setColor((round << 16) | (-16777216) | (round << 8) | round);
+                        paint2.setAlpha((int) (f2 * 255.0f));
+                        kz.w(i13, paint2);
+                    } else {
+                        paint2.setColor(-1);
+                        paint2.setAlpha((int) (f4 * 255.0f * f2));
+                    }
+                    canvas.drawRoundRect(rectF2, min3, min3, paint2);
+                    if (i3 != 0) {
+                        kz.w(0, paint2);
+                    }
+                    canvas.restore();
+                }
+                i15++;
+            }
+        }
     }
 }

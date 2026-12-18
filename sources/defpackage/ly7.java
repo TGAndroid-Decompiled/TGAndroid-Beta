@@ -1,47 +1,16 @@
 package defpackage;
-public final class ly7 implements w36 {
-    public final w36 a;
-    public final sha b;
+public abstract class ly7 {
+    public static final ky7 a;
+    public static final ky7 b;
 
-    public ly7(w36 w36Var) {
-        w36Var.getClass();
-        this.a = w36Var;
-        this.b = new sha(w36Var.d());
-    }
-
-    @Override
-    public final void b(k40 k40Var, Object obj) {
-        if (obj != null) {
-            k40Var.j(this.a, obj);
-        } else {
-            k40Var.g();
+    static {
+        oc9 oc9Var = oc9.c;
+        ky7 ky7Var = null;
+        try {
+            ky7Var = (ky7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-    }
-
-    @Override
-    public final Object c(cwf cwfVar) {
-        if (cwfVar.i()) {
-            return cwfVar.l(this.a);
-        }
-        return null;
-    }
-
-    @Override
-    public final rha d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ly7.class == obj.getClass() && gy5.a(this.a, ((ly7) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        a = ky7Var;
+        b = new Object();
     }
 }

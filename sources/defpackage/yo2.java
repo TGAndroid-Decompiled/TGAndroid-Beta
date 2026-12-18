@@ -1,166 +1,155 @@
 package defpackage;
 
-import android.view.View;
-public final class yo2 extends zsc {
-    public final byte a;
-    public final Object b;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.view.TextureView;
+import org.telegram.messenger.ImageReceiver;
+public final class yo2 {
+    public int a;
+    public final hn b;
+    public final ImageReceiver c;
+    public xo2 d;
+    public TextureView e;
+    public boolean f;
+    public oo2 h;
+    public boolean m;
+    public aqb n;
+    public ValueAnimator o;
+    public final zo2 p;
+    public volatile long g = -1;
+    public boolean i = false;
+    public final RectF j = new RectF();
+    public final RectF k = new RectF();
+    public float l = 1.0f;
 
-    public yo2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public yo2(zo2 zo2Var) {
+        this.p = zo2Var;
+        this.b = new hn(zo2Var, 0L, 1200L, i83.g);
+        this.c = new ImageReceiver(zo2Var);
     }
 
-    @Override
-    public final void b(View view, int i, int i2) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                return;
-            case 1:
-                ((gr2) view).getClass();
-                return;
-            case 2:
-                sb3 sb3Var = (sb3) view;
-                sb3Var.h3 = i;
-                sb3Var.o3.clear();
-                if (sb3Var.G1(6) + sb3Var.I1(6) <= 0) {
-                    z = true;
+    public final void a(aqb aqbVar) {
+        String str;
+        float f;
+        xo2 xo2Var = this.d;
+        if (xo2Var != null) {
+            xo2Var.pause();
+            this.d.release(null);
+            this.d = null;
+        }
+        TextureView textureView = this.e;
+        if (textureView != null) {
+            cm.E2(textureView);
+            this.e = null;
+        }
+        this.f = false;
+        this.n = aqbVar;
+        StringBuilder sb = new StringBuilder();
+        Point point = cm.q;
+        sb.append((int) Math.ceil(point.x / cm.p));
+        sb.append("_");
+        sb.append((int) Math.ceil(point.y / cm.p));
+        if (aqbVar != null && aqbVar.K) {
+            str = "_g";
+        } else {
+            str = "";
+        }
+        String k = y40.k(sb, str, "_exif");
+        aqb aqbVar2 = this.n;
+        zo2 zo2Var = this.p;
+        ImageReceiver imageReceiver = this.c;
+        if (aqbVar2 == null) {
+            imageReceiver.f();
+        } else if (aqbVar2.K) {
+            Bitmap bitmap = aqbVar2.M0;
+            if (bitmap != null) {
+                imageReceiver.e0(bitmap);
+            } else {
+                Bitmap bitmap2 = aqbVar2.b1;
+                if (bitmap2 != null) {
+                    imageReceiver.e0(bitmap2);
                 } else {
-                    z = false;
-                }
-                sb3Var.v3 = z;
-                sb3Var.J1();
-                sb3Var.K1(false);
-                sb3Var.A0(0);
-                return;
-            case 3:
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final View d(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                cj2 cj2Var = (cj2) obj;
-                if (i != 1) {
-                    if (i != 2) {
-                        return (bp2) cj2Var.b;
+                    String str2 = aqbVar2.N;
+                    if (str2 != null) {
+                        imageReceiver.d0(str2, k, null, null, 0L);
+                    } else {
+                        imageReceiver.f();
                     }
-                    return (ep2) cj2Var.d;
                 }
-                return (ap2) cj2Var.c;
-            case 1:
-                ir2 ir2Var = (ir2) obj;
-                if (i == 2) {
-                    return ir2Var.s1;
-                }
-                if (i == 0) {
-                    return ir2Var.q1;
-                }
-                return ir2Var.r1;
-            case 2:
-                vb3 vb3Var = (vb3) obj;
-                sb3 sb3Var = new sb3(vb3Var, vb3Var.getParentActivity());
-                vb3Var.e.add(sb3Var);
-                return sb3Var;
-            case 3:
-                return (View) ((jr7) obj).i1.get(i);
-            default:
-                ad8 ad8Var = (ad8) obj;
-                if (i == 1) {
-                    return ad8Var.h;
-                }
-                if (i == 0) {
-                    return ad8Var.n;
-                }
-                return null;
-        }
-    }
-
-    @Override
-    public final int e() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return 3;
-            case 1:
-                if (!((ir2) obj).D1) {
-                    return 3;
-                }
-                return 1;
-            case 2:
-                return 4;
-            case 3:
-                return ((jr7) obj).i1.size();
-            default:
-                return 2;
-        }
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        switch (this.a) {
-            case 0:
-                if (i != 1) {
-                    if (i != 2) {
-                        return ki6.M0(2131747311, null).toUpperCase();
+            }
+            TextureView textureView2 = new TextureView(zo2Var.getContext());
+            this.e = textureView2;
+            zo2Var.addView(textureView2);
+            xo2 xo2Var2 = new xo2(this, (byte) 0);
+            this.d = xo2Var2;
+            xo2Var2.allowMultipleInstances(true);
+            this.d.with(this.e);
+            this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
+            xo2 xo2Var3 = this.d;
+            if (!zo2Var.z0) {
+                aqb aqbVar3 = this.n;
+                if (!aqbVar3.Y && zo2Var.r0) {
+                    f = aqbVar3.P;
+                    xo2Var3.setVolume(f);
+                    if (!zo2Var.r0 && !zo2Var.u0) {
+                        this.d.pause();
+                    } else {
+                        this.d.play();
                     }
-                    return ki6.M0(2131747310, null).toUpperCase();
                 }
-                return ki6.M0(2131747305, null).toUpperCase();
-            case 1:
-            default:
-                return super.g(i);
-            case 2:
-                if (i != 0) {
-                    if (i != 1) {
-                        if (i != 2) {
-                            if (i != 3) {
-                                return "";
-                            }
-                            return ki6.M0(2131748006, null);
-                        }
-                        return ki6.M0(2131748004, null);
-                    }
-                    return ki6.M0(2131748007, null);
-                }
-                return ki6.M0(2131748008, null);
+            }
+            f = 0.0f;
+            xo2Var3.setVolume(f);
+            if (!zo2Var.r0) {
+            }
+            this.d.play();
+        } else {
+            imageReceiver.d0(aqbVar2.L.getAbsolutePath(), k, null, null, 0L);
         }
+        zo2Var.invalidate();
     }
 
-    @Override
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                return i;
-            case 1:
-                if (((ir2) this.b).D1 || i == 2) {
-                    return 2;
-                }
-                if (i == 0) {
-                    return 0;
-                }
-                return 1;
-            case 2:
-            default:
-                return super.h(i);
-            case 3:
-            case 4:
-                return i;
+    public final void b(oo2 oo2Var, boolean z) {
+        oo2 oo2Var2 = this.h;
+        if (oo2Var != null) {
+            this.h = oo2Var;
         }
-    }
-
-    private final void i(View view, int i, int i2) {
-    }
-
-    private final void j(View view, int i, int i2) {
-    }
-
-    private final void k(View view, int i, int i2) {
+        ValueAnimator valueAnimator = this.o;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.o = null;
+        }
+        RectF rectF = this.k;
+        zo2 zo2Var = this.p;
+        if (z) {
+            boolean z2 = this.i;
+            RectF rectF2 = this.j;
+            if (!z2) {
+                zo2Var.k(rectF2, oo2Var);
+            } else {
+                cm.Y1(this.l, rectF2, rectF, rectF2);
+            }
+            if (oo2Var == null) {
+                zo2Var.k(rectF, oo2Var2);
+            } else {
+                zo2Var.j(rectF, oo2Var);
+            }
+            this.l = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.o = ofFloat;
+            ofFloat.addUpdateListener(new wf0(this, (byte) 2));
+            this.o.addListener(new bk2(this, (byte) 2));
+            this.o.setInterpolator(i83.h);
+            this.o.setDuration(360L);
+            this.o.start();
+        } else {
+            zo2Var.j(rectF, oo2Var);
+            this.l = 1.0f;
+        }
+        zo2Var.invalidate();
+        this.i = true;
     }
 }

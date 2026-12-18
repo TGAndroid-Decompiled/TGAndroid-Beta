@@ -1,53 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-public final class qz0 extends ur7 {
-    public final boolean d0;
-    public final wz0 e0;
+import android.content.DialogInterface;
+public final class qz0 implements DialogInterface.OnDismissListener {
+    public final byte a = 1;
+    public final yvc b;
+    public final boolean[] c;
 
-    public qz0(wz0 wz0Var, Context context, boolean z, boolean z2) {
-        super(context);
-        this.e0 = wz0Var;
-        this.d0 = z;
+    public qz0(yvc yvcVar, boolean[] zArr) {
+        this.b = yvcVar;
+        this.c = zArr;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        wz0 wz0Var = this.e0;
-        wz0Var.M0(canvas, this);
-        super.dispatchDraw(canvas);
-        wz0Var.L0(canvas, this);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            wz0 wz0Var = this.e0;
-            if (y < wz0Var.q0.getBounds().top) {
-                wz0Var.dismiss();
-            }
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean[] zArr = this.c;
+        yvc yvcVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    yvcVar.a(Boolean.FALSE);
+                    zArr[0] = true;
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    yvcVar.a(Boolean.FALSE);
+                    return;
+                }
+                return;
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        wz0 wz0Var = this.e0;
-        wz0Var.m1 = size;
-        wz0Var.I0(i, i2);
-        if (this.d0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(wz0Var.m1, 1073741824);
-        }
-        super.onMeasure(i, i2);
+    public qz0(boolean[] zArr, yvc yvcVar) {
+        this.c = zArr;
+        this.b = yvcVar;
     }
 }

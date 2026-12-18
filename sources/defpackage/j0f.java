@@ -1,17 +1,12 @@
 package defpackage;
-public final class j0f implements iz7 {
-    public static final j0f a = new Object();
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+public final class j0f {
+    public static final j0f c = new j0f();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final ha5 a = new ha5((byte) 2);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final defpackage.b1f a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j0f.a(java.lang.Class):b1f");
     }
 }

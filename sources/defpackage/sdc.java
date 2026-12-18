@@ -1,19 +1,35 @@
 package defpackage;
-
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class sdc extends bec {
-    public final oo1 P1;
-
-    public sdc(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, oo1 oo1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, richMessage);
-        this.P1 = oo1Var;
+public enum sdc extends lfc {
+    public sdc() {
+        super("ScriptDataDoubleEscapedDash", 29);
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        char d = qm1Var.d();
+        qdc qdcVar = lfc.V;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != 65535) {
+                        vccVar.f(d);
+                        vccVar.c = qdcVar;
+                        return;
+                    }
+                    vccVar.l(this);
+                    vccVar.c = lfc.a;
+                    return;
+                }
+                vccVar.f(d);
+                vccVar.c = lfc.Y;
+                return;
+            }
+            vccVar.f(d);
+            vccVar.c = lfc.X;
+            return;
+        }
+        vccVar.m(this);
+        vccVar.f((char) 65533);
+        vccVar.c = qdcVar;
     }
 }

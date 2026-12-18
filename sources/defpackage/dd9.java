@@ -1,30 +1,26 @@
 package defpackage;
-public final class dd9 extends na {
-    public final ae9 c;
 
-    public dd9(int i, ae9 ae9Var) {
-        super(i, false);
-        this.c = ae9Var;
+import android.view.View;
+import org.telegram.ui.ProxyListActivity;
+public final class dd9 implements rm9, wd {
+    public final ProxyListActivity a;
+
+    public dd9(ProxyListActivity proxyListActivity) {
+        this.a = proxyListActivity;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    @Override
+    public final boolean d(int i, View view) {
+        ProxyListActivity proxyListActivity = this.a;
+        if (i >= proxyListActivity.n && i < proxyListActivity.r) {
+            proxyListActivity.a.N(i);
             return true;
         }
-        if (obj != null && dd9.class == obj.getClass()) {
-            dd9 dd9Var = (dd9) obj;
-            int i = this.a;
-            int i2 = dd9Var.a;
-            if (i == i2 && (i == 0 || i == 3)) {
-                ae9 ae9Var = this.c;
-                if (ae9Var != null && ae9Var.equals(dd9Var.c)) {
-                    return true;
-                }
-                return false;
-            } else if (i == i2) {
-                return true;
-            }
-        }
         return false;
+    }
+
+    @Override
+    public final void p(ee eeVar, int i) {
+        this.a.m0();
     }
 }

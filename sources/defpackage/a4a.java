@@ -1,47 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class a4a extends an {
-    public final gn d;
-    public final int e;
-    public final ScrollSlidingTextTabStrip f;
-
-    public a4a(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
-        super(context);
-        this.f = scrollSlidingTextTabStrip;
-        this.e = i;
-        this.d = new gn(360L, this, f73.h);
+import org.telegram.tgnet.tl.TL_videomessage;
+public abstract class a4a {
+    public static void a(int i, int i2, int i3, int[] iArr) {
+        float f = i2 / 480.0f;
+        if (i == 0) {
+            int round = Math.round(f * 48.0f);
+            iArr[0] = round;
+            iArr[1] = round;
+            iArr[2] = i2;
+            return;
+        }
+        int round2 = Math.round(224.0f * f);
+        int round3 = Math.round(f * 16.0f);
+        iArr[0] = (i3 - round2) - round3;
+        iArr[1] = round3;
+        iArr[2] = round2;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(this.f.p0);
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i > 0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (bm.U1(1.0f, 0.5f, d) * 255.0f));
-        } else {
-            canvas2 = canvas;
-        }
-        super.onDraw(canvas2);
-        if (i > 0) {
-            canvas2.restore();
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.f.r == this.e) {
-            z = true;
-        } else {
-            z = false;
-        }
-        accessibilityNodeInfo.setSelected(z);
+    public static TL_videomessage.TL_videoMessageMappedTrack b(int i, int i2, int i3) {
+        TL_videomessage.TL_videoMessageMappedTrack tL_videoMessageMappedTrack = new TL_videomessage.TL_videoMessageMappedTrack();
+        TL_videomessage.TL_rect tL_rect = new TL_videomessage.TL_rect();
+        tL_videoMessageMappedTrack.rect = tL_rect;
+        tL_rect.x = i * 10;
+        tL_rect.y = i2 * 10;
+        int i4 = i3 * 10;
+        tL_rect.w = i4;
+        tL_rect.h = i4;
+        return tL_videoMessageMappedTrack;
     }
 }

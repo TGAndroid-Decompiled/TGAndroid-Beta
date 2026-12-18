@@ -1,9 +1,8 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.TextView;
+import android.view.View;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class j implements TextView.OnEditorActionListener {
+public final class j implements View.OnClickListener {
     public final byte a;
     public final EditTextBoldCursor b;
 
@@ -13,22 +12,23 @@ public final class j implements TextView.OnEditorActionListener {
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    public final void onClick(View view) {
         byte b = this.a;
         EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                if (i != 3) {
-                    return false;
-                }
-                bm.w1(editTextBoldCursor);
-                return true;
+                editTextBoldCursor.setText("");
+                return;
+            case 1:
+                editTextBoldCursor.requestFocus();
+                cm.H3(editTextBoldCursor);
+                return;
+            case 2:
+                editTextBoldCursor.setText("");
+                return;
             default:
-                if (i != 3) {
-                    return false;
-                }
-                bm.w1(editTextBoldCursor);
-                return true;
+                editTextBoldCursor.setText("");
+                return;
         }
     }
 }

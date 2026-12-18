@@ -1,21 +1,54 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-public final class e4e {
-    public static final oyd b = new oyd((byte) 1);
-    public final s4e a;
+import java.util.Iterator;
+import java.util.Map;
+public final class e4e extends b1e {
+    public final transient mxd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public e4e() {
-        k6e k6eVar;
-        try {
-            k6eVar = (k6e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            k6eVar = b;
+    public e4e(mxd mxdVar, Object[] objArr) {
+        super((byte) 0);
+        this.h = mxdVar;
+        this.n = objArr;
+        this.r = true;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
-        k6e[] k6eVarArr = {oyd.b, k6eVar};
-        ?? obj = new Object();
-        obj.a = k6eVarArr;
-        Charset charset = azd.a;
-        this.a = obj;
+        return false;
+    }
+
+    @Override
+    public final int f(Object[] objArr) {
+        g0e g0eVar = this.f;
+        if (g0eVar == null) {
+            g0eVar = new z3e(this);
+            this.f = g0eVar;
+        }
+        return g0eVar.f(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        g0e g0eVar = this.f;
+        if (g0eVar == null) {
+            g0eVar = new z3e(this);
+            this.f = g0eVar;
+        }
+        return g0eVar.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

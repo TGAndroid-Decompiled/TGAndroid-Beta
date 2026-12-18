@@ -1,46 +1,40 @@
 package defpackage;
-public final class lxd extends sxd {
-    public final transient int r;
-    public final transient int s;
-    public final sxd w;
 
-    public lxd(sxd sxdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = sxdVar;
-        this.r = i;
-        this.s = i2;
-    }
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.util.List;
+public final class lxd {
+    public final Context a;
+    public final String b;
+    public final bwd c;
+    public final qf1 d;
+    public final s2e e;
 
-    @Override
-    public final Object get(int i) {
-        ogf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final sxd subList(int i, int i2) {
-        ogf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public lxd(Context context, qf1 qf1Var, s2e s2eVar) {
+        String g;
+        boolean isEmpty = DesugarCollections.unmodifiableList(qf1Var.b).isEmpty();
+        String str = qf1Var.a;
+        if (isEmpty) {
+            g = ehe.a(str);
+        } else {
+            List unmodifiableList = DesugarCollections.unmodifiableList(qf1Var.b);
+            if (str != null) {
+                if (unmodifiableList != null) {
+                    g = hsa.g(new hsa(str, unmodifiableList));
+                } else {
+                    nn6.k("namespaces cannot be null");
+                    throw null;
+                }
+            } else {
+                nn6.k("applicationId cannot be null");
+                throw null;
+            }
+        }
+        this.c = new bwd(this);
+        this.a = context.getApplicationContext();
+        mif.f(g);
+        this.b = g;
+        this.d = qf1Var;
+        this.e = s2eVar;
     }
 }

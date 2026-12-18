@@ -1,16 +1,13 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class rt5 extends TLRPC.PhotoSize {
-    public final TLRPC.Photo a;
-    public final TLRPC.TL_inputPhoto b;
+import java.util.Map;
+public final class rt5 extends pt5 {
+    public final int c;
+    public final Map d;
 
-    public rt5(TLRPC.Photo photo) {
-        this.a = photo;
-        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-        tL_inputPhoto.id = photo.id;
-        tL_inputPhoto.file_reference = photo.file_reference;
-        tL_inputPhoto.access_hash = photo.access_hash;
-        this.b = tL_inputPhoto;
+    public rt5(int i, lb3 lb3Var, Map map) {
+        super(le9.l(i, "Response code: "), lb3Var, 2004);
+        this.c = i;
+        this.d = map;
     }
 }

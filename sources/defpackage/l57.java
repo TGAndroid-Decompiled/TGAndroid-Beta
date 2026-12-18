@@ -1,156 +1,86 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_ephemeral;
-import org.webrtc.MediaSource;
-import org.webrtc.MediaStream;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-public final class l57 implements w57, ew2, NativeLifecycleLock.NativePointerCallable, Vector.TLDeserializer, idc, gs5, CallAudioDevice.SamplesCallback {
-    public final byte a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class l57 extends c4 {
+    public final MediaInfo a;
+    public final c67 b;
+    public final Boolean c;
+    public final long d;
+    public final double e;
+    public final long[] f;
+    public String h;
+    public final JSONObject n;
+    public final String r;
+    public final String s;
+    public final String w;
+    public final String x;
+    public final long y;
+    public static final jq6 H = new jq6("MediaLoadRequestData", null);
+    public static final Parcelable.Creator<l57> CREATOR = new k6e((byte) 9);
 
-    public static void a(Object obj) {
-        throw new AssertionError(obj);
+    public l57(MediaInfo mediaInfo, c67 c67Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
+        this.a = mediaInfo;
+        this.b = c67Var;
+        this.c = bool;
+        this.d = j;
+        this.e = d;
+        this.f = jArr;
+        this.n = jSONObject;
+        this.r = str;
+        this.s = str2;
+        this.w = str3;
+        this.x = str4;
+        this.y = j2;
     }
 
-    @Override
-    public final void accept(Object obj) {
-        lp8 lp8Var = (lp8) obj;
-        switch (this.a) {
-            case 1:
-                lp8Var.a0();
-                return;
-            case 2:
-            case 5:
-            case 7:
-            case 11:
-            default:
-                lp8Var.stop();
-                return;
-            case 3:
-                lp8Var.E();
-                return;
-            case 4:
-                lp8Var.a();
-                return;
-            case 6:
-                lp8Var.t();
-                return;
-            case 8:
-                lp8Var.f();
-                return;
-            case 9:
-                lp8Var.L0();
-                return;
-            case 10:
-                lp8Var.S();
-                return;
-            case 12:
-                lp8Var.K0();
-                return;
-            case 13:
-                lp8Var.J0();
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        hm7 hm7Var = (hm7) obj;
-        hm7Var.getClass();
-        z59 z59Var = r59.a;
-        z59Var.getClass();
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            z59Var.b(hm7Var, byteArrayOutputStream);
-        } catch (IOException unused) {
-        }
-        return byteArrayOutputStream.toByteArray();
-    }
-
-    @Override
-    public final boolean b(int i, int i2, int i3, int i4, int i5) {
-        if (i2 != 67 || i3 != 79 || i4 != 77 || (i5 != 77 && i != 2)) {
-            if (i2 == 77 && i3 == 76 && i4 == 76) {
-                if (i5 == 84 || i == 2) {
-                    return true;
-                }
-                return false;
-            }
+        if (!(obj instanceof l57)) {
             return false;
         }
-        return true;
-    }
-
-    @Override
-    public final Object call(long j) {
-        switch (this.a) {
-            case 16:
-                return MediaSource.c(j);
-            case 17:
-                return MediaStream.h(j);
-            case 18:
-                return MediaStreamTrack.c(j);
-            case 19:
-                return MediaStreamTrack.d(j);
-            case 20:
-                return MediaStreamTrack.b(j);
-            default:
-                return MediaStreamTrack.a(j);
+        l57 l57Var = (l57) obj;
+        if (t86.a(this.n, l57Var.n) && ghf.a(this.a, l57Var.a) && ghf.a(this.b, l57Var.b) && ghf.a(this.c, l57Var.c) && this.d == l57Var.d && this.e == l57Var.e && Arrays.equals(this.f, l57Var.f) && ghf.a(this.r, l57Var.r) && ghf.a(this.s, l57Var.s) && ghf.a(this.w, l57Var.w) && ghf.a(this.x, l57Var.x) && this.y == l57Var.y) {
+            return true;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
     }
 
     @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 22:
-                return TLRPC.Peer.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.MessageEntity.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TL_ephemeral.EphemeralMessage.TLdeserialize(inputSerializedData, i, z);
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.n;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
         }
-    }
-
-    @Override
-    public final Object k(g47 g47Var, d37 d37Var, int i) {
-        switch (this.a) {
-            case 0:
-                g47Var.getClass();
-                throw new ClassCastException();
-            case 2:
-                g47Var.getClass();
-                throw new ClassCastException();
-            case 5:
-                g47Var.getClass();
-                throw new ClassCastException();
-            case 7:
-                g47Var.getClass();
-                throw new ClassCastException();
-            default:
-                wuf wufVar = g47Var.e;
-                g47Var.q(d37Var);
-                wufVar.getClass();
-                return rye.c(new pja(-6));
-        }
-    }
-
-    @Override
-    public final void onSamples(byte[] bArr, int i, int i2) {
-        NativeInstance.b(i, i2, bArr);
-    }
-
-    public l57(byte b) {
-        this.a = b;
+        this.h = jSONObject;
+        int r = hkf.r(parcel, 20293);
+        hkf.k(parcel, 2, this.a, i);
+        hkf.k(parcel, 3, this.b, i);
+        hkf.a(parcel, 4, this.c);
+        hkf.q(parcel, 5, 8);
+        parcel.writeLong(this.d);
+        hkf.q(parcel, 6, 8);
+        parcel.writeDouble(this.e);
+        hkf.j(parcel, 7, this.f);
+        hkf.l(parcel, 8, this.h);
+        hkf.l(parcel, 9, this.r);
+        hkf.l(parcel, 10, this.s);
+        hkf.l(parcel, 11, this.w);
+        hkf.l(parcel, 12, this.x);
+        hkf.q(parcel, 13, 8);
+        parcel.writeLong(this.y);
+        hkf.s(parcel, r);
     }
 }

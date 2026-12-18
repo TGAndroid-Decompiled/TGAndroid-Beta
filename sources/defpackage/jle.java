@@ -1,29 +1,16 @@
 package defpackage;
-
-import java.util.AbstractMap;
-public final class jle extends pje {
-    public final ple r;
-
-    public jle(ple pleVar) {
-        super((byte) 5);
-        this.r = pleVar;
-    }
+public final class jle implements j58 {
+    public static final jle a = new Object();
+    public static final fi4 b = new fi4("logEventKey", y40.o(cyb.o(mae.class, new e9e(1))));
+    public static final fi4 c = new fi4("eventCount", y40.o(cyb.o(mae.class, new e9e(2))));
+    public static final fi4 d = new fi4("inferenceDurationStats", y40.o(cyb.o(mae.class, new e9e(3))));
 
     @Override
-    public final Object get(int i) {
-        ple pleVar = this.r;
-        shf.a(i, pleVar.x);
-        Object[] objArr = pleVar.w;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.x;
+    public final void a(Object obj, Object obj2) {
+        ofe ofeVar = (ofe) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, ofeVar.a);
+        k58Var.a(c, ofeVar.b);
+        k58Var.a(d, ofeVar.c);
     }
 }

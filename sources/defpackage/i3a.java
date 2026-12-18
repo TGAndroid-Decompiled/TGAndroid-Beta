@@ -1,639 +1,194 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-public abstract class i3a {
-    public static final Class a;
-    public static final dkc b;
-    public static final dkc c;
+import android.hardware.camera2.CameraDevice;
+import java.util.ArrayList;
+public final class i3a extends CameraDevice.StateCallback {
+    public final byte a;
+    public final o3a b;
 
-    static {
-        Class<?> cls;
-        Class<?> cls2;
-        w59 w59Var = w59.c;
-        dkc dkcVar = null;
-        try {
-            cls = Class.forName("androidx.datastore.preferences.protobuf.GeneratedMessage");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            w59 w59Var2 = w59.c;
-            try {
-                cls2 = Class.forName("androidx.datastore.preferences.protobuf.UnknownFieldSetSchema");
-            } catch (Throwable unused2) {
-                cls2 = null;
-            }
-            if (cls2 != null) {
-                dkcVar = (dkc) cls2.getConstructor(null).newInstance(null);
-            }
-        } catch (Throwable unused3) {
-        }
-        b = dkcVar;
-        c = new Object();
+    public i3a(o3a o3aVar, byte b) {
+        this.a = b;
+        this.b = o3aVar;
     }
 
-    public static int a(List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
+    @Override
+    public final void onClosed(CameraDevice cameraDevice) {
+        byte b = this.a;
+        o3a o3aVar = this.b;
+        switch (b) {
+            case 0:
+                o3aVar.H(cameraDevice);
+                return;
+            default:
+                o3aVar.H(cameraDevice);
+                return;
         }
-        if (list instanceof rx5) {
-            rx5 rx5Var = (rx5) list;
-            if (size <= 0) {
-                return 0;
-            }
-            throw null;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += jn2.i(((Integer) list.get(i2)).intValue());
-        }
-        return i;
     }
 
-    public static int b(int i, List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        return (jn2.g(i) + 4) * size;
-    }
-
-    public static int c(int i, List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        return (jn2.g(i) + 8) * size;
-    }
-
-    public static int d(List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof rx5) {
-            rx5 rx5Var = (rx5) list;
-            if (size <= 0) {
-                return 0;
-            }
-            throw null;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += jn2.i(((Integer) list.get(i2)).intValue());
-        }
-        return i;
-    }
-
-    public static int e(List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof so6) {
-            so6 so6Var = (so6) list;
-            if (size <= 0) {
-                return 0;
-            }
-            throw null;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += jn2.i(((Long) list.get(i2)).longValue());
-        }
-        return i;
-    }
-
-    public static int f(List list) {
-        int size = list.size();
-        if (size != 0) {
-            if (list instanceof rx5) {
-                zu2.t(list);
-                if (size > 0) {
-                    throw null;
+    @Override
+    public final void onDisconnected(CameraDevice cameraDevice) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                this.b.j.b("camera disconnected: id=" + cameraDevice.getId() + ", closing=" + this.b.v0.contains(cameraDevice));
+                if (this.b.v0.contains(cameraDevice)) {
+                    cameraDevice.close();
+                    return;
                 }
-            } else {
-                int i = 0;
-                for (int i2 = 0; i2 < size; i2++) {
-                    int intValue = ((Integer) list.get(i2)).intValue();
-                    i += jn2.h((intValue << 1) ^ (intValue >> 31));
+                o3a o3aVar = this.b;
+                if (cameraDevice == o3aVar.r0) {
+                    o3aVar.C(cameraDevice, "disconnected", null);
+                    return;
                 }
-                return i;
-            }
-        }
-        return 0;
-    }
-
-    public static int g(List list) {
-        int size = list.size();
-        if (size != 0) {
-            if (list instanceof so6) {
-                zu2.t(list);
-                if (size > 0) {
-                    throw null;
+                if (o3aVar.V && !this.b.Z && !this.b.W) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-            } else {
-                int i = 0;
-                for (int i2 = 0; i2 < size; i2++) {
-                    long longValue = ((Long) list.get(i2)).longValue();
-                    i += jn2.i((longValue << 1) ^ (longValue >> 63));
+                o3a o3aVar2 = this.b;
+                if (o3aVar2.y == cameraDevice) {
+                    o3aVar2.k();
+                    o3aVar2 = this.b;
+                    o3aVar2.y = null;
                 }
-                return i;
-            }
+                o3aVar2.l(cameraDevice, 1);
+                if (z) {
+                    this.b.O(new IllegalStateException("Camera device disconnected"));
+                    return;
+                }
+                return;
+            default:
+                o3a o3aVar3 = this.b;
+                r3a r3aVar = o3aVar3.j;
+                StringBuilder sb = new StringBuilder("warm camera disconnected: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", closing=");
+                ArrayList arrayList = o3aVar3.v0;
+                sb.append(arrayList.contains(cameraDevice));
+                r3aVar.b(sb.toString());
+                if (arrayList.contains(cameraDevice)) {
+                    cameraDevice.close();
+                    return;
+                } else {
+                    o3aVar3.C(cameraDevice, "disconnected", null);
+                    return;
+                }
         }
-        return 0;
     }
 
-    public static int h(List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
+    @Override
+    public final void onError(CameraDevice cameraDevice, int i) {
+        byte b = this.a;
+        o3a o3aVar = this.b;
+        switch (b) {
+            case 0:
+                r3a r3aVar = o3aVar.j;
+                StringBuilder sb = new StringBuilder("camera error: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", error=");
+                sb.append(o3a.e(i));
+                sb.append(" (");
+                sb.append(i);
+                sb.append("), closing=");
+                ArrayList arrayList = o3aVar.v0;
+                sb.append(arrayList.contains(cameraDevice));
+                r3aVar.b(sb.toString());
+                if (arrayList.contains(cameraDevice)) {
+                    cameraDevice.close();
+                    return;
+                } else if (cameraDevice == o3aVar.r0) {
+                    o3aVar.C(cameraDevice, "error=" + o3a.e(i) + " (" + i + ")", null);
+                    return;
+                } else {
+                    if (o3aVar.y == cameraDevice) {
+                        o3aVar.k();
+                        o3aVar.y = null;
+                    }
+                    o3aVar.l(cameraDevice, 1);
+                    o3aVar.O(new IllegalStateException("Camera device error: " + o3a.e(i) + " (" + i + ")"));
+                    return;
+                }
+            default:
+                r3a r3aVar2 = o3aVar.j;
+                StringBuilder sb2 = new StringBuilder("warm camera error: id=");
+                sb2.append(cameraDevice.getId());
+                sb2.append(", error=");
+                sb2.append(o3a.e(i));
+                sb2.append(" (");
+                sb2.append(i);
+                sb2.append("), closing=");
+                ArrayList arrayList2 = o3aVar.v0;
+                sb2.append(arrayList2.contains(cameraDevice));
+                r3aVar2.b(sb2.toString());
+                if (arrayList2.contains(cameraDevice)) {
+                    cameraDevice.close();
+                    return;
+                }
+                o3aVar.C(cameraDevice, "error=" + o3a.e(i) + " (" + i + ")", new IllegalStateException("Warm camera device error: " + o3a.e(i) + " (" + i + ")"));
+                return;
         }
-        if (list instanceof rx5) {
-            rx5 rx5Var = (rx5) list;
-            if (size <= 0) {
-                return 0;
-            }
-            throw null;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += jn2.h(((Integer) list.get(i2)).intValue());
-        }
-        return i;
     }
 
-    public static int i(List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof so6) {
-            so6 so6Var = (so6) list;
-            if (size <= 0) {
-                return 0;
-            }
-            throw null;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += jn2.i(((Long) list.get(i2)).longValue());
-        }
-        return i;
-    }
-
-    public static void k(dkc dkcVar, Object obj, Object obj2) {
-        dkcVar.getClass();
-        cz4 cz4Var = (cz4) obj;
-        ckc ckcVar = cz4Var.unknownFields;
-        ckc ckcVar2 = ((cz4) obj2).unknownFields;
-        ckc ckcVar3 = ckc.f;
-        if (!ckcVar3.equals(ckcVar2)) {
-            if (ckcVar3.equals(ckcVar)) {
-                int i = ckcVar.a + ckcVar2.a;
-                int[] copyOf = Arrays.copyOf(ckcVar.b, i);
-                System.arraycopy(ckcVar2.b, 0, copyOf, ckcVar.a, ckcVar2.a);
-                Object[] copyOf2 = Arrays.copyOf(ckcVar.c, i);
-                System.arraycopy(ckcVar2.c, 0, copyOf2, ckcVar.a, ckcVar2.a);
-                ckcVar = new ckc(i, copyOf, copyOf2, true);
-            } else {
-                ckcVar.getClass();
-                if (!ckcVar2.equals(ckcVar3)) {
-                    if (ckcVar.e) {
-                        int i2 = ckcVar.a + ckcVar2.a;
-                        ckcVar.a(i2);
-                        System.arraycopy(ckcVar2.b, 0, ckcVar.b, ckcVar.a, ckcVar2.a);
-                        System.arraycopy(ckcVar2.c, 0, ckcVar.c, ckcVar.a, ckcVar2.a);
-                        ckcVar.a = i2;
-                    } else {
-                        bbd.b();
+    @Override
+    public final void onOpened(CameraDevice cameraDevice) {
+        String str;
+        int i = 1;
+        switch (this.a) {
+            case 0:
+                r3a r3aVar = this.b.j;
+                StringBuilder sb = new StringBuilder("camera opened: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", elapsedMs=");
+                sb.append(o3a.y(this.b.G0));
+                if (this.b.X) {
+                    str = ", switchElapsedMs=" + o3a.y(this.b.I0);
+                } else {
+                    str = "";
+                }
+                sb.append(str);
+                r3aVar.b(sb.toString());
+                if (this.b.V) {
+                    o3a o3aVar = this.b;
+                    if (!o3aVar.W) {
+                        o3aVar.y = cameraDevice;
+                        if (o3aVar.n0) {
+                            if (o3aVar.y0 != null || o3aVar.r0 == null) {
+                                o3aVar.j.b("active camera opened; waiting for dual peer before sessions");
+                                return;
+                            } else {
+                                o3aVar.s();
+                                return;
+                            }
+                        }
+                        o3aVar.r();
                         return;
                     }
                 }
-            }
-        }
-        cz4Var.unknownFields = ckcVar;
-    }
-
-    public static boolean l(Object obj, Object obj2) {
-        if (obj != obj2) {
-            if (obj == null || !obj.equals(obj2)) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public static void m(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof pn0)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        ((Boolean) list.get(i4)).getClass();
-                        i3++;
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.l(((Boolean) list.get(i2)).booleanValue() ? (byte) 1 : (byte) 0);
-                        i2++;
-                    }
-                    return;
+                o3a o3aVar2 = this.b;
+                if (o3aVar2.W) {
+                    i = 2;
                 }
-                while (i2 < list.size()) {
-                    jn2Var.n(i, ((Boolean) list.get(i2)).booleanValue());
-                    i2++;
-                }
+                o3aVar2.l(cameraDevice, i);
                 return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void n(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof os3)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        ((Double) list.get(i4)).getClass();
-                        i3 += 8;
+            default:
+                if (this.b.V && !this.b.Z) {
+                    o3a o3aVar3 = this.b;
+                    if (o3aVar3.n0 && o3aVar3.s0 != null && cameraDevice.getId().equals(this.b.s0.a)) {
+                        o3a o3aVar4 = this.b;
+                        o3aVar4.r0 = cameraDevice;
+                        o3aVar4.j.b("warm camera opened: id=" + cameraDevice.getId() + ", facing=" + this.b.s0.b + ", elapsedMs=" + o3a.y(this.b.B0));
+                        o3a o3aVar5 = this.b;
+                        if (o3aVar5.y != null && o3aVar5.z == null && !o3aVar5.W) {
+                            o3aVar5.j.b("both camera devices opened; configuring dual sessions");
+                            this.b.s();
+                            return;
+                        }
+                        return;
                     }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.t(Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
-                        i2++;
-                    }
-                    return;
                 }
-                while (i2 < list.size()) {
-                    jn2Var.s(i, Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
-                    i2++;
-                }
+                this.b.j.b("stale warm camera open ignored: id=" + cameraDevice.getId());
+                this.b.l(cameraDevice, 1);
                 return;
-            }
-            rfc.e();
         }
-    }
-
-    public static void o(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof rx5)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        i3 += jn2.i(((Integer) list.get(i4)).intValue());
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.v(((Integer) list.get(i2)).intValue());
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    jn2Var.u(i, ((Integer) list.get(i2)).intValue());
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void p(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof rx5)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        ((Integer) list.get(i4)).getClass();
-                        i3 += 4;
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.r(((Integer) list.get(i2)).intValue());
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    jn2Var.q(i, ((Integer) list.get(i2)).intValue());
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void q(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof so6)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        ((Long) list.get(i4)).getClass();
-                        i3 += 8;
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.t(((Long) list.get(i2)).longValue());
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    jn2Var.s(i, ((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void r(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof so4)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        ((Float) list.get(i4)).getClass();
-                        i3 += 4;
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.r(Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    jn2Var.q(i, Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void s(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof rx5)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        i3 += jn2.i(((Integer) list.get(i4)).intValue());
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.v(((Integer) list.get(i2)).intValue());
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    jn2Var.u(i, ((Integer) list.get(i2)).intValue());
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void t(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof so6)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        i3 += jn2.i(((Long) list.get(i4)).longValue());
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.E(((Long) list.get(i2)).longValue());
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    jn2Var.D(i, ((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void u(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof rx5)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        ((Integer) list.get(i4)).getClass();
-                        i3 += 4;
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.r(((Integer) list.get(i2)).intValue());
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    jn2Var.q(i, ((Integer) list.get(i2)).intValue());
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void v(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof so6)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        ((Long) list.get(i4)).getClass();
-                        i3 += 8;
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.t(((Long) list.get(i2)).longValue());
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    jn2Var.s(i, ((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void w(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof rx5)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        int intValue = ((Integer) list.get(i4)).intValue();
-                        i3 += jn2.h((intValue << 1) ^ (intValue >> 31));
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        int intValue2 = ((Integer) list.get(i2)).intValue();
-                        jn2Var.C((intValue2 << 1) ^ (intValue2 >> 31));
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    int intValue3 = ((Integer) list.get(i2)).intValue();
-                    jn2Var.B(i, (intValue3 << 1) ^ (intValue3 >> 31));
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void x(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof so6)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        long longValue = ((Long) list.get(i4)).longValue();
-                        i3 += jn2.i((longValue << 1) ^ (longValue >> 63));
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        long longValue2 = ((Long) list.get(i2)).longValue();
-                        jn2Var.E((longValue2 << 1) ^ (longValue2 >> 63));
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    long longValue3 = ((Long) list.get(i2)).longValue();
-                    jn2Var.D(i, (longValue3 << 1) ^ (longValue3 >> 63));
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void y(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof rx5)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        i3 += jn2.h(((Integer) list.get(i4)).intValue());
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.C(((Integer) list.get(i2)).intValue());
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    jn2Var.B(i, ((Integer) list.get(i2)).intValue());
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static void z(int i, List list, aj9 aj9Var, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            jn2 jn2Var = (jn2) aj9Var.a;
-            if (!(list instanceof so6)) {
-                int i2 = 0;
-                if (z) {
-                    jn2Var.A(i, 2);
-                    int i3 = 0;
-                    for (int i4 = 0; i4 < list.size(); i4++) {
-                        i3 += jn2.i(((Long) list.get(i4)).longValue());
-                    }
-                    jn2Var.C(i3);
-                    while (i2 < list.size()) {
-                        jn2Var.E(((Long) list.get(i2)).longValue());
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < list.size()) {
-                    jn2Var.D(i, ((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
-            }
-            rfc.e();
-        }
-    }
-
-    public static Object j(Object obj, int i, ay5 ay5Var, Object obj2, dkc dkcVar) {
-        return obj2;
     }
 }

@@ -1,17 +1,23 @@
 package defpackage;
-public final class rme implements iz7 {
-    public static final rme a = new Object();
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)), 5)), 6)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rme extends c4 {
+    public static final Parcelable.Creator<rme> CREATOR = new rfe((byte) 27);
+    public final int a;
+    public final aze b;
+
+    public rme(int i, aze azeVar) {
+        this.a = i;
+        this.b = azeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        hkf.k(parcel, 3, this.b, i);
+        hkf.s(parcel, r);
     }
 }

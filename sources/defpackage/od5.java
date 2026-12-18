@@ -1,20 +1,14 @@
 package defpackage;
+public final class od5 {
+    public final String a;
+    public int b;
+    public long c = -1;
+    public boolean d = true;
+    public boolean e = false;
+    public final ge5 f;
 
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-public final class od5 extends UndoView {
-    public final xf5 k0;
-
-    public od5(xf5 xf5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.k0 = xf5Var;
-    }
-
-    @Override
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        if (this.k0.p2 != null) {
-            return;
-        }
-        super.k(j, i, obj, obj2, runnable, runnable2);
+    public od5(ge5 ge5Var) {
+        this.f = ge5Var;
+        this.a = ge5Var.c;
     }
 }

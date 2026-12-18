@@ -1,20 +1,34 @@
 package defpackage;
-public final class wdf implements iz7 {
-    public static final wdf a = new Object();
-    public static final se4 b = new se4("isForegroundConfidenceMaskEnabled", o40.o(n4c.p(byd.class, new wvd(1))));
-    public static final se4 c = new se4("isForegroundBitmapEnabled", o40.o(n4c.p(byd.class, new wvd(2))));
-    public static final se4 d = new se4("isMultipleSubjectsEnabled", o40.o(n4c.p(byd.class, new wvd(3))));
-    public static final se4 e = new se4("isSubjectConfidenceMaskEnabled", o40.o(n4c.p(byd.class, new wvd(4))));
-    public static final se4 f = new se4("isSubjectBitmapEnabled", o40.o(n4c.p(byd.class, new wvd(5))));
+public final class wdf extends dse {
+    private static final wdf zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
+
+    static {
+        wdf wdfVar = new wdf();
+        zzb = wdfVar;
+        dse.k(wdf.class, wdfVar);
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        isf isfVar = (isf) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, isfVar.a);
-        jz7Var.a(c, isfVar.b);
-        jz7Var.a(d, isfVar.c);
-        jz7Var.a(e, isfVar.d);
-        jz7Var.a(f, isfVar.e);
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new fqe(zzb);
+                }
+                return new wdf();
+            }
+            return new v0f(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", yge.h, "zzf"});
+        }
+        return (byte) 1;
     }
 }

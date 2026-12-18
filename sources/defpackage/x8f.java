@@ -1,15 +1,6 @@
 package defpackage;
-
-import java.lang.ref.Reference;
-import java.util.ArrayList;
 public abstract class x8f {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
-        }
+    public static final java.lang.Object a(defpackage.y9c r4, defpackage.yb3 r5, java.lang.Throwable r6, defpackage.v03 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x8f.a(y9c, yb3, java.lang.Throwable, v03):java.lang.Object");
     }
 }

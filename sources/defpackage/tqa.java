@@ -1,159 +1,88 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.SparseBooleanArray;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-public final class tqa implements ViewTreeObserver.OnPreDrawListener {
-    public final wpa a;
-    public final SparseBooleanArray b;
-    public final ro4 c;
-    public final int d;
-    public final tsa e;
+import java.util.Map;
+public final class tqa {
+    public static final sqa Companion = new Object();
+    public static final de6[] d = {null, null, aef.a(new hw8())};
+    public final xqa a;
+    public final hac b;
+    public final Map c;
 
-    public tqa(tsa tsaVar, wpa wpaVar, SparseBooleanArray sparseBooleanArray, ro4 ro4Var, int i) {
-        this.e = tsaVar;
-        this.a = wpaVar;
-        this.b = sparseBooleanArray;
-        this.c = ro4Var;
-        this.d = i;
+    public tqa(int i, xqa xqaVar, hac hacVar, Map map) {
+        if (1 == (i & 1)) {
+            this.a = xqaVar;
+            if ((i & 2) == 0) {
+                this.b = null;
+            } else {
+                this.b = hacVar;
+            }
+            if ((i & 4) == 0) {
+                this.c = null;
+                return;
+            } else {
+                this.c = map;
+                return;
+            }
+        }
+        jif.a(i, 1, rqa.a.d());
+        throw null;
     }
 
-    @Override
-    public final boolean onPreDraw() {
-        View childAt;
-        tsa tsaVar = this.e;
-        tsaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        final wpa wpaVar = this.a;
-        lg9 adapter = wpaVar.getAdapter();
-        if (adapter != tsaVar.K && adapter != tsaVar.N && adapter != tsaVar.P && adapter != tsaVar.O) {
-            int childCount = wpaVar.getChildCount();
-            AnimatorSet animatorSet = new AnimatorSet();
-            for (int i = 0; i < childCount; i++) {
-                View childAt2 = wpaVar.getChildAt(i);
-                ro4 ro4Var = this.c;
-                if (childAt2 != ro4Var && RecyclerView.T(childAt2) >= this.d - 1) {
-                    childAt2.setAlpha(0.0f);
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt2, View.ALPHA, 0.0f, 1.0f);
-                    ofFloat.setStartDelay((int) ((Math.min(wpaVar.getMeasuredHeight(), Math.max(0, childAt2.getTop())) / wpaVar.getMeasuredHeight()) * 100.0f));
-                    ofFloat.setDuration(200L);
-                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                        @Override
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b = r2;
-                            wpa wpaVar2 = wpaVar;
-                            switch (b) {
-                                case 0:
-                                    if (wpaVar2.g1()) {
-                                        wpaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    if (wpaVar2.g1()) {
-                                        wpaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (wpaVar2.g1()) {
-                                        wpaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    animatorSet.playTogether(ofFloat);
-                }
-                if (ro4Var != null && ro4Var.getParent() == null) {
-                    wpaVar.addView(ro4Var);
-                    sg9 layoutManager = wpaVar.getLayoutManager();
-                    if (layoutManager != null) {
-                        layoutManager.L(ro4Var);
-                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(ro4Var, View.ALPHA, ro4Var.getAlpha(), 0.0f);
-                        ofFloat2.addListener(new c19(this, layoutManager));
-                        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                            @Override
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                                byte b = r2;
-                                wpa wpaVar2 = wpaVar;
-                                switch (b) {
-                                    case 0:
-                                        if (wpaVar2.g1()) {
-                                            wpaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                    case 1:
-                                        if (wpaVar2.g1()) {
-                                            wpaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (wpaVar2.g1()) {
-                                            wpaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        ofFloat2.start();
-                    }
-                }
-            }
-            animatorSet.start();
+    public static tqa a(tqa tqaVar, xqa xqaVar, hac hacVar, Map map, int i) {
+        if ((i & 1) != 0) {
+            xqaVar = tqaVar.a;
+        }
+        if ((i & 2) != 0) {
+            hacVar = tqaVar.b;
+        }
+        if ((i & 4) != 0) {
+            map = tqaVar.c;
+        }
+        tqaVar.getClass();
+        xqaVar.getClass();
+        return new tqa(xqaVar, hacVar, map);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        SparseBooleanArray sparseBooleanArray = this.b;
-        if (sparseBooleanArray != null) {
-            int childCount2 = wpaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount2; i2++) {
-                int S = tsa.S(wpaVar.getChildAt(i2));
-                if (S != 0 && sparseBooleanArray.get(S, false)) {
-                    tsaVar.U1.put(S, Float.valueOf(0.0f));
-                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat3.addUpdateListener(new f64(this, S, wpaVar, (byte) 4));
-                    ofFloat3.addListener(new eo(this, S, (byte) 11));
-                    ofFloat3.setStartDelay((int) ((Math.min(wpaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / wpaVar.getMeasuredHeight()) * 100.0f));
-                    ofFloat3.setDuration(250L);
-                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                        @Override
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b = r2;
-                            wpa wpaVar2 = wpaVar;
-                            switch (b) {
-                                case 0:
-                                    if (wpaVar2.g1()) {
-                                        wpaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    if (wpaVar2.g1()) {
-                                        wpaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (wpaVar2.g1()) {
-                                        wpaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    ofFloat3.start();
-                }
-                wpaVar.invalidate();
-            }
+        if (!(obj instanceof tqa)) {
+            return false;
         }
-        return true;
+        tqa tqaVar = (tqa) obj;
+        if (j36.a(this.a, tqaVar.a) && j36.a(this.b, tqaVar.b) && j36.a(this.c, tqaVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 31;
+        int i = 0;
+        hac hacVar = this.b;
+        if (hacVar == null) {
+            hashCode = 0;
+        } else {
+            hashCode = hacVar.hashCode();
+        }
+        int i2 = (hashCode2 + hashCode) * 31;
+        Map map = this.c;
+        if (map != null) {
+            i = map.hashCode();
+        }
+        return i2 + i;
+    }
+
+    public final String toString() {
+        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
+    }
+
+    public tqa(xqa xqaVar, hac hacVar, Map map) {
+        xqaVar.getClass();
+        this.a = xqaVar;
+        this.b = hacVar;
+        this.c = map;
     }
 }

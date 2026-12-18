@@ -1,6 +1,18 @@
 package defpackage;
-public final class n3d {
-    public float a;
-    public float b;
-    public float c;
+
+import java.util.ArrayList;
+public interface n3d {
+    void J(ArrayList arrayList);
+
+    void S();
+
+    void a(float f);
+
+    boolean b();
+
+    void d(int i, boolean z);
+
+    void f();
+
+    boolean q(int i);
 }

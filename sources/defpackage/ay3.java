@@ -1,26 +1,19 @@
 package defpackage;
 
-import org.webrtc.EglThread;
-public final class ay3 implements Runnable {
-    public final byte a;
-    public final EglThread b;
+import android.util.SparseArray;
+public final class ay3 {
+    public final int a;
+    public final int b;
+    public final SparseArray c = new SparseArray();
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public final SparseArray g = new SparseArray();
+    public vx3 h;
+    public t01 i;
 
-    public ay3(EglThread eglThread, byte b) {
-        this.a = b;
-        this.b = eglThread;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        EglThread eglThread = this.b;
-        switch (b) {
-            case 0:
-                EglThread.c(eglThread);
-                return;
-            default:
-                EglThread.d(eglThread);
-                return;
-        }
+    public ay3(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

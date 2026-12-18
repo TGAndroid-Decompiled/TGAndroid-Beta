@@ -1,17 +1,18 @@
 package defpackage;
-public final class c7e implements iz7 {
-    public static final c7e a = new Object();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class c7e {
+    public static final int a = 0;
 
     static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
+        c7e.class.getClassLoader();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        throw new ClassCastException();
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

@@ -1,21 +1,13 @@
 package defpackage;
+public final class zk extends c2 implements g13 {
+    private volatile Object _preHandler;
 
-import android.util.Log;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class zk extends dl6 {
-    public final byte a;
-    public Object b;
+    public zk() {
+        super(bt7.a);
+        this._preHandler = this;
+    }
 
-    @Override
-    public final void b(String str) {
-        switch (this.a) {
-            case 0:
-                Log.d("isoparser", ((String) this.b) + ":" + str);
-                return;
-            default:
-                ((Logger) this.b).log(Level.FINE, str);
-                return;
-        }
+    public final void c(java.lang.Throwable r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zk.c(java.lang.Throwable):void");
     }
 }

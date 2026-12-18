@@ -1,53 +1,33 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class fhc extends kt2 {
-    public final byte d;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class fhc implements RequestDelegate {
+    public final long a;
+    public final int b;
+    public final khc c;
 
-    public fhc(byte b) {
-        super((byte) 2);
-        this.d = b;
+    public fhc(khc khcVar, long j, int i) {
+        this.c = khcVar;
+        this.a = j;
+        this.b = i;
     }
 
     @Override
-    public final void H(Canvas canvas, i6d i6dVar) {
-        byte b = this.d;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Bitmap a = i6dVar.a();
-                Paint paint = (Paint) this.a;
-                paint.setAlpha(i6dVar.a);
-                canvas.save();
-                canvas.concat(i6dVar.c);
-                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
-                canvas.restore();
-                b(canvas, i6dVar.c(), i6dVar);
-                return;
-            case 1:
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(i6dVar.b());
-                paint2.setAlpha(i6dVar.a);
-                canvas.drawRect(i6dVar.b, paint2);
-                b(canvas, i6dVar.c(), i6dVar);
-                return;
-            default:
-                Paint paint3 = (Paint) obj;
-                paint3.setColor(i6dVar.j);
-                paint3.setAlpha(i6dVar.a);
-                canvas.drawRect(i6dVar.b, paint3);
-                Paint paint4 = (Paint) this.c;
-                paint4.setShader(null);
-                paint4.setColor(i6dVar.e());
-                Bitmap bitmap = i6dVar.k;
-                paint4.setAlpha(i6dVar.a);
-                canvas.save();
-                canvas.concat(i6dVar.d);
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
-                canvas.restore();
-                return;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+            khc khcVar = this.c;
+            ep7 messagesController = khcVar.getMessagesController();
+            int i = tL_messages_affectedHistory.pts;
+            int i2 = tL_messages_affectedHistory.pts_count;
+            long j = this.a;
+            messagesController.W3(i, i2, j);
+            int i3 = tL_messages_affectedHistory.offset;
+            if (i3 > 0) {
+                khcVar.c(this.b, i3, j);
+            }
         }
     }
 }

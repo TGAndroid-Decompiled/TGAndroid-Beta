@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class nye {
-    public final byte a = 1;
+public final class nye implements j58 {
+    public static final nye a = new Object();
 
-    public abstract Object d();
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
+    }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return d().toString();
-            default:
-                return super.toString();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

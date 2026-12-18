@@ -1,40 +1,73 @@
 package defpackage;
+public final class sb7 {
+    public final Object a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class sb7 extends c8 {
-    public final byte b0;
-
-    public sb7(Context context, int i, boolean z, boolean z2, cyb cybVar, byte b) {
-        super(i, cybVar, context, z, z2);
-        this.b0 = b;
+    public sb7(Object obj, int i, int i2, long j, int i3) {
+        this.a = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
     }
 
-    @Override
-    public final void m() {
-        switch (this.b0) {
-            case 0:
-                setBackground(null);
-                return;
-            default:
-                setBackground(null);
-                return;
+    public final sb7 a(Object obj) {
+        if (this.a.equals(obj)) {
+            return this;
         }
+        return new sb7(obj, this.b, this.c, this.d, this.e);
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.b0) {
-            case 0:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                return false;
-            default:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                return false;
+    public final boolean b(sb7 sb7Var) {
+        if (sb7Var == null) {
+            return false;
         }
+        if (this == sb7Var) {
+            return true;
+        }
+        if (!this.a.equals(sb7Var.a) || this.b != sb7Var.b || this.c != sb7Var.c || this.d != sb7Var.d) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean c() {
+        if (this.b != -1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof sb7)) {
+            return false;
+        }
+        sb7 sb7Var = (sb7) obj;
+        if (b(sb7Var) && this.e == sb7Var.e) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
+    }
+
+    public sb7(long j, Object obj) {
+        this(obj, -1, -1, j, -1);
+    }
+
+    public sb7(Object obj, long j, int i) {
+        this(obj, -1, -1, j, i);
+    }
+
+    public sb7(Object obj) {
+        this(-1L, obj);
     }
 }

@@ -1,17 +1,35 @@
 package defpackage;
-public final class jfe implements iz7 {
-    public static final jfe a = new Object();
+public final class jfe extends dse {
+    private static final jfe zzb;
+    private int zzd;
+    private nge zze;
+    private nge zzf;
+    private int zzg;
 
     static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
+        ?? dseVar = new dse();
+        zzb = dseVar;
+        dse.k(jfe.class, dseVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new fqe(zzb);
+                }
+                return new dse();
+            }
+            return new v0f(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", yge.b});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

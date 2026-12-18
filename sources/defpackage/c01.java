@@ -1,123 +1,144 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class c01 implements wz7 {
-    public long a;
-    public long b;
-    public Object c;
-    public Object d;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.a;
+public final class c01 {
+    public final RectF a = new RectF();
+    public final d01 b;
+    public final uz0 c;
+    public final sz0 d;
+    public final Paint e;
+    public final Matrix f;
+    public final float[] g;
+    public final float[] h;
+    public float i;
+    public ValueAnimator j;
+    public final v61 k;
+    public final Paint l;
+    public final RectF m;
+    private final Path n;
+    public final Paint o;
+    public final RadialGradient p;
+    public final Matrix q;
+    public final Paint r;
 
-    public c01(long j, int i) {
-        boolean z;
-        if (((hk) this.c) == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        o7f.p(z);
-        this.a = j;
-        this.b = j + i;
+    public c01(d01 d01Var, uz0 uz0Var, sz0 sz0Var) {
+        Paint paint = new Paint(1);
+        this.e = paint;
+        this.f = new Matrix();
+        this.g = new float[8];
+        this.h = new float[8];
+        this.i = 0.0f;
+        this.l = new Paint(1);
+        this.m = new RectF();
+        this.n = new Path();
+        this.o = new Paint(3);
+        this.p = new RadialGradient(0.0f, 0.0f, 255.0f, new int[]{0, 805306368}, new float[]{0.5f, 1.0f}, Shader.TileMode.CLAMP);
+        this.q = new Matrix();
+        this.r = new Paint(1);
+        this.b = d01Var;
+        this.c = uz0Var;
+        this.d = sz0Var;
+        this.k = new v61(d01Var);
+        paint.setColor(uz0Var.r);
     }
 
-    @Override
-    public final void T(long j) {
-        long[] jArr = (long[]) ((x37) this.d).b;
-        this.b = jArr[smc.f(jArr, j, true)];
+    public final void a(float f) {
+        ValueAnimator valueAnimator = this.j;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.i, f);
+        this.j = ofFloat;
+        ofFloat.addUpdateListener(new f0(this, (byte) 22));
+        this.j.addListener(new v7(this, f, (byte) 2));
+        int i = (Math.abs(f) > 0.1f ? 1 : (Math.abs(f) == 0.1f ? 0 : -1));
+        ValueAnimator valueAnimator2 = this.j;
+        if (i < 0) {
+            cm.n(valueAnimator2, 285.0d, 20.0d);
+        } else {
+            valueAnimator2.setInterpolator(i83.h);
+        }
+        this.j.start();
     }
 
-    public final fe4 a(int i, long j) {
-        boolean z;
-        String str;
-        boolean z2;
-        if (j != 0 && j == this.a) {
-            z = true;
-        } else {
-            z = false;
+    public final void b(Canvas canvas, RectF rectF, boolean z, float f, float f2, float f3) {
+        float i = Utilities.i(1.0f - ((Math.abs(this.i) - 0.3f) / 0.7f), 1.0f, 0.0f) * f;
+        if (i <= 0.0f) {
+            return;
         }
-        for (int i2 : (int[]) this.d) {
-            if (i2 == i) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            z |= z2;
-        }
-        fe4 fe4Var = (fe4) this.c;
+        float f4 = f2 * 1.0f;
+        float U1 = cm.U1(1.0f, 1.3f, f4);
+        float currentActionBarHeight = ((a.getCurrentActionBarHeight() + cm.m) - cm.M(50.0f)) * 0.0f;
+        canvas.save();
+        canvas.rotate(this.i * 20.0f, (cm.M(50.0f) * this.i) + rectF.centerX(), rectF.bottom + cm.M(350.0f));
+        float a = this.k.a(0.01f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        float X1 = cm.X1(f2, cm.M(18.0f), cm.M(18.0f));
+        Paint paint = this.e;
+        Paint paint2 = this.l;
         if (z) {
-            str = "opened";
-        } else {
-            str = "neighbour";
+            paint2.setColor(0);
+            paint2.setShadowLayer(cm.M(30.0f), 0.0f, cm.M(10.0f), j6c.p1(f2 * i * 1.0f, 536870912));
+            canvas.drawRoundRect(rectF, X1, X1, paint2);
+            paint.setAlpha((int) (i * 255.0f));
+            canvas.drawRoundRect(rectF, X1, X1, paint);
+            canvas.restore();
+            return;
         }
-        return new fe4(fe4Var.a, fe4Var.b, str);
-    }
-
-    public final void b(Exception exc) {
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (((Exception) this.c) == null) {
-            this.c = exc;
+        this.n.rewind();
+        this.n.addRoundRect(rectF, X1, X1, Path.Direction.CW);
+        canvas.save();
+        paint2.setColor(0);
+        paint2.setShadowLayer(cm.M(30.0f), 0.0f, cm.M(10.0f), j6c.p1(i * f2 * 1.0f, 536870912));
+        canvas.drawPath(this.n, paint2);
+        canvas.clipPath(this.n);
+        float f5 = i * 255.0f * f2;
+        int i2 = (int) f5;
+        paint.setAlpha(i2);
+        canvas.drawRoundRect(rectF, X1, X1, paint);
+        canvas.save();
+        canvas.translate(rectF.left, xv2.i(cm.M(50.0f), U1, rectF.top, currentActionBarHeight));
+        canvas.scale(1.0f, cm.U1(1.0f, 1.25f, f4));
+        uz0 uz0Var = this.c;
+        if (uz0Var != null && uz0Var.m != null) {
+            float width = rectF.width() / uz0Var.m.getWidth();
+            canvas.scale(width, width);
+            Paint paint3 = this.o;
+            paint3.setAlpha(i2);
+            canvas.drawBitmap(uz0Var.m, 0.0f, 0.0f, paint3);
         }
-        if (this.a == -9223372036854775807L) {
-            ((v50) ((ed3) this.d).r).getClass();
-            synchronized (t50.s) {
-                if (t50.u > 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            if (!z) {
-                this.a = 200 + elapsedRealtime;
-            }
-        }
-        long j = this.a;
-        if (j != -9223372036854775807L && elapsedRealtime >= j) {
-            Exception exc2 = (Exception) this.c;
-            if (exc2 != exc) {
-                exc2.addSuppressed(exc);
-            }
-            Exception exc3 = (Exception) this.c;
-            this.c = null;
-            this.a = -9223372036854775807L;
-            this.b = -9223372036854775807L;
-            throw exc3;
-        }
-        this.b = elapsedRealtime + 50;
-    }
-
-    @Override
-    public final long g(yd3 yd3Var) {
-        long j = this.b;
-        if (j < 0) {
-            return -1L;
-        }
-        long j2 = -(j + 2);
-        this.b = -1L;
-        return j2;
-    }
-
-    @Override
-    public final a8a j() {
-        boolean z;
-        if (this.a != -1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        o7f.p(z);
-        return new zd0((eo4) this.c, this.a, (byte) 1);
-    }
-
-    public c01(Object obj, Object obj2, long j, long j2) {
-        this.c = obj;
-        this.d = obj2;
-        this.a = j;
-        this.b = j2;
-    }
-
-    public c01(ed3 ed3Var) {
-        this.d = ed3Var;
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+        canvas.restore();
+        canvas.save();
+        Paint paint4 = this.r;
+        paint4.setAlpha((int) (f5 * 1.0f));
+        Matrix matrix = this.q;
+        matrix.reset();
+        float height = rectF.height() / 255.0f;
+        matrix.postScale(height, height);
+        matrix.postTranslate(rectF.centerX(), rectF.top);
+        RadialGradient radialGradient = this.p;
+        radialGradient.setLocalMatrix(matrix);
+        paint4.setShader(radialGradient);
+        canvas.drawRect(rectF, paint4);
+        canvas.restore();
+        RectF rectF2 = this.m;
+        rectF2.set(rectF);
+        rectF2.bottom = Math.min(rectF.height(), cm.M(50.0f)) + rectF2.top;
+        rectF2.offset(0.0f, currentActionBarHeight);
+        sz0 sz0Var = this.d;
+        sz0Var.w = f2;
+        canvas.scale(1.0f, U1, rectF2.centerX(), rectF2.top);
+        sz0Var.a(X1, i * i, f3, canvas, rectF2);
+        canvas.restore();
+        canvas.restore();
     }
 }

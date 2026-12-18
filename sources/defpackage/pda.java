@@ -1,6 +1,13 @@
 package defpackage;
-public interface pda {
-    Object a(qz2 qz2Var, Object obj);
+public final class pda extends pg3 {
+    public final io3 F;
 
-    Object d(Object obj);
+    public pda(io3 io3Var) {
+        this.F = io3Var;
+    }
+
+    @Override
+    public final void P(co9 co9Var) {
+        this.F.invalidate();
+    }
 }

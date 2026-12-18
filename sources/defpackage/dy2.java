@@ -1,62 +1,32 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPPendingCall;
-public final class dy2 implements qv7 {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
+public final class dy2 extends bca {
+    public final ContactsActivity O;
 
-    public dy2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dy2(ContactsActivity contactsActivity, Context context, cu6 cu6Var, boolean z, boolean z2, boolean z3) {
+        this.O = contactsActivity;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.L = new ArrayList();
+        this.c = context;
+        this.h = cu6Var;
+        this.r = z;
+        this.s = z2;
+        this.y = 0L;
+        this.w = z3;
+        this.x = true;
+        ica icaVar = new ica(true);
+        this.f = icaVar;
+        icaVar.a = new zba(this);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        za zaVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                k40 k40Var = (k40) obj;
-                if (i == 25) {
-                    k40Var.o(false);
-                    return;
-                }
-                return;
-            case 1:
-                ywb ywbVar = (ywb) obj;
-                if (i == 265) {
-                    ywbVar.getTextView().invalidate();
-                    return;
-                }
-                return;
-            case 2:
-                ((ny0) obj).invalidate();
-                return;
-            case 3:
-                m99 m99Var = (m99) obj;
-                if (objArr.length > 1 && objArr[1] == m99Var.k2) {
-                    m99Var.y0();
-                    return;
-                }
-                return;
-            case 4:
-                lub lubVar = (lub) obj;
-                if (i == 259) {
-                    bm.f3(new wrb(lubVar, (byte) 1));
-                    return;
-                }
-                return;
-            case 5:
-                VoIPPendingCall.b((VoIPPendingCall) obj, i, i2, objArr);
-                return;
-            default:
-                f5d f5dVar = (f5d) obj;
-                if (!f5dVar.r && (zaVar = f5dVar.a) != null) {
-                    zaVar.h3.O(true);
-                    return;
-                }
-                return;
+    public final void F() {
+        if (!this.H && !this.f.e() && b() == 0) {
+            this.O.c.e(false, true);
         }
     }
 }

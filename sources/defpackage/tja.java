@@ -1,35 +1,45 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-public final class tja {
-    public static final String b;
-    public static final String c;
-    public final uja a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
+public final class tja extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ArrayList b;
+    public final uja c;
 
-    static {
-        oz6.a("media3.session");
-        String str = smc.a;
-        b = "0";
-        c = "1";
+    public tja(uja ujaVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = ujaVar;
+        this.b = arrayList;
     }
 
-    public tja(int i, String str, z57 z57Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new uja(i, str, z57Var, bundle, token);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof tja)) {
-            return false;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        uja ujaVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ujaVar.removeView((View) arrayList.get(i));
+                }
+                ujaVar.getClass();
+                ujaVar.h.clear();
+                ujaVar.b = null;
+                ujaVar.c = false;
+                ((vja) ujaVar.n).b.setAllowDrawCursor(true);
+                return;
+            default:
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ujaVar.removeView((View) arrayList.get(i2));
+                }
+                ujaVar.h.clear();
+                ujaVar.b = null;
+                ujaVar.c = false;
+                ((vja) ujaVar.n).b.setAllowDrawCursor(true);
+                return;
         }
-        return this.a.equals(((tja) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
     }
 }

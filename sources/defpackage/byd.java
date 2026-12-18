@@ -1,6 +1,3 @@
 package defpackage;
-public @interface byd {
-    int zza();
-
-    vxd zzb() default vxd.a;
+public final class byd extends kpd implements myd {
 }

@@ -1,32 +1,56 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-public class z9d {
-    public final String a;
-    public final LinkedHashMap b;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.widget.ImageView;
+public final class z9d extends ucd {
+    public final byte H = 0;
+    public final Object I;
 
-    public z9d(String str) {
-        if (vbf.a(str)) {
-            this.a = str;
-            this.b = new LinkedHashMap();
-            return;
-        }
-        ji6.j("'name' is not a valid token.");
-        throw null;
+    public z9d(led ledVar, Context context, m6d m6dVar) {
+        super(context, m6dVar, 0);
+        this.I = ledVar;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(this.a);
-        for (Map.Entry entry : this.b.entrySet()) {
-            sb.append("; ");
-            sb.append((String) entry.getKey());
-            String str = (String) entry.getValue();
-            if (str != null && str.length() != 0) {
-                sb.append("=");
-                sb.append(str);
-            }
+    @Override
+    public final void a() {
+        byte b = this.H;
+        Object obj = this.I;
+        switch (b) {
+            case 0:
+                aad aadVar = (aad) obj;
+                aadVar.o = true;
+                setPaused(true);
+                setVisibility(8);
+                aadVar.a.invalidate();
+                return;
+            default:
+                setPaused(true);
+                setVisibility(8);
+                ((led) obj).a.setVisibility(0);
+                return;
         }
-        return sb.toString();
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        switch (this.H) {
+            case 1:
+                ImageView imageView = ((led) this.I).a;
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                if (this.n && imageView.getVisibility() == 0) {
+                    imageView.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                return;
+        }
+    }
+
+    public z9d(aad aadVar, Context context, w9d w9dVar) {
+        super(context, w9dVar, 2);
+        this.I = aadVar;
     }
 }

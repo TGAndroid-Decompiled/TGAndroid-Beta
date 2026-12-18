@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class ltf {
+public final class ltf extends u4g {
 }

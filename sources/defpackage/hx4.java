@@ -1,37 +1,35 @@
 package defpackage;
-public final class hx4 implements Runnable {
-    public final byte a;
-    public final ix4 b;
 
-    public hx4(ix4 ix4Var, byte b) {
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.FragmentContextView;
+public final class hx4 implements yvc {
+    public final byte a;
+    public final float b;
+    public final r18 c;
+
+    public hx4(r18 r18Var, float f, byte b) {
         this.a = b;
-        this.b = ix4Var;
+        this.c = r18Var;
+        this.b = f;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        ix4 ix4Var = this.b;
+        float f = this.b;
+        r18 r18Var = this.c;
         switch (b) {
             case 0:
-                if (ix4Var.d.K == ix4Var) {
-                    ix4Var.d.a0 = false;
-                    ix4Var.d.b0 = null;
-                    ix4Var.d.h();
+                FragmentContextView fragmentContextView = (FragmentContextView) r18Var;
+                float[] fArr = FragmentContextView.Z0;
+                if (!((Boolean) obj).booleanValue()) {
+                    fragmentContextView.l(f, MediaController.x().y(fragmentContextView.c0), false);
                     return;
                 }
                 return;
             default:
-                if (ix4Var.d.K == ix4Var && !ix4Var.b) {
-                    ix4Var.d.a0 = true;
-                    Runnable runnable = ix4Var.d.b0;
-                    ix4Var.d.b0 = null;
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
+                l07 l07Var = (l07) r18Var;
+                cm.f3(new j07(l07Var, (int) y40.B(((Float) obj).floatValue(), l07Var.c.size(), 100.0f, f), (byte) 1));
                 return;
         }
     }

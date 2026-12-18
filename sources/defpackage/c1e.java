@@ -1,21 +1,5 @@
 package defpackage;
-
-import java.io.Serializable;
-public enum c1e {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(atd.class, atd.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
-
-    c1e(Class cls, Serializable serializable) {
-        this.a = cls;
-    }
+public abstract class c1e {
+    public static final ht7 a = new ht7(null, null, null);
+    public static ht7 b;
 }

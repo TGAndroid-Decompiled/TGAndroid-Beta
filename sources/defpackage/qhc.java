@@ -1,35 +1,15 @@
 package defpackage;
-public final class qhc implements vd {
-    public final byte a;
-    public final xhc b;
+public final class qhc extends sn9 {
+    public int a;
+    public int b;
+    public final lic c;
 
-    public qhc(xhc xhcVar, byte b) {
-        this.a = b;
-        this.b = xhcVar;
+    public qhc(lic licVar) {
+        this.c = licVar;
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        xhc xhcVar = this.b;
-        switch (b) {
-            case 0:
-                xhcVar.finishFragment();
-                return;
-            case 1:
-                xhcVar.C0();
-                xhcVar.finishFragment();
-                return;
-            case 2:
-                xhcVar.R = "";
-                xhcVar.F0(false);
-                return;
-            case 3:
-                xhcVar.j0();
-                return;
-            default:
-                xhcVar.p0();
-                return;
-        }
+    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qhc.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
     }
 }

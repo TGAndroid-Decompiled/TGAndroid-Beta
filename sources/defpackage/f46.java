@@ -1,36 +1,23 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-public final class f46 implements View.OnAttachStateChangeListener {
-    public final boolean a;
-    public final View b;
-    public final g46 c;
+import androidx.recyclerview.widget.RecyclerView;
+public final class f46 extends sn9 {
+    public final ug6 a;
+    public final r46 b;
 
-    public f46(g46 g46Var, boolean z, View view) {
-        this.c = g46Var;
-        this.a = z;
-        this.b = view;
+    public f46(r46 r46Var, ug6 ug6Var) {
+        this.b = r46Var;
+        this.a = ug6Var;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        g46 g46Var = this.c;
-        if (z) {
-            g46Var.b = view.getRootView();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        r46 r46Var = this.b;
+        r46Var.D0();
+        if (r46Var.K1 && !r46Var.J1) {
+            if (r46Var.L1 - this.a.M0() < 10) {
+                r46Var.y0();
+            }
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(g46Var.j);
-        view2.addOnLayoutChangeListener(g46Var.i);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        g46 g46Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(g46Var.j);
-        view2.removeOnLayoutChangeListener(g46Var.i);
     }
 }

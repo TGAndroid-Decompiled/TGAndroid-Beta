@@ -1,65 +1,252 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.os.SystemClock;
 import java.util.HashSet;
-public final class fk6 extends FrameLayout implements zxb {
-    public final cyb a;
-    public final FrameLayout b;
-    public int c;
-    public boolean d;
+import org.telegram.messenger.Utilities;
+public abstract class fk6 {
+    public static int a = 198684;
+    public static int b = 204383;
+    public static int c = 262143;
+    public static int d = 10;
+    public static int e = 10;
+    public static int f = 10;
+    public static int g = 0;
+    public static boolean h = false;
+    public static int i = 0;
+    public static boolean j = false;
+    public static volatile int k = -1;
+    public static volatile long l;
+    public static volatile boolean m;
+    public static HashSet n;
 
-    public fk6(Context context, cyb cybVar) {
-        super(context);
-        this.a = cybVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setBackground(yxb.e(gyb.u0(gyb.xi, cybVar), 8.0f));
-        addView(frameLayout, l3f.d(-1, 48.0f, 51, 16.0f, 10.0f, 16.0f, 0.0f));
-        yva yvaVar = new yva(context);
-        yvaVar.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
-        yvaVar.setGravity(17);
-        yvaVar.setDrawablePadding(bm.M(8.0f));
-        izb.W(yvaVar, gyb.Bi, cybVar);
-        yvaVar.setTextSize(14);
-        yvaVar.l(ki6.M0(2131751395, null), false);
-        yvaVar.setLeftDrawable(2131231109);
-        yvaVar.setTypeface(bm.o());
-        frameLayout.addView(yvaVar, l3f.c(-1.0f, -1));
-        frameLayout.setOutlineProvider(lsc.b);
-        frameLayout.setClipToOutline(true);
-        v9f.b(frameLayout, 0.02f, 1.2f);
+    public static void a(yvc yvcVar) {
+        HashSet hashSet = n;
+        if (hashSet == null) {
+            hashSet = new HashSet();
+            n = hashSet;
+        }
+        hashSet.add(yvcVar);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(73.0f), 1073741824));
+    public static int b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!m && (l == 0 || elapsedRealtime - l > 60000)) {
+            m = true;
+            l = elapsedRealtime;
+            Utilities.e.b(new ur3((byte) 23));
+        }
+        return k;
     }
 
-    public void setOnButtonClick(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
+    public static int c() {
+        if (!j) {
+            g();
+        }
+        return g;
     }
 
-    @Override
-    public final void updateColors() {
-        try {
-            int u0 = gyb.u0(gyb.xi, this.a);
-            FrameLayout frameLayout = this.b;
-            if (frameLayout != null && (u0 != this.c || this.d != gyb.I.o())) {
-                this.d = gyb.I.o();
-                this.c = u0;
-                gyb.F1(frameLayout.getBackground(), u0, false);
-                gyb.F1(frameLayout.getBackground(), yxb.b(u0), true);
-                frameLayout.invalidate();
+    public static int d(boolean z) {
+        if (!j) {
+            g();
+        }
+        if (!z) {
+            if (g > 0) {
+                int b2 = b();
+                int i2 = g;
+                if (i2 >= 100 || (b2 >= 0 && b2 <= i2)) {
+                    if (!h) {
+                        h = true;
+                        j(true);
+                    }
+                    return 0;
+                }
             }
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
+            if (h) {
+                h = false;
+                j(false);
+            }
+        }
+        return i;
+    }
+
+    public static boolean e(int i2) {
+        int i3;
+        int i4;
+        int i5;
+        if (i2 != 64 || !cm.R1()) {
+            if (Build.VERSION.SDK_INT < 31) {
+                i2 &= -257;
+            }
+            int d2 = d(false);
+            if ((i2 & 16388) > 0) {
+                int i6 = i2 & (-16389);
+                if (ztc.n()) {
+                    i5 = 4;
+                } else {
+                    i5 = 16384;
+                }
+                i2 = i6 | i5;
+            }
+            if ((i2 & 8200) > 0) {
+                int i7 = i2 & (-8201);
+                if (ztc.n()) {
+                    i4 = 8;
+                } else {
+                    i4 = 8192;
+                }
+                i2 = i7 | i4;
+            }
+            if ((i2 & 4112) > 0) {
+                int i8 = i2 & (-4113);
+                if (ztc.n()) {
+                    i3 = 16;
+                } else {
+                    i3 = 4096;
+                }
+                i2 = i8 | i3;
+            }
+            if ((d2 & i2) <= 0) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public static boolean f() {
+        d(false);
+        return h;
+    }
+
+    public static void g() {
+        int i2;
+        int i3 = c;
+        int i4 = f;
+        if (hwa.o() == 0) {
+            i3 = a;
+            i4 = d;
+        } else if (hwa.o() == 1) {
+            i3 = b;
+            i4 = e;
+        }
+        SharedPreferences e1 = ep7.e1();
+        if (!e1.contains("lite_mode6")) {
+            if (e1.contains("lite_mode5")) {
+                i3 = e1.getInt("lite_mode5", i3) & (-262145);
+                e1.edit().putInt("lite_mode6", i3).apply();
+            } else if (e1.contains("lite_mode4")) {
+                i3 = e1.getInt("lite_mode4", i3);
+                e1.edit().putInt("lite_mode5", i3).apply();
+            } else if (e1.contains("lite_mode3")) {
+                i3 = e1.getInt("lite_mode3", i3) | 131072;
+                e1.edit().putInt("lite_mode5", i3).apply();
+            } else if (e1.contains("lite_mode2")) {
+                i3 = e1.getInt("lite_mode2", i3) | 65536;
+                e1.edit().putInt("lite_mode3", i3).apply();
+            } else if (e1.contains("lite_mode")) {
+                i3 = e1.getInt("lite_mode", i3);
+                if (i3 == 4095) {
+                    i3 = c;
+                }
+            } else {
+                if (e1.contains("light_mode")) {
+                    if (hwa.o() == 0) {
+                        i2 = 1;
+                    } else {
+                        i2 = 0;
+                    }
+                    if ((e1.getInt("light_mode", i2) & 1) > 0) {
+                        i3 = a;
+                    } else {
+                        i3 = c;
+                    }
+                }
+                if (e1.contains("loopStickers")) {
+                    if (e1.getBoolean("loopStickers", true)) {
+                        i3 |= 2;
+                    } else {
+                        i3 &= -3;
+                    }
+                }
+                if (e1.contains("autoplay_video")) {
+                    if (!e1.getBoolean("autoplay_video", true) && !e1.getBoolean("autoplay_video_liteforce", false)) {
+                        i3 &= -1025;
+                    } else {
+                        i3 |= 1024;
+                    }
+                }
+                if (e1.contains("autoplay_gif")) {
+                    if (e1.getBoolean("autoplay_gif", true)) {
+                        i3 |= 2048;
+                    } else {
+                        i3 &= -2049;
+                    }
+                }
+                if (e1.contains("chatBlur")) {
+                    if (e1.getBoolean("chatBlur", true)) {
+                        i3 |= 256;
+                    } else {
+                        i3 &= -257;
+                    }
+                }
+            }
+        }
+        int i5 = i;
+        int i6 = e1.getInt("lite_mode6", i3);
+        i = i6;
+        if (j) {
+            i(i5, i6);
+        }
+        g = e1.getInt("lite_mode_battery_level", i4);
+        j = true;
+    }
+
+    public static void h(Intent intent) {
+        if (intent != null) {
+            int intExtra = intent.getIntExtra("level", -1);
+            int intExtra2 = intent.getIntExtra("scale", -1);
+            if (intExtra >= 0 && intExtra2 > 0) {
+                int b2 = dff.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
+                l = SystemClock.elapsedRealtime();
+                if (k != b2) {
+                    k = b2;
+                    cm.f3(new ur3((byte) 24));
+                }
+            }
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public static void i(int i2, int i3) {
+        int i4 = (~i2) & i3;
+        if ((i4 & 28700) > 0) {
+            rm.s();
+        }
+        if ((i4 & 32) > 0) {
+            int[] iArr = oyb.t;
+            oyb.z = e(32);
+            j6c.s1(true);
+        }
+        if (!dfe.a(i4, 256) && !dfe.a(i4, 262144)) {
+            return;
+        }
+        b95.f();
+    }
+
+    public static void j(boolean z) {
+        if (z) {
+            i(d(true), 0);
+        } else {
+            i(0, d(true));
+        }
+        if (n != null) {
+            cm.f3(new mr3((byte) 3, z));
+        }
+    }
+
+    public static void k() {
+        ep7.e1().edit().putInt("lite_mode6", i).putInt("lite_mode_battery_level", g).apply();
     }
 }

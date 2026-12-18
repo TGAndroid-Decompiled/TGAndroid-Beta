@@ -1,56 +1,33 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PasskeysActivity;
-public final class rc6 implements vmc {
+public final class rc6 implements Runnable {
     public final byte a;
-    public final xc6 b;
-    public final String c;
+    public final zw1 b;
+    public final long c;
+    public final TLRPC.Chat d;
 
-    public rc6(xc6 xc6Var, String str, byte b) {
+    public rc6(zw1 zw1Var, long j, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = xc6Var;
-        this.c = str;
+        this.b = zw1Var;
+        this.c = j;
+        this.d = chat;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        String str = this.c;
-        xc6 xc6Var = this.b;
+        TLRPC.Chat chat = this.d;
+        long j = this.c;
+        zw1 zw1Var = this.b;
         switch (b) {
             case 0:
-                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                xc6Var.c();
-                if (passkeys != null) {
-                    xc6Var.v(new PasskeysActivity(passkeys.passkeys), false);
-                    if ("create".equalsIgnoreCase(str)) {
-                        xc6Var.y("addPasskeyRow");
-                        return;
-                    }
-                    return;
-                }
+                String str = LaunchActivity.G1;
+                d51.b0(zw1Var).I(2131624236, on6.M0(2131744518, null), cm.V2(on6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
                 return;
             default:
-                db5 db5Var = (db5) obj;
-                String str2 = (String) obj2;
-                xc6Var.c();
-                if (db5Var == null) {
-                    if (str2 == null) {
-                        str2 = ki6.M0(2131742462, null);
-                    }
-                    m41.c0(str2);
-                    return;
-                }
-                e S = LaunchActivity.S();
-                if (S != null && S.getContext() != null) {
-                    ib5.D(S.getContext(), xc6Var.b, db5Var, null, S.getResourceProvider(), null, new qc6(xc6Var, str, (byte) 3));
-                    return;
-                }
+                d51.b0(zw1Var).I(2131624236, on6.M0(2131744518, null), cm.V2(on6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
                 return;
         }
     }

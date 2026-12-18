@@ -1,19 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class uuc extends dx8 {
-    public final avc W;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class uuc extends c4 {
+    public static final Parcelable.Creator<uuc> CREATOR = new pzd((byte) 20);
+    public final boolean a;
 
-    public uuc(avc avcVar, Context context, float f, float f2) {
-        super(context, f, f2);
-        this.W = avcVar;
+    public uuc(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof uuc) || this.a != ((uuc) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final int[] getFloatingViewLocation() {
-        int[] iArr = new int[2];
-        avc avcVar = this.W;
-        avcVar.Z.getLocationOnScreen(iArr);
-        return new int[]{iArr[0], iArr[1], avcVar.Z.getMeasuredWidth()};
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        hkf.s(parcel, r);
     }
 }

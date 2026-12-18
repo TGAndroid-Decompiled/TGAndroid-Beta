@@ -1,58 +1,94 @@
 package defpackage;
+public final class op9 extends g06 {
+    public static final Object[] r;
+    public static final op9 s;
+    public final transient Object[] d;
+    public final transient int e;
+    public final transient Object[] f;
+    public final transient int h;
+    public final transient int n;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class op9 implements x42 {
-    public final b32 a;
-    public final wp9 b;
+    static {
+        Object[] objArr = new Object[0];
+        r = objArr;
+        s = new op9(0, 0, 0, objArr, objArr);
+    }
 
-    public op9(wp9 wp9Var, b32 b32Var) {
-        this.b = wp9Var;
-        this.a = b32Var;
+    public op9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        this.d = objArr;
+        this.e = i;
+        this.f = objArr2;
+        this.h = i2;
+        this.n = i3;
     }
 
     @Override
-    public final void A() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        String str2;
-        boolean isEmpty = arrayList.isEmpty();
-        wp9 wp9Var = this.b;
-        if (!isEmpty) {
-            wp9Var.Q.e2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            mr9 mr9Var = wp9Var.Q;
-            db7 db7Var = (db7) arrayList3.get(0);
-            mr9Var.getClass();
-            if (db7Var != null && db7Var.F0() != null) {
-                TLRPC.Document F0 = db7Var.F0();
-                TLRPC.Message message = db7Var.k;
-                if (message != null) {
-                    str2 = message.attachPath;
-                } else {
-                    str2 = null;
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.f;
+            if (objArr.length != 0) {
+                int b = gaf.b(obj);
+                while (true) {
+                    int i = b & this.h;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
+                    }
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    b = i + 1;
                 }
-                mr9Var.f2(F0, str2);
             }
         }
-        this.a.W(true);
+        return false;
     }
 
     @Override
-    public final void T() {
+    public final int g(int i, Object[] objArr) {
+        Object[] objArr2 = this.d;
+        int i2 = this.n;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
     }
 
     @Override
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+    public final int hashCode() {
+        return this.e;
+    }
+
+    @Override
+    public final Object[] j() {
+        return this.d;
+    }
+
+    @Override
+    public final int k() {
+        return this.n;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final xsc iterator() {
+        return f().listIterator(0);
+    }
+
+    @Override
+    public final uz5 r() {
+        return uz5.o(this.n, this.d);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

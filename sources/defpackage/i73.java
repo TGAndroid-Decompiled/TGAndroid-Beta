@@ -1,24 +1,66 @@
 package defpackage;
 
-import java.util.List;
-public final class i73 {
-    public static final p61 c = new p61(new y41((byte) 2), gr7.b);
-    public static final i73 d;
-    public static final String e;
-    public static final String f;
-    public final li9 a;
-    public final long b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.BubbleActivity;
+public final class i73 extends View {
+    public final Paint a;
+    private final Path b;
+    public final RectF c;
+    public final Matrix d;
+    public final Matrix e;
+    public final Matrix f;
+    public final Matrix h;
+    public final Matrix n;
+    public final Matrix r;
+    public final j73 s;
 
-    static {
-        zu5 zu5Var = bv5.b;
-        d = new i73(0L, li9.e);
-        String str = smc.a;
-        e = "0";
-        f = "1";
+    public i73(j73 j73Var, Context context) {
+        super(context);
+        this.s = j73Var;
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = new Matrix();
+        this.e = new Matrix();
+        this.f = new Matrix();
+        this.h = new Matrix();
+        this.n = new Matrix();
+        this.r = new Matrix();
     }
 
-    public i73(long j, List list) {
-        this.a = bv5.w(c, list);
-        this.b = j;
+    private float getContainerHeight() {
+        float f;
+        if (!(getContext() instanceof BubbleActivity)) {
+            f = cm.m;
+        } else {
+            f = 0.0f;
+        }
+        return ((getHeight() - f) - this.s.f.H) - cm.M(32.0f);
+    }
+
+    private float getContainerWidth() {
+        return getWidth() - cm.M(32.0f);
+    }
+
+    public final void a(android.graphics.Matrix r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i73.a(android.graphics.Matrix, boolean):void");
+    }
+
+    public final void b(android.graphics.Canvas r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i73.b(android.graphics.Canvas, boolean):void");
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.s.y == null) {
+            return;
+        }
+        b(canvas, false);
     }
 }

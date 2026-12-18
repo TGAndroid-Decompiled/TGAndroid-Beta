@@ -1,15 +1,14 @@
 package defpackage;
-public abstract class jbf {
-    public static final nbf a;
-    public static final nbf b;
 
-    static {
-        nbf nbfVar = null;
-        try {
-            nbfVar = (nbf) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class jbf {
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
         }
-        a = nbfVar;
-        b = new Object();
+        parcel.writeInt(0);
     }
 }

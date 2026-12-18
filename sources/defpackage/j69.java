@@ -1,241 +1,71 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class j69 extends FrameLayout {
-    public int E;
-    public boolean F;
-    public f73 G;
-    public ry7 H;
-    public ry7 I;
-    public yi6 J;
-    public h69 K;
-    public TextView L;
-    public boolean M;
-    public TLRPC.User N;
-    public int O;
-    public boolean P;
-    public g69 Q;
-    public zi6 R;
-    public VelocityTracker a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public AnimatorSet h;
-    public Rect n;
-    public boolean r;
-    public AnimatorSet s;
-    public f69 w;
-    public boolean x;
-    public int y;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class j69 extends qt8 {
+    public final ProfileActivity T;
 
-    public final void a() {
-        f69 f69Var = this.w;
-        if (this.r) {
-            return;
-        }
-        this.r = true;
-        AnimatorSet animatorSet = this.s;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.s = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.s = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(f69Var, View.TRANSLATION_Y, bm.M(10.0f) + f69Var.getMeasuredHeight()));
-        if (this.F) {
-            float measuredHeight = f69Var.getMeasuredHeight();
-            this.s.setDuration(Math.max(60, (int) (((measuredHeight - f69Var.getTranslationY()) * 250.0f) / measuredHeight)));
-            this.F = false;
-        } else {
-            this.s.setDuration(250L);
-        }
-        this.s.setInterpolator(f73.f);
-        this.s.addListener(new i69(this, (byte) 2));
-        uv7.e().k(uv7.l1, 512);
-        this.s.start();
+    public j69(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = profileActivity;
     }
 
-    public final boolean b(MotionEvent motionEvent, boolean z) {
-        float translationY;
-        f69 f69Var = this.w;
-        if (!this.r) {
-            if (motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.f && !this.e && motionEvent.getPointerCount() == 1)) {
-                this.b = (int) motionEvent.getX();
-                int y = (int) motionEvent.getY();
-                this.c = y;
-                if (y >= f69Var.getTop() && this.b >= f69Var.getLeft() && this.b <= f69Var.getRight()) {
-                    this.d = motionEvent.getPointerId(0);
-                    this.e = true;
-                    AnimatorSet animatorSet = this.h;
-                    if (animatorSet != null) {
-                        animatorSet.cancel();
-                        this.h = null;
-                    }
-                    VelocityTracker velocityTracker = this.a;
-                    if (velocityTracker != null) {
-                        velocityTracker.clear();
-                    }
-                } else {
-                    requestDisallowInterceptTouchEvent(true);
-                    a();
-                    return true;
-                }
-            } else {
-                float f = 0.0f;
-                if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.d) {
-                    if (this.a == null) {
-                        this.a = VelocityTracker.obtain();
-                    }
-                    float abs = Math.abs((int) (motionEvent.getX() - this.b));
-                    float y2 = ((int) motionEvent.getY()) - this.c;
-                    this.a.addMovement(motionEvent);
-                    if (this.e && !this.f && y2 > 0.0f && y2 / 3.0f > Math.abs(abs) && Math.abs(y2) >= this.E) {
-                        this.c = (int) motionEvent.getY();
-                        this.e = false;
-                        this.f = true;
-                        requestDisallowInterceptTouchEvent(true);
-                    } else if (this.f) {
-                        float translationY2 = f69Var.getTranslationY() + y2;
-                        if (translationY2 >= 0.0f) {
-                            f = translationY2;
-                        }
-                        f69Var.setTranslationY(f);
-                        this.c = (int) motionEvent.getY();
-                    }
-                } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.d && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-                    VelocityTracker velocityTracker2 = this.a;
-                    if (velocityTracker2 == null) {
-                        velocityTracker2 = VelocityTracker.obtain();
-                        this.a = velocityTracker2;
-                    }
-                    velocityTracker2.computeCurrentVelocity(1000);
-                    float translationY3 = f69Var.getTranslationY();
-                    if (!this.f && translationY3 == 0.0f) {
-                        this.e = false;
-                        this.f = false;
-                    } else {
-                        float xVelocity = this.a.getXVelocity();
-                        float yVelocity = this.a.getYVelocity();
-                        if ((f69Var.getTranslationY() < bm.c1(false, 0.8f) && (yVelocity < 3500.0f || Math.abs(yVelocity) < Math.abs(xVelocity))) || (yVelocity < 0.0f && Math.abs(yVelocity) >= 3500.0f)) {
-                            AnimatorSet animatorSet2 = new AnimatorSet();
-                            this.h = animatorSet2;
-                            animatorSet2.playTogether(ObjectAnimator.ofFloat(f69Var, View.TRANSLATION_Y, 0.0f));
-                            this.h.setDuration((int) ((Math.max(0.0f, translationY) / bm.c1(false, 0.8f)) * 150.0f));
-                            this.h.setInterpolator(f73.g);
-                            this.h.addListener(new i69(this, (byte) 0));
-                            uv7.e().k(uv7.l1, 512);
-                            this.h.start();
-                        } else {
-                            this.F = true;
-                            a();
-                        }
-                        this.f = false;
-                    }
-                    VelocityTracker velocityTracker3 = this.a;
-                    if (velocityTracker3 != null) {
-                        velocityTracker3.recycle();
-                        this.a = null;
-                    }
-                    this.d = -1;
-                }
+    @Override
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        if (f > 0.0f) {
+            RectF rectF = cm.P;
+            ProfileActivity profileActivity = this.T;
+            rectF.set(0.0f, 0.0f, profileActivity.r0.getMeasuredWidth(), cm.M(30.0f) + profileActivity.r0.getMeasuredHeight());
+            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
+            profileActivity.c0.draw(canvas);
+            canvas.save();
+            aVar = ((e) profileActivity).actionBar;
+            float x = aVar.getX();
+            aVar2 = ((e) profileActivity).actionBar;
+            canvas.translate(x, aVar2.getY());
+            aVar3 = ((e) profileActivity).actionBar;
+            aVar3.draw(canvas);
+            canvas.restore();
+            ei9 ei9Var = profileActivity.s;
+            if (ei9Var != null && ei9Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
+                canvas.save();
+                float f6 = (f * 0.5f) + 0.5f;
+                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
+                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
+                profileActivity.s.draw(canvas);
+                canvas.restore();
             }
-            if ((!z && this.e) || this.f) {
-                return true;
-            }
+            canvas.restore();
         }
-        return false;
-    }
-
-    public final void c(boolean r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j69.c(boolean):void");
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.r) {
-            return true;
+    public final void f() {
+        super.f();
+        ProfileActivity profileActivity = this.T;
+        profileActivity.fragmentView.invalidate();
+        for (int i = 0; i < profileActivity.r0.getChildCount(); i++) {
+            profileActivity.r0.getChildAt(i).invalidate();
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public View getCustomView() {
-        return this.Q;
-    }
-
-    public boolean getRadiusSet() {
-        return this.M;
-    }
-
-    public float getValue() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j69.getValue():float");
+        ei9 ei9Var = profileActivity.s;
+        if (ei9Var != null) {
+            ei9Var.invalidate();
+        }
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.r || b(motionEvent, true)) {
+    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
+        if (super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1) {
             return true;
         }
         return false;
-    }
-
-    @Override
-    public final void onLayout(boolean r9, int r10, int r11, int r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j69.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        j69 j69Var;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        getRootView();
-        getWindowVisibleDisplayFrame(this.n);
-        setMeasuredDimension(size, size2);
-        f69 f69Var = this.w;
-        f69Var.measure(View.MeasureSpec.makeMeasureSpec((this.y << 1) + size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
-        int childCount = getChildCount();
-        int i3 = 0;
-        while (i3 < childCount) {
-            View childAt = this.getChildAt(i3);
-            if (childAt.getVisibility() != 8 && childAt != f69Var) {
-                j69Var = this;
-                j69Var.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0, View.MeasureSpec.makeMeasureSpec(size2, 1073741824), 0);
-            } else {
-                j69Var = this;
-            }
-            i3++;
-            this = j69Var;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.r && !b(motionEvent, false)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void requestDisallowInterceptTouchEvent(boolean z) {
-        if (this.e && !this.f) {
-            onTouchEvent(null);
-        }
-        super.requestDisallowInterceptTouchEvent(z);
     }
 }

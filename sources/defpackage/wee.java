@@ -1,17 +1,11 @@
 package defpackage;
-public final class wee implements iz7 {
-    public static final wee a = new Object();
-
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
+public abstract class wee {
+    public void b() {
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void c(bl0 bl0Var) {
+    }
+
+    public void a(int i, CharSequence charSequence) {
     }
 }

@@ -1,7 +1,22 @@
 package defpackage;
+public abstract class dff {
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
+        }
+        if (f > f3) {
+            return f3;
+        }
+        return f;
+    }
 
-import java.io.Closeable;
-public abstract class dff implements Closeable {
-    public static final int a = 0;
-    public static final int b = 0;
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
+        }
+        if (i > i3) {
+            return i3;
+        }
+        return i;
+    }
 }

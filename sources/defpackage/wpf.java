@@ -1,42 +1,46 @@
 package defpackage;
-public final class wpf extends puf {
-    private static final wpf zzb;
-    private int zzd;
-    private String zze = "";
-    private xuf zzf;
-    private xuf zzg;
-    private boolean zzh;
 
-    static {
-        wpf wpfVar = new wpf();
-        zzb = wpfVar;
-        puf.e(wpf.class, wpfVar);
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class wpf extends c4 {
+    public static final Parcelable.Creator<wpf> CREATOR = new cqf((byte) 6);
+    public final int a;
+    public final Bundle b;
+
+    public wpf(int i, Bundle bundle) {
+        this.a = i;
+        this.b = bundle;
     }
 
-    public wpf() {
-        lwf lwfVar = lwf.d;
-        this.zzf = lwfVar;
-        this.zzg = lwfVar;
+    public final boolean equals(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wpf.equals(java.lang.Object):boolean");
+    }
+
+    public final int hashCode() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(Integer.valueOf(this.a));
+        Bundle bundle = this.b;
+        if (bundle != null) {
+            for (String str : bundle.keySet()) {
+                arrayList.add(str);
+                String string = bundle.getString(str);
+                if (string != null) {
+                    arrayList.add(string);
+                }
+            }
+        }
+        return Arrays.hashCode(arrayList.toArray(new Object[0]));
     }
 
     @Override
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ouf(zzb);
-                }
-                return new wpf();
-            }
-            return new mwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", ymf.class, "zzg", bmf.class, "zzh"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        hkf.b(parcel, 2, this.b);
+        hkf.s(parcel, r);
     }
 }

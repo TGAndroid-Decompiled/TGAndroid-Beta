@@ -1,46 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class m38 extends TextView {
-    public final n38 a;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class m38 implements Runnable {
+    public final byte a;
+    public final t38 b;
+    public final LongSparseIntArray c;
+    public final ArrayList d;
 
-    public m38(n38 n38Var, Context context, int i) {
-        super(context);
-        this.a = n38Var;
+    public m38(t38 t38Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = t38Var;
+        this.c = longSparseIntArray;
+        this.d = arrayList;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        n38 n38Var = this.a;
-        if (n38Var.e.getAdapter() instanceof j44) {
-            ((j44) n38Var.e.getAdapter()).getClass();
-        }
-    }
-
-    @Override
-    public final void setSelected(boolean z) {
-        float f;
-        float f2;
-        super.setSelected(z);
-        Drawable background = getBackground();
-        n38 n38Var = this.a;
-        if (background != null) {
-            if (z) {
-                f2 = 0.1f;
-            } else {
-                f2 = 0.05f;
-            }
-            gyb.F1(background, n38Var.b(f2), true);
-        }
-        if (z) {
-            f = 0.8f;
-        } else {
-            f = 0.6f;
-        }
-        setTextColor(n38Var.b(f));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m38.run():void");
     }
 }

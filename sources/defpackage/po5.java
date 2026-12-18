@@ -1,64 +1,186 @@
 package defpackage;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.nio.charset.Charset;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public abstract class po5 {
-    public static final Map a;
-    public static final Pattern b;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class po5 extends an9 {
+    public final Context c;
+    public final ro5 d;
 
-    static {
-        HashMap hashMap = new HashMap();
-        try {
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(po5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
-            while (true) {
-                String readLine = bufferedReader.readLine();
-                if (readLine != null) {
-                    if (readLine.length() != 0) {
-                        int indexOf = readLine.indexOf("=");
-                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
-                    }
-                } else {
-                    bufferedReader.close();
-                    hashMap.put("NewLine", "\n");
-                    a = hashMap;
-                    b = Pattern.compile("^&#[Xx]?");
-                    return;
-                }
-            }
-        } catch (IOException e) {
-            wu3.f("Failed reading data for HTML named character references", e);
-        }
+    public po5(ro5 ro5Var, Context context) {
+        this.d = ro5Var;
+        this.c = context;
     }
 
-    public static String a(String str) {
-        int i;
-        Matcher matcher = b.matcher(str);
-        if (matcher.find()) {
-            if (matcher.end() == 2) {
-                i = 10;
-            } else {
-                i = 16;
-            }
-            try {
-                int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), i);
-                if (parseInt == 0) {
-                    return "�";
+    @Override
+    public final boolean D(co9 co9Var) {
+        if (co9Var.f == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.K;
+    }
+
+    @Override
+    public final int d(int i) {
+        ro5 ro5Var = this.d;
+        if ((i < ro5Var.I || i >= ro5Var.J) && i != ro5Var.N) {
+            if (i != ro5Var.H && i != ro5Var.L) {
+                if (i != ro5Var.y && i != ro5Var.O) {
+                    if (i == ro5Var.M) {
+                        return 5;
+                    }
+                    return 0;
                 }
-                return new String(Character.toChars(parseInt));
-            } catch (IllegalArgumentException unused) {
-                return "�";
+                return 1;
+            }
+            return 4;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(co9 co9Var, int i) {
+        int i2;
+        boolean z;
+        long j;
+        int i3;
+        int i4;
+        ro5 ro5Var = this.d;
+        boolean z2 = ro5Var.R;
+        int i5 = co9Var.f;
+        View view = co9Var.a;
+        boolean z3 = true;
+        if (i5 != 0) {
+            if (i5 != 1) {
+                if (i5 != 4) {
+                    if (i5 == 5) {
+                        oo5 oo5Var = (oo5) view;
+                        if (ro5Var.N <= 0) {
+                            z3 = false;
+                        }
+                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = ro5Var.r;
+                        oo5Var.b = z3;
+                        lz3 lz3Var = oo5Var.a;
+                        no5 no5Var = oo5Var.f;
+                        lz3Var.removeTextChangedListener(no5Var);
+                        if (tL_messages_stickerSet == null) {
+                            lz3Var.setText("");
+                        } else {
+                            String str = tL_messages_stickerSet.set.short_name;
+                            lz3Var.setText(str);
+                            lz3Var.setSelection(str.length());
+                        }
+                        lz3Var.addTextChangedListener(no5Var);
+                        return;
+                    }
+                    return;
+                } else if (i == ro5Var.L) {
+                    ((qq5) view).setText(on6.M0(2131754427, null));
+                    return;
+                } else {
+                    qq5 qq5Var = (qq5) view;
+                    if (z2) {
+                        i4 = 2131752089;
+                    } else {
+                        i4 = 2131752074;
+                    }
+                    qq5Var.setText(on6.M0(i4, null));
+                    return;
+                }
+            } else if (i == ro5Var.y) {
+                if (z2) {
+                    i3 = 2131752088;
+                } else {
+                    i3 = 2131752073;
+                }
+                String M0 = on6.M0(i3, null);
+                int indexOf = M0.indexOf("@stickers");
+                if (indexOf != -1) {
+                    try {
+                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+                        spannableStringBuilder.setSpan(new qj(this, (byte) 1), indexOf, indexOf + 9, 18);
+                        ((r3c) view).setText(spannableStringBuilder);
+                        return;
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                        ((r3c) view).setText(M0);
+                        return;
+                    }
+                }
+                ((r3c) view).setText(M0);
+                return;
+            } else if (i == ro5Var.O) {
+                ((r3c) view).setText(on6.M0(2131754422, null));
+                return;
+            } else {
+                return;
             }
         }
-        String str2 = (String) a.get(zu2.l(1, 1, str));
-        if (str2 != null) {
-            return str2;
+        ilb ilbVar = (ilb) view;
+        if (i != ro5Var.N) {
+            i2 = ((e) ro5Var).currentAccount;
+            ArrayList t0 = l47.d0(i2).t0(ro5Var.l0());
+            int i6 = i - ro5Var.I;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t0.get(i6);
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) t0.get(i6);
+            if (i6 != t0.size() - 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            ilbVar.d(tL_messages_stickerSet3, z, false);
+            ilbVar.setDeleteAction(null);
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = ro5Var.r;
+            if (tL_messages_stickerSet4 != null) {
+                j = tL_messages_stickerSet4.set.id;
+            } else if (ro5Var.k0(ro5Var.w) != null) {
+                j = ro5Var.k0(ro5Var.w).id;
+            } else {
+                j = 0;
+            }
+            if (tL_messages_stickerSet2.set.id != j) {
+                z3 = false;
+            }
+            ilbVar.b(z3, false);
+            return;
         }
-        return str;
+        ilbVar.b(false, false);
+        ilbVar.d(ro5Var.r, false, false);
+        ilbVar.setDeleteAction(new ck5(this, (byte) 10));
+    }
+
+    @Override
+    public final co9 x(ViewGroup viewGroup, int i) {
+        View ilbVar;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 5) {
+                    ilbVar = new qq5(context);
+                    m7c.h(j6c.X5, null, ilbVar);
+                } else {
+                    ro5 ro5Var = this.d;
+                    oo5 oo5Var = new oo5(ro5Var, context);
+                    ro5Var.S = oo5Var;
+                    ilbVar = oo5Var;
+                }
+            } else {
+                ilbVar = new r3c(context);
+            }
+        } else {
+            ilbVar = new ilb(context, 3);
+            m7c.h(j6c.X5, null, ilbVar);
+        }
+        ilbVar.setLayoutParams(new on9(-1, -2));
+        return new co9(ilbVar);
     }
 }

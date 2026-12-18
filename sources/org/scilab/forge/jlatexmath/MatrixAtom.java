@@ -161,7 +161,7 @@ public class MatrixAtom extends Atom {
                 }
                 i++;
             } else {
-                ao0.j("Column specification is too complex");
+                pn0.i("Column specification is too complex");
                 return;
             }
         }

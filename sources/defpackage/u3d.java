@@ -1,61 +1,39 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class u3d implements cnc {
-    public final byte a;
-    public final Object b;
+public final class u3d extends x3d {
+    public boolean a = false;
+    public int b = 0;
+    public final v3d c;
 
-    public u3d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public u3d(v3d v3dVar) {
+        this.c = v3dVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b;
-        CharSequence V;
-        vjc vjcVar;
-        byte b2;
-        byte b3 = this.a;
-        Object obj2 = this.b;
-        switch (b3) {
-            case 0:
-                v3d v3dVar = (v3d) obj2;
-                if (((Integer) obj).intValue() == 0) {
-                    b = 12;
-                } else {
-                    b = 24;
-                }
-                if (v3dVar.a != b) {
-                    v3dVar.a = b;
-                    v3dVar.a0(v3dVar.getParentActivity());
-                    v3dVar.e0();
-                    id6 id6Var = v3dVar.h;
-                    if (v3dVar.s != null) {
-                        V = ki6.V(null, null, 2131742645, Integer.valueOf(b));
-                    } else {
-                        V = ki6.V(null, null, 2131742643, Integer.valueOf(b));
-                    }
-                    id6Var.setText(V);
-                    return;
-                }
-                return;
-            case 1:
-                o8d o8dVar = (o8d) obj2;
-                o8dVar.r = ((ArrayList) obj).size();
-                za zaVar = o8dVar.a;
-                if (zaVar != null && (vjcVar = zaVar.h3) != null && zaVar.H) {
-                    vjcVar.O(true);
-                    return;
-                }
-                return;
-            default:
-                zdd zddVar = (zdd) obj2;
-                if (((h46) obj) == h46.d && ((b2 = zddVar.s) == 2 || b2 == 3)) {
-                    zddVar.s = (byte) 1;
-                }
-                zddVar.h.run();
-                return;
+    public final void b() {
+        if (!this.a) {
+            this.a = true;
+            x3d x3dVar = (x3d) this.c.e;
+            if (x3dVar != null) {
+                x3dVar.b();
+            }
+        }
+    }
+
+    @Override
+    public final void c() {
+        int i = this.b + 1;
+        this.b = i;
+        v3d v3dVar = this.c;
+        if (i == ((ArrayList) v3dVar.c).size()) {
+            x3d x3dVar = (x3d) v3dVar.e;
+            if (x3dVar != null) {
+                x3dVar.c();
+            }
+            this.b = 0;
+            this.a = false;
+            v3dVar.b = false;
         }
     }
 }

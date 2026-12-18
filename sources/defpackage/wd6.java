@@ -1,10 +1,23 @@
 package defpackage;
-public final class wd6 {
-    public final vd6 a;
-    public final int b;
 
-    public wd6(vd6 vd6Var, int i) {
-        this.a = vd6Var;
-        this.b = i;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class wd6 implements View.OnAttachStateChangeListener {
+    public final LaunchActivity a;
+
+    public wd6(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
+
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.g1);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.g1);
     }
 }

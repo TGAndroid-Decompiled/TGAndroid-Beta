@@ -1,15 +1,8 @@
 package defpackage;
-
-import java.io.File;
 public final class ey9 {
-    public final long a;
-    public final File b;
-    public volatile long c;
-    public volatile boolean d;
-    public volatile boolean e;
+    public final ky9 a;
 
-    public ey9(long j, File file) {
-        this.a = j;
-        this.b = file;
+    public ey9(ky9 ky9Var) {
+        this.a = ky9Var;
     }
 }

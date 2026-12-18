@@ -1,28 +1,21 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.CharsetEncoder;
-import java.nio.charset.UnsupportedCharsetException;
-import java.util.ArrayList;
-public final class yv3 {
-    public static final ArrayList c = new ArrayList();
-    public final CharsetEncoder[] a;
-    public final int b;
+import org.telegram.tgnet.TLRPC;
+public final class yv3 implements Runnable {
+    public final byte a;
+    public final bw3 b;
+    public final TLRPC.Document c;
+    public final ug7 d;
 
-    static {
-        String[] strArr = {"IBM437", "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7", "ISO-8859-8", "ISO-8859-9", "ISO-8859-10", "ISO-8859-11", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16", "windows-1250", "windows-1251", "windows-1252", "windows-1256", "Shift_JIS"};
-        for (int i = 0; i < 20; i++) {
-            String str = strArr[i];
-            if (((vl1) vl1.d.get(str)) != null) {
-                try {
-                    c.add(Charset.forName(str).newEncoder());
-                } catch (UnsupportedCharsetException unused) {
-                }
-            }
-        }
+    public yv3(bw3 bw3Var, TLRPC.Document document, ug7 ug7Var, byte b) {
+        this.a = b;
+        this.b = bw3Var;
+        this.c = document;
+        this.d = ug7Var;
     }
 
-    public yv3(java.lang.String r12, java.nio.charset.Charset r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yv3.<init>(java.lang.String, java.nio.charset.Charset):void");
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yv3.run():void");
     }
 }

@@ -1,7 +1,6 @@
 package defpackage;
-public final class tl0 extends rl0 {
-    @Override
-    public final void a(n1e n1eVar) {
-        n1eVar.a(this);
-    }
+public interface tl0 {
+    uj6 L(o57 o57Var);
+
+    uj6 b0(byte[] bArr);
 }

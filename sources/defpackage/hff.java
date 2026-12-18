@@ -1,47 +1,52 @@
 package defpackage;
 public abstract class hff {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                ji6.j(ss9.j(i2, "negative size: "));
-                return;
+    public static Integer a(String str) {
+        if (str != null) {
+            switch (str.hashCode()) {
+                case -1118317585:
+                    if (str.equals("REPEAT_ALL_AND_SHUFFLE")) {
+                        return 3;
+                    }
+                    return null;
+                case -962896020:
+                    if (str.equals("REPEAT_SINGLE")) {
+                        return 2;
+                    }
+                    return null;
+                case 1645938909:
+                    if (str.equals("REPEAT_ALL")) {
+                        return 1;
+                    }
+                    return null;
+                case 1645952171:
+                    if (str.equals("REPEAT_OFF")) {
+                        return 0;
+                    }
+                    return null;
+                default:
+                    return null;
             }
-            a = iff.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = iff.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
-        throw new IndexOutOfBoundsException(a);
+        return null;
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = iff.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
+    public static String b(Integer num) {
+        if (num != null) {
+            int intValue = num.intValue();
+            if (intValue != 0) {
+                if (intValue != 1) {
+                    if (intValue != 2) {
+                        if (intValue != 3) {
+                            return null;
+                        }
+                        return "REPEAT_ALL_AND_SHUFFLE";
+                    }
+                    return "REPEAT_SINGLE";
+                }
+                return "REPEAT_ALL";
             }
-        } else {
-            c = c(i, i3, "start index");
+            return "REPEAT_OFF";
         }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return iff.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return iff.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ji6.j(ss9.j(i2, "negative size: "));
         return null;
     }
 }

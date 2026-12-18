@@ -1,40 +1,29 @@
 package defpackage;
+public final class sg2 implements Runnable {
+    public final byte a;
+    public final ah2 b;
+    public final long c;
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-public final class sg2 implements ResultCallback {
-    public final hh2 a;
-    public final vg2 b;
-
-    public sg2(vg2 vg2Var, hh2 hh2Var) {
-        this.b = vg2Var;
-        this.a = hh2Var;
+    public sg2(ah2 ah2Var, long j, byte b) {
+        this.a = b;
+        this.b = ah2Var;
+        this.c = j;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        int i;
-        Void r6 = (Void) obj;
-        hh2 hh2Var = this.a;
-        if (hh2Var.f.c) {
-            i = 2;
-        } else {
-            i = 0;
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        ah2 ah2Var = this.b;
+        switch (b) {
+            case 0:
+                ah2Var.n = j;
+                ah2Var.r = true;
+                ah2Var.k0();
+                return;
+            default:
+                ah2Var.p0(j);
+                return;
         }
-        ArrayList d = hh2Var.d(i | 5);
-        vg2 vg2Var = this.b;
-        uv7.f(vg2Var.a).d(new kc2(this, d, (byte) 8));
-        vg2Var.Q1 = false;
-    }
-
-    @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override
-    public final void onError(Throwable th) {
     }
 }

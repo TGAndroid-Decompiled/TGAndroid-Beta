@@ -1,12 +1,17 @@
 package defpackage;
-public final class m21 {
-    public final String a;
-    public final String b;
-    public final String c;
+public final class m21 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public m21(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    public m21(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m21.run():void");
     }
 }

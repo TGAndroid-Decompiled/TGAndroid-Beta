@@ -1,50 +1,26 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public abstract class qdd {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 4) {
-                            if (i3 != 8) {
-                                if (i3 != 16) {
-                                    if (i3 != 32) {
-                                        if (i3 != 64) {
-                                            if (i3 != 128) {
-                                                if (i3 == 512) {
-                                                    statusBars = WindowInsets.Type.systemOverlays();
-                                                }
-                                            } else {
-                                                statusBars = WindowInsets.Type.displayCutout();
-                                            }
-                                        } else {
-                                            statusBars = WindowInsets.Type.tappableElement();
-                                        }
-                                    } else {
-                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
-                                    }
-                                } else {
-                                    statusBars = WindowInsets.Type.systemGestures();
-                                }
-                            } else {
-                                statusBars = WindowInsets.Type.ime();
-                            }
-                        } else {
-                            statusBars = WindowInsets.Type.captionBar();
-                        }
-                    } else {
-                        statusBars = WindowInsets.Type.navigationBars();
-                    }
-                } else {
-                    statusBars = WindowInsets.Type.statusBars();
-                }
-                i2 |= statusBars;
-            }
+import android.view.animation.OvershootInterpolator;
+public final class qdd implements Runnable {
+    public final byte a;
+    public final mdd b;
+
+    public qdd(mdd mddVar, byte b) {
+        this.a = b;
+        this.b = mddVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        mdd mddVar = this.b;
+        switch (b) {
+            case 0:
+                mddVar.animate().rotation(0.0f).setDuration(120L).start();
+                return;
+            default:
+                mddVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                return;
         }
-        return i2;
     }
 }

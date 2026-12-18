@@ -1,5 +1,17 @@
 package defpackage;
+public final class kb6 {
+    public final byte a;
+    public double b;
+    public double c;
+    public double d;
+    public double e;
 
-import android.widget.LinearLayout;
-public class kb6 extends LinearLayout.LayoutParams {
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return "RectD{left=" + this.b + ", top=" + this.c + ", right=" + this.d + ", bottom=" + this.e + '}';
+            default:
+                return super.toString();
+        }
+    }
 }

@@ -1,53 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
-public abstract class v81 extends u81 {
-    public final ArrayList f;
-    public final j91 h;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+public final class v81 extends View implements c6c {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public hn d;
 
-    public v81(j91 j91Var, int i) {
-        super(i);
-        this.h = j91Var;
-        this.f = new ArrayList();
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = cm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, cm.M(3.0f), cm.M(3.0f), this.b);
+        rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, cm.M(3.0f), cm.M(3.0f), this.a);
     }
 
     @Override
-    public final boolean D(hh9 hh9Var) {
-        return !(this instanceof e91);
-    }
-
-    @Override
-    public void F() {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.f;
-        arrayList2.clear();
-        ArrayList arrayList3 = this.e;
-        arrayList2.addAll(arrayList3);
-        arrayList3.clear();
-        p81 p81Var = this.h.h;
-        if (p81Var != null) {
-            byte b = this.d;
-            if (b == 1) {
-                arrayList = p81Var.d;
-            } else if (b == 2) {
-                arrayList = p81Var.e;
-            } else if (b == 3) {
-                arrayList = p81Var.f;
-            } else if (b == 5) {
-                arrayList = p81Var.g;
-            } else if (b == 4) {
-                arrayList = p81Var.h;
-            } else {
-                arrayList = null;
-            }
-            if (arrayList != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ?? naVar = new na(2, true);
-                    naVar.d = (o81) arrayList.get(i);
-                    arrayList3.add(naVar);
-                }
-            }
+    public final void updateColors() {
+        try {
+            Paint paint = this.a;
+            int i = j6c.H6;
+            paint.setColor(j6c.v0(null, i, false));
+            this.b.setColor(j6c.p1(0.2f, j6c.v0(null, i, false)));
+            invalidate();
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        E(arrayList2, arrayList3);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

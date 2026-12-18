@@ -1,11 +1,11 @@
 package defpackage;
 
-import androidx.core.widget.NestedScrollView;
-public abstract class nr7 {
-    public static void a(NestedScrollView nestedScrollView, float f) {
-        try {
-            nestedScrollView.setFrameContentVelocity(f);
-        } catch (LinkageError unused) {
-        }
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_feed;
+public final class nr7 {
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public TL_feed.FeedPosition d;
+    public TL_feed.FeedPosition e;
 }

@@ -1,10 +1,10 @@
 package defpackage;
+public final class sw7 {
+    public final int a;
+    public final int b;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import android.graphics.drawable.Icon;
-public abstract class sw7 {
-    public static Notification.Action.Builder a(Icon icon, CharSequence charSequence, PendingIntent pendingIntent) {
-        return new Notification.Action.Builder(icon, charSequence, pendingIntent);
+    public sw7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

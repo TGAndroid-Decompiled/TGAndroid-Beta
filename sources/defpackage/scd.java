@@ -1,8 +1,14 @@
 package defpackage;
+public final class scd {
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
 
-import android.view.Window;
-public abstract class scd {
-    public static void a(Window.Callback callback, boolean z) {
-        callback.onPointerCaptureChanged(z);
+    public scd(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
     }
 }

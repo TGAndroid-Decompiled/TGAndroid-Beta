@@ -1,54 +1,41 @@
 package defpackage;
+public final class hxf {
+    public Object a;
+    public i4g b;
+    public f6g c;
+    public boolean d;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
-public final class hxf extends c4 {
-    public static final Parcelable.Creator<hxf> CREATOR = new rvf((byte) 14);
-    public final pxe a;
-    public final long b;
-    public final int c;
-    public final String d;
-    public final qle e;
-    public final boolean f;
-    public final int h;
-    public final int n;
-    public final String r;
-
-    public hxf(pxe pxeVar, long j, int i, String str, qle qleVar, boolean z, int i2, int i3, String str2) {
-        this.a = pxeVar;
-        this.b = j;
-        this.c = i;
-        this.d = str;
-        this.e = qleVar;
-        this.f = z;
-        this.h = i2;
-        this.n = i3;
-        this.r = str2;
+    public final void a(Object obj) {
+        this.d = true;
+        i4g i4gVar = this.b;
+        if (i4gVar != null) {
+            u2g u2gVar = i4gVar.b;
+            u2gVar.getClass();
+            if (obj == null) {
+                obj = zuf.h;
+            }
+            if (zuf.f.d(u2gVar, null, obj)) {
+                zuf.d(u2gVar);
+                this.a = null;
+                this.b = null;
+                this.c = null;
+            }
+        }
     }
 
-    public final String toString() {
-        Locale locale = Locale.US;
-        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.k(parcel, 1, this.a, i);
-        q9f.q(parcel, 2, 8);
-        parcel.writeLong(this.b);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        q9f.l(parcel, 4, this.d);
-        q9f.k(parcel, 5, this.e, i);
-        q9f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        q9f.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        q9f.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        q9f.l(parcel, 9, this.r);
-        q9f.s(parcel, r);
+    public final void finalize() {
+        f6g f6gVar;
+        i4g i4gVar = this.b;
+        if (i4gVar != null) {
+            u2g u2gVar = i4gVar.b;
+            if (!u2gVar.isDone()) {
+                if (zuf.f.d(u2gVar, null, new bwe(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
+                    zuf.d(u2gVar);
+                }
+            }
+        }
+        if (!this.d && (f6gVar = this.c) != null) {
+            f6gVar.i(null);
+        }
     }
 }

@@ -1,47 +1,45 @@
 package defpackage;
 
-import java.util.function.IntSupplier;
-import org.telegram.tgnet.ConnectionsManager;
-public final class es implements IntSupplier {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.util.ArrayList;
+public final class es {
+    public final String a;
+    public final String b;
+    public final ArrayList c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final yk2 h;
 
-    public es(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public es(String str, String str2, ArrayList arrayList, String str3, String str4, String str5, String str6, yk2 yk2Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = arrayList;
+        this.d = str3;
+        this.e = str4;
+        this.f = str5;
+        this.g = str6;
+        this.h = yk2Var;
     }
 
-    @Override
-    public final int getAsInt() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((gs) obj).u3.f() << 1;
-            case 1:
-                return ((gs) obj).w3.f() << 1;
-            case 2:
-                if (!ConnectionsManager.getInstance(((gs) obj).b).isTestBackend()) {
-                    return 20;
-                }
-                return 5;
-            case 3:
-                if (!ConnectionsManager.getInstance(((gs) obj).b).isTestBackend()) {
-                    return 20;
-                }
-                return 5;
-            case 4:
-                if (ConnectionsManager.getInstance(((gs) obj).b).isTestBackend()) {
-                    return 5;
-                }
-                return 100;
-            case 5:
-                if (ConnectionsManager.getInstance(((gs) obj).b).isTestBackend()) {
-                    return 10;
-                }
-                return 30;
-            default:
-                return hp2.f(((f0a) obj).U, -1290001879, 1375731712);
+    public static es a(Context context, dx5 dx5Var, String str, String str2, ArrayList arrayList, yk2 yk2Var) {
+        String num;
+        String packageName = context.getPackageName();
+        String d = dx5Var.d();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        if (Build.VERSION.SDK_INT >= 28) {
+            num = Long.toString(packageInfo.getLongVersionCode());
+        } else {
+            num = Integer.toString(packageInfo.versionCode);
         }
+        String str3 = num;
+        String str4 = packageInfo.versionName;
+        if (str4 == null) {
+            str4 = "0.0";
+        }
+        return new es(str, str2, arrayList, d, packageName, str3, str4, yk2Var);
     }
 }

@@ -1,197 +1,54 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ThemeActivity;
-public abstract class ss9 {
-    public static String A(int i) {
-        switch (i) {
-            case 1:
-                return "IDLE";
-            case 2:
-                return "STARTING";
-            case 3:
-                return "RECORDING";
-            case 4:
-                return "PAUSING";
-            case 5:
-                return "PREVIEWING";
-            case 6:
-                return "RESUMING";
-            case 7:
-                return "FINISHING";
-            case 8:
-                return "COMPLETED";
-            case 9:
-                return "ERROR";
-            case 10:
-                return "RELEASED";
-            default:
-                return "null";
-        }
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ss9 extends yqc {
+    public static final int b = 0;
+
+    static {
+        yqc.h(new yqc());
     }
 
-    public static byte[] a(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeCallback) {
-            return ((TL_keyboard.TL_inlineButtonTypeCallback) type).data;
-        }
-        return null;
-    }
-
-    public static String b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
-            return ((TL_keyboard.TL_inlineButtonTypeUrl) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrlAuth) {
-            return ((TL_keyboard.TL_inlineButtonTypeUrlAuth) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeWebView) {
-            return ((TL_keyboard.TL_inlineButtonTypeWebView) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_buttonTypeSimpleWebView) {
-            return ((TL_keyboard.TL_buttonTypeSimpleWebView) type).url;
-        }
-        return null;
-    }
-
-    public static l73 c(yob yobVar, byte[] bArr, int i) {
-        yu5 p = bv5.p();
-        yobVar.m(bArr, 0, i, xob.c, new ppa(p, (byte) 23));
-        return new l73(p.f());
-    }
-
-    public static void d(RecyclerView recyclerView) {
-        recyclerView.H0();
-        sg9 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof qb6) {
-            ((qb6) layoutManager).g1(0, 0);
-        } else {
-            recyclerView.A0(0);
-        }
-    }
-
-    public static float e(float f, float f2, float f3, float f4) {
-        return (f3 - (f / f2)) * f4;
-    }
-
-    public static int f(float f, int i, int i2) {
-        return i2 - (i - bm.M(f));
-    }
-
-    public static vy0 g(int i, cyb cybVar, Context context, boolean z) {
-        vy0 vy0Var = new vy0(i, cybVar, context, z);
-        vy0Var.G();
-        return vy0Var;
-    }
-
-    public static TextPaint h(TextPaint textPaint, int i) {
-        textPaint.setTypeface(bm.o());
-        return new TextPaint(i);
-    }
-
-    public static LinearLayout i(Context context, int i) {
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(i);
-        return linearLayout;
-    }
-
-    public static String j(int i, String str) {
-        return str + i;
-    }
-
-    public static String k(StringBuilder sb, int i, String str) {
-        sb.append(i);
-        sb.append(str);
-        return sb.toString();
-    }
-
-    public static StringBuilder l(int i, String str, String str2) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        return sb;
-    }
-
-    public static void m(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.translate(f4, f3 - (f / f2));
-    }
-
-    public static void n(int i, e eVar) {
-        eVar.presentFragment(new ThemeActivity(i));
-    }
-
-    public static void o(TextPaint textPaint, float f) {
-        textPaint.setTextSize(f);
-        textPaint.setTypeface(bm.o());
-    }
-
-    public static void p(TextView textView, int i, String str, int i2) {
-        textView.setGravity(i);
-        textView.setText(ki6.M0(i2, str));
-    }
-
-    public static void q(String str, String str2, int i, Object[] objArr, TextView textView) {
-        textView.setText(bm.V2(ki6.a0(str, str2, i, objArr)));
-    }
-
-    public static void r(String str, StringBuilder sb) {
-        sb.append(str);
-        cg4.b(sb.toString());
-    }
-
-    public static boolean s(String str, String str2, String str3) {
-        return str3.contains(str + str2);
-    }
-
-    public static boolean t(TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument) {
-        if (tL_inputMediaUploadedDocument != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public static float u(float f, float f2, float f3, float f4) {
-        return ((f + f2) * f3) + f4;
-    }
-
-    public static int v(float f, int i, int i2) {
-        return bm.M(f) + i + i2;
-    }
-
-    public static float w(float f, float f2, float f3, float f4) {
-        return f4 - ((f / f2) * f3);
-    }
-
-    public static int x(float f, int i, int i2) {
-        return (bm.M(f) * i) + i2;
-    }
-
-    public static float y(float f, float f2, float f3, float f4) {
-        return Math.max(f4, Math.min(f3, f + f2));
-    }
-
-    public static String z(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        return "null";
-                    }
-                    return "ERROR";
-                }
-                return "CANCELLED";
+    @Override
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ts9 ts9Var = (ts9) view;
+        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) zqcVar.H;
+        int i = zqcVar.A;
+        String str = (String) zqcVar.m;
+        boolean z2 = zqcVar.e;
+        ei9 ei9Var = ts9Var.c;
+        rs9 rs9Var = ts9Var.g0;
+        if (rs9Var == null || ts9Var.f0 != stargiftattributemodel.document.id) {
+            ts9Var.f0 = stargiftattributemodel.document.id;
+            if (rs9Var != null) {
+                rs9Var.o(ei9Var);
             }
-            return "AUDIO_REMOVED";
+            ts9Var.g0 = new rm(3, ts9Var.e0, stargiftattributemodel.document);
         }
-        return "TRIMMED";
+        if (ei9Var.isAttachedToWindow()) {
+            ts9Var.g0.b(ei9Var);
+        }
+        SpannableStringBuilder spannableStringBuilder = stargiftattributemodel.name;
+        if (!TextUtils.isEmpty(str)) {
+            spannableStringBuilder = cm.x1(spannableStringBuilder, str, ts9Var.S);
+        }
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+            spannableStringBuilder2.append((CharSequence) "  ");
+            int length = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder2.setSpan(new wqc(cm.o()), length, spannableStringBuilder2.length(), 33);
+            spannableStringBuilder = spannableStringBuilder2;
+        }
+        ts9Var.k(spannableStringBuilder, 0, ts9Var.g0);
+        ts9Var.setChecked(z2);
+    }
+
+    @Override
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new ts9(i, f6cVar, context);
     }
 }

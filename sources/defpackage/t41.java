@@ -1,54 +1,66 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import java.util.Arrays;
-public final class t41 {
-    public static final int b = a71.a;
-    public final o41 a;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+public final class t41 extends r31 {
+    public final ei9 a;
+    public final mi6 b;
+    public final mi6 c;
+    public final LinearLayout d;
+    public final int e;
 
-    public t41(byte[] bArr) {
-        yu5 p = bv5.p();
-        int length = bArr.length;
-        int i = b;
-        int g = smc.g(length, i);
-        for (int i2 = 0; i2 < g; i2++) {
-            Bundle bundle = new Bundle();
-            int i3 = i2 * i;
-            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
-            p.c(bundle);
-        }
-        this.a = new o41(p.f());
+    public t41(Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        int i = j6c.qj;
+        this.e = getThemedColor(i);
+        setBackground(getThemedColor(j6c.oj));
+        ?? imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView((View) imageView, zdf.h(56.0f, 48.0f, 8388627));
+        getThemedColor(i);
+        int i2 = j6c.pj;
+        getThemedColor(i2);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.d = linearLayout;
+        linearLayout.setOrientation(1);
+        addView(linearLayout, zdf.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        mi6 mi6Var = new mi6(context, null);
+        this.b = mi6Var;
+        mi6Var.setPadding(cm.M(4.0f), 0, cm.M(4.0f), 0);
+        m7c.X(mi6Var, i, f6cVar);
+        mi6Var.setTextSize(1, 14.0f);
+        mi6Var.setTypeface(cm.o());
+        linearLayout.addView(mi6Var);
+        mi6 mi6Var2 = new mi6(context, null);
+        this.c = mi6Var2;
+        mi6Var2.setPadding(cm.M(4.0f), 0, cm.M(4.0f), 0);
+        m7c.X(mi6Var2, i, f6cVar);
+        m7c.G(mi6Var2, i2, f6cVar);
+        mi6Var2.setTypeface(Typeface.SANS_SERIF);
+        mi6Var2.setTextSize(1, 13.0f);
+        linearLayout.addView(mi6Var2);
     }
 
-    public static byte[] a(Bundle bundle) {
-        IBinder binder = bundle.getBinder(u41.g);
-        if (binder != null) {
-            try {
-                bv5 a = o41.a(binder);
-                if (a.isEmpty()) {
-                    return smc.b;
-                }
-                byte[] byteArray = ((Bundle) p1f.b(a)).getByteArray("bytes");
-                if (byteArray != null) {
-                    int size = a.size() - 1;
-                    int i = b;
-                    int i2 = size * i;
-                    byte[] bArr = new byte[byteArray.length + i2];
-                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
-                    for (int i3 = 0; i3 < size; i3++) {
-                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
-                        if (byteArray2 != null && byteArray2.length == i) {
-                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
-                        }
-                    }
-                    return bArr;
-                }
-            } catch (RuntimeException e) {
-                nqd.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
-                return null;
-            }
+    public final void g(int i, int i2, int i3, String... strArr) {
+        ei9 ei9Var = this.a;
+        ei9Var.f(i, i2, i3, null);
+        for (String str : strArr) {
+            ei9Var.h(this.e, str);
         }
-        return null;
+    }
+
+    @Override
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    }
+
+    @Override
+    public final void onShow() {
+        super.onShow();
+        this.a.d();
     }
 }

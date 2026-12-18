@@ -1,20 +1,20 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class va6 implements View.OnClickListener {
-    public final wa6 a;
+import java.io.Serializable;
+public abstract class va6 implements v05, Serializable {
+    public final byte a;
 
-    public va6(wa6 wa6Var) {
-        this.a = wa6Var;
+    public va6(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void onClick(View view) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(((nb) view.getParent()).getCurrentChannel());
-        eb6 eb6Var = this.a.c;
-        int i = eb6.N2;
-        eb6Var.j1(arrayList);
+    public final int getArity() {
+        return this.a;
+    }
+
+    public final String toString() {
+        po9.a.getClass();
+        return qo9.a(this);
     }
 }

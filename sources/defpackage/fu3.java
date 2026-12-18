@@ -1,212 +1,101 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.os.Handler;
+import android.os.Message;
 import java.util.ArrayList;
-public abstract class fu3 implements qv7 {
-    public static qd M;
-    public final ur3 E;
-    public boolean F;
-    public boolean H;
-    public boolean J;
-    public int K;
-    public final int L;
-    public boolean a;
-    public Bitmap b;
-    public Canvas c;
-    public Bitmap d;
-    public Canvas e;
-    public boolean f;
-    public int n;
-    public boolean r;
-    public int w;
-    public int x;
-    public int y;
-    public byte h = 1;
-    public final Paint s = new Paint(1);
-    public final eu3 G = new eu3(this, (byte) 0);
-    public final eu3 I = new eu3(this, (byte) 1);
+import java.util.Iterator;
+public final class fu3 implements Handler.Callback {
+    public final byte a;
+    public final Object b;
 
-    public fu3() {
-        int i = 0;
-        qd qdVar = M;
-        if (qdVar == null) {
-            qdVar = new qd((byte) 7);
-            M = qdVar;
-        }
-        int i2 = qdVar.b + 1;
-        qdVar.b = i2;
-        if (i2 > 1) {
-            qdVar.b = 0;
-        } else {
-            i = i2;
-        }
-        ur3[] ur3VarArr = (ur3[]) qdVar.c;
-        ur3 ur3Var = ur3VarArr[i];
-        if (ur3Var == null) {
-            ur3Var = new ur3("draw_background_queue_" + qdVar.b, true);
-            ur3VarArr[i] = ur3Var;
-        }
-        this.E = ur3Var;
-        this.L = M.b;
+    public fu3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
-
-    public void a(Canvas canvas, long j, int i, int i2, float f) {
-        if (this.F) {
-            boolean z = o21.a;
-            return;
-        }
-        this.x = i2;
-        this.y = i;
-        if (this.H) {
-            this.H = false;
-            Bitmap bitmap = this.d;
-            Canvas canvas2 = this.e;
-            this.d = this.b;
-            this.e = this.c;
-            this.b = bitmap;
-            this.c = canvas2;
-        }
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 == null || this.J) {
-            this.J = false;
-            if (bitmap2 != null) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(this.d);
-                bm.A2(arrayList);
-                this.d = null;
-            }
-            int i3 = this.x + 0;
-            Bitmap bitmap3 = this.d;
-            if (bitmap3 != null && bitmap3.getHeight() == i3 && this.d.getWidth() == this.y) {
-                this.d.eraseColor(0);
-            } else {
-                this.d = Bitmap.createBitmap(this.y, i3, Bitmap.Config.ARGB_8888);
-                this.e = new Canvas(this.d);
-            }
-            this.e.save();
-            this.e.translate(0.0f, 0);
-            d(this.e, f);
-            this.e.restore();
-        }
-        if (!this.f && !this.r) {
-            this.f = true;
-            i(j);
-            this.K = this.w;
-            this.E.postRunnable(this.G);
-        }
-        Bitmap bitmap4 = this.d;
-        if (bitmap4 != null) {
-            Paint paint = this.s;
-            paint.setAlpha((int) (f * 255.0f));
-            canvas.save();
-            canvas.translate(0.0f, -0);
-            b(canvas, bitmap4, paint);
-            canvas.restore();
-        }
-    }
-
-    public void b(Canvas canvas, Bitmap bitmap, Paint paint) {
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-    }
-
-    public abstract void c(Canvas canvas);
-
-    public abstract void d(Canvas canvas, float f);
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        if (i == uv7.l1) {
-            Integer num = (Integer) objArr[0];
-            if (this.h < num.intValue()) {
-                if (num.intValue() != 512 || joa.o() < 2) {
-                    int intValue = this.n | num.intValue();
-                    this.n = intValue;
-                    if (intValue != 0 && !this.r) {
-                        this.r = true;
+    public final boolean handleMessage(Message message) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ju3) obj).handleMessage(message);
+                return true;
+            case 1:
+                bk6 bk6Var = (bk6) obj;
+                zj6 zj6Var = bk6Var.d;
+                zj6Var.getClass();
+                Iterator it = bk6Var.e.iterator();
+                while (it.hasNext()) {
+                    ak6 ak6Var = (ak6) it.next();
+                    if (!ak6Var.d && ak6Var.c) {
+                        bs4 f = ak6Var.b.f();
+                        ak6Var.b = new n51();
+                        ak6Var.c = false;
+                        zj6Var.d(ak6Var.a, f);
+                    }
+                    fzb fzbVar = bk6Var.c;
+                    fzbVar.getClass();
+                    if (fzbVar.a.hasMessages(1)) {
+                        return true;
                     }
                 }
-            }
-        } else if (i == uv7.m1) {
-            Integer num2 = (Integer) objArr[0];
-            if (this.h < num2.intValue() && (i3 = this.n) != 0) {
-                int i4 = i3 & (~num2.intValue());
-                this.n = i4;
-                if (i4 == 0 && this.r) {
-                    this.r = false;
+                return true;
+            case 2:
+                kb0 kb0Var = (kb0) obj;
+                int i = message.what;
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i != 3) {
+                            if (i != 4) {
+                                return false;
+                            }
+                            ((wvb) kb0Var.j).a();
+                        } else {
+                            ((vvb) kb0Var.i).a();
+                        }
+                    } else {
+                        ((uvb) kb0Var.h).a();
+                    }
+                } else {
+                    ((tvb) kb0Var.g).a();
                 }
-            }
+                return true;
+            default:
+                ylc ylcVar = (ylc) obj;
+                if (!ylcVar.B || message.what == 4) {
+                    try {
+                        int i2 = message.what;
+                        if (i2 != 1) {
+                            if (i2 != 2) {
+                                if (i2 != 3) {
+                                    if (i2 != 4) {
+                                        return false;
+                                    }
+                                    ylcVar.b(message.arg1, (td4) message.obj);
+                                } else {
+                                    ylcVar.a();
+                                }
+                            } else {
+                                ylcVar.m.add((j9a) message.obj);
+                                if (!ylcVar.v) {
+                                    ylcVar.i.j(3);
+                                    ylcVar.v = true;
+                                }
+                            }
+                        } else {
+                            ArrayList arrayList = ylcVar.j;
+                            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                                ((fpa) arrayList.get(i3)).start();
+                            }
+                        }
+                    } catch (RuntimeException e) {
+                        ylcVar.b(2, td4.d(e));
+                    } catch (td4 e2) {
+                        ylcVar.b(2, e2);
+                    }
+                }
+                return true;
         }
-    }
-
-    public final void e() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        this.F = false;
-        int i = uv7.e().p & (~this.h);
-        this.n = i;
-        if (i == 0 && this.r) {
-            this.r = false;
-        }
-        uv7.e().b(this, uv7.l1);
-        uv7.e().b(this, uv7.m1);
-    }
-
-    public final void f() {
-        if (!this.a) {
-            return;
-        }
-        if (!this.f) {
-            j();
-        }
-        this.a = false;
-        uv7.e().n(this, uv7.l1);
-        uv7.e().n(this, uv7.m1);
-    }
-
-    public abstract void g();
-
-    public abstract void i(long j);
-
-    public final void j() {
-        ArrayList arrayList = new ArrayList();
-        Bitmap bitmap = this.d;
-        if (bitmap != null) {
-            arrayList.add(bitmap);
-        }
-        Bitmap bitmap2 = this.b;
-        if (bitmap2 != null) {
-            arrayList.add(bitmap2);
-        }
-        this.d = null;
-        this.b = null;
-        this.c = null;
-        this.e = null;
-        bm.A2(arrayList);
-    }
-
-    public final void k() {
-        this.J = true;
-        this.w++;
-        if (this.d != null) {
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(this.d);
-            this.d = null;
-            bm.A2(arrayList);
-        }
-    }
-
-    public final void l(int i) {
-        this.h = (byte) 7;
-        if (this.a) {
-            this.n = uv7.e().p & (~this.h);
-        }
-    }
-
-    public final void h() {
     }
 }

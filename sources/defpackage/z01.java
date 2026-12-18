@@ -1,30 +1,32 @@
 package defpackage;
+
+import android.support.v4.media.session.MediaSessionCompat$Token;
 public final class z01 {
-    public final byte a = 1;
-    public int b;
-    public long c;
-    public int d;
+    public final boolean a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public z01(long j, int i, int i2) {
-        this.c = j;
+    public z01(z2c z2cVar, int i, z01 z01Var, yj3 yj3Var, boolean z) {
+        this.c = true;
+        this.d = false;
+        this.e = z2cVar;
         this.b = i;
-        this.d = i2;
+        this.a = z;
+        this.f = z01Var;
+        this.g = yj3Var;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("part{");
-                sb.append(this.c);
-                sb.append(", ch=");
-                sb.append(this.b);
-                sb.append(", q=");
-                return ss9.k(sb, this.d, "}");
-            default:
-                return super.toString();
-        }
-    }
-
-    public z01() {
+    public z01(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
+        this.a = z;
+        this.b = i;
+        this.f = str;
+        this.g = str2;
+        this.e = mediaSessionCompat$Token;
+        this.c = z2;
+        this.d = z3;
     }
 }

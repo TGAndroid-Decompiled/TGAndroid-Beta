@@ -1,50 +1,45 @@
 package defpackage;
+public final class kk0 extends rcc {
+    public final int c;
+    public final int d;
 
-import java.lang.ref.WeakReference;
-public final class kk0 implements Runnable {
-    public final byte a;
-    public final WeakReference b;
-
-    public kk0(wk0 wk0Var, byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new WeakReference(wk0Var);
-                return;
-            default:
-                this.b = new WeakReference(wk0Var);
-                return;
-        }
+    public kk0(rcc rccVar, int i, int i2) {
+        super(rccVar);
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        WeakReference weakReference = this.b;
-        switch (b) {
-            case 0:
-                if (weakReference.get() != null) {
-                    ((lk0) weakReference.get()).Y();
-                    return;
+    public final void a(ll0 ll0Var, byte[] bArr) {
+        int i = 0;
+        while (true) {
+            int i2 = this.d;
+            if (i < i2) {
+                if (i == 0 || (i == 31 && i2 <= 62)) {
+                    ll0Var.b(31, 5);
+                    if (i2 > 62) {
+                        ll0Var.b(i2 - 31, 16);
+                    } else if (i == 0) {
+                        ll0Var.b(Math.min(i2, 31), 5);
+                    } else {
+                        ll0Var.b(i2 - 31, 5);
+                    }
                 }
+                ll0Var.b(bArr[this.c + i], 8);
+                i++;
+            } else {
                 return;
-            case 1:
-                if (weakReference.get() != null) {
-                    ((wk0) weakReference.get()).n = false;
-                    return;
-                }
-                return;
-            default:
-                if (weakReference.get() != null) {
-                    ((wk0) weakReference.get()).o = false;
-                    return;
-                }
-                return;
+            }
         }
     }
 
-    public kk0(lk0 lk0Var) {
-        this.a = (byte) 0;
-        this.b = new WeakReference(lk0Var);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("<");
+        int i = this.c;
+        sb.append(i);
+        sb.append("::");
+        sb.append((i + this.d) - 1);
+        sb.append('>');
+        return sb.toString();
     }
 }

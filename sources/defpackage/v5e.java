@@ -1,17 +1,14 @@
 package defpackage;
-public final class v5e implements iz7 {
-    public static final v5e a = new Object();
+public abstract class v5e {
+    public static final l5e a = new Object();
+    public static final l5e b;
 
     static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+        l5e l5eVar = null;
+        try {
+            l5eVar = (l5e) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = l5eVar;
     }
 }

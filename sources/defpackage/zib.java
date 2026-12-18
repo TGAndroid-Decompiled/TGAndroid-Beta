@@ -1,41 +1,74 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.tl.TL_stories;
-public final class zib extends FrameLayout {
-    public final TL_stories.MediaArea a;
-    public final hk6 b;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.ui.ActionBar.e;
+public abstract class zib extends yib {
+    public final int w;
+    public final njb x;
 
-    public zib(Context context, hk6 hk6Var, TL_stories.MediaArea mediaArea) {
-        super(context);
-        this.a = mediaArea;
-        this.b = hk6Var;
-        addView(hk6Var);
+    public zib(njb njbVar, Context context, int i, int i2, hh0 hh0Var) {
+        super(context, i2, hh0Var, null);
+        this.x = njbVar;
+        this.w = i;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        hk6 hk6Var = this.b;
-        hk6Var.measure(i, i2);
-        int measuredWidth = (hk6Var.getMeasuredWidth() - hk6Var.getPaddingLeft()) - hk6Var.getPaddingRight();
-        int measuredHeight = (hk6Var.getMeasuredHeight() - hk6Var.getPaddingTop()) - hk6Var.getPaddingBottom();
-        float f = measuredWidth;
-        float f2 = f / 2.0f;
-        hk6Var.setPivotX(hk6Var.getPaddingLeft() + f2);
-        float f3 = measuredHeight;
-        float f4 = f3 / 2.0f;
-        hk6Var.setPivotY(hk6Var.getPaddingTop() + f4);
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        float f5 = size;
-        float f6 = size2;
-        float min = Math.min(f5 / f, f6 / f3);
-        hk6Var.setTranslationX((f5 / 2.0f) - (f2 + hk6Var.getPaddingLeft()));
-        hk6Var.setTranslationY((f6 / 2.0f) - (f4 + hk6Var.getPaddingTop()));
-        hk6Var.setScaleX(min);
-        hk6Var.setScaleY(min);
+    public final void b(ajb ajbVar) {
+        int i;
+        njb njbVar = this.x;
+        i = ((e) njbVar).classGuid;
+        ajbVar.a(this.w, i, njbVar.a.stats_dc, new ar1(njbVar, this.r, (byte) 1));
+    }
+
+    @Override
+    public final void c() {
+        int i;
+        if (this.r.c <= 0) {
+            performClick();
+            ih0 ih0Var = this.b;
+            if (ih0Var.x0.K) {
+                long selectedDate = ih0Var.getSelectedDate();
+                ajb ajbVar = this.r;
+                if (this.s == 4) {
+                    ajbVar.e = new w7b(ajbVar.d, selectedDate);
+                    g(false);
+                } else if (ajbVar.g == null) {
+                } else {
+                    njb njbVar = this.x;
+                    njbVar.j0();
+                    String str = this.r.g + "_" + selectedDate;
+                    wm1 wm1Var = (wm1) njbVar.Y.j(str);
+                    if (wm1Var != null) {
+                        this.r.e = wm1Var;
+                        g(false);
+                        return;
+                    }
+                    TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+                    tL_loadAsyncGraph.token = this.r.g;
+                    if (selectedDate != 0) {
+                        tL_loadAsyncGraph.x = selectedDate;
+                        tL_loadAsyncGraph.flags |= 1;
+                    }
+                    ?? obj = new Object();
+                    njbVar.c0 = obj;
+                    njbVar.W.getClass();
+                    obj.a = RecyclerView.U(this);
+                    ih0Var.x0.d(true, false);
+                    int i2 = this.w;
+                    int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_loadAsyncGraph, new nh8(this, str, (Object) obj, (byte) 26), null, null, 0, njbVar.a.stats_dc, 1, true);
+                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                    i = ((e) njbVar).classGuid;
+                    connectionsManager.bindRequestToGuid(sendRequest, i);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void f() {
+        this.x.j0();
     }
 }

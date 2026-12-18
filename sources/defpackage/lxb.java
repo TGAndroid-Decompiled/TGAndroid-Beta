@@ -1,30 +1,20 @@
 package defpackage;
-public final class lxb implements Runnable {
-    public final byte a;
-    public final nxb b;
-    public final mxb c;
 
-    public lxb(nxb nxbVar, mxb mxbVar, byte b) {
-        this.a = b;
-        this.b = nxbVar;
-        this.c = mxbVar;
-    }
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class lxb {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        mxb mxbVar = this.c;
-        nxb nxbVar = this.b;
-        switch (b) {
-            case 0:
-                nxbVar.a(mxbVar);
-                return;
-            case 1:
-                nxbVar.a(mxbVar);
-                return;
-            default:
-                nxbVar.a(mxbVar);
-                return;
-        }
+    public lxb(View view) {
+        this.a = (TextView) view.findViewById(16908308);
+        this.b = (TextView) view.findViewById(16908309);
+        this.c = (ImageView) view.findViewById(16908295);
+        this.d = (ImageView) view.findViewById(16908296);
+        this.e = (ImageView) view.findViewById(2131296422);
     }
 }

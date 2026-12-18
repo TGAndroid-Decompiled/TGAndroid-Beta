@@ -1,53 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class hu0 extends zsc {
-    public final iu0[] a = new iu0[3];
-    public final Context b;
-    public final jg9 c;
-    public final ju0 d;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class hu0 extends ug7 {
+    public final TLRPC.BotInlineResult A3;
+    public TL_iv.RichMessage y3;
+    public final boolean z3;
 
-    public hu0(ju0 ju0Var, Context context, jg9 jg9Var) {
-        this.d = ju0Var;
-        this.b = context;
-        this.c = jg9Var;
+    public hu0(int i, TLRPC.TL_message tL_message, boolean z, TLRPC.BotInlineResult botInlineResult) {
+        super(i, tL_message, true, true);
+        this.z3 = z;
+        this.A3 = botInlineResult;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        this.c.L(view);
-    }
-
-    @Override
-    public final View d(int i) {
-        iu0[] iu0VarArr = this.a;
-        if (iu0VarArr[i] == null) {
-            iu0VarArr[i] = new iu0(this.d, this.b, i);
+    public final TL_iv.RichMessage E0() {
+        if (this.z3) {
+            TL_iv.RichMessage richMessage = this.y3;
+            if (richMessage == null) {
+                TL_iv.RichMessage n = amd.n(amd.w(this.K1, this.A3));
+                this.y3 = n;
+                return n;
+            }
+            return richMessage;
         }
-        return iu0VarArr[i];
+        return super.E0();
     }
 
     @Override
-    public final int e() {
-        return this.a.length;
+    public final boolean S3() {
+        return false;
     }
 
     @Override
-    public final CharSequence g(int i) {
-        int i2;
-        if (i == 1) {
-            i2 = 2131744479;
-        } else if (i == 2) {
-            i2 = 2131744478;
-        } else {
-            i2 = 2131744480;
-        }
-        return ki6.M0(i2, null);
-    }
-
-    @Override
-    public final int h(int i) {
-        return i;
+    public final boolean T3() {
+        return false;
     }
 }

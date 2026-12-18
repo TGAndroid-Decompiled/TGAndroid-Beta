@@ -1,44 +1,42 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import j$.util.Objects;
 import org.telegram.tgnet.TLRPC;
-public final class teb extends fg9 {
-    public final Activity c;
-    public final ueb d;
+public final class teb {
+    public final long a;
+    public final int b;
 
-    public teb(ueb uebVar, Activity activity) {
-        this.d = uebVar;
-        this.c = activity;
+    public teb(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override
-    public final boolean D(hh9 hh9Var) {
+    public static teb a(int i, long j) {
+        return new teb(j, i);
+    }
+
+    public static teb b(ug7 ug7Var) {
+        if (ug7Var == null) {
+            return null;
+        }
+        TLRPC.Message message = ug7Var.k;
+        if (message != null && ((message.isThreadMessage || ug7Var.p3()) && ug7Var.k.fwd_from != null)) {
+            return new teb(ug7Var.a1(), ug7Var.k.fwd_from.saved_from_msg_id);
+        }
+        return new teb(ug7.B0(ug7Var.k), ug7Var.f1());
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof teb) {
+            teb tebVar = (teb) obj;
+            if (tebVar.a == this.a && tebVar.b == this.b) {
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override
-    public final void t(hh9 hh9Var, int i) {
-        dt dtVar = (dt) hh9Var.a;
-        ArrayList arrayList = this.d.c;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
-        boolean z = true;
-        if (i == arrayList.size() - 1) {
-            z = false;
-        }
-        dtVar.b(stickerSetCovered, z);
-    }
-
-    @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        dt dtVar = new dt(this.c, false);
-        dtVar.setLayoutParams(new tg9(-1, bm.M(82.0f)));
-        return new hh9(dtVar);
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

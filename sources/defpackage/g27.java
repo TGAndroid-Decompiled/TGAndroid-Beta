@@ -1,42 +1,57 @@
 package defpackage;
+public final class g27 implements Runnable {
+    public final l47 a;
+    public final long b;
+    public final boolean c;
+    public final int d;
+    public final byte e;
+    public final int f;
+    public final long h;
+    public final int n;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Executor;
-public abstract class g27 extends h27 {
-    public final Object a = new Object();
-    public Executor b;
-    public w64 c;
-    public l17 d;
-    public ArrayList e;
-
-    public String j() {
-        return null;
+    public g27(l47 l47Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
+        this.a = l47Var;
+        this.b = j;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = i4;
     }
 
-    public String k() {
-        return null;
-    }
-
-    public final void l(l17 l17Var, ArrayList arrayList) {
-        if (l17Var != null) {
-            synchronized (this.a) {
-                Executor executor = this.b;
-                if (executor != null) {
-                    executor.execute(new e27(this, this.c, l17Var, arrayList, (byte) 1));
-                } else {
-                    this.d = l17Var;
-                    this.e = new ArrayList(arrayList);
-                }
-            }
-            return;
+    @Override
+    public final void run() {
+        boolean z;
+        int i;
+        long j = this.b;
+        boolean B = gl3.B(j);
+        boolean z2 = this.c;
+        int i2 = this.d;
+        byte b = this.e;
+        if (z2 && ((i2 == -1 || (i2 == 0 && b == 2)) && !B)) {
+            z = true;
+        } else {
+            z = false;
         }
-        bbd.f("groupRoute must not be null");
+        l47 l47Var = this.a;
+        long j2 = this.h;
+        if (z || (this.f == 1 && !B)) {
+            l47Var.f0(b, this.n, j, j2, false);
+        }
+        if (!z) {
+            if (!z2) {
+                l47Var.L1(b, i2, j, j2);
+            }
+            v18 notificationCenter = l47Var.getNotificationCenter();
+            Long valueOf = Long.valueOf(j);
+            Long valueOf2 = Long.valueOf(j2);
+            if (z2 && i2 == -1) {
+                i = 0;
+            } else {
+                i = i2;
+            }
+            notificationCenter.k(v18.Y, valueOf, valueOf2, Integer.valueOf(i), Boolean.valueOf(z2), Integer.valueOf(b));
+        }
     }
-
-    public abstract void m(String str);
-
-    public abstract void n(String str);
-
-    public abstract void o(List list);
 }

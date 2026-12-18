@@ -1,27 +1,21 @@
 package defpackage;
 
-import android.os.Build;
-public final class saa implements l45, k45 {
-    public final taa a;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
+public abstract class saa {
+    public final String a;
 
-    public saa(taa taaVar) {
-        this.a = taaVar;
+    public saa(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final int h() {
-        return gyb.u0(gyb.X5, this.a.H0);
+    public String a() {
+        return on6.M0(2131743065, null);
     }
 
-    @Override
-    public final void q(int i) {
-        taa taaVar = this.a;
-        tt3 tt3Var = taaVar.c2;
-        if (Build.VERSION.SDK_INT >= 31 && tt3Var != null) {
-            if (n4e.a(i, 4)) {
-                tt3Var.h(taaVar.V0.e());
-            }
-            tt3Var.e(taaVar.e2, taaVar.b.getWidth(), taaVar.b.getHeight());
-        }
-    }
+    public abstract String b();
+
+    public abstract void c(e eVar);
+
+    public abstract void d(ImageReceiver imageReceiver);
 }

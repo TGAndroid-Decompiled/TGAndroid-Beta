@@ -1,22 +1,12 @@
 package defpackage;
+
+import android.view.View;
 public interface fo9 {
-    jwb E0();
+    void P(View view, boolean z);
 
-    void L0(CharSequence charSequence);
+    boolean U(int i);
 
-    iwb P0();
+    void g(boolean z);
 
-    wl0 V0();
-
-    boolean Y0();
-
-    void d(bp9 bp9Var);
-
-    void d1(int i, int i2);
-
-    void m1();
-
-    void n2();
-
-    void p();
+    boolean t(int i);
 }

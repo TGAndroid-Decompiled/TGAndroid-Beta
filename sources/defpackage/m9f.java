@@ -1,223 +1,312 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import android.opengl.EGL14;
-import android.opengl.EGLExt;
-import android.opengl.GLES20;
-import android.os.SystemClock;
-import java.io.IOException;
-import java.nio.Buffer;
-import java.nio.ByteBuffer;
-import java.nio.FloatBuffer;
-public abstract class m9f {
-    public static int a(MediaExtractor mediaExtractor) {
-        for (int i = 0; i < mediaExtractor.getTrackCount(); i++) {
-            String string = mediaExtractor.getTrackFormat(i).getString("mime");
-            if (string != null && string.startsWith("video/")) {
-                return i;
-            }
+import java.util.logging.Logger;
+public final class m9f {
+    public static final Logger e = Logger.getLogger(m9f.class.getName());
+    public static final boolean f = jqf.e;
+    public l2f a;
+    public final byte[] b;
+    public final int c;
+    public int d;
+
+    public m9f(int i, byte[] bArr) {
+        if (((bArr.length - i) | i) >= 0) {
+            this.b = bArr;
+            this.d = 0;
+            this.c = i;
+            return;
         }
-        return -1;
+        throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(bArr.length), 0, Integer.valueOf(i)));
     }
 
-    public static int b(MediaExtractor mediaExtractor, MediaCodec mediaCodec, MediaCodec mediaCodec2, oy9 oy9Var, long j, long j2, py9 py9Var) {
-        long j3;
-        boolean z;
-        long j4;
-        long j5;
-        boolean z2;
-        boolean z3;
-        long j6;
-        boolean z4;
-        boolean z5;
+    public static int f(String str) {
+        int length;
+        try {
+            length = rqf.a(str);
+        } catch (arf unused) {
+            length = str.getBytes(hef.a).length;
+        }
+        return t(length) + length;
+    }
+
+    public static int h(int i, r3f r3fVar, xmf xmfVar) {
+        int t = t(i << 3) << 1;
+        int c = r3fVar.c();
+        if (c == -1) {
+            c = xmfVar.zzb(r3fVar);
+            r3fVar.b(c);
+        }
+        return t + c;
+    }
+
+    public static int i(int i, t8f t8fVar) {
+        int t = t(i << 3);
+        int g = t8fVar.g();
+        return mke.i(g, g, t);
+    }
+
+    public static int m(int i) {
+        return t(i << 3);
+    }
+
+    public static int n(int i, long j) {
+        return o(j) + t(i << 3);
+    }
+
+    public static int o(long j) {
         int i;
-        int dequeueOutputBuffer;
-        boolean z6;
-        int dequeueInputBuffer;
-        int i2;
-        int readSampleData;
-        MediaCodec mediaCodec3 = mediaCodec;
-        MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
-        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-        int i3 = 0;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z7 = false;
-        int i4 = 0;
-        boolean z8 = false;
-        boolean z9 = false;
-        int i5 = 0;
-        while (!z7) {
-            if (!z8 && (dequeueInputBuffer = mediaCodec3.dequeueInputBuffer(10000L)) >= 0) {
-                long sampleTime = mediaExtractor.getSampleTime();
-                if ((mediaExtractor.getSampleFlags() & 1) != 0) {
-                    i2 = 1;
-                } else {
-                    i2 = i3;
-                }
-                if (sampleTime >= 0 && (sampleTime < j2 || i2 == 0)) {
-                    ByteBuffer inputBuffer = mediaCodec3.getInputBuffer(dequeueInputBuffer);
-                    if (inputBuffer == null) {
-                        readSampleData = -1;
-                    } else {
-                        readSampleData = mediaExtractor.readSampleData(inputBuffer, i3);
-                    }
-                    if (readSampleData < 0) {
-                        j3 = elapsedRealtime;
-                        z = z7;
-                        j5 = 0;
-                        j4 = 10000;
-                        mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
-                        mediaCodec3 = mediaCodec;
-                    } else {
-                        j3 = elapsedRealtime;
-                        z = z7;
-                        j5 = 0;
-                        j4 = 10000;
-                        mediaCodec3 = mediaCodec;
-                        mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, sampleTime, 0);
-                        mediaExtractor.advance();
-                        z2 = true;
-                    }
-                } else {
-                    j3 = elapsedRealtime;
-                    z = z7;
-                    j5 = 0;
-                    j4 = 10000;
-                    mediaCodec3 = mediaCodec;
-                    mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
-                }
-                z8 = true;
-                z2 = true;
-            } else {
-                j3 = elapsedRealtime;
-                z = z7;
-                j4 = 10000;
-                j5 = 0;
-                z2 = false;
-            }
-            if (!z9 && (dequeueOutputBuffer = mediaCodec3.dequeueOutputBuffer(bufferInfo, j4)) >= 0) {
-                long j7 = bufferInfo.presentationTimeUs;
-                if (bufferInfo.size > 0 && j7 >= j && j7 < j2) {
-                    z6 = true;
-                } else {
-                    z6 = false;
-                }
-                mediaCodec3.releaseOutputBuffer(dequeueOutputBuffer, z6);
-                if (z6) {
-                    synchronized (oy9Var.b) {
-                        long elapsedRealtime2 = SystemClock.elapsedRealtime() + 2500;
-                        while (!oy9Var.m) {
-                            long elapsedRealtime3 = elapsedRealtime2 - SystemClock.elapsedRealtime();
-                            if (elapsedRealtime3 > j5) {
-                                try {
-                                    oy9Var.b.wait(elapsedRealtime3);
-                                    j5 = 0;
-                                } catch (InterruptedException e) {
-                                    Thread.currentThread().interrupt();
-                                    throw new IOException("Video re-encoding was interrupted", e);
-                                }
-                            } else {
-                                throw new IOException("Decoded frame did not arrive");
-                            }
-                        }
-                        oy9Var.m = false;
-                    }
-                    oy9Var.k.updateTexImage();
-                    oy9Var.k.getTransformMatrix(oy9Var.c);
-                    short s = oy9Var.a;
-                    GLES20.glViewport(0, 0, s, s);
-                    GLES20.glUseProgram(oy9Var.i);
-                    GLES20.glActiveTexture(33984);
-                    GLES20.glBindTexture(36197, oy9Var.j);
-                    int glGetAttribLocation = GLES20.glGetAttribLocation(oy9Var.i, "aPosition");
-                    int glGetAttribLocation2 = GLES20.glGetAttribLocation(oy9Var.i, "aTextureCoord");
-                    FloatBuffer floatBuffer = oy9Var.d;
-                    floatBuffer.position(0);
-                    GLES20.glVertexAttribPointer(glGetAttribLocation, 2, 5126, false, 16, (Buffer) oy9Var.d);
-                    GLES20.glEnableVertexAttribArray(glGetAttribLocation);
-                    floatBuffer.position(2);
-                    GLES20.glVertexAttribPointer(glGetAttribLocation2, 2, 5126, false, 16, (Buffer) oy9Var.d);
-                    GLES20.glEnableVertexAttribArray(glGetAttribLocation2);
-                    z3 = true;
-                    GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(oy9Var.i, "uTextureMatrix"), 1, false, oy9Var.c, 0);
-                    GLES20.glDrawArrays(5, 0, 4);
-                    EGLExt.eglPresentationTimeANDROID(oy9Var.f, oy9Var.h, j7 * 1000);
-                    if (!EGL14.eglSwapBuffers(oy9Var.f, oy9Var.h)) {
-                        j95.q(Integer.toHexString(EGL14.eglGetError()), "eglSwapBuffers failed: 0x");
-                        return 0;
-                    }
-                } else {
-                    z3 = true;
-                }
-                if ((bufferInfo.flags & 4) != 0) {
-                    mediaCodec2.signalEndOfInputStream();
-                    z9 = z3;
-                }
-                z2 = z3;
-            } else {
-                z3 = true;
-            }
-            if (z9) {
-                j6 = 10000;
-            } else {
-                j6 = 0;
-            }
-            int dequeueOutputBuffer2 = mediaCodec2.dequeueOutputBuffer(bufferInfo2, j6);
-            int i6 = i5;
-            z7 = z;
-            while (dequeueOutputBuffer2 != -1) {
-                if (dequeueOutputBuffer2 == -2) {
-                    MediaFormat outputFormat = mediaCodec2.getOutputFormat();
-                    i6 = sw9.f(outputFormat);
-                    py9Var.q(outputFormat);
-                } else if (dequeueOutputBuffer2 >= 0) {
-                    ByteBuffer outputBuffer = mediaCodec2.getOutputBuffer(dequeueOutputBuffer2);
-                    int i7 = bufferInfo2.flags;
-                    if ((i7 & 2) != 0) {
-                        z4 = z3;
-                    } else {
-                        z4 = false;
-                    }
-                    if (outputBuffer != null && (i = bufferInfo2.size) > 0 && !z4) {
-                        if (i6 > 0 && (i7 & 1) != 0 && i > i6) {
-                            bufferInfo2.offset += i6;
-                            bufferInfo2.size = i - i6;
-                        }
-                        py9Var.n(outputBuffer, bufferInfo2);
-                        i4++;
-                    }
-                    if ((bufferInfo2.flags & 4) != 0) {
-                        z5 = z3;
-                    } else {
-                        z5 = false;
-                    }
-                    mediaCodec2.releaseOutputBuffer(dequeueOutputBuffer2, false);
-                    z7 = z5;
-                    if (z5) {
-                        break;
-                    }
-                }
-                dequeueOutputBuffer2 = mediaCodec2.dequeueOutputBuffer(bufferInfo2, 0L);
-                z2 = z3;
-            }
-            long elapsedRealtime4 = SystemClock.elapsedRealtime();
-            if (z2) {
-                elapsedRealtime = elapsedRealtime4;
-            } else if (elapsedRealtime4 - j3 <= 5000) {
-                elapsedRealtime = j3;
-            } else {
-                wu3.d("Video re-encoding stalled");
-                return 0;
-            }
-            i5 = i6;
-            i3 = 0;
+        if (((-128) & j) == 0) {
+            return 1;
         }
-        return i4;
+        if (j < 0) {
+            return 10;
+        }
+        if (((-34359738368L) & j) != 0) {
+            j >>>= 28;
+            i = 6;
+        } else {
+            i = 2;
+        }
+        if (((-2097152) & j) != 0) {
+            i += 2;
+            j >>>= 14;
+        }
+        if ((j & (-16384)) != 0) {
+            return i + 1;
+        }
+        return i;
     }
 
-    public static void c(java.io.File r3, long r4, long r6, long r8, int r10, int r11, int r12, defpackage.py9 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m9f.c(java.io.File, long, long, long, int, int, int, py9):void");
+    public static int p(int i) {
+        if (i >= 0) {
+            return t(i);
+        }
+        return 10;
+    }
+
+    public static int q(int i, long j) {
+        return o((j << 1) ^ (j >> 63)) + t(i << 3);
+    }
+
+    public static int r(int i) {
+        return t(i << 3) + 8;
+    }
+
+    public static int s(int i, int i2) {
+        return t(i2) + t(i << 3);
+    }
+
+    public static int t(int i) {
+        if ((i & (-128)) == 0) {
+            return 1;
+        }
+        if ((i & (-16384)) == 0) {
+            return 2;
+        }
+        if (((-2097152) & i) == 0) {
+            return 3;
+        }
+        if ((i & (-268435456)) == 0) {
+            return 4;
+        }
+        return 5;
+    }
+
+    public static int u(int i, int i2) {
+        return t((i2 << 1) ^ (i2 >> 31)) + t(i << 3);
+    }
+
+    public static int v(int i) {
+        return t(i << 3) + 4;
+    }
+
+    public final void a(byte b) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            this.d = i + 1;
+            bArr[i] = b;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new n9f(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+        }
+    }
+
+    public final void b(int i) {
+        if (i >= 0) {
+            g(i);
+        } else {
+            d(i);
+        }
+    }
+
+    public final void c(int i, int i2) {
+        g((i << 3) | i2);
+    }
+
+    public final void d(long j) {
+        boolean z = f;
+        byte[] bArr = this.b;
+        if (!z || e() < 10) {
+            while (true) {
+                int i = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
+                try {
+                    int i2 = this.d;
+                    if (i == 0) {
+                        this.d = i2 + 1;
+                        bArr[i2] = (byte) j;
+                        return;
+                    }
+                    this.d = i2 + 1;
+                    bArr[i2] = (byte) ((((int) j) & 127) | 128);
+                    j >>>= 7;
+                } catch (IndexOutOfBoundsException e2) {
+                    throw new n9f(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+                }
+            }
+        } else {
+            while (true) {
+                int i3 = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
+                int i4 = this.d;
+                if (i3 == 0) {
+                    this.d = i4 + 1;
+                    jqf.e(bArr, i4, (byte) j);
+                    return;
+                }
+                this.d = i4 + 1;
+                jqf.e(bArr, i4, (byte) ((((int) j) & 127) | 128));
+                j >>>= 7;
+            }
+        }
+    }
+
+    public final int e() {
+        return this.c - this.d;
+    }
+
+    public final void g(int i) {
+        boolean z = f;
+        byte[] bArr = this.b;
+        if (z && !k4f.a() && e() >= 5) {
+            int i2 = i & (-128);
+            int i3 = this.d;
+            if (i2 == 0) {
+                this.d = i3 + 1;
+                jqf.e(bArr, i3, (byte) i);
+                return;
+            }
+            this.d = i3 + 1;
+            jqf.e(bArr, i3, (byte) (i | 128));
+            int i4 = i >>> 7;
+            int i5 = i4 & (-128);
+            int i6 = this.d;
+            if (i5 == 0) {
+                this.d = i6 + 1;
+                jqf.e(bArr, i6, (byte) i4);
+                return;
+            }
+            this.d = i6 + 1;
+            jqf.e(bArr, i6, (byte) (i4 | 128));
+            int i7 = i >>> 14;
+            int i8 = i7 & (-128);
+            int i9 = this.d;
+            if (i8 == 0) {
+                this.d = i9 + 1;
+                jqf.e(bArr, i9, (byte) i7);
+                return;
+            }
+            this.d = i9 + 1;
+            jqf.e(bArr, i9, (byte) (i7 | 128));
+            int i10 = i >>> 21;
+            int i11 = i10 & (-128);
+            int i12 = this.d;
+            if (i11 == 0) {
+                this.d = i12 + 1;
+                jqf.e(bArr, i12, (byte) i10);
+                return;
+            }
+            this.d = i12 + 1;
+            jqf.e(bArr, i12, (byte) (i10 | 128));
+            int i13 = this.d;
+            this.d = i13 + 1;
+            jqf.e(bArr, i13, (byte) (i >>> 28));
+            return;
+        }
+        while (true) {
+            int i14 = i & (-128);
+            try {
+                int i15 = this.d;
+                if (i14 == 0) {
+                    this.d = i15 + 1;
+                    bArr[i15] = (byte) i;
+                    return;
+                }
+                this.d = i15 + 1;
+                bArr[i15] = (byte) ((i & 127) | 128);
+                i >>>= 7;
+            } catch (IndexOutOfBoundsException e2) {
+                throw new n9f(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+            }
+        }
+    }
+
+    public final void j(long j) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            int i2 = i + 1;
+            this.d = i2;
+            bArr[i] = (byte) j;
+            int i3 = i + 2;
+            this.d = i3;
+            bArr[i2] = (byte) (j >> 8);
+            int i4 = i + 3;
+            this.d = i4;
+            bArr[i3] = (byte) (j >> 16);
+            int i5 = i + 4;
+            this.d = i5;
+            bArr[i4] = (byte) (j >> 24);
+            int i6 = i + 5;
+            this.d = i6;
+            bArr[i5] = (byte) (j >> 32);
+            int i7 = i + 6;
+            this.d = i7;
+            bArr[i6] = (byte) (j >> 40);
+            int i8 = i + 7;
+            this.d = i8;
+            bArr[i7] = (byte) (j >> 48);
+            this.d = i + 8;
+            bArr[i8] = (byte) (j >> 56);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new n9f(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+        }
+    }
+
+    public final void k(byte[] bArr, int i, int i2) {
+        try {
+            System.arraycopy(bArr, i, this.b, this.d, i2);
+            this.d += i2;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new n9f(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i2)), e2);
+        }
+    }
+
+    public final void l(int i) {
+        try {
+            byte[] bArr = this.b;
+            int i2 = this.d;
+            int i3 = i2 + 1;
+            this.d = i3;
+            bArr[i2] = (byte) i;
+            int i4 = i2 + 2;
+            this.d = i4;
+            bArr[i3] = (byte) (i >> 8);
+            int i5 = i2 + 3;
+            this.d = i5;
+            bArr[i4] = (byte) (i >> 16);
+            this.d = i2 + 4;
+            bArr[i5] = (byte) (i >>> 24);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new n9f(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+        }
     }
 }

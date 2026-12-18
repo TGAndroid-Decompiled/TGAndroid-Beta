@@ -5,6 +5,6 @@ import android.view.accessibility.AccessibilityNodeInfo;
 public final class x4 extends w4 {
     @Override
     public final void addExtraDataToAccessibilityNodeInfo(int i, AccessibilityNodeInfo accessibilityNodeInfo, String str, Bundle bundle) {
-        ((aj9) this.b).getClass();
+        ((uu6) this.b).getClass();
     }
 }

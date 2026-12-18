@@ -1,32 +1,54 @@
 package defpackage;
 
-import java.util.Collections;
-public final class hj0 implements Runnable {
-    public final byte a;
-    public final mj0 b;
+import android.util.Log;
+import java.util.Locale;
+public final class hj0 {
+    public int a;
+    public String b;
+    public String c;
 
-    public hj0(mj0 mj0Var, byte b) {
-        this.a = b;
-        this.b = mj0Var;
+    public hj0(String str, String... strArr) {
+        String sb;
+        if (strArr.length == 0) {
+            sb = "";
+        } else {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append('[');
+            for (String str2 : strArr) {
+                if (sb2.length() > 1) {
+                    sb2.append(",");
+                }
+                sb2.append(str2);
+            }
+            sb2.append("] ");
+            sb = sb2.toString();
+        }
+        this.c = sb;
+        this.b = str;
+        int i = 2;
+        mif.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+        while (i <= 7 && !Log.isLoggable(this.b, i)) {
+            i++;
+        }
+        this.a = i;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        mj0 mj0Var = this.b;
-        switch (b) {
-            case 0:
-                mj0Var.getClass();
-                try {
-                    mj0Var.o(Collections.singletonList(mj0.k), new ij0(mj0Var, (byte) 0));
-                    return;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            default:
-                mj0Var.q();
-                return;
+    public final void a(String str, Object... objArr) {
+        if (this.a <= 3) {
+            Log.d(this.b, b(str, objArr));
         }
+    }
+
+    public final String b(String str, Object... objArr) {
+        if (objArr.length > 0) {
+            str = String.format(Locale.US, str, objArr);
+        }
+        return this.c.concat(str);
+    }
+
+    public hj0(String str, int i, String str2) {
+        this.b = str;
+        this.a = i;
+        this.c = str2;
     }
 }

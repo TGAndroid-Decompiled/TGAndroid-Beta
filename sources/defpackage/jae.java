@@ -1,17 +1,50 @@
 package defpackage;
-public final class jae implements iz7 {
-    public static final jae a = new Object();
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
+import android.location.Location;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class jae extends jpd {
+    public final byte b;
+    public final TaskCompletionSource c;
+
+    public jae(TaskCompletionSource taskCompletionSource, byte b) {
+        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = taskCompletionSource;
+                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
+                return;
+            default:
+                this.c = taskCompletionSource;
+                return;
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final boolean e(Parcel parcel, int i) {
+        byte b = this.b;
+        TaskCompletionSource taskCompletionSource = this.c;
+        switch (b) {
+            case 0:
+                if (i != 1) {
+                    return false;
+                }
+                t6e.b(parcel);
+                amf.a((Status) t6e.a(parcel, Status.CREATOR), (Location) t6e.a(parcel, Location.CREATOR), taskCompletionSource);
+                return true;
+            default:
+                if (i != 1) {
+                    return false;
+                }
+                qp6 qp6Var = (qp6) t6e.a(parcel, qp6.CREATOR);
+                t6e.b(parcel);
+                Status status = qp6Var.a;
+                ?? obj = new Object();
+                obj.a = qp6Var;
+                amf.a(status, obj, taskCompletionSource);
+                return true;
         }
-        throw new ClassCastException();
     }
 }

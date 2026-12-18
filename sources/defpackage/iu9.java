@@ -1,68 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import org.telegram.tgnet.tl.TL_iv;
-public final class iu9 {
-    public final gu9 a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final ju9 e;
-    public int f;
-    public int g;
-    public ju9 h;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public class iu9 implements Parcelable {
+    public static final Parcelable.Creator<iu9> CREATOR = new k97((byte) 18);
+    public gw5 a;
 
-    public iu9(gu9 gu9Var, ArrayList arrayList, int i, int i2, ju9 ju9Var, int i3, int i4, ju9 ju9Var2) {
-        this.a = gu9Var;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = ju9Var;
-        this.f = i3;
-        this.g = i4;
-        this.h = ju9Var2;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public final TL_iv.RichText a(int i) {
-        int i2;
-        int i3;
-        if (i == this.c) {
-            i2 = this.d;
-        } else {
-            i2 = 0;
-        }
-        if (i == this.f) {
-            i3 = this.g;
-        } else {
-            i3 = Integer.MAX_VALUE;
-        }
-        if (i2 == 0 && i3 == Integer.MAX_VALUE) {
-            return (TL_iv.RichText) this.b.get(i);
-        }
-        return b(i).b(i2, i3);
-    }
-
-    public final ju9 b(int i) {
-        if (i == this.c) {
-            return this.e;
-        }
-        int i2 = this.f;
-        ArrayList arrayList = this.b;
-        gu9 gu9Var = this.a;
-        if (i == i2) {
-            ju9 ju9Var = this.h;
-            if (ju9Var == null) {
-                TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
-                IdentityHashMap identityHashMap = new IdentityHashMap();
-                ju9 ju9Var2 = new ju9(richText, identityHashMap, gu9Var.o(richText, 0, identityHashMap).length(), 0);
-                this.h = ju9Var2;
-                return ju9Var2;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            gw5 gw5Var = this.a;
+            if (gw5Var == null) {
+                gw5Var = new hu9(this);
+                this.a = gw5Var;
             }
-            return ju9Var;
+            parcel.writeStrongBinder(gw5Var.asBinder());
         }
-        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
-        IdentityHashMap identityHashMap2 = new IdentityHashMap();
-        return new ju9(richText2, identityHashMap2, gu9Var.o(richText2, 0, identityHashMap2).length(), 0);
+    }
+
+    public void a(int i, Bundle bundle) {
     }
 }

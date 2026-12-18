@@ -1,103 +1,45 @@
 package defpackage;
+public final class fq4 {
+    public final String a;
+    public final String b;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.ListView;
-public final class fq4 extends ListView {
-    public final hq4 a;
-    public final LinearGradient b;
-    public final Paint c;
-    public final Paint d;
-    public final Matrix e;
-
-    public fq4(hq4 hq4Var) {
-        super(hq4Var.a);
-        int[] iArr = new int[8];
-        PathInterpolator pathInterpolator = l75.i;
-        l75.a(pathInterpolator, -16777216, iArr);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, bm.M(16.0f), 0.0f, 0.0f, iArr, (float[]) null, tileMode);
-        int[] iArr2 = new int[8];
-        l75.a(pathInterpolator, -16777216, iArr2);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(16.0f), iArr2, (float[]) null, tileMode);
-        this.b = linearGradient2;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new Matrix();
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.a = hq4Var;
-        setVerticalScrollBarEnabled(false);
+    public fq4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override
-    public final boolean awakenScrollBars() {
-        return super.awakenScrollBars();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.d()) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        if (!(obj instanceof fq4)) {
+            return false;
+        }
+        fq4 fq4Var = (fq4) obj;
+        if (j36.a(this.a, fq4Var.a) && j36.a(this.b, fq4Var.b)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean z;
-        boolean z2;
-        float y = view.getY();
-        float height = y + view.getHeight();
-        if (y < bm.M(16.0f)) {
-            z = true;
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            z = false;
+            hashCode = str.hashCode();
         }
-        if (height > getHeight() - bm.M(16.0f)) {
-            z2 = true;
-        } else {
-            z2 = false;
+        int i2 = hashCode * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i = str2.hashCode();
         }
-        if (!z && !z2) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.saveLayer(0.0f, y, getWidth(), height, null);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (z) {
-            canvas.drawRect(0.0f, 0.0f, getWidth(), bm.M(16.0f), this.c);
-        }
-        if (z2) {
-            canvas.drawRect(0.0f, getHeight() - bm.M(16.0f), getWidth(), getHeight(), this.d);
-        }
-        canvas.restore();
-        return drawChild;
+        return i2 + i;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        hq4 hq4Var = this.a;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hq4Var.I.getHeight() - hq4Var.H.getHeight(), 1073741824));
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        Matrix matrix = this.e;
-        matrix.reset();
-        matrix.postTranslate(0.0f, i2 - bm.M(16.0f));
-        this.b.setLocalMatrix(matrix);
+    public final String toString() {
+        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
     }
 }

@@ -1,37 +1,82 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import org.telegram.ui.Components.r;
-public final class fx5 extends mf0 {
-    public final tf1 H;
-    public final Paint I;
-    public final r J;
+import android.graphics.drawable.Drawable;
+public final class fx5 extends Drawable {
+    public byte[] a;
+    public final Paint b = new Paint();
+    public final int[] c = {-1, -2758925, -13805707, -13657655};
 
-    public fx5(r rVar, Context context, Paint paint) {
-        super(context);
-        this.J = rVar;
-        this.I = paint;
-        this.H = new tf1();
+    @Override
+    public final void draw(Canvas canvas) {
+        byte[] bArr = this.a;
+        if (bArr != null) {
+            int length = bArr.length;
+            int[] iArr = this.c;
+            Paint paint = this.b;
+            if (length == 16) {
+                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
+                float f = 8.0f * floor;
+                float C = xv2.C(getBounds().width(), f, 2.0f, 0.0f);
+                float C2 = xv2.C(getBounds().height(), f, 2.0f, 0.0f);
+                int i = 0;
+                for (int i2 = 0; i2 < 8; i2++) {
+                    int i3 = 0;
+                    while (i3 < 8) {
+                        int i4 = i + 2;
+                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
+                        float f2 = (i3 * floor) + C;
+                        float f3 = i2 * floor;
+                        canvas.drawRect(f2, f3 + C2, f2 + floor, f3 + floor + C2, paint);
+                        i3++;
+                        i = i4;
+                    }
+                }
+                return;
+            }
+            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
+            float f4 = 12.0f * floor2;
+            float C3 = xv2.C(getBounds().width(), f4, 2.0f, 0.0f);
+            float C4 = xv2.C(getBounds().height(), f4, 2.0f, 0.0f);
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < 12) {
+                int i7 = i5;
+                for (int i8 = 0; i8 < 12; i8++) {
+                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
+                    float f5 = (i8 * floor2) + C3;
+                    float f6 = i6 * floor2;
+                    canvas.drawRect(f5, f6 + C4, f5 + floor2, f6 + floor2 + C4, paint);
+                    i7 += 2;
+                }
+                i6++;
+                i5 = i7;
+            }
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (!this.J.o0) {
-            return;
-        }
-        float min = Math.min(getWidth(), getHeight()) * 0.5f;
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, min, min, this.I);
-        rectF.inset(bm.M(1.0f), bm.M(1.0f));
-        int width = getWidth();
-        tf1 tf1Var = this.H;
-        tf1Var.f = width;
-        tf1Var.a(min, canvas, rectF, null);
-        invalidate();
+    public final int getIntrinsicHeight() {
+        return cm.M(32.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return cm.M(32.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

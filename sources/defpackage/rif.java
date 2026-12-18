@@ -1,43 +1,9 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class rif {
-    public final String a;
-    public final String b;
-    public final boolean c;
-
-    public rif(String str, String str2, boolean z) {
-        n7f.f(str);
-        this.a = str;
-        n7f.f(str2);
-        this.b = str2;
-        this.c = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+public abstract class rif {
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
-        if (!(obj instanceof rif)) {
-            return false;
-        }
-        rif rifVar = (rif) obj;
-        if (l6f.a(this.a, rifVar.a) && l6f.a(this.b, rifVar.b) && l6f.a(null, null) && this.c == rifVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        String str = this.a;
-        if (str != null) {
-            return str;
-        }
-        n7f.h(null);
-        throw null;
+        ild.c(str);
     }
 }

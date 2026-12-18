@@ -1,331 +1,119 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.UnsupportedEncodingException;
-import java.net.IDN;
-import java.net.URLEncoder;
-import java.util.Locale;
-import java.util.regex.Pattern;
-public final class r69 {
-    public static final Pattern g = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_-]*(/[A-Za-z0-9][A-Za-z0-9_-]*)*");
-    public static final Pattern h = Pattern.compile("[A-Za-z0-9_-]+");
-    public static final r69 i = a().c();
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ProfileActivity;
+public final class r69 implements xg2 {
     public final int a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final String f;
+    public final TLRPC.ChatParticipant b;
+    public final boolean c;
+    public final boolean[] d;
+    public final ProfileActivity e;
 
-    public r69(fd6 fd6Var) {
-        int i2 = fd6Var.a;
-        this.a = i2;
-        this.b = (String) fd6Var.c;
-        if (i2 == 3) {
-            this.f = (String) fd6Var.f;
-            this.c = 0;
-            this.d = "";
-            this.e = "";
-        } else if (i2 == 2) {
-            this.f = (String) fd6Var.f;
-            this.c = fd6Var.b;
-            this.d = "";
-            this.e = "";
-        } else if (i2 == 1) {
-            this.f = "";
-            this.c = fd6Var.b;
-            this.d = (String) fd6Var.d;
-            this.e = (String) fd6Var.e;
+    public r69(ProfileActivity profileActivity, int i, TLRPC.ChatParticipant chatParticipant, boolean z, boolean[] zArr) {
+        this.e = profileActivity;
+        this.a = i;
+        this.b = chatParticipant;
+        this.c = z;
+        this.d = zArr;
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
+        int i;
+        ProfileActivity profileActivity = this.e;
+        UndoView undoView = profileActivity.P;
+        long j = -profileActivity.i1;
+        if (profileActivity.I2.megagroup) {
+            i = 10;
         } else {
-            ld8.h();
-            throw null;
+            i = 9;
         }
+        undoView.m(j, user, i);
     }
 
-    public static fd6 a() {
-        ?? obj = new Object();
-        obj.a = 1;
-        obj.c = "";
-        obj.d = "";
-        obj.e = "";
-        obj.f = "";
-        return obj;
-    }
-
-    public static String b(String str) {
-        if (!TextUtils.isEmpty(str) && h.matcher(str).matches()) {
-            try {
-                byte[] decode = Base64.decode(str, 11);
-                if (decode.length >= 17 && (decode[0] & 255) == 112) {
-                    char[] cArr = new char[(decode.length - 1) << 1];
-                    char[] cArr2 = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
-                    for (int i2 = 1; i2 < decode.length; i2++) {
-                        byte b = decode[i2];
-                        int i3 = (i2 - 1) << 1;
-                        cArr[i3] = cArr2[(b & 255) >>> 4];
-                        cArr[i3 + 1] = cArr2[b & 15];
-                    }
-                    String str2 = new String(cArr);
-                    if (!h(str2)) {
-                        return null;
-                    }
-                    if (Base64.encodeToString(decode, 11).equals(str)) {
-                        return str2;
-                    }
-                }
-            } catch (IllegalArgumentException unused) {
-            }
-        }
-        return null;
-    }
-
-    public static r69 c(SharedPreferences sharedPreferences) {
-        int i2;
-        String str = "";
-        String string = sharedPreferences.getString("proxy_ip", "");
-        String string2 = sharedPreferences.getString("proxy_user", "");
-        String string3 = sharedPreferences.getString("proxy_pass", "");
-        String string4 = sharedPreferences.getString("proxy_secret", "");
-        int i3 = sharedPreferences.getInt("proxy_port", 1080);
-        int i4 = 2;
-        if (TextUtils.isEmpty(string4)) {
-            i2 = 1;
-        } else {
-            i2 = 2;
-        }
-        int F = ft8.F(i2);
-        if (F != 1) {
-            if (F != 2) {
-                i4 = 0;
-            }
-        } else {
-            i4 = 1;
-        }
-        int f = f(sharedPreferences.getInt("proxy_type", i4));
-        fd6 a = a();
-        if (string == null) {
-            string = "";
-        }
-        a.c = string;
-        if (string2 == null) {
-            string2 = "";
-        }
-        a.d = string2;
-        if (string3 == null) {
-            string3 = "";
-        }
-        a.e = string3;
-        if (string4 != null) {
-            str = string4;
-        }
-        a.f = str;
-        a.b = i3;
-        a.o(f);
-        return a.c();
-    }
-
-    public static defpackage.r69 d(android.net.Uri r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r69.d(android.net.Uri):r69");
-    }
-
-    public static int f(int i2) {
-        if (i2 != 0) {
-            if (i2 == 1) {
-                return 2;
-            }
-            if (i2 == 2) {
-                return 3;
-            }
-        }
-        return 1;
-    }
-
-    public static boolean h(String str) {
-        if (str != null) {
-            if (str.length() == 32) {
-                for (int i2 = 0; i2 < str.length(); i2++) {
-                    if (Character.digit(str.charAt(i2), 16) < 0) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (str.length() == 34 && str.regionMatches(true, 0, "dd", 0, 2)) {
-                for (int i3 = 2; i3 < str.length(); i3++) {
-                    if (Character.digit(str.charAt(i3), 16) < 0) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final String e() {
-        StringBuilder sb;
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.ChatFull chatFull;
         boolean z;
-        String str = this.e;
-        String str2 = this.d;
-        String str3 = this.b;
-        String str4 = this.f;
-        int i2 = this.a;
-        int F = ft8.F(i2);
-        if (F != 1) {
-            if (F != 2) {
-                sb = new StringBuilder("https://t.me/socks?");
-            } else {
-                sb = new StringBuilder("https://t.me/webproxy?");
-            }
-        } else {
-            sb = new StringBuilder("https://t.me/proxy?");
-        }
-        try {
-            sb.append("server=");
-            sb.append(URLEncoder.encode(str3, "UTF-8"));
-            if (i2 != 3) {
-                sb.append("&port=");
-                sb.append(this.c);
-            }
-            if (!TextUtils.isEmpty(str2)) {
-                sb.append("&user=");
-                sb.append(URLEncoder.encode(str2, "UTF-8"));
-            }
-            if (!TextUtils.isEmpty(str)) {
-                sb.append("&pass=");
-                sb.append(URLEncoder.encode(str, "UTF-8"));
-            }
-            if (!TextUtils.isEmpty(str4)) {
-                if (i2 == 3) {
-                    if (str3 != null && str3.indexOf(47) >= 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (z && h(str4)) {
-                        int length = str4.length() / 2;
-                        byte[] bArr = new byte[length];
-                        for (int i3 = 0; i3 < length; i3++) {
-                            int i4 = i3 << 1;
-                            bArr[i3] = (byte) ((Character.digit(str4.charAt(i4), 16) << 4) | Character.digit(str4.charAt(i4 + 1), 16));
-                        }
-                        byte[] bArr2 = new byte[length + 1];
-                        bArr2[0] = 112;
-                        System.arraycopy(bArr, 0, bArr2, 1, length);
-                        str4 = Base64.encodeToString(bArr2, 11);
-                    }
-                }
-                sb.append("&secret=");
-                sb.append(URLEncoder.encode(str4, "UTF-8"));
-            }
-        } catch (UnsupportedEncodingException unused) {
-        }
-        return sb.toString();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof r69) {
-                r69 r69Var = (r69) obj;
-                if (this.c == r69Var.c && this.a == r69Var.a && Objects.equals(this.b, r69Var.b) && Objects.equals(this.d, r69Var.d) && Objects.equals(this.e, r69Var.e) && Objects.equals(this.f, r69Var.f)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean g() {
-        boolean z;
-        String str;
-        String str2;
-        String str3 = this.b;
-        if (!TextUtils.isEmpty(str3)) {
-            if (this.a == 3) {
-                if (!TextUtils.isEmpty(str3)) {
-                    int indexOf = str3.indexOf(47);
-                    if (indexOf >= 0) {
-                        str = str3.substring(0, indexOf);
-                        str2 = str3.substring(indexOf + 1);
-                    } else {
-                        str = str3;
-                        str2 = null;
-                    }
-                    if (!TextUtils.isEmpty(str) && str.indexOf(58) < 0 && str.indexOf(63) < 0 && str.indexOf(35) < 0 && (str2 == null || (str2.length() <= 128 && g.matcher(str2).matches()))) {
-                        try {
-                            z = str.equals(IDN.toASCII(str, 3).toLowerCase(Locale.US));
-                        } catch (IllegalArgumentException unused) {
-                        }
-                        if (!z && h(this.f)) {
-                            return true;
-                        }
-                    }
-                }
-                z = false;
-                return !z ? false : false;
-            } else if (this.c > 0) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(ft8.b(this.a), this.b, Integer.valueOf(this.c), this.d, this.e, this.f);
-    }
-
-    public final void i(SharedPreferences.Editor editor) {
-        int i2;
+        TLRPC.ChatParticipant tL_chatParticipant;
+        TLRPC.ChannelParticipant tL_channelParticipant;
+        int i2 = 0;
+        TLRPC.ChatParticipant chatParticipant = this.b;
+        ProfileActivity profileActivity = this.e;
         int i3 = this.a;
-        int F = ft8.F(i3);
-        if (F != 1) {
-            if (F != 2) {
-                i2 = 0;
-            } else {
-                i2 = 2;
-            }
-        } else {
-            i2 = 1;
-        }
-        editor.putInt("proxy_type", i2);
-        editor.putString("proxy_ip", this.b);
-        int F2 = ft8.F(i3);
-        int i4 = this.c;
-        if (F2 != 0) {
-            String str = this.f;
-            if (F2 != 1) {
-                if (F2 != 2) {
-                    return;
+        if (i3 == 0) {
+            if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
+                TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = (TLRPC.TL_chatChannelParticipant) chatParticipant;
+                if (i == 1) {
+                    tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
+                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
+                    tL_channelParticipant.flags |= 4;
+                } else {
+                    tL_channelParticipant = new TLRPC.TL_channelParticipant();
+                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
                 }
-                editor.putString("proxy_secret", str);
-                editor.remove("proxy_port");
-                editor.remove("proxy_pass");
-                editor.remove("proxy_user");
-                return;
+                tL_channelParticipant.inviter_id = profileActivity.getUserConfig().e();
+                tL_chatChannelParticipant.channelParticipant.peer = new TLRPC.TL_peerUser();
+                TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+                channelParticipant.peer.user_id = chatParticipant.user_id;
+                channelParticipant.date = chatParticipant.date;
+                channelParticipant.banned_rights = tL_chatBannedRights;
+                channelParticipant.admin_rights = tL_chatAdminRights;
+                channelParticipant.rank = str;
+            } else if (chatParticipant != null) {
+                if (i == 1) {
+                    tL_chatParticipant = new TLRPC.TL_chatParticipantAdmin();
+                } else {
+                    tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                }
+                tL_chatParticipant.user_id = chatParticipant.user_id;
+                tL_chatParticipant.date = chatParticipant.date;
+                tL_chatParticipant.inviter_id = chatParticipant.inviter_id;
+                int indexOf = profileActivity.y2.participants.participants.indexOf(chatParticipant);
+                if (indexOf >= 0) {
+                    profileActivity.y2.participants.participants.set(indexOf, tL_chatParticipant);
+                }
             }
-            editor.putString("proxy_secret", str);
-            editor.putInt("proxy_port", i4);
-            editor.remove("proxy_pass");
-            editor.remove("proxy_user");
-            return;
-        }
-        editor.putInt("proxy_port", i4);
-        editor.remove("proxy_secret");
-        String str2 = this.e;
-        if (TextUtils.isEmpty(str2)) {
-            editor.remove("proxy_pass");
-        } else {
-            editor.putString("proxy_pass", str2);
-        }
-        String str3 = this.d;
-        if (TextUtils.isEmpty(str3)) {
-            editor.remove("proxy_user");
-        } else {
-            editor.putString("proxy_user", str3);
+            if (i == 1 && !this.c) {
+                this.d[0] = true;
+            }
+        } else if (i3 == 1 && i == 0 && profileActivity.I2.megagroup && (chatFull = profileActivity.y2) != null && chatFull.participants != null) {
+            int i4 = 0;
+            while (true) {
+                if (i4 < profileActivity.y2.participants.participants.size()) {
+                    if (ug7.C1(((TLRPC.TL_chatChannelParticipant) profileActivity.y2.participants.participants.get(i4)).channelParticipant.peer) == chatParticipant.user_id) {
+                        TLRPC.ChatFull chatFull2 = profileActivity.y2;
+                        chatFull2.participants_count--;
+                        chatFull2.participants.participants.remove(i4);
+                        z = true;
+                        break;
+                    }
+                    i4++;
+                } else {
+                    z = false;
+                    break;
+                }
+            }
+            TLRPC.ChatFull chatFull3 = profileActivity.y2;
+            if (chatFull3 != null && chatFull3.participants != null) {
+                while (true) {
+                    if (i2 >= profileActivity.y2.participants.participants.size()) {
+                        break;
+                    } else if (profileActivity.y2.participants.participants.get(i2).user_id == chatParticipant.user_id) {
+                        profileActivity.y2.participants.participants.remove(i2);
+                        z = true;
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+            }
+            if (z) {
+                profileActivity.u4(true);
+                profileActivity.x4();
+                profileActivity.d.f();
+            }
         }
     }
 }

@@ -1,17 +1,22 @@
 package defpackage;
-public final class k9e implements iz7 {
-    public static final k9e a = new Object();
+public final class k9e {
+    public static final k9e c;
+    public static final k9e d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)), 5)), 6)));
+        if (cae.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new k9e(false, null);
+        c = new k9e(true, null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public k9e(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

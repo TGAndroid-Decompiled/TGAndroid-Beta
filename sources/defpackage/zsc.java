@@ -1,34 +1,112 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public abstract class zsc {
-    public void b(View view, int i, int i2) {
-        zb7 zb7Var = (zb7) view;
-        zb7Var.i();
-        zb7Var.l(false);
+import android.os.Build;
+import android.text.Spannable;
+import android.text.SpannableString;
+import j$.util.stream.IntStream;
+import java.util.stream.IntStream;
+public final class zsc implements Spannable {
+    public boolean a = false;
+    public Spannable b;
+
+    public zsc(CharSequence charSequence) {
+        this.b = new SpannableString(charSequence);
     }
 
-    public boolean c(int i) {
-        return false;
+    public final void a() {
+        ?? r1;
+        Spannable spannable = this.b;
+        if (!this.a) {
+            if (Build.VERSION.SDK_INT < 28) {
+                r1 = new Object();
+            } else {
+                r1 = new Object();
+            }
+            if (r1.k(spannable)) {
+                this.b = new SpannableString(spannable);
+            }
+        }
+        this.a = true;
     }
 
-    public abstract View d(int i);
-
-    public abstract int e();
-
-    public CharSequence g(int i) {
-        return "";
+    @Override
+    public final char charAt(int i) {
+        return this.b.charAt(i);
     }
 
-    public int h(int i) {
-        return 0;
+    @Override
+    public final IntStream chars() {
+        return IntStream.Wrapper.convert(chars());
     }
 
-    public void a(ArrayList arrayList) {
+    @Override
+    public final java.util.stream.IntStream codePoints() {
+        return IntStream.Wrapper.convert(codePoints());
     }
 
-    public int f(int i) {
-        return i;
+    @Override
+    public final int getSpanEnd(Object obj) {
+        return this.b.getSpanEnd(obj);
+    }
+
+    @Override
+    public final int getSpanFlags(Object obj) {
+        return this.b.getSpanFlags(obj);
+    }
+
+    @Override
+    public final int getSpanStart(Object obj) {
+        return this.b.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        return this.b.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return this.b.nextSpanTransition(i, i2, cls);
+    }
+
+    @Override
+    public final void removeSpan(Object obj) {
+        a();
+        this.b.removeSpan(obj);
+    }
+
+    @Override
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        a();
+        this.b.setSpan(obj, i, i2, i3);
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    @Override
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final j$.util.stream.IntStream chars() {
+        return gj0.b(this.b);
+    }
+
+    @Override
+    public final j$.util.stream.IntStream codePoints() {
+        return gj0.c(this.b);
+    }
+
+    public zsc(Spannable spannable) {
+        this.b = spannable;
     }
 }

@@ -1,52 +1,67 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class qz6 extends c4 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final boolean d;
-    public static final el6 e = new el6("MediaLiveSeekableRange", null);
-    public static final Parcelable.Creator<qz6> CREATOR = new dwd((byte) 1);
+import android.os.Handler;
+import android.os.Message;
+import android.os.SystemClock;
+import android.view.Surface;
+public final class qz6 implements Handler.Callback {
+    public final Handler a;
+    public final rz6 b;
 
-    public qz6(long j, long j2, boolean z, boolean z2) {
-        this.a = Math.max(j, 0L);
-        this.b = Math.max(j2, 0L);
-        this.c = z;
-        this.d = z2;
+    public qz6(rz6 rz6Var, zy6 zy6Var) {
+        this.b = rz6Var;
+        Handler r = ovc.r(this);
+        this.a = r;
+        zy6Var.q(this, r);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(long j) {
+        boolean z;
+        Surface surface;
+        rz6 rz6Var = this.b;
+        iga igaVar = rz6Var.f1;
+        if (this == rz6Var.T1 && rz6Var.f0 != null) {
+            if (j == Long.MAX_VALUE) {
+                rz6Var.P0 = true;
+                return;
+            }
+            try {
+                rz6Var.I0(j);
+                b1d b1dVar = rz6Var.O1;
+                if (!b1dVar.equals(b1d.d) && !b1dVar.equals(rz6Var.P1)) {
+                    rz6Var.P1 = b1dVar;
+                    igaVar.M(b1dVar);
+                }
+                rz6Var.R0.e++;
+                uyc uycVar = rz6Var.i1;
+                if (uycVar.e != 3) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                uycVar.e = 3;
+                uycVar.k.getClass();
+                uycVar.g = ovc.X(SystemClock.elapsedRealtime());
+                if (z && (surface = rz6Var.y1) != null) {
+                    igaVar.J(surface);
+                    rz6Var.B1 = true;
+                }
+                rz6Var.n0(j);
+            } catch (dc4 e) {
+                rz6Var.Q0 = e;
+            }
         }
-        if (!(obj instanceof qz6)) {
-            return false;
-        }
-        qz6 qz6Var = (qz6) obj;
-        if (this.a == qz6Var.a && this.b == qz6Var.b && this.c == qz6Var.c && this.d == qz6Var.d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        q9f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        q9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        q9f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        q9f.s(parcel, r);
+    public final boolean handleMessage(Message message) {
+        if (message.what != 0) {
+            return false;
+        }
+        int i = message.arg1;
+        int i2 = message.arg2;
+        String str = ovc.a;
+        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
+        return true;
     }
 }

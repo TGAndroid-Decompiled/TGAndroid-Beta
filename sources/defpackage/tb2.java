@@ -1,146 +1,34 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class tb2 extends gg9 {
-    public final sb2 g3;
-    public boolean h3;
-    public final Paint i3;
-    public final ub2 j3;
+import android.graphics.drawable.Drawable;
+public final class tb2 extends cn {
+    public final Bitmap a;
 
-    public tb2(ub2 ub2Var, Context context) {
-        super(context, null);
-        this.j3 = ub2Var;
-        this.h3 = false;
-        this.i3 = new Paint(1);
-        sb2 sb2Var = new sb2(this);
-        this.g3 = sb2Var;
-        setAdapter(sb2Var);
-        setLayoutManager(new qb6());
-        setOnItemClickListener(new rb2(this));
-        new b16(new z20(this, (byte) 4)).h(this);
-    }
-
-    public final void G1(TLRPC.TL_username tL_username, boolean z, boolean z2) {
-        TLRPC.TL_username tL_username2;
-        int min;
-        ub2 ub2Var = this.j3;
-        ArrayList arrayList = ub2Var.O;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (arrayList.get(i2) == tL_username) {
-                int i3 = i2 + 1;
-                if (i2 >= 0 && i2 < arrayList.size() && (tL_username2 = (TLRPC.TL_username) arrayList.get(i2)) != null) {
-                    int i4 = -1;
-                    if (tL_username2.active != z) {
-                        tL_username2.active = z;
-                        if (z) {
-                            int i5 = 0;
-                            while (true) {
-                                if (i5 < arrayList.size()) {
-                                    if (!((TLRPC.TL_username) arrayList.get(i5)).active) {
-                                        break;
-                                    }
-                                    i5++;
-                                } else {
-                                    i5 = -1;
-                                    break;
-                                }
-                            }
-                            if (i5 >= 0) {
-                                min = Math.max(0, i5 - 1);
-                                i4 = min + 1;
-                            }
-                        } else {
-                            int i6 = -1;
-                            for (int i7 = 0; i7 < arrayList.size(); i7++) {
-                                if (((TLRPC.TL_username) arrayList.get(i7)).active) {
-                                    i6 = i7;
-                                }
-                            }
-                            if (i6 >= 0) {
-                                min = Math.min(arrayList.size() - 1, i6 + 1);
-                                i4 = min + 1;
-                            }
-                        }
-                    }
-                    int i8 = 0;
-                    while (true) {
-                        if (i8 >= getChildCount()) {
-                            break;
-                        }
-                        View childAt = getChildAt(i8);
-                        if (RecyclerView.T(childAt) == i3) {
-                            if (z2) {
-                                bm.C3(childAt);
-                            }
-                            if (childAt instanceof eg1) {
-                                eg1 eg1Var = (eg1) childAt;
-                                eg1Var.setLoading(ub2Var.Q.contains(tL_username2.username));
-                                TLRPC.TL_username tL_username3 = eg1Var.w;
-                                if (tL_username3 != null) {
-                                    eg1Var.a(tL_username3, eg1Var.x, true, eg1Var.y);
-                                }
-                            }
-                        } else {
-                            i8++;
-                        }
-                    }
-                    if (i4 >= 0 && i3 != i4) {
-                        int i9 = i4 - 1;
-                        sb2 sb2Var = this.g3;
-                        ArrayList arrayList2 = sb2Var.c.j3.O;
-                        if (i2 < arrayList2.size() && i9 < arrayList2.size()) {
-                            arrayList2.add(i9, (TLRPC.TL_username) arrayList2.remove(i2));
-                            sb2Var.j(i3, i4);
-                            while (i < arrayList2.size()) {
-                                i++;
-                                sb2Var.g(i);
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-        }
+    public tb2(ub2 ub2Var) {
+        super(-1L, (Paint.FontMetricsInt) null);
+        Bitmap createBitmap = Bitmap.createBitmap(cm.M(24.0f), cm.M(24.0f), Bitmap.Config.ARGB_8888);
+        this.a = createBitmap;
+        Drawable mutate = ub2Var.getParentActivity().getResources().getDrawable(2131232790).mutate();
+        mutate.setBounds(0, 0, cm.M(24.0f), cm.M(24.0f));
+        mutate.draw(new Canvas(createBitmap));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int T;
-        int size = this.j3.O.size();
-        int i = Integer.MAX_VALUE;
-        int i2 = Integer.MIN_VALUE;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != null && (T = RecyclerView.T(childAt)) >= 1 && T <= size) {
-                i = Math.min(childAt.getTop(), i);
-                i2 = Math.max(childAt.getBottom(), i2);
-            }
-        }
-        if (i < i2) {
-            int u0 = gyb.u0(gyb.X5, this.o2);
-            Paint paint = this.i3;
-            paint.setColor(u0);
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, i, getWidth(), i2, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas2);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.save();
+        canvas.translate(f, ((i3 + i5) / 2.0f) - cm.M(12.0f));
+        float f2 = this.extraScale;
+        canvas.scale(f2, f2, f + cm.M(12.0f), cm.M(12.0f));
+        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
+        canvas.restore();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, -2137483649);
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return cm.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

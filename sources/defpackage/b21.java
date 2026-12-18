@@ -1,56 +1,40 @@
 package defpackage;
-public final class b21 extends e21 {
-    @Override
-    public final float a() {
-        return 0.7f;
+
+import java.util.Iterator;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoSource;
+public final class b21 implements VideoSink {
+    public final byte a;
+    public final Object b;
+
+    public b21(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final int b() {
-        return -13318311;
-    }
-
-    @Override
-    public final float c() {
-        return 0.5f;
-    }
-
-    @Override
-    public final int d() {
-        return 2131624133;
-    }
-
-    @Override
-    public final float f() {
-        return 0.2f;
-    }
-
-    @Override
-    public final float g() {
-        return 1.45f;
-    }
-
-    @Override
-    public final String h(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
+    public final void onFrame(VideoFrame videoFrame) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                c21 c21Var = (c21) obj;
+                VideoSink incomingVideoSink = c21Var.v.a.getIncomingVideoSink(c21Var.a);
+                if (incomingVideoSink != null) {
+                    incomingVideoSink.onFrame(videoFrame);
+                    return;
                 }
-                return "brushLight";
-            }
-            return "compositeWithMaskLight";
+                return;
+            case 1:
+                Iterator it = ((e8a) obj).a.iterator();
+                while (it.hasNext()) {
+                    ((VideoSink) it.next()).onFrame(videoFrame);
+                }
+                return;
+            default:
+                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
+                return;
         }
-        return "blitWithMaskLight";
-    }
-
-    @Override
-    public final float j() {
-        return 0.07f;
-    }
-
-    @Override
-    public final int k() {
-        return 2131232536;
     }
 }

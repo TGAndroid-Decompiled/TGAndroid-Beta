@@ -1,7 +1,23 @@
 package defpackage;
 
-import java.io.Closeable;
-import java.util.HashMap;
-public abstract class zrf implements Closeable {
-    public static final HashMap a = new HashMap();
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.SortedSet;
+public abstract class zrf {
+    public static boolean a(Comparator comparator, Collection collection) {
+        Object obj;
+        comparator.getClass();
+        collection.getClass();
+        if (collection instanceof SortedSet) {
+            obj = ((SortedSet) collection).comparator();
+            if (obj == null) {
+                obj = ebe.b;
+            }
+        } else if (collection instanceof x9e) {
+            obj = ((x9e) collection).s;
+        } else {
+            return false;
+        }
+        return comparator.equals(obj);
+    }
 }

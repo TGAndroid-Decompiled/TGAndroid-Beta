@@ -1,151 +1,96 @@
 package defpackage;
 
-import java.util.List;
-public final class b93 extends l2c {
-    public final long e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final u83 l;
-    public final nz6 m;
-    public final hz6 n;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import java.util.HashMap;
+import java.util.HashSet;
+public final class b93 extends FrameLayout implements c6c {
+    public final Drawable a;
+    public final Rect b;
+    public final Paint c;
+    public final int[] d;
+    public final HashMap e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
+    public float s;
+    private final Path w;
+    public final c93 x;
 
-    public b93(long j, long j2, long j3, int i, long j4, long j5, long j6, u83 u83Var, nz6 nz6Var, hz6 hz6Var) {
-        boolean z;
-        boolean z2 = u83Var.d;
-        if (hz6Var != null) {
-            z = true;
+    public b93(c93 c93Var, Context context) {
+        super(context);
+        this.x = c93Var;
+        Rect rect = new Rect();
+        this.b = rect;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new int[4];
+        this.e = new HashMap();
+        this.f = 0.0f;
+        this.h = 0.0f;
+        this.n = 1.0f;
+        this.r = 0.0f;
+        this.s = 0.0f;
+        this.w = new Path();
+        Drawable mutate = context.getDrawable(2131232703).mutate();
+        this.a = mutate;
+        int M = cm.M(7.0f);
+        rect.bottom = M;
+        rect.right = M;
+        rect.top = M;
+        rect.left = M;
+        int i = j6c.Ee;
+        f6c f6cVar = c93Var.t;
+        m7c.x(this, mutate, i, f6cVar, PorterDuff.Mode.MULTIPLY);
+        if (c93Var.z == 2) {
+            paint.setColor(lq2.f(0.13f, -16777216, -1));
         } else {
-            z = false;
+            paint.setColor(j6c.u0(j6c.A8, f6cVar));
         }
-        o7f.p(z2 == z);
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = i;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = u83Var;
-        this.m = nz6Var;
-        this.n = hz6Var;
     }
 
     @Override
-    public final int b(Object obj) {
-        int intValue;
-        if (!(obj instanceof Integer) || (intValue = ((Integer) obj).intValue() - this.h) < 0 || intValue >= h()) {
-            return -1;
+    public final void dispatchDraw(android.graphics.Canvas r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b93.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        c93 c93Var = this.x;
+        hk9 hk9Var = c93Var.n;
+        if (c93Var.z != 1 && (hk9Var == null || hk9Var.getDelegate() == null || !hk9Var.getDelegate().S())) {
+            return;
         }
-        return intValue;
+        c93Var.m.j0.invalidate();
     }
 
     @Override
-    public final i2c f(int i, i2c i2cVar, boolean z) {
-        String str;
-        Integer num;
-        o7f.j(i, h());
-        u83 u83Var = this.l;
-        if (z) {
-            str = u83Var.b(i).a;
-            num = Integer.valueOf(this.h + i);
-        } else {
-            str = null;
-            num = null;
-        }
-        long d = u83Var.d(i);
-        long T = smc.T(u83Var.b(i).b - u83Var.b(0).b) - this.i;
-        ha haVar = ha.c;
-        i2cVar.h(str, num, 0, d, T, false);
-        return i2cVar;
+    public final void onMeasure(int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b93.onMeasure(int, int):void");
     }
 
     @Override
-    public final int h() {
-        return this.l.l.size();
-    }
-
-    @Override
-    public final Object l(int i) {
-        o7f.j(i, h());
-        return Integer.valueOf(this.h + i);
-    }
-
-    @Override
-    public final k2c m(int i, k2c k2cVar, long j) {
-        boolean z;
-        long j2;
-        boolean z2;
-        boolean z3;
-        long j3;
-        e93 b;
-        o7f.j(i, 1);
-        u83 u83Var = this.l;
-        boolean z4 = u83Var.d;
-        long j4 = this.k;
-        if (z4 && u83Var.e != -9223372036854775807L && u83Var.b == -9223372036854775807L) {
-            long j5 = 0;
-            if (j > 0) {
-                j4 += j;
-                if (j4 > this.j) {
-                    z = true;
-                    z2 = false;
-                    j4 = -9223372036854775807L;
-                    j2 = -9223372036854775807L;
-                    Object obj = k2c.p;
-                    if (!u83Var.d && u83Var.e != j2 && u83Var.b == j2) {
-                        z3 = z;
-                    } else {
-                        z3 = z2;
-                    }
-                    k2cVar.b(obj, this.m, u83Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-                    return k2cVar;
-                }
+    public final void updateColors() {
+        Paint paint;
+        try {
+            c93 c93Var = this.x;
+            if (c93Var.z != 2 && (paint = this.c) != null) {
+                paint.setColor(j6c.u0(j6c.A8, c93Var.t));
+                invalidate();
             }
-            long j6 = this.i + j4;
-            long d = u83Var.d(0);
-            int i2 = 0;
-            while (i2 < u83Var.l.size() - 1 && j6 >= d) {
-                j6 -= d;
-                i2++;
-                d = u83Var.d(i2);
-            }
-            of8 b2 = u83Var.b(i2);
-            List list = b2.c;
-            z = true;
-            int size = list.size();
-            j2 = -9223372036854775807L;
-            int i3 = 0;
-            while (true) {
-                if (i3 < size) {
-                    j3 = j5;
-                    if (((ia) list.get(i3)).b == 2) {
-                        break;
-                    }
-                    i3++;
-                    j5 = j3;
-                } else {
-                    j3 = j5;
-                    i3 = -1;
-                    break;
-                }
-            }
-            if (i3 != -1 && (b = ((yk9) ((ia) b2.c.get(i3)).c.get(0)).b()) != null && b.Z1(d) != j3) {
-                j4 = (b.c(b.A0(j6, d)) + j4) - j6;
-            }
-        } else {
-            z = true;
-            j2 = -9223372036854775807L;
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        z2 = false;
-        Object obj2 = k2c.p;
-        if (!u83Var.d) {
-        }
-        z3 = z2;
-        k2cVar.b(obj2, this.m, u83Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-        return k2cVar;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

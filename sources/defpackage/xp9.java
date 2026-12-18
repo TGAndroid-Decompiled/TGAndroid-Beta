@@ -1,15 +1,19 @@
 package defpackage;
-public final class xp9 {
-    public static final xp9 e = new xp9(-1, 0, 0, -1);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final int d;
+public final class xp9 extends w03 {
+    public lw7 a;
+    public Object b;
+    public final yp9 c;
+    public int d;
 
-    public xp9(int i, int i2, int i3, long j) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public xp9(yp9 yp9Var, w03 w03Var) {
+        super(w03Var);
+        this.c = yp9Var;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.a(this);
     }
 }

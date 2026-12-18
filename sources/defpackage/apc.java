@@ -1,128 +1,23 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import java.nio.FloatBuffer;
-import java.util.ArrayList;
-import org.telegram.messenger.video.MediaCodecPlayer;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class apc extends TLObject {
-    public static final int C = 0;
-    public MediaCodecPlayer B;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e = 1.0f;
-    public long f = 0;
-    public boolean i = true;
-    public float j;
-    public float k;
-    public int l;
-    public int m;
-    public long o;
-    public ln2 r;
-    public FloatBuffer s;
-    public FloatBuffer t;
-    public fn u;
-    public float v;
-    public SurfaceTexture z;
+import android.animation.ValueAnimator;
+public final class apc implements ValueAnimator.AnimatorUpdateListener {
+    public int a = 0;
+    public final int b;
+    public final epc c;
 
-    public static ArrayList a(iib iibVar) {
-        if (iibVar != null && iibVar.T != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i = 0; i < iibVar.T.size(); i++) {
-                iib iibVar2 = (iib) iibVar.T.get(i);
-                ?? tLObject = new TLObject();
-                tLObject.e = 1.0f;
-                tLObject.f = 0L;
-                tLObject.i = true;
-                tLObject.b = iibVar2.K;
-                tLObject.c = iibVar2.Y;
-                tLObject.d = iibVar2.L.getAbsolutePath();
-                tLObject.e = iibVar2.P;
-                tLObject.i = iibVar2.U;
-                tLObject.f = iibVar2.X;
-                tLObject.j = iibVar2.V;
-                tLObject.k = iibVar2.W;
-                tLObject.l = iibVar2.k0;
-                tLObject.m = iibVar2.l0;
-                tLObject.o = iibVar2.h0;
-                tLObject.r = (ln2) iibVar.S.e.get(i);
-                arrayList.add(tLObject);
-            }
-            return arrayList;
-        }
-        return null;
+    public apc(epc epcVar, int i) {
+        this.c = epcVar;
+        this.b = i;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2;
-        boolean z3;
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        boolean z4 = false;
-        if ((readInt32 & 1) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.b = z2;
-        if ((readInt32 & 2) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.i = z3;
-        if ((readInt32 & 4) != 0) {
-            z4 = true;
-        }
-        this.c = z4;
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readFloat(z);
-        this.f = inputSerializedData.readInt64(z);
-        this.j = inputSerializedData.readFloat(z);
-        this.k = inputSerializedData.readFloat(z);
-        this.l = inputSerializedData.readInt32(z);
-        this.m = inputSerializedData.readInt32(z);
-        this.o = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        int i;
-        int i2;
-        int i3;
-        boolean z = this.b;
-        int i4 = this.a;
-        if (z) {
-            i = i4 | 1;
-        } else {
-            i = i4 & (-2);
-        }
-        this.a = i;
-        if (this.i) {
-            i2 = i | 2;
-        } else {
-            i2 = i & (-3);
-        }
-        this.a = i2;
-        if (this.c) {
-            i3 = i2 | 4;
-        } else {
-            i3 = i2 & (-5);
-        }
-        this.a = i3;
-        outputSerializedData.writeInt32(i3);
-        outputSerializedData.writeString(this.d);
-        outputSerializedData.writeFloat(this.e);
-        outputSerializedData.writeInt64(this.f);
-        outputSerializedData.writeFloat(this.j);
-        outputSerializedData.writeFloat(this.k);
-        outputSerializedData.writeInt32(this.l);
-        outputSerializedData.writeInt32(this.m);
-        outputSerializedData.writeInt64(this.o);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
+        epc epcVar = this.c;
+        epcVar.R = true;
+        epcVar.n.scrollBy(0, floatValue - this.a);
+        epcVar.R = false;
+        this.a = floatValue;
     }
 }

@@ -1,60 +1,67 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class eo9 implements twb {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final go9 d;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public final class eo9 extends r4 {
+    public final RecyclerView d;
+    public final do9 e = new do9(this);
 
-    public eo9(go9 go9Var, Layout layout, int i, int i2) {
-        this.d = go9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public eo9(RecyclerView recyclerView) {
+        this.d = recyclerView;
     }
 
     @Override
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        wl0 V0 = this.d.c.V0();
-        if (V0 != null && (pageBlock = V0.b) != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
-            return lv9.r(richText, null, true);
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        if ((view instanceof RecyclerView) && !e()) {
+            RecyclerView recyclerView = (RecyclerView) view;
+            if (recyclerView.getLayoutManager() != null) {
+                ug6 ug6Var = (ug6) recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = ug6Var.b;
+                bl2 bl2Var = recyclerView2.b;
+                if (accessibilityEvent != null) {
+                    boolean z = true;
+                    if (!recyclerView2.canScrollVertically(1) && !ug6Var.b.canScrollVertically(-1) && !ug6Var.b.canScrollHorizontally(-1) && !ug6Var.b.canScrollHorizontally(1)) {
+                        z = false;
+                    }
+                    accessibilityEvent.setScrollable(z);
+                    gn9 gn9Var = ug6Var.b.x;
+                    if (gn9Var != null) {
+                        accessibilityEvent.setItemCount(gn9Var.b());
+                    }
+                }
+                if (ug6Var.r() > 0) {
+                    accessibilityEvent.setFromIndex(ug6Var.K0());
+                    accessibilityEvent.setToIndex(ug6Var.M0());
+                }
+            }
         }
-        return "";
     }
 
     @Override
-    public final int getX() {
-        return this.b;
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+        if (!e()) {
+            RecyclerView recyclerView = this.d;
+            if (recyclerView.getLayoutManager() != null) {
+                nn9 layoutManager = recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = layoutManager.b;
+                layoutManager.R(recyclerView2.b, recyclerView2.y0, v4Var);
+            }
+        }
     }
 
     @Override
-    public final int getY() {
-        return this.c;
+    public final boolean d(android.view.View r3, int r4, android.os.Bundle r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eo9.d(android.view.View, int, android.os.Bundle):boolean");
+    }
+
+    public final boolean e() {
+        RecyclerView recyclerView = this.d;
+        if (!recyclerView.d0() && !recyclerView.y0.g) {
+            return false;
+        }
+        return true;
     }
 }

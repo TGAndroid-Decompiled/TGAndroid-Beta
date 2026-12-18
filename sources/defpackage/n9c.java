@@ -1,24 +1,8 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class n9c extends zz5 {
-    public final long q2;
-    public final p9c r2;
-
-    public n9c(p9c p9cVar, Context context, int i, wo6 wo6Var, long j, e eVar, long j2) {
-        super(context, i, wo6Var, j, eVar, null);
-        this.r2 = p9cVar;
-        this.q2 = j2;
-    }
-
+import android.content.DialogInterface;
+public final class n9c implements DialogInterface.OnCancelListener {
     @Override
-    public final boolean H0() {
-        TLRPC.Chat M0 = this.r2.b.getMessagesController().M0(Long.valueOf(this.q2));
-        if (M0 != null && bf2.y(3, M0)) {
-            return true;
-        }
-        return false;
+    public final void onCancel(DialogInterface dialogInterface) {
     }
 }

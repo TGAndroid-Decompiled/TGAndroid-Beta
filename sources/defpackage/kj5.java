@@ -1,27 +1,37 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class kj5 extends FrameLayout {
-    public Drawable a;
-    public TextView b;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.LaunchActivity;
+public final class kj5 extends a {
+    public final uk2 L1;
+    public final rk5 M1;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable = this.a;
-        drawable.setBounds(0, getMeasuredHeight() - bm.M(3.0f), getMeasuredWidth(), getMeasuredHeight());
-        drawable.draw(canvas);
+    public kj5(rk5 rk5Var, LaunchActivity launchActivity, uk2 uk2Var) {
+        super(launchActivity, null);
+        this.M1 = rk5Var;
+        this.L1 = uk2Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), 1073741824));
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
+            canvas.save();
+            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - cm.M(1.0f));
+            uk2 uk2Var = this.L1;
+            uk2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+            uk2Var.draw(canvas);
+            canvas.restore();
+            invalidate();
+        }
     }
 
-    public void setText(String str) {
-        this.b.setText(str);
+    @Override
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.M1.b.invalidate();
+        }
     }
 }

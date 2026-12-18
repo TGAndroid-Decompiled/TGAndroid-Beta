@@ -1,106 +1,70 @@
 package defpackage;
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
-import android.view.ViewGroup;
+import android.util.Log;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class cy4 extends fg9 {
-    public boolean d;
-    public String f;
-    public String h;
-    public TLRPC.User n;
-    public boolean r;
-    public final dy4 x;
-    public final ArrayList c = new ArrayList();
-    public int e = -1;
-    public final ColorDrawable s = new ColorDrawable(285212671);
-    public final ll4 w = new ll4(this, (byte) 13);
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+public final class cy4 implements ay4 {
+    public final dy4 a;
 
     public cy4(dy4 dy4Var) {
-        this.x = dy4Var;
+        this.a = dy4Var;
     }
 
     @Override
-    public final boolean D(hh9 hh9Var) {
-        return true;
-    }
-
-    public final void E() {
-        int i = this.x.a;
-        if (!this.d) {
-            this.d = true;
-            F(true);
-            oj7 s1 = oj7.s1(i);
-            String str = s1.s3;
-            if (this.n == null) {
-                TLObject c2 = s1.c2(str);
-                if (c2 instanceof TLRPC.User) {
-                    this.n = (TLRPC.User) c2;
-                }
-            }
-            if (this.n == null) {
-                if (!this.r) {
-                    TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-                    tL_contacts_resolveUsername.username = str;
-                    this.e = ConnectionsManager.getInstance(i).sendRequest(tL_contacts_resolveUsername, new oz3(this, s1, (byte) 7));
-                    return;
-                }
-                return;
-            }
-            TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-            tL_messages_getInlineBotResults.bot = s1.q1(this.n);
-            String str2 = this.f;
-            String str3 = "";
-            if (str2 == null) {
-                str2 = "";
-            }
-            tL_messages_getInlineBotResults.query = str2;
-            tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-            String str4 = this.h;
-            if (str4 != null) {
-                str3 = str4;
-            }
-            tL_messages_getInlineBotResults.offset = str3;
-            this.e = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, new fa1((byte) 4, this, TextUtils.isEmpty(str3)));
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        boolean U;
+        dy4 dy4Var = this.a;
+        ArrayList arrayList3 = dy4Var.n;
+        if (dy4.K(2)) {
+            Log.v("FragmentManager", "FragmentManager has the following pending actions inside of prepareBackStackState: " + dy4Var.a);
         }
-    }
-
-    public abstract void F(boolean z);
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(hh9 hh9Var, int i) {
-        mf0 mf0Var = (mf0) hh9Var.a;
-        TLObject tLObject = (TLObject) this.c.get(i);
-        boolean z = tLObject instanceof TLRPC.Document;
-        ColorDrawable colorDrawable = this.s;
-        if (z) {
-            mf0Var.n(vt5.b((TLRPC.Document) tLObject), "200_200", colorDrawable, null);
-        } else if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.Photo photo = (TLRPC.Photo) tLObject;
-            mf0Var.n(vt5.i(xf4.x(photo.sizes, 320, false, null, false), photo), "200_200", colorDrawable, null);
-        } else if (tLObject instanceof TLRPC.BotInlineResult) {
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) tLObject;
-            TLRPC.WebDocument webDocument = botInlineResult.thumb;
-            if (webDocument != null) {
-                mf0Var.n(vt5.g(webDocument.url), "200_200", colorDrawable, botInlineResult);
-            } else {
-                mf0Var.c();
-            }
+        if (dy4Var.d.isEmpty()) {
+            Log.i("FragmentManager", "Ignoring call to start back stack pop because the back stack is empty.");
+            U = false;
         } else {
-            mf0Var.c();
+            ef0 ef0Var = (ef0) y40.g(1, dy4Var.d);
+            dy4Var.h = ef0Var;
+            ArrayList arrayList4 = ef0Var.a;
+            int size = arrayList4.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList4.get(i);
+                i++;
+                ax4 ax4Var = ((ty4) obj).b;
+                if (ax4Var != null) {
+                    ax4Var.y = true;
+                }
+            }
+            U = dy4Var.U(arrayList, arrayList2, -1, 0);
         }
-    }
-
-    @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        return new hh9(new by4(this.x.getContext(), (byte) 0));
+        if (!arrayList3.isEmpty() && arrayList.size() > 0) {
+            ((Boolean) arrayList2.get(arrayList.size() - 1)).getClass();
+            LinkedHashSet linkedHashSet = new LinkedHashSet();
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                linkedHashSet.addAll(dy4.F((ef0) obj2));
+            }
+            int size3 = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                Object obj3 = arrayList3.get(i3);
+                i3++;
+                if (obj3 == null) {
+                    Iterator it = linkedHashSet.iterator();
+                    if (it.hasNext()) {
+                        ax4 ax4Var2 = (ax4) it.next();
+                        throw null;
+                    }
+                } else {
+                    nhc.g();
+                    return false;
+                }
+            }
+        }
+        return U;
     }
 }

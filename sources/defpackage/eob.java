@@ -1,45 +1,49 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class eob {
-    public final int a;
-    public int b;
-    public boolean c;
-    public long d;
-    public final za0 e;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+public final class eob implements Runnable {
+    public final byte a;
+    public final gob b;
+    public final long c;
+    public final int d;
 
-    public eob(za0 za0Var, int i) {
-        this.e = za0Var;
-        this.a = i;
+    public eob(gob gobVar, long j, int i, byte b) {
+        this.a = b;
+        this.b = gobVar;
+        this.c = j;
+        this.d = i;
     }
 
-    public final void a() {
-        za0 za0Var = this.e;
-        erb erbVar = (erb) za0Var.f;
-        r94 r94Var = (r94) za0Var.a;
-        int v0 = r94Var.v0();
-        if (r94Var.s() && r94Var.h() != 1 && r94Var.h() != 4 && v0 != 0 && v0 != 1) {
-            ((crb) za0Var.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            boolean z = this.c;
-            int i = this.a;
-            if (z && this.b == v0) {
-                if (elapsedRealtime - this.d >= i) {
-                    ((m94) za0Var.c).a.t1(new d94(2, new fob(4, i), 1003));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        gob gobVar = this.b;
+        switch (b) {
+            case 0:
+                sr7 sr7Var = gobVar.b;
+                SQLiteDatabase sQLiteDatabase = sr7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
+                    return;
+                } catch (Throwable th) {
+                    sr7Var.p(th, true);
                     return;
                 }
-                return;
-            }
-            this.c = true;
-            this.d = elapsedRealtime;
-            this.b = v0;
-            erbVar.g(4);
-            erbVar.a.sendEmptyMessageDelayed(4, i);
-            return;
+            default:
+                sr7 sr7Var2 = gobVar.b;
+                SQLiteDatabase sQLiteDatabase2 = sr7Var2.b;
+                try {
+                    Locale locale2 = Locale.US;
+                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
+                    return;
+                } catch (Throwable th2) {
+                    sr7Var2.p(th2, true);
+                    return;
+                }
         }
-        if (this.c) {
-            erbVar.g(4);
-        }
-        this.c = false;
     }
 }

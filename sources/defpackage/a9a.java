@@ -1,51 +1,90 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class a9a extends yp {
-    public final byte c;
-    public final paa d;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
+public class a9a implements Iterable {
+    public x8a a;
+    public x8a b;
+    public final WeakHashMap c = new WeakHashMap();
+    public int d = 0;
 
-    public a9a(paa paaVar, byte b) {
-        this.c = b;
-        this.d = paaVar;
+    public final boolean equals(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a9a.equals(java.lang.Object):boolean");
+    }
+
+    public x8a f(Object obj) {
+        x8a x8aVar = this.a;
+        while (x8aVar != null && !x8aVar.a.equals(obj)) {
+            x8aVar = x8aVar.c;
+        }
+        return x8aVar;
+    }
+
+    public Object g(Object obj) {
+        x8a f = f(obj);
+        if (f == null) {
+            return null;
+        }
+        this.d--;
+        WeakHashMap weakHashMap = this.c;
+        if (!weakHashMap.isEmpty()) {
+            for (z8a z8aVar : weakHashMap.keySet()) {
+                z8aVar.a(f);
+            }
+        }
+        x8a x8aVar = f.d;
+        x8a x8aVar2 = f.c;
+        if (x8aVar != null) {
+            x8aVar.c = x8aVar2;
+        } else {
+            this.a = x8aVar2;
+        }
+        x8a x8aVar3 = f.c;
+        if (x8aVar3 != null) {
+            x8aVar3.d = x8aVar;
+        } else {
+            this.b = x8aVar;
+        }
+        f.c = null;
+        f.d = null;
+        return f.b;
+    }
+
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (true) {
+            w8a w8aVar = (w8a) it;
+            if (w8aVar.hasNext()) {
+                i += ((Map.Entry) w8aVar.next()).hashCode();
+            } else {
+                return i;
+            }
+        }
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        byte b = this.c;
-        paa paaVar = this.d;
-        switch (b) {
-            case 0:
-                if (paaVar.x0.indexOfKey(i) < 0 && paaVar.A0.indexOfKey(i) < 0 && i != paaVar.f && i != paaVar.E && i != paaVar.n && i != paaVar.h && i != paaVar.w && i != paaVar.a && i != paaVar.y) {
-                    if ((i >= paaVar.F && i < paaVar.G) || paaVar.R) {
-                        return 8;
-                    }
-                    return 5;
+    public final Iterator iterator() {
+        w8a w8aVar = new w8a(this.a, this.b, (byte) 0);
+        this.c.put(w8aVar, Boolean.FALSE);
+        return w8aVar;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        Iterator it = iterator();
+        while (true) {
+            w8a w8aVar = (w8a) it;
+            if (w8aVar.hasNext()) {
+                sb.append(((Map.Entry) w8aVar.next()).toString());
+                if (w8aVar.hasNext()) {
+                    sb.append(", ");
                 }
-                return paaVar.s0.J;
-            default:
-                y9a y9aVar = paaVar.r0;
-                int d = y9aVar.d(i);
-                if (d == 6) {
-                    return paaVar.s0.J;
-                }
-                if (d == 5) {
-                    return 8;
-                }
-                paa paaVar2 = y9aVar.s;
-                if (paaVar2.a0 == 14) {
-                    ArrayList arrayList = paaVar2.D1;
-                    if (arrayList != null && i >= (i2 = y9aVar.c) && i - i2 < arrayList.size()) {
-                        return 8;
-                    }
-                } else {
-                    int i3 = y9aVar.c;
-                    if (i > i3 && (i - i3) - 1 < paaVar2.E1.size()) {
-                        return 8;
-                    }
-                }
-                return 5;
+            } else {
+                sb.append("]");
+                return sb.toString();
+            }
         }
     }
 }

@@ -1,16 +1,28 @@
 package defpackage;
-public final class cs4 implements zr4 {
-    public final sr4 a;
-    public final sr4 b;
-    public final int c;
-    public final int d;
-    public final String e;
+public final class cs4 implements Runnable {
+    public final byte a;
+    public final hs4 b;
+    public final nx9 c;
 
-    public cs4(sr4 sr4Var, sr4 sr4Var2, int i, int i2, String str) {
-        this.a = sr4Var;
-        this.b = sr4Var2;
-        this.d = i;
-        this.c = i2;
-        this.e = str;
+    public cs4(hs4 hs4Var, nx9 nx9Var, byte b) {
+        this.a = b;
+        this.b = hs4Var;
+        this.c = nx9Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        nx9 nx9Var = this.c;
+        hs4 hs4Var = this.b;
+        hs4Var.getClass();
+        switch (b) {
+            case 0:
+                cm.g3(new cs4(hs4Var, nx9Var, (byte) 1), 320L);
+                return;
+            default:
+                nx9Var.a(new gp3(hs4Var, (byte) 9));
+                return;
+        }
     }
 }

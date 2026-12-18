@@ -1,39 +1,27 @@
 package defpackage;
+public final class xvb extends IllegalStateException {
+    public final byte a;
+    public final int b;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public class xvb extends MetricAffectingSpan {
-    public final TextPaint a;
-    public final String b;
-
-    public xvb(TextPaint textPaint, String str) {
-        this.a = textPaint;
-        this.b = str;
+    public xvb(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xvb.<init>(int, int):void");
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && xvb.class == obj.getClass()) {
+                xvb xvbVar = (xvb) obj;
+                if (this.a == xvbVar.a && this.b == xvbVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

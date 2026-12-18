@@ -1,4 +1,6 @@
 package defpackage;
-public interface jdf {
-    void a(oy oyVar);
+public final class jdf {
+    static {
+        saf.a();
+    }
 }

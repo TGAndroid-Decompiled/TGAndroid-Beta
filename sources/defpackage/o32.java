@@ -1,25 +1,55 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-public final class o32 implements RequestDelegate {
+public final class o32 extends d6 {
     public final byte a;
-    public final int b;
-    public final Object c;
+    public final d42 b;
 
-    public o32(int i, kr2 kr2Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.c = kr2Var;
+    public o32(d42 d42Var, byte b) {
+        this.a = b;
+        this.b = d42Var;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o32.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
-    }
-
-    public o32(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public final void b(int i) {
+        r32 r32Var;
+        byte b = this.a;
+        d42 d42Var = this.b;
+        switch (b) {
+            case 0:
+                r32 r32Var2 = d42Var.K1;
+                if (i == -1) {
+                    if (!r32Var2.s()) {
+                        d42Var.dismiss();
+                        return;
+                    }
+                    return;
+                }
+                r32Var2.I(i);
+                return;
+            default:
+                z2b z2bVar = d42Var.k2;
+                if (i == -100) {
+                    z2bVar.S(d42Var.o2, d42Var.t2);
+                    return;
+                } else if (i == -101) {
+                    d42Var.v2.callOnClick();
+                    return;
+                } else if (i == -102) {
+                    t7 t7Var = d42Var.x2;
+                    if (t7Var != null) {
+                        t7Var.callOnClick();
+                        return;
+                    }
+                    return;
+                } else if (i == -103) {
+                    z2bVar.S(d42Var.r2, d42Var.z2);
+                    return;
+                } else if (i != -1 && (r32Var = d42Var.m4) != null) {
+                    r32Var.I(i);
+                    return;
+                } else {
+                    d42Var.j2.getActionBarMenuOnItemClick().b(i);
+                    return;
+                }
+        }
     }
 }

@@ -1,38 +1,16 @@
 package defpackage;
-
-import android.app.Dialog;
-import android.content.DialogInterface;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class ni3 implements DialogInterface.OnDismissListener {
+public final class ni3 implements h85, nyc {
     public final byte a;
-    public final Object b;
+    public final syc b;
 
-    public ni3(Object obj, byte b) {
+    public ni3(syc sycVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = sycVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void c(kyc kycVar) {
         byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                pi3 pi3Var = (pi3) obj;
-                Dialog dialog = pi3Var.w0;
-                if (dialog != null) {
-                    pi3Var.onDismiss(dialog);
-                    return;
-                }
-                return;
-            default:
-                ImageView imageView = ((PhotoViewer) obj).E3;
-                if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new j28(this, (byte) 26)).setDuration(150L).start();
-                    return;
-                }
-                return;
-        }
+        this.b.c(kycVar);
     }
 }

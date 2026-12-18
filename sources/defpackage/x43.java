@@ -1,70 +1,40 @@
 package defpackage;
 
 import android.os.Bundle;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-public abstract class x43 {
-    public Object a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+public final class x43 extends c4 {
+    public static final Parcelable.Creator<x43> CREATOR = new g51((byte) 11);
+    public final String a;
+    public final Bundle b;
+    public final Bundle c;
+    public final String d;
+    public final String e;
+    public final ResultReceiver f;
 
-    public x43(byte b) {
-        switch (b) {
-            case 2:
-                this.a = new Object();
-                return;
-            case 3:
-            default:
-                this.a = new LinkedHashMap();
-                return;
-            case 4:
-                this.a = new HashMap();
-                return;
-        }
-    }
-
-    public abstract Object a(Object obj);
-
-    public Object b(w43 w43Var) {
-        return null;
-    }
-
-    public final Object c(Object obj) {
-        synchronized (((HashMap) this.a)) {
-            if (((HashMap) this.a).containsKey(obj)) {
-                return ((HashMap) this.a).get(obj);
-            }
-            Object a = a(obj);
-            ((HashMap) this.a).put(obj, a);
-            return a;
-        }
-    }
-
-    public void d() {
-        synchronized (this.a) {
-        }
-    }
-
-    public final void e() {
-        synchronized (this) {
-        }
-    }
-
-    public final void f() {
-        synchronized (this) {
-        }
-        e();
-    }
-
-    public final void g() {
-        synchronized (this) {
-        }
-    }
-
-    public x43(String str, Bundle bundle) {
+    public x43(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
+        str.getClass();
         bundle.getClass();
-        this.a = bundle;
+        bundle2.getClass();
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = str2;
+        this.e = str3;
+        this.f = resultReceiver;
     }
 
-    public x43(x9d x9dVar, String str, cm5 cm5Var) {
-        this.a = x9dVar;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 1, this.a);
+        hkf.b(parcel, 2, this.b);
+        hkf.b(parcel, 3, this.c);
+        hkf.l(parcel, 4, this.d);
+        hkf.l(parcel, 5, this.e);
+        hkf.k(parcel, 6, this.f, i);
+        hkf.s(parcel, r);
     }
 }

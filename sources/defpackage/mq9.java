@@ -1,4 +1,14 @@
 package defpackage;
-public final class mq9 {
-    public final mr9 a;
+public interface mq9 {
+    void A0();
+
+    void D();
+
+    void E();
+
+    void G();
+
+    boolean P();
+
+    void p0();
 }

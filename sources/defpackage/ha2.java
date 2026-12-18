@@ -1,145 +1,26 @@
 package defpackage;
+public final class ha2 implements Runnable {
+    public final byte a;
+    public final nz3 b;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class ha2 extends qg0 implements zxb {
-    public int E;
-    public final ImageView s;
-    public ga2 w;
-    public TLRPC.Chat x;
-    public boolean y;
-
-    public ha2(Context context, cyb cybVar) {
-        super(context, cybVar);
-        int i;
-        float f;
-        float f2;
-        float f3;
-        this.d.setTypeface(bm.o());
-        ImageView imageView = new ImageView(context);
-        this.s = imageView;
-        imageView.setFocusable(false);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int v0 = gyb.v0(null, gyb.Ei, false);
-        this.E = v0;
-        imageView.setBackground(gyb.c0(v0, 1, -1));
-        imageView.setImageResource(2131232587);
-        izb.s(imageView, gyb.g6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setContentDescription(ki6.M0(2131751557, null));
-        boolean z = ki6.a0;
-        if (z) {
-            i = 3;
-        } else {
-            i = 5;
-        }
-        int i2 = i | 17;
-        if (z) {
-            f = 3.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (z) {
-            f2 = 0.0f;
-        } else {
-            f2 = 3.0f;
-        }
-        addView(imageView, l3f.d(48, 50.0f, i2, f, 0.0f, f2, 0.0f));
-        og0 og0Var = this.d;
-        if (ki6.a0) {
-            f3 = 24.0f;
-        } else {
-            f3 = 0.0f;
-        }
-        og0Var.setPadding(bm.M(f3), 0, bm.M(ki6.a0 ? 0.0f : 24.0f), 0);
-    }
-
-    public final void f(TLRPC.Chat chat, int i, boolean z, int i2) {
-        String str;
-        int i3;
-        String M0;
-        String str2;
-        this.y = z;
-        this.x = chat;
-        ad0 ad0Var = this.b;
-        ad0Var.p(chat);
-        int M = bm.M(20.0f);
-        mf0 mf0Var = this.c;
-        mf0Var.setRoundRadius(M);
-        mf0Var.g(chat, ad0Var);
-        String str3 = chat.title;
-        og0 og0Var = this.d;
-        og0Var.k(ry3.m(str3, og0Var.getPaint().getFontMetricsInt(), false, null, 0));
-        boolean V = bf2.V(chat);
-        if (z) {
-            if (i2 >= 1) {
-                if (V) {
-                    str2 = "Subscribers";
-                } else {
-                    str2 = "Members";
-                }
-                M0 = ki6.G(i2, str2, new Object[0]);
-            } else {
-                if (V) {
-                    i3 = 2131751349;
-                } else {
-                    i3 = 2131754872;
-                }
-                M0 = ki6.M0(i3, null);
-            }
-            setSubtitle(M0);
-        } else {
-            if (V) {
-                str = "BoostingChannelWillReceiveBoost";
-            } else {
-                str = "BoostingGroupWillReceiveBoost";
-            }
-            setSubtitle(ki6.G(i, str, new Object[0]));
-        }
-        izb.W(this.e, gyb.l5, this.a);
-        setDivider(true);
-        ImageView imageView = this.s;
-        if (z) {
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(4);
-        }
-        imageView.setOnClickListener(new fd1(this, chat, (byte) 14));
-    }
-
-    public TLRPC.Chat getChat() {
-        return this.x;
+    public ha2(nz3 nz3Var, byte b) {
+        this.a = b;
+        this.b = nz3Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.s.measure(View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
-    }
-
-    public void setChatDeleteListener(ga2 ga2Var) {
-        this.w = ga2Var;
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int v0 = gyb.v0(null, gyb.Ei, false);
-            ImageView imageView = this.s;
-            if (imageView != null && v0 != this.E) {
-                this.E = v0;
-                gyb.F1(imageView.getBackground(), v0, true);
-                imageView.invalidate();
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        nz3 nz3Var = this.b;
+        switch (b) {
+            case 0:
+                mz3 mz3Var = nz3Var.d;
+                mz3Var.requestFocus();
+                cm.H3(mz3Var);
+                return;
+            default:
+                cm.w1(nz3Var.d);
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

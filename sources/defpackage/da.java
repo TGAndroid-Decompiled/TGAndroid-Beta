@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class da extends c4 {
-    public static final Parcelable.Creator<da> CREATOR = new hpd((byte) 19);
+    public static final Parcelable.Creator<da> CREATOR = new pzd((byte) 19);
     public final long a;
     public final String b;
     public final long c;
@@ -32,7 +32,7 @@ public final class da extends c4 {
         try {
             jSONObject.put("id", this.b);
             long j = this.a;
-            Pattern pattern = ef1.a;
+            Pattern pattern = vf1.a;
             jSONObject.put("position", j / 1000.0d);
             jSONObject.put("isWatched", this.d);
             jSONObject.put("isEmbedded", this.f);
@@ -59,7 +59,7 @@ public final class da extends c4 {
             return false;
         }
         da daVar = (da) obj;
-        if (ef1.d(this.b, daVar.b) && this.a == daVar.a && this.c == daVar.c && this.d == daVar.d && Arrays.equals(this.e, daVar.e) && this.f == daVar.f && this.h == daVar.h) {
+        if (vf1.d(this.b, daVar.b) && this.a == daVar.a && this.c == daVar.c && this.d == daVar.d && Arrays.equals(this.e, daVar.e) && this.f == daVar.f && this.h == daVar.h) {
             return true;
         }
         return false;
@@ -71,19 +71,19 @@ public final class da extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 8);
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        q9f.l(parcel, 3, this.b);
-        q9f.q(parcel, 4, 8);
+        hkf.l(parcel, 3, this.b);
+        hkf.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        q9f.q(parcel, 5, 4);
+        hkf.q(parcel, 5, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        q9f.m(parcel, 6, this.e);
-        q9f.q(parcel, 7, 4);
+        hkf.m(parcel, 6, this.e);
+        hkf.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        q9f.q(parcel, 8, 4);
+        hkf.q(parcel, 8, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        q9f.s(parcel, r);
+        hkf.s(parcel, r);
     }
 }

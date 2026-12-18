@@ -1,11 +1,20 @@
 package defpackage;
-public final class hzd {
-    public static final hzd b = new hzd(new gzd("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final hzd c = new hzd(new gzd("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
 
-    public hzd(Throwable th) {
-        th.getClass();
-        this.a = th;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class hzd {
+    public static final int a = 0;
+
+    static {
+        hzd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

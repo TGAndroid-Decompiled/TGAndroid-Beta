@@ -15,23 +15,23 @@ public final class ta extends ReplacementSpan {
     public float d;
     public float e;
     public int f;
-    public final cyb h;
+    public final f6c h;
 
-    public ta(cyb cybVar) {
+    public ta(f6c f6cVar) {
         TextPaint textPaint = new TextPaint(1);
         this.a = textPaint;
         this.b = new RectF();
-        this.h = cybVar;
-        textPaint.setTextSize(bm.M(15.0f));
-        textPaint.setColor(gyb.u0(gyb.w6, cybVar));
+        this.h = f6cVar;
+        textPaint.setTextSize(cm.M(15.0f));
+        textPaint.setColor(j6c.u0(j6c.w6, f6cVar));
     }
 
     public final void a() {
         Layout.Alignment alignment;
         if (this.c == null) {
-            String M0 = ki6.M0(2131746050, null);
-            int i = bm.q.x;
-            if (ki6.a0) {
+            String M0 = on6.M0(2131746014, null);
+            int i = cm.q.x;
+            if (on6.a0) {
                 alignment = Layout.Alignment.ALIGN_OPPOSITE;
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
@@ -46,12 +46,12 @@ public final class ta extends ReplacementSpan {
     @Override
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         a();
-        this.a.setColor(gyb.u0(gyb.w6, this.h));
+        this.a.setColor(j6c.u0(j6c.w6, this.h));
         Rect clipBounds = canvas.getClipBounds();
         RectF rectF = this.b;
         rectF.set(clipBounds);
         canvas.saveLayerAlpha(rectF, this.f, 31);
-        canvas.translate(f + bm.M(4.0f), (((i5 - i3) / 2.0f) + i3) - (this.e / 2.0f));
+        canvas.translate(f + cm.M(4.0f), (((i5 - i3) / 2.0f) + i3) - (this.e / 2.0f));
         this.c.draw(canvas);
         canvas.restore();
     }
@@ -59,6 +59,6 @@ public final class ta extends ReplacementSpan {
     @Override
     public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         a();
-        return (int) (bm.M(8.0f) + this.d);
+        return (int) (cm.M(8.0f) + this.d);
     }
 }

@@ -1,355 +1,244 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
-import android.view.View;
-import java.util.ArrayList;
 public final class gn0 {
-    public final cn0 a;
-    public final View b;
-    public final ColorMatrix c;
-    public final boolean d;
+    public int d;
     public boolean e;
-    public float f;
-    public Paint g;
-    public Paint h;
-    public final byte i;
-    public final Integer j;
-    private final Path k;
-    public int l;
-    public int m;
-    public Bitmap n;
-    public BitmapShader o;
-    public final Matrix p;
-    public final RectF q;
-    public boolean r;
-    public Paint[] s;
-    public ValueAnimator t;
-    public final int[] u;
-    public final int[] v;
+    public int f;
+    public float i;
+    public float j;
+    public float o;
+    public float p;
+    public float q;
+    public float r;
+    public float t;
+    public float u;
+    public float v;
+    public float w;
+    public long x;
+    public final Rect a = new Rect();
+    public final float[] b = new float[8];
+    public final float[] c = new float[8];
+    public float g = 0.75f;
+    public final float h = 1.5f;
+    final Path k = new Path();
+    public boolean l = true;
+    public final Rect m = new Rect();
+    public int n = -1;
+    public final RectF s = new RectF();
+    public final Matrix y = new Matrix();
+    public final RectF z = new RectF();
+    public final float[] A = new float[4];
 
-    public gn0(cn0 cn0Var, View view, int i, boolean z) {
+    public static long f(int i, long j) {
+        return (j ^ i) * 1099511628211L;
+    }
+
+    public final void a() {
+        boolean z;
+        float width;
+        float height;
+        int i;
+        float[] fArr;
         float f;
         float f2;
-        this.g = new Paint(3);
-        this.h = new Paint(3);
-        this.k = new Path();
-        this.p = new Matrix();
-        this.q = new RectF();
-        this.r = false;
-        this.u = new int[2];
-        this.v = new int[2];
-        this.a = cn0Var;
-        this.b = view;
-        this.i = i;
-        this.d = z;
-        ColorMatrix colorMatrix = new ColorMatrix();
-        this.c = colorMatrix;
-        if (i == 0) {
-            bm.i(colorMatrix, 0.45f);
-        } else if (i == 5) {
-            Paint paint = this.h;
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            paint.setXfermode(new PorterDuffXfermode(mode));
-            this.g.setXfermode(new PorterDuffXfermode(mode));
-            bm.i(colorMatrix, 0.3f);
-        } else if (i == 2) {
-            Paint paint2 = this.h;
-            PorterDuff.Mode mode2 = PorterDuff.Mode.SRC_IN;
-            paint2.setXfermode(new PorterDuffXfermode(mode2));
-            this.g.setXfermode(new PorterDuffXfermode(mode2));
-            bm.h(colorMatrix, 0.4f);
-            bm.i(colorMatrix, 0.3f);
-        } else if (i == 1) {
-            bm.i(colorMatrix, 0.35f);
-            bm.h(colorMatrix, 0.7f);
-            bm.o2(colorMatrix, 1.5f);
-        } else if (i == 3) {
-            bm.i(colorMatrix, 0.5f);
-        } else if (i == 4) {
-            this.j = -10329502;
-            bm.i(colorMatrix, 0.6f);
-            bm.h(colorMatrix, 0.3f);
-            bm.o2(colorMatrix, 1.2f);
-        } else if (i == 6) {
-            bm.i(colorMatrix, 0.4f);
-            bm.o2(colorMatrix, 0.35f);
-        } else if (i == 7) {
-            bm.i(colorMatrix, 0.5f);
-            bm.o2(colorMatrix, 0.95f);
-        } else if (i == 8) {
-            bm.h(colorMatrix, -0.15f);
-            bm.i(colorMatrix, 0.47f);
-        } else if (i == 9) {
-            Paint paint3 = this.h;
-            PorterDuff.Mode mode3 = PorterDuff.Mode.SRC_IN;
-            paint3.setXfermode(new PorterDuffXfermode(mode3));
-            this.g.setXfermode(new PorterDuffXfermode(mode3));
-            bm.h(colorMatrix, 0.4f);
-            bm.i(colorMatrix, 0.45f);
-        } else if (i == 10) {
-            colorMatrix.setSaturation(1.6f);
-            if (this.r) {
-                f = 0.97f;
+        float f3;
+        float[] fArr2 = this.b;
+        this.l = ljf.a(fArr2);
+        Rect rect = this.a;
+        Rect rect2 = this.m;
+        rect2.set(rect);
+        int i2 = this.d;
+        rect2.inset(i2, i2);
+        RectF rectF = this.s;
+        rectF.set(rect2);
+        this.k.rewind();
+        if (e()) {
+            int i3 = this.n;
+            if (i3 != 0 && i3 != 2) {
+                z = false;
             } else {
-                f = 0.92f;
+                z = true;
             }
-            bm.o2(colorMatrix, f);
-            if (this.r) {
-                f2 = 0.12f;
+            if (i3 == 0) {
+                rectF.left += this.p;
+            } else if (i3 == 1) {
+                rectF.top += this.p;
+            } else if (i3 != 2) {
+                rectF.bottom -= this.p;
             } else {
-                f2 = -0.06f;
+                rectF.right -= this.p;
             }
-            bm.h(colorMatrix, f2);
-        }
-        this.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        this.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        if (view.isAttachedToWindow() && cn0Var != null) {
-            cn0Var.d.add(this);
-        }
-        view.addOnAttachStateChangeListener(new en0(this, cn0Var, (byte) 0));
-    }
-
-    public final void a(Canvas canvas) {
-        b(canvas, true);
-    }
-
-    public final void b(Canvas canvas, boolean z) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        cn0 cn0Var = this.a;
-        if (cn0Var.c() && Build.VERSION.SDK_INT >= 31) {
-            boolean isHardwareAccelerated = canvas.isHardwareAccelerated();
-            Integer num = this.j;
-            if (!isHardwareAccelerated) {
-                if (num != null) {
-                    i4 = num.intValue();
-                } else {
-                    i4 = cn0Var.i;
-                }
-                canvas.drawColor(i4);
-                return;
-            }
-            RenderNode renderNode = (RenderNode) cn0Var.l;
-            if (!renderNode.hasDisplayList()) {
-                RenderNode renderNode2 = (RenderNode) cn0Var.k;
-                renderNode.setPosition(0, 0, renderNode2.getWidth(), renderNode2.getHeight());
-                RecordingCanvas beginRecording = renderNode.beginRecording();
-                if (num != null) {
-                    i3 = num.intValue();
-                } else {
-                    i3 = cn0Var.i;
-                }
-                beginRecording.drawColor(i3);
-                beginRecording.drawRenderNode(renderNode2);
-                renderNode.endRecording();
-            }
-            if (!renderNode.hasDisplayList()) {
-                if (num != null) {
-                    i2 = num.intValue();
-                } else {
-                    i2 = cn0Var.i;
-                }
-                canvas.drawColor(i2);
-                return;
-            }
-            if (num != null) {
-                i = num.intValue();
-            } else {
-                i = cn0Var.i;
-            }
-            canvas.drawColor(i);
-            f(renderNode.getWidth(), renderNode.getHeight(), true);
-            if (renderNode.hasDisplayList()) {
-                Matrix matrix = this.p;
-                matrix.postTranslate(-0.0f, -0.0f);
-                this.h.setAlpha(255);
-                canvas.saveLayer(null, this.h);
-                canvas.concat(matrix);
-                if (z) {
-                    if (this.l != renderNode.getWidth() || this.m != renderNode.getHeight()) {
-                        this.k.rewind();
-                        RectF rectF = bm.P;
-                        int width = renderNode.getWidth();
-                        this.l = width;
-                        int height = renderNode.getHeight();
-                        this.m = height;
-                        rectF.set(0.0f, 0.0f, width, height);
-                        this.k.addRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), Path.Direction.CW);
-                    }
-                    canvas.clipPath(this.k);
-                }
-                canvas.drawRenderNode(renderNode);
-                canvas.restore();
-                return;
-            }
-            return;
-        }
-        Paint c = c(1.0f);
-        if (c != null) {
-            canvas.drawPaint(c);
-        }
-    }
-
-    public final Paint c(float f) {
-        Bitmap b;
-        Bitmap bitmap;
-        cn0 cn0Var = this.a;
-        if (cn0Var == null || (b = cn0Var.b()) == null) {
-            return null;
-        }
-        BitmapShader bitmapShader = this.o;
-        if (bitmapShader == null || this.n != b) {
-            if (this.d && bitmapShader != null && (bitmap = this.n) != null && !bitmap.isRecycled() && !b.isRecycled()) {
-                Paint paint = this.h;
-                this.h = this.g;
-                this.g = paint;
-                this.e = true;
-                ValueAnimator valueAnimator = this.t;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.t = null;
-                }
-                this.f = 1.0f;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-                this.t = ofFloat;
-                ofFloat.addUpdateListener(new g0(this, (byte) 15));
-                this.t.start();
-            }
-            this.n = b;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            BitmapShader bitmapShader2 = new BitmapShader(b, tileMode, tileMode);
-            this.o = bitmapShader2;
-            this.h.setShader(bitmapShader2);
-        }
-        f(b.getWidth(), b.getHeight(), false);
-        Matrix matrix = this.p;
-        matrix.postTranslate(-0.0f, -0.0f);
-        this.o.setLocalMatrix(matrix);
-        this.h.setAlpha((int) (f * 255.0f));
-        return this.h;
-    }
-
-    public final Paint[] d() {
-        Paint paint;
-        Paint c = c(1.0f);
-        boolean z = this.e;
-        if (z) {
-            paint = this.g;
-        } else {
-            paint = null;
-        }
-        if (c != null && z) {
-            c.setAlpha((int) jo4.y(1.0f, this.f, 255.0f, 1.0f));
-        }
-        if (paint != null) {
-            paint.setAlpha(255);
-        }
-        Paint[] paintArr = this.s;
-        if (paintArr == null) {
-            paintArr = new Paint[2];
-            this.s = paintArr;
-        }
-        paintArr[0] = paint;
-        paintArr[1] = c;
-        return paintArr;
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        RectF rectF = bm.P;
-        rectF.set(f, f2, f3, f4);
-        RectF rectF2 = this.q;
-        if (rectF2.top != rectF.top || rectF2.bottom != rectF.bottom || rectF2.left != rectF.left || rectF2.right != rectF.right) {
-            rectF2.set(rectF);
-            Bitmap b = this.a.b();
-            if (b == null) {
-                return;
-            }
-            if (this.o == null || this.n != b) {
-                this.n = b;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(b, tileMode, tileMode);
-                this.o = bitmapShader;
-                this.h.setShader(bitmapShader);
-            }
-            float width = rectF2.width() / this.n.getWidth();
-            float height = rectF2.height() / this.n.getHeight();
-            Matrix matrix = this.p;
-            matrix.reset();
-            matrix.postTranslate(rectF2.left, rectF2.top);
-            matrix.preScale(width, height);
-            this.o.setLocalMatrix(matrix);
-        }
-    }
-
-    public final void f(int i, int i2, boolean z) {
-        View view;
-        View view2;
-        Matrix matrix = this.p;
-        matrix.reset();
-        cn0 cn0Var = this.a;
-        if (cn0Var != null) {
             if (z) {
-                view = cn0Var.j;
+                width = rectF.height();
+                height = rectF.width();
             } else {
-                view = cn0Var.b;
+                width = rectF.width();
+                height = rectF.height();
             }
-        } else {
-            view = null;
-        }
-        if (cn0Var != null) {
-            ArrayList arrayList = cn0Var.c;
-            View view3 = this.b;
-            do {
-                matrix.preScale(1.0f / view3.getScaleX(), 1.0f / view3.getScaleY(), view3.getPivotX(), view3.getPivotY());
-                matrix.preRotate(-view3.getRotation(), view3.getPivotX(), view3.getPivotY());
-                matrix.preTranslate(-view3.getX(), -view3.getY());
-                if (!(view3.getParent() instanceof View) || (view3 = (View) view3.getParent()) == null) {
+            int i4 = this.n;
+            if (i4 != 0) {
+                if (i4 != 1) {
+                    if (i4 != 2) {
+                        i = 2;
+                    } else {
+                        i = 1;
+                    }
+                } else {
+                    i = 0;
+                }
+            } else {
+                i = 3;
+            }
+            float max = Math.max(0.0f, Math.min(width, height) / 2.0f);
+            int i5 = 0;
+            while (true) {
+                fArr = this.A;
+                if (i5 >= 4) {
                     break;
                 }
-            } while (!arrayList.contains(view3));
-            if (view != view3) {
-                int indexOf = arrayList.indexOf(view3) + 1;
-                if (indexOf == 0 && (view2 = (View) arrayList.get(indexOf)) != null) {
-                    int[] iArr = this.u;
-                    view3.getLocationOnScreen(iArr);
-                    int[] iArr2 = this.v;
-                    view2.getLocationOnScreen(iArr2);
-                    matrix.preTranslate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                }
-                while (indexOf >= 0 && indexOf < arrayList.size()) {
-                    View view4 = (View) arrayList.get(indexOf);
-                    if (view4 != null) {
-                        matrix.preScale(view4.getScaleX(), view4.getScaleY(), view4.getPivotX(), view4.getPivotY());
-                        matrix.preRotate(view4.getRotation(), view4.getPivotX(), view4.getPivotY());
-                        matrix.preTranslate(view4.getX(), view4.getY());
-                        indexOf++;
-                    }
-                }
+                fArr[i5] = Math.min(fArr2[((i + i5) % 4) << 1], max);
+                i5++;
             }
+            float f4 = fArr[0];
+            float f5 = fArr[1];
+            float f6 = fArr[2];
+            float f7 = fArr[3];
+            float f8 = this.p;
+            float min = Math.min(this.q, f8);
+            float f9 = this.r;
+            float e = cyb.e(min, f9, 0.41421354f, f8);
+            this.u = e;
+            int i6 = this.n;
+            if (i6 != 0) {
+                if (i6 != 1) {
+                    if (i6 != 2) {
+                        f = rectF.right;
+                        f2 = this.o;
+                    } else {
+                        f = this.o;
+                        f2 = rectF.top;
+                    }
+                } else {
+                    f = this.o;
+                    f2 = rectF.left;
+                }
+            } else {
+                f = rectF.bottom;
+                f2 = this.o;
+            }
+            float f10 = f - f2;
+            float f11 = f4 + e;
+            float f12 = width - f5;
+            float f13 = f12 - e;
+            if (f11 <= f13) {
+                f3 = dff.a(f10, f11, f13);
+            } else {
+                f3 = width / 2.0f;
+            }
+            this.t = f3;
+            this.v = f3 - f4;
+            this.w = f12 - f3;
+            this.k.moveTo(f4, 0.0f);
+            float f14 = this.u;
+            float f15 = f3 - f14;
+            float f16 = f15 - f9;
+            float f17 = width;
+            float f18 = f9 * (-2.0f);
+            float f19 = f3;
+            float f20 = f15 + f9;
+            RectF rectF2 = this.z;
+            rectF2.set(f16, f18, f20, 0.0f);
+            float f21 = height;
+            this.k.arcTo(rectF2, 90.0f, -45.0f, false);
+            float f22 = -f8;
+            rectF2.set(f19 - min, f22, f19 + min, (min * 2.0f) + f22);
+            this.k.arcTo(rectF2, 225.0f, 90.0f, false);
+            float f23 = f19 + f14;
+            rectF2.set(f23 - f9, f18, f23 + f9, 0.0f);
+            this.k.arcTo(rectF2, 135.0f, -45.0f, false);
+            b(f17 - (f5 * 2.0f), 0.0f, f5, 270.0f);
+            float f24 = f6 * 2.0f;
+            b(f17 - f24, f21 - f24, f6, 0.0f);
+            b(0.0f, f21 - (f7 * 2.0f), f7, 90.0f);
+            b(0.0f, 0.0f, f4, 180.0f);
+            int i7 = this.n;
+            Matrix matrix = this.y;
+            if (i7 != 0) {
+                if (i7 != 1) {
+                    if (i7 != 2) {
+                        matrix.setRotate(180.0f);
+                        matrix.postTranslate(rectF.right, rectF.bottom);
+                    } else {
+                        matrix.setRotate(90.0f);
+                        matrix.postTranslate(rectF.right, rectF.top);
+                    }
+                } else {
+                    matrix.setTranslate(rectF.left, rectF.top);
+                }
+            } else {
+                matrix.setRotate(-90.0f);
+                matrix.postTranslate(rectF.left, rectF.bottom);
+            }
+            this.k.transform(matrix);
+            long f25 = f(Math.round(f9 * 4.0f), f(Math.round(min * 4.0f), f(Math.round(f8 * 4.0f), f(Math.round(f19 * 4.0f), f(Math.round(f21 * 4.0f), f(Math.round(f17 * 4.0f), f(this.n, -3750763034362895579L)))))));
+            for (float f26 : fArr) {
+                f25 = f(Math.round(f26 * 4.0f), f25);
+            }
+            this.x = f(Math.round((rectF.top - rect2.top) * 4.0f), f(Math.round((rectF.left - rect2.left) * 4.0f), f25));
+        } else {
+            this.k.addRoundRect(rect2.left, rect2.top, rect2.right, rect2.bottom, fArr2, Path.Direction.CW);
         }
-        if (view != null) {
-            matrix.preScale(view.getWidth() / i, view.getHeight() / i2);
-        }
+        this.k.close();
     }
 
-    public gn0(cn0 cn0Var, View view) {
-        this(cn0Var, view, 6, false);
+    public final void b(float f, float f2, float f3, float f4) {
+        if (f3 <= 0.0f) {
+            this.k.lineTo(f, f2);
+            return;
+        }
+        float f5 = f3 * 2.0f;
+        RectF rectF = this.z;
+        rectF.set(f, f2, f + f5, f5 + f2);
+        this.k.arcTo(rectF, f4, 90.0f, false);
+    }
+
+    public final void c(Canvas canvas, Paint paint) {
+        if (this.l && !e()) {
+            Rect rect = this.m;
+            float f = this.b[0];
+            canvas.drawRoundRect(rect.left, rect.top, rect.right, rect.bottom, f, f, paint);
+            return;
+        }
+        canvas.drawPath(this.k, paint);
+    }
+
+    public final void d(Canvas canvas, Paint paint, boolean z) {
+        Rect rect;
+        if (z && !e()) {
+            float f = this.m.top;
+            float[] fArr = this.b;
+            float a = dff.a((fArr[0] * 2.0f) + f, f, rect.bottom);
+            canvas.save();
+            Rect rect2 = this.a;
+            canvas.clipRect(rect2.left, rect2.top, rect2.right, a);
+            float f2 = fArr[0];
+            canvas.drawRoundRect(rect.left, rect.top, rect.right, a, f2, f2, paint);
+            canvas.restore();
+            return;
+        }
+        c(canvas, paint);
+    }
+
+    public final boolean e() {
+        if (this.n != -1 && this.p > 0.0f) {
+            return true;
+        }
+        return false;
     }
 }

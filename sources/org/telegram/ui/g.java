@@ -16,52 +16,52 @@ public final class g extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         o oVar = this.b;
-        ArticleViewer$WindowView articleViewer$WindowView = oVar.g0;
-        ArrayList arrayList = oVar.e0;
+        ArticleViewer$WindowView articleViewer$WindowView = oVar.j0;
+        ArrayList arrayList = oVar.h0;
         if (articleViewer$WindowView.f) {
             ArrayList arrayList2 = new ArrayList();
-            oVar.v0[0].setBackgroundDrawable(null);
-            m[] mVarArr = oVar.v0;
+            oVar.y0[0].setBackgroundDrawable(null);
+            m[] mVarArr = oVar.y0;
             m mVar = mVarArr[1];
             mVarArr[1] = mVarArr[0];
             mVarArr[0] = mVar;
-            oVar.i0.i();
-            oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
-            oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-            px pxVar = oVar.L;
-            if (pxVar != null) {
-                pxVar.z();
+            oVar.l0.i();
+            oVar.e1.a(oVar.y0[0].getBackgroundColor(), true);
+            oVar.f1.a(oVar.y0[1].getBackgroundColor(), true);
+            rx rxVar = oVar.O;
+            if (rxVar != null) {
+                rxVar.z();
             }
             for (int size = arrayList.size() - 1; size > this.a; size--) {
                 arrayList2.add(arrayList.remove(size));
             }
-            oVar.Q0.Q(oVar.v0[0].b);
-            jwb jwbVar = oVar.Q0;
-            jwbVar.z0 = oVar.v0[0].d;
-            jwbVar.e(true);
+            oVar.T0.Q(oVar.y0[0].b);
+            k4c k4cVar = oVar.T0;
+            k4cVar.z0 = oVar.y0[0].d;
+            k4cVar.e(true);
             oVar.g0(false);
             oVar.d0();
-            oVar.v0[1].a();
-            oVar.v0[1].setVisibility(8);
+            oVar.y0[1].a();
+            oVar.y0[1].setVisibility(8);
             int size2 = arrayList2.size();
             int i = 0;
             while (i < size2) {
                 Object obj = arrayList2.get(i);
                 i++;
-                if (obj instanceof ww) {
-                    ((ww) obj).a();
+                if (obj instanceof yw) {
+                    ((yw) obj).a();
                 }
                 if (obj instanceof TLRPC.WebPage) {
-                    y8d.o((TLRPC.WebPage) obj);
+                    fjd.o((TLRPC.WebPage) obj);
                 }
             }
         } else {
             oVar.S();
             oVar.K();
         }
-        ArticleViewer$WindowView articleViewer$WindowView2 = oVar.g0;
+        ArticleViewer$WindowView articleViewer$WindowView2 = oVar.j0;
         articleViewer$WindowView2.f = false;
         articleViewer$WindowView2.d = false;
-        oVar.V0 = false;
+        oVar.Y0 = false;
     }
 }

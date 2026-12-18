@@ -1,104 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-public final class tp8 extends iq8 implements qb4 {
-    public final on0 d;
-    public final int[] e;
-    public final Drawable f;
-    public final TextPaint h;
-    public StaticLayout n;
-    public int r;
-    public int s;
+import org.telegram.ui.PhotoViewer;
+public final class tp8 implements wxc {
+    public final byte a;
+    public final r07 b;
 
-    public tp8(Context context, cyb cybVar) {
-        super(cybVar);
-        this.d = new on0(0, this, f73.h, 320L, false);
-        this.e = new int[]{16842910, 16842919};
-        this.f = o40.e(context, 2131232514);
-        this.h = new TextPaint(gyb.J2);
-        int u0 = gyb.u0(gyb.c6, cybVar);
-        if (this.b != u0) {
-            gyb.F1(this.a, u0, false);
-            this.b = u0;
+    public tp8(r07 r07Var, byte b) {
+        this.a = b;
+        this.b = r07Var;
+    }
+
+    @Override
+    public final void a(gn4 gn4Var) {
+        byte b = this.a;
+        r07 r07Var = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                gn4Var.c(new hn4(r07Var, (byte) 0));
+                return;
+            default:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                gn4Var.c(new hn4(r07Var, (byte) 0));
+                return;
         }
-        b();
-        c();
-    }
-
-    @Override
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        b();
-        c();
-    }
-
-    public final void b() {
-        Drawable drawable = this.f;
-        drawable.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void c() {
-        TextPaint textPaint = this.h;
-        textPaint.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void d(boolean z, boolean z2) {
-        this.d.a(z, z2);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        this.a.draw(canvas);
-        bu3.b(canvas, this.f, 1.0f - this.d.e);
-        if (this.n != null) {
-            canvas.save();
-            canvas.translate(bm.M(44.0f) + bounds.left, bm.M(13.66f) + bounds.top);
-            this.n.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    public final void e(int i) {
-        if (this.s != i) {
-            this.s = i;
-            this.h.setColor(i);
-            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            c();
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        float exactCenterY = rect.exactCenterY();
-        float M = bm.M(22.33f) + rect.left;
-        bm.M(27.0f);
-        bu3.d(this.f, M, exactCenterY, 17);
-        int width = rect.width() - bm.M(56.0f);
-        if (this.n != null && this.r == width) {
-            return;
-        }
-        this.r = width;
-        this.n = new StaticLayout(ki6.M0(2131746826, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-    }
-
-    @Override
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        b();
-        c();
-        invalidateSelf();
-    }
-
-    @Override
-    public final void E(float f, int i) {
     }
 }

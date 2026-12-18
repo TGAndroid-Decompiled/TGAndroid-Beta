@@ -1,8 +1,15 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class i1c implements DialogInterface.OnCancelListener {
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-    }
+import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_iv;
+public interface i1c {
+    b1c c(TL_iv.pageTableCell pagetablecell, int i);
+
+    Paint getHeaderPaint();
+
+    Paint getLinePaint();
+
+    Paint getStripPaint();
+
+    void k(b1c b1cVar, int i);
 }

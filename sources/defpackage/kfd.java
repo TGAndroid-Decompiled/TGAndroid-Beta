@@ -1,39 +1,25 @@
 package defpackage;
-public final class kfd implements ofd {
-    public static final Object c = new Object();
-    public volatile lfd a;
-    public volatile Object b;
+public final class kfd implements Runnable {
+    public final byte a;
+    public final nfd b;
 
-    public static kfd b(lfd lfdVar) {
-        if (lfdVar instanceof kfd) {
-            return (kfd) lfdVar;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = lfdVar;
-        return obj;
+    public kfd(nfd nfdVar, byte b) {
+        this.a = b;
+        this.b = nfdVar;
     }
 
     @Override
-    public final Object a() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.a();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
-            }
-            return obj;
+    public final void run() {
+        byte b = this.a;
+        nfd nfdVar = this.b;
+        switch (b) {
+            case 0:
+                nfdVar.h0 = null;
+                return;
+            default:
+                nfdVar.getClass();
+                d51.b0(nfdVar).N(on6.M0(2131745465, null), on6.M0(2131751064, null)).j();
+                return;
         }
-        return obj2;
     }
 }

@@ -1,58 +1,65 @@
 package defpackage;
-public final class i34 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public boolean e;
-    public final byte g;
-    public final qv7 h;
-    public boolean d = false;
-    public long f = -1;
 
-    public i34(qv7 qv7Var, int i, long j, long j2, byte b) {
-        this.g = b;
-        this.h = qv7Var;
-        this.a = i;
-        this.b = j;
-        this.c = j2;
+import android.text.InputFilter;
+import android.text.Selection;
+import android.text.Spannable;
+import android.widget.TextView;
+import java.lang.ref.WeakReference;
+public final class i34 extends z24 {
+    public final WeakReference a;
+    public final WeakReference b;
+
+    public i34(TextView textView, j34 j34Var) {
+        this.a = new WeakReference(textView);
+        this.b = new WeakReference(j34Var);
     }
 
+    @Override
     public final void a() {
-        boolean z;
-        byte b = this.g;
-        qv7 qv7Var = this.h;
-        switch (b) {
-            case 0:
-                p54 p54Var = (p54) qv7Var;
-                if (p54Var.u1 != null && p54Var.getVisibility() == 0 && p54Var.L0) {
-                    z = true;
-                    break;
-                } else {
-                    z = false;
-                    break;
+        InputFilter[] filters;
+        int length;
+        TextView textView = (TextView) this.a.get();
+        InputFilter inputFilter = (InputFilter) this.b.get();
+        if (inputFilter != null && textView != null && (filters = textView.getFilters()) != null) {
+            for (InputFilter inputFilter2 : filters) {
+                if (inputFilter2 == inputFilter) {
+                    if (textView.isAttachedToWindow()) {
+                        CharSequence text = textView.getText();
+                        c34 a = c34.a();
+                        if (text == null) {
+                            length = 0;
+                        } else {
+                            a.getClass();
+                            length = text.length();
+                        }
+                        CharSequence e = a.e(0, length, text);
+                        if (text != e) {
+                            int selectionStart = Selection.getSelectionStart(e);
+                            int selectionEnd = Selection.getSelectionEnd(e);
+                            textView.setText(e);
+                            if (e instanceof Spannable) {
+                                Spannable spannable = (Spannable) e;
+                                if (selectionStart >= 0) {
+                                    if (selectionEnd >= 0) {
+                                        Selection.setSelection(spannable, selectionStart, selectionEnd);
+                                        return;
+                                    } else {
+                                        Selection.setSelection(spannable, selectionStart);
+                                        return;
+                                    }
+                                } else if (selectionEnd >= 0) {
+                                    Selection.setSelection(spannable, selectionEnd);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-                break;
-            default:
-                z = ((z77) qv7Var).N();
-                break;
-        }
-        this.d = z;
-        if (!z) {
-            if (this.e) {
-                oj7.s1(this.a).Q4(2, 0, this.b, this.c, null);
-            }
-            this.f = -1L;
-        }
-    }
-
-    public final void b() {
-        if (this.d) {
-            if (this.f == -1) {
-                this.f = System.currentTimeMillis();
-            } else if (System.currentTimeMillis() - this.f > 2000) {
-                this.e = true;
-                this.f = System.currentTimeMillis();
-                oj7.s1(this.a).Q4(10, 0, this.b, this.c, null);
             }
         }
     }

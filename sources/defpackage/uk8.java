@@ -1,144 +1,40 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
-public final class uk8 extends xpc {
-    public final byte p0;
-    public final qv7 q0;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
+public final class uk8 implements wd7 {
+    public final xl8 a;
 
-    public uk8(qv7 qv7Var, byte b) {
-        this.p0 = b;
-        this.q0 = qv7Var;
+    public uk8(xl8 xl8Var) {
+        this.a = xl8Var;
     }
 
     @Override
-    public final void f0() {
-        byte b = this.p0;
-        qv7 qv7Var = this.q0;
-        switch (b) {
-            case 0:
-                super.f0();
-                PhotoViewer photoViewer = (PhotoViewer) qv7Var;
-                if (photoViewer.t4 == 0) {
-                    photoViewer.q1(false);
-                }
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    gp.z(false);
-                    return;
-                }
-                return;
-            default:
-                super.f0();
-                ((SecretMediaViewer) qv7Var).V.a(false, true);
-                return;
-        }
+    public final Paint.FontMetricsInt F() {
+        return this.a.F1.getEditField().getPaint().getFontMetricsInt();
     }
 
     @Override
-    public final void g0() {
-        byte b = this.p0;
-        qv7 qv7Var = this.q0;
-        switch (b) {
-            case 0:
-                super.g0();
-                PhotoViewer photoViewer = (PhotoViewer) qv7Var;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.q1(true);
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    gp.z(true);
-                    return;
-                }
-                return;
-            default:
-                super.g0();
-                ((SecretMediaViewer) qv7Var).V.a(true, true);
-                return;
-        }
+    public final void Q(TLRPC.TL_document tL_document, String str, Object obj) {
+        xl8 xl8Var = this.a;
+        ek.X(xl8Var.g2, xl8Var.f1, 1, new hw0(this, tL_document, str, obj, (byte) 14));
     }
 
     @Override
-    public final void o0(long j) {
-        switch (this.p0) {
-            case 0:
-                p0(j, false);
-                PhotoViewer photoViewer = (PhotoViewer) this.q0;
-                if (photoViewer.s1) {
-                    photoViewer.B1(j);
-                }
-                if (!photoViewer.V8) {
-                    gp.F(j);
-                    return;
-                }
-                return;
-            default:
-                super.o0(j);
-                return;
-        }
+    public final void W(int i, int i2, CharSequence charSequence, boolean z) {
+        this.a.F1.A1(i, i2, charSequence, z);
     }
 
     @Override
-    public final void onRenderedFirstFrame() {
-        lo8 e;
-        switch (this.p0) {
-            case 0:
-                super.onRenderedFirstFrame();
-                PhotoViewer photoViewer = (PhotoViewer) this.q0;
-                boolean z = true;
-                photoViewer.S = true;
-                if (photoViewer.E2) {
-                    photoViewer.f0.invalidate();
-                }
-                photoViewer.N2();
-                if (!gp.w() && !photoViewer.r) {
-                    z = false;
-                }
-                s0(z);
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    r94 r94Var = this.d;
-                    float f = 1.0f;
-                    if (r94Var != null && (e = r94Var.e()) != null) {
-                        f = e.a;
-                    }
-                    gp.B(f);
-                    return;
-                }
-                return;
-            default:
-                super.onRenderedFirstFrame();
-                return;
-        }
+    public final void X(String str) {
+        rk8 rk8Var = this.a.F1;
+        rk8Var.a0();
+        rk8Var.Y0.d(str);
     }
 
     @Override
-    public final void t0(boolean z) {
-        switch (this.p0) {
-            case 1:
-                super.t0(z);
-                ((SecretMediaViewer) this.q0).V.a(z, true);
-                return;
-            default:
-                super.t0(z);
-                return;
-        }
-    }
-
-    @Override
-    public final void u0(float f) {
-        switch (this.p0) {
-            case 0:
-                super.u0(f);
-                if (!((PhotoViewer) this.q0).V8) {
-                    gp.B(f);
-                    return;
-                }
-                return;
-            default:
-                super.u0(f);
-                return;
-        }
+    public final void s(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
+        xl8 xl8Var = this.a;
+        ek.X(xl8Var.g2, xl8Var.f1, 1, new v52(this, botInlineResult, z, i, (byte) 1));
     }
 }

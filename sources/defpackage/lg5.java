@@ -1,36 +1,25 @@
 package defpackage;
 
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-public final class lg5 implements Runnable {
-    public final byte a;
-    public final GroupCallMessagesController b;
-    public final long c;
-    public final GroupCallMessage d;
+import android.os.SystemClock;
+public final class lg5 {
+    public final mx7 a;
+    public final jg5 b;
+    public final long c = SystemClock.uptimeMillis();
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public Runnable g;
+    public k43 h;
 
-    public lg5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
-        this.a = b;
-        this.b = groupCallMessagesController;
-        this.c = j;
-        this.d = groupCallMessage;
+    public lg5(mx7 mx7Var, jg5 jg5Var) {
+        this.a = mx7Var;
+        this.b = jg5Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        GroupCallMessage groupCallMessage = this.d;
-        long j = this.c;
-        GroupCallMessagesController groupCallMessagesController = this.b;
-        switch (b) {
-            case 0:
-                GroupCallMessagesController.b(groupCallMessagesController, j, groupCallMessage);
-                return;
-            case 1:
-                GroupCallMessagesController.g(groupCallMessagesController, j, groupCallMessage);
-                return;
-            default:
-                GroupCallMessagesController.f(groupCallMessagesController, j, groupCallMessage);
-                return;
+    public final boolean a() {
+        if (SystemClock.uptimeMillis() - this.c < 700) {
+            return true;
         }
+        return false;
     }
 }

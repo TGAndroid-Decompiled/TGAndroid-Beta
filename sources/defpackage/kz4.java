@@ -1,79 +1,27 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
-import org.telegram.ui.PhotoViewer;
 public final class kz4 {
-    public static final int x;
-    public static final int y;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final d1 f;
-    public final jz4 g;
-    public iz4 h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public MotionEvent n;
-    public MotionEvent o;
-    public MotionEvent p;
-    public boolean q;
-    public float r;
-    public float s;
-    public float t;
-    public float u;
-    public boolean v;
-    public VelocityTracker w;
+    public final ew4 a;
+    public final long b;
 
-    static {
-        ViewConfiguration.getLongPressTimeout();
-        x = ViewConfiguration.getTapTimeout();
-        y = ViewConfiguration.getDoubleTapTimeout();
-    }
-
-    public kz4(Context context, jz4 jz4Var) {
-        int scaledTouchSlop;
-        int i;
-        int i2;
-        this.f = new d1(this, (byte) 4);
-        this.g = jz4Var;
-        if (jz4Var instanceof iz4) {
-            this.h = (iz4) jz4Var;
-        }
-        this.v = true;
-        if (context == null) {
-            i = ViewConfiguration.getTouchSlop();
-            this.d = ViewConfiguration.getMinimumFlingVelocity();
-            this.e = ViewConfiguration.getMaximumFlingVelocity();
-            i2 = 100;
-            scaledTouchSlop = i;
+    public kz4(ew4 ew4Var, long j) {
+        boolean z;
+        boolean z2;
+        if (ew4Var.L != null) {
+            z = true;
         } else {
-            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-            int scaledTouchSlop2 = viewConfiguration.getScaledTouchSlop();
-            scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
-            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
-            this.d = viewConfiguration.getScaledMinimumFlingVelocity();
-            this.e = viewConfiguration.getScaledMaximumFlingVelocity();
-            i = scaledTouchSlop2;
-            i2 = scaledDoubleTapSlop;
+            z = false;
         }
-        this.a = i * i;
-        this.b = scaledTouchSlop * scaledTouchSlop;
-        this.c = i2 * i2;
-    }
-
-    public final boolean a(android.view.MotionEvent r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kz4.a(android.view.MotionEvent):boolean");
-    }
-
-    public kz4(Context context, PhotoViewer photoViewer) {
-        this(context, (jz4) photoViewer);
+        nif.e("format colorInfo must be set", z);
+        int i = ew4Var.A;
+        if (i > 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        nif.c(i, "format width must be positive, but is: %s", z2);
+        int i2 = ew4Var.B;
+        nif.c(i2, "format height must be positive, but is: %s", i2 > 0);
+        this.a = ew4Var;
+        this.b = j;
     }
 }

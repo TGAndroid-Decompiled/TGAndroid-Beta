@@ -1,17 +1,15 @@
 package defpackage;
-public final class os5 extends b65 {
-    @Override
-    public final yb4[] f() {
-        return mud.c;
-    }
 
-    @Override
-    public final boolean p() {
-        return true;
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class os5 implements xn4 {
+    public final String a;
+    public final List b;
+    public final boolean c;
 
-    @Override
-    public final boolean x() {
-        return true;
+    public os5(String str, List list, boolean z) {
+        this.a = str;
+        this.b = DesugarCollections.unmodifiableList(list);
+        this.c = z;
     }
 }

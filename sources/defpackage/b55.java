@@ -1,53 +1,37 @@
 package defpackage;
-public final class b55 {
-    public final float a;
-    public final int b;
-    public final float c;
-    public final int d;
-    public final float e;
-    public final int f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final int l;
 
-    public b55(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
-        this.a = f;
-        this.b = i;
-        this.c = f2;
-        this.d = i2;
-        this.e = f3;
-        this.f = i3;
-        this.g = f4;
-        this.h = f5;
-        this.i = f6;
-        this.j = f7;
-        this.k = f8;
-        this.l = i4;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class b55 extends View {
+    public final Paint a;
+    public final RectF b;
+    public TL_stars.starGiftAttributeBackdrop c;
+
+    public b55(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new RectF();
     }
 
-    public final boolean a() {
-        if (this.e > 0.05f && (this.f >>> 24) != 0) {
-            if (this.g > 0.0f || this.h > 0.0f || this.i > 0.0f) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            return;
         }
-        return false;
-    }
-
-    public final boolean b() {
-        float f = this.g;
-        float f2 = this.i;
-        if (f == f2 && this.h == f2) {
-            return true;
+        Paint paint = this.a;
+        if (paint.getShader() == null && getWidth() > 0) {
+            float width = 0.7f * getWidth();
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.c;
+            paint.setShader(new RadialGradient(getWidth() / 2.0f, getHeight() / 2.0f, width, new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, (float[]) null, Shader.TileMode.CLAMP));
         }
-        return false;
-    }
-
-    public b55(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
-        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, cm.M(6.0f), cm.M(6.0f), paint);
     }
 }

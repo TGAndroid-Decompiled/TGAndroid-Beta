@@ -1,30 +1,50 @@
 package defpackage;
 
-import android.net.Uri;
-public final class zy6 {
-    public static final String b;
-    public final Uri a;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public interface zy6 {
+    void c(int i, e83 e83Var, long j, int i2);
 
-    static {
-        String str = smc.a;
-        b = "0";
-    }
+    void f(int i, int i2, int i3, long j);
 
-    public zy6(yl4 yl4Var) {
-        this.a = (Uri) yl4Var.b;
-    }
+    void flush();
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if ((obj instanceof zy6) && this.a.equals(((zy6) obj).a)) {
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
+    void g(int i);
 
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
-    }
+    ByteBuffer getInputBuffer(int i);
+
+    ByteBuffer getOutputBuffer(int i);
+
+    MediaFormat getOutputFormat();
+
+    void h();
+
+    boolean i(kn4 kn4Var);
+
+    void j(int i, long j);
+
+    int k();
+
+    int l(MediaCodec.BufferInfo bufferInfo);
+
+    void m(z9c z9cVar);
+
+    void n(int i);
+
+    void o(Surface surface);
+
+    void p(ArrayList arrayList);
+
+    void q(qz6 qz6Var, Handler handler);
+
+    void r(ArrayList arrayList);
+
+    void release();
+
+    void setParameters(Bundle bundle);
 }

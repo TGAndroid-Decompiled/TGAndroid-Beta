@@ -1,31 +1,17 @@
 package defpackage;
-public final class pme extends gne {
-    public final char[] e;
+public final class pme implements j58 {
+    public static final pme a = new Object();
 
-    public pme(jme jmeVar) {
-        super(jmeVar, (Character) null);
-        this.e = new char[512];
-        if (jmeVar.b.length == 16) {
-            for (int i = 0; i < 256; i++) {
-                char[] cArr = this.e;
-                char[] cArr2 = jmeVar.b;
-                cArr[i] = cArr2[i >>> 4];
-                cArr[i | 256] = cArr2[i & 15];
-            }
-            return;
-        }
-        ld8.h();
-        throw null;
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        ogf.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

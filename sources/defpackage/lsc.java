@@ -1,63 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.os.Build;
-import android.os.Looper;
-import android.view.ViewOutlineProvider;
-public abstract class lsc {
-    public static final sj a = new sj((byte) 20);
-    public static final sj b = new sj((byte) 21);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
+import android.view.View;
+import java.io.Serializable;
+public final class lsc implements wvc, xvc {
+    public final msc a;
 
-    public static void a(Canvas canvas, oc8 oc8Var, ob7 ob7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = oc8Var.getOutlineProvider();
-        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && oc8Var.getClipToOutline() && outlineProvider != null) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (c == null) {
-                    c = new Path();
-                    d = new Outline();
-                    e = new Rect();
-                }
-                path = c;
-                outline = d;
-                rect = e;
-                outline.setEmpty();
-                rect.setEmpty();
-            } else {
-                path = new Path();
-                outline = new Outline();
-                rect = new Rect();
-            }
-            Path path2 = path;
-            outlineProvider.getOutline(oc8Var, outline);
-            path2.rewind();
-            if (!outline.isEmpty() && outline.getRect(rect)) {
-                float radius = outline.getRadius();
-                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
-                float f = rect.left;
-                float f2 = rect.top;
-                if (i > 0) {
-                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
-                } else {
-                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
-                }
-                int save = canvas.save();
-                canvas.clipPath(path2);
-                ob7Var.a(canvas);
-                canvas.restoreToCount(save);
-                return;
-            }
-            ob7Var.a(canvas);
-            return;
-        }
-        ob7Var.a(canvas);
+    @Override
+    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.j0(zqcVar, view));
+    }
+
+    @Override
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.i0((zqc) obj, (View) obj2);
     }
 }

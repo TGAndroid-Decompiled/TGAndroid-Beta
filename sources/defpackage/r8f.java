@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class r8f {
-    public static ux5 a(int i, int i2) {
-        if (i2 <= Integer.MIN_VALUE) {
-            ux5 ux5Var = ux5.d;
-            return ux5.d;
+public final class r8f implements j58 {
+    public static final r8f a = new Object();
+
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return new ux5(i, i2 - 1, 1);
+        throw new ClassCastException();
     }
 }

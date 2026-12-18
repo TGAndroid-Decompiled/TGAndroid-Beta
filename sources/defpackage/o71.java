@@ -1,28 +1,44 @@
 package defpackage;
-public final class o71 extends na {
-    public final g71 c;
+public final class o71 extends q71 {
+    public final int e;
+    public final int f;
 
-    public o71(int i, g71 g71Var) {
-        super(i, false);
-        this.c = g71Var;
+    public o71(byte[] bArr, int i, int i2) {
+        super(bArr);
+        q71.g(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    public final boolean equals(Object obj) {
-        g71 g71Var;
-        if (this == obj) {
-            return true;
+    @Override
+    public final byte f(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(le9.l(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(y40.h(i, i2, "Index > length: ", ", "));
         }
-        if (obj == null || o71.class != obj.getClass()) {
-            return false;
-        }
-        o71 o71Var = (o71) obj;
-        if (this.a != o71Var.a) {
-            return false;
-        }
-        g71 g71Var2 = this.c;
-        if (g71Var2 == null || (g71Var = o71Var.c) == null || g71Var2.a == g71Var.a) {
-            return true;
-        }
-        return false;
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final void k(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.e, bArr, 0, i);
+    }
+
+    @Override
+    public final int l() {
+        return this.e;
+    }
+
+    @Override
+    public final byte m(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int size() {
+        return this.f;
     }
 }

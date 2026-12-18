@@ -1,5 +1,12 @@
 package defpackage;
-public final class my3 {
-    public byte a;
-    public short b;
+public interface my3 {
+    int a(int i);
+
+    boolean b(int i);
+
+    char charAt(int i);
+
+    int length();
+
+    CharSequence subSequence(int i, int i2);
 }

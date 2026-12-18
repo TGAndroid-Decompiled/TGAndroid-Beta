@@ -6,25 +6,25 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 public final class fd implements Runnable {
     public final byte a;
-    public final de b;
+    public final ee b;
 
-    public fd(de deVar, byte b) {
+    public fd(ee eeVar, byte b) {
         this.a = b;
-        this.b = deVar;
+        this.b = eeVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        de deVar = this.b;
+        ee eeVar = this.b;
         switch (b) {
             case 0:
-                deVar.dismiss();
+                eeVar.dismiss();
                 return;
             case 1:
-                if (!deVar.isShowing()) {
+                if (!eeVar.isShowing()) {
                     try {
-                        deVar.show();
+                        eeVar.show();
                         return;
                     } catch (Exception unused) {
                         return;
@@ -32,37 +32,37 @@ public final class fd implements Runnable {
                 }
                 return;
             case 2:
-                int i = de.k1;
-                deVar.c();
+                int i = ee.n1;
+                eeVar.c();
                 return;
             case 3:
                 try {
-                    deVar.dismiss();
+                    eeVar.dismiss();
                     return;
                 } catch (Exception e) {
-                    cg4.g(e, true);
+                    pj4.g(e, true);
                     return;
                 }
             case 4:
-                deVar.dismiss();
+                eeVar.dismiss();
                 return;
             case 5:
-                deVar.dismiss();
+                eeVar.dismiss();
                 return;
             case 6:
-                ConcurrentHashMap concurrentHashMap = MediaController.K1;
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
                 try {
-                    deVar.dismiss();
+                    eeVar.dismiss();
                     return;
                 } catch (Exception e2) {
-                    cg4.g(e2, true);
+                    pj4.g(e2, true);
                     return;
                 }
             default:
-                deVar.dismiss();
+                eeVar.dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    e41 Q = m41.b0(S).Q(2131624012, 36, ki6.M0(2131748270, null));
+                    w41 Q = d51.b0(S).Q(2131624012, 36, on6.M0(2131748234, null));
                     Q.u = true;
                     Q.j();
                     return;

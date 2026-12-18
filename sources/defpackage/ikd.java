@@ -1,97 +1,188 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Map;
-import java.util.WeakHashMap;
-public final class ikd extends Fragment implements y96 {
-    public static final WeakHashMap b = new WeakHashMap();
-    public final mn8 a = new mn8();
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
+public final class ikd {
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public boolean f;
+    public byte[] g;
 
-    @Override
-    public final void a(String str, u96 u96Var) {
-        this.a.a(str, u96Var);
-    }
-
-    @Override
-    public final u96 b(Class cls, String str) {
-        return (u96) cls.cast(((Map) this.a.b).get(str));
-    }
-
-    @Override
-    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.dump(str, fileDescriptor, printWriter, strArr);
-        for (u96 u96Var : ((Map) this.a.b).values()) {
-            u96Var.dump(str, fileDescriptor, printWriter, strArr);
+    public static ikd a(int i, String str) {
+        ?? obj = new Object();
+        obj.a = true;
+        obj.e = 8;
+        byte[] bArr = {3, (byte) (i & 255)};
+        if (str != null && str.length() != 0) {
+            byte[] a = rs7.a(str);
+            byte[] bArr2 = new byte[a.length + 2];
+            System.arraycopy(bArr, 0, bArr2, 0, 2);
+            System.arraycopy(a, 0, bArr2, 2, a.length);
+            obj.c(bArr2);
+            return obj;
         }
+        obj.c(bArr);
+        return obj;
     }
 
-    @Override
-    public final Activity e() {
-        return getActivity();
-    }
-
-    @Override
-    public final void onActivityResult(int i, int i2, Intent intent) {
-        super.onActivityResult(i, i2, intent);
-        for (u96 u96Var : ((Map) this.a.b).values()) {
-            u96Var.onActivityResult(i, i2, intent);
+    public final int b() {
+        byte[] bArr = this.g;
+        if (bArr != null && bArr.length >= 2) {
+            return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
         }
+        return 1005;
     }
 
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a.b(bundle);
-    }
-
-    @Override
-    public final void onDestroy() {
-        super.onDestroy();
-        mn8 mn8Var = this.a;
-        mn8Var.a = (byte) 5;
-        for (u96 u96Var : ((Map) mn8Var.b).values()) {
-            u96Var.onDestroy();
+    public final void c(byte[] bArr) {
+        if (bArr != null && bArr.length == 0) {
+            bArr = null;
         }
+        this.g = bArr;
     }
 
-    @Override
-    public final void onResume() {
-        super.onResume();
-        mn8 mn8Var = this.a;
-        mn8Var.a = (byte) 3;
-        for (u96 u96Var : ((Map) mn8Var.b).values()) {
-            u96Var.onResume();
+    public final String toString() {
+        String str;
+        String str2;
+        String str3;
+        String str4;
+        int length;
+        StringBuilder s = nk4.s("WebSocketFrame(FIN=");
+        String str5 = "0";
+        if (!this.a) {
+            str = "0";
+        } else {
+            str = "1";
         }
-    }
-
-    @Override
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        this.a.c(bundle);
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        mn8 mn8Var = this.a;
-        mn8Var.a = (byte) 2;
-        for (u96 u96Var : ((Map) mn8Var.b).values()) {
-            u96Var.onStart();
+        s.append(str);
+        s.append(",RSV1=");
+        if (!this.b) {
+            str2 = "0";
+        } else {
+            str2 = "1";
         }
-    }
-
-    @Override
-    public final void onStop() {
-        super.onStop();
-        mn8 mn8Var = this.a;
-        mn8Var.a = (byte) 4;
-        for (u96 u96Var : ((Map) mn8Var.b).values()) {
-            u96Var.onStop();
+        s.append(str2);
+        s.append(",RSV2=");
+        if (!this.c) {
+            str3 = "0";
+        } else {
+            str3 = "1";
         }
+        s.append(str3);
+        s.append(",RSV3=");
+        if (this.d) {
+            str5 = "1";
+        }
+        s.append(str5);
+        s.append(",Opcode=");
+        int i = this.e;
+        SecureRandom secureRandom = rs7.a;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    switch (i) {
+                        case 8:
+                            str4 = "CLOSE";
+                            break;
+                        case 9:
+                            str4 = "PING";
+                            break;
+                        case 10:
+                            str4 = "PONG";
+                            break;
+                        default:
+                            if (1 <= i && i <= 7) {
+                                str4 = String.format("DATA(0x%X)", Integer.valueOf(i));
+                                break;
+                            } else if (8 <= i && i <= 15) {
+                                str4 = String.format("CONTROL(0x%X)", Integer.valueOf(i));
+                                break;
+                            } else {
+                                str4 = String.format("0x%X", Integer.valueOf(i));
+                                break;
+                            }
+                            break;
+                    }
+                } else {
+                    str4 = "BINARY";
+                }
+            } else {
+                str4 = "TEXT";
+            }
+        } else {
+            str4 = "CONTINUATION";
+        }
+        s.append(str4);
+        s.append(",Length=");
+        byte[] bArr = this.g;
+        if (bArr == null) {
+            length = 0;
+        } else {
+            length = bArr.length;
+        }
+        s.append(length);
+        int i2 = this.e;
+        String str6 = null;
+        if (i2 != 1) {
+            if (i2 != 2) {
+                if (i2 == 8) {
+                    s.append(",CloseCode=");
+                    s.append(b());
+                    s.append(",Reason=");
+                    byte[] bArr2 = this.g;
+                    if (bArr2 != null && bArr2.length >= 3) {
+                        try {
+                            str6 = new String(bArr2, 2, bArr2.length - 2, "UTF-8");
+                        } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
+                        }
+                    }
+                    if (str6 == null) {
+                        s.append("null");
+                    } else {
+                        wz8.A("\"", str6, "\"", s);
+                    }
+                }
+            } else {
+                s.append(",Payload=");
+                if (this.g == null) {
+                    s.append("null");
+                } else if (this.b) {
+                    s.append("compressed");
+                } else {
+                    int i3 = 0;
+                    while (true) {
+                        byte[] bArr3 = this.g;
+                        if (i3 < bArr3.length) {
+                            s.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
+                            i3++;
+                        } else if (bArr3.length != 0) {
+                            s.setLength(s.length() - 1);
+                        }
+                    }
+                }
+            }
+        } else {
+            s.append(",Payload=");
+            if (this.g == null) {
+                s.append("null");
+            } else if (this.b) {
+                s.append("compressed");
+            } else {
+                s.append("\"");
+                byte[] bArr4 = this.g;
+                if (bArr4 != null) {
+                    try {
+                        str6 = new String(bArr4, 0, bArr4.length, "UTF-8");
+                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
+                    }
+                }
+                s.append(str6);
+                s.append("\"");
+            }
+        }
+        s.append(")");
+        return s.toString();
     }
 }

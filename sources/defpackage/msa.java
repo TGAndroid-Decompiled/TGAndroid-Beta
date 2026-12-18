@@ -1,4 +1,3 @@
 package defpackage;
-public interface msa {
-    void R();
+public final class msa extends p2 {
 }

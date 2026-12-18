@@ -1,17 +1,63 @@
 package defpackage;
-public final class ake implements iz7 {
-    public static final ake a = new Object();
+
+import java.util.AbstractList;
+import java.util.ArrayList;
+public final class ake extends j0e {
+    public static final ake c;
+    public final ArrayList b;
 
     static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)));
+        ake akeVar = new ake(new ArrayList(10));
+        c = akeVar;
+        akeVar.a = false;
+    }
+
+    public ake(ArrayList arrayList) {
+        this.b = arrayList;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final void add(int i, Object obj) {
+        f();
+        this.b.add(i, obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final Object get(int i) {
+        return this.b.get(i);
+    }
+
+    @Override
+    public final oae h(int i) {
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            ArrayList arrayList2 = new ArrayList(i);
+            arrayList2.addAll(arrayList);
+            return new ake(arrayList2);
         }
-        throw new ClassCastException();
+        ce8.d();
+        return null;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        f();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        return remove;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        f();
+        Object obj2 = this.b.set(i, obj);
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
     }
 }

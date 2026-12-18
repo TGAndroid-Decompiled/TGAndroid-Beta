@@ -1,12 +1,30 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-public abstract class yv7 {
-    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
-        if (bool.booleanValue()) {
-            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
+import android.content.Context;
+import android.view.View;
+public final class yv7 extends yqc {
+    public static final int b = 0;
+
+    static {
+        yqc.h(new yqc());
+    }
+
+    @Override
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        zv7 zv7Var = (zv7) view;
+        zv7Var.a(zqcVar.d, zqcVar.A, (aqb) zqcVar.H);
+        zv7Var.b(zqcVar.e, false);
+        boolean z2 = zqcVar.f;
+        if (zv7Var.h != z2) {
+            zv7Var.h = z2;
+            zv7Var.J.a(z2);
+            zv7Var.invalidate();
         }
-        return mediaStyle;
+        zv7Var.setOnCheckboxClick(zqcVar.E);
+    }
+
+    @Override
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new zv7(context, f6cVar);
     }
 }

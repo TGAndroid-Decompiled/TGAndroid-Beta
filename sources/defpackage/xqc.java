@@ -1,73 +1,152 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-import java.util.ArrayList;
-public final class xqc extends AsyncTask {
-    public int a = 0;
-    public final Paint b = new Paint(3);
-    public final arc c;
+import android.view.animation.DecelerateInterpolator;
+public final class xqc extends ujb {
+    public final int a = ztc.w0;
+    public boolean b = false;
+    public final float[] c = new float[3];
+    public final float[] d = {0.0f, 150.0f, 300.0f};
+    public final float[] e = {0.0f, 0.0f, 0.0f};
+    public long f = 0;
+    public boolean g = false;
+    public final DecelerateInterpolator h = new DecelerateInterpolator();
+    public boolean i;
+    public final Paint j;
 
-    public xqc(arc arcVar) {
-        this.c = arcVar;
+    public xqc(boolean z) {
+        if (z) {
+            this.j = new Paint(1);
+        }
     }
 
     @Override
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        arc arcVar = this.c;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = arcVar.E.getFrameAtTime(arcVar.I * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
+    public final void b(int i) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColor(i);
+        }
+    }
+
+    @Override
+    public final void c(boolean z) {
+        this.b = z;
+    }
+
+    @Override
+    public final void d() {
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int M;
+        int i;
+        int i2 = getBounds().left;
+        if (this.b) {
+            M = cm.M(8.5f);
+            i = getBounds().top;
+        } else {
+            M = cm.M(9.3f);
+            i = getBounds().top;
+        }
+        int i3 = M + i;
+        Paint paint = this.j;
+        if (paint == null) {
+            paint = j6c.a2;
+            paint.setAlpha(255);
+        }
+        float f = i3;
+        float[] fArr = this.c;
+        canvas.drawCircle(cm.M(3.0f) + i2, f, fArr[0] * cm.p, paint);
+        canvas.drawCircle(cm.M(9.0f) + i2, f, fArr[1] * cm.p, paint);
+        canvas.drawCircle(cm.M(15.0f) + i2, f, fArr[2] * cm.p, paint);
+        f();
+    }
+
+    @Override
+    public final void e() {
+        for (int i = 0; i < 3; i++) {
+            this.e[i] = 0.0f;
+            this.c[i] = 1.33f;
+        }
+        float[] fArr = this.d;
+        fArr[0] = 0.0f;
+        fArr[1] = 150.0f;
+        fArr[2] = 300.0f;
+        this.g = false;
+    }
+
+    public final void f() {
+        if (this.g) {
+            if (v18.f(this.a).g() && !this.i) {
+                cm.g3(new noc(this, (byte) 1), 100L);
+                return;
             }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime != null) {
-                        Bitmap createBitmap = Bitmap.createBitmap(arcVar.J, arcVar.K, frameAtTime.getConfig());
-                        Canvas canvas = new Canvas(createBitmap);
-                        float max = Math.max(arcVar.J / frameAtTime.getWidth(), arcVar.K / frameAtTime.getHeight());
-                        int width = (int) (frameAtTime.getWidth() * max);
-                        int height = (int) (frameAtTime.getHeight() * max);
-                        Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
-                        int i = arcVar.J;
-                        int i2 = arcVar.K;
-                        canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
-                        frameAtTime.recycle();
-                        return createBitmap;
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.f;
+            this.f = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            for (int i = 0; i < 3; i++) {
+                float[] fArr = this.e;
+                float f = fArr[i] + ((float) j);
+                fArr[i] = f;
+                float[] fArr2 = this.d;
+                float f2 = f - fArr2[i];
+                int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
+                float[] fArr3 = this.c;
+                if (i2 > 0) {
+                    int i3 = (f2 > 320.0f ? 1 : (f2 == 320.0f ? 0 : -1));
+                    DecelerateInterpolator decelerateInterpolator = this.h;
+                    if (i3 <= 0) {
+                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
+                    } else if (f2 <= 640.0f) {
+                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
+                    } else if (f2 >= 800.0f) {
+                        fArr[i] = 0.0f;
+                        fArr2[i] = 0.0f;
+                        fArr3[i] = 1.33f;
+                    } else {
+                        fArr3[i] = 1.33f;
                     }
-                    return frameAtTime;
+                } else {
+                    fArr3[i] = 1.33f;
                 }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                cg4.g(e, true);
-                return bitmap;
             }
+            a();
         }
-        return null;
     }
 
     @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (!isCancelled()) {
-            arc arcVar = this.c;
-            ArrayList arrayList = arcVar.G;
-            ?? obj2 = new Object();
-            obj2.a = bitmap;
-            arrayList.add(obj2);
-            arcVar.invalidate();
-            int i = this.a;
-            if (i < arcVar.L) {
-                arcVar.d(i + 1);
-            }
+    public final int getIntrinsicHeight() {
+        return cm.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return cm.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColorFilter(colorFilter);
         }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

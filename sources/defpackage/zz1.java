@@ -1,7 +1,16 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class zz1 {
-    public String a;
-    public ArrayList b;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class zz1 implements View.OnKeyListener {
+    public final ChatActivityEnterView a;
+
+    public zz1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
+    }
+
+    @Override
+    public final boolean onKey(android.view.View r5, int r6, android.view.KeyEvent r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zz1.onKey(android.view.View, int, android.view.KeyEvent):boolean");
+    }
 }

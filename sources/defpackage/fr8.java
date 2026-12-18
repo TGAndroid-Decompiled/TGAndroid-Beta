@@ -1,55 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class fr8 extends yd2 {
-    public final byte je;
-    public final int ke;
-    public final int le;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.SurfaceView;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class fr8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final View b;
+    public final PhotoViewer c;
 
-    public fr8(Context context, int i, cyb cybVar, int i2, int i3, byte b) {
-        super(context, i, false, null, cybVar);
-        this.je = b;
-        this.ke = i2;
-        this.le = i3;
+    public fr8(PhotoViewer photoViewer, View view, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = view;
     }
 
     @Override
-    public final void i1(Canvas canvas) {
-        switch (this.je) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        View view = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
             case 0:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.i1(canvas);
+                photoViewer.E3 = false;
+                photoViewer.l4.run();
+                cm.g3(new ik8(this, view, (byte) 9), 100L);
                 return;
             default:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.i1(canvas);
+                photoViewer.E3 = false;
+                view.setOutlineProvider(null);
+                ImageView imageView = photoViewer.A3;
+                if (imageView != null) {
+                    imageView.setOutlineProvider(null);
+                }
+                ks8 ks8Var = photoViewer.I2;
+                if (ks8Var != null) {
+                    ks8Var.setOutlineProvider(null);
+                }
+                SurfaceView surfaceView = photoViewer.G2;
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(0);
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.je) {
-            case 0:
-                setMeasuredDimension(this.ke, this.le);
-                return;
-            default:
-                setMeasuredDimension(this.ke, this.le);
-                return;
-        }
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        byte b = this.je;
-    }
-
-    private final void m4(boolean z) {
-    }
-
-    private final void n4(boolean z) {
     }
 }

@@ -1,170 +1,80 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.ThemeEditorView;
-import org.telegram.ui.Components.s;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.ShareActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class bj8 implements DialogInterface.OnDismissListener {
+public final class bj8 implements yvc {
     public final byte a;
-    public final Object b;
+    public final cj8 b;
 
-    public bj8(Object obj, byte b) {
+    public bj8(cj8 cj8Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = cj8Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        gb9 gb9Var;
+    public final void a(Object obj) {
+        TL_stars.StarGift starGift;
+        int i;
+        jj8 jj8Var;
+        oj8 oj8Var;
+        jj8 jj8Var2;
         byte b = this.a;
-        Object obj = this.b;
+        cj8 cj8Var = this.b;
         switch (b) {
             case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                ((PhotoViewer) obj).Q1 = null;
+                Integer num = (Integer) obj;
+                jj8 jj8Var3 = cj8Var.e;
+                if (num.intValue() == 0) {
+                    starGift = null;
+                } else {
+                    starGift = (TL_stars.StarGift) jj8Var3.Q.get(num);
+                }
+                jj8Var3.O = starGift;
+                qj8 qj8Var = jj8Var3.t0;
+                ys9 ys9Var = jj8Var3.N;
+                if (starGift == null) {
+                    if (ys9Var != null) {
+                        ys9Var.i();
+                        jj8Var3.N = null;
+                    }
+                } else if (ys9Var == null || !ys9Var.k(starGift.id)) {
+                    i = ((e) qj8Var).currentAccount;
+                    ys9 ys9Var2 = new ys9(i, jj8Var3.O.id, new bj8(cj8Var, (byte) 2));
+                    ys9Var2.x = true;
+                    jj8Var3.N = ys9Var2;
+                    ys9Var2.q(false);
+                }
+                jj8Var3.e();
+                if (qj8Var.M.getCurrentPosition() == 1) {
+                    jj8Var = qj8Var.n;
+                } else {
+                    jj8Var = qj8Var.h;
+                }
+                jj8Var.d();
                 return;
             case 1:
-                hu8 hu8Var = (hu8) obj;
-                gc4 gc4Var = hu8Var.i2;
-                if (gc4Var != null) {
-                    gc4Var.setDialogVisible(false);
+                jj8 jj8Var4 = cj8Var.e;
+                jj8Var4.h = ((Integer) obj).intValue();
+                jj8Var4.r = null;
+                jj8Var4.s = null;
+                jj8Var4.M = null;
+                jj8Var4.j(true);
+                jj8Var4.i();
+                jj8Var4.f(true);
+                ij8 ij8Var = jj8Var4.H;
+                if (ij8Var != null) {
+                    ij8Var.invalidate();
                 }
-                hu8Var.h2.setPaused(false);
-                return;
-            case 2:
-                PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) obj;
-                boolean g = privacyControlActivity.u0.g();
-                gb9 gb9Var2 = privacyControlActivity.v0;
-                if (!g) {
-                    gb9Var2.L(86);
-                    privacyControlActivity.w0.e.d();
-                    return;
-                }
-                gb9Var2.J(0, false, false);
-                return;
-            case 3:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                RectF rectF = ProfileActivity.s7;
-                boolean g2 = profileActivity.r0.g();
-                gb9 gb9Var3 = profileActivity.V;
-                if (!g2) {
-                    gb9Var3.L(86);
-                    profileActivity.W.L(86);
-                    yx8 yx8Var = profileActivity.a0;
-                    if (yx8Var != null) {
-                        vx8 i = yx8.i(14, yx8Var.a);
-                        if (i != null && (gb9Var = i.k) != null) {
-                            gb9Var.start();
-                        }
-                    } else {
-                        profileActivity.s.d();
-                    }
-                    avb avbVar = profileActivity.N2;
-                    if (avbVar != null) {
-                        avbVar.getImageView().d();
-                        return;
-                    }
-                    return;
-                }
-                gb9Var3.J(0, false, false);
-                profileActivity.W.J(0, false, false);
-                return;
-            case 4:
-                bm.w1((s52) obj);
-                return;
-            case 5:
-                ((wp9) obj).P0 = null;
-                return;
-            case 6:
-                bm.w1((i5a) obj);
-                return;
-            case 7:
-                ((paa) obj).w(0.0f);
-                return;
-            case 8:
-                ShareActivity shareActivity = (ShareActivity) obj;
-                int i2 = ShareActivity.b;
-                if (!shareActivity.isFinishing()) {
-                    shareActivity.finish();
-                }
-                shareActivity.a = null;
-                return;
-            case 9:
-                ((dra) obj).run();
-                return;
-            case 10:
-                ((fk9) obj).run();
-                return;
-            case 11:
-                smb smbVar = (smb) obj;
-                if (dialogInterface == smbVar.v0) {
-                    smbVar.v0 = null;
-                    smbVar.U();
-                    return;
-                }
-                return;
-            case 12:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                themeActivity.r = null;
-                themeActivity.h = null;
-                themeActivity.n = null;
-                return;
-            case 13:
-                ThemeEditorView themeEditorView = ((s) obj).d;
-                themeEditorView.n = null;
-                if (themeEditorView.d != null) {
-                    bm.v3(themeEditorView.j, themeEditorView.c, themeEditorView.i);
-                    try {
-                        themeEditorView.j.addView(themeEditorView.c, themeEditorView.i);
-                        themeEditorView.e();
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                return;
-            case 14:
-                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj;
-                twoStepVerificationActivity.getNotificationCenter().k(56, new Object[0]);
-                twoStepVerificationActivity.finishFragment();
-                return;
-            case 15:
-                ((avc) obj).u0.b();
-                return;
-            case 16:
-                tlc tlcVar = (tlc) obj;
-                if (tlcVar != null) {
-                    tlcVar.run();
-                    return;
-                }
-                return;
-            case 17:
-                TLRPC.User user = (TLRPC.User) obj;
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new x4d(user));
+                qj8 qj8Var2 = jj8Var4.t0;
+                jj8 jj8Var5 = qj8Var2.n;
+                if (jj8Var5 != null && (oj8Var = jj8Var5.a) != null && (jj8Var2 = qj8Var2.h) != null) {
+                    oj8Var.a(jj8Var2.h);
                     return;
                 }
                 return;
             default:
-                x4d x4dVar = (x4d) obj;
-                EditTextBoldCursor editTextBoldCursor = x4dVar.I;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    bm.H3(x4dVar.I);
-                    return;
-                }
+                Boolean bool = (Boolean) obj;
+                cj8Var.e.d();
                 return;
         }
     }

@@ -1,45 +1,10 @@
 package defpackage;
+public interface wwb {
+    public static final e4g E = new e4g((byte) 27);
 
-import android.animation.ValueAnimator;
-public final class wwb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final xwb b;
+    ywb M(ew4 ew4Var);
 
-    public wwb(xwb xwbVar, byte b) {
-        this.a = b;
-        this.b = xwbVar;
-    }
+    int b1(ew4 ew4Var);
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xwb xwbVar = this.b;
-        switch (b) {
-            case 0:
-                xwbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xwbVar.invalidate();
-                return;
-            case 1:
-                xwbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xwbVar.invalidate();
-                return;
-            case 2:
-                xwbVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xwbVar.invalidate();
-                return;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xwbVar.s = floatValue;
-                xwbVar.x = (int) ((xwbVar.h * floatValue) + 0.0f);
-                xwbVar.invalidate();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xwbVar.w = floatValue2;
-                int i = xwbVar.r;
-                xwbVar.y = i + ((int) Math.ceil((xwbVar.n - i) * floatValue2));
-                xwbVar.invalidate();
-                return;
-        }
-    }
+    boolean s(ew4 ew4Var);
 }

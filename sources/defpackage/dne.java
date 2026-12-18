@@ -1,15 +1,15 @@
 package defpackage;
-public final class dne implements iz7 {
+public final class dne implements j58 {
     public static final dne a = new Object();
 
     static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
+            k58 k58Var = (k58) obj2;
             throw null;
         }
         throw new ClassCastException();

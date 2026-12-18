@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class v13 {
+
+import java.io.IOException;
+public final class v13 extends IOException {
 }

@@ -1,29 +1,46 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class we5 extends AnimatorListenerAdapter {
+import j$.util.function.Predicate$CC;
+import java.util.function.Predicate;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class we5 implements Predicate {
     public final byte a;
-    public final xf5 b;
+    public final TL_wallet.tonConnectSession b;
 
-    public we5(xf5 xf5Var, byte b) {
+    public we5(TL_wallet.tonConnectSession tonconnectsession, byte b) {
         this.a = b;
-        this.b = xf5Var;
+        this.b = tonconnectsession;
+    }
+
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xf5 xf5Var = this.b;
-        switch (b) {
+    public final boolean test(Object obj) {
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
+        switch (this.a) {
             case 0:
-                xf5Var.K1.setVisibility(4);
-                xf5Var.L1.setVisibility(4);
-                xf5Var.J1.setVisibility(4);
-                return;
+                if (tonconnectsession.id == this.b.id) {
+                    return true;
+                }
+                return false;
             default:
-                xf5Var.W1 = null;
-                return;
+                if (tonconnectsession.id == this.b.id) {
+                    return true;
+                }
+                return false;
         }
     }
 }

@@ -1,74 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public final class lk8 extends dh9 {
-    public final float k;
-    public final LinearInterpolator i = new LinearInterpolator();
-    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
-    public int l = 0;
-    public int m = 0;
+import org.telegram.tgnet.tl.TL_stories;
+public final class lk8 implements yvc {
+    public final byte a;
+    public final xl8 b;
 
-    public lk8(Context context) {
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+    public lk8(xl8 xl8Var, byte b) {
+        this.a = b;
+        this.b = xl8Var;
     }
 
     @Override
-    public final PointF a(int i) {
-        sg9 sg9Var = this.c;
-        if (sg9Var instanceof qb6) {
-            return ((qb6) sg9Var).D0(i);
-        }
-        return null;
-    }
-
-    @Override
-    public final void d(int i, int i2, ch9 ch9Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        int i5 = 0;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i6 = this.m;
-        int i7 = i6 - i2;
-        if (i6 * i7 > 0) {
-            i5 = i7;
-        }
-        this.m = i5;
-        if (i4 == 0 && i5 == 0) {
-            PointF a = a(this.a);
-            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-                dh9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                ch9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+    public final void a(Object obj) {
+        byte b = this.a;
+        xl8 xl8Var = this.b;
+        switch (b) {
+            case 0:
+                xl8Var.getClass();
+                xl8Var.o3 = ((Long) obj).longValue();
+                rk8 rk8Var = xl8Var.F1;
+                if (rk8Var != null) {
+                    rk8Var.P(true);
+                    xl8Var.F1.K2();
+                }
+                xl8Var.b0(true);
                 return;
-            }
-            ch9Var.d = this.a;
-            h();
+            default:
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus == null) {
+                    kub kubVar = xl8Var.n0;
+                    if (kubVar != null) {
+                        kubVar.n1 = false;
+                        kubVar.U();
+                        return;
+                    }
+                    return;
+                }
+                xl8Var.m3 = tL_premium_boostsStatus;
+                ep7.s1(xl8Var.g2).G0().b(xl8Var.f1, tL_premium_boostsStatus, new cd5(xl8Var, tL_premium_boostsStatus, (byte) 21));
+                return;
         }
-    }
-
-    @Override
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
-    }
-
-    @Override
-    public final void g(android.view.View r8, defpackage.ch9 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lk8.g(android.view.View, ch9):void");
-    }
-
-    @Override
-    public final void e() {
     }
 }

@@ -1,56 +1,34 @@
 package defpackage;
+public final class gt4 implements Runnable {
+    public final byte a;
+    public final nt4 b;
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Handler;
-import android.view.View;
-import android.view.Window;
-public final class gt4 extends qye implements fsc, aa6, v2a, mu4 {
-    public final Activity a;
-    public final Context b;
-    public final Handler c;
-    public final ju4 d;
-    public final ht4 e;
-
-    public gt4(ht4 ht4Var) {
-        this.e = ht4Var;
-        Handler handler = new Handler();
-        this.a = ht4Var;
-        this.b = ht4Var;
-        this.c = handler;
-        this.d = new iu4();
+    public gt4(nt4 nt4Var, byte b) {
+        this.a = b;
+        this.b = nt4Var;
     }
 
     @Override
-    public final View b(int i) {
-        return this.e.findViewById(i);
-    }
-
-    @Override
-    public final boolean c() {
-        Window window = this.e.getWindow();
-        if (window != null && window.peekDecorView() != null) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        nt4 nt4Var = this.b;
+        switch (b) {
+            case 0:
+                nt4Var.t();
+                if (nt4Var.b.g()) {
+                    cm.g3(this, 500L);
+                    return;
+                }
+                return;
+            default:
+                if (nt4Var.b.A()) {
+                    cm.g3(this, 1500L);
+                    return;
+                }
+                nt4Var.y = false;
+                nt4Var.q(false);
+                nt4Var.A = false;
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final esc f() {
-        return this.e.f();
-    }
-
-    @Override
-    public final op g() {
-        return (op) this.e.e.d;
-    }
-
-    @Override
-    public final ca6 m() {
-        return this.e.L;
-    }
-
-    @Override
-    public final void a() {
     }
 }

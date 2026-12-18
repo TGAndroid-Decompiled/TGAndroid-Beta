@@ -1,22 +1,13 @@
 package defpackage;
+public final class qp2 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public Object e;
+    public int f;
 
-import java.lang.reflect.Field;
-import java.util.Collections;
-import java.util.Map;
-public abstract class qp2 {
-    public static final Map a;
-
-    static {
-        Map map;
-        try {
-            Field declaredField = po5.class.getDeclaredField("a");
-            declaredField.setAccessible(true);
-            map = (Map) declaredField.get(null);
-        } catch (Throwable th) {
-            Map map2 = Collections.EMPTY_MAP;
-            th.printStackTrace();
-            map = map2;
-        }
-        a = map;
+    public final rp2 a() {
+        return new rp2(this.a, this.b, this.c, (byte[]) this.e, this.d, this.f);
     }
 }

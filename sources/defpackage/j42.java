@@ -1,38 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class j42 implements Runnable {
-    public final byte a;
-    public final k42 b;
-    public final String c;
-    public final int d;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class j42 extends FragmentContextView {
+    public final FrameLayout a1;
+    public final n42 b1;
 
-    public j42(k42 k42Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = k42Var;
-        this.c = str;
-        this.d = i;
+    public j42(n42 n42Var, Context context, e eVar, FrameLayout frameLayout, f6c f6cVar, FrameLayout frameLayout2) {
+        super(context, eVar, frameLayout, false, f6cVar);
+        this.b1 = n42Var;
+        this.a1 = frameLayout2;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                k42 k42Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                k42Var.getClass();
-                bm.f3(new j42(k42Var, str, i, (byte) 1));
-                return;
-            default:
-                k42 k42Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                k42Var2.getClass();
-                int i3 = ilc.t0;
-                Utilities.g.b(new r01(k42Var2, str2, new ArrayList(by2.r(i3).Z.values()), new ArrayList(by2.r(i3).f0), i3, i2));
-                return;
+    public final void setVisibility(int i) {
+        boolean z;
+        ep3 ep3Var = this.b1.R;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        ep3Var.j(this.a1, z, true);
     }
 }

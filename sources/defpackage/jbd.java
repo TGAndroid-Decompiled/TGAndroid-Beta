@@ -1,53 +1,31 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Picture;
-public final class jbd extends kbd {
-    public final Picture e;
-    public boolean f;
+import android.content.Context;
+import android.view.View;
+public final class jbd extends hcd {
+    public final vbd q0;
 
-    public jbd(int i, int i2, int i3, int i4) {
-        super(i, i2, i3, i4);
-        this.e = new Picture();
+    public jbd(vbd vbdVar, Context context) {
+        super(context);
+        this.q0 = vbdVar;
     }
 
     @Override
-    public final Canvas a() {
-        this.f = true;
-        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
-    }
-
-    @Override
-    public final void b() {
-        if (this.f) {
-            d();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        vbd vbdVar = this.q0;
+        if (vbdVar.r > 0 && getMeasuredHeight() > vbdVar.r) {
+            int paddingRight = getPaddingRight() + getPaddingLeft();
+            int paddingBottom = getPaddingBottom() + getPaddingTop();
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, vbdVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
         }
     }
 
     @Override
-    public final void c(Canvas canvas, float f) {
-        Canvas canvas2;
-        int save;
-        if (!this.f && f > 0.0f) {
-            int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-            int i2 = this.b;
-            int i3 = this.a;
-            if (i < 0) {
-                canvas2 = canvas;
-                save = canvas2.saveLayerAlpha(i3, i2, this.c, this.d, Math.round(f * 255.0f));
-            } else {
-                canvas2 = canvas;
-                save = canvas2.save();
-            }
-            canvas2.translate(i3, i2);
-            canvas2.drawPicture(this.e);
-            canvas2.restoreToCount(save);
-        }
-    }
-
-    @Override
-    public final void d() {
-        this.e.endRecording();
-        this.f = false;
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        vbd vbdVar = this.q0;
+        vbdVar.k1(vbdVar.I0);
+        vbdVar.l1(fArr);
     }
 }

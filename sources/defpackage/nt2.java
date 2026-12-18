@@ -1,41 +1,42 @@
 package defpackage;
+public final class nt2 implements v03 {
+    public static final nt2 b = new nt2((byte) 0);
+    public static final nt2 c = new nt2((byte) 1);
+    public final byte a;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
-public final class nt2 extends kt2 {
-    public final ama d;
-    public final ama e;
-
-    public nt2() {
-        super((byte) 0);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.d = new ama(tileMode);
-        this.e = new ama(tileMode);
+    public nt2(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final void H(Canvas canvas, i6d i6dVar) {
-        Paint paint = (Paint) this.a;
-        boolean f = f(i6dVar.k, i6dVar);
-        Bitmap bitmap = i6dVar.h;
-        ama amaVar = this.d;
-        boolean c = f | amaVar.c(bitmap);
-        Bitmap d = i6dVar.d();
-        ama amaVar2 = this.e;
-        boolean c2 = c | amaVar2.c(d);
-        BitmapShader bitmapShader = amaVar.d;
-        Matrix matrix = i6dVar.c;
-        bitmapShader.setLocalMatrix(matrix);
-        amaVar2.d.setLocalMatrix(matrix);
-        if (c2 || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(amaVar.d, new ComposeShader(amaVar2.d, ((ama) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
+    public final i13 getContext() {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return o84.a;
         }
-        c(canvas, i6dVar);
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "This continuation is already complete";
+            default:
+                return super.toString();
+        }
+    }
+
+    private final void a(Object obj) {
     }
 }

@@ -1,29 +1,26 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-public final class hx9 {
-    public final int a;
-    public final int b;
+public final class hx9 implements Runnable {
+    public final byte a;
+    public final ky9 b;
     public final int c;
     public final int d;
-    public final int e;
-    public final Object f;
 
-    public hx9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = i5;
-        this.f = bArr;
-        this.e = i6;
+    public hx9(ky9 ky9Var, int i, int i2, byte b) {
+        this.a = b;
+        this.b = ky9Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    public hx9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = byteBuffer;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.b2(this.c, this.d);
+                return;
+            default:
+                this.b.n4(this.c, this.d);
+                return;
+        }
     }
 }

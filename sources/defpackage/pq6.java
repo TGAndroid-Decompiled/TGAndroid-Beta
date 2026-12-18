@@ -1,48 +1,42 @@
 package defpackage;
+public final class pq6 implements Runnable {
+    public final byte a = 1;
+    public final ut6 b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pq6 implements oc6 {
-    public final yq6 a;
-
-    public pq6(yq6 yq6Var) {
-        this.a = yq6Var;
+    public pq6(ut6 ut6Var, int i, boolean z, boolean z2) {
+        this.b = ut6Var;
+        this.c = i;
+        this.d = z;
+        this.e = z2;
     }
 
     @Override
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        this.a.k0(tL_chatInviteExported);
-    }
-
-    @Override
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        yq6 yq6Var = this.a;
-        ArrayList arrayList = yq6Var.j0;
-        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
-            yq6Var.g0(tL_chatInviteExported2);
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
-                    if (tL_chatInviteExported2.revoked) {
-                        qq6 m0 = yq6Var.m0();
-                        arrayList.remove(i);
-                        yq6Var.k0.add(0, tL_chatInviteExported2);
-                        yq6Var.o0(m0);
-                        return;
-                    }
-                    arrayList.set(i, tL_chatInviteExported2);
-                    yq6Var.p0(true);
-                    return;
-                }
-            }
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.e;
+        boolean z2 = this.d;
+        boolean z3 = this.c;
+        ut6 ut6Var = this.b;
+        switch (b) {
+            case 0:
+                ut6Var.U1(z3, z2, z);
+                return;
+            default:
+                boolean z4 = ut6Var.N;
+                ut6Var.N = z3;
+                ut6Var.U1(z2, z, true);
+                ut6Var.N = z4;
+                return;
         }
     }
 
-    @Override
-    public final void c(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
-            bm.g3(new qo6(this, tLObject, (byte) 2), 200L);
-        }
+    public pq6(ut6 ut6Var, boolean z, boolean z2, boolean z3) {
+        this.b = ut6Var;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

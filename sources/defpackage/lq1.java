@@ -1,69 +1,71 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.view.View;
+import java.io.Serializable;
 import java.util.ArrayList;
-public final class lq1 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final mf0 c;
-    public final fw1 d;
-    public final yva e;
-    public final boolean f;
-    public final uv1 h;
-    public final gw1 n;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class lq1 implements View.OnClickListener {
+    public final byte a;
+    public final zw1 b;
+    public final int c;
+    public final ArrayList d;
+    public final String e;
+    public final String f;
+    public final Serializable h;
+    public final TLRPC.InputPeer n;
+    public final int[] r;
+    public final boolean s;
+    public final kq1 w;
+    public final Object x;
 
-    public lq1(gw1 gw1Var, boolean z, boolean z2, mf0 mf0Var, fw1 fw1Var, yva yvaVar, boolean z3, uv1 uv1Var) {
-        this.n = gw1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = mf0Var;
-        this.d = fw1Var;
-        this.e = yvaVar;
-        this.f = z3;
-        this.h = uv1Var;
+    public lq1(zw1 zw1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, TLRPC.InputPeer inputPeer, int[] iArr, CharSequence charSequence, boolean z, kq1 kq1Var) {
+        this.a = (byte) 2;
+        this.b = zw1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.h = strArr;
+        this.e = str;
+        this.f = str2;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = charSequence;
+        this.s = z;
+        this.w = kq1Var;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        gw1 gw1Var = this.n;
-        gw1Var.W2[1] = null;
-        gw1Var.Q2[1].setTranslationY(0.0f);
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        Object[] objArr = this.n.W2;
-        if (animator.equals(objArr[1])) {
-            mf0 mf0Var = this.c;
-            boolean z = this.b;
-            boolean z2 = this.a;
-            if (!z2 && !z && mf0Var == null) {
-                objArr[1] = null;
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.x;
+        Serializable serializable = this.h;
+        switch (b) {
+            case 0:
+                this.b.y8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (TL_iv.RichMessage) obj, this.s, this.w);
                 return;
-            }
-            objArr[1] = new AnimatorSet();
-            objArr[1].setInterpolator(f73.h);
-            objArr[1].setDuration(360L);
-            ArrayList arrayList = new ArrayList();
-            if (z2) {
-                arrayList.add(ObjectAnimator.ofFloat(this.d, View.TRANSLATION_Y, 0.0f));
-            }
-            if (z) {
-                arrayList.add(ObjectAnimator.ofFloat(this.e, View.TRANSLATION_Y, 0.0f));
-            }
-            if (this.f) {
-                arrayList.add(ObjectAnimator.ofFloat(this.h, View.TRANSLATION_Y, 0.0f));
-            }
-            if (mf0Var != null) {
-                arrayList.add(ObjectAnimator.ofFloat(mf0Var, View.TRANSLATION_Y, 0.0f));
-            }
-            objArr[1].addListener(new o91(this, (byte) 7));
-            objArr[1].playTogether(arrayList);
-            objArr[1].start();
+            case 1:
+                this.b.z8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (CharSequence) obj, this.s, this.w);
+                return;
+            default:
+                boolean z = this.s;
+                kq1 kq1Var = this.w;
+                this.b.A8(this.c, this.d, (String[]) serializable, this.e, this.f, this.n, this.r, (CharSequence) obj, z, kq1Var);
+                return;
         }
+    }
+
+    public lq1(zw1 zw1Var, int i, ArrayList arrayList, String str, String str2, String str3, TLRPC.InputPeer inputPeer, int[] iArr, Object obj, boolean z, kq1 kq1Var, byte b) {
+        this.a = b;
+        this.b = zw1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = str;
+        this.f = str2;
+        this.h = str3;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = obj;
+        this.s = z;
+        this.w = kq1Var;
     }
 }

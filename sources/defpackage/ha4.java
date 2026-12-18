@@ -1,34 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-public final class ha4 extends vjc {
-    public final byte Q;
-
-    public ha4(gg9 gg9Var, Context context, int i, int i2, boolean z, vmc vmcVar, cyb cybVar, byte b) {
-        super(gg9Var, context, i, i2, z, vmcVar, cybVar);
-        this.Q = b;
-    }
-
-    @Override
-    public final boolean D(hh9 hh9Var) {
-        switch (this.Q) {
-            case 0:
-                return false;
-            default:
-                return super.D(hh9Var);
-        }
-    }
-
-    @Override
-    public final int I(int i) {
-        switch (this.Q) {
-            case 1:
-                if (i == gyb.c5) {
-                    return -15921907;
-                }
-                return gyb.u0(i, this.x);
-            default:
-                return super.I(i);
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+public final class ha4 extends ga4 {
+    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            TLRPC.TL_message b = ja4.b((TL_ephemeral.EphemeralMessage) obj);
+            int i4 = i;
+            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
+            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
+            ug7 ug7Var = new ug7(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
+            long B0 = ug7.B0(b);
+            if (i2 != 0) {
+                b.edit_date = i2;
+                b.flags |= 32768;
+            }
+            cu6 cu6Var = this.b;
+            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) cu6Var.f(B0);
+            if (tL_messages_messages == null) {
+                tL_messages_messages = new TLRPC.TL_messages_messages();
+                cu6Var.k(B0, tL_messages_messages);
+            }
+            tL_messages_messages.messages.add(b);
+            cu6 cu6Var2 = this.c;
+            ArrayList arrayList2 = (ArrayList) cu6Var2.f(B0);
+            if (arrayList2 == null) {
+                arrayList2 = ny6.q(cu6Var2, B0);
+            }
+            arrayList2.add(ug7Var);
+            i = i4;
+            concurrentHashMap = concurrentHashMap3;
+            concurrentHashMap2 = concurrentHashMap4;
         }
     }
 }

@@ -1,44 +1,31 @@
 package defpackage;
 
-import android.view.DisplayCutout;
-import android.view.WindowInsets;
-import j$.util.Objects;
-public class kdd extends jdd {
-    public kdd(rdd rddVar, WindowInsets windowInsets) {
-        super(rddVar, windowInsets);
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class kdd implements Runnable {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final FutureTask c;
+
+    public kdd(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
     @Override
-    public rdd a() {
-        return rdd.h(null, this.c.consumeDisplayCutout());
-    }
-
-    @Override
-    public cs3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
+    public final void run() {
+        byte b = this.a;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.U(atomicBoolean, futureTask);
+                return;
+            default:
+                WalletEngine2.G(atomicBoolean, futureTask);
+                return;
         }
-        return new cs3(displayCutout);
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof kdd)) {
-            return false;
-        }
-        kdd kddVar = (kdd) obj;
-        if (Objects.equals(this.c, kddVar.c) && Objects.equals(this.g, kddVar.g) && idd.B(this.h, kddVar.h)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public int hashCode() {
-        return this.c.hashCode();
     }
 }

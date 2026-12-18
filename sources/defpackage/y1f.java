@@ -1,4 +1,17 @@
 package defpackage;
-public final class y1f {
-    public final String a;
+public final class y1f implements j58 {
+    public static final y1f a = new Object();
+
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

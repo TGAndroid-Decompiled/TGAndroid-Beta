@@ -1,30 +1,52 @@
 package defpackage;
-public enum ure implements v3f {
-    UNRECOGNIZED(0),
-    CODE_128(1),
-    CODE_39(2),
-    CODE_93(3),
-    CODABAR(4),
-    DATA_MATRIX(5),
-    EAN_13(6),
-    EAN_8(7),
-    ITF(8),
-    QR_CODE(9),
-    UPC_A(10),
-    UPC_E(11),
-    PDF417(12),
-    AZTEC(13),
-    DATABAR(14),
-    TEZ_CODE(16);
-    
-    public final byte a;
+public final class ure extends odf {
+    private static final ure zzf;
+    private static volatile dmf zzg;
+    private int zzc;
+    private long zzd;
+    private long zze;
 
-    ure(int i) {
-        this.a = i;
+    static {
+        ?? odfVar = new odf();
+        zzf = odfVar;
+        odf.g(ure.class, odfVar);
     }
 
     @Override
-    public final String toString() {
-        return "<" + ure.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final Object d(int i) {
+        dmf dmfVar;
+        switch (mse.a[i - 1]) {
+            case 1:
+                return new odf();
+            case 2:
+                return new kdf(zzf);
+            case 3:
+                return new smf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဂ\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                dmf dmfVar2 = zzg;
+                if (dmfVar2 == null) {
+                    synchronized (ure.class) {
+                        dmf dmfVar3 = zzg;
+                        dmfVar = dmfVar3;
+                        if (dmfVar3 == null) {
+                            ?? obj = new Object();
+                            zzg = obj;
+                            dmfVar = obj;
+                        }
+                    }
+                    return dmfVar;
+                }
+                return dmfVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                hpd.a();
+                break;
+        }
+        return null;
     }
 }

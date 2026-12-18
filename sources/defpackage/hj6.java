@@ -1,40 +1,48 @@
 package defpackage;
+public final class hj6 extends x1 {
+    public final gj6 a = new bv6();
+    public final int b;
+    public boolean c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class hj6 extends View {
-    public final Drawable a;
-    public final ImageReceiver b;
-
-    public hj6(pj6 pj6Var, Context context) {
-        super(context);
-        this.a = getContext().getResources().getDrawable(2131231658).mutate();
-        ad0 ad0Var = new ad0((cyb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        ad0Var.q(pj6Var.getUserConfig().f());
-        imageReceiver.U(pj6Var.getUserConfig().f(), ad0Var, null);
+    public hj6(int i) {
+        this.b = i;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = bm.M(62.0f);
-        int M2 = bm.M(85.0f);
-        Drawable drawable = this.a;
-        drawable.setBounds(0, 0, M, M2);
-        drawable.draw(canvas);
-        int M3 = bm.M(62.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.q0(M3);
-        imageReceiver.i0(bm.M(6.0f), bm.M(6.0f), bm.M(50.0f), bm.M(50.0f));
-        imageReceiver.h(canvas, null);
+    public final boolean b(hm0 hm0Var) {
+        if (this.c) {
+            hm0 hm0Var2 = (hm0) ((bv6) this.a.b);
+            return true;
+        }
+        return true;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(85.0f), 1073741824));
+    public final hm0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final fo2 h(bv3 bv3Var) {
+        boolean z = false;
+        if (bv3Var.h) {
+            if (((bv6) this.a.c) != null) {
+                hm0 e = bv3Var.h().e();
+                this.c = ((e instanceof fd8) || (e instanceof gj6)) ? true : true;
+                return fo2.a(bv3Var.e);
+            }
+            return null;
+        }
+        int i = bv3Var.g;
+        int i2 = this.b;
+        if (i >= i2) {
+            return new fo2(-1, bv3Var.c + i2, false);
+        }
+        return null;
     }
 }

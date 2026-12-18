@@ -1,79 +1,97 @@
 package defpackage;
 
-import android.content.Context;
-import android.credentials.CreateCredentialRequest;
-import android.credentials.CredentialManager;
-import android.credentials.CredentialOption;
-import android.credentials.GetCredentialRequest;
-import android.graphics.drawable.Icon;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.text.TextUtils;
-import java.util.concurrent.Executor;
-public final class t53 implements e53 {
-    public final CredentialManager a;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class t53 implements RequestDelegate {
+    public final byte a;
+    public final v53 b;
+    public final f71 c;
 
-    public t53(Context context) {
-        context.getClass();
-        this.a = (CredentialManager) context.getSystemService("credential");
+    public t53(v53 v53Var, f71 f71Var, byte b) {
+        this.a = b;
+        this.b = v53Var;
+        this.c = f71Var;
     }
 
     @Override
-    public final boolean isAvailableOnDevice() {
-        if (Build.VERSION.SDK_INT >= 34 && this.a != null) {
-            return true;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final f71 f71Var = this.c;
+        final v53 v53Var = this.b;
+        switch (b) {
+            case 0:
+                cm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        f71 f71Var2 = f71Var;
+                        v53 v53Var2 = v53Var;
+                        switch (b2) {
+                            case 0:
+                                f71Var2.setLoading(false);
+                                if (tLObject2 != null && (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl)) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    v53Var2.V1 = groupcallstreamrtmpurl.url;
+                                    v53Var2.W1 = groupcallstreamrtmpurl.key;
+                                    v53Var2.X1 = new SpannableStringBuilder(v53Var2.W1);
+                                    v53Var2.Y1.O(true);
+                                    return;
+                                }
+                                return;
+                            default:
+                                f71Var2.setLoading(false);
+                                if (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl2 = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    v53Var2.V1 = groupcallstreamrtmpurl2.url;
+                                    v53Var2.W1 = groupcallstreamrtmpurl2.key;
+                                    v53Var2.X1 = new SpannableStringBuilder(v53Var2.W1);
+                                    v53Var2.Y1.O(true);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                cm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        f71 f71Var2 = f71Var;
+                        v53 v53Var2 = v53Var;
+                        switch (b2) {
+                            case 0:
+                                f71Var2.setLoading(false);
+                                if (tLObject2 != null && (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl)) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    v53Var2.V1 = groupcallstreamrtmpurl.url;
+                                    v53Var2.W1 = groupcallstreamrtmpurl.key;
+                                    v53Var2.X1 = new SpannableStringBuilder(v53Var2.W1);
+                                    v53Var2.Y1.O(true);
+                                    return;
+                                }
+                                return;
+                            default:
+                                f71Var2.setLoading(false);
+                                if (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl2 = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    v53Var2.V1 = groupcallstreamrtmpurl2.url;
+                                    v53Var2.W1 = groupcallstreamrtmpurl2.key;
+                                    v53Var2.X1 = new SpannableStringBuilder(v53Var2.W1);
+                                    v53Var2.Y1.O(true);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void onCreateCredential(Context context, u33 u33Var, CancellationSignal cancellationSignal, Executor executor, a53 a53Var) {
-        context.getClass();
-        ekd ekdVar = (ekd) a53Var;
-        CredentialManager credentialManager = this.a;
-        if (credentialManager == null) {
-            ekdVar.M(new n33("Your device doesn't support credential manager", (byte) 3));
-            return;
-        }
-        s53 s53Var = new s53(ekdVar, (m43) u33Var, this);
-        credentialManager.getClass();
-        Bundle bundle = u33Var.a;
-        s33 s33Var = u33Var.c;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_ID", s33Var.a);
-        String str = s33Var.b;
-        if (!TextUtils.isEmpty(str)) {
-            bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_DISPLAY_NAME", str);
-        }
-        bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_CREDENTIAL_TYPE_ICON", Icon.createWithResource(context, 2131230868));
-        bundle.putBundle("androidx.credentials.BUNDLE_KEY_REQUEST_DISPLAY_INFO", bundle2);
-        CreateCredentialRequest.Builder alwaysSendAppInfoToProvider = new CreateCredentialRequest.Builder("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle, u33Var.b).setIsSystemProviderRequired(false).setAlwaysSendAppInfoToProvider(true);
-        alwaysSendAppInfoToProvider.getClass();
-        CreateCredentialRequest build = alwaysSendAppInfoToProvider.build();
-        build.getClass();
-        credentialManager.createCredential(context, build, cancellationSignal, executor, s53Var);
-    }
-
-    @Override
-    public final void onGetCredential(Context context, tz4 tz4Var, CancellationSignal cancellationSignal, Executor executor, a53 a53Var) {
-        executor.getClass();
-        CredentialManager credentialManager = this.a;
-        if (credentialManager == null) {
-            a53Var.M(new qz4("Your device doesn't support credential manager", (byte) 3));
-            return;
-        }
-        s53 s53Var = new s53(a53Var, this);
-        credentialManager.getClass();
-        Bundle j = zu2.j("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
-        j.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", tz4Var.b);
-        j.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
-        GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(j);
-        for (d53 d53Var : tz4Var.a) {
-            builder.addCredentialOption(new CredentialOption.Builder(d53Var.a, d53Var.b, d53Var.c).setIsSystemProviderRequired(false).setAllowedProviders(d53Var.d).build());
-        }
-        GetCredentialRequest build = builder.build();
-        build.getClass();
-        credentialManager.getCredential(context, build, cancellationSignal, executor, s53Var);
     }
 }

@@ -1,31 +1,52 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ez8 implements RequestDelegate {
-    public final byte a;
-    public final gz8 b;
+import java.io.Serializable;
+import java.util.List;
+public final class ez8 implements dz8, Serializable {
+    public final List a;
 
-    public ez8(gz8 gz8Var, byte b) {
-        this.a = b;
-        this.b = gz8Var;
+    public ez8(List list) {
+        this.a = list;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        gz8 gz8Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                gz8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new ez8(gz8Var, (byte) 1));
-                return;
-            default:
-                gz8Var.c.getMessagesController().a3(true);
-                return;
+    public final boolean apply(Object obj) {
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i < list.size()) {
+                if (!((dz8) list.get(i)).apply(obj)) {
+                    return false;
+                }
+                i++;
+            } else {
+                return true;
+            }
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ez8) {
+            return this.a.equals(((ez8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

@@ -1,42 +1,54 @@
 package defpackage;
 
-import java.util.Locale;
-public enum q4c extends e7c {
-    public q4c() {
-        super("RcdataLessthanSign", 10);
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class q4c extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
+    public int c;
+
+    private q4c() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
     @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        String str;
-        if (ul1Var.m('/')) {
-            o4cVar.e();
-            o4cVar.a(e7c.w);
-            return;
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        RectF rectF;
+        ArrayList arrayList = d;
+        if (arrayList != null && arrayList.size() > 0) {
+            rectF = (RectF) d.remove(0);
+        } else {
+            rectF = new RectF();
         }
-        if (ul1Var.o() && o4cVar.o != null) {
-            String str2 = "</" + o4cVar.o;
-            Locale locale = Locale.ENGLISH;
-            String lowerCase = str2.toLowerCase(locale);
-            String upperCase = str2.toUpperCase(locale);
-            if (ul1Var.p(lowerCase) <= -1 && ul1Var.p(upperCase) <= -1) {
-                i4c d = o4cVar.d(false);
-                String str3 = o4cVar.o;
-                d.e = str3;
-                if (str3 != null) {
-                    str = str3.toLowerCase(locale);
-                } else {
-                    str = "";
-                }
-                d.f = str;
-                o4cVar.i = d;
-                o4cVar.k();
-                ul1Var.q();
-                o4cVar.c = e7c.a;
-                return;
-            }
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
         }
-        o4cVar.h("<");
-        o4cVar.c = e7c.c;
+    }
+
+    @Override
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
+        }
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
+    }
+
+    public q4c(int i) {
+        this();
     }
 }

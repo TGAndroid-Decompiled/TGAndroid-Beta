@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class ym9 extends b65 {
+
+import java.util.ArrayList;
+public abstract class ym9 {
+    public static final ArrayList a = new ArrayList();
 }

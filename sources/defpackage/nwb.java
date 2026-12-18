@@ -1,28 +1,21 @@
 package defpackage;
 
-import android.graphics.Path;
-public class nwb extends Path {
-    public float a;
+import android.animation.ValueAnimator;
+import android.text.StaticLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class nwb {
+    public final EditTextBoldCursor a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public StaticLayout d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public float h;
+    public float i;
+    public ValueAnimator j;
 
-    private nwb() {
-        this.a = 0.0f;
-    }
-
-    @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
-        }
-    }
-
-    @Override
-    public final void reset() {
-        super.reset();
-        this.a = 0.0f;
-    }
-
-    public nwb(int i) {
-        this();
+    public nwb(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
     }
 }

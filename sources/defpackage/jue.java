@@ -1,8 +1,17 @@
 package defpackage;
+public final class jue implements j58 {
+    public static final jue a = new Object();
 
-import java.io.IOException;
-public final class jue extends IOException {
-    public jue(Exception exc) {
-        super("Error in decoding CborValue from bytes", exc);
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

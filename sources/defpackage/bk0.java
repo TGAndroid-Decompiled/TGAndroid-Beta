@@ -1,38 +1,27 @@
 package defpackage;
-public final class bk0 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final CharSequence c;
-    public final lk0 d;
+public final class bk0 {
+    public int a;
+    public int b;
+    public String c;
 
-    public bk0(lk0 lk0Var, int i, CharSequence charSequence, byte b) {
-        this.a = b;
-        this.d = lk0Var;
-        this.b = i;
-        this.c = charSequence;
+    public static g1 a() {
+        ?? obj = new Object();
+        obj.b = 0;
+        obj.c = "";
+        return obj;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        CharSequence charSequence = this.c;
-        int i = this.b;
-        lk0 lk0Var = this.d;
-        switch (b) {
-            case 0:
-                wk0 wk0Var = lk0Var.m0;
-                i4e i4eVar = wk0Var.c;
-                i4e i4eVar2 = i4eVar;
-                if (i4eVar == null) {
-                    ?? obj = new Object();
-                    wk0Var.c = obj;
-                    i4eVar2 = obj;
-                }
-                i4eVar2.a(i, charSequence);
-                return;
-            default:
-                lk0Var.U(i, charSequence);
-                return;
+    public final String toString() {
+        l1e l1eVar;
+        int i = this.a;
+        int i2 = z6e.a;
+        s8e s8eVar = l1e.c;
+        Integer valueOf = Integer.valueOf(i);
+        if (!s8eVar.containsKey(valueOf)) {
+            l1eVar = l1e.RESPONSE_CODE_UNSPECIFIED;
+        } else {
+            l1eVar = (l1e) s8eVar.get(valueOf);
         }
+        return ny6.n("Response Code: ", l1eVar.toString(), ", Debug Message: ", this.c);
     }
 }

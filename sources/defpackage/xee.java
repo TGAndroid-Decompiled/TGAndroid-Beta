@@ -1,17 +1,32 @@
 package defpackage;
-public final class xee implements iz7 {
-    public static final xee a = new Object();
+public final class xee implements pge {
+    public pge[] a;
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)));
+    @Override
+    public final boolean zza(Class cls) {
+        for (pge pgeVar : this.a) {
+            if (pgeVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final fke zzb(Class cls) {
+        pge[] pgeVarArr;
+        String str;
+        for (pge pgeVar : this.a) {
+            if (pgeVar.zza(cls)) {
+                return pgeVar.zzb(cls);
+            }
         }
-        throw new ClassCastException();
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

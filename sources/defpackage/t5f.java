@@ -1,48 +1,38 @@
 package defpackage;
-public final class t5f extends xhe {
-    private static final t5f zzb;
-    private int zzd;
-    private zye zze;
-    private long zzf;
 
-    static {
-        ?? xheVar = new xhe();
-        zzb = xheVar;
-        xhe.k(t5f.class, xheVar);
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Arrays;
+public abstract class t5f implements Comparable {
+    public static int c(byte b) {
+        return (b >> 5) & 7;
     }
 
-    public static void n(t5f t5fVar, zye zyeVar) {
-        t5fVar.zze = zyeVar;
-        t5fVar.zzd |= 1;
-    }
-
-    public static void o(t5f t5fVar, long j) {
-        t5fVar.zzd |= 2;
-        t5fVar.zzf = j;
-    }
-
-    public static i5f p() {
-        return (i5f) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new zfe(zzb);
-                }
-                return new xhe();
+    public static t5f d(byte... bArr) {
+        bArr.getClass();
+        i6f i6fVar = new i6f(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
+        try {
+            return huf.a(i6fVar);
+        } finally {
+            try {
+                i6fVar.close();
+            } catch (IOException unused) {
             }
-            return new pqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        return (byte) 1;
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public final t5f b(Class cls) {
+        if (cls.isInstance(this)) {
+            return (t5f) cls.cast(this);
+        }
+        throw new Exception(ny6.n("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+    }
+
+    public int zza() {
+        return c(Byte.MIN_VALUE);
     }
 }

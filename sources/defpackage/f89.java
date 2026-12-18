@@ -1,40 +1,94 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class f89 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final w89 c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class f89 extends Drawable {
+    public final jo a;
+    public final Paint b;
+    public int c;
+    public float d;
+    public float e;
+    public final sl1 f;
+    public hn1 g;
 
-    public f89(w89 w89Var, Context context) {
-        super(context);
-        this.c = w89Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(w89Var.y);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(bm.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView, l3f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(bm.o());
-        textView2.setGravity(17);
-        textView2.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
-        textView2.setText(ki6.M0(2131743434, null));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(620756991);
-        gradientDrawable.setCornerRadius(bm.M(13.0f));
-        textView2.setBackground(gradientDrawable);
-        textView2.setOnClickListener(new su8(this, (byte) 9));
-        addView(textView2, l3f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+    public f89(String str) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.d = 1.0f;
+        this.e = 1.0f;
+        this.f = new sl1(this);
+        jo joVar = new jo(false, false, false);
+        this.a = joVar;
+        joVar.setCallback(new lo(this, (byte) 7));
+        joVar.t(str, true, true);
+        joVar.w(cm.M(11.0f));
+        joVar.b = 17;
+        paint.setColor(520093696);
+    }
+
+    public final void a(int i) {
+        Paint paint = this.b;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidateSelf();
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f = this.d * this.e;
+        if (f <= 0.0f) {
+            return;
+        }
+        RectF rectF = cm.P;
+        rectF.set(getBounds());
+        canvas.save();
+        float a = this.f.a(0.1f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Paint paint = this.b;
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) (alpha * f));
+        canvas.drawRoundRect(rectF, cm.M(20.0f), cm.M(20.0f), paint);
+        paint.setAlpha(alpha);
+        int i = this.c;
+        jo joVar = this.a;
+        joVar.u(i);
+        joVar.C = (int) (f * 255.0f);
+        joVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        joVar.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getAlpha() {
+        return (int) (this.d * 255.0f);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return cm.M(17.33f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return (int) (this.a.d + cm.M(11.0f));
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

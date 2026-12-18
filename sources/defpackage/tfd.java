@@ -1,36 +1,17 @@
 package defpackage;
-public final class tfd {
-    public final byte a;
-    public final long b;
+public final class tfd implements yvc {
+    public final vfd a;
+    public final boolean b;
+    public final long c;
 
-    public tfd(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public tfd(vfd vfdVar, boolean z, long j) {
+        this.a = vfdVar;
+        this.b = z;
+        this.c = j;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof tfd) {
-                tfd tfdVar = (tfd) obj;
-                if (this.a == tfdVar.a && this.b == tfdVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return g37.p(sb, this.b, "}");
+    @Override
+    public final void a(Object obj) {
+        this.a.q0(this.c, (String) obj, this.b);
     }
 }

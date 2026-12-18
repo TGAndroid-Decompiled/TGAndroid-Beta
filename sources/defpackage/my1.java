@@ -1,7 +1,9 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class my1 implements drc, bk {
+public final class my1 implements yvc {
     public final byte a;
     public final ChatActivityEnterView b;
 
@@ -11,30 +13,22 @@ public final class my1 implements drc, bk {
     }
 
     @Override
-    public final void H(int i, int i2, boolean z) {
-        switch (this.a) {
-            case 1:
-                this.b.E1(z, i, 0, 0L, true);
+    public final void a(Object obj) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                float f = ChatActivityEnterView.j9;
+                chatActivityEnterView.w0((Canvas) obj, false);
                 return;
-            case 2:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                boolean E1 = chatActivityEnterView.E1(z, i, i2, 0L, true);
-                ed7 ed7Var = chatActivityEnterView.M0;
-                if (ed7Var != null) {
-                    ed7Var.f(!E1);
-                    chatActivityEnterView.M0 = null;
-                    return;
-                }
+            case 1:
+                chatActivityEnterView.E1((TL_iv.RichMessage) obj);
                 return;
             default:
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                boolean E12 = chatActivityEnterView2.E1(z, i, i2, 0L, true);
-                ed7 ed7Var2 = chatActivityEnterView2.M0;
-                if (ed7Var2 != null) {
-                    ed7Var2.f(!E12);
-                    chatActivityEnterView2.M0 = null;
-                    return;
-                }
+                CharSequence charSequence = (CharSequence) obj;
+                float f2 = ChatActivityEnterView.j9;
+                chatActivityEnterView.I0.setText(charSequence);
+                chatActivityEnterView.I0.setSelection(charSequence.length(), charSequence.length());
                 return;
         }
     }

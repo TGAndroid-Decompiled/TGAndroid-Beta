@@ -1,20 +1,31 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class hb9 extends ImageReceiver {
-    public final jb9 K1;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class hb9 implements Runnable {
+    public final byte a;
+    public final g69 b;
 
-    public hb9(jb9 jb9Var) {
-        super(null);
-        this.K1 = jb9Var;
+    public hb9(g69 g69Var, byte b) {
+        this.a = b;
+        this.b = g69Var;
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        if (drawable != null) {
-            this.K1.c();
+    public final void run() {
+        byte b = this.a;
+        g69 g69Var = this.b;
+        switch (b) {
+            case 0:
+                int i = ProfileStoriesView.w0;
+                ProfileActivity profileActivity = g69Var.y0;
+                RectF rectF = ProfileActivity.v7;
+                profileActivity.s3(false);
+                return;
+            default:
+                g69Var.invalidate();
+                return;
         }
-        return super.h0(drawable, str, i, z, i2);
     }
 }

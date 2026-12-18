@@ -1,17 +1,10 @@
 package defpackage;
+public final class zk9 extends aib {
+    public final Throwable b;
 
-import android.os.Process;
-public final class zk9 extends Thread {
-    public final byte a;
-
-    public zk9(Runnable runnable) {
-        super(runnable, "fonts-androidx");
-        this.a = (byte) 10;
-    }
-
-    @Override
-    public final void run() {
-        Process.setThreadPriority(this.a);
-        super.run();
+    public zk9(int i, Throwable th) {
+        super(i);
+        th.getClass();
+        this.b = th;
     }
 }

@@ -1,12 +1,3 @@
 package defpackage;
-
-import android.graphics.drawable.BitmapDrawable;
-public final class qt5 {
-    public final BitmapDrawable a;
-    public final String b;
-
-    public qt5(String str, BitmapDrawable bitmapDrawable) {
-        this.b = str;
-        this.a = bitmapDrawable;
-    }
+public abstract class qt5 extends pt5 {
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class mdf implements iz7 {
-    public static final mdf a = new Object();
-
-    static {
-        n4c.y(n4c.p(byd.class, new wvd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+public abstract class mdf {
+    public static h2d a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (h2d) newInstance;
+        } catch (IllegalAccessException e) {
+            xt9.c("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            xt9.c("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            xt9.c("Cannot create an instance of ", cls, e3);
+            return null;
         }
-        throw new ClassCastException();
     }
 }

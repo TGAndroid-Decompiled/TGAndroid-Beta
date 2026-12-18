@@ -1,17 +1,7 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class a9c {
-    public int a = -1;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public int f;
-    public TLRPC.Message g;
-    public ArrayList h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
+public final class a9c extends ug7 {
+    @Override
+    public final boolean r5() {
+        return false;
+    }
 }

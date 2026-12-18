@@ -1,43 +1,49 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
-public final class ke5 extends TextView {
-    public final RectF a;
-    public final Paint b;
+import android.app.AlertDialog;
+import android.hardware.fingerprint.FingerprintManager;
+public final class ke5 extends FingerprintManager.AuthenticationCallback {
+    public final le5 a;
 
-    public ke5(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(-16711936);
+    public ke5(le5 le5Var) {
+        this.a = le5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.b);
-        super.dispatchDraw(canvas);
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        if (this.a.f()) {
+            le5 le5Var = this.a;
+            if (!le5Var.f) {
+                if (i == 5) {
+                    le5Var.c("AUTH_CANCELED");
+                } else {
+                    le5Var.a();
+                }
+            }
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        paint.setColor(-16711936);
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
-        super.onDraw(canvas);
+    public final void onAuthenticationFailed() {
+        AlertDialog alertDialog;
+        if (this.a.f() && (alertDialog = this.a.i) != null) {
+            alertDialog.setMessage(on6.M0(2131742632, null));
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        AlertDialog alertDialog;
+        if (this.a.f() && (alertDialog = this.a.i) != null) {
+            alertDialog.setMessage(charSequence);
+        }
+    }
+
+    @Override
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        le5 le5Var = this.a;
+        if (!le5Var.f) {
+            le5Var.c(null);
+        }
     }
 }

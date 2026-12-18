@@ -1,17 +1,16 @@
 package defpackage;
-public final class bff implements iz7 {
-    public static final bff a = new Object();
-
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
+public abstract class bff {
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
+        }
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public static void b(boolean z) {
+        if (z) {
+            return;
         }
-        throw new ClassCastException();
+        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
     }
 }

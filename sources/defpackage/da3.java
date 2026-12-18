@@ -1,137 +1,24 @@
 package defpackage;
+public final class da3 {
+    public final int[] a;
+    public final int b;
+    public final byte c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final ew4 i;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ServiceInfo;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.util.Log;
-import java.util.ArrayDeque;
-import java.util.Arrays;
-import java.util.concurrent.Callable;
-import org.webrtc.EglBase;
-import org.webrtc.EglThread;
-public final class da3 implements Callable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-
-    public da3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    @Override
-    public final Object call() {
-        EglBase.EglConnection lambda$create$0;
-        String str;
-        ServiceInfo serviceInfo;
-        String str2;
-        String str3;
-        int i;
-        ComponentName startService;
-        int i2 = -1;
-        int i3 = 0;
-        switch (this.a) {
-            case 0:
-                byte[] bArr = (byte[]) this.c;
-                return fz.h(bArr.length, ((ea3) this.b).c, bArr);
-            case 1:
-                ea3 ea3Var = (ea3) this.b;
-                Uri uri = (Uri) this.c;
-                ca3 createDataSource = ea3Var.b.createDataSource();
-                int i4 = ea3Var.c;
-                try {
-                    ia3 ia3Var = new ia3(0L, uri);
-                    ld3 ld3Var = (ld3) createDataSource;
-                    ld3Var.open(ia3Var);
-                    byte[] bArr2 = new byte[1024];
-                    int i5 = 0;
-                    while (i3 != -1) {
-                        if (i5 == bArr2.length) {
-                            bArr2 = Arrays.copyOf(bArr2, bArr2.length << 1);
-                        }
-                        i3 = ld3Var.read(bArr2, i5, bArr2.length - i5);
-                        if (i3 != -1) {
-                            i5 += i3;
-                        }
-                    }
-                    byte[] copyOf = Arrays.copyOf(bArr2, i5);
-                    Bitmap h = fz.h(copyOf.length, i4, copyOf);
-                    ld3Var.close();
-                    return h;
-                } catch (Throwable th) {
-                    ((ld3) createDataSource).close();
-                    throw th;
-                }
-            case 2:
-                lambda$create$0 = EglThread.lambda$create$0((EglBase.Context) this.b, (int[]) this.c);
-                return lambda$create$0;
-            default:
-                Context context = (Context) this.b;
-                Intent intent = (Intent) this.c;
-                cia E = cia.E();
-                if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "Starting service");
-                }
-                ((ArrayDeque) E.e).offer(intent);
-                Intent intent2 = new Intent("com.google.firebase.MESSAGING_EVENT");
-                intent2.setPackage(context.getPackageName());
-                synchronized (E) {
-                    str = (String) E.b;
-                    if (str == null) {
-                        ResolveInfo resolveService = context.getPackageManager().resolveService(intent2, 0);
-                        str = null;
-                        if (resolveService != null && (serviceInfo = resolveService.serviceInfo) != null) {
-                            if (context.getPackageName().equals(serviceInfo.packageName) && (str2 = serviceInfo.name) != null) {
-                                if (str2.startsWith(".")) {
-                                    str3 = context.getPackageName() + serviceInfo.name;
-                                    E.b = str3;
-                                } else {
-                                    str3 = serviceInfo.name;
-                                    E.b = str3;
-                                }
-                                str = str3;
-                            } else {
-                                Log.e("FirebaseMessaging", "Error resolving target intent service, skipping classname enforcement. Resolved service was: " + serviceInfo.packageName + "/" + serviceInfo.name);
-                            }
-                        } else {
-                            Log.e("FirebaseMessaging", "Failed to resolve target intent service, skipping classname enforcement");
-                        }
-                    }
-                }
-                if (str != null) {
-                    if (Log.isLoggable("FirebaseMessaging", 3)) {
-                        Log.d("FirebaseMessaging", "Restricting intent to a specific service: ".concat(str));
-                    }
-                    intent2.setClassName(context.getPackageName(), str);
-                }
-                try {
-                    if (E.K(context)) {
-                        startService = ltd.d(context, intent2);
-                    } else {
-                        startService = context.startService(intent2);
-                        Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");
-                    }
-                    if (startService == null) {
-                        Log.e("FirebaseMessaging", "Error while delivering the message: ServiceIntent not found.");
-                        i2 = 404;
-                    }
-                } catch (IllegalStateException e) {
-                    Log.e("FirebaseMessaging", "Failed to start service while in background: " + e);
-                    i = 402;
-                    i2 = i;
-                    return Integer.valueOf(i2);
-                } catch (SecurityException e2) {
-                    Log.e("FirebaseMessaging", "Error while delivering the message to the serviceIntent", e2);
-                    i = 401;
-                    i2 = i;
-                    return Integer.valueOf(i2);
-                }
-                return Integer.valueOf(i2);
-        }
+    public da3(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, ew4 ew4Var) {
+        this.b = i;
+        this.a = iArr;
+        this.c = i2;
+        this.e = i3;
+        this.f = i4;
+        this.g = i5;
+        this.h = i6;
+        this.d = i7;
+        this.i = ew4Var;
     }
 }

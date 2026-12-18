@@ -1,76 +1,45 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import java.io.File;
-import java.io.RandomAccessFile;
-import java.net.HttpURLConnection;
-import org.telegram.messenger.Utilities;
-public final class pt5 extends AsyncTask {
-    public final it5 a;
-    public RandomAccessFile b;
-    public long c;
-    public long d;
-    public boolean e;
-    public final String f;
-    public HttpURLConnection g;
-    public final ut5 h;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
+public class pt5 extends lb3 {
+    public final byte b;
 
-    public pt5(ut5 ut5Var, it5 it5Var, String str) {
-        this.h = ut5Var;
-        this.e = true;
-        this.a = it5Var;
-        this.c = 0L;
-        this.f = str;
+    public pt5(java.io.IOException r2, int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pt5.<init>(java.io.IOException, int, int):void");
     }
 
-    public final void a(long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (j != j2) {
-            long j3 = this.d;
-            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
-                return;
-            }
-        }
-        this.d = elapsedRealtime;
-        Utilities.d.b(new ot5(this, j, j2, (byte) 0));
-    }
-
-    @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pt5.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onCancelled() {
-        this.h.s.c(new mt5(this, (byte) 0), this.a.a ? 1L : 0L);
-        Utilities.d.b(new mt5(this, (byte) 1));
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        Boolean bool = (Boolean) obj;
-        if (!bool.booleanValue() && this.e) {
-            ut5 ut5Var = this.h;
-            String str = this.a.e;
-            ThreadLocal threadLocal = ut5.I;
-            ut5Var.s.b(new ys5(ut5Var, str, (byte) 0));
+    public static pt5 a(IOException iOException, int i) {
+        int i2;
+        String message = iOException.getMessage();
+        if (iOException instanceof SocketTimeoutException) {
+            i2 = 2002;
+        } else if (iOException instanceof InterruptedIOException) {
+            i2 = 1004;
+        } else if (message != null && vde.c(message).matches("cleartext.*not permitted.*")) {
+            i2 = 2007;
         } else {
-            ut5 ut5Var2 = this.h;
-            it5 it5Var = this.a;
-            String str2 = it5Var.e;
-            File file = it5Var.p;
-            ThreadLocal threadLocal2 = ut5.I;
-            ut5Var2.s.b(new sx2(ut5Var2, str2, 0, file, (byte) 1));
+            i2 = 2001;
         }
-        Utilities.d.b(new nt5(this, bool, (byte) 0));
-        this.h.s.c(new mt5(this, (byte) 2), this.a.a ? 1L : 0L);
+        if (i2 == 2007) {
+            return new pt5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
+        }
+        return new pt5(iOException, i2, i);
     }
 
-    public pt5(ut5 ut5Var, it5 it5Var, long j) {
-        this.h = ut5Var;
-        this.e = true;
-        this.a = it5Var;
-        this.c = j;
+    public pt5(String str, int i) {
+        super(str, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
+    }
+
+    public pt5() {
+        super(2008);
+        this.b = (byte) 1;
+    }
+
+    public pt5(String str, IOException iOException, int i) {
+        super(str, iOException, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 }

@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class y9e {
-    public static gs2 a() {
-        ?? i26Var = new i26(true);
-        i26Var.y(null);
-        return i26Var;
+public final class y9e implements j58 {
+    public static final y9e a = new Object();
+
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

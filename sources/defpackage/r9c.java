@@ -1,34 +1,63 @@
 package defpackage;
-public final class r9c implements Runnable {
-    public final byte a;
-    public final s9c b;
 
-    public r9c(s9c s9cVar, byte b) {
-        this.a = b;
-        this.b = s9cVar;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class r9c extends FrameLayout {
+    public TextView a;
+    public ImageView b;
+    public boolean c;
+
+    public final void a(String str, boolean z, boolean z2) {
+        int i;
+        this.a.setText(str);
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
+        this.c = z2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        s9c s9cVar = this.b;
-        switch (b) {
-            case 0:
-                s9cVar.F = null;
-                if (s9cVar.G != -1) {
-                    s9cVar.H.getNotificationCenter().j(s9cVar.G);
-                    s9cVar.G = -1;
-                    return;
-                }
-                return;
-            default:
-                s9cVar.F = null;
-                if (s9cVar.G != -1) {
-                    s9cVar.H.getNotificationCenter().j(s9cVar.G);
-                    s9cVar.G = -1;
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.c) {
+            if (on6.a0) {
+                M = 0.0f;
+            } else {
+                M = cm.M(20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (on6.a0) {
+                i = cm.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, j6c.h0);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(50.0f) + (this.c ? 1 : 0), 1073741824));
+    }
+
+    public void setTypeChecked(boolean z) {
+        int i;
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
     }
 }

@@ -1,44 +1,42 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class knc extends c4 {
-    public static final Parcelable.Creator<knc> CREATOR = new hpd((byte) 23);
-    public final int a;
-    public final short b;
-    public final short c;
+import java.util.ArrayList;
+public final class knc implements Runnable {
+    public final byte a;
+    public final boc b;
+    public final long c;
 
-    public knc(int i, short s, short s2) {
-        this.a = i;
-        this.b = s;
-        this.c = s2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof knc)) {
-            return false;
-        }
-        knc kncVar = (knc) obj;
-        if (this.a != kncVar.a || this.b != kncVar.b || this.c != kncVar.c) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Short.valueOf(this.b), Short.valueOf(this.c)});
+    public knc(boc bocVar, long j, byte b) {
+        this.a = b;
+        this.b = bocVar;
+        this.c = j;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        q9f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        boc bocVar = this.b;
+        switch (b) {
+            case 0:
+                v18.f(bocVar.currentAccount).k(133, Long.valueOf(j));
+                return;
+            default:
+                ArrayList arrayList = (ArrayList) bocVar.n.X.f(j);
+                if (arrayList != null) {
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        ug7 ug7Var = (ug7) arrayList.get(i);
+                        if (ug7Var != null && ug7Var.k != null) {
+                            arrayList2.add(bocVar.getMessagesStorage().e0(ug7Var.f1(), ug7.B0(ug7Var.k)));
+                        } else {
+                            arrayList2.add(null);
+                        }
+                    }
+                    cm.f3(new e47(bocVar, arrayList2, arrayList, (byte) 5));
+                    return;
+                }
+                return;
+        }
     }
 }

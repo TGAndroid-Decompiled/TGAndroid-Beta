@@ -1,65 +1,76 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.CancellationToken;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.CancellationException;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class cn4 implements a53 {
-    public final CancellationToken a;
-    public final TaskCompletionSource b;
-    public final d86 c;
+import android.graphics.Point;
+public final class cn4 implements Runnable {
+    public final byte a;
+    public final gn4 b;
+    public final int c;
     public final int d;
-    public final Runnable[] e;
 
-    public cn4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, d86 d86Var, int i, Runnable[] runnableArr) {
-        this.a = cancellationToken;
-        this.b = taskCompletionSource;
-        this.c = d86Var;
-        this.d = i;
-        this.e = runnableArr;
+    public cn4(gn4 gn4Var, int i, int i2, byte b) {
+        this.a = b;
+        this.b = gn4Var;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void M(Object obj) {
-        rz4 rz4Var = (rz4) obj;
-        if (this.a.isCancellationRequested()) {
-            return;
-        }
-        boolean z = rz4Var instanceof yu7;
-        TaskCompletionSource taskCompletionSource = this.b;
-        if (z) {
-            taskCompletionSource.trySetException(new Exception("EMPTY"));
-        } else if (!(rz4Var instanceof oz4) && !(rz4Var instanceof sz4)) {
-            taskCompletionSource.trySetException(rz4Var);
-        } else {
-            taskCompletionSource.trySetException(new CancellationException());
-        }
-    }
-
-    @Override
-    public final void onResult(Object obj) {
-        uz4 uz4Var = (uz4) obj;
-        TaskCompletionSource taskCompletionSource = this.b;
-        CancellationToken cancellationToken = this.a;
-        if (!cancellationToken.isCancellationRequested()) {
-            try {
-                String string = new JSONObject(((Bundle) uz4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
-                this.c.run();
-                TLRPC.TL_auth_finishFirebasePnvLogin tL_auth_finishFirebasePnvLogin = new TLRPC.TL_auth_finishFirebasePnvLogin();
-                tL_auth_finishFirebasePnvLogin.google_token = string;
-                int i = this.d;
-                qv2 qv2Var = new qv2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tL_auth_finishFirebasePnvLogin, new tc((byte) 0), new xg2(cancellationToken, taskCompletionSource, (byte) 12), 8), (byte) 3);
-                Runnable[] runnableArr = this.e;
-                runnableArr[0] = qv2Var;
-                if (cancellationToken.isCancellationRequested()) {
-                    runnableArr[0].run();
+    public final void run() {
+        int i;
+        switch (this.a) {
+            case 0:
+                gn4 gn4Var = this.b;
+                int i2 = this.c;
+                int i3 = this.d;
+                if (gn4Var.a0 != i2 || gn4Var.b0 != i3) {
+                    gn4Var.a0 = i2;
+                    gn4Var.b0 = i3;
+                    int o = hwa.o();
+                    int i4 = 1920;
+                    if (o != 1) {
+                        if (o != 2) {
+                            i4 = 720;
+                        } else {
+                            Point point = cm.q;
+                            i4 = Math.min(1920, Math.max(point.x, point.y));
+                        }
+                    }
+                    if (hwa.o() == 0 && ((i = gn4Var.a0) > 1280 || gn4Var.b0 > 1280)) {
+                        gn4Var.a0 = i / 2;
+                        gn4Var.b0 /= 2;
+                    }
+                    int i5 = gn4Var.a0;
+                    if (i5 > i4 || gn4Var.b0 > i4) {
+                        int i6 = gn4Var.b0;
+                        if (i5 > i6) {
+                            gn4Var.b0 = (int) (i6 / (i4 / i5));
+                            gn4Var.a0 = i4;
+                        } else {
+                            gn4Var.a0 = (int) (i5 / (i4 / i6));
+                            gn4Var.b0 = i4;
+                        }
+                    }
+                    gn4Var.d0 = false;
+                    gn4Var.d();
+                    gn4Var.h0.run();
+                    return;
                 }
-            } catch (Exception e) {
-                taskCompletionSource.trySetException(e);
-            }
+                return;
+            case 1:
+                gn4 gn4Var2 = this.b;
+                int i7 = this.c;
+                int i8 = this.d;
+                gn4Var2.n = i7;
+                gn4Var2.r = i8;
+                return;
+            default:
+                gn4 gn4Var3 = this.b;
+                int i9 = this.c;
+                int i10 = this.d;
+                yn0 yn0Var = gn4Var3.M;
+                yn0Var.l = i9;
+                yn0Var.m = i10;
+                return;
         }
     }
 }

@@ -1,58 +1,78 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class bk5 implements Runnable {
-    public final byte a;
-    public final dk5 b;
-    public final String c;
-    public final int d;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class bk5 implements ez5 {
+    public float a;
+    public TLRPC.FileLocation b;
+    public TLRPC.FileLocation c;
+    public qy5 d;
+    public final long e;
+    public final rk5 f;
 
-    public bk5(dk5 dk5Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = dk5Var;
-        this.c = str;
-        this.d = i;
+    public bk5(rk5 rk5Var, long j) {
+        this.f = rk5Var;
+        this.e = j;
     }
 
     @Override
-    public final void run() {
-        long j;
-        ArrayList arrayList = null;
-        switch (this.a) {
-            case 0:
-                dk5 dk5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (dk5Var.e != null) {
-                    dk5Var.e = null;
-                    bm.f3(new bk5(dk5Var, str, i, (byte) 1));
-                    return;
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final void M(float f) {
+        this.f.k1.O(this.d, f);
+        a(f);
+    }
+
+    public final void a(float f) {
+        this.a = f;
+        zj5 zj5Var = this.f.I1;
+        if (zj5Var != null) {
+            for (int i = 0; i < zj5Var.getChildCount(); i++) {
+                View childAt = zj5Var.getChildAt(i);
+                if (childAt instanceof fn5) {
+                    fn5 fn5Var = (fn5) childAt;
+                    if (fn5Var.c()) {
+                        bn5 bn5Var = fn5Var.y;
+                        bn5Var.setProgress(f);
+                        if (f < 1.0f) {
+                            cm.W3(bn5Var, true, 1.0f, true, true);
+                        } else {
+                            cm.W3(bn5Var, false, 1.0f, true, true);
+                        }
+                    }
                 }
-                return;
-            default:
-                dk5 dk5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                dk5Var2.e = null;
-                if (!bf2.T(dk5Var2.x.L1) && dk5Var2.x.M1 != null) {
-                    arrayList = new ArrayList(dk5Var2.x.M1.participants.participants);
-                }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.b(new pv6(dk5Var2, str2, i2, arrayList2, (byte) 27));
-                } else {
-                    dk5Var2.h = false;
-                }
-                s4a s4aVar = dk5Var2.d;
-                boolean w = bf2.w(3, dk5Var2.x.L1);
-                if (bf2.T(dk5Var2.x.L1)) {
-                    j = dk5Var2.x.L1.id;
-                } else {
-                    j = 0;
-                }
-                s4aVar.g(str2, w, false, true, false, j, false, 2, i2);
-                return;
+            }
         }
+    }
+
+    @Override
+    public final void b0(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+        cm.f3(new hk1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final qs8 getCloseIntoObject() {
+        return null;
+    }
+
+    @Override
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override
+    public final void a0() {
+    }
+
+    @Override
+    public final void U(boolean z, boolean z2) {
     }
 }

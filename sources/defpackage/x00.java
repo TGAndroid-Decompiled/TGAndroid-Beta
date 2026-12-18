@@ -1,12 +1,73 @@
 package defpackage;
 
-import android.media.AudioAttributes;
-public abstract class x00 {
-    public static void a(AudioAttributes.Builder builder, boolean z) {
-        builder.setIsContentSpatialized(z);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
+public final class x00 extends lcb {
+    Path L0;
+    public final float[] M0;
+    public final short N0;
+    public final c10 O0;
+
+    public x00(c10 c10Var, Context context, f6c f6cVar, a00 a00Var, p20 p20Var, p20 p20Var2, p20 p20Var3, p20 p20Var4, p20 p20Var5, p20 p20Var6, int i) {
+        super(context, f6cVar, a00Var, p20Var, null, p20Var2, p20Var3, p20Var4, p20Var5, p20Var6);
+        this.O0 = c10Var;
+        this.N0 = i;
+        this.L0 = new Path();
+        this.M0 = new float[8];
     }
 
-    public static void b(AudioAttributes.Builder builder, int i) {
-        builder.setSpatializationBehavior(i);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.L0);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.b) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final int getFinalHeight() {
+        return cm.M(this.N0);
+    }
+
+    @Override
+    public final float getRealHeight() {
+        return cm.M(this.N0);
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        z00 z00Var = this.O0.W1;
+        if (z00Var != null) {
+            z00Var.invalidate();
+        }
+    }
+
+    @Override
+    public final void k(int i) {
+        this.O0.W1.setRibbonColor(i);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = cm.M(12.0f);
+        float[] fArr = this.M0;
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        this.L0.rewind();
+        this.L0.addRoundRect(0.0f, 0.0f, i, i2, this.M0, Path.Direction.CW);
     }
 }

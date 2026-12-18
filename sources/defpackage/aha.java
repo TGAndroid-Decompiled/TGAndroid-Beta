@@ -1,33 +1,36 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class aha extends FrameLayout {
-    public final dha a;
+public final class aha extends View {
+    public final byte a;
+    public final Integer b;
 
-    public aha(dha dhaVar, Context context) {
+    public aha(Context context, Integer num, byte b) {
         super(context);
-        this.a = dhaVar;
+        this.a = b;
+        this.b = num;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        dha dhaVar = this.a;
-        View contentView = dhaVar.getContentView();
-        contentView.getLocationInWindow(r3);
-        int[] iArr = {iArr[0] + dhaVar.F, iArr[1] + dhaVar.G};
-        int[] iArr2 = new int[2];
-        getLocationInWindow(iArr2);
-        if ((motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) && motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1] && motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-            motionEvent.offsetLocation(iArr2[0] - iArr[0], (bm.m + iArr2[1]) - iArr[1]);
-            return contentView.dispatchTouchEvent(motionEvent);
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        Integer num = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
         }
-        if (!dhaVar.B && !dhaVar.E) {
-            dhaVar.E = true;
-            dhaVar.l(new pza[0]);
-        }
-        return true;
     }
 }

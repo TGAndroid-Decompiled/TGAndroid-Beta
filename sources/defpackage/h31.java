@@ -1,6 +1,9 @@
 package defpackage;
-public interface h31 {
-    void l(i31 i31Var, s21 s21Var, ct0 ct0Var, p62 p62Var);
+public final class h31 extends zi6 {
+    public char g;
 
-    void o(i31 i31Var, s21 s21Var, t21 t21Var, dx dxVar);
+    @Override
+    public final void a(ube ubeVar) {
+        ubeVar.b(this);
+    }
 }

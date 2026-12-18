@@ -1,12 +1,17 @@
 package defpackage;
+public final class m0f implements j58 {
+    public static final m0f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class m0f {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

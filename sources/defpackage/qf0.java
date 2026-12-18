@@ -1,54 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class qf0 implements Runnable {
-    public final byte a;
-    public final cyb b;
-    public final Context c;
+import android.graphics.drawable.GradientDrawable;
+public abstract class qf0 {
+    public static final int[] a;
 
-    public qf0(fn3 fn3Var, cyb cybVar, Context context) {
-        this.a = (byte) 1;
-        this.b = cybVar;
-        this.c = context;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        cyb cybVar = this.b;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                new c9b(context, cybVar).show();
-                return;
-            case 1:
-                de[] deVarArr = new de[1];
-                SpannableStringBuilder T2 = bm.T2(bm.K2(ki6.M0(2131754160, null), cybVar, new gj0(deVarArr, (byte) 8)));
-                Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(T2);
-                while (matcher.find()) {
-                    T2.setSpan(new ol(deVarArr, context, matcher.group(1)), matcher.start(), matcher.end(), 33);
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, context);
-                String M0 = ki6.M0(2131754159, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = T2;
-                alertDialog$Builder.j(ki6.M0(2131754161, null), null);
-                deVarArr[0] = alertDialog$Builder.o();
-                return;
-            default:
-                m1d.O0(context, cybVar);
-                return;
+    static {
+        int[] iArr = new int[GradientDrawable.Orientation.values().length];
+        a = iArr;
+        try {
+            iArr[GradientDrawable.Orientation.TOP_BOTTOM.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-    }
-
-    public qf0(Context context, cyb cybVar, byte b) {
-        this.a = b;
-        this.c = context;
-        this.b = cybVar;
+        try {
+            a[GradientDrawable.Orientation.TR_BL.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[GradientDrawable.Orientation.RIGHT_LEFT.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[GradientDrawable.Orientation.BR_TL.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[GradientDrawable.Orientation.BOTTOM_TOP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[GradientDrawable.Orientation.BL_TR.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[GradientDrawable.Orientation.LEFT_RIGHT.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

@@ -1,17 +1,7 @@
 package defpackage;
-public final class lde implements iz7 {
-    public static final lde a = new Object();
-
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)), 5)));
-    }
-
+public final class lde extends ys7 implements jwb {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final lf4[] a() {
+        return new lf4[]{a98.c};
     }
 }

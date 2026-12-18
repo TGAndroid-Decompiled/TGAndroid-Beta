@@ -1,90 +1,69 @@
 package defpackage;
 
-import android.os.Handler;
-import java.util.HashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
-public abstract class st2 extends bi0 {
-    public final HashMap i = new HashMap();
-    public Handler j;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class st2 extends c4 {
+    public static final Parcelable.Creator<st2> CREATOR = new k6e((byte) 6);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+
+    public st2(int i, int i2, int i3, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof st2)) {
+            return false;
+        }
+        st2 st2Var = (st2) obj;
+        if (this.a != st2Var.a || this.b != st2Var.b || this.c != st2Var.c || this.d != st2Var.d) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        int i2 = this.b;
+        int length2 = String.valueOf(i2).length();
+        int i3 = this.c;
+        int length3 = String.valueOf(i3).length();
+        boolean z = this.d;
+        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
+        sb.append("ComplianceOptions{callerProductId=");
+        sb.append(i);
+        sb.append(", dataOwnerProductId=");
+        sb.append(i2);
+        sb.append(", processingReason=");
+        sb.append(i3);
+        sb.append(", isUserData=");
+        sb.append(z);
+        sb.append("}");
+        return sb.toString();
+    }
 
     @Override
-    public final void e() {
-        for (rt2 rt2Var : this.i.values()) {
-            rt2Var.a.d(rt2Var.b);
-        }
-    }
-
-    @Override
-    public final void g() {
-        for (rt2 rt2Var : this.i.values()) {
-            rt2Var.a.f(rt2Var.b);
-        }
-    }
-
-    @Override
-    public void k() {
-        for (rt2 rt2Var : this.i.values()) {
-            rt2Var.a.k();
-        }
-    }
-
-    @Override
-    public void q() {
-        HashMap hashMap = this.i;
-        for (rt2 rt2Var : hashMap.values()) {
-            bi0 bi0Var = rt2Var.a;
-            qt2 qt2Var = rt2Var.c;
-            bi0Var.p(rt2Var.b);
-            bi0Var.s(qt2Var);
-            bi0Var.r(qt2Var);
-        }
-        hashMap.clear();
-    }
-
-    public abstract c67 u(Integer num, c67 c67Var);
-
-    public abstract void x(Integer num, bi0 bi0Var, l2c l2cVar);
-
-    public final void y(final Integer num, bi0 bi0Var) {
-        HashMap hashMap = this.i;
-        o7f.f(!hashMap.containsKey(num));
-        ?? r1 = new d67() {
-            @Override
-            public final void a(bi0 bi0Var2, l2c l2cVar) {
-                st2.this.x(num, bi0Var2, l2cVar);
-            }
-        };
-        qt2 qt2Var = new qt2(this, num);
-        hashMap.put(num, new rt2(bi0Var, r1, qt2Var));
-        Handler handler = this.j;
-        handler.getClass();
-        bi0Var.getClass();
-        ?? obj = new Object();
-        obj.a = handler;
-        obj.b = qt2Var;
-        ((CopyOnWriteArrayList) bi0Var.c.d).add(obj);
-        Handler handler2 = this.j;
-        handler2.getClass();
-        CopyOnWriteArrayList copyOnWriteArrayList = bi0Var.d.c;
-        ?? obj2 = new Object();
-        obj2.a = handler2;
-        obj2.b = qt2Var;
-        copyOnWriteArrayList.add(obj2);
-        fp8 fp8Var = this.g;
-        fp8Var.getClass();
-        gd3 gd3Var = this.h;
-        gd3Var.getClass();
-        bi0Var.l(r1, fp8Var, gd3Var);
-        if (this.b.isEmpty()) {
-            bi0Var.d(r1);
-        }
-    }
-
-    public long v(long j, Integer num) {
-        return j;
-    }
-
-    public int w(int i, Integer num) {
-        return i;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        hkf.s(parcel, r);
     }
 }

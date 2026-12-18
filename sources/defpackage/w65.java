@@ -1,4 +1,8 @@
 package defpackage;
-public final class w65 implements iq5 {
-    public gr6 a;
+public final class w65 {
+    public String a;
+    public boolean b;
+    public boolean c;
+    public int d;
+    public yvc e;
 }

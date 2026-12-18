@@ -1,17 +1,7 @@
 package defpackage;
-
-import android.content.Context;
-public final class pib extends ad6 {
-    public final rib u0;
-
-    public pib(rib ribVar, Context context, float f) {
-        super(context, f);
-        this.u0 = ribVar;
-    }
-
+public final class pib extends pg3 {
     @Override
-    public final void invalidate() {
-        this.u0.d.invalidate();
-        super.invalidate();
+    public final long K(long j, long j2, long j3) {
+        return j;
     }
 }

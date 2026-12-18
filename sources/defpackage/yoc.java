@@ -1,33 +1,25 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLRPC;
-public final class yoc extends TLRPC.TL_messageEntityCustomEmoji {
-    public String a;
-    public zoc b;
-    public byte c;
+public final class yoc implements imb {
+    public final epc a;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        super.readParams(inputSerializedData, z);
-        this.c = inputSerializedData.readByte(z);
-        if (inputSerializedData.readBool(z)) {
-            this.a = inputSerializedData.readString(z);
-        }
-        if (TextUtils.isEmpty(this.a)) {
-            this.a = null;
-        }
+    public yoc(epc epcVar) {
+        this.a = epcVar;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        super.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByte(this.c);
-        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
-        if (!TextUtils.isEmpty(this.a)) {
-            outputSerializedData.writeString(this.a);
-        }
+    public final boolean b() {
+        return this.a.b.a();
+    }
+
+    @Override
+    public final boolean d() {
+        return this.a.b.c();
+    }
+
+    @Override
+    public final void e(TLRPC.Document document, String str, Object obj, qg7 qg7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

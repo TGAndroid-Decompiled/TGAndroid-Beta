@@ -1,17 +1,16 @@
 package defpackage;
-public final class qde implements iz7 {
-    public static final qde a = new Object();
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class qde extends j1e implements cje {
+    public static cje asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        throw new ClassCastException();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        if (queryLocalInterface instanceof cje) {
+            return (cje) queryLocalInterface;
+        }
+        return new k7e(iBinder);
     }
 }

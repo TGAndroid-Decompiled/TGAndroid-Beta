@@ -1,49 +1,43 @@
 package defpackage;
 
-import java.io.File;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class tu7 {
-    public static final tu7[] g = new tu7[4];
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public su7 f;
-    public final sv4 b = new sv4(64, 0.75f, true, (byte) 2);
-    public final ArrayList e = new ArrayList();
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class tu7 implements View.OnClickListener {
+    public final byte a;
+    public final zu7 b;
 
-    public tu7(int i) {
-        this.a = i;
+    public tu7(zu7 zu7Var, byte b) {
+        this.a = b;
+        this.b = zu7Var;
     }
 
-    public static tu7 b(int i) {
-        tu7[] tu7VarArr = g;
-        if (tu7VarArr[i] == null) {
-            tu7VarArr[i] = new tu7(i);
-        }
-        return tu7VarArr[i];
-    }
-
-    public final File a() {
-        return new File(a.h(), ss9.k(new StringBuilder("news_translations_"), this.a, ".dat"));
-    }
-
-    public final void c(Runnable runnable) {
-        if (this.c) {
-            if (runnable != null) {
-                runnable.run();
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        zu7 zu7Var = this.b;
+        switch (b) {
+            case 0:
+                yu7 yu7Var = zu7Var.k2;
+                HashSet hashSet = zu7Var.X1;
+                if (hashSet.size() != 0 && yu7Var != null) {
+                    ArrayList arrayList = new ArrayList();
+                    for (TLRPC.User user : zu7Var.c2.values()) {
+                        if (hashSet.contains(Long.valueOf(user.id))) {
+                            arrayList.add(Long.valueOf(user.id));
+                        }
+                    }
+                    yu7Var.a(arrayList);
+                    zu7Var.dismiss();
+                    return;
+                }
                 return;
-            }
-            return;
+            default:
+                zu7Var.X1.clear();
+                zu7Var.S1.d.b(true);
+                zu7Var.W0(true, false);
+                return;
         }
-        if (runnable != null) {
-            this.e.add(runnable);
-        }
-        if (this.d) {
-            return;
-        }
-        this.d = true;
-        Utilities.e.b(new su7(this, (byte) 1));
     }
 }

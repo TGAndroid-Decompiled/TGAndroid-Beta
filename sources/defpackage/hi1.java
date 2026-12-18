@@ -1,79 +1,98 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class hi1 implements Runnable {
-    public final byte a = 1;
-    public final TLObject b;
-    public final TLRPC.TL_error c;
-    public final cnc d;
+import org.telegram.tgnet.tl.TL_payments;
+public final class hi1 implements yvc {
+    public final byte a;
+    public final Object b;
+    public final Context c;
+    public final int d;
+    public final long e;
+    public final f6c f;
 
-    public hi1(g7b g7bVar, TLObject tLObject, TLRPC.TL_error tL_error, cnc cncVar) {
-        this.b = tLObject;
-        this.c = tL_error;
-        this.d = cncVar;
+    public hi1(Object obj, Context context, int i, long j, f6c f6cVar, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = context;
+        this.d = i;
+        this.e = j;
+        this.f = f6cVar;
     }
 
     @Override
-    public final void run() {
-        String str;
+    public final void a(Object obj) {
         byte b = this.a;
-        cnc cncVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                if (tLObject != null) {
-                    cncVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
-                    return;
-                }
-                e Q = LaunchActivity.Q();
-                if (tL_error != null && Q != null && "CHANNEL_PRIVATE".equals(tL_error.text)) {
-                    LaunchActivity launchActivity = LaunchActivity.I1;
-                    if (launchActivity == null || !launchActivity.isFinishing()) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
-                        String M0 = ki6.M0(2131689472, null);
-                        de deVar = alertDialog$Builder.a;
-                        deVar.S = M0;
-                        HashMap hashMap = new HashMap();
-                        int i = gyb.F5;
-                        hashMap.put("info1", Integer.valueOf(gyb.v0(null, i, false)));
-                        hashMap.put("info2", Integer.valueOf(gyb.v0(null, i, false)));
-                        alertDialog$Builder.l(2131624111, 52, gyb.v0(null, i, false), hashMap);
-                        deVar.X = true;
-                        deVar.S = ki6.M0(2131752293, null);
-                        deVar.U = ki6.M0(2131752409, null);
-                        o40.v(null, 2131752000, alertDialog$Builder, null);
+                final jz0 jz0Var = (jz0) obj2;
+                final TLRPC.UserFull userFull = (TLRPC.UserFull) obj;
+                final Context context = this.c;
+                final int i = this.d;
+                final long j = this.e;
+                final f6c f6cVar = this.f;
+                cm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r8;
+                        jz0 jz0Var2 = jz0Var;
+                        TLRPC.UserFull userFull2 = userFull;
+                        switch (b2) {
+                            case 0:
+                                if (userFull2 != null && userFull2.starref_program != null) {
+                                    jz0Var2.dismiss();
+                                    ti1.R0(context, i, userFull2.starref_program, j, f6cVar, true);
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (userFull2 != null && userFull2.starref_program != null) {
+                                    jz0Var2.dismiss();
+                                    ti1.R0(context, i, userFull2.starref_program, j, f6cVar, true);
+                                    return;
+                                }
+                                return;
+                        }
                     }
-                } else {
-                    m41.Y().g0(tL_error, false);
-                }
-                cncVar.a(null);
+                });
+                return;
+            case 1:
+                final jz0 jz0Var2 = (jz0) obj2;
+                final TLRPC.UserFull userFull2 = (TLRPC.UserFull) obj;
+                final Context context2 = this.c;
+                final int i2 = this.d;
+                final long j2 = this.e;
+                final f6c f6cVar2 = this.f;
+                cm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r8;
+                        jz0 jz0Var22 = jz0Var2;
+                        TLRPC.UserFull userFull22 = userFull2;
+                        switch (b2) {
+                            case 0:
+                                if (userFull22 != null && userFull22.starref_program != null) {
+                                    jz0Var22.dismiss();
+                                    ti1.R0(context2, i2, userFull22.starref_program, j2, f6cVar2, true);
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (userFull22 != null && userFull22.starref_program != null) {
+                                    jz0Var22.dismiss();
+                                    ti1.R0(context2, i2, userFull22.starref_program, j2, f6cVar2, true);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
-                    if (tL_error == null) {
-                        str = "NO_PAYMENT_FORM";
-                    } else {
-                        str = tL_error.text;
-                    }
-                    g7b.c(str);
-                    cncVar.a(null);
-                    return;
-                }
-                cncVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
+                ((jz0[]) obj2)[0].dismiss();
+                ti1.S0(this.c, this.d, (TL_payments.connectedBotStarRef) obj, this.e, this.f);
                 return;
         }
-    }
-
-    public hi1(TLObject tLObject, cnc cncVar, TLRPC.TL_error tL_error) {
-        this.b = tLObject;
-        this.d = cncVar;
-        this.c = tL_error;
     }
 }

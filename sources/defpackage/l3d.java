@@ -1,18 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class l3d extends View {
-    public final r3d a;
+import android.text.TextPaint;
+public final class l3d {
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public l3d(r3d r3dVar, Context context) {
-        super(context);
-        this.a = r3dVar;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        this.a.s(canvas);
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(pr5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

@@ -1,52 +1,48 @@
 package defpackage;
 
-import org.telegram.ui.Components.UndoView;
+import org.telegram.tgnet.TLRPC;
 public final class av1 implements Runnable {
     public final byte a;
-    public final qv1 b;
-    public final db7 c;
+    public final ug7 b;
 
-    public av1(qv1 qv1Var, db7 db7Var, byte b) {
-        this.a = b;
-        this.b = qv1Var;
-        this.c = db7Var;
+    public av1(noa noaVar, ug7 ug7Var) {
+        this.a = (byte) 2;
+        this.b = ug7Var;
     }
 
     @Override
     public final void run() {
-        int i;
+        TLRPC.Message message;
         byte b = this.a;
-        db7 db7Var = this.c;
-        qv1 qv1Var = this.b;
+        ug7 ug7Var = this.b;
         switch (b) {
             case 0:
-                gw1 gw1Var = qv1Var.a;
-                gw1Var.h6();
-                UndoView undoView = gw1Var.N3;
-                if (undoView != null) {
-                    if (gw1Var.a0.getVisibility() == 0 && gw1Var.T.getVisibility() != 0) {
-                        i = 16;
-                    } else {
-                        i = 17;
-                    }
-                    undoView.k(0L, i, db7Var.C0(), null, null, new av1(qv1Var, db7Var, (byte) 2));
-                    return;
-                }
+                ug7Var.q = false;
                 return;
             case 1:
-                gw1 gw1Var2 = qv1Var.a;
-                gw1Var2.xc = db7Var.f1();
-                gw1Var2.yc = 0;
+                nlc.f(ug7Var);
                 return;
-            default:
-                gw1 gw1Var3 = qv1Var.a;
-                if (gw1Var3.q5()) {
-                    rga b2 = rga.b(db7Var.C0(), gw1Var3.l6, gw1Var3.F5, gw1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
-                    b2.K = gw1Var3.W6();
-                    gw1Var3.getSendMessagesHelper().q0(b2);
+            case 2:
+                if (ug7Var != null && (message = ug7Var.k) != null) {
+                    message.reqId = 0;
                     return;
                 }
                 return;
+            case 3:
+                i60 i60Var = (i60) j6c.Y4.remove(ug7Var);
+                if (i60Var != null) {
+                    i60Var.i = null;
+                    return;
+                }
+                return;
+            default:
+                v18.f(ug7Var.K1).k(118, ug7Var);
+                return;
         }
+    }
+
+    public av1(ug7 ug7Var, byte b) {
+        this.a = b;
+        this.b = ug7Var;
     }
 }

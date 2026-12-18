@@ -1,5 +1,5 @@
 package defpackage;
-public final class vb implements dnc {
+public final class vb implements zvc {
     public final byte a;
 
     public vb(byte b) {

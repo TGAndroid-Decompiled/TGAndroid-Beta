@@ -1,115 +1,39 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.annotation.Annotation;
-import java.util.List;
-import java.util.Map;
-public abstract class gb1 implements s36, Serializable {
-    public static final Object NO_RECEIVER = fb1.a;
-    private final boolean isTopLevel;
-    private final String name;
-    private final Class owner;
-    protected final Object receiver;
-    private transient s36 reflected;
-    private final String signature;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class gb1 extends tva {
+    public final jz0 T2;
 
-    public gb1(Object obj, Class cls, String str, String str2, boolean z) {
-        this.receiver = obj;
-        this.owner = cls;
-        this.name = str;
-        this.signature = str2;
-        this.isTopLevel = z;
+    public gb1(Context context, String str, String str2, f6c f6cVar, jz0 jz0Var) {
+        super(context, null, str, false, str2, false, f6cVar);
+        this.T2 = jz0Var;
     }
 
     @Override
-    public Object call(Object... objArr) {
-        return getReflected().call(objArr);
-    }
-
-    @Override
-    public Object callBy(Map map) {
-        return getReflected().callBy(map);
-    }
-
-    public s36 compute() {
-        s36 s36Var = this.reflected;
-        if (s36Var == null) {
-            s36 computeReflected = computeReflected();
-            this.reflected = computeReflected;
-            return computeReflected;
+    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        int m;
+        String a0;
+        if (!z) {
+            return;
         }
-        return s36Var;
-    }
-
-    public s36 computeReflected() {
-        uh9.a.getClass();
-        return this;
-    }
-
-    @Override
-    public List<Annotation> getAnnotations() {
-        return getReflected().getAnnotations();
-    }
-
-    public Object getBoundReceiver() {
-        return this.receiver;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public t36 getOwner() {
-        Class cls = this.owner;
-        if (cls == null) {
-            return null;
+        if (cu6Var != null && cu6Var.m() == 1) {
+            long j = ((TLRPC.Dialog) cu6Var.n(0)).id;
+            if (j != 0 && j != ztc.h(this.a).e()) {
+                a0 = on6.a0(null, null, 2131748869, ep7.s1(this.a).A1(j, true));
+            } else {
+                a0 = on6.M0(2131748870, null);
+            }
+        } else {
+            if (cu6Var == null) {
+                m = 1;
+            } else {
+                m = cu6Var.m();
+            }
+            a0 = on6.a0(null, null, 2131748872, on6.G(m, "Chats", new Object[0]));
         }
-        if (this.isTopLevel) {
-            uh9.a.getClass();
-            return new f38(cls);
-        }
-        return uh9.a(cls);
-    }
-
-    @Override
-    public List<Object> getParameters() {
-        return getReflected().getParameters();
-    }
-
-    public abstract s36 getReflected();
-
-    @Override
-    public x36 getReturnType() {
-        getReflected().getReturnType();
-        return null;
-    }
-
-    public String getSignature() {
-        return this.signature;
-    }
-
-    @Override
-    public List<Object> getTypeParameters() {
-        return getReflected().getTypeParameters();
-    }
-
-    @Override
-    public y36 getVisibility() {
-        return getReflected().getVisibility();
-    }
-
-    @Override
-    public boolean isAbstract() {
-        return getReflected().isAbstract();
-    }
-
-    @Override
-    public boolean isFinal() {
-        return getReflected().isFinal();
-    }
-
-    @Override
-    public boolean isOpen() {
-        return getReflected().isOpen();
+        w41 Q = new d51(this.T2.H, this.K0).Q(2131624029, 36, cm.V2(a0));
+        Q.s = false;
+        Q.j();
     }
 }

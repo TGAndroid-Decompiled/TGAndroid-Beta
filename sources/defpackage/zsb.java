@@ -1,36 +1,32 @@
 package defpackage;
-public class zsb {
-    public int a;
-    public int b;
-    public int c;
+public final class zsb implements gs4 {
+    public final qtb a;
 
-    public zsb() {
-        c();
+    public zsb(qtb qtbVar) {
+        this.a = qtbVar;
     }
 
-    public int a(itb itbVar, btb btbVar, usb usbVar, int i, boolean z) {
-        return this.a - usbVar.a(btbVar, i);
-    }
-
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = Integer.MIN_VALUE;
-        this.b = Integer.MIN_VALUE;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            usb usbVar = itb.U;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
+    @Override
+    public final void setInvert(float f) {
+        boolean z;
+        qtb qtbVar = this.a;
+        ptb ptbVar = qtbVar.n;
+        int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        return this.a + this.b;
+        cm.m3(ptbVar, z);
+        ptb ptbVar2 = qtbVar.n;
+        if (i > 0) {
+            z2 = true;
+        }
+        cm.p3(ptbVar2, z2);
+    }
+
+    @Override
+    public final void invalidate() {
     }
 }

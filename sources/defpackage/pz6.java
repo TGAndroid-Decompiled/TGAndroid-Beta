@@ -1,30 +1,18 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.content.Context;
+import android.os.Handler;
 public final class pz6 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
+    public final Context a;
+    public boolean b;
+    public zk0 c;
+    public short d;
+    public Handler e;
+    public pc4 f;
+    public byte g;
 
-    static {
-        String str = smc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
-    }
-
-    public static pz6 a(Bundle bundle) {
-        Bundle o = smc.o(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (o == null) {
-            o = Bundle.EMPTY;
-        }
-        ?? obj = new Object();
-        new Bundle(o);
-        return obj;
+    public pz6(Context context) {
+        this.a = context;
+        this.c = new zk0(context, false);
     }
 }

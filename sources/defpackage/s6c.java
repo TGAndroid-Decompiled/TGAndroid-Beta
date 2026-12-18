@@ -1,37 +1,39 @@
 package defpackage;
-public enum s6c extends e7c {
-    public s6c() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+
+import android.content.Intent;
+import org.telegram.ui.ThemeActivity;
+public final class s6c implements mm9, wd {
+    public final byte a;
+    public final ThemeActivity b;
+
+    public s6c(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
     @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    z4c z4cVar = e7c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            o4cVar.m(this);
-                            o4cVar.c = e7c.D0;
-                            return;
-                        }
-                        o4cVar.l(this);
-                        o4cVar.j();
-                        o4cVar.c = z4cVar;
+    public final void p(ee eeVar, int i) {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 1:
+                ek.T(themeActivity, 0, null, null);
+                return;
+            default:
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        return;
+                    } catch (Exception unused) {
                         return;
                     }
-                    o4cVar.j();
-                    o4cVar.c = z4cVar;
-                    return;
                 }
-                o4cVar.m(this);
-                o4cVar.c = e7c.B0;
                 return;
-            }
-            o4cVar.m(this);
-            o4cVar.c = e7c.A0;
         }
+    }
+
+    @Override
+    public final int run() {
+        return this.b.I0();
     }
 }

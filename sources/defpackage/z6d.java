@@ -1,23 +1,38 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.io.File;
-import org.telegram.ui.WallpapersListActivity;
-public final class z6d implements v6d {
-    public final WallpapersListActivity a;
+import org.telegram.messenger.voip.VoIPService;
+public final class z6d implements Runnable {
+    public final byte a;
+    public final VoIPService b;
 
-    public z6d(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    public z6d(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
     @Override
-    public final void b(File file, Bitmap bitmap, boolean z) {
-        a1c a1cVar = new a1c(new e7d(file, file, ""), bitmap, false);
-        a1cVar.i1(0L);
-        this.a.presentFragment(a1cVar, z);
-    }
-
-    @Override
-    public final void a() {
+    public final void run() {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.destroyConverting();
+                return;
+            case 1:
+                voIPService.lambda$updateConnectionState$79();
+                return;
+            case 2:
+                voIPService.lambda$updateConnectionState$80();
+                return;
+            case 3:
+                voIPService.lambda$playConnectedSound$85();
+                return;
+            case 4:
+                voIPService.lambda$onConnectionStateChanged$114();
+                return;
+            default:
+                voIPService.lambda$onConnectionStateChanged$115();
+                return;
+        }
     }
 }

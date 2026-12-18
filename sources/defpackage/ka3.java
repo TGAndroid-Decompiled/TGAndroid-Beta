@@ -1,19 +1,22 @@
 package defpackage;
-public final class ka3 extends rz2 {
-    public cia a;
-    public Object b;
-    public final cia c;
-    public int d;
+public interface ka3 {
+    long C(long j, long j2);
 
-    public ka3(cia ciaVar, rz2 rz2Var) {
-        super(rz2Var);
-        this.c = ciaVar;
-    }
+    boolean G0();
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.l(this);
-    }
+    long M(long j, long j2);
+
+    oi9 O(long j);
+
+    long O0();
+
+    long d(long j);
+
+    long n0(long j, long j2);
+
+    long n1(long j);
+
+    long o(long j, long j2);
+
+    long o1(long j, long j2);
 }

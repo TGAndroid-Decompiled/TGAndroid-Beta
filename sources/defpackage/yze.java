@@ -1,12 +1,21 @@
 package defpackage;
-
-import android.content.SharedPreferences;
 public abstract class yze {
-    public static void a() {
-        SharedPreferences.Editor edit = oj7.e1().edit();
-        for (zm5 zm5Var : zm5.values()) {
-            edit.remove(zm5Var.a);
+    public static hxe a(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            return null;
+                        }
+                        return hxe.NEVER;
+                    }
+                    return hxe.FAST_IF_RADIO_AWAKE;
+                }
+                return hxe.UNMETERED_OR_DAILY;
+            }
+            return hxe.UNMETERED_ONLY;
         }
-        edit.apply();
+        return hxe.DEFAULT;
     }
 }

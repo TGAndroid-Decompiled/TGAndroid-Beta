@@ -1,22 +1,12 @@
 package defpackage;
-public final class rr0 extends pr0 {
-    public final byte a;
-    public final int b;
+public final class rr0 {
+    public final long a;
+    public final long b;
     public final int c;
 
-    public rr0(int i, int i2, int i3) {
-        this.a = i;
-        this.c = i2;
-        this.b = i3;
-    }
-
-    @Override
-    public final int c() {
-        return this.b;
-    }
-
-    @Override
-    public final String d() {
-        return ki6.M0(this.c, null);
+    public rr0(long j, int i, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 }

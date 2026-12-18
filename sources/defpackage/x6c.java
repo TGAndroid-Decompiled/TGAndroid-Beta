@@ -1,27 +1,36 @@
 package defpackage;
-public enum x6c extends e7c {
-    public x6c() {
-        super("AfterDoctypeSystemIdentifier", 64);
+
+import android.content.Context;
+import java.util.HashSet;
+import org.telegram.ui.f0;
+public final class x6c extends b11 implements c6c {
+    public int e;
+    public final f0 f;
+
+    public x6c(f0 f0Var, Context context) {
+        super(context);
+        this.f = f0Var;
     }
 
     @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            z4c z4cVar = e7c.a;
-            if (d != '>') {
-                if (d != 65535) {
-                    o4cVar.m(this);
-                    o4cVar.c = e7c.D0;
-                    return;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.Ej));
+    }
+
+    @Override
+    public final void updateColors() {
+        a11 a11Var = this.d;
+        if (a11Var != null) {
+            try {
+                int v0 = j6c.v0(null, j6c.Ej, false);
+                if (v0 != this.e) {
+                    this.e = v0;
+                    a11Var.setOuterColor(v0);
+                    a11Var.invalidate();
                 }
-                o4cVar.l(this);
-                o4cVar.j();
-                o4cVar.c = z4cVar;
-                return;
+            } catch (Exception e) {
+                pj4.g(e, true);
             }
-            o4cVar.j();
-            o4cVar.c = z4cVar;
         }
     }
 }

@@ -1,37 +1,40 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class toc implements Runnable {
-    public final byte a = 0;
-    public final VideoCapturerDevice b;
-    public final long c;
-    public final int d;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+public final class toc extends tca {
+    public final epc f;
 
-    public toc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
+    public toc(epc epcVar, Context context, f6c f6cVar) {
+        super(context, 14.0f, f6cVar);
+        this.f = epcVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                VideoCapturerDevice.j(videoCapturerDevice, i, j);
-                return;
-            default:
-                VideoCapturerDevice.i(videoCapturerDevice, i, j);
-                return;
+    public final void a(String str) {
+        smb smbVar = this.f.w;
+        rmb rmbVar = smbVar.W;
+        int i = smbVar.c;
+        if (smbVar.R != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(smbVar.R, true);
+            smbVar.R = 0;
         }
-    }
-
-    public toc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
+        if (smbVar.S != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(smbVar.S, true);
+            smbVar.S = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            smbVar.V = null;
+            smbVar.J.clear();
+            smbVar.M.clear();
+            smbVar.I.clear();
+            smbVar.e.b(false);
+            smbVar.f();
+        } else {
+            smbVar.V = str.toLowerCase();
+        }
+        cm.r(rmbVar);
+        cm.g3(rmbVar, 300L);
     }
 }

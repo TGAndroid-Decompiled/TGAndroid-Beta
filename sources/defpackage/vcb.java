@@ -1,141 +1,127 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-public abstract class vcb extends o61 {
-    public final gn0 m0;
-    public final RectF n0;
-    public byte o0;
-    public final ldb p0;
-    public final cyb q0;
-    public int r0;
-    public boolean s0;
+import java.util.ArrayList;
+public class vcb {
+    public boolean B;
+    public Matrix[] C;
+    public float[][] D;
+    public int[] E;
+    public float[] F;
+    public boolean G;
+    public boolean M;
+    public f6c O;
+    public long Q;
+    public long R;
+    public boolean g;
+    public boolean h;
+    public zvc l;
+    public boolean m;
+    public final short p;
+    public boolean q;
+    public int z;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public Bitmap[] d = new Bitmap[3];
+    public boolean[] e = new boolean[3];
+    public boolean[] f = new boolean[3];
+    public final Paint i = new Paint();
+    public float j = 0.0f;
+    public float k = 0.0f;
+    public final ArrayList n = new ArrayList();
+    public float o = 1.0f;
+    public byte r = 14;
+    public byte s = 12;
+    public byte t = 10;
+    public float u = 0.85f;
+    public float v = 0.85f;
+    public float w = 0.9f;
+    public short x = 2000;
+    public short y = 1000;
+    public final float A = 1000.0f / cm.r;
+    public boolean H = false;
+    public boolean I = true;
+    public boolean J = false;
+    public boolean K = false;
+    public boolean L = true;
+    public int N = -1;
+    public int P = j6c.Dk;
+    public int S = 0;
 
-    public vcb(ldb ldbVar, ContextThemeWrapper contextThemeWrapper, cyb cybVar, cn0 cn0Var) {
-        super(cybVar, contextThemeWrapper, false);
-        this.n0 = new RectF();
-        this.r0 = 8;
-        this.q0 = cybVar;
-        this.p0 = ldbVar;
-        this.m0 = new gn0(cn0Var, this, 0, true);
-        setWillNotDraw(false);
-        setTextColor(-1);
-        setFlickeringLoading(true);
-        this.d.x(bm.o());
-        removeView(this.r);
-        setForeground(gyb.V(gyb.p1(0.08f, -1), 8, 8));
-        setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+    public vcb(int i) {
+        this.p = i;
+        this.B = i < 50;
     }
 
-    @Override
-    public void onDraw(Canvas canvas) {
-        boolean z = this.i0;
-        RectF rectF = this.n0;
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vcb.a():void");
+    }
+
+    public int b() {
+        int i = this.N;
+        int i2 = this.P;
+        f6c f6cVar = this.O;
+        if (i == 100) {
+            return lq2.o(j6c.u0(i2, f6cVar), 200);
+        }
+        return j6c.u0(i2, f6cVar);
+    }
+
+    public final void c() {
+        a();
+        boolean z = this.G;
+        short s = this.p;
         if (z) {
-            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
-            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
-        } else {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            int length = this.d.length;
+            this.C = new Matrix[length];
+            this.D = new float[length];
+            this.E = new int[length];
+            this.F = new float[length];
+            for (int i = 0; i < length; i++) {
+                this.C[i] = new Matrix();
+                this.D[i] = new float[s << 1];
+            }
         }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.s0) {
-            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), 1073741824);
+        ArrayList arrayList = this.n;
+        if (arrayList.isEmpty()) {
+            for (int i2 = 0; i2 < s; i2++) {
+                arrayList.add(new ucb(this));
+            }
         }
-        super.onMeasure(i, i2);
     }
 
-    @Override
-    public void setAlpha(float f) {
-        idb[] idbVarArr;
-        ldb ldbVar = this.p0;
-        super.setAlpha((!ldbVar.E || (idbVarArr = ldbVar.I) == null || idbVarArr.length <= 0) ? 0.0f : 0.0f);
+    public final void d(Canvas canvas) {
+        e(canvas, 1.0f);
     }
 
-    public void setCancelState(boolean z) {
-        this.o0 = (byte) 2;
-        i(ki6.M0(2131752564, null), z, true);
+    public final void e(android.graphics.Canvas r19, float r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vcb.e(android.graphics.Canvas, float):void");
     }
 
-    public void setCutOutState(boolean z) {
-        this.o0 = (byte) 0;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        ip2 ip2Var = new ip2(2131231756, 0);
-        ip2Var.c(bm.M(22.0f));
-        ip2Var.r = bm.M(1.0f);
-        ip2Var.s = bm.M(2.0f);
-        ip2Var.H = 1.2f;
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ki6.M0(2131745314, null));
-        i(spannableStringBuilder, z, true);
+    public final void f() {
+        long currentTimeMillis = System.currentTimeMillis();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                ((ucb) arrayList.get(i)).b(currentTimeMillis);
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 
-    public void setEraseState(boolean z) {
-        this.o0 = (byte) 3;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        ip2 ip2Var = new ip2(2131231735, 0);
-        ip2Var.c(bm.M(20.0f));
-        ip2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ki6.M0(2131745312, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setOutlineState(boolean z) {
-        this.o0 = (byte) 6;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        ip2 ip2Var = new ip2(2131231766, 0);
-        ip2Var.c(bm.M(20.0f));
-        ip2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ki6.M0(2131745311, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setRad(int i) {
-        this.r0 = i;
-        setForeground(gyb.V(gyb.u0(gyb.c6, this.q0), i, i));
-    }
-
-    public void setRestoreState(boolean z) {
-        this.o0 = (byte) 4;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        ip2 ip2Var = new ip2(2131231736, 0);
-        ip2Var.c(bm.M(20.0f));
-        ip2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ki6.M0(2131745310, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setUndoCutState(boolean z) {
-        this.o0 = (byte) 1;
-    }
-
-    public void setUndoState(boolean z) {
-        this.o0 = (byte) 5;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        ip2 ip2Var = new ip2(2131232557, 0);
-        ip2Var.c(bm.M(20.0f));
-        ip2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ki6.M0(2131745308, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    @Override
-    public void setVisibility(int i) {
-        if (Build.VERSION.SDK_INT < 24) {
-            super.setVisibility(8);
-        } else {
-            super.setVisibility(i);
+    public final void g() {
+        int u0 = j6c.u0(this.P, this.O);
+        if (this.z != u0) {
+            this.z = u0;
+            a();
         }
     }
 }

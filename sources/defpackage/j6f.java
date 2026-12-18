@@ -1,164 +1,63 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public final class j6f extends iue implements y6f, RandomAccess {
-    public final ArrayList b;
-
-    static {
-        new j6f(10).a = false;
-    }
-
-    public j6f(int i) {
-        this(new ArrayList(i));
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        h();
-        if (collection instanceof y6f) {
-            collection = ((y6f) collection).zzd();
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
+public abstract class j6f {
+    public static byte[] a(byte[] bArr) {
+        Deflater deflater = new Deflater(1);
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        try {
+            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+            deflaterOutputStream.write(bArr);
+            deflaterOutputStream.close();
+            deflater.end();
+            return byteArrayOutputStream.toByteArray();
+        } catch (Throwable th) {
+            deflater.end();
+            throw th;
         }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
     }
 
-    @Override
-    public final void clear() {
-        h();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final Object d(int i) {
-        return this.b.get(i);
-    }
-
-    @Override
-    public final void e(mye myeVar) {
-        h();
-        this.b.add(myeVar);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final Object get(int i) {
-        String str;
-        ArrayList arrayList = this.b;
-        Object obj = arrayList.get(i);
-        if (obj instanceof String) {
-            return (String) obj;
-        }
-        if (obj instanceof mye) {
-            mye myeVar = (mye) obj;
-            Charset charset = a4f.a;
-            if (myeVar.i() == 0) {
-                str = "";
+    public static byte[] b(int i, InputStream inputStream) {
+        byte[] bArr = new byte[i];
+        int i2 = 0;
+        while (i2 < i) {
+            int read = inputStream.read(bArr, i2, i - i2);
+            if (read >= 0) {
+                i2 += read;
             } else {
-                str = new String(myeVar.b, myeVar.m(), myeVar.i(), charset);
+                wzb.b(le9.l(i, "Not enough bytes to read: "));
+                return null;
             }
-            int m = myeVar.m();
-            byte[] bArr = myeVar.b;
-            if (lgf.a.c(m, myeVar.i() + m, bArr)) {
-                arrayList.set(i, str);
-            }
-            return str;
         }
-        byte[] bArr2 = (byte[]) obj;
-        String str2 = new String(bArr2, a4f.a);
-        if (lgf.a.c(0, bArr2.length, bArr2)) {
-            arrayList.set(i, str2);
-        }
-        return str2;
+        return bArr;
     }
 
-    @Override
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
+    public static byte[] c(java.io.FileInputStream r8, int r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j6f.c(java.io.FileInputStream, int, int):byte[]");
+    }
+
+    public static long d(int i, InputStream inputStream) {
+        byte[] b = b(i, inputStream);
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j += (b[i2] & 255) << (i2 << 3);
         }
-        if (remove instanceof mye) {
-            mye myeVar = (mye) remove;
-            Charset charset = a4f.a;
-            if (myeVar.i() == 0) {
-                return "";
-            }
-            return new String(myeVar.b, myeVar.m(), myeVar.i(), charset);
+        return j;
+    }
+
+    public static void e(OutputStream outputStream, long j, int i) {
+        byte[] bArr = new byte[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
         }
-        return new String((byte[]) remove, a4f.a);
+        outputStream.write(bArr);
     }
 
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
-        }
-        if (obj2 instanceof mye) {
-            mye myeVar = (mye) obj2;
-            Charset charset = a4f.a;
-            if (myeVar.i() == 0) {
-                return "";
-            }
-            return new String(myeVar.b, myeVar.m(), myeVar.i(), charset);
-        }
-        return new String((byte[]) obj2, a4f.a);
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
-    }
-
-    @Override
-    public final e5f zza(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new j6f(arrayList2);
-        }
-        ld8.h();
-        return null;
-    }
-
-    @Override
-    public final List zzd() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    @Override
-    public final y6f zze() {
-        if (this.a) {
-            return new off(this);
-        }
-        return this;
-    }
-
-    public j6f(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
+    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
+        e(byteArrayOutputStream, i, 2);
     }
 }

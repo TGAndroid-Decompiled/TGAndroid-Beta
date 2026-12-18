@@ -1,71 +1,40 @@
 package defpackage;
+public final class b98 implements vc9 {
+    public static final tr7 c = new tr7((byte) 14);
+    public static final lu2 d = new lu2((byte) 6);
+    public aj3 a;
+    public volatile vc9 b;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class b98 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final u98 c;
-
-    public b98(u98 u98Var, boolean z, byte b) {
-        this.a = b;
-        this.c = u98Var;
-        this.b = z;
+    public b98(tr7 tr7Var, vc9 vc9Var) {
+        this.a = tr7Var;
+        this.b = vc9Var;
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        u98 u98Var = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = u98Var.N;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    u98Var.N = null;
-                    return;
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = u98Var.N;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    u98Var.N = null;
-                    return;
-                }
-                return;
+    public final void a(aj3 aj3Var) {
+        vc9 vc9Var;
+        vc9 vc9Var2;
+        vc9 vc9Var3 = this.b;
+        lu2 lu2Var = d;
+        if (vc9Var3 != lu2Var) {
+            aj3Var.g(vc9Var3);
+            return;
+        }
+        synchronized (this) {
+            vc9Var = this.b;
+            if (vc9Var != lu2Var) {
+                vc9Var2 = vc9Var;
+            } else {
+                this.a = new mt6(this.a, aj3Var, (byte) 14);
+                vc9Var2 = null;
+            }
+        }
+        if (vc9Var2 != null) {
+            aj3Var.g(vc9Var);
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        u98 u98Var = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = u98Var.N;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        u98Var.O.setVisibility(4);
-                        return;
-                    } else {
-                        u98Var.M.getContentView().setVisibility(4);
-                        return;
-                    }
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = u98Var.N;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        u98Var.Q.setVisibility(4);
-                        return;
-                    } else {
-                        u98Var.P.setVisibility(4);
-                        return;
-                    }
-                }
-                return;
-        }
+    public final Object get() {
+        return this.b.get();
     }
 }

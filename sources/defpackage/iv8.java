@@ -1,128 +1,343 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class iv8 extends FrameLayout {
+import android.content.Context;
+import android.util.Pair;
+import android.view.Surface;
+import java.util.List;
+import java.util.concurrent.Executor;
+public final class iv8 implements a1d {
     public final int a;
-    public int b;
-    public final p91 c;
-    public final FrameLayout d;
-    public final hhb e;
-    public boolean f;
-    public boolean h;
+    public uz5 b;
+    public ew4 c;
+    public boolean d;
+    public long e;
+    public long f;
+    public int g;
+    public x0d h;
+    public Executor i;
+    public boolean j;
+    public final lv8 k;
 
-    public iv8(Activity activity, int i, s83 s83Var) {
-        super(activity);
-        this.b = 1;
-        this.f = false;
-        this.h = false;
+    public iv8(lv8 lv8Var, Context context) {
+        int i;
+        this.k = lv8Var;
+        if (ovc.Q(context)) {
+            i = 1;
+        } else {
+            i = 5;
+        }
         this.a = i;
-        TLRPC.User f = ilc.h(i).f();
-        p91 p91Var = new p91(this, getContext());
-        this.c = p91Var;
-        ef8 ef8Var = new ef8(getContext(), null);
-        vc0 vc0Var = ef8Var.a;
-        vc0Var.getAvatarDrawable().q(f);
-        vc0Var.g(f, vc0Var.getAvatarDrawable());
-        String r = wlc.r(f);
-        og0 og0Var = ef8Var.b;
-        og0Var.l(ry3.m(r, og0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
-        ef8Var.b(ki6.M0(2131745637, null), false);
-        p91Var.addView(ef8Var, l3f.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231275).mutate());
-        imageView.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        p91Var.addView(imageView, l3f.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
-        addView(p91Var, l3f.c(-2.0f, -1));
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.d = frameLayout;
-        hhb hhbVar = new hhb(getContext(), s83Var);
-        this.e = hhbVar;
-        hhbVar.s0 = true;
-        hhbVar.setTranslationY(bm.M(8.0f));
-        frameLayout.addView(hhbVar, l3f.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
-        ImageView imageView2 = new ImageView(activity);
-        imageView2.setImageResource(2131232373);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        frameLayout.addView(imageView2, l3f.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        frameLayout2.setBackground(gyb.Y(bm.M(22.0f), hp2.o(-16777216, 122)));
-        TextView textView = new TextView(activity);
-        textView.setTextSize(1, 18.0f);
-        textView.setTextColor(1694498815);
-        textView.setText(ki6.M0(2131745895, null));
-        frameLayout2.addView(textView, l3f.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
-        ImageView imageView3 = new ImageView(activity);
-        imageView3.setImageResource(2131231501);
-        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        frameLayout2.addView(imageView3, l3f.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
-        frameLayout.addView(frameLayout2, l3f.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
-        addView(frameLayout, l3f.c(-1.0f, -1));
-        p91Var.setAlpha(0.0f);
-        frameLayout.setAlpha(0.0f);
-        setImportantForAccessibility(4);
+        xu4 xu4Var = uz5.b;
+        this.b = hp9.e;
+        this.f = -9223372036854775807L;
+        this.h = x0d.F;
+        this.i = lv8.B;
     }
 
-    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
-        View view;
-        float f;
-        if (z) {
-            if (this.f != z2) {
-                this.f = z2;
-                view = this.c;
-            } else {
-                return;
+    @Override
+    public final Surface a() {
+        nif.q(this.j);
+        dzc dzcVar = this.k.p;
+        dzcVar.getClass();
+        return dzcVar.j(0);
+    }
+
+    @Override
+    public final void b() {
+        long j = this.f;
+        lv8 lv8Var = this.k;
+        lv8Var.x = j;
+        if (lv8Var.w >= j) {
+            lv8Var.e.b();
+            lv8Var.y = true;
+        }
+    }
+
+    @Override
+    public final boolean c() {
+        if (this.j) {
+            lv8 lv8Var = this.k;
+            if (lv8Var.u == 0 && lv8Var.y && lv8Var.e.c()) {
+                return true;
             }
-        } else if (this.h != z2) {
-            this.h = z2;
-            view = this.d;
-        } else {
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d() {
+        if (!this.j) {
             return;
         }
-        view.clearAnimation();
-        ViewPropertyAnimator animate = view.animate();
-        float f2 = 0.0f;
-        if (z2) {
-            if (z) {
-                f = 0.5f;
-            } else {
-                f = 0.2f;
-            }
+        lv8 lv8Var = this.k;
+        long j = lv8Var.w;
+        lv8Var.b(false);
+        dzc dzcVar = lv8Var.p;
+        dzcVar.getClass();
+        dzcVar.d();
+        lv8Var.w = j;
+    }
+
+    @Override
+    public final void e(float f) {
+        lv8 lv8Var = this.k;
+        lv8Var.j.c(f);
+        lv8Var.e.e(f);
+    }
+
+    @Override
+    public final void f(Surface surface, h4b h4bVar) {
+        lv8 lv8Var = this.k;
+        Pair pair = lv8Var.t;
+        if (pair != null && ((Surface) pair.first).equals(surface) && ((h4b) lv8Var.t.second).equals(h4bVar)) {
+            return;
+        }
+        lv8Var.t = Pair.create(surface, h4bVar);
+        lv8Var.d(surface, h4bVar.a, h4bVar.b);
+    }
+
+    @Override
+    public final boolean g(long j, y0d y0dVar) {
+        long j2;
+        long j3;
+        int i;
+        nif.q(this.j);
+        long j4 = j + this.e;
+        lv8 lv8Var = this.k;
+        vyc vycVar = lv8Var.j;
+        if (vycVar.a == -9223372036854775807L) {
+            j3 = -9223372036854775807L;
         } else {
-            f = 0.0f;
+            j3 = (long) (((j4 - j2) * vycVar.c) + vycVar.b);
         }
-        animate.alpha(f).start();
-        if (frameLayout != null) {
-            frameLayout.clearAnimation();
-            ViewPropertyAnimator animate2 = frameLayout.animate();
-            if (!z2) {
-                f2 = 1.0f;
+        if (j3 != -9223372036854775807L) {
+            long j5 = lv8Var.i;
+            if (j5 != -9223372036854775807L && j3 < j5 && (i = this.g) < 2) {
+                this.g = i + 1;
+                ((oz6) y0dVar).b();
+                return true;
             }
-            animate2.alpha(f2).start();
+        }
+        int i2 = lv8Var.z;
+        if (i2 != -1 && i2 == lv8Var.A) {
+            dzc dzcVar = lv8Var.p;
+            dzcVar.getClass();
+            if (dzcVar.g(0) < this.a) {
+                dzc dzcVar2 = lv8Var.p;
+                dzcVar2.getClass();
+                if (dzcVar2.f(0)) {
+                    this.f = j4;
+                    ((oz6) y0dVar).a(j4 * 1000);
+                    this.g = 0;
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void h() {
+        lv8 lv8Var = this.k;
+        if (lv8Var.d) {
+            lv8Var.e.h();
         }
     }
 
-    public final void b(CharSequence charSequence) {
-        this.e.b0.b(bn.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
+    @Override
+    public final void i() {
+        lv8 lv8Var = this.k;
+        if (lv8Var.d) {
+            lv8Var.e.i();
+        }
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public final void j(long j) {
+        this.e = j;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public final void k(int i) {
+        this.k.e.k(i);
+    }
+
+    @Override
+    public final void l() {
+        h4b h4bVar = h4b.c;
+        int i = h4bVar.a;
+        int i2 = h4bVar.b;
+        lv8 lv8Var = this.k;
+        lv8Var.d(null, i, i2);
+        lv8Var.t = null;
+    }
+
+    @Override
+    public final boolean m(defpackage.ew4 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iv8.m(ew4):boolean");
+    }
+
+    @Override
+    public final void n(boolean z) {
+        boolean z2 = this.j;
+        lv8 lv8Var = this.k;
+        if (z2) {
+            dzc dzcVar = lv8Var.p;
+            dzcVar.getClass();
+            dzcVar.flush();
+        }
+        this.f = -9223372036854775807L;
+        lv8Var.b(z);
+    }
+
+    @Override
+    public final void o(List list) {
+        if (!this.b.equals(list)) {
+            this.b = uz5.q(list);
+            ew4 ew4Var = this.c;
+            if (ew4Var != null) {
+                x(ew4Var);
+            }
+        }
+    }
+
+    @Override
+    public final void p(long j, long j2) {
+        this.k.e.p(j + this.e, j2);
+    }
+
+    @Override
+    public final void q(boolean z) {
+        lv8 lv8Var = this.k;
+        if (lv8Var.d) {
+            lv8Var.e.q(z);
+        }
+    }
+
+    @Override
+    public final boolean r(boolean z) {
+        boolean z2;
+        boolean z3 = false;
+        if (z && this.j) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        lv8 lv8Var = this.k;
+        zi3 zi3Var = lv8Var.e;
+        if (z2 && lv8Var.u == 0) {
+            z3 = true;
+        }
+        return zi3Var.a.b(z3);
+    }
+
+    @Override
+    public final void release() {
+        lv8 lv8Var = this.k;
+        if (lv8Var.v == 2) {
+            return;
+        }
+        fzb fzbVar = lv8Var.o;
+        if (fzbVar != null) {
+            fzbVar.h();
+        }
+        dzc dzcVar = lv8Var.p;
+        if (dzcVar != null) {
+            dzcVar.release();
+        }
+        lv8Var.t = null;
+        lv8Var.v = (byte) 2;
+    }
+
+    @Override
+    public final void s(jyc jycVar) {
+        lv8 lv8Var = this.k;
+        lv8Var.q = jycVar;
+        lv8Var.e.k = jycVar;
+    }
+
+    @Override
+    public final void t(ah3 ah3Var) {
+        this.h = ah3Var;
+        this.i = bu3.a;
+    }
+
+    @Override
+    public final boolean u() {
+        return this.j;
+    }
+
+    @Override
+    public final void v(int i, long j, ew4 ew4Var, List list) {
+        long j2;
+        nif.q(this.j);
+        this.b = uz5.q(list);
+        boolean z = true;
+        this.d = true;
+        this.c = ew4Var;
+        lv8 lv8Var = this.k;
+        lv8Var.x = -9223372036854775807L;
+        lv8Var.y = false;
+        x(ew4Var);
+        long j3 = this.f;
+        if (j3 != -9223372036854775807L) {
+            z = false;
+        }
+        if (!lv8Var.d && !z) {
+            return;
+        }
+        if (z) {
+            j2 = -4611686018427387904L;
+        } else {
+            j2 = 1 + j3;
+        }
+        long j4 = j2;
+        lv8Var.k.b(j4, new kv8(this.e + j, i, j4));
+    }
+
+    @Override
+    public final void w() {
+        lv8 lv8Var = this.k;
+        zi3 zi3Var = lv8Var.e;
+        if (lv8Var.k.u() == 0) {
+            zi3Var.w();
+            return;
+        }
+        jr jrVar = new jr();
+        boolean z = true;
+        while (lv8Var.k.u() > 0) {
+            kv8 kv8Var = (kv8) lv8Var.k.m();
+            kv8Var.getClass();
+            if (z) {
+                int i = kv8Var.b;
+                if (i != 0 && i != 1) {
+                    zi3Var.w();
+                } else {
+                    kv8Var = new kv8(kv8Var.a, 0, kv8Var.c);
+                }
+                z = false;
+            }
+            jrVar.b(kv8Var.c, kv8Var);
+        }
+        lv8Var.k = jrVar;
+    }
+
+    public final void x(ew4 ew4Var) {
+        dw4 a = ew4Var.a();
+        rp2 rp2Var = ew4Var.L;
+        if (rp2Var == null || !rp2Var.f()) {
+            rp2Var = rp2.h;
+        }
+        a.K = rp2Var;
+        ew4 ew4Var2 = new ew4(a);
+        int i = 1;
+        if (!this.d) {
+            i = 2;
+        }
+        int i2 = i;
+        dzc dzcVar = this.k.p;
+        dzcVar.getClass();
+        dzcVar.l(0, i2, ew4Var2, this.b, 0L);
     }
 }

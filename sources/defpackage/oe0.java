@@ -1,40 +1,38 @@
 package defpackage;
+public final class oe0 implements je0 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class oe0 {
-    public static void a(gw1 gw1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
-        ir5 parentLayout;
-        if ((chat != null || user != null) && (parentLayout = gw1Var.getParentLayout()) != null) {
-            if (parentLayout.getPulledDialogs() == null) {
-                parentLayout.setPulledDialogs(new ArrayList());
-            }
-            for (ne0 ne0Var : parentLayout.getPulledDialogs()) {
-                if (tL_forumTopic == null) {
-                    if (ne0Var.f == j) {
-                        return;
-                    }
-                } else {
-                    TLRPC.TL_forumTopic tL_forumTopic2 = ne0Var.e;
-                    if (tL_forumTopic2 != null && tL_forumTopic2.id == tL_forumTopic.id) {
-                        return;
-                    }
-                }
-            }
-            ?? obj = new Object();
-            obj.a = gw1.class;
-            obj.b = i;
-            obj.f = j;
-            obj.h = i3;
-            obj.g = i2;
-            obj.c = chat;
-            obj.d = user;
-            obj.e = tL_forumTopic;
-            parentLayout.getPulledDialogs().add(obj);
-        }
+    public oe0(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 
-    public static defpackage.o8 b(org.telegram.ui.ActionBar.e r35, android.view.View r36, long r37, long r39, defpackage.cyb r41) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oe0.b(org.telegram.ui.ActionBar.e, android.view.View, long, long, cyb):o8");
+    public final int a() {
+        int i = this.a;
+        if (i != 1935960438) {
+            if (i != 1935963489) {
+                if (i != 1937012852) {
+                    v0e.g("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
+                    return -1;
+                }
+                return 3;
+            }
+            return 1;
+        }
+        return 2;
+    }
+
+    @Override
+    public final int getType() {
+        return 1752331379;
     }
 }

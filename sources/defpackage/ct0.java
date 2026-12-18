@@ -1,221 +1,215 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.os.StatFs;
+import android.content.Context;
 import android.text.TextUtils;
-import java.io.File;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.LaunchActivity;
-public final class ct0 implements Runnable {
-    public final byte a;
-    public final Object b;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public abstract class ct0 extends jm9 {
+    public final Context c;
+    public inb e;
+    public nu2 f;
+    public boolean n;
+    public final dt0 r;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public ct0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ct0(dt0 dt0Var, Context context) {
+        this.r = dt0Var;
+        this.c = context;
+        M();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = true;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((dt0) obj).a();
-                return;
-            case 1:
-                ((et0) obj).a();
-                return;
-            case 2:
-                iu0 iu0Var = (iu0) obj;
-                if (iu0Var.isAttachedToWindow() && !iu0Var.c.canScrollVertically(1)) {
-                    iu0Var.a();
-                    return;
-                }
-                return;
-            case 3:
-                ((yw3) obj).requestFocus();
-                return;
-            case 4:
-                v11.u(((qw0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                return;
-            case 5:
-                ((ey0) obj).invalidate();
-                return;
-            case 6:
-                ((qo) obj).e();
-                return;
-            case 7:
-                vy0 vy0Var = (vy0) ((eo) obj).c;
-                DialogInterface.OnDismissListener onDismissListener = vy0Var.G0;
-                if (onDismissListener != null) {
-                    onDismissListener.onDismiss(vy0Var);
-                }
-                try {
-                    vy0Var.F();
-                    return;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            case 8:
-                try {
-                    ((oy0) obj).b.F();
-                    return;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    return;
-                }
-            case 9:
-                mz0 mz0Var = (mz0) obj;
-                if (mz0Var.mo23d() != null) {
-                    mz0Var.mo23d().setDrawingFromOverlay(true);
-                    return;
-                }
-                return;
-            case 10:
-                ((pz0) obj).f();
-                return;
-            case 11:
-                p11 p11Var = (p11) obj;
-                p11Var.d.C();
-                p11Var.a.quitSafely();
-                return;
-            case 12:
-                e41 e41Var = ((v21) obj).b;
-                i31 i31Var = e41Var.e;
-                i31Var.transitionRunningEnter = false;
-                i31Var.onEnterTransitionEnd();
-                if (e41Var.v) {
-                    e41Var.i(true);
-                    return;
-                }
-                return;
-            case 13:
-                bm.g(((TL_account.TL_businessChatLink) obj).link);
-                m41.b0(LaunchActivity.Q()).k(false).j();
-                return;
-            case 14:
-                p71 p71Var = (p71) obj;
-                p71Var.d.clear();
-                p71Var.getMessagesController().k4.h(p71Var.e, p71Var.d);
-                p71Var.a0();
-                p71Var.finishFragment();
-                return;
-            case 15:
-                la2 la2Var = (la2) obj;
-                ArrayList f1 = bm.f1();
-                File file = (File) f1.get(0);
-                file.getAbsolutePath();
-                if (!TextUtils.isEmpty(joa.d0)) {
-                    int size = f1.size();
-                    for (int i = 0; i < size; i++) {
-                        File file2 = (File) f1.get(i);
-                        if (file2.getAbsolutePath().startsWith(joa.d0) && file2.canWrite()) {
-                            file = file2;
-                        }
-                    }
-                }
-                try {
-                    StatFs statFs = new StatFs(file.getPath());
-                    bm.f3(new ir0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), la2Var));
-                    return;
-                } catch (Exception e3) {
-                    cg4.g(e3, true);
-                    return;
-                }
-            case 16:
-                ((c81) obj).dismiss();
-                return;
-            case 17:
-                ((wa1) ((u8) obj).b).m0(true);
-                return;
-            case 18:
-                ((CameraController) obj).lambda$initCamera$1();
-                return;
-            case 19:
-                zb1 zb1Var = (zb1) ((p1) obj).b;
-                try {
-                    CameraView cameraView = zb1Var.d;
-                    cameraView.focusToPoint(cameraView.getWidth() / 2, zb1Var.d.getHeight() / 2, false);
-                } catch (Exception unused) {
-                }
-                CameraView cameraView2 = zb1Var.d;
-                if (cameraView2 != null) {
-                    zb1Var.i0(cameraView2.getTextureView().getBitmap());
-                    return;
-                }
-                return;
-            case 20:
-                qc1 qc1Var = (qc1) obj;
-                if (bf6.e(512)) {
-                    qc1Var.invalidateSelf();
-                    return;
-                }
-                return;
-            case 21:
-                ((yc1) obj).c.a0 = false;
-                return;
-            case 22:
-                ((cd1) obj).invalidateSelf();
-                return;
-            case 23:
-                Runnable runnable = ((td1) obj).d;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 24:
-                ud1 ud1Var = (ud1) obj;
-                ud1Var.h = null;
-                ud1Var.g = null;
-                ((Runnable) ud1Var.f).run();
-                return;
-            case 25:
-                ig1 ig1Var = (ig1) obj;
-                String str = ig1Var.r;
-                if (str == null || str.length() > 0) {
-                    ig1Var.n = true;
-                    if (ig1Var.w.size() > 0) {
-                        z = false;
-                    }
-                    ig1Var.e0(z);
-                    ig1Var.n = false;
-                    return;
-                }
-                return;
-            case 26:
-                ah1 ah1Var = (ah1) obj;
-                if (ah1Var.W != -1) {
-                    ah1Var.Y.getNotificationCenter().j(ah1Var.W);
-                    ah1Var.W = -1;
-                }
-                if (o21.a) {
-                    cg4.b("admin logs chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
-            case 27:
-                ih1 ih1Var = ((hh1) obj).f;
-                ih1Var.getNotificationCenter().j(ih1Var.L0);
-                return;
-            case 28:
-                e10 e10Var = (e10) obj;
-                Runnable runnable2 = (Runnable) e10Var.w;
-                e10Var.w = null;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
-                }
-                return;
-            default:
-                ((rd) obj).a(Boolean.FALSE);
-                return;
+    public final boolean D(co9 co9Var) {
+        return false;
+    }
+
+    @Override
+    public final String F(int i) {
+        ug7 ug7Var;
+        TL_stories.StoryItem storyItem;
+        inb inbVar = this.e;
+        if (inbVar != null && i >= 0 && i < inbVar.i.size() && (ug7Var = (ug7) this.e.i.get(i)) != null && (storyItem = ug7Var.l) != null) {
+            return on6.e0(storyItem.date, true);
         }
+        return null;
+    }
+
+    @Override
+    public final void G(bn9 bn9Var, float f, int[] iArr) {
+        int measuredHeight = bn9Var.getChildAt(0).getMeasuredHeight();
+        dt0 dt0Var = this.r;
+        int i = measuredHeight + dt0Var.f.b;
+        int i2 = dt0Var.b;
+        int ceil = (int) (Math.ceil(b() / i2) * i);
+        int measuredHeight2 = bn9Var.getMeasuredHeight() - bn9Var.getPaddingTop();
+        if (i == 0) {
+            iArr[1] = 0;
+            iArr[0] = 0;
+            return;
+        }
+        float f2 = f * (ceil - measuredHeight2);
+        iArr[0] = ((int) (f2 / i)) * i2;
+        iArr[1] = ((int) f2) % i;
+    }
+
+    public final boolean L(int i) {
+        TLRPC.User X1;
+        lxa lxaVar = this.r.J;
+        if (this.e != null && (X1 = ep7.s1(lxaVar.b).X1(Long.valueOf(lxaVar.d))) != null && X1.bot && X1.bot_has_main_app && X1.bot_can_edit) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void M() {
+        if (this.e != null) {
+            dt0 dt0Var = this.r;
+            if ((!dt0Var.H || (dt0Var.y && b() > 1)) && b() > 0) {
+                boolean z = false;
+                if (b() < 5) {
+                    int max = Math.max(1, b());
+                    dt0Var.b = max;
+                    if (max == 1) {
+                        z = true;
+                    }
+                    dt0Var.y = z;
+                } else if (dt0Var.y || dt0Var.b == 1) {
+                    dt0Var.y = false;
+                    dt0Var.b = Utilities.j(hwa.q1, 6, 2);
+                }
+                zg5 zg5Var = dt0Var.h;
+                if (zg5Var != null) {
+                    zg5Var.c();
+                }
+                dt0Var.d.x1(dt0Var.b);
+                dt0Var.H = true;
+            }
+        }
+    }
+
+    @Override
+    public final int b() {
+        if (this.e == null) {
+            return 0;
+        }
+        return this.e.i.size() + this.d.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        return 19;
+    }
+
+    @Override
+    public final int e() {
+        return b();
+    }
+
+    @Override
+    public void f() {
+        inb inbVar = this.e;
+        boolean B = wz8.B(inbVar);
+        dt0 dt0Var = this.r;
+        if (B) {
+            ArrayList arrayList = this.d;
+            arrayList.clear();
+            ArrayList E = ep7.s1(this.e.c).O1().E(dt0Var.J.d);
+            if (E != null) {
+                for (int i = 0; i < E.size(); i++) {
+                    unb unbVar = (unb) E.get(i);
+                    aqb aqbVar = unbVar.c;
+                    if (aqbVar != null && !aqbVar.g && TextUtils.equals(aqbVar.K0, inbVar.E)) {
+                        arrayList.add(unbVar);
+                    }
+                }
+            }
+        }
+        super.f();
+        M();
+        int i2 = dt0.K;
+        dt0Var.c();
+    }
+
+    @Override
+    public final void t(co9 co9Var, int i) {
+        boolean z;
+        if (this.e != null) {
+            View view = co9Var.a;
+            if (!(view instanceof p0b)) {
+                return;
+            }
+            p0b p0bVar = (p0b) view;
+            p0bVar.h0 = true;
+            ArrayList arrayList = this.d;
+            dt0 dt0Var = this.r;
+            if (i >= 0 && i < arrayList.size()) {
+                unb unbVar = (unb) arrayList.get(i);
+                p0bVar.j0 = false;
+                ug7 ug7Var = unbVar.O;
+                if (ug7Var == null) {
+                    TL_stories.TL_storyItem tL_storyItem = new TL_stories.TL_storyItem();
+                    long j = unbVar.a;
+                    int i2 = (int) (j ^ (j >>> 32));
+                    tL_storyItem.messageId = i2;
+                    tL_storyItem.id = i2;
+                    tL_storyItem.attachPath = unbVar.f;
+                    ug7 ug7Var2 = new ug7(this.e.c, tL_storyItem);
+                    unbVar.O = ug7Var2;
+                    ug7Var2.m = unbVar;
+                    ug7Var = ug7Var2;
+                }
+                p0bVar.k(dt0Var.b, ug7Var, false);
+                p0bVar.h0 = true;
+                p0bVar.setReorder(false);
+                p0bVar.j(false, false);
+                return;
+            }
+            int size = i - arrayList.size();
+            if (size >= 0 && size < this.e.i.size()) {
+                ug7 ug7Var3 = (ug7) this.e.i.get(size);
+                if (ug7Var3 != null && this.e.m(ug7Var3.f1())) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                p0bVar.j0 = z;
+                p0bVar.setReorder(true);
+                p0bVar.k(dt0Var.b, ug7Var3, false);
+                lxa lxaVar = dt0Var.J;
+                if (lxaVar.L.p1 && ug7Var3 != null) {
+                    p0bVar.j(lxaVar.c(ug7Var3), true);
+                    return;
+                } else {
+                    p0bVar.j(false, false);
+                    return;
+                }
+            }
+            p0bVar.j0 = false;
+            p0bVar.k(dt0Var.b, null, false);
+            p0bVar.h0 = true;
+        }
+    }
+
+    @Override
+    public final co9 x(ViewGroup viewGroup, int i) {
+        lxa lxaVar = this.r.J;
+        if (this.f == null) {
+            this.f = new nu2(viewGroup.getContext(), lxaVar.c);
+        }
+        p0b p0bVar = new p0b(this.c, this.f, lxaVar.b);
+        p0bVar.setSpaced(true);
+        p0bVar.A0 = true;
+        p0bVar.setGradientView(null);
+        p0bVar.h0 = true;
+        return new co9(p0bVar);
+    }
+
+    @Override
+    public final void I() {
     }
 }

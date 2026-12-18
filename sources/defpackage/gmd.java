@@ -1,46 +1,34 @@
 package defpackage;
-public final class gmd extends omd {
-    public final transient int r;
-    public final transient int s;
-    public final omd w;
 
-    public gmd(omd omdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = omdVar;
-        this.r = i;
-        this.s = i2;
+import org.telegram.utils.twidget.z;
+public final class gmd implements Runnable {
+    public final byte a;
+    public final hmd b;
+
+    public gmd(hmd hmdVar, byte b) {
+        this.a = b;
+        this.b = hmdVar;
     }
 
     @Override
-    public final Object get(int i) {
-        tlf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final omd subList(int i, int i2) {
-        tlf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void run() {
+        byte b = this.a;
+        hmd hmdVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = hmdVar.e;
+                if (zVar != null) {
+                    zVar.f(hmdVar.w);
+                    return;
+                }
+                return;
+            default:
+                z zVar2 = hmdVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(hmdVar.w);
+                    return;
+                }
+                return;
+        }
     }
 }

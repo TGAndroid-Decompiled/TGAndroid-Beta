@@ -1,205 +1,122 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.Handler;
+import android.text.Editable;
 import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class b02 implements Runnable {
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class b02 implements TextWatcher {
     public final byte a;
-    public Object b;
-    public Object c;
-    public Object d;
+    public boolean b;
+    public final ViewGroup c;
 
-    public b02(zgf zgfVar, ugc ugcVar, String str) {
-        this.a = (byte) 9;
-        this.b = zgfVar;
-        this.c = ugcVar;
-        this.d = str;
-    }
-
-    private final void a() {
-        xi9 xi9Var;
-        pud pudVar = (pud) this.b;
-        HashMap hashMap = pudVar.c.D;
-        String str = (String) this.c;
-        synchronized (hashMap) {
-            xi9Var = (xi9) pudVar.c.D.get(str);
-        }
-        if (xi9Var != null) {
-            xi9Var.o((String) this.d);
-        } else {
-            wud.H.b("Discarded message for unknown namespace '%s'", str);
-        }
-    }
-
-    private final void b() {
-        int i;
-        Task u;
-        gm2 gm2Var = (gm2) this.c;
-        Intent intent = gm2Var.a;
-        String stringExtra = intent.getStringExtra("google.message_id");
-        if (stringExtra == null) {
-            stringExtra = intent.getStringExtra("message_id");
-        }
-        boolean isEmpty = TextUtils.isEmpty(stringExtra);
-        Integer num = null;
-        if (isEmpty) {
-            u = Tasks.forResult(null);
-        } else {
-            Bundle bundle = new Bundle();
-            Intent intent2 = gm2Var.a;
-            String stringExtra2 = intent2.getStringExtra("google.message_id");
-            if (stringExtra2 == null) {
-                stringExtra2 = intent2.getStringExtra("message_id");
-            }
-            bundle.putString("google.message_id", stringExtra2);
-            Intent intent3 = gm2Var.a;
-            if (intent3.hasExtra("google.product_id")) {
-                num = Integer.valueOf(intent3.getIntExtra("google.product_id", 0));
-            }
-            if (num != null) {
-                bundle.putInt("google.product_id", num.intValue());
-            }
-            bundle.putBoolean("supports_message_handled", true);
-            cwf t = cwf.t((Context) this.b);
-            synchronized (t) {
-                i = t.a;
-                t.a = i + 1;
-            }
-            u = t.u(new yqf(i, 2, bundle, (byte) 0));
-        }
-        u.addOnCompleteListener(nr3.e, new ejd((CountDownLatch) this.d, (byte) 6));
-    }
-
-    private final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b02.c():void");
+    public b02(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 0;
+        this.c = chatActivityEnterView;
+        this.b = true;
     }
 
     @Override
-    public final void run() {
-        m90 m90Var;
-        xi9 xi9Var;
-        Bundle bundle = null;
-        Object obj = null;
-        switch (this.a) {
+    public final void afterTextChanged(Editable editable) {
+        yz1 yz1Var;
+        zw1 zw1Var;
+        int j;
+        byte b = this.a;
+        ViewGroup viewGroup = this.c;
+        switch (b) {
             case 0:
-                ((d02) this.d).L((File) this.c, (ArrayList) this.b);
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) viewGroup;
+                if (this.b && !chatActivityEnterView.J3 && chatActivityEnterView.K3 <= 0 && (yz1Var = chatActivityEnterView.I0) != null && yz1Var.hasFocus() && editable != null && !TextUtils.isEmpty(editable.toString().trim()) && (zw1Var = chatActivityEnterView.H3) != null && !zw1Var.B() && !chatActivityEnterView.n6 && chatActivityEnterView.m() != 0 && qc.b(chatActivityEnterView.U, chatActivityEnterView.m()) != null) {
+                    cm.g3(new fq1(this, (byte) 14), 250L);
+                    return;
+                }
                 return;
             case 1:
-                vk9 vk9Var = (vk9) this.d;
-                vk9Var.b((m90) this.b, (TaskCompletionSource) this.c);
-                ((AtomicInteger) vk9Var.i.c).set(0);
-                double min = Math.min(3600000.0d, Math.pow(vk9Var.b, vk9Var.a()) * (60000.0d / vk9Var.a));
-                String str = "Delay for: " + String.format(Locale.US, "%.2f", Double.valueOf(min / 1000.0d)) + " s for report: " + m90Var.b;
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", str, null);
-                }
-                try {
-                    Thread.sleep((long) min);
-                    return;
-                } catch (InterruptedException unused) {
-                    return;
-                }
-            case 2:
-                try {
-                    obj = ((vr4) this.b).call();
-                } catch (Exception unused2) {
-                }
-                ((Handler) this.d).post(new yw4((wr4) this.c, obj, (byte) 10));
-                return;
-            case 3:
-                xta xtaVar = (xta) this.d;
-                xtaVar.d.c.remove((String) this.b);
-                pm9 pm9Var = (pm9) this.c;
-                if (!(pm9Var.a instanceof u3)) {
-                    try {
-                        pm9Var.get();
+                kr6 kr6Var = (kr6) viewGroup;
+                ImageView imageView = kr6Var.f;
+                if (this.b) {
+                    if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
+                        if (kr6Var.H) {
+                            imageView.callOnClick();
+                        }
+                        cm.W3(imageView, true, 0.1f, true, true);
                         return;
-                    } catch (Exception e) {
-                        xtaVar.c.l(e);
+                    } else if (imageView.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
+                        cm.W3(imageView, false, 0.1f, true, true);
+                        return;
+                    } else {
                         return;
                     }
                 }
-                return;
-            case 4:
-                u96 u96Var = (u96) this.b;
-                mn8 mn8Var = (mn8) this.d;
-                if (mn8Var.a > 0) {
-                    Bundle bundle2 = (Bundle) mn8Var.c;
-                    if (bundle2 != null) {
-                        bundle = bundle2.getBundle((String) this.c);
-                    }
-                    u96Var.onCreate(bundle);
-                }
-                if (mn8Var.a >= 2) {
-                    u96Var.onStart();
-                }
-                if (mn8Var.a >= 3) {
-                    u96Var.onResume();
-                }
-                if (mn8Var.a >= 4) {
-                    u96Var.onStop();
-                }
-                if (mn8Var.a >= 5) {
-                    u96Var.onDestroy();
-                    return;
-                }
-                return;
-            case 5:
-                a();
-                return;
-            case 6:
-                hyd.I((hyd) this.b, (c09) this.c, (mh0) this.d);
-                return;
-            case 7:
-                hyd.H((hyd) this.b, (cw2) this.c, (dw2) this.d);
-                return;
-            case 8:
-                b();
-                return;
-            case 9:
-                c();
                 return;
             default:
-                synchronized (((swf) this.b).I) {
-                    xi9Var = (xi9) ((swf) this.b).I.get((String) this.c);
+                b4c b4cVar = (b4c) viewGroup;
+                z3c z3cVar = b4cVar.v0;
+                if (this.b && b4cVar.B0 > 0 && b4cVar.C0 > 0 && !b4cVar.E0 && z3cVar.getLayout() != null) {
+                    int height = z3cVar.getLayout().getHeight();
+                    float f = cm.q.y / 3.0f;
+                    float f2 = height;
+                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * b4cVar.getBaseFontSize()), b4cVar.C0, b4cVar.B0)) != b4cVar.getBaseFontSize()) {
+                        b4cVar.setBaseFontSize(j);
+                        Runnable runnable = b4cVar.D0;
+                        if (runnable != null) {
+                            runnable.run();
+                        }
+                    }
                 }
-                if (xi9Var != null) {
-                    xi9Var.o((String) this.d);
-                    return;
-                } else {
-                    swf.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
-                    return;
-                }
+                b4cVar.t();
+                return;
         }
     }
 
-    public b02(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.c = obj3;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        boolean z = false;
+        switch (this.a) {
+            case 0:
+                if (charSequence == null || TextUtils.isEmpty(charSequence.toString().trim())) {
+                    z = true;
+                }
+                this.b = z;
+                return;
+            case 1:
+                return;
+            default:
+                if (i3 > 3) {
+                    z = true;
+                }
+                this.b = z;
+                return;
+        }
     }
 
-    public b02(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public b02() {
+    public b02(kr6 kr6Var, boolean z) {
+        this.a = (byte) 1;
+        this.c = kr6Var;
+        this.b = z;
+    }
+
+    public b02(b4c b4cVar) {
         this.a = (byte) 2;
+        this.c = b4cVar;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

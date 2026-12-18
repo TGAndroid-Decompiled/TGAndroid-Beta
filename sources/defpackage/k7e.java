@@ -1,17 +1,16 @@
 package defpackage;
-public final class k7e implements iz7 {
-    public static final k7e a = new Object();
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class k7e implements cje, IInterface {
+    public final IBinder a;
+
+    public k7e(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

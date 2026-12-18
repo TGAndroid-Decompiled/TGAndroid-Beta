@@ -1,43 +1,34 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-public final class n20 implements Runnable {
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import org.telegram.messenger.MediaController;
+public final class n20 implements rvc {
     public final byte a;
-    public final p30 b;
-    public final TLRPC.TL_error c;
+    public final z30 b;
 
-    public n20(p30 p30Var, TLRPC.TL_error tL_error, byte b) {
+    public n20(z30 z30Var, byte b) {
         this.a = b;
-        this.b = p30Var;
-        this.c = tL_error;
+        this.b = z30Var;
     }
 
     @Override
-    public final void run() {
-        FrameLayout frameLayout;
-        cyb cybVar;
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        p30 p30Var = this.b;
+        z30 z30Var = this.b;
         switch (b) {
             case 0:
-                frameLayout = (FrameLayout) p30Var.b;
-                cybVar = p30Var.H0;
-                break;
-            case 1:
-                frameLayout = (FrameLayout) p30Var.b;
-                cybVar = p30Var.H0;
-                break;
-            case 2:
-                frameLayout = (FrameLayout) p30Var.b;
-                cybVar = p30Var.H0;
-                break;
+                z30Var.Q1 = !((Boolean) obj2).booleanValue();
+                MediaController x = MediaController.x();
+                x7 x7Var = z30Var.P1;
+                float floatValue = ((Float) obj).floatValue();
+                x7Var.getClass();
+                x.k0(true, (floatValue * 2.8f) + 0.2f);
+                return;
             default:
-                frameLayout = (FrameLayout) p30Var.b;
-                cybVar = p30Var.H0;
-                break;
+                Bitmap bitmap = (Bitmap) obj2;
+                z30Var.a2.setBackground(new BitmapDrawable((Bitmap) obj));
+                return;
         }
-        ft8.v(frameLayout, cybVar, tL_error, false);
     }
 }

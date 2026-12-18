@@ -1,39 +1,227 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.util.LongSparseArray;
+import android.view.MotionEvent;
 import android.view.View;
-import java.io.Serializable;
-public final class fq2 implements anc, bnc, yz7, tl7 {
-    public final iq2 a;
+import java.util.HashMap;
+import java.util.Map;
+public final class fq2 extends View {
+    public final Paint a;
+    public final int[] b;
+    public final Paint c;
+    public final LongSparseArray d;
+    public long e;
+    private Path f;
+    public final float[] h;
+    public final HashMap n;
+    public final jq2 r;
 
-    public fq2(iq2 iq2Var) {
-        this.a = iq2Var;
+    public fq2(jq2 jq2Var, Context context) {
+        super(context);
+        int f;
+        this.r = jq2Var;
+        this.a = new Paint(1);
+        this.b = new int[]{-16735784, -16752387, -11788361, -6804548, -4707235, -180718, -38656, -152832, -211200, -198077, -2495689, -8996289};
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new LongSparseArray();
+        this.e = Long.MIN_VALUE;
+        this.f = new Path();
+        this.h = new float[8];
+        this.n = new HashMap();
+        setPadding(cm.M(14.0f), cm.M(3.0f), cm.M(14.0f), cm.M(3.0f));
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        for (int i = 0; i < 12; i++) {
+            for (int i2 = 0; i2 < 10; i2++) {
+                if (i2 == 0) {
+                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(lq2.f(i / 11.0f, -1, -16777216)));
+                } else {
+                    int[] iArr = this.b;
+                    if (i2 < 6) {
+                        f = lq2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216);
+                    } else {
+                        f = lq2.f(cyb.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1);
+                    }
+                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(f));
+                }
+            }
+        }
+    }
+
+    public final void a(int i) {
+        for (Map.Entry entry : this.n.entrySet()) {
+            if (((Integer) entry.getValue()).intValue() == i) {
+                long longValue = ((Long) entry.getKey()).longValue();
+                int i2 = (int) (longValue >> 16);
+                b(i2, (int) (longValue - (i2 << 16)));
+                return;
+            }
+        }
+        this.e = Long.MIN_VALUE;
+        invalidate();
+    }
+
+    public final void b(int i, int i2) {
+        long j = (i << 16) + i2;
+        this.e = j;
+        LongSparseArray longSparseArray = this.d;
+        if (longSparseArray.get(j) == null) {
+            longSparseArray.put(this.e, Float.valueOf(0.0f));
+        }
+        invalidate();
+    }
+
+    public final void c(MotionEvent motionEvent) {
+        int x = (int) ((motionEvent.getX() - getPaddingLeft()) / (((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12));
+        int y = (int) (motionEvent.getY() / (((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10));
+        Integer num = (Integer) this.n.get(Long.valueOf((x << 16) + y));
+        if (num != null) {
+            int intValue = num.intValue();
+            int i = jq2.s1;
+            this.r.y0(intValue, 3);
+            b(x, y);
+        }
     }
 
     @Override
-    public final Boolean i(kic kicVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.e0(kicVar, view));
+    public final void onDraw(Canvas canvas) {
+        Path path;
+        Path path2;
+        Path path3;
+        HashMap hashMap;
+        float max;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        int i;
+        super.onDraw(canvas);
+        RectF rectF = cm.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        canvas.save();
+        jq2 jq2Var = this.r;
+        path = jq2Var.n1;
+        path.rewind();
+        path2 = jq2Var.n1;
+        float f5 = 10.0f;
+        path2.addRoundRect(rectF, cm.M(10.0f), cm.M(10.0f), Path.Direction.CW);
+        path3 = jq2Var.n1;
+        canvas.clipPath(path3);
+        float width = ((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12.0f;
+        float height = ((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10.0f;
+        int i2 = 0;
+        while (true) {
+            hashMap = this.n;
+            if (i2 >= 12) {
+                break;
+            }
+            for (int i3 = 0; i3 < 10; i3++) {
+                Integer num = (Integer) hashMap.get(Long.valueOf((i2 << 16) + i3));
+                if (num != null) {
+                    int intValue = num.intValue();
+                    Paint paint = this.a;
+                    paint.setColor(intValue);
+                    RectF rectF2 = cm.P;
+                    rectF2.set((i2 * width) + getPaddingLeft(), (i3 * height) + getPaddingTop(), ((i2 + 1) * width) + getPaddingLeft(), ((i3 + 1) * height) + getPaddingTop());
+                    canvas.drawRect(rectF2, paint);
+                }
+            }
+            i2++;
+        }
+        canvas.restore();
+        int i4 = 0;
+        while (true) {
+            LongSparseArray longSparseArray = this.d;
+            if (i4 < longSparseArray.size()) {
+                long keyAt = longSparseArray.keyAt(i4);
+                float floatValue = ((Float) longSparseArray.valueAt(i4)).floatValue();
+                if (this.e == keyAt) {
+                    max = Math.min(1.0f, floatValue + 0.045714285f);
+                } else {
+                    max = Math.max(0.0f, floatValue - 0.10666667f);
+                }
+                float f6 = f5;
+                int i5 = (int) (keyAt >> 16);
+                int i6 = (int) (keyAt - (i5 << 16));
+                Integer num2 = (Integer) hashMap.get(Long.valueOf(keyAt));
+                Paint paint2 = this.c;
+                if (num2 != null) {
+                    if (cm.B(num2.intValue()) > 0.721f) {
+                        i = -15658735;
+                    } else {
+                        i = -1;
+                    }
+                    paint2.setColor(i);
+                }
+                paint2.setStrokeWidth(i83.h.getInterpolation(max) * cm.M(3.0f));
+                this.f.rewind();
+                RectF rectF3 = cm.P;
+                float f7 = width;
+                float f8 = height;
+                HashMap hashMap2 = hashMap;
+                rectF3.set((i5 * width) + getPaddingLeft(), (i6 * height) + getPaddingTop(), ((i5 + 1) * f7) + getPaddingLeft(), ((i6 + 1) * f8) + getPaddingTop());
+                if (i5 == 0 && i6 == 0) {
+                    f = cm.M(f6);
+                } else {
+                    f = 0.0f;
+                }
+                float[] fArr = this.h;
+                fArr[1] = f;
+                fArr[0] = f;
+                if (i5 == 11 && i6 == 0) {
+                    f2 = cm.M(f6);
+                } else {
+                    f2 = 0.0f;
+                }
+                fArr[3] = f2;
+                fArr[2] = f2;
+                if (i5 == 11 && i6 == 9) {
+                    f3 = cm.M(f6);
+                } else {
+                    f3 = 0.0f;
+                }
+                fArr[5] = f3;
+                fArr[4] = f3;
+                if (i5 == 0 && i6 == 9) {
+                    f4 = cm.M(f6);
+                } else {
+                    f4 = 0.0f;
+                }
+                fArr[7] = f4;
+                fArr[6] = f4;
+                this.f.addRoundRect(rectF3, fArr, Path.Direction.CW);
+                canvas.drawPath(this.f, paint2);
+                if (max <= 0.0f && this.e != keyAt) {
+                    longSparseArray.removeAt(i4);
+                    i4--;
+                    invalidate();
+                } else {
+                    if (max < 1.0f) {
+                        invalidate();
+                    }
+                    longSparseArray.setValueAt(i4, Float.valueOf(max));
+                }
+                i4++;
+                f5 = f6;
+                width = f7;
+                height = f8;
+                hashMap = hashMap2;
+            } else {
+                return;
+            }
+        }
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.d0((kic) obj);
-    }
-
-    @Override
-    public final void n(boolean z) {
-        iq2 iq2Var = this.a;
-        iq2Var.finishFragment();
-        iq2Var.getNotificationCenter().k(uv7.L2, Long.valueOf(-iq2Var.c), null, iq2Var.J, Boolean.valueOf(z));
-    }
-
-    @Override
-    public final rdd r1(View view, rdd rddVar) {
-        xw5 f = rddVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return rdd.b;
+    public final boolean onTouchEvent(android.view.MotionEvent r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fq2.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

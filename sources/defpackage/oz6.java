@@ -1,23 +1,27 @@
 package defpackage;
 
-import java.util.HashSet;
-public abstract class oz6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
+import android.os.Trace;
+public final class oz6 implements y0d {
+    public final zy6 a;
+    public final int b;
+    public final rz6 c;
 
-    public static synchronized void a(String str) {
-        synchronized (oz6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
+    public oz6(rz6 rz6Var, zy6 zy6Var, int i, long j) {
+        this.c = rz6Var;
+        this.a = zy6Var;
+        this.b = i;
     }
 
-    public static synchronized String b() {
-        String str;
-        synchronized (oz6.class) {
-            str = b;
-        }
-        return str;
+    @Override
+    public final void a(long j) {
+        this.c.S0(this.a, this.b, j);
+    }
+
+    @Override
+    public final void b() {
+        Trace.beginSection("dropVideoBuffer");
+        this.a.g(this.b);
+        Trace.endSection();
+        this.c.Y0(0, 1);
     }
 }

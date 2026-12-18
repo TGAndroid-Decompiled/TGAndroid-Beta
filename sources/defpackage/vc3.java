@@ -1,113 +1,63 @@
 package defpackage;
-public final class vc3 implements ue6 {
-    public final byte a;
+
+import android.content.Context;
+public final class vc3 extends c81 {
+    public final wc3 i0;
+
+    public vc3(wc3 wc3Var, Context context, int i, int[] iArr, int[] iArr2) {
+        super(context, i, iArr, 1, iArr2);
+        this.i0 = wc3Var;
+    }
 
     @Override
-    public final void invoke(Object obj) {
-        pk pkVar = (pk) obj;
-        switch (this.a) {
-            case 0:
-                pkVar.getClass();
-                return;
-            case 1:
-                pkVar.getClass();
-                return;
-            case 2:
-                pkVar.getClass();
-                return;
-            case 3:
-                pkVar.getClass();
-                return;
-            case 4:
-                pkVar.getClass();
-                return;
-            case 5:
-                pkVar.getClass();
-                return;
-            case 6:
-                pkVar.getClass();
-                return;
-            case 7:
-                pkVar.getClass();
-                return;
-            case 8:
-                pkVar.getClass();
-                return;
-            case 9:
-                pkVar.getClass();
-                return;
-            case 10:
-                pkVar.getClass();
-                return;
-            case 11:
-                pkVar.getClass();
-                return;
-            case 12:
-                pkVar.getClass();
-                return;
-            case 13:
-                pkVar.getClass();
-                return;
-            case 14:
-                pkVar.getClass();
-                return;
-            case 15:
-                pkVar.getClass();
-                return;
-            case 16:
-                pkVar.getClass();
-                return;
-            case 17:
-                pkVar.getClass();
-                return;
-            case 18:
-                pkVar.getClass();
-                return;
-            case 19:
-                pkVar.getClass();
-                return;
-            case 20:
-                pkVar.getClass();
-                return;
-            case 21:
-                pkVar.getClass();
-                return;
-            case 22:
-                pkVar.getClass();
-                return;
-            case 23:
-                pkVar.getClass();
-                return;
-            case 24:
-                pkVar.getClass();
-                return;
-            case 25:
-                pkVar.getClass();
-                return;
-            case 26:
-                pkVar.getClass();
-                return;
-            case 27:
-                pkVar.getClass();
-                return;
-            case 28:
-                pkVar.getClass();
-                return;
-            default:
-                pkVar.getClass();
-                return;
+    public final int b() {
+        return 216;
+    }
+
+    @Override
+    public final void c(int i, boolean z) {
+        int i2;
+        yc3 yc3Var = (yc3) this.i0.e;
+        if (!z) {
+            yc3Var.t1();
+        } else if (i >= 0 && i < yc3Var.s3.length) {
+            int i3 = 0;
+            while (true) {
+                xc3[] xc3VarArr = yc3Var.s3;
+                i2 = -1;
+                if (i3 < xc3VarArr.length) {
+                    if (xc3VarArr[i3].d == i) {
+                        break;
+                    }
+                    i3++;
+                } else {
+                    i3 = -1;
+                    break;
+                }
+            }
+            int i4 = 0;
+            while (true) {
+                if (i4 < yc3Var.o3.size()) {
+                    tc3 tc3Var = (tc3) yc3Var.o3.get(i4);
+                    if (tc3Var != null && tc3Var.a == 2 && tc3Var.h == i3) {
+                        i2 = i4;
+                        break;
+                    }
+                    i4++;
+                } else {
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                yc3Var.k1(new ue(i2, (byte) 2), 0, true);
+            } else {
+                yc3Var.t1();
+            }
         }
     }
 
-    public vc3(ok okVar, int i, byte b) {
-        this.a = b;
-    }
-
-    public vc3(ok okVar, byte b) {
-        this.a = b;
-    }
-
-    public vc3(ok okVar, Object obj, Object obj2, byte b) {
-        this.a = b;
+    @Override
+    public final int d() {
+        return 10;
     }
 }

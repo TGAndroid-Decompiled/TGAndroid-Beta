@@ -1,10 +1,13 @@
 package defpackage;
-public final class fj2 extends fe9 {
-    public static final fj2 c;
 
-    static {
-        ?? exc = new Exception();
-        c = exc;
-        exc.setStackTrace(fe9.b);
-    }
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public interface fj2 {
+    void a(TLRPC.User user);
+
+    void b(long j);
+
+    void c(long j, TLObject tLObject);
+
+    void d(long j);
 }

@@ -1,24 +1,17 @@
 package defpackage;
+public final class cmf implements j58 {
+    public static final cmf a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cmf extends c4 {
-    public static final Parcelable.Creator<cmf> CREATOR = new wff((byte) 11);
-    public final float a;
-    public final int b;
-
-    public cmf(float f, int i) {
-        this.a = f;
-        this.b = i;
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeFloat(this.a);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        q9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

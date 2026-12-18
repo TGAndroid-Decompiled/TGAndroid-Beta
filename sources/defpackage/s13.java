@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class s13 {
+public interface s13 {
+    s13 getCallerFrame();
 }

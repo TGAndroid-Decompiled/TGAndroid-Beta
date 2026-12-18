@@ -1,36 +1,21 @@
 package defpackage;
-public final class xh2 extends ve3 {
-    public final qo F = new qo((int[]) null);
-    public final ji2 G;
 
-    public xh2(ji2 ji2Var) {
-        this.G = ji2Var;
+import android.graphics.drawable.Drawable;
+public final class xh2 {
+    public final a54 a;
+    public Drawable b;
+    public int c;
+    public boolean d;
+
+    public xh2(a54 a54Var) {
+        this.a = a54Var;
     }
 
-    @Override
-    public final void N() {
-        this.F.e();
-    }
-
-    @Override
-    public final void O() {
-        this.G.c.invalidate();
-    }
-
-    @Override
-    public final void P(hh9 hh9Var) {
-        this.G.c.invalidate();
-    }
-
-    @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            this.F.d();
+    public final String a() {
+        a54 a54Var = this.a;
+        if (a54Var != null && !a54Var.a) {
+            return a54Var.e;
         }
-        super.m();
+        return null;
     }
 }

@@ -1,16 +1,6 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class x05 {
-    public long a;
-    public String b;
-    public TLRPC.Document d;
-    public TL_stars.starGiftAttributeBackdrop e;
-    public String f;
-    public Integer g;
-    public int i;
-    public boolean j;
-    public int c = -1;
-    public double h = -1.0d;
+public abstract class x05 extends w05 {
+    public x05(int i, Class cls, String str, String str2, int i2) {
+        super(i, xb1.NO_RECEIVER, cls, str, str2, i2);
+    }
 }

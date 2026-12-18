@@ -1,29 +1,26 @@
 package defpackage;
 
-import android.os.CancellationSignal;
-public final class z43 implements vv4 {
-    public final byte a;
-    public final Object b;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class z43 extends c4 {
+    public static final Parcelable.Creator<z43> CREATOR = new g51((byte) 12);
+    public final String a;
+    public final Bundle b;
 
-    public z43(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public z43(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        this.a = str;
+        this.b = bundle;
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        qjc qjcVar = qjc.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Throwable th = (Throwable) obj;
-                ((CancellationSignal) obj2).cancel();
-                return qjcVar;
-            default:
-                Throwable th2 = (Throwable) obj;
-                ((jc1) obj2).resumeWith(qjcVar);
-                return qjcVar;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 1, this.a);
+        hkf.b(parcel, 2, this.b);
+        hkf.s(parcel, r);
     }
 }

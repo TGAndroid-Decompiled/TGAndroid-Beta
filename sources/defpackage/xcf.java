@@ -1,19 +1,69 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-public abstract class xcf {
-    public static int a(wuf wufVar) {
-        wufVar.getClass();
-        return Math.max(1, (int) Math.ceil(0.5f * bm.p)) + (((int) Math.ceil(1.9f * bm.p)) << 1);
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import java.io.UnsupportedEncodingException;
+import java.util.Arrays;
+public abstract class xcf extends jpd implements IInterface {
+    public final int b;
+
+    public xcf(byte[] bArr) {
+        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
+        boolean z;
+        if (bArr.length == 25) {
+            z = true;
+        } else {
+            z = false;
+        }
+        mif.b(z);
+        this.b = Arrays.hashCode(bArr);
     }
 
-    public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
-        int min = Math.min(i, bitmap.getWidth());
-        int i4 = (int) f;
-        int i5 = (int) f2;
-        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
+    public static byte[] U(String str) {
+        try {
+            return str.getBytes("ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            tr7.i(e);
+            return null;
+        }
+    }
+
+    public abstract byte[] T();
+
+    @Override
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            parcel2.writeNoException();
+            parcel2.writeInt(this.b);
+            return true;
+        }
+        l58 l58Var = new l58(T());
+        parcel2.writeNoException();
+        o6e.b(parcel2, l58Var);
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof xcf) {
+            try {
+                xcf xcfVar = (xcf) obj;
+                if (xcfVar.b == this.b) {
+                    return Arrays.equals(T(), (byte[]) l58.U(new l58(xcfVar.T())));
+                }
+            } catch (RemoteException e) {
+                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b;
     }
 }

@@ -1,24 +1,42 @@
 package defpackage;
-public final class gs0 extends yp {
-    public final byte c;
-    public final ps0 d;
 
-    public gs0(ps0 ps0Var, byte b) {
-        this.c = b;
-        this.d = ps0Var;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class gs0 extends fs0 {
+    public final TL_keyboard.KeyboardInlineButton a;
+
+    public gs0(TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+        this.a = keyboardInlineButton;
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        ps0 ps0Var = this.d;
-        switch (b) {
-            case 0:
-                ps0Var.w.getClass();
-                return 1;
-            default:
-                ps0Var.w.getClass();
-                return 1;
+    public final int a() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle != null) {
+            if (keyboardButtonStyle.bg_success) {
+                return 3;
+            }
+            if (keyboardButtonStyle.bg_danger) {
+                return 4;
+            }
+            if (keyboardButtonStyle.bg_primary) {
+                return 2;
+            }
+            return 1;
         }
+        return 1;
+    }
+
+    @Override
+    public final long b() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle != null) {
+            return keyboardButtonStyle.icon;
+        }
+        return 0L;
+    }
+
+    @Override
+    public final String d() {
+        return this.a.text;
     }
 }

@@ -1,278 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.RectF;
-import android.view.Gravity;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
 import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ProfileActivity;
-public abstract class t39 extends LinearLayout {
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public final n09 a;
-    public final TextView b;
-    public final TextView[] c;
-    public final ImageView d;
-    public final FrameLayout e;
-    public final ViewGroup[] f;
-    public final TextView[] h;
-    public final TextView[][] n;
-    public final ol2 r;
-    public final FrameLayout s;
-    public final LinearLayout w;
-    public int x;
-    public int y;
+public final class t39 extends GestureDetector.SimpleOnGestureListener {
+    public boolean a;
+    public boolean b;
+    public final c5d c;
 
-    public t39(Context context, n09 n09Var) {
-        super(context);
-        int i;
-        float f;
-        float f2;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        this.c = new TextView[2];
-        this.f = new ViewGroup[7];
-        this.h = new TextView[7];
-        this.n = new TextView[7];
-        this.x = 1;
-        this.y = 0;
-        this.E = true;
-        this.a = n09Var;
-        setOrientation(1);
-        setClipChildren(false);
-        int i8 = 0;
-        for (int i9 = 7; i8 < i9; i9 = 7) {
-            if (i8 == 0) {
-                ViewGroup m09Var = new m09(context, (byte) 1);
-                m09Var.setMinimumHeight(bm.M(60.0f));
-                TextView textView = new TextView(context);
-                this.b = textView;
-                if (ki6.a0) {
-                    i3 = 5;
-                } else {
-                    i3 = 3;
-                }
-                textView.setGravity(i3);
-                textView.setTextSize(1, 16.0f);
-                m09Var.addView(textView, l3f.i(-1.0f, -2.0f, 8388659, 0.0f, 9.33f, 0.0f, 0.0f));
-                this.h[i8] = new TextView(context);
-                TextView textView2 = this.h[i8];
-                if (ki6.a0) {
-                    i4 = 5;
-                } else {
-                    i4 = 3;
-                }
-                textView2.setGravity(i4);
-                this.h[i8].setTextSize(1, 13.0f);
-                izb.X(this.h[i8], gyb.t6, n09Var);
-                m09Var.addView(this.h[i8], l3f.i(-2.0f, -2.0f, 8388659, 0.0f, 33.0f, 0.0f, 10.0f));
-                LinearLayout linearLayout = new LinearLayout(context);
-                this.w = linearLayout;
-                linearLayout.setOrientation(1);
-                this.s = new FrameLayout(context);
-                this.n[i8] = new TextView[2];
-                for (int i10 = 0; i10 < 2; i10++) {
-                    this.n[i8][i10] = new TextView(context);
-                    this.n[i8][i10].setTextSize(1, 14.0f);
-                    izb.X(this.n[i8][i10], gyb.t6, n09Var);
-                    TextView textView3 = this.n[i8][i10];
-                    if (ki6.a0) {
-                        i7 = 3;
-                    } else {
-                        i7 = 5;
-                    }
-                    textView3.setGravity(i7);
-                    this.s.addView(this.n[i8][i10], l3f.i(-1.0f, -1.0f, 119, 0.0f, 0.0f, 20.0f, 0.0f));
-                }
-                for (int i11 = 0; i11 < 2; i11++) {
-                    this.c[i11] = new TextView(context);
-                    this.c[i11].setTextSize(1, 14.0f);
-                    izb.X(this.c[i11], gyb.t6, n09Var);
-                    TextView textView4 = this.c[i11];
-                    if (ki6.a0) {
-                        i6 = 3;
-                    } else {
-                        i6 = 5;
-                    }
-                    textView4.setGravity(i6);
-                    this.s.addView(this.c[i11], l3f.i(-1.0f, -1.0f, 119, 0.0f, 0.0f, 20.0f, 0.0f));
-                }
-                ImageView imageView = new ImageView(context);
-                this.d = imageView;
-                imageView.setScaleType(ImageView.ScaleType.CENTER);
-                imageView.setScaleX(0.6f);
-                imageView.setScaleY(0.6f);
-                imageView.setImageResource(2131230874);
-                izb.s(imageView, gyb.t6, n09Var, PorterDuff.Mode.SRC_IN);
-                this.s.addView(imageView, l3f.h(20.0f, 20.0f, 8388629));
-                this.w.addView(this.s, new LinearLayout.LayoutParams(l3f.z(-1.0f), l3f.z(-1.0f), Gravity.getAbsoluteGravity(119, ki6.a0 ? 1 : 0)));
-                ol2 ol2Var = new ol2(context);
-                this.r = ol2Var;
-                ol2Var.getDrawable().M = true;
-                ol2Var.setTextSize(bm.M(13.0f));
-                ol2Var.setPadding(bm.M(6.0f), 0, bm.M(6.0f), 0);
-                if (ki6.a0) {
-                    i5 = 3;
-                } else {
-                    i5 = 5;
-                }
-                ol2Var.setGravity(i5);
-                int M = bm.M(8.0f);
-                int i12 = gyb.i6;
-                int u0 = gyb.u0(i12, n09Var);
-                RectF rectF = ProfileActivity.s7;
-                int p1 = gyb.p1(0.1f, u0);
-                int p12 = gyb.p1(0.22f, gyb.u0(i12, n09Var));
-                ol2Var.setBackground(gyb.g0(M, M, M, M, p1, p12, p12));
-                ol2Var.setTextColor(gyb.u0(i12, n09Var));
-                ol2Var.getDrawable().B = 0.6f;
-                ol2Var.setVisibility(8);
-                this.w.addView(ol2Var, l3f.u(-1.0f, 17.0f, 8388613, 0.0f, 4.0f, 18.0f, 0.0f));
-                FrameLayout frameLayout = new FrameLayout(context);
-                this.e = frameLayout;
-                frameLayout.addView(this.w, l3f.i(-1.0f, -2.0f, 8388693, 0.0f, 0.0f, 0.0f, 0.0f));
-                m09Var.addView(frameLayout, l3f.i(-1.0f, -2.0f, 8388693, 0.0f, 0.0f, 0.0f, 12.0f));
-                this.f[i8] = m09Var;
-                addView(m09Var, l3f.i(-1.0f, -2.0f, 51, 18.0f, 0.0f, 8.0f, 0.0f));
-            } else {
-                ViewGroup i13 = ss9.i(context, 0);
-                this.h[i8] = new TextView(context);
-                this.h[i8].setTextSize(1, 14.0f);
-                izb.X(this.h[i8], gyb.A6, n09Var);
-                TextView textView5 = this.h[i8];
-                if (ki6.a0) {
-                    i = 5;
-                } else {
-                    i = 3;
-                }
-                textView5.setGravity(i);
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                this.n[i8] = new TextView[2];
-                for (int i14 = 0; i14 < 2; i14++) {
-                    this.n[i8][i14] = new TextView(context);
-                    this.n[i8][i14].setTextSize(1, 14.0f);
-                    izb.X(this.n[i8][i14], gyb.t6, n09Var);
-                    TextView textView6 = this.n[i8][i14];
-                    if (ki6.a0) {
-                        i2 = 3;
-                    } else {
-                        i2 = 5;
-                    }
-                    textView6.setGravity(i2);
-                    frameLayout2.addView(this.n[i8][i14], l3f.e(-1, -1, 119));
-                }
-                if (ki6.a0) {
-                    i13.addView(frameLayout2, l3f.r(-2, -1, 51));
-                    i13.addView(this.h[i8], l3f.r(-1, -1, 53));
-                } else {
-                    i13.addView(this.h[i8], l3f.r(-2, -1, 51));
-                    i13.addView(frameLayout2, l3f.r(-1, -1, 53));
-                }
-                this.f[i8] = i13;
-                if (i8 == 1) {
-                    f = 1.0f;
-                } else {
-                    f = 11.66f;
-                }
-                float f3 = f;
-                if (i8 == 6) {
-                    f2 = 16.66f;
-                } else {
-                    f2 = 0.0f;
-                }
-                addView(i13, l3f.u(-1.0f, -2.0f, 51, 18.0f, f3, 28.0f, f2));
-            }
-            i8++;
-        }
-        setWillNotDraw(false);
-    }
-
-    public final void a(org.telegram.tgnet.tl.TL_account.TL_businessWorkHours r31, boolean r32, boolean r33, boolean r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t39.a(org.telegram.tgnet.tl.TL_account$TL_businessWorkHours, boolean, boolean, boolean):void");
+    public t39(c5d c5dVar) {
+        this.c = c5dVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        super.onDraw(canvas);
-        if (this.F) {
-            Paint T0 = gyb.T0(this.a);
-            if (T0 == null) {
-                T0 = gyb.h0;
-            }
-            Paint paint = T0;
-            float f2 = 21.33f;
-            if (ki6.a0) {
-                f = 0.0f;
-            } else {
-                f = 21.33f;
-            }
-            float M = bm.M(f);
-            float measuredHeight = getMeasuredHeight() - 1;
-            int width = getWidth();
-            if (!ki6.a0) {
-                f2 = 0.0f;
-            }
-            canvas.drawRect(M, measuredHeight, width - bm.M(f2), getMeasuredHeight(), paint);
-        }
+    public final boolean onDown(MotionEvent motionEvent) {
+        this.a = true;
+        return super.onDown(motionEvent);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int M;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (!this.G) {
-            int M2 = bm.M(60.0f);
-            int i3 = this.x;
-            ol2 ol2Var = this.r;
-            if (i3 <= 2 && ol2Var.getVisibility() != 0) {
-                M = 0;
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        float x = motionEvent.getX() - motionEvent2.getX();
+        float y = motionEvent.getY() - motionEvent2.getY();
+        if (Math.abs(x) > cm.c1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
+            this.a = false;
+            iu iuVar = new iu(this, x, (byte) 4);
+            c5d c5dVar = this.c;
+            ValueAnimator valueAnimator = c5dVar.b0;
+            if (valueAnimator != null) {
+                this.b = true;
+                cm.g3(iuVar, (valueAnimator.getDuration() - c5dVar.b0.getCurrentPlayTime()) + 50);
             } else {
-                int M3 = bm.M(15.0f) + this.y;
-                if (ol2Var.getVisibility() == 0) {
-                    f = 21.0f;
-                } else {
-                    f = 0.0f;
-                }
-                M = bm.M(f) + M3;
+                iuVar.run();
             }
-            i2 = View.MeasureSpec.makeMeasureSpec(Math.max(M2, M) + (this.F ? 1 : 0), 1073741824);
         }
-        super.onMeasure(makeMeasureSpec, i2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ol2 ol2Var = this.r;
-        if (ol2Var != null && ol2Var.getVisibility() == 0) {
-            float x = motionEvent.getX();
-            ViewGroup[] viewGroupArr = this.f;
-            float x2 = x - viewGroupArr[0].getX();
-            FrameLayout frameLayout = this.e;
-            FrameLayout frameLayout2 = this.s;
-            return ol2Var.getClickBounds().contains((int) (((x2 - frameLayout.getX()) - frameLayout2.getX()) - ol2Var.getX()), (int) ((((motionEvent.getY() - viewGroupArr[0].getY()) - frameLayout.getY()) - frameLayout2.getY()) - ol2Var.getY()));
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setOnTimezoneSwitchClick(View.OnClickListener onClickListener) {
-        ol2 ol2Var = this.r;
-        if (ol2Var != null) {
-            ol2Var.setOnClickListener(onClickListener);
-        }
+        return super.onScroll(motionEvent, motionEvent2, f, f2);
     }
 }

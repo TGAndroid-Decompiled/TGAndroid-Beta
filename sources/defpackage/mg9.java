@@ -1,38 +1,53 @@
 package defpackage;
+public class mg9 {
+    public static final mg9 d = new mg9(0, 0, (byte) 0);
+    public final byte a;
+    public int b;
+    public int c;
 
-import android.database.Observable;
-public final class mg9 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+    public mg9(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ng9) ((Observable) this).mObservers.get(size)).a();
+    public final int a() {
+        int i = this.c;
+        if (i != 2) {
+            if (i != 5) {
+                if (i != 29) {
+                    if (i != 42) {
+                        if (i != 22) {
+                            if (i != 23) {
+                                return 0;
+                            }
+                            return 15;
+                        }
+                        return 1073741824;
+                    }
+                    return 16;
+                }
+                return 12;
+            }
+            return 11;
         }
+        return 10;
     }
 
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ng9) ((Observable) this).mObservers.get(size)).e(i, i2);
-        }
+    public final int b() {
+        return this.b | this.c;
     }
 
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ng9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
-        }
-    }
-
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ng9) ((Observable) this).mObservers.get(size)).d(i, i2);
-        }
-    }
-
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ng9) ((Observable) this).mObservers.get(size)).f(i, i2);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder(mg9.class.getSimpleName());
+                sb.append("[position = ");
+                sb.append(this.b);
+                sb.append(", length = ");
+                return cyb.h(sb, this.c, "]");
+            default:
+                return super.toString();
         }
     }
 }

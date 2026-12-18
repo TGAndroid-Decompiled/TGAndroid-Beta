@@ -1,44 +1,38 @@
 package defpackage;
+public final class vw0 implements Runnable {
+    public final byte a;
+    public final ww0 b;
 
-import org.json.JSONObject;
-public final class vw0 {
-    public final String a;
-    public final String b;
-    public final int c;
+    public vw0(ww0 ww0Var, byte b) {
+        this.a = b;
+        this.b = ww0Var;
+    }
 
-    public vw0(JSONObject jSONObject) {
-        this.c = -1;
-        this.a = jSONObject.getString("id");
-        String string = jSONObject.getString("type");
-        switch (string.hashCode()) {
-            case -1829997182:
-                if (string.equals("destructive")) {
-                    this.c = gyb.k7;
-                    break;
-                }
-                break;
-            case -1367724422:
-                if (string.equals("cancel")) {
-                    this.b = ki6.M0(2131752564, null);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ww0 ww0Var = this.b;
+        switch (b) {
+            case 0:
+                ix0 ix0Var = ww0Var.e;
+                nx0 nx0Var = ix0Var.U;
+                if (nx0Var != null) {
+                    ix0Var.h = false;
+                    nx0Var.B(false, null);
                     return;
                 }
-                break;
-            case 3548:
-                if (string.equals("ok")) {
-                    this.b = ki6.M0(2131747473, null);
+                return;
+            case 1:
+                ix0 ix0Var2 = ww0Var.e;
+                nx0 nx0Var2 = ix0Var2.U;
+                if (nx0Var2 != null) {
+                    nx0Var2.G(!ix0Var2.canGoBack(), !ix0Var2.canGoForward());
                     return;
                 }
-                break;
-            case 94756344:
-                if (string.equals("close")) {
-                    this.b = ki6.M0(2131752000, null);
-                    return;
-                }
-                break;
-            case 1544803905:
-                string.equals("default");
-                break;
+                return;
+            default:
+                l21.u(ww0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                return;
         }
-        this.b = jSONObject.getString("text");
     }
 }

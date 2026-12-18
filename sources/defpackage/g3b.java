@@ -1,234 +1,189 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.Utilities;
-public final class g3b extends FrameLayout {
-    public final RectF a;
-    public final Paint b;
-    private final Path c;
-    public final v4b d;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class g3b extends t7 {
+    public final f3b F0;
+    public boolean G0;
+    public p7 H0;
+    public boolean I0;
+    public boolean J0;
 
-    public g3b(v4b v4bVar, Context context) {
-        super(context);
-        this.d = v4bVar;
-        this.a = new RectF();
-        this.b = new Paint(1);
-        this.c = new Path();
-        setWillNotDraw(false);
-        setClipChildren(false);
-        setClipToPadding(false);
-    }
-
-    public final float a() {
-        v4b v4bVar = this.d;
-        return (v4bVar.W2.a(3) * v4bVar.x2.getMeasuredHeight()) + (v4bVar.W2.a(2) * v4bVar.v2.getMeasuredHeight()) + (v4bVar.W2.a(1) * v4bVar.m2.getMeasuredHeight()) + (v4bVar.W2.a(0) * v4bVar.X1.getMeasuredHeight()) + v4bVar.W1.getRealHeight() + 0.0f;
-    }
-
-    public final float b() {
-        w3b w3bVar;
-        float max = Math.max(0.0f, getHeight() - a());
-        v4b v4bVar = this.d;
-        gg9 gg9Var = v4bVar.j1;
-        int childCount = gg9Var.getChildCount() - 1;
-        while (true) {
-            if (childCount < 0) {
-                break;
-            }
-            View childAt = gg9Var.getChildAt(childCount);
-            gg9Var.getClass();
-            int T = RecyclerView.T(childAt);
-            if (T >= 0) {
-                if (T == 2) {
-                    max = childAt.getHeight() + childAt.getTranslationY() + childAt.getTop();
-                    break;
-                } else if (T == 1) {
-                    max = childAt.getY();
-                    break;
-                } else if (T == 0) {
-                    max = childAt.getY() - v4bVar.W1.getRealHeight();
-                    break;
-                }
-            }
-            childCount--;
-        }
-        float a = (v4bVar.W2.a(4) * v4bVar.K()) + max;
-        Float f = v4bVar.V2;
-        if (f != null && (w3bVar = v4bVar.W2) != null && w3bVar.c < 1.0f) {
-            return bm.U1(f.floatValue(), a, v4bVar.W2.c);
-        }
-        return a;
-    }
-
-    public final void c() {
-        float b = b();
-        v4b v4bVar = this.d;
-        e3b e3bVar = v4bVar.V1;
-        e3bVar.setTranslationY(b - e3bVar.getHeight());
-        float l = Utilities.l(bm.A1(b - e3bVar.getHeight(), 0.0f, bm.M(32.0f)));
-        e3bVar.setAlpha(v4bVar.W2.a(0) * l);
-        e3bVar.setScaleX(bm.U1(0.5f, 1.0f, l));
-        e3bVar.setScaleY(bm.U1(0.5f, 1.0f, l));
-        r4b r4bVar = v4bVar.W1;
-        r4bVar.setTranslationY(b);
-        v4bVar.X1.setTranslationY(r4bVar.getRealHeight() + b);
-        v4bVar.m2.setTranslationY(r4bVar.getRealHeight() + b);
-        v4bVar.v2.setTranslationY(r4bVar.getRealHeight() + b);
-        v4bVar.x2.setTranslationY(r4bVar.getRealHeight() + b);
-        FrameLayout frameLayout = v4bVar.E;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY((getTranslationY() - a()) - bm.n);
-        }
-        bm.U3(v4bVar.i2, v4bVar.j1.canScrollVertically(1));
+    public g3b(Context context, f3b f3bVar, int i, int i2, boolean z, f6c f6cVar) {
+        super(context, null, i, i2, z, f6cVar);
+        this.I0 = true;
+        this.J0 = true;
+        this.F0 = f3bVar;
+        setDelegate(new d3b(f3bVar));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        v4b v4bVar = this.d;
-        sz0 sz0Var = v4bVar.k1;
-        FrameLayout frameLayout = v4bVar.f2;
-        v4bVar.M0(canvas, this);
-        canvas.save();
-        float b = b();
-        r4b r4bVar = v4bVar.W1;
-        if (r4bVar != null && r4bVar.P) {
-            f = 20.0f;
-        } else {
-            f = 12.0f;
+    public final void F() {
+        p7 p7Var = this.H0;
+        if (p7Var != null) {
+            p7Var.k(getSearchField());
         }
-        float M = bm.M(f);
-        RectF rectF = this.a;
-        rectF.set(v4bVar.s0, b, getWidth() - v4bVar.s0, getHeight() + M);
-        int u0 = gyb.u0(gyb.b5, v4bVar.H0);
-        Paint paint = this.b;
-        paint.setColor(u0);
-        this.c.rewind();
-        this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.drawPath(this.c, paint);
-        super.dispatchDraw(canvas);
-        if (getPaddingBottom() > 0 && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
-            paint.setAlpha((int) (frameLayout.getAlpha() * 255.0f));
-            canvas.drawRect(v4bVar.s0, getHeight() - getPaddingBottom(), getWidth() - v4bVar.s0, getHeight(), paint);
-            paint.setAlpha(255);
-        }
-        c();
-        canvas.restore();
-        if (sz0Var != null && sz0Var.getVisibility() == 0 && sz0Var.getAlpha() > 0.0f) {
-            if (sz0Var.getAlpha() < 1.0f) {
-                canvas.saveLayerAlpha(sz0Var.getX(), sz0Var.getY(), sz0Var.getMeasuredWidth() + sz0Var.getX(), sz0Var.getMeasuredHeight() + sz0Var.getY(), (int) (sz0Var.getAlpha() * 255.0f), 31);
-            } else {
-                canvas.save();
-                canvas.clipRect(sz0Var.getX(), sz0Var.getY(), sz0Var.getX() + sz0Var.getMeasuredWidth(), sz0Var.getY() + sz0Var.getMeasuredHeight());
-            }
-            canvas.translate(sz0Var.getX(), sz0Var.getY());
-            sz0Var.draw(canvas);
-            canvas.restore();
-        }
-        v4bVar.L0(canvas, this);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < b()) {
-            v4b v4bVar = this.d;
-            if (v4bVar.b.isAttachedToWindow()) {
-                v4bVar.dismiss();
-                return true;
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final void G(boolean z) {
+        this.F0.a.T(z, true);
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        v4b v4bVar = this.d;
-        if (view == v4bVar.k1) {
+    public final t7 K(p7 p7Var) {
+        this.H0 = p7Var;
+        return this;
+    }
+
+    @Override
+    public final t7 M() {
+        N();
+        return this;
+    }
+
+    @Override
+    public final t7 N() {
+        this.G0 = true;
+        this.F0.a.setSearchItem(this);
+        return this;
+    }
+
+    @Override
+    public final void P(CharSequence charSequence, boolean z) {
+        this.F0.a.setSearchFieldText(charSequence);
+    }
+
+    @Override
+    public final boolean T(boolean z) {
+        z2b z2bVar = this.F0.a;
+        if (z2bVar.Q) {
+            z2bVar.w(z);
             return false;
         }
-        if (view != v4bVar.V1) {
-            canvas.save();
-            canvas.clipPath(this.c);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
+        return z2bVar.T(z, true);
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        v4b v4bVar = this.d;
-        FrameLayout frameLayout = v4bVar.h2;
-        wy0 wy0Var = v4bVar.O2;
-        if (wy0Var != null) {
-            int finalHeight = v4bVar.W1.getFinalHeight();
-            int l1 = v4bVar.l1();
-            if (v4bVar.W2.d(1) && frameLayout.getVisibility() == 0) {
-                i5 = frameLayout.getMeasuredHeight();
+    public final void X() {
+        if (!this.I0) {
+            super.setVisibility(8);
+        }
+    }
+
+    public final void Y(boolean z, boolean z2) {
+        boolean z3 = this.I0;
+        f3b f3bVar = this.F0;
+        if (z3 == z) {
+            if (!z && !z2 && getVisibility() != 8) {
+                super.setVisibility(8);
+                f3bVar.f = true;
+                f3bVar.requestLayout();
+                return;
+            } else if (z && getVisibility() != 0) {
+                super.setVisibility(0);
+                return;
             } else {
-                i5 = 0;
+                return;
             }
-            wy0Var.H(finalHeight, l1 + i5);
         }
-        v4bVar.L1();
+        this.I0 = z;
+        if (z) {
+            setEnabled(this.J0);
+            super.setVisibility(0);
+        } else {
+            this.J0 = isEnabled();
+            setEnabled(false);
+            if (!z2 || !isLaidOut() || !f3bVar.isLaidOut()) {
+                super.setVisibility(8);
+            }
+        }
+        if (!z2 || !f3bVar.a.M()) {
+            f3bVar.f = true;
+        }
+        f3bVar.requestLayout();
+    }
+
+    public f3b getParentMenu() {
+        return this.F0;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        v4b v4bVar = this.d;
-        FrameLayout frameLayout = v4bVar.h2;
-        int K = v4bVar.K();
-        int i4 = 0;
-        setPadding(0, 0, 0, K);
-        r4b r4bVar = v4bVar.W1;
-        r4bVar.N.setPadding(0, 0, 0, K);
-        int size = View.MeasureSpec.getSize(i2);
-        v4bVar.m1 = size;
-        int size2 = View.MeasureSpec.getSize(i);
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt instanceof xm5) {
-                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), 1073741824));
-            } else if (childAt == v4bVar.j1) {
-                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(size - K, 1073741824));
+    public EditTextBoldCursor getSearchField() {
+        return this.F0.a.getSearchField();
+    }
+
+    public p7 getSearchListener() {
+        return this.H0;
+    }
+
+    @Override
+    public i3b getSubMenuOverlay() {
+        return this.F0.a.getMenuOverlay();
+    }
+
+    @Override
+    public me7 getSubMenuOverlayHost() {
+        return this.F0.a;
+    }
+
+    @Override
+    public final boolean j() {
+        f3b f3bVar = this.F0;
+        if (f3bVar.b && !f3bVar.a.K()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void o() {
+        this.F0.a.setSearchFieldText("");
+    }
+
+    @Override
+    public void setSearchFieldCaption(CharSequence charSequence) {
+        this.F0.a.setSearchFieldCaption(charSequence);
+    }
+
+    @Override
+    public void setSearchFieldHint(CharSequence charSequence) {
+        this.F0.a.setSearchFieldHint(charSequence);
+        setContentDescription(charSequence);
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        boolean z;
+        f3b f3bVar = this.F0;
+        if (f3bVar != null && i != 4) {
+            boolean z2 = false;
+            if (i == 0) {
+                z = true;
             } else {
-                if (childAt.getLayoutParams() != null && childAt.getLayoutParams().height == -1) {
-                    i3 = size;
-                } else {
-                    i3 = 9999;
-                }
-                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE));
+                z = false;
             }
-        }
-        setMeasuredDimension(size2, size);
-        wy0 wy0Var = v4bVar.O2;
-        if (wy0Var != null) {
-            int finalHeight = r4bVar.getFinalHeight();
-            int l1 = v4bVar.l1();
-            if (v4bVar.W2.d(1) && frameLayout.getVisibility() == 0) {
-                i4 = frameLayout.getMeasuredHeight();
+            z2b z2bVar = f3bVar.a;
+            if (f3bVar.isLaidOut() && z2bVar.M() && (!f3bVar.b || (z2bVar.K() && z2bVar.getActionModeFactor() > 0.0f))) {
+                z2 = true;
             }
-            wy0Var.H(finalHeight, l1 + i4);
+            Y(z, z2);
+            return;
         }
+        super.setVisibility(i);
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        FrameLayout frameLayout = this.d.E;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY((getTranslationY() - a()) - bm.n);
-        }
+    public final boolean v() {
+        return this.G0;
+    }
+
+    @Override
+    public final boolean w() {
+        return this.F0.a.Q;
+    }
+
+    @Override
+    public final boolean x() {
+        return this.F0.a.Q;
     }
 }

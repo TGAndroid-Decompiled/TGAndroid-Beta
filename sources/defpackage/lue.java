@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class lue {
-    public static Exception a(i1 i1Var, String str, Exception exc) {
-        if (exc instanceof l43) {
-            return new l43(i1Var, str);
+public final class lue implements j58 {
+    public static final lue a = new Object();
+
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        if (exc instanceof xz4) {
-            return new xz4(i1Var, str);
-        }
-        throw new Exception();
+        throw new ClassCastException();
     }
 }

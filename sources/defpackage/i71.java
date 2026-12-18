@@ -1,189 +1,80 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class i71 {
-    public final int a;
-    public boolean b = false;
-    public final int[] c = {-1, -1, -1, -1};
+import android.net.Uri;
+public final class i71 extends lh0 {
+    public final h71 a;
+    public Uri b;
+    public byte[] c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public i71(int i) {
-        this.a = i;
+    public i71(byte[] bArr) {
+        super(false);
+        h71 h71Var = new h71(bArr);
+        this.a = h71Var;
+        nif.f(bArr.length > 0);
     }
 
-    public static long a(int i) {
-        if (i == 0) {
-            return 604800L;
+    @Override
+    public final void close() {
+        if (this.f) {
+            this.f = false;
+            transferEnded();
         }
-        if (i == 1) {
-            return 2592000L;
-        }
-        if (i == 3) {
-            return 86400L;
-        }
-        if (i == 6) {
-            return 172800L;
-        }
-        if (i == 5) {
-            boolean z = o21.a;
-            return Long.MAX_VALUE;
-        }
-        return Long.MAX_VALUE;
+        this.b = null;
+        this.c = null;
     }
 
-    public static int b(int i) {
-        if (i == 0) {
-            return 2;
+    @Override
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(ob3 ob3Var) {
+        transferInitializing(ob3Var);
+        Uri uri = ob3Var.a;
+        long j = ob3Var.f;
+        this.b = uri;
+        byte[] bArr = this.a.a;
+        this.c = bArr;
+        long j2 = ob3Var.e;
+        if (j2 <= bArr.length) {
+            int i = (int) j2;
+            this.d = i;
+            int length = bArr.length - i;
+            this.e = length;
+            int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
+            if (i2 != 0) {
+                this.e = (int) Math.min(length, j);
+            }
+            this.f = true;
+            transferStarted(ob3Var);
+            if (i2 != 0) {
+                return j;
+            }
+            return this.e;
         }
-        if (i == 1) {
-            return 1;
-        }
-        if (i == 2) {
+        throw new lb3(2008);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
             return 0;
         }
-        if (i == 3) {
-            return 6;
+        int i3 = this.e;
+        if (i3 == 0) {
+            return -1;
         }
-        return joa.F;
-    }
-
-    public static String f(int i) {
-        if (i == 5) {
-            return ki6.G(1, "Minutes", new Object[0]);
-        }
-        if (i == 3) {
-            return ki6.G(1, "Days", new Object[0]);
-        }
-        if (i == 6) {
-            return ki6.G(2, "Days", new Object[0]);
-        }
-        if (i == 0) {
-            return ki6.G(1, "Weeks", new Object[0]);
-        }
-        if (i == 1) {
-            return ki6.G(1, "Months", new Object[0]);
-        }
-        return ki6.M0(2131753837, null);
-    }
-
-    public final int c(int i) {
-        boolean z = this.b;
-        int[] iArr = this.c;
-        if (!z) {
-            this.b = true;
-            for (int i2 = 0; i2 < 4; i2++) {
-                iArr[i2] = joa.q().getInt(ss9.j(i2, "keep_media_type_"), b(i2));
-            }
-        }
-        int i3 = iArr[i];
-        if (i3 == -1) {
-            return joa.F;
-        }
-        return i3;
-    }
-
-    public final ArrayList d(int i) {
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        SharedPreferences j = ilc.h(this.a).j();
-        String string = j.getString("keep_media_exceptions_" + i, "");
-        if (TextUtils.isEmpty(string)) {
-            return arrayList;
-        }
-        ByteBuffer wrap = ByteBuffer.wrap(Utilities.v(string));
-        int i2 = wrap.getInt();
-        for (int i3 = 0; i3 < i2; i3++) {
-            long j2 = wrap.getLong();
-            g71 g71Var = new g71(j2, wrap.getInt());
-            if (!hashSet.contains(Long.valueOf(j2))) {
-                hashSet.add(Long.valueOf(j2));
-                arrayList.add(g71Var);
-            }
-        }
-        wrap.clear();
-        return arrayList;
-    }
-
-    public final LongSparseArray e() {
-        LongSparseArray longSparseArray = new LongSparseArray();
-        for (int i = 0; i < 3; i++) {
-            ArrayList d = d(i);
-            for (int i2 = 0; i2 < d.size(); i2++) {
-                longSparseArray.put(((g71) d.get(i2)).a, (g71) d.get(i2));
-            }
-        }
-        return longSparseArray;
-    }
-
-    public final void g(ArrayList arrayList) {
-        int i;
-        int i2 = this.a;
-        jg4 jg4Var = xf4.H(i2).d;
-        jg4Var.getClass();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        LongSparseArray longSparseArray = new LongSparseArray();
-        jg4Var.i(new kp1(jg4Var, arrayList, longSparseArray, countDownLatch, (byte) 18));
-        try {
-            countDownLatch.await();
-        } catch (InterruptedException e) {
-            cg4.g(e, true);
-        }
-        LongSparseArray e2 = e();
-        for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
-            long keyAt = longSparseArray.keyAt(i3);
-            ArrayList arrayList2 = (ArrayList) longSparseArray.valueAt(i3);
-            if (keyAt >= 0) {
-                i = 0;
-            } else {
-                long j = -keyAt;
-                TLRPC.Chat M0 = oj7.s1(i2).M0(Long.valueOf(j));
-                if (M0 == null) {
-                    M0 = cm7.a0(i2).Q(j);
-                }
-                if (M0 == null) {
-                    i = -1;
-                } else if (bf2.T(M0)) {
-                    i = 2;
-                } else {
-                    i = 1;
-                }
-            }
-            g71 g71Var = (g71) e2.get(keyAt);
-            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                h71 h71Var = (h71) arrayList2.get(i4);
-                if (i >= 0) {
-                    h71Var.c = i;
-                }
-                if (g71Var != null) {
-                    h71Var.b = g71Var.b;
-                }
-            }
-        }
-    }
-
-    public final void h(int i, ArrayList arrayList) {
-        String j = ss9.j(i, "keep_media_exceptions_");
-        boolean isEmpty = arrayList.isEmpty();
-        int i2 = this.a;
-        if (isEmpty) {
-            ilc.h(i2).j().edit().remove(j).apply();
-            return;
-        }
-        int size = arrayList.size();
-        ByteBuffer allocate = ByteBuffer.allocate((size * 12) + 4);
-        allocate.putInt(size);
-        for (int i3 = 0; i3 < size; i3++) {
-            allocate.putLong(((g71) arrayList.get(i3)).a);
-            allocate.putInt(((g71) arrayList.get(i3)).b);
-        }
-        ilc.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
-        allocate.clear();
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.c;
+        bArr2.getClass();
+        System.arraycopy(bArr2, this.d, bArr, i, min);
+        this.d += min;
+        this.e -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

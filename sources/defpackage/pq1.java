@@ -1,46 +1,63 @@
 package defpackage;
 
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class pq1 implements i80 {
-    public final gw1 a;
+import org.telegram.tgnet.tl.TL_stars;
+public final class pq1 implements Runnable {
+    public final byte a = 1;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final Object e;
 
-    public pq1(gw1 gw1Var) {
-        this.a = gw1Var;
+    public pq1(int i, int i2, String str, boolean z) {
+        this.e = str;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
     }
 
     @Override
-    public final void dismiss() {
-        o8 o8Var = this.a.i9;
-        if (o8Var != null) {
-            o8Var.dismiss();
-        }
-    }
-
-    @Override
-    public final void v(int i, int i2) {
-        int i3;
-        gw1 gw1Var = this.a;
-        gw1Var.getMessagesController().W4(i, gw1Var.l6);
-        if (gw1Var.t8 != null || gw1Var.s8 != null) {
-            gw1Var.h6();
-            UndoView undoView = gw1Var.N3;
-            if (undoView == null) {
+    public final void run() {
+        long j;
+        byte b = this.a;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                zw1 zw1Var = (zw1) obj;
+                ep7 messagesController = zw1Var.getMessagesController();
+                long j2 = zw1Var.o6;
+                if (dg2.T(zw1Var.e)) {
+                    j = zw1Var.o6;
+                } else {
+                    j = 0;
+                }
+                messagesController.b0(j2, j, this.b, this.d, this.c, new jp1(zw1Var, (byte) 24));
                 return;
-            }
-            long j = gw1Var.l6;
-            TLRPC.User user = gw1Var.f;
-            TLRPC.UserFull userFull = gw1Var.t8;
-            if (userFull != null) {
-                i3 = userFull.ttl_period;
-            } else {
-                i3 = gw1Var.s8.ttl_period;
-            }
-            undoView.k(j, i2, user, Integer.valueOf(i3), null, null);
+            default:
+                final String str = (String) obj;
+                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
+                getuniquestargift.slug = str;
+                final int i = this.b;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+                final int i2 = this.d;
+                final boolean z = this.c;
+                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() {
+                    @Override
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        cm.f3(new f41(tLObject, i, z, i2, str));
+                    }
+                });
+                return;
         }
     }
 
-    @Override
-    public final void w() {
+    public pq1(zw1 zw1Var, int i, int i2, boolean z) {
+        this.e = zw1Var;
+        this.b = i;
+        this.d = i2;
+        this.c = z;
     }
 }

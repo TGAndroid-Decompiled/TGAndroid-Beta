@@ -1,51 +1,16 @@
 package defpackage;
-
-import android.app.Notification;
-import android.os.Parcel;
 public final class vw7 {
-    public final String a;
+    public final int a;
     public final int b;
-    public final String c;
-    public final Notification d;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    public vw7(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
-    }
-
-    public final void a(lr5 lr5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        jr5 jr5Var = (jr5) lr5Var;
-        jr5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(lr5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
-            }
-            jr5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return o40.l(sb, this.c, "]");
+    public vw7(int i, int i2, int i3, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
     }
 }

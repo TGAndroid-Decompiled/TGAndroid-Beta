@@ -1,26 +1,32 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class oha implements iha {
+import android.animation.ValueAnimator;
+public final class oha implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Object b;
+    public final rha b;
 
-    public oha(Object obj, byte b) {
+    public oha(rha rhaVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = rhaVar;
     }
 
     @Override
-    public final Iterator iterator() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.b;
+        rha rhaVar = this.b;
         switch (b) {
             case 0:
-                ?? obj2 = new Object();
-                obj2.c = ((e26) obj).create(obj2, obj2);
-                return obj2;
+                rhaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rhaVar.a0.l0.invalidate();
+                return;
+            case 1:
+                rhaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rhaVar.a0.l0.invalidate();
+                return;
             default:
-                return (Iterator) obj;
+                rhaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rhaVar.a0.l0.invalidate();
+                return;
         }
     }
 }

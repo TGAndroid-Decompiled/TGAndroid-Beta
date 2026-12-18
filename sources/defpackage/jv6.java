@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class jv6 {
+public interface jv6 {
 }

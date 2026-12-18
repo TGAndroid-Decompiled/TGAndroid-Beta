@@ -1,107 +1,92 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-public final class wsc extends AnimatorListenerAdapter {
-    public final byte a;
-    public final htc b;
+import android.app.Activity;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
+public final class wsc extends k01 {
+    public static final int W1 = 0;
+    public final long R1;
+    public final ys9 S1;
+    public final vsc T1;
+    public final vsc U1;
+    public zb V1;
 
-    public wsc(htc htcVar, byte b) {
-        this.a = b;
-        this.b = htcVar;
+    public wsc(Activity activity, int i, long j, ys9 ys9Var, f6c f6cVar) {
+        super(2, f6cVar, (Context) activity, false);
+        vsc vscVar = new vsc(this, true);
+        this.T1 = vscVar;
+        this.U1 = new vsc(this, false);
+        this.a = i;
+        this.R1 = j;
+        this.S1 = ys9Var;
+        D();
+        float f = this.v0 / cm.p;
+        this.n1.w().a(1, 2131232110).setContentDescription(on6.M0(2131752000, null));
+        this.n1.setActionBarMenuOnItemClick(new h39(this, (byte) 26));
+        tg5 tg5Var = new tg5(3);
+        tg5Var.O = new ws0(this, (byte) 20);
+        this.m1.setLayoutManager(tg5Var);
+        this.m1.setPadding(cm.M(8.0f) + this.v0, 0, cm.M(8.0f) + this.v0, cm.M(80.0f));
+        this.m1.setItemSelectorColorProvider(new nhc((byte) 13));
+        this.m1.setOnItemClickListener(new t6c(this, (byte) 11));
+        this.m1.l(new kgb(this, (byte) 9));
+        FrameLayout frameLayout = new FrameLayout(activity);
+        m7c.h(j6c.b5, f6cVar, frameLayout);
+        f71 f71Var = new f71(f6cVar, activity, true);
+        f71Var.i(on6.M0(2131747437, null), false, true);
+        f71Var.setOnClickListener(new wya(this, (byte) 29));
+        float f2 = f + 16.0f;
+        frameLayout.addView(f71Var, zdf.d(-1, 48.0f, 119, f2, 16.0f, f2, 16.0f));
+        this.b.addView(frameLayout, zdf.e(-1, -2, 87));
+        this.V1.O(false);
+        vscVar.a();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        htc htcVar = this.b;
-        switch (b) {
-            case 0:
-                View[] viewArr = htcVar.e;
-                View[] viewArr2 = htcVar.e;
-                if (viewArr[1] != null) {
-                    htcVar.G();
-                    htcVar.h.put(htcVar.f[1], viewArr2[1]);
-                    htcVar.removeView(viewArr2[1]);
-                    htcVar.F(viewArr2[0], 0.0f);
-                    viewArr2[1] = null;
-                }
-                htcVar.T = null;
-                htcVar.x(true);
-                xsc xscVar = htcVar.N;
-                if (xscVar != null) {
-                    xscVar.w.invalidate();
-                    htcVar.N.w.m1();
-                    htcVar.N.invalidate();
-                }
-                htcVar.t();
-                htcVar.K.e();
-                return;
-            case 1:
-                htcVar.x = null;
-                View[] viewArr3 = htcVar.e;
-                if (viewArr3[1] != null) {
-                    if (!htcVar.G) {
-                        htcVar.G();
+    public final an9 B0(bn9 bn9Var) {
+        zb zbVar = new zb(this, bn9Var, getContext(), this.a, new bhb(this, (byte) 12), this.K0, (byte) 6);
+        this.V1 = zbVar;
+        return zbVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return on6.M0(2131749296, null);
+    }
+
+    public final void T0() {
+        int i = 0;
+        while (true) {
+            bn9 bn9Var = this.m1;
+            if (i < bn9Var.getChildCount()) {
+                if (bn9Var.getChildAt(i) instanceof js4) {
+                    vsc vscVar = this.T1;
+                    if (vscVar.e) {
+                        vscVar = this.U1;
                     }
-                    htcVar.h.put(htcVar.f[1], viewArr3[1]);
-                    htcVar.removeView(viewArr3[1]);
-                    viewArr3[1].setVisibility(8);
-                    viewArr3[1] = null;
-                }
-                htcVar.y = false;
-                htcVar.J = false;
-                xsc xscVar2 = htcVar.N;
-                if (xscVar2 != null) {
-                    xscVar2.setEnabled(true);
-                }
-                htcVar.x(false);
-                htcVar.t();
-                htcVar.K.e();
-                return;
-            case 2:
-                htcVar.x = null;
-                View[] viewArr4 = htcVar.e;
-                View view = viewArr4[1];
-                if (view != null) {
-                    htcVar.removeView(view);
-                    viewArr4[1] = null;
-                }
-                htcVar.y = false;
-                xsc xscVar3 = htcVar.N;
-                if (xscVar3 != null) {
-                    xscVar3.setEnabled(true);
-                    xsc xscVar4 = htcVar.N;
-                    xscVar4.K = false;
-                    xscVar4.a = 1.0f;
-                    xscVar4.w.m1();
-                    htcVar.N.invalidate();
+                    vscVar.a();
                     return;
                 }
+                i++;
+            } else {
                 return;
-            default:
-                htcVar.x = null;
-                View[] viewArr5 = htcVar.e;
-                if (viewArr5[1] != null) {
-                    if (!htcVar.G) {
-                        htcVar.G();
-                    }
-                    htcVar.h.put(htcVar.f[1], viewArr5[1]);
-                    htcVar.removeView(viewArr5[1]);
-                    viewArr5[1].setVisibility(8);
-                    viewArr5[1] = null;
-                }
-                htcVar.y = false;
-                htcVar.J = false;
-                xsc xscVar5 = htcVar.N;
-                if (xscVar5 != null) {
-                    xscVar5.setEnabled(true);
-                }
-                htcVar.x(false);
-                htcVar.t();
-                htcVar.K.e();
-                return;
+            }
         }
+    }
+
+    @Override
+    public final void dismiss() {
+        vsc vscVar = this.T1;
+        if (vscVar.f >= 0) {
+            ConnectionsManager.getInstance(vscVar.g.a).cancelRequest(vscVar.f, true);
+            vscVar.f = -1;
+        }
+        vsc vscVar2 = this.U1;
+        if (vscVar2.f >= 0) {
+            ConnectionsManager.getInstance(vscVar2.g.a).cancelRequest(vscVar2.f, true);
+            vscVar2.f = -1;
+        }
+        super.dismiss();
     }
 }

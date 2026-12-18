@@ -1,149 +1,65 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.Map;
-public class fq7 {
-    public static final Object k = new Object();
-    public final Object a = new Object();
-    public final o1a b = new o1a();
-    public int c = 0;
-    public boolean d;
-    public volatile Object e;
-    public volatile Object f;
-    public int g;
-    public boolean h;
-    public boolean i;
-    public final ex3 j;
+import org.telegram.messenger.Utilities;
+public final class fq7 implements Runnable {
+    public final int H;
+    public final boolean I;
+    public final boolean J;
+    public final sr7 a;
+    public final kbc b;
+    public final lbc c;
+    public final long d;
+    public final long e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final long y;
 
-    public fq7() {
-        Object obj = k;
-        this.f = obj;
-        this.j = new ex3(this, (byte) 23);
-        this.e = obj;
-        this.g = -1;
+    public fq7(sr7 sr7Var, kbc kbcVar, lbc lbcVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
+        this.a = sr7Var;
+        this.b = kbcVar;
+        this.c = lbcVar;
+        this.d = j;
+        this.e = j2;
+        this.f = i;
+        this.h = i2;
+        this.n = i3;
+        this.r = i4;
+        this.s = i5;
+        this.w = i6;
+        this.x = i7;
+        this.y = j3;
+        this.H = i8;
+        this.I = z;
+        this.J = z2;
     }
 
-    public static void a(String str) {
-        ws.a().getClass();
-        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
-            return;
-        }
-        vrb.b(jo4.x("Cannot invoke ", str, " on a background thread"));
-    }
-
-    public final void b(ng6 ng6Var) {
-        if (ng6Var.b) {
-            if (!ng6Var.e()) {
-                ng6Var.a(false);
-                return;
-            }
-            int i = ng6Var.c;
-            int i2 = this.g;
-            if (i >= i2) {
-                return;
-            }
-            ng6Var.c = i2;
-            ng6Var.a.A2(this.e);
-        }
-    }
-
-    public final void c(ng6 ng6Var) {
-        if (this.h) {
-            this.i = true;
-            return;
-        }
-        this.h = true;
-        do {
-            this.i = false;
-            if (ng6Var != null) {
-                b(ng6Var);
-                ng6Var = null;
-            } else {
-                o1a o1aVar = this.b;
-                m1a m1aVar = new m1a(o1aVar);
-                o1aVar.c.put(m1aVar, Boolean.FALSE);
-                while (m1aVar.hasNext()) {
-                    b((ng6) ((Map.Entry) m1aVar.next()).getValue());
-                    if (this.i) {
-                        break;
-                    }
-                }
-            }
-        } while (this.i);
-        this.h = false;
-    }
-
-    public final void d(aa6 aa6Var, lz7 lz7Var) {
-        Object obj;
-        a("observe");
-        if (aa6Var.m().b != r96.a) {
-            mg6 mg6Var = new mg6(this, aa6Var, lz7Var);
-            o1a o1aVar = this.b;
-            l1a h = o1aVar.h(lz7Var);
-            if (h != null) {
-                obj = h.b;
-            } else {
-                l1a l1aVar = new l1a(lz7Var, mg6Var);
-                o1aVar.d++;
-                l1a l1aVar2 = o1aVar.b;
-                if (l1aVar2 == null) {
-                    o1aVar.a = l1aVar;
-                    o1aVar.b = l1aVar;
-                } else {
-                    l1aVar2.c = l1aVar;
-                    l1aVar.d = l1aVar2;
-                    o1aVar.b = l1aVar;
-                }
-                obj = null;
-            }
-            ng6 ng6Var = (ng6) obj;
-            if (ng6Var != null) {
-                if (ng6Var.d(aa6Var)) {
-                    return;
-                }
-                ji6.j("Cannot add the same observer with different lifecycles");
-                return;
-            }
-            aa6Var.m().a(mg6Var);
-        }
-    }
-
-    public final void g(Object obj) {
-        boolean z;
-        synchronized (this.a) {
-            if (this.f == k) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.f = obj;
-        }
-        if (!z) {
-            return;
-        }
-        ws.a().b(this.j);
-    }
-
-    public void h(lz7 lz7Var) {
-        a("removeObserver");
-        ng6 ng6Var = (ng6) this.b.i(lz7Var);
-        if (ng6Var == null) {
-            return;
-        }
-        ng6Var.c();
-        ng6Var.a(false);
-    }
-
-    public final void i(Object obj) {
-        a("setValue");
-        this.g++;
-        this.e = obj;
-        c(null);
-    }
-
-    public void e() {
-    }
-
-    public void f() {
+    @Override
+    public final void run() {
+        sr7 sr7Var = this.a;
+        kbc kbcVar = this.b;
+        lbc lbcVar = this.c;
+        long j = this.d;
+        long j2 = this.e;
+        int i = this.f;
+        int i2 = this.h;
+        int i3 = this.n;
+        int i4 = this.r;
+        int i5 = this.s;
+        int i6 = this.w;
+        int i7 = this.x;
+        long j3 = this.y;
+        int i8 = this.H;
+        boolean z = this.I;
+        boolean z2 = this.J;
+        lbc.a(kbcVar);
+        kbc d = lbc.d(lbcVar, "MessagesStorage.getMessages");
+        wq7 f0 = sr7Var.f0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, lbcVar);
+        lbc.a(d);
+        Utilities.d.b(new dq7(lbc.d(lbcVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), f0, (byte) 5));
     }
 }

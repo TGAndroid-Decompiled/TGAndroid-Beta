@@ -1,35 +1,52 @@
 package defpackage;
-public final class lj9 implements Runnable {
-    public final byte a;
-    public final rj9 b;
 
-    public lj9(rj9 rj9Var, byte b) {
-        this.a = b;
-        this.b = rj9Var;
-    }
+import android.view.View;
+import android.widget.LinearLayout;
+public final class lj9 extends LinearLayout {
+    public boolean a;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        rj9 rj9Var = this.b;
-        switch (b) {
-            case 0:
-                qj9 qj9Var = rj9Var.a;
-                if (qj9Var != null) {
-                    qj9Var.u();
-                    return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        hj9 hj9Var = null;
+        if (!this.a) {
+            i3 = 0;
+            for (int i4 = 0; i4 < getChildCount(); i4++) {
+                if (getChildAt(i4) instanceof pj9) {
+                    hj9Var = ((pj9) getChildAt(i4)).e;
+                    if (hj9Var.getAdapter().b() == hj9Var.getChildCount()) {
+                        int childCount = hj9Var.getChildCount();
+                        for (int i5 = 0; i5 < childCount; i5++) {
+                            hj9Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(cm.M(1000.0f), 0), i2);
+                            if (hj9Var.getChildAt(i5).getMeasuredWidth() > i3) {
+                                i3 = hj9Var.getChildAt(i5).getMeasuredWidth();
+                            }
+                        }
+                        i3 += cm.M(16.0f);
+                    }
                 }
-                return;
-            case 1:
-                rj9Var.c.a(rj9Var.r);
-                pj9 pj9Var = rj9Var.d;
-                pj9Var.getClass();
-                pj9Var.postRunnable(new oj9(pj9Var, (byte) 1));
-                rj9Var.d = null;
-                return;
-            default:
-                rj9Var.c.q(rj9Var.y);
-                return;
+            }
+        } else {
+            i3 = 0;
         }
+        int size = View.MeasureSpec.getSize(i);
+        if (size < cm.M(240.0f)) {
+            size = cm.M(240.0f);
+        }
+        if (size > cm.M(280.0f)) {
+            size = cm.M(280.0f);
+        }
+        if (size < 0) {
+            size = 0;
+        }
+        if (i3 == 0 || i3 >= size) {
+            i3 = size;
+        }
+        if (hj9Var != null) {
+            for (int i6 = 0; i6 < hj9Var.getChildCount(); i6++) {
+                hj9Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), i2);
+            }
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), i2);
     }
 }

@@ -1,47 +1,44 @@
 package defpackage;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class j82 implements x42 {
-    public final cnc a;
-    public final o51 b;
-    public final e c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.TextView;
+public final class j82 extends TextView {
+    public float a;
+    public boolean b;
+    public final Paint c;
 
-    public j82(o51 o51Var, cnc cncVar, e eVar) {
-        this.a = cncVar;
-        this.b = o51Var;
-        this.c = eVar;
+    public j82(Context context, Paint paint) {
+        super(context);
+        this.c = paint;
+        this.a = 0.0f;
     }
 
     @Override
-    public final void A() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.c.getParentActivity().startActivityForResult(intent, 28);
-        } catch (Exception e) {
-            cg4.g(e, true);
+    public final void onDraw(Canvas canvas) {
+        int i = (int) ((this.a * 130.0f) + 125.0f);
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        boolean z = this.b;
+        float f = this.a;
+        if (!z) {
+            float f2 = f - 0.026666667f;
+            this.a = f2;
+            if (f2 <= 0.0f) {
+                this.a = 0.0f;
+                this.b = true;
+            }
+        } else {
+            float f3 = f + 0.026666667f;
+            this.a = f3;
+            if (f3 >= 1.0f) {
+                this.a = 1.0f;
+                this.b = false;
+            }
         }
-    }
-
-    @Override
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new zp8((String) arrayList.get(0)));
-        }
-        this.b.W(true);
-    }
-
-    @Override
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new aq8((sga) arrayList.get(0)));
-        }
-        this.b.W(true);
-    }
-
-    @Override
-    public final void T() {
+        super.onDraw(canvas);
+        canvas.drawCircle(cm.M(14.0f), getMeasuredHeight() / 2, cm.M(4.0f), paint);
+        invalidate();
     }
 }

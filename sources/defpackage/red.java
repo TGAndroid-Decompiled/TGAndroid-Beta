@@ -1,121 +1,194 @@
 package defpackage;
-public final class red implements f8a {
-    public final long a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long[] g;
 
-    public red(long j, int i, long j2, long j3, long[] jArr) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
-        this.d = q5f.a(j3 - i, j2);
-        this.e = j3;
-        this.g = jArr;
-        this.f = j3 != -1 ? j + j3 : -1L;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class red extends e {
+    public final ArrayList a;
+    public ScrollView b;
+    public ImageView c;
+    public LinearLayout d;
+    public f71 e;
+    public Runnable f;
+    public boolean h;
+
+    public red() {
+        super(null);
+        this.a = new ArrayList();
     }
 
     @Override
-    public final long a() {
-        return this.f;
-    }
+    public final View createView(Context context) {
+        int i;
+        int i2;
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setOccupyStatusBar(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        m7c.h(j6c.X5, this.resourceProvider, frameLayout);
+        this.fragmentView = frameLayout;
+        ScrollView scrollView = new ScrollView(context);
+        this.b = scrollView;
+        scrollView.setFillViewport(true);
+        this.b.setVerticalScrollBarEnabled(false);
+        this.b.setClipToPadding(false);
+        this.b.setPadding(0, cm.M(96.0f), 0, 0);
+        frameLayout.addView(this.b, zdf.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(cm.M(36.0f), 0, cm.M(36.0f), cm.M(24.0f));
+        linearLayout.setClipToPadding(false);
+        this.b.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        ImageView imageView2 = this.c;
+        int i3 = j6c.A6;
+        m7c.s(imageView2, i3, this.resourceProvider, PorterDuff.Mode.SRC_IN);
+        this.c.setImageResource(2131231249);
+        ImageView imageView3 = this.c;
+        int i4 = j6c.c6;
+        m7c.R(imageView3, j6c.c0(j6c.u0(i4, this.resourceProvider), 3, -1), null, m7c.M(i4), this.resourceProvider);
+        this.c.setOnClickListener(new View.OnClickListener(this) {
+            public final red b;
 
-    @Override
-    public final long b() {
-        return this.a + this.b;
-    }
-
-    @Override
-    public final long c(long j) {
-        long j2;
-        double d;
-        long j3 = j - this.a;
-        if (d() && j3 > this.b) {
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d2 = (j3 * 256.0d) / this.e;
-            int f = smc.f(jArr, (long) d2, true);
-            long j4 = this.c;
-            long j5 = (f * j4) / 100;
-            long j6 = jArr[f];
-            int i = f + 1;
-            long j7 = (j4 * i) / 100;
-            if (f == 99) {
-                j2 = 256;
-            } else {
-                j2 = jArr[i];
+            {
+                this.b = this;
             }
-            if (j6 == j2) {
-                d = 0.0d;
-            } else {
-                d = (d2 - j6) / (j2 - j6);
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                red redVar = this.b;
+                switch (b) {
+                    case 0:
+                        redVar.finishFragment();
+                        return;
+                    default:
+                        redVar.g0();
+                        return;
+                }
             }
-            return Math.round(d * (j7 - j5)) + j5;
-        }
-        return 0L;
-    }
-
-    @Override
-    public final boolean d() {
-        if (this.g != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final z7a f(long j) {
-        double d;
-        double d2;
-        boolean d3 = d();
-        int i = this.b;
-        long j2 = this.a;
-        if (!d3) {
-            c8a c8aVar = new c8a(0L, j2 + i);
-            return new z7a(c8aVar, c8aVar);
-        }
-        long j3 = smc.j(j, 0L, this.c);
-        double d4 = (j3 * 100.0d) / this.c;
-        double d5 = 0.0d;
-        if (d4 <= 0.0d) {
-            d = 256.0d;
-        } else if (d4 >= 100.0d) {
-            d = 256.0d;
-            d5 = 256.0d;
+        });
+        frameLayout.addView(this.c, zdf.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
+        xf0 xf0Var = new xf0(context);
+        xf0Var.setAspectFit(true);
+        xf0Var.getImageReceiver().d = cm.u0();
+        l47.d0(cm.u0()).f2(xf0Var, "RestrictedEmoji", "📝", "100_100");
+        xf0Var.getImageReceiver().M(1);
+        linearLayout.addView(xf0Var, zdf.t(100, 100, 1, 0, 0, 0, 12));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(cm.o());
+        textView.setGravity(1);
+        m7c.X(textView, i3, this.resourceProvider);
+        if (this.h) {
+            i = 2131742662;
         } else {
-            int i2 = (int) d4;
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d6 = jArr[i2];
-            if (i2 == 99) {
-                d = 256.0d;
-                d2 = 256.0d;
-            } else {
-                d = 256.0d;
-                d2 = jArr[i2 + 1];
-            }
-            d5 = ((d2 - d6) * (d4 - i2)) + d6;
+            i = 2131742585;
         }
-        long j4 = this.e;
-        c8a c8aVar2 = new c8a(j3, j2 + smc.j(Math.round((d5 / d) * j4), i, j4 - 1));
-        return new z7a(c8aVar2, c8aVar2);
+        textView.setText(on6.M0(i, null));
+        TextView m = wz8.m(linearLayout, textView, zdf.t(-1, -2, 1, 32, 0, 32, 10), context);
+        m.setTextSize(1, 14.0f);
+        m.setGravity(1);
+        m7c.X(m, j6c.t6, this.resourceProvider);
+        if (this.h) {
+            i2 = 2131742661;
+        } else {
+            i2 = 2131742584;
+        }
+        m.setText(on6.M0(i2, null));
+        linearLayout.addView(m, zdf.t(-1, -2, 1, 32, 0, 32, 8));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.d = linearLayout2;
+        linearLayout2.setOrientation(0);
+        this.d.setGravity(1);
+        linearLayout.addView(this.d, zdf.t(-1, -2, 1, 4, 24, 4, 0));
+        linearLayout.addView(new View(context), zdf.l(1.0f, -1, 0));
+        f71 f71Var = new f71(this.resourceProvider, context, true);
+        this.e = f71Var;
+        f71Var.f();
+        this.e.setText(on6.M0(2131742670, null));
+        this.e.setOnClickListener(new View.OnClickListener(this) {
+            public final red b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                red redVar = this.b;
+                switch (b) {
+                    case 0:
+                        redVar.finishFragment();
+                        return;
+                    default:
+                        redVar.g0();
+                        return;
+                }
+            }
+        });
+        linearLayout.addView(this.e, zdf.t(-1, 48, 1, 0, 24, 0, 0));
+        h0();
+        return this.fragmentView;
+    }
+
+    public final void g0() {
+        ArrayList arrayList = this.a;
+        if (arrayList.size() != 12 && arrayList.size() != 24) {
+            return;
+        }
+        bgd bgdVar = new bgd(arrayList, new m6d(this, (byte) 14));
+        bgdVar.setCurrentAccount(this.currentAccount);
+        presentFragment(bgdVar);
+    }
+
+    public final void h0() {
+        LinearLayout linearLayout = this.d;
+        if (linearLayout != null) {
+            linearLayout.removeAllViews();
+            Context context = this.d.getContext();
+            ArrayList arrayList = this.a;
+            boolean z = true;
+            int size = (arrayList.size() + 1) / 2;
+            this.d.addView(jed.q0(0, size, this.resourceProvider, context, arrayList), zdf.p(0, -2, 1.0f, 48));
+            this.d.addView(new View(context), zdf.o(10, 0));
+            this.d.addView(jed.q0(size, arrayList.size(), this.resourceProvider, context, arrayList), zdf.p(0, -2, 1.0f, 48));
+            f71 f71Var = this.e;
+            if (f71Var != null) {
+                if (arrayList.size() != 12 && arrayList.size() != 24) {
+                    z = false;
+                }
+                f71Var.setEnabled(z);
+            }
+        }
     }
 
     @Override
-    public final int g() {
-        return this.d;
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
     @Override
-    public final long h() {
-        return this.c;
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        ScrollView scrollView = this.b;
+        if (scrollView != null) {
+            scrollView.setPadding(i, cm.M(96.0f) + i2, i3, i4);
+        }
+        ImageView imageView = this.c;
+        if (imageView != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
+            layoutParams.leftMargin = cm.M(4.0f) + i;
+            layoutParams.topMargin = cm.M(12.0f) + i2;
+            this.c.setLayoutParams(layoutParams);
+        }
     }
 }

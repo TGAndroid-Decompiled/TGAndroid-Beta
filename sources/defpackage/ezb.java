@@ -1,14 +1,24 @@
 package defpackage;
-public final class ezb {
-    public final int a;
-    public final int b;
-    public final byte c;
-    public final float d;
 
-    public ezb(int i, int i2, float f, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
+import android.os.Message;
+import java.util.ArrayList;
+public final class ezb {
+    public Message a;
+
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = fzb.b;
+        synchronized (arrayList) {
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
+            }
+        }
+    }
+
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
     }
 }

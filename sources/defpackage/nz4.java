@@ -1,31 +1,31 @@
 package defpackage;
+public enum nz4 {
+    UNKNOWN_DELAY_DURATION(0, "unknown delay"),
+    INPUT_HANDLING_DURATION(1, "input"),
+    ANIMATION_DURATION(2, "animation"),
+    LAYOUT_MEASURE_DURATION(3, "layout"),
+    DRAW_DURATION(4, "draw"),
+    SYNC_DURATION(5, "sync"),
+    COMMAND_ISSUE_DURATION(6, "cmd issue"),
+    SWAP_BUFFERS_DURATION(7, "swap buffers"),
+    EF96(31, "GPU_DURATION", "gpu"),
+    TOTAL_DURATION(8, "total");
+    
+    public final byte a;
+    public final String b;
+    public final byte c;
+    public long d;
+    public double e;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class nz4 implements lab {
-    public final gnc a;
-    public final TaskCompletionSource b;
-
-    public nz4(gnc gncVar, TaskCompletionSource taskCompletionSource) {
-        this.a = gncVar;
-        this.b = taskCompletionSource;
+    nz4(int i, String str, String str2) {
+        this.d = Long.MIN_VALUE;
+        this.e = 0.0d;
+        this.a = r4;
+        this.b = str2;
+        this.c = i;
     }
 
-    @Override
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
-        return true;
-    }
-
-    @Override
-    public final boolean b(rb0 rb0Var) {
-        if (rb0Var.b == 4 && !this.a.a(rb0Var)) {
-            String str = rb0Var.c;
-            if (str != null) {
-                this.b.setResult(new ib0(rb0Var.e, rb0Var.f, str));
-                return true;
-            }
-            bbd.f("Null token");
-        }
-        return false;
+    nz4(int i, String str) {
+        this(24, r7, str);
     }
 }

@@ -1,15 +1,29 @@
 package defpackage;
-public final class qyd {
-    static {
-        int i = xud.a;
-        Class cls = qud.a;
-        if (cls != null) {
-            try {
-                xud xudVar = (xud) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                return;
-            } catch (Exception unused) {
-            }
+public final class qyd extends zs2 {
+    public final byte f;
+    public final bt2 h;
+
+    public qyd(bt2 bt2Var, byte b) {
+        super(bt2Var, (char) 0);
+        this.f = b;
+        this.h = bt2Var;
+    }
+
+    @Override
+    public final Object b(int i) {
+        byte b = this.f;
+        bt2 bt2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = bt2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new ozd(bt2Var, i);
+            default:
+                Object[] objArr2 = bt2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        int i2 = xud.a;
     }
 }

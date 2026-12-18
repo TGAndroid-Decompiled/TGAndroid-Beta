@@ -1,30 +1,44 @@
 package defpackage;
 
-import android.view.View;
-public final class jx0 implements View.OnClickListener {
-    public final byte a;
-    public final fy0 b;
+import org.json.JSONObject;
+public final class jx0 {
+    public final String a;
+    public final String b;
+    public final int c;
 
-    public jx0(fy0 fy0Var, byte b) {
-        this.a = b;
-        this.b = fy0Var;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        fy0 fy0Var = this.b;
-        switch (b) {
-            case 0:
-                uw0 webView = fy0Var.E.getWebView();
-                if (webView != null) {
-                    webView.reload();
+    public jx0(JSONObject jSONObject) {
+        this.c = -1;
+        this.a = jSONObject.getString("id");
+        String string = jSONObject.getString("type");
+        switch (string.hashCode()) {
+            case -1829997182:
+                if (string.equals("destructive")) {
+                    this.c = j6c.k7;
+                    break;
+                }
+                break;
+            case -1367724422:
+                if (string.equals("cancel")) {
+                    this.b = on6.M0(2131752564, null);
                     return;
                 }
-                return;
-            default:
-                fy0Var.w();
-                return;
+                break;
+            case 3548:
+                if (string.equals("ok")) {
+                    this.b = on6.M0(2131747437, null);
+                    return;
+                }
+                break;
+            case 94756344:
+                if (string.equals("close")) {
+                    this.b = on6.M0(2131752000, null);
+                    return;
+                }
+                break;
+            case 1544803905:
+                string.equals("default");
+                break;
         }
+        this.b = jSONObject.getString("text");
     }
 }

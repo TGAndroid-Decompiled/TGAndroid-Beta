@@ -1,11 +1,6 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-public final class crb {
-    public static final crb a = new Object();
-
-    public final erb a(Looper looper, Handler.Callback callback) {
-        return new erb(new Handler(looper, callback));
-    }
+import org.telegram.tgnet.TLRPC;
+public interface crb {
+    void c(srb srbVar, boolean z, boolean z2, boolean z3, boolean z4, TLRPC.InputPeer inputPeer, int i, hob hobVar, ibb ibbVar);
 }

@@ -1,45 +1,36 @@
 package defpackage;
-public final class zp2 implements wl7 {
-    public final byte a;
-    public final de b;
-    public final long c;
-    public final boolean d;
-    public final qv7 e;
 
-    public zp2(qv7 qv7Var, de deVar, long j, boolean z, byte b) {
-        this.a = b;
-        this.e = qv7Var;
-        this.b = deVar;
-        this.c = j;
-        this.d = z;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+public final class zp2 extends ScrollView {
+    public final LinearLayout a;
+    public final jq2 b;
+
+    public zp2(jq2 jq2Var, Context context, LinearLayout linearLayout) {
+        super(context);
+        this.b = jq2Var;
+        this.a = linearLayout;
+        setWillNotDraw(false);
     }
 
     @Override
-    public final void run(long j) {
-        byte b = this.a;
-        boolean z = this.d;
-        long j2 = this.c;
-        de deVar = this.b;
-        qv7 qv7Var = this.e;
-        switch (b) {
-            case 0:
-                bq2 bq2Var = (bq2) qv7Var;
-                deVar.dismiss();
-                if (j != 0) {
-                    bq2Var.b = -j;
-                    bq2Var.c = bq2Var.getMessagesController().M0(Long.valueOf(j));
-                    bq2Var.b0(j2, z);
-                    return;
-                }
-                return;
-            default:
-                ir2 ir2Var = (ir2) qv7Var;
-                deVar.dismiss();
-                if (j != 0) {
-                    ir2Var.A0(oj7.s1(ir2Var.a).M0(Long.valueOf(j)), j2, z);
-                    return;
-                }
-                return;
-        }
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float y = this.a.getY() + cm.M(1.0f);
+        int M = cm.M(36.0f);
+        RectF rectF = cm.P;
+        rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, cm.M(4.0f) + y);
+        j6c.q0.setColor(-10790053);
+        canvas.drawRoundRect(rectF, cm.M(2.0f), cm.M(2.0f), j6c.q0);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ((LinearLayout.LayoutParams) this.b.k1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - cm.M(24.0f)) * 0.8333333f) + cm.M(88.0f));
     }
 }

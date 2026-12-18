@@ -1,108 +1,51 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class pgc extends ng0 {
-    public int i;
-    public int j;
-    public boolean k;
-    public int l;
-    public byte[] m;
-    public int n;
-    public long o;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class pgc extends iia {
+    public boolean i2;
+    public final qgc j2;
 
-    @Override
-    public final boolean a() {
-        if (super.a() && this.n == 0) {
-            return true;
-        }
-        return false;
+    public pgc(qgc qgcVar, qgc qgcVar2, Activity activity) {
+        super(qgcVar2, activity, false, null, 3, null);
+        this.j2 = qgcVar;
+        this.i2 = true;
     }
 
     @Override
-    public final ByteBuffer b() {
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
         int i;
-        if (super.a() && (i = this.n) > 0) {
-            l(i).put(this.m, 0, this.n).flip();
-            this.n = 0;
-        }
-        return super.b();
-    }
-
-    @Override
-    public final void d(ByteBuffer byteBuffer) {
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        int i = limit - position;
-        if (i != 0) {
-            int min = Math.min(i, this.l);
-            this.o += min / this.b.d;
-            this.l -= min;
-            byteBuffer.position(position + min);
-            if (this.l > 0) {
-                return;
+        int i2;
+        long j;
+        qgc qgcVar = this.j2;
+        i = ((e) qgcVar).currentAccount;
+        boolean z = false;
+        if (!TextUtils.isEmpty(ztc.h(i).i0)) {
+            l47 mediaDataController = qgcVar.getMediaDataController();
+            i2 = ((e) qgcVar).currentAccount;
+            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(ztc.h(i2).i0);
+            if (o0 == null) {
+                j = 0;
+            } else {
+                j = o0.set.id;
             }
-            int i2 = i - min;
-            int length = (this.n + i2) - this.m.length;
-            ByteBuffer l = l(length);
-            int i3 = smc.i(length, 0, this.n);
-            l.put(this.m, 0, i3);
-            int i4 = smc.i(length - i3, 0, i2);
-            byteBuffer.limit(byteBuffer.position() + i4);
-            l.put(byteBuffer);
-            byteBuffer.limit(limit);
-            int i5 = i2 - i4;
-            int i6 = this.n - i3;
-            this.n = i6;
-            byte[] bArr = this.m;
-            System.arraycopy(bArr, i3, bArr, 0, i6);
-            byteBuffer.get(this.m, this.n, i5);
-            this.n += i5;
-            l.flip();
-        }
-    }
-
-    @Override
-    public final long g(long j) {
-        return Math.max(0L, j - smc.Z(this.b.a, this.j + this.i));
-    }
-
-    @Override
-    public final s30 h(s30 s30Var) {
-        if (smc.N(s30Var.c)) {
-            this.k = true;
-            if (this.i == 0 && this.j == 0) {
-                return s30.e;
+            if (j == l47.r0(document)) {
+                z = true;
             }
-            return s30Var;
         }
-        throw new v30(s30Var);
+        qgcVar.n0(l, z);
     }
 
     @Override
-    public final void i() {
-        if (this.k) {
-            this.k = false;
-            int i = this.j;
-            int i2 = this.b.d;
-            this.m = new byte[i * i2];
-            this.l = this.i * i2;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.i2) {
+            this.i2 = false;
+            this.j2.f.q(null);
         }
-        this.n = 0;
-    }
-
-    @Override
-    public final void j() {
-        int i;
-        if (this.k) {
-            if (this.n > 0) {
-                this.o += i / this.b.d;
-            }
-            this.n = 0;
-        }
-    }
-
-    @Override
-    public final void k() {
-        this.m = smc.b;
     }
 }

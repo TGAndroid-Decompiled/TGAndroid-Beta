@@ -1,100 +1,119 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.view.View;
-public final class vn0 extends View {
-    public final io a;
-    public float b;
-    public ValueAnimator c;
-    public int d;
-    public final Paint e;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public final class vn0 implements View.OnAttachStateChangeListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public vn0(Context context) {
-        super(context);
-        this.b = 1.0f;
-        io ioVar = new io(false, false, true);
-        this.a = ioVar;
-        ioVar.n(0.3f, 250L, f73.h);
-        ioVar.setCallback(this);
-        ioVar.w(bm.M(11.5f));
-        ioVar.x(bm.o());
-        ioVar.u(-1);
-        ioVar.t("", true, true);
-        ioVar.b = 17;
-        Paint paint = new Paint(1);
-        this.e = paint;
-        paint.setColor(-6915073);
-        setVisibility(8);
+    public vn0(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    public final void a(int i, boolean z) {
-        if (!xo0.k()) {
-            i = 0;
-        }
-        if (i > 0) {
-            setVisibility(0);
-        }
-        io ioVar = this.a;
-        if (z) {
-            ioVar.a();
-            if (i != this.d && i > 0) {
-                ValueAnimator valueAnimator = this.c;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.c = null;
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                tn0 tn0Var = (tn0) obj;
+                if (tn0Var != null) {
+                    tn0Var.d.add((xn0) obj2);
+                    return;
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.c = ofFloat;
-                ofFloat.addUpdateListener(new g0(this, (byte) 16));
-                this.c.addListener(new h0(this, (byte) 22));
-                o40.p(2.0f, this.c);
-                this.c.setDuration(200L);
-                this.c.start();
-            }
-        }
-        this.d = i;
-        int length = ioVar.i.length();
-        ioVar.t("x" + i, z, true);
-        int length2 = ioVar.i.length();
-        invalidate();
-        if (length != length2) {
-            requestLayout();
+                return;
+            case 1:
+                y2c y2cVar = (y2c) obj2;
+                y2cVar.k = cn.update(y2cVar.l, (View) obj, y2cVar.k, y2cVar.b);
+                return;
+            default:
+                aad aadVar = (aad) obj2;
+                z9d z9dVar = aadVar.m;
+                if (z9dVar != null) {
+                    z9dVar.setPaused(!aadVar.n);
+                }
+                aadVar.a.isAttachedToWindow();
+                int i = aadVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        v18.f(i).n(aadVar.x0, 70);
+                    }
+                    aadVar.v0 = -1;
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(bm.M(3.0f), bm.M(3.0f));
-        Rect rect = bm.Q;
-        int M = bm.M(8.0f);
-        io ioVar = this.a;
-        rect.set(0, 0, M + ((int) ioVar.c()), bm.M(20.0f));
-        RectF rectF = bm.P;
-        rectF.set(rect);
-        if (this.b != 1.0f) {
-            canvas.save();
-            float f = this.b;
-            canvas.scale(f, f, rect.centerX(), rect.centerY());
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                xn0 xn0Var = (xn0) obj2;
+                tn0 tn0Var = (tn0) obj;
+                if (tn0Var != null) {
+                    ArrayList arrayList = tn0Var.d;
+                    arrayList.remove(xn0Var);
+                    if (tn0Var.e.isEmpty() && arrayList.isEmpty()) {
+                        tn0Var.n.a();
+                    }
+                }
+                xn0Var.n = null;
+                Paint paint = xn0Var.h;
+                xn0Var.o = null;
+                paint.setShader(null);
+                return;
+            case 1:
+                cn.release((View) obj, ((y2c) obj2).k);
+                return;
+            default:
+                aad aadVar = (aad) obj2;
+                oj2 oj2Var = aadVar.a;
+                aadVar.o();
+                aadVar.M = false;
+                aadVar.N = 0L;
+                aadVar.s();
+                j7b j7bVar = aadVar.Z;
+                if (j7bVar != null) {
+                    j7bVar.d();
+                    aadVar.Z = null;
+                }
+                aadVar.a0 = 1.0f;
+                oj2Var.invalidate();
+                if (oj2Var.getParent() instanceof View) {
+                    ((View) oj2Var.getParent()).invalidate();
+                }
+                aadVar.t();
+                jcd jcdVar = aadVar.k;
+                WeakHashMap weakHashMap = jcdVar.e;
+                weakHashMap.remove((oj2) obj);
+                if (weakHashMap.isEmpty()) {
+                    jcdVar.a();
+                }
+                oj2Var.isAttachedToWindow();
+                int i = aadVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        v18.f(i).n(aadVar.x0, 70);
+                    }
+                    aadVar.v0 = -1;
+                }
+                z9d z9dVar = aadVar.m;
+                if (z9dVar != null) {
+                    z9dVar.setPaused(true);
+                }
+                aadVar.l.stop();
+                aadVar.H = false;
+                return;
         }
-        canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), this.e);
-        rect.set(0, 0, (int) rectF.width(), bm.M(19.0f));
-        ioVar.setBounds(rect);
-        ioVar.draw(canvas);
-        if (this.b != 1.0f) {
-            canvas.restore();
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + bm.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(26.0f), 1073741824));
     }
 }

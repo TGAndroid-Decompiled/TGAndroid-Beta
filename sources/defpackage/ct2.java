@@ -1,142 +1,36 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.Context;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.window.OnBackInvokedDispatcher;
-public class ct2 extends Dialog implements aa6, v2a {
-    public ca6 a;
-    public final oy b;
-    public final g08 c;
+import java.io.Serializable;
+import java.util.Comparator;
+public final class ct2 extends f98 implements Serializable {
+    public final Comparator a;
 
-    public ct2(Context context, int i) {
-        super(context, i);
-        this.b = new oy(this);
-        this.c = new g08(new pe2(this, (byte) 13));
-    }
-
-    public static final void b(ct2 ct2Var) {
-        super.onBackPressed();
-    }
-
-    public final void a() {
-        Window window = getWindow();
-        window.getClass();
-        View decorView = window.getDecorView();
-        decorView.getClass();
-        decorView.setTag(2131296731, this);
-        Window window2 = getWindow();
-        window2.getClass();
-        View decorView2 = window2.getDecorView();
-        decorView2.getClass();
-        decorView2.setTag(2131296732, this);
-        Window window3 = getWindow();
-        window3.getClass();
-        View decorView3 = window3.getDecorView();
-        decorView3.getClass();
-        decorView3.setTag(2131296733, this);
+    public ct2(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
     @Override
-    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        view.getClass();
-        a();
-        super.addContentView(view, layoutParams);
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
     }
 
     @Override
-    public final op g() {
-        return (op) this.b.d;
-    }
-
-    @Override
-    public final ca6 m() {
-        ca6 ca6Var = this.a;
-        if (ca6Var == null) {
-            ca6 ca6Var2 = new ca6(this);
-            this.a = ca6Var2;
-            return ca6Var2;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return ca6Var;
-    }
-
-    @Override
-    public final void onBackPressed() {
-        this.c.a();
-    }
-
-    @Override
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        if (Build.VERSION.SDK_INT >= 33) {
-            OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
-            onBackInvokedDispatcher.getClass();
-            g08 g08Var = this.c;
-            g08Var.getClass();
-            g08Var.e = onBackInvokedDispatcher;
-            g08Var.b(g08Var.g);
+        if (obj instanceof ct2) {
+            return this.a.equals(((ct2) obj).a);
         }
-        this.b.g(bundle);
-        ca6 ca6Var = this.a;
-        if (ca6Var == null) {
-            ca6Var = new ca6(this);
-            this.a = ca6Var;
-        }
-        ca6Var.e(q96.ON_CREATE);
+        return false;
     }
 
-    @Override
-    public final Bundle onSaveInstanceState() {
-        Bundle onSaveInstanceState = super.onSaveInstanceState();
-        onSaveInstanceState.getClass();
-        this.b.h(onSaveInstanceState);
-        return onSaveInstanceState;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final void onStart() {
-        super.onStart();
-        ca6 ca6Var = this.a;
-        if (ca6Var == null) {
-            ca6Var = new ca6(this);
-            this.a = ca6Var;
-        }
-        ca6Var.e(q96.ON_RESUME);
-    }
-
-    @Override
-    public void onStop() {
-        ca6 ca6Var = this.a;
-        if (ca6Var == null) {
-            ca6Var = new ca6(this);
-            this.a = ca6Var;
-        }
-        ca6Var.e(q96.ON_DESTROY);
-        this.a = null;
-        super.onStop();
-    }
-
-    @Override
-    public void setContentView(View view) {
-        view.getClass();
-        a();
-        super.setContentView(view);
-    }
-
-    @Override
-    public void setContentView(int i) {
-        a();
-        super.setContentView(i);
-    }
-
-    @Override
-    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        view.getClass();
-        a();
-        super.setContentView(view, layoutParams);
+    public final String toString() {
+        return this.a.toString();
     }
 }

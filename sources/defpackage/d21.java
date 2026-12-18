@@ -1,98 +1,91 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-public final class d21 extends e21 {
-    public static final List c = Arrays.asList(new d21((byte) 2), new d21((byte) 3), new d21((byte) 4), new d21((byte) 1), new d21((byte) 0));
-    public final byte b;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.NativeInstance;
+public final class d21 {
+    public final NativeInstance a;
+    public volatile boolean f;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
+    public volatile Set d = Collections.EMPTY_SET;
+    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
+    public final HashMap g = new HashMap();
+    public final HashMap h = new HashMap();
+    public final HashMap i = new HashMap();
+    public final HashSet j = new HashSet();
 
-    public d21(byte b) {
-        this.b = b;
+    public d21(NativeInstance nativeInstance) {
+        this.a = nativeInstance;
     }
 
-    public static d21 o(int i) {
-        List list = c;
-        if (i >= 0 && i <= list.size()) {
-            return (d21) list.get(i);
+    public static java.lang.String c(java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d21.c(java.lang.String):java.lang.String");
+    }
+
+    public final boolean a(long r11, defpackage.v11 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d21.a(long, v11):boolean");
+    }
+
+    public final void b(String str, Throwable th) {
+        if (g31.a) {
+            pj4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
         }
-        j95.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
-        return null;
+        this.c.add(str);
+        HashSet hashSet = new HashSet(this.d);
+        hashSet.remove(str);
+        this.d = hashSet;
+        e(str);
     }
 
-    @Override
-    public final float a() {
-        return 1.0f;
-    }
-
-    @Override
-    public final int d() {
-        switch (this.b) {
-            case 0:
-                return 2131232545;
-            case 1:
-                return 2131232263;
-            case 2:
-                return 2131232546;
-            case 3:
-                return 2131232551;
-            default:
-                return 2131232553;
+    public final void d(long j, int i, long j2) {
+        long[] jArr = {j, j2, i};
+        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
+        copyOnWriteArrayList.add(jArr);
+        long nanoTime = System.nanoTime() / 1000000;
+        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
+            copyOnWriteArrayList.remove(0);
         }
-    }
-
-    @Override
-    public final String h(int i) {
-        if (i != 0 && i != 1) {
-            if (i != 2) {
-                return null;
+        Iterator it = copyOnWriteArrayList.iterator();
+        long[] jArr2 = null;
+        while (it.hasNext()) {
+            long[] jArr3 = (long[]) it.next();
+            if (jArr3[1] > nanoTime) {
+                break;
             }
-            return "brush";
+            jArr2 = jArr3;
         }
-        return "shape";
-    }
-
-    public final int l() {
-        switch (this.b) {
-            case 0:
-                return 2131232545;
-            case 1:
-                return 2131232264;
-            case 2:
-                return 2131232547;
-            case 3:
-                return 2131232552;
-            default:
-                return 2131232554;
-        }
-    }
-
-    public final String m() {
-        switch (this.b) {
-            case 0:
-                return ki6.M0(2131747318, null);
-            case 1:
-                return ki6.M0(2131747316, null);
-            case 2:
-                return ki6.M0(2131747315, null);
-            case 3:
-                return ki6.M0(2131747304, null);
-            default:
-                return ki6.M0(2131747303, null);
+        if (jArr2 != null) {
+            HashSet hashSet = this.j;
+            ArrayList arrayList = new ArrayList(hashSet);
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                String str = (String) obj;
+                HashMap hashMap = this.h;
+                Long l = (Long) hashMap.get(str);
+                if (l == null || jArr2[0] > l.longValue()) {
+                    hashSet.remove(str);
+                    hashMap.remove(str);
+                    this.i.remove(str);
+                    e(str);
+                }
+            }
         }
     }
 
-    public final int n() {
-        switch (this.b) {
-            case 0:
-                return 4;
-            case 1:
-                return 3;
-            case 2:
-                return 0;
-            case 3:
-                return 1;
-            default:
-                return 2;
+    public final void e(String str) {
+        c21 c21Var = (c21) this.b.remove(str);
+        if (c21Var != null) {
+            c21Var.c.post(new a21(c21Var, (byte) 0));
         }
     }
 }

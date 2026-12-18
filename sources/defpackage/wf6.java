@@ -1,19 +1,19 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class wf6 implements Comparator {
-    public final byte a;
+import android.content.Context;
+public final class wf6 extends d09 {
+    public final ig6 a0;
 
-    public wf6(byte b) {
-        this.a = b;
+    public wf6(ig6 ig6Var, Context context, f6c f6cVar) {
+        super(f6cVar, context, true);
+        this.a0 = ig6Var;
     }
 
     @Override
-    public final int compare(java.lang.Object r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wf6.compare(java.lang.Object, java.lang.Object):int");
-    }
-
-    public wf6(qv7 qv7Var, byte b) {
-        this.a = b;
+    public final void invalidate() {
+        if (this.a0.Z1) {
+            return;
+        }
+        super.invalidate();
     }
 }

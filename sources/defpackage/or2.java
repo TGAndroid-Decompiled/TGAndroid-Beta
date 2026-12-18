@@ -1,108 +1,72 @@
 package defpackage;
 
-import java.util.HashSet;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-public final class or2 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final long c;
-    public final Object d;
+public final class or2 extends k01 {
+    public final fk2 R1;
+    public ksc S1;
 
-    public or2(qv7 qv7Var, boolean z, long j, byte b) {
-        this.a = b;
-        this.d = qv7Var;
-        this.b = z;
-        this.c = j;
+    public or2(Context context, TLRPC.Chat chat, Runnable runnable) {
+        super((f6c) null, context, false);
+        int i;
+        int i2;
+        this.D1 = cm.M(30.0f);
+        bn9 bn9Var = this.m1;
+        int i3 = this.v0;
+        bn9Var.setPadding(i3, 0, i3, cm.M(130.0f) + cm.n);
+        this.m1.setClipToPadding(false);
+        f71 f71Var = new f71(this.K0, context, true);
+        f71Var.setText(on6.M0(2131752564, null));
+        f71Var.e();
+        f71Var.f();
+        f71Var.setOnClickListener(new o91(this, (byte) 19));
+        boolean V = dg2.V(chat);
+        f71 f71Var2 = new f71(this.K0, context, true);
+        if (V) {
+            i = 2131751883;
+        } else {
+            i = 2131751881;
+        }
+        f71Var2.setText(on6.M0(i, null));
+        f71Var2.f();
+        f71Var2.setOnClickListener(new wd1(this, runnable, (byte) 23));
+        fk2 fk2Var = new fk2(context, (byte) 3);
+        TextView textView = (TextView) fk2Var.d;
+        TextView textView2 = (TextView) fk2Var.c;
+        this.R1 = fk2Var;
+        fk2Var.setPadding(cm.M(20.0f), 0, cm.M(20.0f), cm.M(17.0f));
+        ((xf0) fk2Var.b).g(chat, new ld0(chat));
+        textView2.setText(gl3.l(chat));
+        int i4 = j6c.A6;
+        m7c.X(textView2, i4, this.K0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new mq2(2131231954, 0), 0, 1, 33);
+        if (V) {
+            i2 = 2131751884;
+        } else {
+            i2 = 2131751882;
+        }
+        spannableStringBuilder.append((CharSequence) on6.M0(i2, null));
+        m7c.X(textView, i4, this.K0);
+        textView.setText(spannableStringBuilder);
+        this.b.addView(f71Var2, zdf.f(48.0f, -1, 80, cm.M(12.0f) + this.v0, 0, cm.M(12.0f) + this.v0, cm.M(70.0f) + cm.n));
+        this.b.addView(f71Var, zdf.f(48.0f, -1, 80, cm.M(12.0f) + this.v0, 0, cm.M(12.0f) + this.v0, cm.M(12.0f) + cm.n));
+        this.S1.O(false);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.b;
-        long j = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                qr2 qr2Var = (qr2) obj;
-                qr2Var.i = null;
-                qr2Var.g.l(j);
-                for (int size = qr2Var.j.size() - 1; size >= 0; size--) {
-                    if (si3.n(((TL_communities.CommunityPeerRequest) qr2Var.j.get(size)).peer) == j) {
-                        qr2Var.j.remove(size);
-                    }
-                }
-                qr2Var.a();
-                pr2 pr2Var = qr2Var.h;
-                if (pr2Var != null) {
-                    pr2Var.Y0();
-                }
-                oj7 s1 = oj7.s1(qr2Var.d);
-                long j2 = qr2Var.e;
-                nr2 nr2Var = new nr2(qr2Var, (byte) 2);
-                TL_communities.TL_communities_togglePeerLinkRequestApproval tL_communities_togglePeerLinkRequestApproval = new TL_communities.TL_communities_togglePeerLinkRequestApproval();
-                tL_communities_togglePeerLinkRequestApproval.community = s1.h1(j2);
-                tL_communities_togglePeerLinkRequestApproval.peer = s1.j1(j);
-                tL_communities_togglePeerLinkRequestApproval.reject = !z;
-                s1.getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLinkRequestApproval, new tc((byte) 0), new b05(s1, j2, nr2Var, (byte) 3));
-                return;
-            case 1:
-                HashSet hashSet = ((sx7) obj).y;
-                if (z) {
-                    hashSet.add(Long.valueOf(j));
-                    return;
-                } else {
-                    hashSet.remove(Long.valueOf(j));
-                    return;
-                }
-            case 2:
-                dab dabVar = (dab) obj;
-                dabVar.v1 = j;
-                dabVar.u1 = j;
-                if (z) {
-                    ig6 ig6Var = dabVar.w1;
-                    ig6Var.c = j;
-                    dabVar.x1.set(ig6Var);
-                }
-                dabVar.C0();
-                dabVar.z1.a(true, true);
-                cab cabVar = dabVar.t1;
-                if (cabVar != null) {
-                    cabVar.setMyPrivacy(dabVar.u1);
-                    return;
-                }
-                return;
-            case 3:
-                xjb xjbVar = (xjb) obj;
-                dkb dkbVar = xjbVar.a0;
-                if (z) {
-                    int i = dkb.T1;
-                    oj7.s1(dkbVar.a).c3(Long.valueOf(j), new d24(xjbVar, j, (byte) 2), 200);
-                    return;
-                }
-                int i2 = dkb.T1;
-                oj7.s1(dkbVar.a).e3(0, j, true);
-                return;
-            default:
-                d9c d9cVar = (d9c) obj;
-                d9cVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
-                d9cVar.a.l(j);
-                d9cVar.b.l(j);
-                d9cVar.d.delete(j);
-                d9cVar.s.l(j);
-                TLRPC.Chat M0 = d9cVar.getMessagesController().M0(Long.valueOf(j));
-                if (M0 != null && (M0.forum || M0.monoforum)) {
-                    d9cVar.n(0, j, z);
-                }
-                d9cVar.y(j, true);
-                return;
-        }
+    public final an9 B0(bn9 bn9Var) {
+        ksc kscVar = new ksc(this.m1, getContext(), this.a, 0, true, new ob2(this, (byte) 8), this.K0);
+        this.S1 = kscVar;
+        kscVar.r = false;
+        return kscVar;
     }
 
-    public or2(Object obj, long j, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = j;
-        this.b = z;
+    @Override
+    public final CharSequence E0() {
+        return null;
     }
 }

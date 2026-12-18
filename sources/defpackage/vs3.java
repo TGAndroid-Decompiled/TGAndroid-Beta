@@ -1,45 +1,59 @@
 package defpackage;
-public final class vs3 implements w36 {
-    public static final vs3 a = new Object();
-    public static final ov8 b = new ov8("kotlin.Double", nv8.c);
 
-    @Override
-    public final void b(k40 k40Var, Object obj) {
-        double doubleValue = ((Number) obj).doubleValue();
-        il1 il1Var = (il1) ((w41) k40Var.b).c;
-        if (k40Var.a) {
-            k40Var.k(String.valueOf(doubleValue));
-        } else {
-            il1Var.c(String.valueOf(doubleValue));
-        }
-        if (!Double.isInfinite(doubleValue) && !Double.isNaN(doubleValue)) {
-            return;
-        }
-        Double valueOf = Double.valueOf(doubleValue);
-        String il1Var2 = il1Var.toString();
-        throw new IllegalArgumentException("Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) a2f.b(-1, il1Var2)));
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class vs3 implements Runnable {
+    public final byte a = 4;
+    public final int b;
+    public final long c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
+
+    public vs3(xs3 xs3Var, boolean z, float[] fArr, long j, int i) {
+        this.e = xs3Var;
+        this.d = z;
+        this.f = fArr;
+        this.c = j;
+        this.b = i;
     }
 
     @Override
-    public final Object c(cwf cwfVar) {
-        ncc nccVar = (ncc) cwfVar.d;
-        String k = nccVar.k();
-        try {
-            double parseDouble = Double.parseDouble(k);
-            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
-                return Double.valueOf(parseDouble);
-            }
-            Double valueOf = Double.valueOf(parseDouble);
-            ncc.m(nccVar, "Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
-            throw null;
-        } catch (IllegalArgumentException unused) {
-            ncc.m(nccVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
-            throw null;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vs3.run():void");
     }
 
-    @Override
-    public final rha d() {
-        return b;
+    public vs3(sr7 sr7Var, long j, List list, boolean z, int i) {
+        this.e = sr7Var;
+        this.c = j;
+        this.f = list;
+        this.d = z;
+        this.b = i;
+    }
+
+    public vs3(sr7 sr7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = sr7Var;
+        this.d = z;
+        this.f = str;
+        this.c = j;
+        this.b = i;
+    }
+
+    public vs3(TLRPC.TL_error tL_error, boolean z, int i, long j, yvc yvcVar) {
+        this.e = tL_error;
+        this.d = z;
+        this.b = i;
+        this.c = j;
+        this.f = yvcVar;
+    }
+
+    public vs3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
+        this.e = launchActivity;
+        this.f = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 }

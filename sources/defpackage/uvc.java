@@ -1,10 +1,6 @@
 package defpackage;
 
-import android.media.MediaPlayer;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-public final class uvc implements MediaPlayer.OnPreparedListener {
-    @Override
-    public final void onPrepared(MediaPlayer mediaPlayer) {
-        VoIPPreNotificationService.lambda$startRinging$0(mediaPlayer);
-    }
+import org.telegram.tgnet.TLRPC;
+public interface uvc {
+    void g(Object obj, TLRPC.Document document, Boolean bool);
 }

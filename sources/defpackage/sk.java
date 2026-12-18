@@ -1,50 +1,34 @@
 package defpackage;
+public abstract class sk {
+    public static final Class a;
+    public static final boolean b;
 
-import android.os.Build;
-import java.util.ArrayList;
-public final class sk {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final jx8 d;
-    public final ArrayList e;
-
-    public sk(String str, String str2, String str3, jx8 jx8Var, ArrayList arrayList) {
-        String str4 = Build.MANUFACTURER;
-        str2.getClass();
-        str3.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = jx8Var;
-        this.e = arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof sk) {
-                sk skVar = (sk) obj;
-                if (this.a.equals(skVar.a) && gy5.a(this.b, skVar.b) && gy5.a(this.c, skVar.c)) {
-                    String str = Build.MANUFACTURER;
-                    if (!gy5.a(str, str) || !this.d.equals(skVar.d) || !this.e.equals(skVar.e)) {
-                        return false;
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    static {
+        Class<?> cls;
+        boolean z;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
         }
-        return true;
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        if (cls2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
     }
 
-    public final int hashCode() {
-        int h = zu2.h(zu2.h(zu2.h(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER);
-        return this.e.hashCode() + ((this.d.hashCode() + h) * 31);
-    }
-
-    public final String toString() {
-        return "AndroidApplicationInfo(packageName=" + this.a + ", versionName=" + this.b + ", appBuildVersion=" + this.c + ", deviceManufacturer=" + Build.MANUFACTURER + ", currentProcessDetails=" + this.d + ", appProcessDetails=" + this.e + ')';
+    public static boolean a() {
+        if (a != null && !b) {
+            return true;
+        }
+        return false;
     }
 }

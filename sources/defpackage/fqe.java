@@ -1,30 +1,53 @@
 package defpackage;
-public abstract class fqe {
-    public static lta a;
+public abstract class fqe implements Cloneable {
+    public final dse a;
+    public dse b;
 
-    public static final void a() {
-        try {
-            lta ltaVar = a;
-            if (ltaVar == null) {
-                ltaVar = (lta) ((o83) ((jn4) jm4.c().b(jn4.class))).o.mo22get();
-                ltaVar.getClass();
-                a = ltaVar;
-            }
-            if (ltaVar != null) {
-                if (ltaVar.i) {
-                    if (ltaVar != null) {
-                        ltaVar.a();
-                        return;
-                    } else {
-                        gy5.e("sharedSessionRepository");
-                        throw null;
-                    }
-                }
-                return;
-            }
-            gy5.e("sharedSessionRepository");
+    public fqe(dse dseVar) {
+        this.a = dseVar;
+        if (!dseVar.m()) {
+            this.b = (dse) dseVar.d(4);
+        } else {
+            nn6.k("Default instance must be immutable.");
             throw null;
-        } catch (Exception unused) {
         }
+    }
+
+    public final dse a() {
+        boolean m = this.b.m();
+        dse dseVar = this.b;
+        if (m) {
+            dseVar.getClass();
+            j0f.c.a(dseVar.getClass()).zzf(dseVar);
+            dseVar.j();
+            dseVar = this.b;
+        }
+        dseVar.getClass();
+        if (dse.c(dseVar, true)) {
+            return dseVar;
+        }
+        throw new w3f();
+    }
+
+    public final void b() {
+        if (!this.b.m()) {
+            dse dseVar = (dse) this.a.d(4);
+            j0f.c.a(dseVar.getClass()).zzg(dseVar, this.b);
+            this.b = dseVar;
+        }
+    }
+
+    public final Object clone() {
+        fqe fqeVar = (fqe) this.a.d(5);
+        boolean m = this.b.m();
+        dse dseVar = this.b;
+        if (m) {
+            dseVar.getClass();
+            j0f.c.a(dseVar.getClass()).zzf(dseVar);
+            dseVar.j();
+            dseVar = this.b;
+        }
+        fqeVar.b = dseVar;
+        return fqeVar;
     }
 }

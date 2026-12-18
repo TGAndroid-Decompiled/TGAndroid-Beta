@@ -2,12 +2,12 @@ package org.telegram.ui.Stories.recorder;
 
 import org.telegram.messenger.Utilities;
 public class FfmpegAudioWaveformLoader {
-    private vmc onChunkReceived;
+    private rvc onChunkReceived;
     private volatile boolean running = true;
 
-    public FfmpegAudioWaveformLoader(String str, int i, vmc vmcVar) {
-        this.onChunkReceived = vmcVar;
-        Utilities.h.b(new sl7(this, str, i, (byte) 25));
+    public FfmpegAudioWaveformLoader(String str, int i, rvc rvcVar) {
+        this.onChunkReceived = rvcVar;
+        Utilities.h.b(new ir7(this, str, i, (byte) 25));
     }
 
     public static void b(FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader, String str, int i) {
@@ -29,10 +29,10 @@ public class FfmpegAudioWaveformLoader {
     }
 
     private void receiveChunk(short[] sArr, int i) {
-        bm.f3(new sl7(this, sArr, i, (byte) 26));
+        cm.f3(new ir7(this, sArr, i, (byte) 26));
     }
 
     public void destroy() {
-        Utilities.h.b(new wy3(this, (byte) 19));
+        Utilities.h.b(new b24(this, (byte) 19));
     }
 }

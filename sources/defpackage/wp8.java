@@ -1,24 +1,18 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public abstract class wp8 {
-    public final ImageReceiver a = new ImageReceiver(null);
+import org.telegram.ui.PhotoViewer;
+public final class wp8 implements View.OnClickListener {
+    public final byte a;
+    public final PhotoViewer b;
 
-    public void a(View view) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.p0(view);
-        imageReceiver.I();
+    public wp8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
-    public void b() {
-        this.a.K();
-    }
-
-    public void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+    @Override
+    public final void onClick(android.view.View r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp8.onClick(android.view.View):void");
     }
 }

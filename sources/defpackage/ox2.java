@@ -1,31 +1,53 @@
 package defpackage;
 
-import java.text.Collator;
-import java.util.Comparator;
 import org.telegram.tgnet.TLRPC;
-public final class ox2 implements Comparator {
+public final class ox2 implements Runnable {
     public final byte a;
-    public final Collator b;
-    public final Object c;
+    public final yx2 b;
+    public final TLRPC.User c;
 
-    public ox2(Object obj, Collator collator, byte b) {
+    public ox2(yx2 yx2Var, TLRPC.User user, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = collator;
+        this.b = yx2Var;
+        this.c = user;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void run() {
+        String str;
         byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
+        TLRPC.User user = this.c;
+        yx2 yx2Var = this.b;
         switch (b) {
             case 0:
-                by2 by2Var = (by2) obj3;
-                return collator.compare(wlc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), wlc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
+                if (user != null && yx2Var.Q == null && yx2Var.R == null) {
+                    if (user.phone == null && (str = yx2Var.P) != null) {
+                        user.phone = om8.i(str, false);
+                    }
+                    yx2Var.b.setText(user.first_name);
+                    mz3 mz3Var = yx2Var.b.d;
+                    mz3Var.setSelection(mz3Var.length());
+                    yx2Var.c.setText(user.last_name);
+                }
+                TLRPC.UserFull Y1 = yx2Var.getMessagesController().Y1(yx2Var.L);
+                if (Y1 != null) {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = Y1.note;
+                    nz3 nz3Var = yx2Var.d;
+                    if (tL_textWithEntities != null) {
+                        nz3Var.setText(tL_textWithEntities);
+                    } else {
+                        nz3Var.setText("");
+                    }
+                }
+                if (yx2Var.N) {
+                    yx2Var.d.d.requestFocus();
+                    cm.H3(yx2Var.d.d);
+                    return;
+                }
+                return;
             default:
-                wo6 wo6Var = (wo6) obj3;
-                return collator.compare(wlc.k((TLRPC.User) wo6Var.f(((TLRPC.TL_contact) obj).user_id), true), wlc.k((TLRPC.User) wo6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+                yx2Var.k0(user);
+                return;
         }
     }
 }

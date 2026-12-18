@@ -1,44 +1,30 @@
 package defpackage;
-public abstract class a2f {
-    public static final void a(ncc nccVar, String str) {
-        nccVar.l(nccVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
-        throw null;
+public enum a2f implements cef {
+    UNRECOGNIZED(0),
+    CODE_128(1),
+    CODE_39(2),
+    CODE_93(3),
+    CODABAR(4),
+    DATA_MATRIX(5),
+    EAN_13(6),
+    EAN_8(7),
+    ITF(8),
+    QR_CODE(9),
+    UPC_A(10),
+    UPC_E(11),
+    PDF417(12),
+    AZTEC(13),
+    DATABAR(14),
+    TEZ_CODE(16);
+    
+    public final byte a;
+
+    a2f(int i) {
+        this.a = i;
     }
 
-    public static final CharSequence b(int i, CharSequence charSequence) {
-        String str;
-        int length;
-        charSequence.getClass();
-        if (charSequence.length() >= 200) {
-            String str2 = ".....";
-            if (i == -1) {
-                if (charSequence.length() - 60 > 0) {
-                    return "....." + charSequence.subSequence(length, charSequence.length()).toString();
-                }
-            } else {
-                int i2 = i - 30;
-                int i3 = i + 30;
-                if (i2 > 0) {
-                    str = ".....";
-                } else {
-                    str = "";
-                }
-                if (i3 >= charSequence.length()) {
-                    str2 = "";
-                }
-                StringBuilder sb = new StringBuilder(str);
-                if (i2 < 0) {
-                    i2 = 0;
-                }
-                int length2 = charSequence.length();
-                if (i3 > length2) {
-                    i3 = length2;
-                }
-                sb.append(charSequence.subSequence(i2, i3).toString());
-                sb.append(str2);
-                return sb.toString();
-            }
-        }
-        return charSequence;
+    @Override
+    public final String toString() {
+        return "<" + a2f.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

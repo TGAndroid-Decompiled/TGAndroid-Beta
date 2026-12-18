@@ -1,21 +1,14 @@
 package defpackage;
-public final class o70 implements iz7 {
+public final class o70 implements j58 {
     public static final o70 a = new Object();
-    public static final se4 b = se4.c("type");
-    public static final se4 c = se4.c("reason");
-    public static final se4 d = se4.c("frames");
-    public static final se4 e = se4.c("causedBy");
-    public static final se4 f = se4.c("overflowCount");
+    public static final fi4 b = fi4.c("files");
+    public static final fi4 c = fi4.c("orgId");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        c23 c23Var = (c23) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, ((ha0) c23Var).a);
-        ha0 ha0Var = (ha0) c23Var;
-        jz7Var.a(c, ha0Var.b);
-        jz7Var.a(d, ha0Var.c);
-        jz7Var.a(e, ha0Var.d);
-        jz7Var.e(f, ha0Var.e);
+        a33 a33Var = (a33) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, ((ca0) a33Var).a);
+        k58Var.a(c, ((ca0) a33Var).b);
     }
 }

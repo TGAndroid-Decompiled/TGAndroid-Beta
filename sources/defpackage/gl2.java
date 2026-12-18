@@ -1,18 +1,20 @@
 package defpackage;
+public abstract class gl2 extends g2 {
+    public static final br4 e;
 
-import android.app.Activity;
-import android.widget.LinearLayout;
-public final class gl2 extends LinearLayout {
-    public final jl2 a;
-
-    public gl2(jl2 jl2Var, Activity activity) {
-        super(activity);
-        this.a = jl2Var;
+    static {
+        ff4 ff4Var = new ff4(gl2.class, "ChunkOffsetBox.java");
+        e = ff4Var.e(ff4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.y0();
+    public final String toString() {
+        zpa b = ff4.b(e, this, this);
+        as9.a().getClass();
+        as9.b(b);
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[entryCount=");
+        fib fibVar = (fib) this;
+        fr1.q(ff4.b(fib.h, fibVar, fibVar));
+        return cyb.h(sb, fibVar.f.length, "]");
     }
 }

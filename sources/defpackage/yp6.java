@@ -1,5 +1,8 @@
 package defpackage;
+public final class yp6 {
+    public final int a;
 
-import android.view.View;
-public final class yp6 extends View implements t06 {
+    public yp6(int i) {
+        this.a = i;
+    }
 }

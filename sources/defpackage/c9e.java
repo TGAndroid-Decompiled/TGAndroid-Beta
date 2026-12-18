@@ -1,22 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.CancellationException;
-public final class c9e {
-    public static final c9e b;
-    public static final c9e c;
-    public final CancellationException a;
+public final class c9e implements j58 {
+    public static final c9e a = new Object();
 
     static {
-        if (skf.d) {
-            c = null;
-            b = null;
-            return;
-        }
-        c = new c9e(null);
-        b = new c9e(null);
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public c9e(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

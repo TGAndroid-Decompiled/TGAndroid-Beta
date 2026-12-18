@@ -1,58 +1,64 @@
 package defpackage;
 
-import java.util.Locale;
-public final class lo8 {
-    public static final lo8 d = new lo8(1.0f);
-    public static final String e;
-    public static final String f;
-    public final float a;
-    public final float b;
-    public final int c;
+import android.view.KeyEvent;
+import android.view.View;
+public final class lo8 implements wd, ck, rm9, m8 {
+    public final byte a;
+    public final so8 b;
 
-    static {
-        String str = smc.a;
-        e = "0";
-        f = "1";
+    public lo8(so8 so8Var, byte b) {
+        this.a = b;
+        this.b = so8Var;
     }
 
-    public lo8(float f2, float f3) {
-        boolean z;
-        if (f2 > 0.0f) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void B(int i, int i2, boolean z) {
+        byte b = this.a;
+        so8 so8Var = this.b;
+        switch (b) {
+            case 1:
+                so8Var.q0(i, z);
+                return;
+            default:
+                so8Var.q0(i, z);
+                return;
         }
-        o7f.f(z);
-        o7f.f(f3 > 0.0f);
-        this.a = f2;
-        this.b = f3;
-        this.c = Math.round(f2 * 1000.0f);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    @Override
+    public final boolean d(int i, View view) {
+        so8 so8Var = this.b;
+        if (so8Var.c0) {
+            so8Var.m0(view, so8Var.N.e.get(i));
             return true;
+        } else if (view instanceof mn8) {
+            go9 go9Var = so8Var.Z;
+            boolean z = !((mn8) view).d();
+            so8Var.b0 = z;
+            go9Var.d(i, view, z);
+            return false;
+        } else {
+            return false;
         }
-        if (obj != null && lo8.class == obj.getClass()) {
-            lo8 lo8Var = (lo8) obj;
-            if (this.a == lo8Var.a && this.b == lo8Var.b) {
-                return true;
-            }
+    }
+
+    @Override
+    public final void o(KeyEvent keyEvent) {
+        so8 so8Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (so8Var = this.b).q0) != null && o8Var.isShowing()) {
+            so8Var.q0.d(true);
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
-    }
-
-    public final String toString() {
-        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
-        String str = smc.a;
-        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
-    }
-
-    public lo8(float f2) {
-        this(f2, 1.0f);
+    @Override
+    public final void p(ee eeVar, int i) {
+        so8 so8Var = this.b;
+        ro8 ro8Var = so8Var.x0;
+        if (ro8Var != null) {
+            ro8Var.c();
+        } else {
+            so8Var.j0();
+        }
     }
 }

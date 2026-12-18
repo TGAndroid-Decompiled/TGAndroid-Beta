@@ -1,197 +1,110 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.os.Bundle;
-import android.util.AndroidRuntimeException;
-import android.util.Log;
-import android.view.WindowManager;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.installations.FirebaseInstallationsRegistrar;
-import com.google.firebase.pnv.internal.FirebasePhoneNumberVerificationRegistrar;
-import com.google.firebase.sessions.FirebaseSessionsRegistrar;
-import java.io.IOException;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class lm4 implements OnFailureListener, et2, tva, uva, gy4, qy4, gz4, j55, Continuation, m95, k95, l95 {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class lm4 extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public boolean c;
 
-    public lm4(eq eqVar) {
-        this.a = (byte) 24;
-    }
-
-    public static void f(int i, String str) {
-        throw new IllegalArgumentException(str + i);
-    }
-
-    public static void g(Object obj, Object obj2) {
-        throw new AndroidRuntimeException("Fragment " + obj + obj2);
-    }
-
-    public static void h(Object obj, Object obj2, String str) {
-        throw new IllegalStateException(str + obj + obj2);
-    }
-
-    public static void i(Object obj, String str) {
-        throw new IllegalStateException(str + obj);
-    }
-
-    public static void j(String str) {
-        throw new RuntimeException(str);
-    }
-
-    public static void k(String str, Object obj, Object obj2, Object obj3, Object obj4) {
-        throw new IllegalStateException(str + obj + obj2 + obj3 + obj4);
+    public lm4(Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        m7c.X(textView, j6c.k6, null);
+        xv2.q(16.0f, 1, 2131751672, textView, null);
+        if (on6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i);
+        if (on6.a0) {
+            i3 = 16;
+            i2 = 0;
+        } else {
+            i2 = 16;
+            i3 = 0;
+        }
+        textView.setPadding(i3, 0, i2, 0);
+        boolean z = on6.a0;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 64.0f;
+        }
+        if (z) {
+            f2 = 64.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        addView(textView, zdf.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        Drawable drawable = context.getResources().getDrawable(2131232589);
+        Drawable drawable2 = context.getResources().getDrawable(2131232590);
+        int i4 = j6c.xi;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        m7c.x(this, drawable, i4, null, mode);
+        m7c.x(this, drawable2, j6c.e7, null, mode);
+        imageView.setImageDrawable(new pq2(drawable, drawable2));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        boolean z2 = on6.a0;
+        int i5 = (z2 ? 5 : 3) | 16;
+        if (z2) {
+            f3 = 0.0f;
+        } else {
+            f3 = 16.0f;
+        }
+        if (z2) {
+            f4 = 16.0f;
+        } else {
+            f4 = 0.0f;
+        }
+        addView(imageView, zdf.d(32, 32.0f, i5, f3, 0.0f, f4, 0.0f));
     }
 
     @Override
-    public final Object H(mo2 mo2Var) {
-        sm4 lambda$getComponents$0;
-        zm4 components$lambda$0;
-        gn4 components$lambda$02;
-        jn4 components$lambda$1;
-        switch (this.a) {
-            case 1:
-                lambda$getComponents$0 = FirebaseInstallationsRegistrar.lambda$getComponents$0(mo2Var);
-                return lambda$getComponents$0;
-            case 2:
-            case 4:
-            default:
-                components$lambda$1 = FirebaseSessionsRegistrar.getComponents$lambda$1(mo2Var);
-                return components$lambda$1;
-            case 3:
-                components$lambda$0 = FirebasePhoneNumberVerificationRegistrar.getComponents$lambda$0(mo2Var);
-                return components$lambda$0;
-            case 5:
-                components$lambda$02 = FirebaseSessionsRegistrar.getComponents$lambda$0(mo2Var);
-                return components$lambda$02;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            TextView textView = this.a;
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), j6c.h0);
         }
     }
 
     @Override
-    public final String mo16a(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        long j = walletstakingprepared.value;
-        if (j > 0 && j <= 1500000000) {
-            return null;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(45.0f), 1073741824));
+    }
+
+    @Override
+    public final void setEnabled(boolean z) {
+        float f;
+        super.setEnabled(z);
+        float f2 = 0.5f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
         }
-        return "WALLET_STAKING_PREPARED_MISMATCH";
-    }
-
-    @Override
-    public final void b(Object obj, float f) {
-        up4 up4Var = (up4) obj;
-        switch (this.a) {
-            case 9:
-                WindowManager.LayoutParams layoutParams = up4Var.f;
-                up4Var.E = f;
-                layoutParams.x = (int) f;
-                up4Var.v();
-                return;
-            default:
-                WindowManager.LayoutParams layoutParams2 = up4Var.f;
-                up4Var.F = f;
-                layoutParams2.y = (int) f;
-                up4Var.v();
-                return;
+        this.a.setAlpha(f);
+        if (z) {
+            f2 = 1.0f;
         }
-    }
-
-    @Override
-    public final void c(Object obj, oy4 oy4Var, int[] iArr) {
-        dy4.d((dy4) obj, oy4Var);
-    }
-
-    @Override
-    public final boolean d(wu6 wu6Var) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final long e() {
-        return 0L;
-    }
-
-    @Override
-    public final float get(Object obj) {
-        up4 up4Var = (up4) obj;
-        switch (this.a) {
-            case 8:
-                return up4Var.E;
-            default:
-                return up4Var.F;
-        }
-    }
-
-    @Override
-    public final void m(int i, int i2, float f, float f2, Matrix matrix) {
-        matrix.reset();
-        if (i > 0 && i2 > 0 && f > 0.0f && f2 > 0.0f) {
-            float f3 = i;
-            float f4 = i2;
-            float max = Math.max(f / f3, f2 / f4);
-            matrix.setScale(max, max);
-            matrix.postTranslate((f - (f3 * max)) * 0.5f, n4c.z(f4, max, f2, 0.5f));
-        }
-    }
-
-    @Override
-    public final Object n(Object obj) {
-        Integer num = (Integer) obj;
-        lu6 lu6Var = dy4.m0;
-        return 0;
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
-        Log.e("FirebaseCrashlytics", "Error fetching settings.", exc);
-    }
-
-    @Override
-    public final TL_wallet.WalletStakingAction run() {
-        switch (this.a) {
-            case 27:
-                return new TL_wallet.walletStakingActionWithdrawPending();
-            default:
-                return new TL_wallet.walletStakingActionDeposit();
-        }
-    }
-
-    @Override
-    public final Object then(Task task) {
-        Bundle bundle = (Bundle) task.getResult(IOException.class);
-        if (bundle != null) {
-            String string = bundle.getString("registration_id");
-            if (string != null) {
-                return string;
-            }
-            String string2 = bundle.getString("unregistered");
-            if (string2 != null) {
-                return string2;
-            }
-            String string3 = bundle.getString("error");
-            if (!"RST".equals(string3)) {
-                if (string3 != null) {
-                    wu3.d(string3);
-                    return null;
-                }
-                Log.w("FirebaseMessaging", "Unexpected response: " + bundle, new Throwable());
-                wu3.d("SERVICE_NOT_AVAILABLE");
-                return null;
-            }
-            wu3.d("INSTANCE_ID_RESET");
-            return null;
-        }
-        wu3.d("SERVICE_NOT_AVAILABLE");
-        return null;
-    }
-
-    public lm4(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final long a(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        return 0L;
+        this.b.setAlpha(f2);
     }
 }

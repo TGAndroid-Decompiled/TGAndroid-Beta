@@ -1,10 +1,50 @@
 package defpackage;
-public class ks2 extends RuntimeException {
-    public ks2(java.lang.String r5, android.os.Parcel r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ks2.<init>(java.lang.String, android.os.Parcel):void");
+public final class ks2 extends pg3 {
+    public final ls2 F;
+
+    public ks2(ls2 ls2Var) {
+        this.F = ls2Var;
     }
 
-    public ks2() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    @Override
+    public final void M() {
+        ls2 ls2Var = this.F;
+        ns2 ns2Var = ls2Var.f;
+        int i = ns2.O1;
+        ns2Var.b.invalidate();
+        ls2Var.c.invalidate();
+    }
+
+    @Override
+    public final void O() {
+        ls2 ls2Var = this.F;
+        ns2 ns2Var = ls2Var.f;
+        int i = ns2.O1;
+        ns2Var.b.invalidate();
+        ls2Var.c.invalidate();
+    }
+
+    @Override
+    public final void P(co9 co9Var) {
+        ls2 ls2Var = this.F;
+        ns2 ns2Var = ls2Var.f;
+        int i = ns2.O1;
+        ns2Var.b.invalidate();
+        ls2Var.c.invalidate();
+        ls2Var.d.invalidate();
+    }
+
+    @Override
+    public final void Q() {
+        ls2 ls2Var = this.F;
+        ns2 ns2Var = ls2Var.f;
+        int i = ns2.O1;
+        ns2Var.b.invalidate();
+        ls2Var.c.invalidate();
+    }
+
+    @Override
+    public final boolean t(co9 co9Var) {
+        return true;
     }
 }

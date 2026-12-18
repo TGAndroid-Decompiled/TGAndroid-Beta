@@ -1,44 +1,42 @@
 package defpackage;
-public final class rec implements Runnable {
-    public final byte a;
-    public final lfc b;
-    public final String c;
-    public final db7 d;
-    public final long e;
-    public final int f;
-
-    public rec(lfc lfcVar, String str, db7 db7Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = lfcVar;
-        this.c = str;
-        this.d = db7Var;
-        this.e = j;
-        this.f = i;
+public enum rec extends lfc {
+    public rec() {
+        super("DoctypeName", 52);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 0:
-                lfc lfcVar = this.b;
-                db7 db7Var = this.d;
-                long j = this.e;
-                int i = this.f;
-                e3f.b(str, new vec(lfcVar, db7Var, j, i), new vec(lfcVar, db7Var, j, i), false);
-                return;
-            default:
-                if (str == null) {
-                    str = "und";
-                }
-                db7 db7Var2 = this.d;
-                db7Var2.k.originalLanguage = str;
-                lfc lfcVar2 = this.b;
-                lfcVar2.getMessagesStorage().c2(this.e, db7Var2.k);
-                lfcVar2.x.remove(Integer.valueOf(this.f));
-                lfcVar2.f(db7Var2);
-                return;
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        mcc mccVar = vccVar.m;
+        if (qm1Var.o()) {
+            mccVar.e.append(qm1Var.e());
+            return;
         }
+        char d = qm1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                gdc gdcVar = lfc.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                            mccVar.e.append(d);
+                            return;
+                        }
+                    } else {
+                        vccVar.l(this);
+                        vccVar.j();
+                        vccVar.c = gdcVar;
+                        return;
+                    }
+                } else {
+                    vccVar.j();
+                    vccVar.c = gdcVar;
+                    return;
+                }
+            }
+            vccVar.c = lfc.u0;
+            return;
+        }
+        vccVar.m(this);
+        mccVar.e.append((char) 65533);
     }
 }

@@ -1,53 +1,100 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class d76 implements Runnable {
-    public final byte a = 0;
-    public final int b;
-    public final boolean c;
-    public final long d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Serializable n;
-    public final Object r;
-    public final Object s;
-    public final Object w;
-    public final Object x;
+import sun.misc.Unsafe;
+public abstract class d76 extends wp6 implements tu3, o06 {
+    public n76 d;
 
-    public d76(sy6 sy6Var, b3c b3cVar, wo6 wo6Var, AtomicInteger atomicInteger, Runnable runnable, int i, c3c c3cVar, wo6 wo6Var2, wo6 wo6Var3, boolean z, long j) {
-        this.e = sy6Var;
-        this.f = b3cVar;
-        this.h = wo6Var;
-        this.n = atomicInteger;
-        this.r = runnable;
-        this.b = i;
-        this.s = c3cVar;
-        this.w = wo6Var2;
-        this.x = wo6Var3;
-        this.c = z;
-        this.d = j;
+    @Override
+    public final a18 b() {
+        return null;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d76.run():void");
+    public final void dispose() {
+        d76 d76Var;
+        Unsafe unsafe;
+        long j;
+        n76 j2 = j();
+        while (true) {
+            Object v = j2.v();
+            if (v instanceof d76) {
+                if (v == this) {
+                    do {
+                        unsafe = ey.a;
+                        j = n76.b;
+                        if (unsafe.compareAndSwapObject(j2, j, v, q0e.g)) {
+                            return;
+                        }
+                    } while (unsafe.getObjectVolatile(j2, j) == v);
+                } else {
+                    return;
+                }
+            } else if (!(v instanceof o06) || ((o06) v).b() == null) {
+                return;
+            } else {
+                while (true) {
+                    Object f = this.f();
+                    if (!(f instanceof dq9)) {
+                        if (f == this) {
+                            wp6 wp6Var = (wp6) f;
+                            return;
+                        }
+                        f.getClass();
+                        wp6 wp6Var2 = (wp6) f;
+                        Unsafe unsafe2 = ey.a;
+                        long j3 = wp6.c;
+                        dq9 dq9Var = (dq9) unsafe2.getObjectVolatile(wp6Var2, j3);
+                        if (dq9Var == null) {
+                            dq9Var = new dq9(wp6Var2);
+                            unsafe2.putObjectVolatile(wp6Var2, j3, dq9Var);
+                        }
+                        dq9 dq9Var2 = dq9Var;
+                        while (true) {
+                            Unsafe unsafe3 = ey.a;
+                            long j4 = wp6.a;
+                            d76Var = this;
+                            if (unsafe3.compareAndSwapObject(d76Var, j4, f, dq9Var2)) {
+                                wp6Var2.d();
+                                return;
+                            } else if (unsafe3.getObjectVolatile(d76Var, j4) != f) {
+                                break;
+                            } else {
+                                this = d76Var;
+                            }
+                        }
+                    } else {
+                        return;
+                    }
+                    this = d76Var;
+                }
+            }
+        }
     }
 
-    public d76(LaunchActivity launchActivity, String str, TLRPC.TL_chatAdminRights tL_chatAdminRights, boolean z, String str2, int i, TLRPC.Chat chat, om3 om3Var, TLRPC.User user, long j, String str3) {
-        this.e = launchActivity;
-        this.f = str;
-        this.r = tL_chatAdminRights;
-        this.c = z;
-        this.h = str2;
-        this.b = i;
-        this.s = chat;
-        this.w = om3Var;
-        this.x = user;
-        this.d = j;
-        this.n = str3;
+    @Override
+    public final boolean isActive() {
+        return true;
+    }
+
+    public final n76 j() {
+        n76 n76Var = this.d;
+        if (n76Var != null) {
+            return n76Var;
+        }
+        j36.e("job");
+        throw null;
+    }
+
+    public boolean k() {
+        return false;
+    }
+
+    public void l(Throwable th) {
+        throw null;
+    }
+
+    @Override
+    public final String toString() {
+        return getClass().getSimpleName() + '@' + md3.a(this) + "[job@" + md3.a(j()) + ']';
     }
 }

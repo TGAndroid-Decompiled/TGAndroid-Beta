@@ -1,55 +1,55 @@
 package defpackage;
-public final class m22 extends d6 {
-    public final byte a;
-    public final b32 b;
 
-    public m22(b32 b32Var, byte b) {
+import android.view.KeyEvent;
+public final class m22 implements vvc {
+    public final byte a;
+    public final KeyEvent.Callback b;
+
+    public m22(KeyEvent.Callback callback, byte b) {
         this.a = b;
-        this.b = b32Var;
+        this.b = callback;
     }
 
     @Override
-    public final void b(int i) {
-        p22 p22Var;
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        b32 b32Var = this.b;
+        KeyEvent.Callback callback = this.b;
         switch (b) {
             case 0:
-                p22 p22Var2 = b32Var.H1;
-                if (i == -1) {
-                    if (!p22Var2.s()) {
-                        b32Var.dismiss();
-                        return;
-                    }
-                    return;
-                }
-                p22Var2.K(i);
+                d42 d42Var = (d42) callback;
+                CharSequence charSequence = (CharSequence) obj;
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                d32 d32Var = d42Var.b2;
+                d32Var.setText(charSequence);
+                d32Var.A(charSequence.length(), charSequence.length());
+                d42Var.H0();
+                return;
+            case 1:
+                d42 d42Var2 = (d42) callback;
+                CharSequence charSequence2 = (CharSequence) obj;
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                a32 a32Var = d42Var2.Q1;
+                a32Var.setText(charSequence2);
+                a32Var.A(charSequence2.length(), charSequence2.length());
+                d42Var2.H0();
                 return;
             default:
-                eva evaVar = b32Var.h2;
-                if (i == -100) {
-                    evaVar.T(b32Var.l2, b32Var.q2);
-                    return;
-                } else if (i == -101) {
-                    b32Var.s2.callOnClick();
-                    return;
-                } else if (i == -102) {
-                    t7 t7Var = b32Var.u2;
-                    if (t7Var != null) {
-                        t7Var.callOnClick();
-                        return;
-                    }
-                    return;
-                } else if (i == -103) {
-                    evaVar.T(b32Var.o2, b32Var.w2);
-                    return;
-                } else if (i != -1 && (p22Var = b32Var.j4) != null) {
-                    p22Var.K(i);
-                    return;
-                } else {
-                    b32Var.g2.getActionBarMenuOnItemClick().b(i);
-                    return;
-                }
+                yd1 yd1Var = (yd1) callback;
+                Integer num5 = (Integer) obj2;
+                Integer num6 = (Integer) obj3;
+                Boolean bool3 = (Boolean) obj4;
+                od1 od1Var = yd1Var.f;
+                od1Var.setText((CharSequence) obj);
+                od1Var.l();
+                od1Var.m(true);
+                md1 md1Var = yd1Var.g0;
+                cm.r(md1Var);
+                md1Var.run();
+                return;
         }
     }
 }

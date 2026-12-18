@@ -1,15 +1,43 @@
 package defpackage;
-public final class c49 implements vd {
-    public final h49 a;
-    public final String b;
+public final class c49 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public c49(h49 h49Var, String str) {
-        this.a = h49Var;
-        this.b = str;
+    public c49(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override
-    public final void o(de deVar, int i) {
-        this.a.n0(this.b);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof c49) {
+                c49 c49Var = (c49) obj;
+                if (!this.a.equals(c49Var.a) || this.b != c49Var.b || this.c != c49Var.c || this.d != c49Var.d) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
+        if (this.d) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

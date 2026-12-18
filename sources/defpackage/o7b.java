@@ -1,84 +1,45 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class o7b implements Runnable {
-    public final byte a;
-    public final vy0[] b;
-    public final long c;
+import android.graphics.PointF;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class o7b {
+    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
+    public static final Pattern b;
+    public static final Pattern c;
+    public static final Pattern d;
 
-    public o7b(vy0[] vy0VarArr, long j, byte b) {
-        this.a = b;
-        this.b = vy0VarArr;
-        this.c = j;
+    static {
+        String str = ovc.a;
+        Locale locale = Locale.US;
+        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        d = Pattern.compile("\\\\an(\\d+)");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        vy0[] vy0VarArr = this.b;
-        switch (b) {
-            case 0:
-                vy0VarArr[0].dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(gw1.da(j));
-                    return;
-                }
-                return;
-            case 1:
-                vy0VarArr[0].dismiss();
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    S2.presentFragment(new fc(j));
-                    return;
-                }
-                return;
-            case 2:
-                vy0VarArr[0].dismiss();
-                e S3 = LaunchActivity.S();
-                if (S3 != null) {
-                    S3.presentFragment(ProfileActivity.b3(j));
-                    return;
-                }
-                return;
-            case 3:
-                vy0VarArr[0].dismiss();
-                e S4 = LaunchActivity.S();
-                if (S4 != null) {
-                    S4.presentFragment(ProfileActivity.b3(j));
-                    return;
-                }
-                return;
-            case 4:
-                vy0VarArr[0].dismiss();
-                e S5 = LaunchActivity.S();
-                if (S5 != null) {
-                    S5.presentFragment(ProfileActivity.b3(j));
-                    return;
-                }
-                return;
-            case 5:
-                vy0VarArr[0].dismiss();
-                e S6 = LaunchActivity.S();
-                if (S6 != null) {
-                    S6.presentFragment(gw1.da(j));
-                    return;
-                }
-                return;
-            default:
-                vy0 vy0Var = vy0VarArr[0];
-                if (vy0Var != null) {
-                    vy0Var.dismiss();
-                }
-                e S7 = LaunchActivity.S();
-                if (S7 != null) {
-                    S7.presentFragment(gw1.da(j));
-                    return;
-                }
-                return;
+    public static PointF a(String str) {
+        String group;
+        String group2;
+        Matcher matcher = b.matcher(str);
+        Matcher matcher2 = c.matcher(str);
+        boolean find = matcher.find();
+        boolean find2 = matcher2.find();
+        if (find) {
+            if (find2) {
+                v0e.f("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
+            }
+            group = matcher.group(1);
+            group2 = matcher.group(2);
+        } else if (find2) {
+            group = matcher2.group(1);
+            group2 = matcher2.group(2);
+        } else {
+            return null;
         }
+        group.getClass();
+        float parseFloat = Float.parseFloat(group.trim());
+        group2.getClass();
+        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

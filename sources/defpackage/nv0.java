@@ -1,151 +1,121 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Point;
+import android.text.SpannableStringBuilder;
+import java.util.Arrays;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class nv0 implements RequestDelegate {
-    public final byte a;
+public final class nv0 implements yvc {
+    public final byte a = 1;
     public final int b;
-    public final Object c;
+    public final long c;
     public final Object d;
     public final Object e;
-    public final Object f;
 
-    public nv0(o61 o61Var, vy0[] vy0VarArr, int i, TLObject tLObject, String str) {
-        this.a = (byte) 12;
-        this.c = o61Var;
-        this.e = vy0VarArr;
+    public nv0(int i, long j, yvc yvcVar, TLRPC.WallPaper wallPaper) {
+        this.d = yvcVar;
+        this.e = wallPaper;
         this.b = i;
-        this.f = tLObject;
-        this.d = str;
+        this.c = j;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void a(Object obj) {
+        String str;
+        TLRPC.User user;
+        int i;
         byte b = this.a;
-        Object obj = this.d;
+        int i2 = this.b;
+        long j = this.c;
         Object obj2 = this.e;
-        Object obj3 = this.f;
-        Object obj4 = this.c;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                bm.f3(new pu((zw0) obj4, (String) obj, tLObject, tL_error, this.b, (uw0) obj2, (ww0) obj3));
+                lic licVar = (lic) obj3;
+                bp3 bp3Var = (bp3) obj2;
+                Boolean bool = (Boolean) obj;
+                if (licVar != null) {
+                    licVar.finishFragment();
+                    bp3Var.removeSelfFromStack();
+                } else {
+                    bp3Var.finishFragment();
+                }
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (j >= 0) {
+                        TLRPC.User X1 = ep7.s1(i2).X1(Long.valueOf(j));
+                        str = muc.l(X1);
+                        user = X1;
+                    } else {
+                        TLRPC.Chat M0 = ep7.s1(i2).M0(Long.valueOf(-j));
+                        if (M0 == null) {
+                            str = "";
+                            user = M0;
+                        } else {
+                            str = M0.title;
+                            user = M0;
+                        }
+                    }
+                    d51 b0 = d51.b0(S);
+                    if (bool.booleanValue()) {
+                        i = 2131752963;
+                    } else {
+                        i = 2131752962;
+                    }
+                    SpannableStringBuilder V2 = cm.V2(on6.a0(null, null, i, str));
+                    b0.getClass();
+                    b0.V(Arrays.asList(user), V2, null, null).k(false);
+                    return;
+                }
                 return;
             case 1:
-                bm.f3(new of(tLObject, this.b, (de) obj4, (Context) obj, (cyb) obj2, (ti5) obj3));
-                return;
-            case 2:
-                bm.f3(new of((ze2) obj4, this.b, tLObject, (yt0) obj, (ArrayList) obj2, (HashSet) obj3, (byte) 5));
-                return;
-            case 3:
-                bm.f3(new pu(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (ip1) obj3));
-                return;
-            case 4:
-                bm.f3(new pu((de) obj4, (u11) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
-                return;
-            case 5:
-                String str = LaunchActivity.D1;
-                bm.f3(new pu((LaunchActivity) obj4, tLObject, (u11) obj2, tL_error, (oj7) obj3, this.b, (String) obj, (byte) 9));
-                return;
-            case 6:
-                String str2 = LaunchActivity.D1;
-                bm.f3(new pu((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (d86) obj3, this.b, (String) obj));
-                return;
-            case 7:
-                String str3 = LaunchActivity.D1;
-                bm.f3(new pu((LaunchActivity) obj4, tL_error, tLObject, this.b, (de) obj2, (d86) obj3, (String) obj));
-                return;
-            case 8:
-                bm.f3(new pu((v77) obj4, this.b, (ArrayList) obj, (wo6) obj2, tL_error, tLObject, (oj7) obj3));
-                return;
-            case 9:
-                bm.f3(new of(tLObject, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (iu1) obj2, (ir5) obj3, (byte) 8));
-                return;
-            case 10:
-                bm.f3(new of((sr8) obj4, (Integer[]) obj, this.b, tLObject, (ArrayList) obj2, (TLRPC.PollAnswerVoters) obj3, (byte) 9));
-                return;
-            case 11:
-                bm.f3(new of((o61) obj4, tLObject, (vy0[]) obj, (cyb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
-                return;
-            case 12:
-                bm.f3(new de7((o61) obj4, (vy0[]) obj2, this.b, (TLObject) obj3, (String) obj, (byte) 28));
-                return;
-            case 13:
-                bm.f3(new pu((de) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
+                yvc yvcVar = (yvc) obj3;
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
+                jgd jgdVar = (jgd) obj;
+                if (jgdVar != null) {
+                    yvcVar.a(jgdVar);
+                    return;
+                }
+                qy5 b2 = qy5.b(wallPaper.document);
+                ImageReceiver imageReceiver = new ImageReceiver(null);
+                imageReceiver.C1 = false;
+                Point point = cm.q;
+                int min = Math.min(point.x, point.y);
+                int max = Math.max(point.x, point.y);
+                imageReceiver.c0(b2, (min / cm.p) + "_" + (max / cm.p) + "_f", null, ".jpg", wallPaper, 1);
+                imageReceiver.k1 = new gg(yvcVar, this.b, this.c, (byte) 3);
+                py5.z().J(imageReceiver, null);
                 return;
             default:
-                bm.f3(new of((aib) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                String str2 = (String) obj3;
+                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
+                if (((Boolean) obj).booleanValue()) {
+                    w41 G = r78.h().G(2131623990, 3, on6.a0(null, null, 2131749515, str2));
+                    G.u = true;
+                    G.j();
+                    return;
+                }
+                r78.g(j);
+                r78.d.remove(r78.a(i2, j));
+                r78.c();
+                r78.s(2131749475, tL_messageActionStarGiftOnchainOffer.gift);
                 return;
         }
     }
 
-    public nv0(int i, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-    }
-
-    public nv0(o61 o61Var, vy0[] vy0VarArr, cyb cybVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
-        this.a = (byte) 11;
-        this.c = o61Var;
-        this.d = vy0VarArr;
-        this.e = cybVar;
-        this.b = i;
-        this.f = tL_messages_checkChatInvite;
-    }
-
-    public nv0(aib aibVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
-        this.a = (byte) 14;
-        this.c = aibVar;
-        this.d = obj;
-        this.e = arrayList;
-        this.f = zArr;
+    public nv0(lic licVar, bp3 bp3Var, long j, int i) {
+        this.d = licVar;
+        this.e = bp3Var;
+        this.c = j;
         this.b = i;
     }
 
-    public nv0(KeyEvent.Callback callback, Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = obj3;
-    }
-
-    public nv0(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-    }
-
-    public nv0(LaunchActivity launchActivity, int i, de deVar, d86 d86Var, String str) {
-        this.a = (byte) 7;
-        this.c = launchActivity;
-        this.b = i;
-        this.e = deVar;
-        this.f = d86Var;
+    public nv0(String str, long j, int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
         this.d = str;
-    }
-
-    public nv0(LaunchActivity launchActivity, Object obj, Object obj2, int i, String str, byte b) {
-        this.a = b;
-        this.c = launchActivity;
-        this.e = obj;
-        this.f = obj2;
+        this.c = j;
         this.b = i;
-        this.d = str;
+        this.e = tL_messageActionStarGiftOnchainOffer;
     }
 }

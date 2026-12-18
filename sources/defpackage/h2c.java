@@ -1,27 +1,34 @@
 package defpackage;
-public final class h2c extends l2c {
-    @Override
-    public final int b(Object obj) {
-        return -1;
-    }
 
-    @Override
-    public final i2c f(int i, i2c i2cVar, boolean z) {
-        throw new IndexOutOfBoundsException();
-    }
+import java.util.concurrent.TimeUnit;
+public abstract class h2c {
+    public static final String a;
+    public static final long b;
+    public static final int c;
+    public static final int d;
+    public static final long e;
+    public static final pvf f;
 
-    @Override
-    public final int h() {
-        return 0;
-    }
-
-    @Override
-    public final Object l(int i) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override
-    public final int o() {
-        return 0;
+    static {
+        String str;
+        int i = lzb.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
+        } catch (SecurityException unused) {
+            str = null;
+        }
+        if (str == null) {
+            str = "DefaultDispatcher";
+        }
+        a = str;
+        b = vlf.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        int i2 = lzb.a;
+        if (i2 < 2) {
+            i2 = 2;
+        }
+        c = vlf.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = vlf.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(vlf.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = pvf.d;
     }
 }

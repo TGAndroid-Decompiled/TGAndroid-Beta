@@ -1,69 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public abstract class pw1 extends FrameLayout {
-    public final ow1 a;
-    public final ir5 b;
-    public View c;
-    public int d;
-    public boolean e;
+public final class pw1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final qw1 b;
 
-    public pw1(Context context, ir5 ir5Var, Bundle bundle) {
-        super(context);
-        this.e = true;
-        this.b = ir5Var;
-        ow1 ow1Var = new ow1(this, bundle);
-        this.a = ow1Var;
-        ow1Var.rb = true;
+    public pw1(qw1 qw1Var, byte b) {
+        this.a = b;
+        this.b = qw1Var;
     }
 
-    public void a() {
-        int i;
-        ow1 ow1Var = this.a;
-        if (ow1Var.onFragmentCreate()) {
-            this.c = ow1Var.fragmentView;
-            ow1Var.setParentLayout(this.b);
-            View view = this.c;
-            if (view == null) {
-                this.c = ow1Var.createView(getContext());
-            } else {
-                ViewGroup viewGroup = (ViewGroup) view.getParent();
-                if (viewGroup != null) {
-                    ow1Var.onRemoveFromParent();
-                    viewGroup.removeView(this.c);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        qw1 qw1Var = this.b;
+        switch (b) {
+            case 0:
+                qw1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view = qw1Var.b.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    return;
                 }
-            }
-            es1 es1Var = ow1Var.A0;
-            if (es1Var != null && (i = this.d) != 0) {
-                es1Var.setPadding(0, i, 0, 0);
-            }
-            ow1Var.Da();
-            addView(this.c, l3f.c(-1.0f, -1));
-            if (this.e) {
-                ow1Var.onResume();
-            }
+                return;
+            case 1:
+                qw1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view2 = qw1Var.b.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    return;
+                }
+                return;
+            default:
+                qw1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view3 = qw1Var.b.fragmentView;
+                if (view3 != null) {
+                    view3.invalidate();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    public void setTopPadding(int i) {
-        this.d = i;
-    }
-
-    public void b(boolean z) {
     }
 }

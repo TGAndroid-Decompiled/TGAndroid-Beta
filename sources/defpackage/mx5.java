@@ -1,3 +1,3 @@
 package defpackage;
-public interface mx5 {
+public final class mx5 extends vd3 {
 }

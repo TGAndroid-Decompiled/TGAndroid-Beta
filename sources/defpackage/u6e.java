@@ -1,23 +1,38 @@
 package defpackage;
 
+import android.os.BadParcelableException;
+import android.os.IInterface;
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class u6e extends c4 {
-    public static final Parcelable.Creator<u6e> CREATOR = new m5e((byte) 3);
-    public final int a;
-    public final mod b;
+public abstract class u6e {
+    public static final int a = 0;
 
-    public u6e(int i, mod modVar) {
-        this.a = i;
-        this.b = modVar;
+    static {
+        u6e.class.getClassLoader();
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.k(parcel, 3, this.b, i);
-        q9f.s(parcel, r);
+    public static void a(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(le9.l(dataAvail, "Parcel data not fully consumed, unread size: "));
+    }
+
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
+    }
+
+    public static void c(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
+        }
     }
 }

@@ -1,23 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.HashMap;
-public final class f37 {
-    public static final Object c = new Object();
-    public static final HashMap d = new HashMap();
-    public final g47 a;
-    public b37 b;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+public final class f37 implements Runnable {
+    public final l47 a;
+    public final long b;
+    public final byte c;
 
-    public f37(Context context, String str, ap8 ap8Var, li9 li9Var, li9 li9Var2, li9 li9Var3, wuf wufVar, Bundle bundle, Bundle bundle2, il0 il0Var) {
-        synchronized (c) {
-            HashMap hashMap = d;
-            if (!hashMap.containsKey(str)) {
-                hashMap.put(str, this);
-            } else {
-                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
-            }
+    public f37(l47 l47Var, long j, int i) {
+        this.a = l47Var;
+        this.b = j;
+        this.c = i;
+    }
+
+    @Override
+    public final void run() {
+        l47 l47Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        try {
+            SQLiteDatabase sQLiteDatabase = l47Var.getMessagesStorage().b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        this.a = new g47(this, context, str, ap8Var, li9Var, li9Var2, li9Var3, wufVar, bundle, bundle2, il0Var);
     }
 }

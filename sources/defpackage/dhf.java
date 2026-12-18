@@ -1,13 +1,17 @@
 package defpackage;
+public final class dhf implements j58 {
+    public static final dhf a = new Object();
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public abstract class dhf {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, wzd wzdVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(wzdVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(wzdVar) != obj && atomicReferenceFieldUpdater.get(wzdVar) != obj) {
-                return false;
-            }
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        return true;
+        throw new ClassCastException();
     }
 }

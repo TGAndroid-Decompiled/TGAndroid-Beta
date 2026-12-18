@@ -1,102 +1,148 @@
 package defpackage;
 
-import android.text.Editable;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.CancellationSignal;
+import android.util.Log;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import com.android.billingclient.api.Purchase;
+import com.google.android.gms.tasks.OnFailureListener;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLRPC;
-public final class sh implements View.OnClickListener {
-    public final byte a = 1;
-    public final int[] b;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class sh implements q48, jx2, wd, OnFailureListener, ge9, eub, i47, xj0 {
+    public final Object a;
+    public final Object b;
     public final Object c;
     public final Object d;
-    public final KeyEvent.Callback e;
-    public final ViewGroup f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+    public final Object e;
 
-    public sh(FrameLayout frameLayout, cyb cybVar, vy0 vy0Var, FrameLayout frameLayout2, int[] iArr, String[] strArr, int[] iArr2, eg7 eg7Var) {
-        this.c = frameLayout;
-        this.d = cybVar;
-        this.e = vy0Var;
-        this.f = frameLayout2;
-        this.b = iArr;
-        this.h = strArr;
-        this.n = iArr2;
-        this.r = eg7Var;
+    public sh(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
+        this.d = obj4;
+        this.e = obj5;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        int[] iArr = this.b;
-        ViewGroup viewGroup = this.f;
-        KeyEvent.Callback callback = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
-        switch (b) {
-            case 0:
-                xu3 xu3Var = (xu3) obj2;
-                ekd ekdVar = (ekd) obj;
-                ((boolean[]) obj5)[0] = false;
-                int i = iArr[0];
-                yw3 yw3Var = (yw3) xu3Var.c;
-                int i2 = xu3Var.a;
-                int i3 = xu3Var.b;
-                Editable text = yw3Var.getText();
-                ?? obj6 = new Object();
-                obj6.a |= 128;
-                obj6.b = i2;
-                obj6.c = i3;
-                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = new TLRPC.TL_messageEntityFormattedDate();
-                tL_messageEntityFormattedDate.date = (int) (dk.c(null, (ry7) obj4, (ry7) callback, (ry7) viewGroup, (ry7) obj3) / 1000);
-                tL_messageEntityFormattedDate.flags = i;
-                tL_messageEntityFormattedDate.applyFlags();
-                try {
-                    text.setSpan(new ls4(text.subSequence(i2, i3).toString(), obj6, tL_messageEntityFormattedDate), i2, i3, 33);
-                } catch (Exception unused) {
+    public final void a(bk0 bk0Var, List list) {
+        cm.f3(new wm7((dt6) this.a, bk0Var, list, (String) this.b, (TLRPC.TL_inputStorePaymentAuthCode) this.c, (TLRPC.TL_payments_canPurchaseStore) this.d, (yf5) this.e, (byte) 13));
+    }
+
+    @Override
+    public final void b(bk0 bk0Var, List list) {
+        cm.f3(new wm7((afb) this.a, list, (c45) this.b, (TLRPC.TL_inputStorePaymentStarsGift) this.c, (TL_stars.TL_starsGiftOption) this.d, bk0Var, (Activity) this.e, (byte) 19));
+    }
+
+    @Override
+    public final void c(String str, ArrayList arrayList) {
+        TLRPC.TL_availableReaction tL_availableReaction;
+        iia iiaVar = (iia) this.a;
+        LinkedHashSet linkedHashSet = (LinkedHashSet) this.b;
+        HashMap hashMap = (HashMap) this.c;
+        ArrayList arrayList2 = (ArrayList) this.d;
+        Runnable runnable = (Runnable) this.e;
+        for (int i = 0; i < arrayList.size(); i++) {
+            try {
+                if (((h47) arrayList.get(i)).a.startsWith("animated_")) {
+                    linkedHashSet.add(Long.valueOf(Long.parseLong(((h47) arrayList.get(i)).a.substring(9))));
+                } else {
+                    int i2 = iiaVar.d0;
+                    if ((i2 == 1 || i2 == 11 || i2 == 2) && (tL_availableReaction = (TLRPC.TL_availableReaction) hashMap.get(((h47) arrayList.get(i)).a)) != null) {
+                        arrayList2.add(vk9.c(tL_availableReaction));
+                    }
                 }
-                ww3 ww3Var = yw3Var.U1;
-                if (ww3Var != null) {
-                    ww3Var.e();
-                }
-                ((vy0) ekdVar.a).w0.run();
+            } catch (Exception unused) {
+            }
+        }
+        runnable.run();
+    }
+
+    @Override
+    public final void d(bk0 bk0Var) {
+        Purchase purchase = (Purchase) this.a;
+        ArrayList arrayList = (ArrayList) this.b;
+        String str = (String) this.c;
+        AtomicInteger atomicInteger = (AtomicInteger) this.d;
+        rl7 rl7Var = (rl7) this.e;
+        if (bk0Var.a == 0) {
+            pj4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": OK");
+            arrayList.add(str);
+            if (atomicInteger.get() == arrayList.size()) {
+                rl7Var.run();
                 return;
-            default:
-                FrameLayout frameLayout = (FrameLayout) obj5;
-                cyb cybVar = (cyb) obj4;
-                vy0 vy0Var = (vy0) callback;
-                FrameLayout frameLayout2 = (FrameLayout) viewGroup;
-                String[] strArr = (String[]) obj3;
-                int[] iArr2 = (int[]) obj2;
-                eg7 eg7Var = (eg7) obj;
-                if (!ilc.h(ilc.t0).p()) {
-                    new m41(frameLayout, cybVar).Q(2131624214, 36, bm.Q2(ki6.M0(2131748215, null), -1, 2, new vc((byte) 1), null)).j();
-                    return;
-                }
-                v06 I = v06.I(vy0Var.c, cybVar, frameLayout2);
-                for (int i4 = 0; i4 < iArr.length; i4++) {
-                    I.b(0, strArr[i4], new sl7(iArr2, iArr[i4], eg7Var, (byte) 2), false);
-                }
-                I.i = (byte) 1;
-                I.c0();
-                return;
+            }
+            return;
+        }
+        pj4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": " + bk0Var.a + " " + bk0Var.c);
+        arrayList.add(null);
+        if (atomicInteger.get() == arrayList.size()) {
+            rl7Var.run();
         }
     }
 
-    public sh(boolean[] zArr, ry7 ry7Var, ry7 ry7Var2, ry7 ry7Var3, ry7 ry7Var4, xu3 xu3Var, int[] iArr, ekd ekdVar) {
-        this.c = zArr;
-        this.d = ry7Var;
-        this.e = ry7Var2;
-        this.f = ry7Var3;
-        this.h = ry7Var4;
-        this.n = xu3Var;
-        this.b = iArr;
-        this.r = ekdVar;
+    @Override
+    public final void f(float f, Canvas canvas, RectF rectF, boolean z) {
+        it8 it8Var = (it8) this.a;
+        RectF rectF2 = (RectF) this.b;
+        ib9 ib9Var = (ib9) this.c;
+        RectF rectF3 = (RectF) this.d;
+        ib9 ib9Var2 = (ib9) this.e;
+        RectF rectF4 = ib9Var.m;
+        rectF2.set(rectF4);
+        RectF rectF5 = ib9Var2.m;
+        rectF3.set(rectF5);
+        rectF4.set(rectF);
+        try {
+            float width = rectF.width() / rectF2.width();
+            float centerX = rectF.centerX() - ((((1.0f - f) * 2.0f) + width) * (rectF2.centerX() - rectF3.centerX()));
+            float centerY = rectF.centerY();
+            float width2 = (rectF3.width() / 2.0f) * width;
+            float height = (rectF3.height() / 2.0f) * width;
+            rectF5.set(centerX - width2, centerY - height, centerX + width2, centerY + height);
+        } catch (Exception unused) {
+        }
+        int i = ProfileStoriesView.w0;
+        ((g69) it8Var.b).a(canvas, ib9Var, ib9Var2);
+        rectF4.set(rectF2);
+        rectF5.set(rectF3);
+    }
+
+    @Override
+    public final void h(s48 s48Var, int i) {
+        ek.c((f71) this.a, (s48) this.b, (s48) this.c, (s48) this.d, (s48) this.e);
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        u35 u35Var = (u35) this.a;
+        q35 q35Var = (q35) this.b;
+        e63 e63Var = (e63) this.c;
+        Executor executor = (Executor) this.d;
+        CancellationSignal cancellationSignal = (CancellationSignal) this.e;
+        exc.getClass();
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        u35Var.getClass();
+        for (h63 h63Var : u35Var.a) {
+        }
+        Log.w("GetCredentialController", "Pre-u credman get flow failed; retrying with gis flow");
+        new m63(q35Var.e).g(u35Var, cancellationSignal, executor, e63Var);
+    }
+
+    @Override
+    public final void p(ee eeVar, int i) {
+        vz0 vz0Var = (vz0) this.a;
+        ((boolean[]) this.b)[0] = true;
+        vz0Var.h(vz0Var.x, (uz0) this.c, true);
+        ((yvc) this.d).a(Boolean.TRUE);
+        ((ee[]) this.e)[0].dismiss();
     }
 }

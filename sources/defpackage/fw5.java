@@ -1,4 +1,11 @@
 package defpackage;
-public interface fw5 {
-    void a(String str, up6 up6Var);
+
+import android.os.IBinder;
+public final class fw5 implements gw5 {
+    public IBinder a;
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

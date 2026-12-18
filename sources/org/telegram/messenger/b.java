@@ -22,7 +22,7 @@ public final class b implements PushListenerController.IPushListenerServiceProvi
         Boolean bool = this.a;
         if (bool == null) {
             try {
-                if (g65.e.c(a.b, h65.a) == 0) {
+                if (ua5.e.c(a.b, va5.a) == 0) {
                     z = true;
                 } else {
                     z = false;
@@ -31,7 +31,7 @@ public final class b implements PushListenerController.IPushListenerServiceProvi
                 this.a = valueOf;
                 bool = valueOf;
             } catch (Exception e) {
-                cg4.g(e, true);
+                pj4.g(e, true);
                 bool = Boolean.FALSE;
                 this.a = bool;
             }
@@ -41,11 +41,11 @@ public final class b implements PushListenerController.IPushListenerServiceProvi
 
     @Override
     public final void onRequestPushToken() {
-        if (!TextUtils.isEmpty(joa.f)) {
-            boolean z = o21.a;
-        } else if (o21.a) {
-            cg4.b("FCM Registration not found.");
+        if (!TextUtils.isEmpty(hwa.f)) {
+            boolean z = g31.a;
+        } else if (g31.a) {
+            pj4.b("FCM Registration not found.");
         }
-        Utilities.e.b(new j49(this, (byte) 5));
+        Utilities.e.b(new bb9(this, (byte) 5));
     }
 }

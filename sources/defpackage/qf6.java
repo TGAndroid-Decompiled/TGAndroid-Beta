@@ -1,151 +1,135 @@
 package defpackage;
 
-import android.animation.LayoutTransition;
-import android.animation.ObjectAnimator;
-import android.animation.PropertyValuesHolder;
-import android.graphics.Canvas;
-import android.graphics.RenderNode;
-import android.os.SystemClock;
-import android.text.SpannableStringBuilder;
-import android.util.Property;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import java.util.Iterator;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class qf6 extends LinearLayout {
-    public final ArrayList a;
-    public RenderNode b;
-    public float c;
-    public ef5 d;
-    public Runnable e;
-    public int f;
-    public final g76 h;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class qf6 implements View.OnClickListener {
+    public final byte a;
+    public final ig6 b;
 
-    public qf6(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = new ArrayList();
-        this.h = new g76(this, (byte) 5);
-        setOrientation(1);
-        setGravity(80);
-        setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
-        setClipToPadding(false);
-        LayoutTransition layoutTransition = new LayoutTransition();
-        layoutTransition.enableTransitionType(4);
-        layoutTransition.setDuration(320L);
-        f73 f73Var = f73.h;
-        layoutTransition.setInterpolator(4, f73Var);
-        layoutTransition.setInterpolator(0, f73Var);
-        layoutTransition.setInterpolator(1, f73Var);
-        Property property = View.ALPHA;
-        layoutTransition.setAnimator(2, ObjectAnimator.ofPropertyValuesHolder(null, PropertyValuesHolder.ofFloat(property, 0.0f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_X, 0.6f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.6f, 1.0f)));
-        layoutTransition.setInterpolator(2, f73Var);
-        layoutTransition.setAnimator(3, ObjectAnimator.ofFloat((Object) null, property, 1.0f, 0.0f));
-        layoutTransition.setStartDelay(2, 0L);
-        layoutTransition.setStartDelay(0, 0L);
-        layoutTransition.setStartDelay(3, 0L);
-        layoutTransition.setStartDelay(1, 0L);
-        setLayoutTransition(layoutTransition);
+    public qf6(ig6 ig6Var, byte b) {
+        this.a = b;
+        this.b = ig6Var;
     }
 
-    public final void a(int i, long j, long j2, String str, boolean z) {
-        pf6 pf6Var;
-        String str2;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                pf6Var = (pf6) obj;
-                if (pf6Var.a == j2) {
-                    break;
-                }
-            } else {
-                pf6Var = null;
-                break;
-            }
-        }
-        if (pf6Var == null) {
-            if (!str.trim().isEmpty()) {
-                pf6Var = new pf6(this, getContext(), j2);
-                TLObject b2 = oj7.s1(i).b2(j);
-                if (b2 instanceof TLRPC.User) {
-                    str2 = wlc.k((TLRPC.User) b2, true);
-                } else if (b2 instanceof TLRPC.Chat) {
-                    str2 = ((TLRPC.Chat) b2).title;
-                } else {
-                    str2 = "";
-                }
-                ad0 ad0Var = new ad0((cyb) null);
-                ad0Var.o(b2);
-                pf6Var.d.U(b2, ad0Var, null);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str2);
-                spannableStringBuilder.setSpan(new hic(bm.o()), 0, spannableStringBuilder.length(), 33);
-                spannableStringBuilder.append((CharSequence) "  ");
-                pf6Var.x = spannableStringBuilder.length();
-                pf6Var.e.setText(spannableStringBuilder, TextView.BufferType.EDITABLE);
-                arrayList.add(pf6Var);
-                addView(pf6Var, l3f.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
-                while (arrayList.size() > 3) {
-                    View view = (pf6) arrayList.get(0);
-                    arrayList.remove(view);
-                    removeView(view);
-                }
-            } else {
+    @Override
+    public final void onClick(View view) {
+        long j;
+        byte b = this.a;
+        ig6 ig6Var = this.b;
+        switch (b) {
+            case 0:
+                cm.g(ig6Var.W0());
+                ig6Var.dismiss();
                 return;
-            }
+            case 1:
+                wf6 wf6Var = ig6Var.y2;
+                if (wf6Var.w) {
+                    wf6Var.r.performClick();
+                    return;
+                } else {
+                    wf6Var.y.performClick();
+                    return;
+                }
+            case 2:
+                wf6 wf6Var2 = ig6Var.y2;
+                if (wf6Var2.w) {
+                    wf6Var2.r.performClick();
+                    return;
+                } else {
+                    wf6Var2.y.performClick();
+                    return;
+                }
+            default:
+                ig6 ig6Var2 = this.b;
+                int i = ig6Var2.b2;
+                HashSet hashSet = ig6Var2.s2;
+                if (ig6Var2.d2) {
+                    e eVar = ig6Var2.E2;
+                    if (eVar != 0) {
+                        ?? obj = new Object();
+                        obj.a = true;
+                        eVar.showAsSheet(new PremiumPreviewFragment(0, "invite_privacy"), obj);
+                    } else {
+                        return;
+                    }
+                } else if (i == 19 || i == 32 || ig6Var2.e1()) {
+                    cj1 cj1Var = ig6Var2.W1;
+                    if (cj1Var.a) {
+                        ig6Var2.y2.y.callOnClick();
+                        cj1 cj1Var2 = ig6Var2.W1;
+                        if (cj1Var2.d && cj1Var2.l) {
+                            sf6 sf6Var = new sf6(ig6Var2, (byte) 1);
+                            if (cj1Var2.e) {
+                                j = 300;
+                            } else {
+                                j = 0;
+                            }
+                            cm.g3(sf6Var, j);
+                            return;
+                        }
+                        return;
+                    } else if (cj1Var.d && np0.k() && !ig6Var2.W1.m) {
+                        xo0.i(ig6Var2.U1, ig6Var2);
+                        return;
+                    } else {
+                        ig6Var2.dismiss();
+                        return;
+                    }
+                }
+                if (i != 11 && i != 34) {
+                    if (!hashSet.isEmpty()) {
+                        if (i == 2) {
+                            ArrayList arrayList = new ArrayList();
+                            Iterator it = hashSet.iterator();
+                            while (it.hasNext()) {
+                                ig6Var2.c2.add((TLRPC.Chat) it.next());
+                            }
+                            ig6Var2.j1(arrayList);
+                            return;
+                        } else if (i == 5) {
+                            TLRPC.User X1 = ep7.s1(ig6Var2.a).X1(Long.valueOf(ztc.h(ig6Var2.a).e()));
+                            ArrayList arrayList2 = new ArrayList();
+                            Iterator it2 = hashSet.iterator();
+                            while (it2.hasNext()) {
+                                arrayList2.add((TLRPC.Chat) it2.next());
+                            }
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ig6Var2.K0, ig6Var2.getContext());
+                            String G = on6.G(arrayList2.size(), "LeaveCommunities", new Object[0]);
+                            ee eeVar = alertDialog$Builder.a;
+                            eeVar.V = G;
+                            if (arrayList2.size() == 1) {
+                                eeVar.X = cm.V2(on6.a0("ChannelLeaveAlertWithName", null, 2131752355, ((TLRPC.Chat) arrayList2.get(0)).title));
+                            } else {
+                                eeVar.X = cm.V2(on6.a0("ChatsLeaveAlert", null, 2131752135, new Object[0]));
+                            }
+                            alertDialog$Builder.g(on6.M0(2131752564, null), null);
+                            alertDialog$Builder.j(on6.M0(2131742882, null), new by2(ig6Var2, arrayList2, X1, false, (byte) 15));
+                            eeVar.show();
+                            TextView textView = (TextView) eeVar.d(-1);
+                            if (textView != null) {
+                                m7c.X(textView, j6c.k7, ig6Var2.K0);
+                                return;
+                            }
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                    return;
+                } else if (hashSet.isEmpty()) {
+                    ig6Var2.dismiss();
+                    return;
+                } else {
+                    ig6Var2.k1(null);
+                    return;
+                }
         }
-        pf6Var.f.e(pf6Var.x, -1, str.trim());
-        pf6Var.b = z;
-        pf6Var.c = SystemClock.uptimeMillis();
-        Runnable runnable = this.h;
-        removeCallbacks(runnable);
-        if (!arrayList.isEmpty()) {
-            postDelayed(runnable, 500L);
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float height = getHeight();
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f) {
-                height = Math.min(height, childAt.getY() - bm.M(6.0f));
-            }
-        }
-        int max = Math.max(0, Math.round(getHeight() - height));
-        if (max != this.f) {
-            this.f = max;
-            Runnable runnable = this.e;
-            if (runnable != null) {
-                post(runnable);
-            }
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    public int getContentHeight() {
-        return this.f;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        removeCallbacks(this.h);
-    }
-
-    public void setOnContentHeightChanged(Runnable runnable) {
-        this.e = runnable;
     }
 }

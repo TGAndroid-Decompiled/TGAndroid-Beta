@@ -1,158 +1,186 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.messenger.a;
-public final class pkc extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final TextPaint c;
-    public final TextPaint d;
-    public final TextPaint e;
-    public final Paint f;
-    public final RectF g;
-    public final e61 h;
-    public final nl2 i;
-    public Runnable j;
-    public StaticLayout k;
-    public StaticLayout l;
-    public StaticLayout m;
-    public String n;
-    public String o;
-    public String p;
-    public int q;
+import java.nio.ByteBuffer;
+import java.util.Date;
+public final class pkc extends g2 {
+    public static final br4 I;
+    public static final br4 J;
+    public static final br4 K;
+    public static final br4 L;
+    public static final br4 M;
+    public static final br4 N;
+    public static final br4 O;
+    public static final br4 P;
+    public static final br4 Q;
+    public static final br4 R;
+    public static final br4 S;
+    public static final br4 T;
+    public static final br4 U;
+    public static final br4 V;
+    public static final br4 W;
+    public static final br4 X;
+    public static final br4 Y;
+    public static final br4 Z;
+    public static final br4 a0;
+    public static final br4 b0;
+    public static final br4 c0;
+    public static final br4 d0;
+    public static final br4 e0;
+    public static final br4 f0;
+    public double H;
+    public Date e;
+    public Date f;
+    public long h;
+    public long n;
     public int r;
-    public final int s;
-    public final int t;
-    public final int u;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final int y;
+    public int s;
+    public float w;
+    public dy6 x;
+    public double y;
 
-    public pkc() {
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.d = textPaint2;
-        TextPaint textPaint3 = new TextPaint(1);
-        this.e = textPaint3;
-        this.f = new Paint(1);
-        this.g = new RectF();
-        e61 e61Var = new e61((View) null);
-        this.h = e61Var;
-        this.i = new nl2(new lv8(this, (byte) 25));
-        this.s = bm.M(62.33f);
-        this.t = bm.M(12.0f);
-        this.u = bm.M(30.0f);
-        this.v = bm.M(15.0f);
-        this.w = bm.M(7.0f);
-        this.x = bm.M(12.0f);
-        this.y = bm.M(2.0f);
-        this.a = a.b.getDrawable(2131232721).mutate();
-        this.b = a.b.getDrawable(2131231624).mutate();
-        e61Var.f = new wrb(this, (byte) 28);
-        textPaint.setTypeface(bm.o());
-        textPaint.setTextSize(bm.M(14.0f));
-        textPaint2.setTextSize(bm.M(12.0f));
-        textPaint3.setTypeface(bm.o());
-        textPaint3.setTextSize(bm.M(14.0f));
-        b();
-    }
-
-    public final int a(int i) {
-        this.q = i;
-        String str = this.p;
-        int length = str.length();
-        TextPaint textPaint = this.e;
-        float measureText = textPaint.measureText((CharSequence) str, 0, length);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-        this.m = new StaticLayout(this.p, textPaint, (int) Math.ceil(measureText), alignment, 1.0f, 0.0f, false);
-        int M = (((i - this.s) - ((int) ((this.t << 1) + measureText))) - this.x) - bm.M(11.0f);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        TextPaint textPaint2 = this.c;
-        this.k = new StaticLayout(TextUtils.ellipsize(this.n, textPaint2, M, truncateAt), textPaint2, M, alignment, 1.0f, 0.0f, false);
-        this.l = new StaticLayout(this.o, this.d, M, alignment, 1.0f, 0.0f, false);
-        int max = Math.max(this.l.getHeight() + this.k.getHeight() + this.y, this.u) + (this.w << 1);
-        this.r = max;
-        setBounds(0, 0, this.q, max);
-        return this.r;
-    }
-
-    public final void b() {
-        int v0 = gyb.v0(null, gyb.Tc, false);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        this.a.setColorFilter(new PorterDuffColorFilter(v0, mode));
-        this.b.setColorFilter(new PorterDuffColorFilter(gyb.p1(0.11f, -16777216), mode));
-        this.c.setColor(v0);
-        this.d.setColor(hp2.o(v0, 179));
-        this.e.setColor(v0);
-        this.f.setColor(gyb.p1(0.11f, -16777216));
+    static {
+        ff4 ff4Var = new ff4(pkc.class, "TrackHeaderBox.java");
+        I = ff4Var.e(ff4Var.d("getCreationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.util.Date"));
+        J = ff4Var.e(ff4Var.d("getModificationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.util.Date"));
+        R = ff4Var.e(ff4Var.d("getContent", "com.coremedia.iso.boxes.TrackHeaderBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
+        S = ff4Var.e(ff4Var.d("toString", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.lang.String"));
+        T = ff4Var.e(ff4Var.d("setCreationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "java.util.Date", "creationTime", "void"));
+        U = ff4Var.e(ff4Var.d("setModificationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "java.util.Date", "modificationTime", "void"));
+        V = ff4Var.e(ff4Var.d("setTrackId", "com.coremedia.iso.boxes.TrackHeaderBox", "long", "trackId", "void"));
+        W = ff4Var.e(ff4Var.d("setDuration", "com.coremedia.iso.boxes.TrackHeaderBox", "long", "duration", "void"));
+        X = ff4Var.e(ff4Var.d("setLayer", "com.coremedia.iso.boxes.TrackHeaderBox", "int", "layer", "void"));
+        Y = ff4Var.e(ff4Var.d("setAlternateGroup", "com.coremedia.iso.boxes.TrackHeaderBox", "int", "alternateGroup", "void"));
+        Z = ff4Var.e(ff4Var.d("setVolume", "com.coremedia.iso.boxes.TrackHeaderBox", "float", "volume", "void"));
+        a0 = ff4Var.e(ff4Var.d("setMatrix", "com.coremedia.iso.boxes.TrackHeaderBox", "com.googlecode.mp4parser.util.Matrix", "matrix", "void"));
+        K = ff4Var.e(ff4Var.d("getTrackId", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "long"));
+        b0 = ff4Var.e(ff4Var.d("setWidth", "com.coremedia.iso.boxes.TrackHeaderBox", "double", "width", "void"));
+        c0 = ff4Var.e(ff4Var.d("setHeight", "com.coremedia.iso.boxes.TrackHeaderBox", "double", "height", "void"));
+        ff4Var.e(ff4Var.d("isEnabled", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
+        ff4Var.e(ff4Var.d("isInMovie", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
+        ff4Var.e(ff4Var.d("isInPreview", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
+        ff4Var.e(ff4Var.d("isInPoster", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
+        d0 = ff4Var.e(ff4Var.d("setEnabled", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "enabled", "void"));
+        e0 = ff4Var.e(ff4Var.d("setInMovie", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inMovie", "void"));
+        f0 = ff4Var.e(ff4Var.d("setInPreview", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inPreview", "void"));
+        ff4Var.e(ff4Var.d("setInPoster", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inPoster", "void"));
+        L = ff4Var.e(ff4Var.d("getDuration", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "long"));
+        M = ff4Var.e(ff4Var.d("getLayer", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "int"));
+        N = ff4Var.e(ff4Var.d("getAlternateGroup", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "int"));
+        O = ff4Var.e(ff4Var.d("getVolume", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "float"));
+        ff4Var.e(ff4Var.d("getMatrix", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "com.googlecode.mp4parser.util.Matrix"));
+        P = ff4Var.e(ff4Var.d("getWidth", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "double"));
+        Q = ff4Var.e(ff4Var.d("getHeight", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "double"));
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int width;
-        int i;
-        int i2;
-        if (this.k != null && this.l != null && this.m != null) {
-            int i3 = getBounds().left;
-            int i4 = getBounds().right;
-            int centerY = getBounds().centerY();
-            int height = this.k.getHeight();
-            int i5 = this.y;
-            canvas.save();
-            canvas.translate(this.s + i3, centerY - ((this.l.getHeight() + (height + i5)) / 2));
-            this.k.draw(canvas);
-            canvas.translate(0.0f, this.k.getHeight() + i5);
-            this.l.draw(canvas);
-            canvas.restore();
-            int i6 = this.t;
-            int M = i4 - bm.M(11.0f);
-            float f = centerY - (this.u / 2);
-            RectF rectF = this.g;
-            rectF.set(M - ((int) (this.m.getWidth() + (i6 << 1))), f, M, i2 + i);
-            float a = this.h.a(0.05f);
-            canvas.save();
-            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-            gyb.p1(0.18f, -1);
-            int i7 = this.v;
-            canvas.drawRoundRect(rectF, i7, i7, this.f);
-            canvas.save();
-            canvas.translate(width + i6, ((i - this.m.getHeight()) / 2.0f) + f);
-            this.m.draw(canvas);
-            canvas.restore();
-            canvas.restore();
-            float f2 = centerY + 1;
-            Drawable drawable = this.b;
-            bu3.d(drawable, bm.M(29.66f) + i3, f2, 17);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.a;
-            bu3.d(drawable2, bm.M(29.66f) + i3, f2, 17);
-            drawable2.draw(canvas);
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        if (e() == 1) {
+            this.e = t3f.b(dcf.h(byteBuffer));
+            this.f = t3f.b(dcf.h(byteBuffer));
+            this.h = dcf.g(byteBuffer);
+            dcf.g(byteBuffer);
+            long j = byteBuffer.getLong();
+            this.n = j;
+            if (j < -1) {
+                cq4.i("The tracks duration is bigger than Long.MAX_VALUE");
+                return;
+            }
+        } else {
+            this.e = t3f.b(dcf.g(byteBuffer));
+            this.f = t3f.b(dcf.g(byteBuffer));
+            this.h = dcf.g(byteBuffer);
+            dcf.g(byteBuffer);
+            this.n = dcf.g(byteBuffer);
         }
+        dcf.g(byteBuffer);
+        dcf.g(byteBuffer);
+        this.r = dcf.f(byteBuffer);
+        this.s = dcf.f(byteBuffer);
+        this.w = dcf.e(byteBuffer);
+        dcf.f(byteBuffer);
+        this.x = dy6.a(byteBuffer);
+        this.y = dcf.d(byteBuffer);
+        this.H = dcf.d(byteBuffer);
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
+    public final void getContent(ByteBuffer byteBuffer) {
+        zpa c = ff4.c(R, this, this, byteBuffer);
+        as9.a().getClass();
+        as9.b(c);
+        i(byteBuffer);
+        int e = e();
+        Date date = this.e;
+        if (e == 1) {
+            byteBuffer.putLong(t3f.a(date));
+            byteBuffer.putLong(t3f.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putInt(0);
+            byteBuffer.putLong(this.n);
+        } else {
+            byteBuffer.putInt((int) t3f.a(date));
+            byteBuffer.putInt((int) t3f.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putInt(0);
+            byteBuffer.putInt((int) this.n);
+        }
+        byteBuffer.putInt(0);
+        byteBuffer.putInt(0);
+        hcf.d(this.r, byteBuffer);
+        hcf.d(this.s, byteBuffer);
+        hcf.c(byteBuffer, this.w);
+        hcf.d(0, byteBuffer);
+        this.x.b(byteBuffer);
+        hcf.b(byteBuffer, this.y);
+        hcf.b(byteBuffer, this.H);
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final long getContentSize() {
+        long j;
+        if (e() == 1) {
+            j = 36;
+        } else {
+            j = 24;
+        }
+        return j + 60;
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final String toString() {
+        zpa b = ff4.b(S, this, this);
+        as9.a().getClass();
+        as9.b(b);
+        StringBuilder sb = new StringBuilder("TrackHeaderBox[creationTime=");
+        fr1.q(ff4.b(I, this, this));
+        sb.append(this.e);
+        sb.append(";modificationTime=");
+        fr1.q(ff4.b(J, this, this));
+        sb.append(this.f);
+        sb.append(";trackId=");
+        fr1.q(ff4.b(K, this, this));
+        sb.append(this.h);
+        sb.append(";duration=");
+        fr1.q(ff4.b(L, this, this));
+        sb.append(this.n);
+        sb.append(";layer=");
+        fr1.q(ff4.b(M, this, this));
+        sb.append(this.r);
+        sb.append(";alternateGroup=");
+        fr1.q(ff4.b(N, this, this));
+        sb.append(this.s);
+        sb.append(";volume=");
+        fr1.q(ff4.b(O, this, this));
+        sb.append(this.w);
+        sb.append(";matrix=");
+        sb.append(this.x);
+        sb.append(";width=");
+        fr1.q(ff4.b(P, this, this));
+        sb.append(this.y);
+        sb.append(";height=");
+        fr1.q(ff4.b(Q, this, this));
+        sb.append(this.H);
+        sb.append("]");
+        return sb.toString();
     }
 }

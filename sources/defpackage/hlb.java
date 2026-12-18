@@ -1,32 +1,42 @@
 package defpackage;
-public final class hlb implements oo4 {
-    public final zlb a;
 
-    public hlb(zlb zlbVar) {
-        this.a = zlbVar;
+import android.content.Context;
+import android.view.View;
+public final class hlb extends yqc {
+    public static final int b = 0;
+
+    static {
+        yqc.h(new yqc());
     }
 
     @Override
-    public final void setInvert(float f) {
+    public final void a(bn9 bn9Var, View view, zqc zqcVar) {
         boolean z;
-        zlb zlbVar = this.a;
-        ylb ylbVar = zlbVar.n;
-        int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
+        ilb ilbVar = (ilb) view;
         boolean z2 = false;
-        if (i > 0) {
+        if (zqcVar != null && zqcVar.e) {
             z = true;
         } else {
             z = false;
         }
-        bm.m3(ylbVar, z);
-        ylb ylbVar2 = zlbVar.n;
-        if (i > 0) {
+        ilbVar.b(z, true);
+        if ((bn9Var instanceof qsc) && ((qsc) bn9Var).o3) {
             z2 = true;
         }
-        bm.p3(ylbVar2, z2);
+        ilbVar.c(z2);
     }
 
     @Override
-    public final void invalidate() {
+    public final void b(android.view.View r4, defpackage.zqc r5, boolean r6, defpackage.ksc r7, defpackage.qsc r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hlb.b(android.view.View, zqc, boolean, ksc, qsc):void");
+    }
+
+    @Override
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        ilb ilbVar = new ilb(context, 1);
+        if (bn9Var instanceof qsc) {
+            ilbVar.setOnReorderButtonTouchListener(new h8((qsc) bn9Var, ilbVar, (byte) 7));
+        }
+        return ilbVar;
     }
 }

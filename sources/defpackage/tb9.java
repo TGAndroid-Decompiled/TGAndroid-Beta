@@ -1,27 +1,73 @@
 package defpackage;
-public final class tb9 implements Runnable {
-    public final byte a;
-    public final sp0 b;
-    public final jb9 c;
 
-    public tb9(sp0 sp0Var, jb9 jb9Var, byte b) {
-        this.a = b;
-        this.b = sp0Var;
-        this.c = jb9Var;
+import j$.util.Objects;
+public final class tb9 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+
+    public tb9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        jb9 jb9Var = this.c;
-        sp0 sp0Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new tb9(sp0Var, jb9Var, (byte) 1));
-                return;
-            default:
-                sp0Var.removeView(jb9Var);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof tb9)) {
+            return false;
+        }
+        tb9 tb9Var = (tb9) obj;
+        if (Objects.equals(this.a, tb9Var.a) && Objects.equals(this.b, tb9Var.b) && Objects.equals(this.c, tb9Var.c) && Objects.equals(this.d, tb9Var.d) && Objects.equals(this.e, tb9Var.e)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i6 = (527 + i) * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        String str3 = this.c;
+        if (str3 != null) {
+            i3 = str3.hashCode();
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        String str4 = this.d;
+        if (str4 != null) {
+            i4 = str4.hashCode();
+        } else {
+            i4 = 0;
+        }
+        int i9 = (i8 + i4) * 31;
+        String str5 = this.e;
+        if (str5 != null) {
+            i5 = str5.hashCode();
+        }
+        return i9 + i5;
     }
 }

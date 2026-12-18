@@ -1,29 +1,35 @@
 package defpackage;
 
+import android.view.KeyEvent;
 import android.view.View;
-public final class f7a implements View.OnClickListener {
+import android.widget.TextView;
+public final class f7a implements TextView.OnEditorActionListener {
     public final byte a;
-    public final j7a b;
+    public final ee b;
 
-    public f7a(j7a j7aVar, byte b) {
+    public f7a(ee eeVar, byte b) {
         this.a = b;
-        this.b = j7aVar;
+        this.b = eeVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        j7a j7aVar = this.b;
+        ee eeVar = this.b;
         switch (b) {
             case 0:
-                if (j7aVar.Z == null) {
-                    j7aVar.dismiss();
-                    return;
+                cm.w1(textView);
+                View d = eeVar.d(-1);
+                if (d != null) {
+                    d.callOnClick();
                 }
-                return;
+                return false;
             default:
-                j7aVar.dismiss();
-                return;
+                if (i != 6) {
+                    return false;
+                }
+                eeVar.d(-1).callOnClick();
+                return true;
         }
     }
 }

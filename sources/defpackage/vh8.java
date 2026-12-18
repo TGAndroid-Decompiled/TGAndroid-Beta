@@ -1,64 +1,32 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-public final class vh8 implements vd, bk, wf9, m8 {
-    public final byte a;
-    public final ci8 b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
+public final class vh8 implements ji8 {
+    public final p a;
 
-    public vh8(ci8 ci8Var, byte b) {
-        this.a = b;
-        this.b = ci8Var;
+    public vh8(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final void H(int i, int i2, boolean z) {
-        byte b = this.a;
-        ci8 ci8Var = this.b;
-        switch (b) {
-            case 1:
-                ci8Var.k0(i, z);
-                return;
-            default:
-                ci8Var.k0(i, z);
-                return;
-        }
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        ci8 ci8Var = this.b;
-        if (ci8Var.Z) {
-            ci8Var.g0(view, ci8Var.K.e.get(i));
-            return true;
-        } else if (view instanceof wg8) {
-            lh9 lh9Var = ci8Var.W;
-            boolean z = !((wg8) view).c();
-            ci8Var.Y = z;
-            lh9Var.d(i, view, z);
-            return false;
-        } else {
-            return false;
-        }
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.M0 = tL_payments_validateRequestedInfo;
+        pVar.P0(tL_payments_validateRequestedInfo.info);
     }
 
     @Override
-    public final void n(KeyEvent keyEvent) {
-        ci8 ci8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (ci8Var = this.b).n0) != null && o8Var.isShowing()) {
-            ci8Var.n0.d(true);
-        }
+    public final void b() {
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        ci8 ci8Var = this.b;
-        bi8 bi8Var = ci8Var.u0;
-        if (bi8Var != null) {
-            bi8Var.d();
-        } else {
-            ci8Var.d0();
-        }
+    public final void a(TL_account.Password password) {
     }
 }

@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.view.View;
-public final class e35 extends ve3 {
-    @Override
-    public final float A(View view) {
-        return 0.3f;
-    }
+public interface e35 extends a96 {
+    a96[] a();
 }

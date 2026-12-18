@@ -1,148 +1,208 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class bg1 extends fg9 {
-    public final ig1 c;
+import java.util.Collections;
+import java.util.List;
+public final class bg1 extends ig1 {
+    public final byte i;
+    public final boolean j;
+    public final boolean k;
+    public List o;
+    public List p;
+    public byte q;
+    public byte r;
+    public boolean s;
+    public boolean t;
+    public byte u;
+    public byte v;
+    public boolean x;
+    public long y;
+    public static final int[] z = {11, 1, 3, 12, 14, 5, 7, 9};
+    public static final int[] A = {0, 4, 8, 12, 16, 20, 24, 28};
+    public static final int[] B = {-1, -16711936, -16776961, -16711681, -65536, -256, -65281};
+    public static final int[] C = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 225, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 233, 93, 237, 243, 250, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 231, 247, 209, 241, 9632};
+    public static final int[] D = {174, 176, 189, 191, 8482, 162, 163, 9834, 224, 32, 232, 226, 234, 238, 244, 251};
+    public static final int[] E = {193, 201, 211, 218, 220, 252, 8216, 161, 42, 39, 8212, 169, 8480, 8226, 8220, 8221, 192, 194, 199, 200, 202, 203, 235, 206, 207, 239, 212, 217, 249, 219, 171, 187};
+    public static final int[] F = {195, 227, 205, 204, 236, 210, 242, 213, 245, 123, 125, 92, 94, 95, 124, 126, 196, 228, 214, 246, 223, 165, 164, 9474, 197, 229, 216, 248, 9484, 9488, 9492, 9496};
+    public static final boolean[] G = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
+    public final jd8 h = new jd8();
+    public final ArrayList m = new ArrayList();
+    public ag1 n = new ag1(0, 4);
+    public int w = 0;
+    public final long l = 16000000;
 
-    public bg1(ig1 ig1Var) {
-        this.c = ig1Var;
+    public bg1(String str, int i) {
+        byte b;
+        if ("application/x-mp4-cea-608".equals(str)) {
+            b = 2;
+        } else {
+            b = 3;
+        }
+        this.i = b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        v0e.g("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
+                        this.k = false;
+                        this.j = false;
+                    } else {
+                        this.k = true;
+                        this.j = true;
+                    }
+                } else {
+                    this.k = false;
+                    this.j = true;
+                }
+            } else {
+                this.k = true;
+                this.j = false;
+            }
+        } else {
+            this.k = false;
+            this.j = false;
+        }
+        l(0);
+        k();
+        this.x = true;
+        this.y = -9223372036854775807L;
     }
 
     @Override
-    public final boolean D(hh9 hh9Var) {
-        if (hh9Var.f == 4) {
+    public final jg1 f() {
+        List list = this.o;
+        this.p = list;
+        list.getClass();
+        return new jg1(list);
+    }
+
+    @Override
+    public final void flush() {
+        super.flush();
+        this.o = null;
+        this.p = null;
+        l(0);
+        this.r = (byte) 4;
+        this.n.h = (byte) 4;
+        k();
+        this.s = false;
+        this.t = false;
+        this.u = (byte) 0;
+        this.v = (byte) 0;
+        this.w = 0;
+        this.x = true;
+        this.y = -9223372036854775807L;
+    }
+
+    @Override
+    public final void g(defpackage.gg1 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bg1.g(gg1):void");
+    }
+
+    @Override
+    public final String getName() {
+        return "Cea608Decoder";
+    }
+
+    @Override
+    public final vwb c() {
+        vwb vwbVar;
+        vwb c = super.c();
+        if (c != null) {
+            return c;
+        }
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.y;
+            if (j2 != -9223372036854775807L && this.e - j2 >= j && (vwbVar = (vwb) this.b.pollFirst()) != null) {
+                this.o = Collections.EMPTY_LIST;
+                this.y = -9223372036854775807L;
+                jg1 f = f();
+                long j3 = this.e;
+                vwbVar.timeUs = j3;
+                vwbVar.a = f;
+                vwbVar.b = j3;
+                return vwbVar;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean i() {
+        if (this.o != this.p) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final int b() {
-        int i;
-        ig1 ig1Var = this.c;
-        gg9 gg9Var = ig1Var.b;
-        ArrayList arrayList = ig1Var.w;
-        if (gg9Var != null) {
-            ArrayList arrayList2 = gg9Var.L2;
-            if (arrayList2 != null) {
-                arrayList2.clear();
-            } else {
-                gg9Var.L2 = new ArrayList();
-            }
-            if (arrayList.size() > 0) {
-                ig1Var.b.L2.add(Long.valueOf(bm.x2(3, arrayList.size() + 3)));
+    public final ArrayList j() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        ArrayList arrayList2 = new ArrayList(size);
+        int i = 2;
+        for (int i2 = 0; i2 < size; i2++) {
+            k83 c = ((ag1) arrayList.get(i2)).c(Integer.MIN_VALUE);
+            arrayList2.add(c);
+            if (c != null) {
+                i = Math.min(i, c.i);
             }
         }
-        if (arrayList.size() > 0) {
-            i = arrayList.size() + 2;
-        } else {
-            i = 0;
+        ArrayList arrayList3 = new ArrayList(size);
+        for (int i3 = 0; i3 < size; i3++) {
+            k83 k83Var = (k83) arrayList2.get(i3);
+            if (k83Var != null) {
+                if (k83Var.i != i) {
+                    k83Var = ((ag1) arrayList.get(i3)).c(i);
+                    k83Var.getClass();
+                }
+                arrayList3.add(k83Var);
+            }
         }
-        return i + 3;
+        return arrayList3;
     }
 
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i == 1) {
-            return 3;
-        }
-        if (i == 2) {
-            return 1;
-        }
-        if (i == 3) {
-            return 0;
-        }
-        if (i == b() - 1) {
-            return 2;
-        }
-        return 4;
+    public final void k() {
+        ag1 ag1Var = this.n;
+        ag1Var.g = this.q;
+        ag1Var.a.clear();
+        ag1Var.b.clear();
+        ag1Var.c.setLength(0);
+        ag1Var.d = 15;
+        ag1Var.e = 0;
+        ag1Var.f = 0;
+        ArrayList arrayList = this.m;
+        arrayList.clear();
+        arrayList.add(this.n);
     }
 
-    @Override
-    public final void t(hh9 hh9Var, int i) {
-        int i2;
-        int i3;
-        boolean z;
-        ig1 ig1Var = this.c;
-        long j = ig1Var.y;
-        int i4 = hh9Var.f;
-        View view = hh9Var.a;
-        if (i4 != 0) {
-            if (i4 != 2) {
-                if (i4 != 3) {
-                    if (i4 != 4) {
+    public final void l(int i) {
+        byte b = this.q;
+        if (b != i) {
+            this.q = i;
+            if (i == 3) {
+                int i2 = 0;
+                while (true) {
+                    ArrayList arrayList = this.m;
+                    if (i2 < arrayList.size()) {
+                        ((ag1) arrayList.get(i2)).g = i;
+                        i2++;
+                    } else {
                         return;
                     }
-                    TLRPC.TL_username tL_username = (TLRPC.TL_username) ig1Var.w.get(i - 4);
-                    eg1 eg1Var = (eg1) view;
-                    if (tL_username.editable) {
-                        ig1Var.F = eg1Var;
-                    } else if (ig1Var.F == eg1Var) {
-                        ig1Var.F = null;
-                    }
-                    if (i < b() - 2) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    eg1Var.a(tL_username, z, false, ig1Var.y);
+                }
+            } else {
+                k();
+                if (b != 3 && i != 1 && i != 0) {
                     return;
                 }
-                ig1Var.n = true;
-                cg1 cg1Var = (cg1) view;
-                ig1Var.E = cg1Var;
-                cg1Var.a.setText(ig1Var.r);
-                ig1Var.n = false;
-                return;
+                this.o = Collections.EMPTY_LIST;
             }
-            qvb qvbVar = (qvb) view;
-            if (j != 0) {
-                i3 = 2131752912;
-            } else {
-                i3 = 2131743199;
-            }
-            qvbVar.setText(ki6.M0(i3, null));
-            return;
         }
-        yl5 yl5Var = (yl5) view;
-        if (i == 0) {
-            if (j != 0) {
-                i2 = 2131752960;
-            } else {
-                i2 = 2131745132;
-            }
-        } else {
-            i2 = 2131743200;
-        }
-        yl5Var.setText(ki6.M0(i2, null));
     }
 
     @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        ig1 ig1Var = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            return null;
-                        }
-                        return new hh9(new ag1(this, ig1Var.getParentActivity(), ig1Var.getResourceProvider()));
-                    }
-                    return new hh9(new cg1(ig1Var, ig1Var.getParentActivity()));
-                }
-                return new hh9(new qvb(ig1Var.getParentActivity()));
-            }
-            hg1 hg1Var = new hg1(ig1Var, ig1Var.getParentActivity());
-            hg1Var.setTag(-33024);
-            return new hh9(hg1Var);
-        }
-        return new hh9(new yl5(ig1Var.getParentActivity()));
+    public final void release() {
     }
 }

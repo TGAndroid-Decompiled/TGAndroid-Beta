@@ -1,15 +1,31 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class n26 extends xg9 {
-    public final q26 a;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.view.View;
+import java.util.ArrayList;
+public interface n26 {
+    boolean B();
 
-    public n26(q26 q26Var) {
-        this.a = q26Var;
-    }
+    boolean C(int[] iArr);
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.C0();
-    }
+    void K(p07 p07Var, byc bycVar, boolean z, int i, boolean z2, long j);
+
+    boolean O();
+
+    boolean T(int[] iArr);
+
+    void Z(ArrayList arrayList);
+
+    float g();
+
+    int getClassGuid();
+
+    View getFragmentView();
+
+    Activity getParentActivity();
+
+    void u(Bitmap bitmap);
+
+    boolean z();
 }

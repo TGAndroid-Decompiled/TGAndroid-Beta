@@ -1,44 +1,109 @@
 package defpackage;
-public final class ym6 implements Runnable {
-    public final byte a;
-    public final zm6 b;
 
-    public ym6(zm6 zm6Var, byte b) {
-        this.a = b;
-        this.b = zm6Var;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public final class ym6 extends Drawable {
+    public final Bitmap a;
+    public final Paint b = new Paint(2);
+    public long c;
+    public LinearGradient d;
+    public final Matrix e;
+    public float f;
+    public float g;
+    public final xf0 h;
+    public int i;
+    public int j;
+
+    public ym6(xf0 xf0Var, String str, int i, int i2) {
+        Bitmap bitmap;
+        try {
+            Path b = pyb.b(str);
+            bitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            canvas.scale(i / 512.0f, i2 / 512.0f);
+            Paint paint = new Paint();
+            paint.setColor(-1);
+            canvas.drawPath(b, paint);
+        } catch (Exception e) {
+            pj4.g(e, true);
+            bitmap = null;
+        }
+        this.a = bitmap;
+        this.h = xf0Var;
+        this.e = new Matrix();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        zm6 zm6Var = this.b;
-        switch (b) {
-            case 0:
-                an6 an6Var = zm6Var.d;
-                if (zm6Var.b) {
-                    boolean z = an6Var.M;
-                    gb9 gb9Var = an6Var.L;
-                    oj1 oj1Var = an6Var.n;
-                    if (z && System.currentTimeMillis() - zm6Var.a >= 10000) {
-                        oj1Var.setAnimation(gb9Var);
-                        gb9Var.J(0, false, false);
-                        gb9Var.u0 = new ym6(zm6Var, (byte) 1);
-                        oj1Var.d();
-                        zm6Var.a = System.currentTimeMillis();
-                    }
-                    oj1Var.postDelayed(zm6Var.c, 1000L);
-                    return;
-                }
-                return;
-            case 1:
-                bm.f3(new ym6(zm6Var, (byte) 2));
-                return;
-            default:
-                an6 an6Var2 = zm6Var.d;
-                gb9 gb9Var2 = an6Var2.K;
-                gb9Var2.J(0, false, false);
-                an6Var2.n.setAnimation(gb9Var2);
-                return;
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
+            return;
         }
+        int i = j6c.b5;
+        int i2 = j6c.c5;
+        int v0 = j6c.v0(null, i, false);
+        int v02 = j6c.v0(null, i2, false);
+        int i3 = this.i;
+        Paint paint = this.b;
+        Matrix matrix = this.e;
+        if (i3 != v0 || this.j != v02) {
+            this.i = v0;
+            this.j = v02;
+            int x0 = cm.x0(v02, v0);
+            paint.setColor(v02);
+            float M = cm.M(500.0f);
+            this.g = M;
+            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{v02, x0, v02}, new float[]{0.0f, 0.18f, 0.36f}, Shader.TileMode.REPEAT);
+            this.d = linearGradient;
+            linearGradient.setLocalMatrix(matrix);
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            paint.setShader(new ComposeShader(this.d, new BitmapShader(bitmap, tileMode, tileMode), PorterDuff.Mode.MULTIPLY));
+        }
+        Rect bounds = getBounds();
+        canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long abs = Math.abs(this.c - elapsedRealtime);
+        if (abs > 17) {
+            abs = 16;
+        }
+        this.c = elapsedRealtime;
+        this.f = ny6.b((float) abs, this.g, 1800.0f, this.f);
+        while (true) {
+            float f = this.f;
+            float f2 = this.g * 2.0f;
+            if (f >= f2) {
+                this.f = f - f2;
+            } else {
+                matrix.setTranslate(f, 0.0f);
+                this.d.setLocalMatrix(matrix);
+                this.h.invalidate();
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

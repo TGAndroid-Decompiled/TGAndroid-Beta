@@ -1,143 +1,58 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.HashSet;
-import java.util.Set;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class zk0 {
-    public static volatile zk0[] f = new zk0[4];
-    public static final Object[] g = new Object[4];
-    public final int a;
-    public long b;
-    public xk0 c;
-    public final Set d;
-    public boolean e;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+public final class zk0 implements yy6 {
+    public Context a;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            g[i] = new Object();
-        }
+    public zk0(Context context) {
+        this.a = context.getApplicationContext();
     }
 
-    public zk0(int i) {
-        zk0 zk0Var;
-        Exception exc;
-        yk0 yk0Var;
-        this.a = i;
-        SharedPreferences sharedPreferences = oj7.s1(i).a4;
-        this.b = sharedPreferences.getLong("bday_check", 0L);
-        yk0 yk0Var2 = null;
-        String string = sharedPreferences.getString("bday_contacts", null);
-        if (string != null) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                int readInt32 = serializedData.readInt32(true);
-                if (readInt32 != 290452237) {
-                    try {
-                        int i2 = yk0.b;
-                    } catch (Exception e) {
-                        exc = e;
-                        zk0Var = this;
-                        cg4.g(exc, true);
-                        zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                    }
-                } else {
-                    try {
-                        yk0Var2 = new yk0();
-                    } catch (Exception e2) {
-                        zk0Var = this;
-                        exc = e2;
-                        cg4.g(exc, true);
-                        zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                    }
-                }
-                yk0Var = (yk0) TLObject.TLdeserialize(yk0.class, yk0Var2, serializedData, readInt32, true);
-            } catch (Exception e3) {
-                e = e3;
-                zk0Var = this;
-            }
-            if (yk0Var != null && !yk0Var.a.isEmpty()) {
-                ArrayList arrayList = new ArrayList();
-                for (int i3 = 0; i3 < yk0Var.a.size(); i3++) {
-                    arrayList.add(Long.valueOf(((TL_account.TL_contactBirthday) yk0Var.a.get(i3)).contact_id));
-                }
-                zk0Var = this;
-                try {
-                    cm7.a0(i).a.b(new pv6(zk0Var, i, arrayList, yk0Var, (byte) 6));
-                } catch (Exception e4) {
-                    e = e4;
-                    exc = e;
-                    cg4.g(exc, true);
-                    zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                }
-                zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-            }
+    public final v93 a() {
+        Context context = this.a;
+        if (context != null) {
+            ?? obj = new Object();
+            obj.a = gv3.a(fzd.a);
+            v9 v9Var = new v9(context);
+            obj.b = v9Var;
+            obj.c = gv3.a(new bb4(v9Var, new y53(v9Var, (byte) 0), (byte) 15));
+            v9 v9Var2 = obj.b;
+            obj.d = new pf9(v9Var2, (byte) 7);
+            uc9 a = gv3.a(new lu4(obj.d, gv3.a(new y53(v9Var2, (byte) 1)), (byte) 29));
+            obj.e = a;
+            ipf ipfVar = new ipf((byte) 26);
+            v9 v9Var3 = obj.b;
+            e29 e29Var = new e29(v9Var3, a, ipfVar, false, (byte) 8);
+            uc9 uc9Var = obj.a;
+            uc9 uc9Var2 = obj.c;
+            obj.f = gv3.a(new e29(new pp2(uc9Var, uc9Var2, e29Var, a, a, (byte) 4), new igc(v9Var3, uc9Var2, a, e29Var, uc9Var, a, a), new zpa(uc9Var, a, e29Var, a, (byte) 21), false, (byte) 16));
+            return obj;
         }
-        zk0Var = this;
-        zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+        String canonicalName = Context.class.getCanonicalName();
+        throw new IllegalStateException(canonicalName + " must be set");
     }
 
-    public static zk0 a(int i) {
-        zk0 zk0Var;
-        zk0 zk0Var2 = f[i];
-        if (zk0Var2 == null) {
-            synchronized (g[i]) {
-                zk0Var = f[i];
-                if (zk0Var == null) {
-                    zk0[] zk0VarArr = f;
-                    zk0 zk0Var3 = new zk0(i);
-                    zk0VarArr[i] = zk0Var3;
-                    zk0Var = zk0Var3;
-                }
-            }
-            return zk0Var;
+    @Override
+    public final zy6 b(fq fqVar) {
+        Context context;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 31 || ((context = this.a) != null && i >= 28 && context.getPackageManager().hasSystemFeature("com.amazon.hardware.tv_screen"))) {
+            int h = ns7.h(((ew4) fqVar.c).t);
+            v0e.f("DMCodecAdapterFactory", "Creating an asynchronous MediaCodec adapter for track type ".concat(ovc.M(h)));
+            ty tyVar = new ty(new sy(h, (byte) 0), new sy(h, (byte) 1));
+            tyVar.b = true;
+            return tyVar.b(fqVar);
         }
-        return zk0Var2;
+        return new Object().b(fqVar);
     }
 
-    public static boolean d(TLRPC.UserFull userFull) {
-        if (userFull == null || !e(userFull.birthday) || wlc.c(userFull)) {
-            return false;
-        }
-        return true;
+    public final PackageInfo c(int i, String str) {
+        return this.a.getPackageManager().getPackageInfo(str, i);
     }
 
-    public static boolean e(TL_account.TL_birthday tL_birthday) {
-        if (tL_birthday == null) {
-            return false;
-        }
-        Calendar calendar = Calendar.getInstance();
-        int i = calendar.get(5);
-        int i2 = calendar.get(2) + 1;
-        if (tL_birthday.day != i || tL_birthday.month != i2) {
-            return false;
-        }
-        return true;
-    }
-
-    public final xk0 b() {
-        xk0 xk0Var = this.c;
-        if (xk0Var == null || this.d.contains(xk0Var.a)) {
-            return null;
-        }
-        return this.c;
-    }
-
-    public final boolean c(long j) {
-        xk0 xk0Var = this.c;
-        if (xk0Var != null && xk0Var.a(j)) {
-            return true;
-        }
-        TLRPC.UserFull Y1 = oj7.s1(this.a).Y1(j);
-        if (Y1 != null && e(Y1.birthday) && !wlc.c(Y1)) {
-            return true;
-        }
-        return false;
+    public zk0(Context context, boolean z) {
+        this.a = context;
     }
 }

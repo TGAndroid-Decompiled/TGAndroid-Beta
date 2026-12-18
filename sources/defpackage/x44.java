@@ -1,45 +1,75 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class x44 {
-    public final ArrayList a = new ArrayList();
-    public final p54 b;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import android.widget.EditText;
+public final class x44 implements TextWatcher {
+    public final EditText a;
+    public w44 b;
+    public boolean c = true;
 
-    public x44(p54 p54Var) {
-        this.b = p54Var;
+    public x44(EditText editText) {
+        this.a = editText;
     }
 
-    public final void a(String str, boolean z) {
-        p54 p54Var = this.b;
-        int i = p54Var.d1;
-        String x = jo4.x("gif_search_", str, "_");
-        if (!z || !p54Var.m0.containsKey(x)) {
-            String str2 = str;
-            ek1 ek1Var = new ek1(this, str2, z, x, (byte) 5);
-            ArrayList arrayList = this.a;
-            if (z) {
-                arrayList.add(x);
-                cm7.a0(i).N(x, ek1Var);
-                return;
+    public static void a(EditText editText, int i) {
+        int length;
+        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
+            Editable editableText = editText.getEditableText();
+            int selectionStart = Selection.getSelectionStart(editableText);
+            int selectionEnd = Selection.getSelectionEnd(editableText);
+            c34 a = c34.a();
+            if (editableText == null) {
+                length = 0;
+            } else {
+                a.getClass();
+                length = editableText.length();
             }
-            oj7 s1 = oj7.s1(i);
-            TLObject c2 = s1.c2(s1.r3);
-            if (!(c2 instanceof TLRPC.User)) {
-                return;
+            a.e(0, length, editableText);
+            if (selectionStart >= 0) {
+                if (selectionEnd >= 0) {
+                    Selection.setSelection(editableText, selectionStart, selectionEnd);
+                } else {
+                    Selection.setSelection(editableText, selectionStart);
+                }
+            } else if (selectionEnd >= 0) {
+                Selection.setSelection(editableText, selectionEnd);
             }
-            arrayList.add(x);
-            TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-            if (str2 == null) {
-                str2 = "";
-            }
-            tL_messages_getInlineBotResults.query = str2;
-            tL_messages_getInlineBotResults.bot = s1.q1((TLRPC.User) c2);
-            tL_messages_getInlineBotResults.offset = "";
-            tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, ek1Var, 2);
         }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        EditText editText = this.a;
+        if (!editText.isInEditMode() && this.c && c34.j != null && i2 <= i3 && (charSequence instanceof Spannable)) {
+            int b = c34.a().b();
+            if (b != 0) {
+                if (b != 1) {
+                    if (b != 3) {
+                        return;
+                    }
+                } else {
+                    c34.a().e(i, i3 + i, (Spannable) charSequence);
+                    return;
+                }
+            }
+            c34 a = c34.a();
+            w44 w44Var = this.b;
+            if (w44Var == null) {
+                w44Var = new w44(editText);
+                this.b = w44Var;
+            }
+            a.f(w44Var);
+        }
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

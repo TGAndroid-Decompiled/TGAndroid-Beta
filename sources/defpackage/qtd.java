@@ -1,48 +1,56 @@
 package defpackage;
-public final class qtd extends ypd {
-    public static final qtd r = new qtd(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public qtd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+public final class qtd implements bm8, t2e, z4g, qp9 {
+    public static final rxe a(Object obj, Object obj2) {
+        rxe rxeVar = (rxe) obj;
+        rxe rxeVar2 = (rxe) obj2;
+        if (!rxeVar2.isEmpty()) {
+            if (!rxeVar.a) {
+                if (rxeVar.isEmpty()) {
+                    rxeVar = new rxe();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(rxeVar);
+                    linkedHashMap.a = true;
+                    rxeVar = linkedHashMap;
+                }
+            }
+            rxeVar.c();
+            if (!rxeVar2.isEmpty()) {
+                rxeVar.putAll(rxeVar2);
+            }
+        }
+        return rxeVar;
     }
 
     @Override
-    public final Object get(int i) {
-        zif.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public final void accept(Object obj, Object obj2) {
+        n2f n2fVar = (n2f) ((a7g) obj).k();
+        woe woeVar = new woe((TaskCompletionSource) obj2, (byte) 2);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        int i = l7e.a;
+        obtain.writeStrongBinder(woeVar);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            n2fVar.a.transact(1, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
+        }
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 
     @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final Object d(eu9 eu9Var) {
+        return null;
     }
 }

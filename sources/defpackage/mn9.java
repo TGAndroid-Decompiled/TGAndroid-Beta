@@ -1,18 +1,18 @@
 package defpackage;
-public final class mn9 extends y16 {
-    public final jc1 e;
 
-    public mn9(jc1 jc1Var) {
-        this.e = jc1Var;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class mn9 {
+    public void d(Rect rect, View view, RecyclerView recyclerView, zn9 zn9Var) {
+        ((on9) view.getLayoutParams()).a();
+        rect.set(0, 0, 0, 0);
     }
 
-    @Override
-    public final boolean k() {
-        return false;
+    public void f(Canvas canvas, RecyclerView recyclerView) {
     }
 
-    @Override
-    public final void l(Throwable th) {
-        this.e.resumeWith(qjc.a);
+    public void g(Canvas canvas, RecyclerView recyclerView) {
     }
 }

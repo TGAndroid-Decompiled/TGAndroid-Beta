@@ -1,9 +1,3 @@
 package defpackage;
-
-import android.graphics.Point;
-import android.view.Display;
-public abstract class z87 {
-    public static void a(Display display, Point point) {
-        display.getRealSize(point);
-    }
+public final class z87 extends b97 {
 }

@@ -1,4 +1,6 @@
 package defpackage;
-public interface u32 {
-    void c(boolean z);
+
+import android.widget.FrameLayout;
+public abstract class u32 extends FrameLayout {
+    public fa5 a;
 }

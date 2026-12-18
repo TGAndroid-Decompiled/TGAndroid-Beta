@@ -1,70 +1,146 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public abstract class z21 extends i31 {
-    private y21 button;
-    private int childrenMeasuredWidth;
-    cyb resourcesProvider;
-    public x31 timerView;
-    private boolean wrapWidth;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class z21 implements n9d {
+    public Object a = c31.p;
+    public ad1 b;
+    public final a31 c;
 
-    public z21(Context context, cyb cybVar) {
-        super(context, cybVar);
-        this.resourcesProvider = cybVar;
-    }
-
-    public y21 getButton() {
-        return this.button;
+    public z21(a31 a31Var) {
+        this.c = a31Var;
     }
 
     @Override
-    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        y21 y21Var = this.button;
-        if (y21Var != null && view != y21Var) {
-            i2 = ds1.k(12.0f, y21Var.getMeasuredWidth(), i2);
-        }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
-        if (view != this.button) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
+    public final void a(bga bgaVar, int i) {
+        ad1 ad1Var = this.b;
+        if (ad1Var != null) {
+            ad1Var.a(bgaVar, i);
         }
     }
 
-    @Override
-    public void onMeasure(int i, int i2) {
-        this.childrenMeasuredWidth = 0;
-        if (this.wrapWidth) {
-            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
+    public final Object b(w03 w03Var) {
+        yl1 yl1Var;
+        yl1 yl1Var2;
+        Object obj = this.a;
+        boolean z = true;
+        if (obj == c31.p || obj == c31.l) {
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = a31.f;
+            a31 a31Var = this.c;
+            yl1 yl1Var3 = (yl1) atomicReferenceFieldUpdater.get(a31Var);
+            while (true) {
+                if (a31Var.s()) {
+                    this.a = c31.l;
+                    Throwable k = a31Var.k();
+                    if (k == null) {
+                        z = false;
+                    } else {
+                        int i = z7b.a;
+                        throw k;
+                    }
+                } else {
+                    long andIncrement = a31.c.getAndIncrement(a31Var);
+                    long j = c31.b;
+                    long j2 = andIncrement / j;
+                    int i2 = (int) (andIncrement % j);
+                    if (yl1Var3.d != j2) {
+                        yl1 h = a31Var.h(j2, yl1Var3);
+                        if (h != null) {
+                            yl1Var = h;
+                        } else {
+                            continue;
+                        }
+                    } else {
+                        yl1Var = yl1Var3;
+                    }
+                    Object C = a31Var.C(yl1Var, i2, andIncrement, null);
+                    cv3 cv3Var = c31.m;
+                    if (C != cv3Var) {
+                        cv3 cv3Var2 = c31.o;
+                        if (C == cv3Var2) {
+                            if (andIncrement < a31Var.o()) {
+                                yl1Var.b();
+                            }
+                            yl1Var3 = yl1Var;
+                        } else if (C == c31.n) {
+                            ad1 a = dhe.a(wbf.a(w03Var));
+                            try {
+                                this.b = a;
+                                Object C2 = a31Var.C(yl1Var, i2, andIncrement, this);
+                                if (C2 == cv3Var) {
+                                    a(yl1Var, i2);
+                                } else {
+                                    if (C2 == cv3Var2) {
+                                        if (andIncrement < a31Var.o()) {
+                                            yl1Var.b();
+                                        }
+                                        yl1 yl1Var4 = (yl1) a31.f.get(a31Var);
+                                        while (true) {
+                                            if (a31Var.s()) {
+                                                ad1 ad1Var = this.b;
+                                                ad1Var.getClass();
+                                                this.b = null;
+                                                this.a = c31.l;
+                                                Throwable k2 = a31Var.k();
+                                                if (k2 == null) {
+                                                    ad1Var.resumeWith(Boolean.FALSE);
+                                                } else {
+                                                    ad1Var.resumeWith(new cu9(k2));
+                                                }
+                                            } else {
+                                                long andIncrement2 = a31.c.getAndIncrement(a31Var);
+                                                long j3 = c31.b;
+                                                long j4 = andIncrement2 / j3;
+                                                int i3 = (int) (andIncrement2 % j3);
+                                                if (yl1Var4.d != j4) {
+                                                    yl1 h2 = a31Var.h(j4, yl1Var4);
+                                                    if (h2 != null) {
+                                                        yl1Var2 = h2;
+                                                    } else {
+                                                        continue;
+                                                    }
+                                                } else {
+                                                    yl1Var2 = yl1Var4;
+                                                }
+                                                C2 = a31Var.C(yl1Var2, i3, andIncrement2, this);
+                                                bga bgaVar = yl1Var2;
+                                                if (C2 == c31.m) {
+                                                    a(bgaVar, i3);
+                                                    break;
+                                                } else if (C2 == c31.o) {
+                                                    if (andIncrement2 < a31Var.o()) {
+                                                        bgaVar.b();
+                                                    }
+                                                    yl1Var4 = bgaVar;
+                                                } else if (C2 != c31.n) {
+                                                    bgaVar.b();
+                                                } else {
+                                                    throw new IllegalStateException("unexpected");
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        yl1Var.b();
+                                    }
+                                    this.a = C2;
+                                    this.b = null;
+                                    a.A(Boolean.TRUE, null);
+                                }
+                                return a.q();
+                            } catch (Throwable th) {
+                                a.z();
+                                throw th;
+                            }
+                        } else {
+                            yl1Var.b();
+                            this.a = C;
+                        }
+                    } else {
+                        wzb.b("unreachable");
+                        return null;
+                    }
+                }
+            }
         }
-        super.onMeasure(i, i2);
-        if (this.button != null && View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
-        }
-    }
-
-    public void setButton(y21 y21Var) {
-        y21 y21Var2 = this.button;
-        if (y21Var2 != null) {
-            removeCallback(y21Var2);
-            removeView(this.button);
-        }
-        this.button = y21Var;
-        if (y21Var != null) {
-            addCallback(y21Var);
-            addView(y21Var, 0, l3f.h(-2.0f, -2.0f, 8388629));
-        }
-    }
-
-    public void setTimer() {
-        x31 x31Var = new x31(getContext(), this.resourcesProvider);
-        this.timerView = x31Var;
-        x31Var.b = 5000L;
-        addView(x31Var, l3f.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
-    }
-
-    public void setWrapWidth() {
-        this.wrapWidth = true;
+        return Boolean.valueOf(z);
     }
 }

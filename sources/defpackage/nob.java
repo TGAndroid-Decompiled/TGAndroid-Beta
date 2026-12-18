@@ -1,21 +1,38 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.text.StaticLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class nob {
-    public final EditTextBoldCursor a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public StaticLayout d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public float h;
-    public float i;
-    public ValueAnimator j;
+import android.content.Context;
+import android.view.View;
+public final class nob extends xl8 {
+    public final oob J3;
 
-    public nob(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    public nob(oob oobVar, Context context, kub kubVar, vl8 vl8Var, y93 y93Var) {
+        super(context, kubVar, vl8Var, y93Var);
+        this.J3 = oobVar;
+    }
+
+    @Override
+    public final void invalidate() {
+        if (wt5.c) {
+            wt5.b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
+
+    @Override
+    public final boolean w0() {
+        if (getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.J3.f.getCurrentItem()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (wt5.c) {
+            wt5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
     }
 }

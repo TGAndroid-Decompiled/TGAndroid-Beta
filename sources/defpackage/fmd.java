@@ -1,37 +1,10 @@
 package defpackage;
+public final class fmd {
+    public final rld a;
+    public final int b;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class fmd extends b65 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof eld) {
-            return (eld) queryLocalInterface;
-        }
-        return new eld(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public fmd(rld rldVar, int i) {
+        this.a = rldVar;
+        this.b = i;
     }
 }

@@ -1,18 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-public abstract class yu1 extends gg9 implements kgb {
-    public final gw1 g3;
+import org.telegram.tgnet.TLRPC;
+public final class yu1 extends js8 {
+    public final zw1 a;
 
-    public yu1(gw1 gw1Var, Context context, ew1 ew1Var) {
-        super(context, ew1Var);
-        this.g3 = gw1Var;
+    public yu1(zw1 zw1Var) {
+        this.a = zw1Var;
     }
 
     @Override
-    public final void b(int[] iArr) {
-        gw1 gw1Var = this.g3;
-        iArr[0] = ((int) gw1Var.R9) - bm.M(4.0f);
-        iArr[1] = ss9.f(3.0f, gw1Var.A0.getPaddingBottom(), gw1Var.A0.getMeasuredHeight());
+    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.i7(ug7Var, fileLocation, i, z, false);
     }
 }

@@ -1,18 +1,13 @@
 package defpackage;
-public interface nwf {
-    void a(Object obj);
 
-    boolean b(puf pufVar, puf pufVar2);
-
-    void c(Object obj, Object obj2);
-
-    int d(puf pufVar);
-
-    int e(puf pufVar);
-
-    boolean f(Object obj);
-
-    void g(Object obj, vle vleVar);
-
-    puf zzc();
+import sun.misc.Unsafe;
+public abstract class nwf {
+    public static boolean a(Unsafe unsafe, v1g v1gVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(v1gVar, j, obj, obj2)) {
+            if (unsafe.getObject(v1gVar, j) != obj && unsafe.getObject(v1gVar, j) != obj) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

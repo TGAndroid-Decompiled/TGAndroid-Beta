@@ -1,10 +1,18 @@
 package defpackage;
-public interface eb4 {
-    public static final cif v = new cif((byte) 19);
+public final class eb4 {
+    public final ab4[] a;
+    public final long[] b;
+    public final String c;
+    public final String d;
 
-    void C();
+    public eb4(String str, String str2, long[] jArr, ab4[] ab4VarArr) {
+        this.c = str;
+        this.d = str2;
+        this.b = jArr;
+        this.a = ab4VarArr;
+    }
 
-    hcc m0(int i, int i2);
-
-    void w0(a8a a8aVar);
+    public final String a() {
+        return this.c + "/" + this.d;
+    }
 }

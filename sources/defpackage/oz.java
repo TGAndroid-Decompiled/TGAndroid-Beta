@@ -1,88 +1,10 @@
 package defpackage;
 
-import java.util.Map;
-public final class oz implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public pz c;
+import org.telegram.messenger.ImageReceiver;
+public interface oz {
+    void a(ei9 ei9Var);
 
-    public final Object clone() {
-        try {
-            return (oz) super.clone();
-        } catch (CloneNotSupportedException e) {
-            vrb.c(e);
-            return null;
-        }
-    }
+    void b(ImageReceiver imageReceiver);
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && oz.class == obj.getClass()) {
-            oz ozVar = (oz) obj;
-            String str = this.a;
-            String str2 = ozVar.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
-            }
-            String str3 = this.b;
-            String str4 = ozVar.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        String str = this.a;
-        int i2 = 0;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i3 = i * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i3 + i2;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        pz pzVar = this.c;
-        String str3 = this.a;
-        int h = pzVar.h(str3);
-        String str4 = "";
-        if (h != -1 && (str = pzVar.c[h]) != null) {
-            str4 = str;
-        }
-        int h2 = pzVar.h(str3);
-        if (h2 != -1) {
-            pzVar.c[h2] = str2;
-        }
-        this.b = str2;
-        return str4;
-    }
+    void c(ImageReceiver imageReceiver);
 }

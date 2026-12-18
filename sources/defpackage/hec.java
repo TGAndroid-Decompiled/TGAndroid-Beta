@@ -1,30 +1,22 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class hec extends nza {
-    public final lp3 V;
-    public final kec W;
-
-    public hec(kec kecVar, Context context) {
-        super(context);
-        this.W = kecVar;
-        this.V = new lp3((byte) 8);
+public enum hec extends lfc {
+    public hec() {
+        super("MarkupDeclarationOpen", 43);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M = bm.M(8.0f) + this.W.d.getWidth();
-        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - M, getHeight(), 255, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        rza.a(canvas, getLayout());
-        canvas.restore();
-        RectF rectF = bm.P;
-        rectF.set((getWidth() - M) - bm.M(24.0f), 0.0f, getWidth() - M, getHeight());
-        this.V.q(canvas, rectF, 2, 1.0f);
-        canvas.restore();
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        if (qm1Var.k("--")) {
+            vccVar.n.s();
+            vccVar.c = lfc.l0;
+        } else if (qm1Var.l("DOCTYPE")) {
+            vccVar.c = lfc.r0;
+        } else if (qm1Var.k("[CDATA[")) {
+            vccVar.e();
+            vccVar.c = lfc.H0;
+        } else {
+            vccVar.m(this);
+            vccVar.a(lfc.j0);
+        }
     }
 }

@@ -1,16 +1,6 @@
 package defpackage;
-
-import android.os.Build;
-public abstract class arf {
-    public static final int a;
-
-    static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
-        }
-        a = i;
+public final class arf extends IllegalArgumentException {
+    public arf(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.arf.<init>(int, int):void");
     }
 }

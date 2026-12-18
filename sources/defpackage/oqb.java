@@ -1,367 +1,242 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FilterInputStream;
-import java.io.InputStream;
-import java.io.StringReader;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.regex.Pattern;
-import javax.xml.parsers.SAXParserFactory;
-import org.telegram.messenger.a;
-import org.xml.sax.Attributes;
-import org.xml.sax.InputSource;
-import org.xml.sax.XMLReader;
-public abstract class oqb {
-    public static final double[] a = new double[128];
-    public static final Pattern b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class oqb extends k01 implements r18 {
+    public md4 R1;
+    public final nz3 S1;
+    public final nz3 T1;
+    public final FrameLayout U1;
+    public final f71 V1;
+    public boolean W1;
+    public boolean X1;
+    public cd5 Y1;
+    public long Z1;
+    public TLRPC.WebPage a2;
+    public boolean b2;
+    public int c2;
+    public String d2;
+    public final kqb e2;
+    public Pattern f2;
+    public boolean g2;
+    public boolean h2;
+    public boolean i2;
 
-    static {
-        int i = 0;
-        while (true) {
-            double[] dArr = a;
-            if (i < 128) {
-                dArr[i] = Math.pow(10.0d, i);
-                i++;
+    public oqb(Context context, yv5 yv5Var, gtb gtbVar, cd5 cd5Var) {
+        super(context, null, true, true, 2, yv5Var);
+        this.e2 = new kqb(this, (byte) 0);
+        this.Y1 = cd5Var;
+        D();
+        O0();
+        this.B1 = cm.M(4.0f);
+        this.C1 = cm.M(-15.0f);
+        nz3 nz3Var = new nz3(context, on6.M0(2131744153, null), true, false, -1, yv5Var);
+        this.S1 = nz3Var;
+        nz3Var.d(new kqb(this, (byte) 1));
+        mz3 mz3Var = nz3Var.d;
+        mz3Var.setHandlesColor(-12476440);
+        mz3Var.setCursorColor(-11230757);
+        mz3Var.setText("https://");
+        mz3Var.setSelection(8);
+        TextView textView = new TextView(getContext());
+        textView.setTextSize(1, 12.0f);
+        textView.setTypeface(cm.o());
+        textView.setText(on6.M0(2131747041, null));
+        textView.setPadding(cm.M(10.0f), 0, cm.M(10.0f), 0);
+        textView.setGravity(17);
+        int i = j6c.i6;
+        int u0 = j6c.u0(i, this.K0);
+        m7c.X(textView, i, yv5Var);
+        int M = cm.M(6.0f);
+        int p1 = j6c.p1(0.12f, u0);
+        int p12 = j6c.p1(0.15f, u0);
+        w2a g0 = j6c.g0(M, M, M, M, p1, p12, p12);
+        i7c K = m7c.K(0.12f, i);
+        i7c K2 = m7c.K(0.15f, i);
+        textView.setBackground(g0);
+        m7c.j(textView, g0, K, K2, yv5Var);
+        nkf.b(textView, 0.1f, 1.5f);
+        nz3Var.addView(textView, zdf.d(-2, 26.0f, 21, 0.0f, 4.0f, 24.0f, 3.0f));
+        hob hobVar = new hob(this, textView, (byte) 7);
+        textView.setOnClickListener(new g59(this, hobVar, (byte) 28));
+        hobVar.run();
+        mz3Var.addTextChangedListener(new h00(this, hobVar, (byte) 14));
+        nz3 nz3Var2 = new nz3(context, on6.M0(2131744157, null), true, false, -1, yv5Var);
+        this.T1 = nz3Var2;
+        nz3Var2.d(new kqb(this, (byte) 1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.U1 = frameLayout;
+        f71 f71Var = new f71(yv5Var, context, true);
+        this.V1 = f71Var;
+        f71Var.i(on6.M0(2131744166, null), false, true);
+        f71Var.setOnClickListener(new jqb(this, (byte) 1));
+        f71Var.setEnabled(V0(nz3Var.getText().toString()));
+        frameLayout.addView(f71Var, zdf.d(-1, 48.0f, 119, 10.0f, 10.0f, 10.0f, 10.0f));
+        this.t1 = 0.2f;
+        this.H1 = true;
+        this.R0 = true;
+        this.S0 = true;
+        lqb lqbVar = new lqb(this);
+        lqbVar.m = false;
+        lqbVar.C = false;
+        lqbVar.o(i83.h);
+        lqbVar.n(350L);
+        this.m1.setItemAnimator(lqbVar);
+        bn9 bn9Var = this.m1;
+        int i2 = this.v0;
+        bn9Var.setPadding(i2, 0, i2, 0);
+        this.m1.setOnItemClickListener(new js((r18) this, context, (Object) gtbVar, (byte) 5));
+        md4 md4Var = this.R1;
+        if (md4Var != null) {
+            md4Var.O(false);
+        }
+    }
+
+    public static boolean W0(TLRPC.WebPage webPage) {
+        if (!(webPage instanceof TLRPC.TL_webPagePending)) {
+            if (!TextUtils.isEmpty(webPage.title) || !TextUtils.isEmpty(webPage.description)) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final an9 B0(bn9 bn9Var) {
+        md4 md4Var = new md4(this.m1, getContext(), this.a, 0, true, new bhb(this, (byte) 2), this.K0, (byte) 1);
+        this.R1 = md4Var;
+        return md4Var;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return on6.M0(2131744163, null);
+    }
+
+    public final void T0(String str) {
+        if (str == null || TextUtils.equals(str, this.d2)) {
+            return;
+        }
+        this.d2 = str;
+        boolean V0 = V0(str);
+        kqb kqbVar = this.e2;
+        cm.r(kqbVar);
+        boolean z = this.b2;
+        if (V0) {
+            if (!z || this.a2 != null) {
+                this.b2 = true;
+                this.a2 = null;
+                md4 md4Var = this.R1;
+                if (md4Var != null) {
+                    md4Var.O(true);
+                }
+            }
+            cm.g3(kqbVar, 700L);
+        } else if (z || this.a2 != null) {
+            this.b2 = false;
+            this.a2 = null;
+            if (this.c2 != 0) {
+                ConnectionsManager.getInstance(this.a).cancelRequest(this.c2, true);
+                this.c2 = 0;
+            }
+            md4 md4Var2 = this.R1;
+            if (md4Var2 != null) {
+                md4Var2.O(true);
+            }
+        }
+        this.V1.setEnabled(V0);
+    }
+
+    public final void U0() {
+        this.b2 = false;
+        this.a2 = null;
+        if (this.c2 != 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.c2, true);
+            this.c2 = 0;
+        }
+        md4 md4Var = this.R1;
+        if (md4Var != null) {
+            md4Var.O(true);
+        }
+    }
+
+    public final boolean V0(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return false;
+        }
+        Pattern pattern = this.f2;
+        if (pattern == null) {
+            pattern = Pattern.compile("((https?)://|(www|ftp)\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)+([/?]?.+)");
+            this.f2 = pattern;
+        }
+        return pattern.matcher(str).find();
+    }
+
+    public final void X0() {
+        String str;
+        if (!this.V1.h0) {
+            return;
+        }
+        if (this.Y1 != null) {
+            di6 di6Var = new di6();
+            di6Var.c = this.S1.d.getText().toString();
+            if (this.g2) {
+                str = this.T1.d.getText().toString();
             } else {
-                b = Pattern.compile("(?<=\\))\\s*(?=[A-Za-z])");
-                return;
+                str = null;
             }
+            di6Var.b = str;
+            di6Var.d = this.a2;
+            di6Var.e = this.i2;
+            di6Var.f = this.h2;
+            this.Y1.a(di6Var);
+            this.Y1 = null;
         }
+        dismiss();
     }
 
-    public static String a(byte[] bArr) {
-        try {
-            StringBuilder sb = new StringBuilder(bArr.length << 1);
-            sb.append('M');
-            for (byte b2 : bArr) {
-                int i = b2 & 255;
-                if (i >= 192) {
-                    sb.append("AACAAAAHAAALMAAAQASTAVAAAZaacaaaahaaalmaaaqastava.az0123456789-,".charAt(i - 192));
-                } else {
-                    if (i >= 128) {
-                        sb.append(',');
-                    } else if (i >= 64) {
-                        sb.append('-');
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v18.y0 && this.Z1 != 0) {
+            cu6 cu6Var = (cu6) objArr[0];
+            for (int i3 = 0; i3 < cu6Var.m(); i3++) {
+                TLRPC.WebPage webPage = (TLRPC.WebPage) cu6Var.n(i3);
+                if (webPage != null && this.Z1 == webPage.id) {
+                    if (W0(webPage)) {
+                        webPage = null;
                     }
-                    sb.append(b2 & 63);
-                }
-            }
-            sb.append('z');
-            return sb.toString();
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return "";
-        }
-    }
-
-    public static android.graphics.Path b(java.lang.String r50) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oqb.b(java.lang.String):android.graphics.Path");
-    }
-
-    public static Bitmap c(float f, int i, int i2, int i3, int i4, int i5) {
-        try {
-            InputStream openRawResource = a.b.getResources().openRawResource(i);
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            lqb lqbVar = new lqb(i2, i3, Integer.valueOf(i4), false, f, i5);
-            xMLReader.setContentHandler(lqbVar);
-            xMLReader.parse(new InputSource(openRawResource));
-            Bitmap bitmap = lqbVar.b;
-            if (openRawResource != null) {
-                openRawResource.close();
-            }
-            return bitmap;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return null;
-        }
-    }
-
-    public static Bitmap d(int i, int i2, int i3, int i4) {
-        return c(1.0f, i, i2, i3, i4, 1);
-    }
-
-    public static Bitmap e(int i, int i2, String str) {
-        try {
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            lqb lqbVar = new lqb(i, i2, null, false);
-            xMLReader.setContentHandler(lqbVar);
-            xMLReader.parse(new InputSource(new StringReader(str)));
-            return lqbVar.b;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return null;
-        }
-    }
-
-    public static Bitmap f(FilterInputStream filterInputStream, int i, int i2) {
-        try {
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            lqb lqbVar = new lqb(i, i2, null, false);
-            xMLReader.setContentHandler(lqbVar);
-            xMLReader.parse(new InputSource(filterInputStream));
-            return lqbVar.b;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return null;
-        }
-    }
-
-    public static nqb g(int i, Integer num) {
-        try {
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            lqb lqbVar = new lqb(0, 0, num, true);
-            xMLReader.setContentHandler(lqbVar);
-            xMLReader.parse(new InputSource(a.b.getResources().openRawResource(i)));
-            return lqbVar.c;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return null;
-        }
-    }
-
-    public static nqb h(String str) {
-        try {
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            lqb lqbVar = new lqb(0, 0, null, true);
-            xMLReader.setContentHandler(lqbVar);
-            xMLReader.parse(new InputSource(new StringReader(str)));
-            return lqbVar.c;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return null;
-        }
-    }
-
-    public static nqb i(int i, int i2, Path path) {
-        try {
-            nqb nqbVar = new nqb();
-            nqbVar.a.add(path);
-            nqbVar.b.put(path, new Paint(1));
-            nqbVar.e = i;
-            nqbVar.f = i2;
-            return nqbVar;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return null;
-        }
-    }
-
-    public static Float j(String str, Attributes attributes) {
-        String k = k(str, attributes);
-        if (k == null) {
-            return null;
-        }
-        if (k.endsWith("px")) {
-            k = zu2.l(2, 0, k);
-        } else if (k.endsWith("mm")) {
-            return null;
-        }
-        return Float.valueOf(Float.parseFloat(k));
-    }
-
-    public static String k(String str, Attributes attributes) {
-        int length = attributes.getLength();
-        for (int i = 0; i < length; i++) {
-            if (attributes.getLocalName(i).equals(str)) {
-                return attributes.getValue(i);
-            }
-        }
-        return null;
-    }
-
-    public static lqb l(File file, int i, int i2, boolean z) {
-        Integer num;
-        try {
-            FileInputStream fileInputStream = new FileInputStream(file);
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            if (z) {
-                num = -1;
-            } else {
-                num = null;
-            }
-            lqb lqbVar = new lqb(i, i2, num, false);
-            if (!z) {
-                lqbVar.F = true;
-            }
-            xMLReader.setContentHandler(lqbVar);
-            xMLReader.parse(new InputSource(fileInputStream));
-            fileInputStream.close();
-            return lqbVar;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return null;
-        }
-    }
-
-    public static zq7 m(String str) {
-        int length = str.length();
-        ArrayList arrayList = new ArrayList();
-        int i = 0;
-        boolean z = false;
-        for (int i2 = 1; i2 < length; i2++) {
-            if (z) {
-                z = false;
-            } else {
-                char charAt = str.charAt(i2);
-                switch (charAt) {
-                    case '\t':
-                    case '\n':
-                    case ' ':
-                    case ',':
-                    case '-':
-                        if (charAt == '-' && str.charAt(i2 - 1) == 'e') {
-                            break;
-                        } else {
-                            String substring = str.substring(i, i2);
-                            if (substring.trim().length() > 0) {
-                                arrayList.add(Float.valueOf(Float.parseFloat(substring)));
-                                if (charAt == '-') {
-                                    i = i2;
-                                    break;
-                                } else {
-                                    i = i2 + 1;
-                                    z = true;
-                                    break;
-                                }
-                            } else {
-                                i++;
-                                continue;
-                            }
-                        }
-                    case ')':
-                    case 'A':
-                    case 'C':
-                    case 'H':
-                    case 'L':
-                    case 'M':
-                    case 'Q':
-                    case 'S':
-                    case 'T':
-                    case 'V':
-                    case 'Z':
-                    case 'a':
-                    case 'c':
-                    case 'h':
-                    case 'l':
-                    case 'm':
-                    case 'q':
-                    case 's':
-                    case 't':
-                    case 'v':
-                    case 'z':
-                        String substring2 = str.substring(i, i2);
-                        if (substring2.trim().length() > 0) {
-                            arrayList.add(Float.valueOf(Float.parseFloat(substring2)));
-                        }
-                        return new zq7(arrayList);
+                    this.a2 = webPage;
+                    this.b2 = false;
+                    this.Z1 = 0L;
+                    md4 md4Var = this.R1;
+                    if (md4Var != null) {
+                        md4Var.O(true);
+                        return;
+                    }
+                    return;
                 }
             }
         }
-        String substring3 = str.substring(i);
-        if (substring3.length() > 0) {
-            try {
-                arrayList.add(Float.valueOf(Float.parseFloat(substring3)));
-            } catch (NumberFormatException unused) {
-            }
-        }
-        return new zq7(arrayList);
     }
 
-    public static Matrix n(String str) {
-        List<String> list;
-        Matrix matrix;
-        Matrix matrix2;
-        Matrix matrix3 = new Matrix();
-        if (str == null) {
-            list = Collections.EMPTY_LIST;
-        } else {
-            String trim = str.trim();
-            if (trim.isEmpty()) {
-                list = Collections.EMPTY_LIST;
-            } else {
-                String[] split = b.split(trim);
-                ArrayList arrayList = new ArrayList(split.length);
-                for (String str2 : split) {
-                    String trim2 = str2.trim();
-                    if (!trim2.isEmpty()) {
-                        arrayList.add(trim2);
-                    }
-                }
-                list = arrayList;
-            }
-        }
-        for (String str3 : list) {
-            float f = 0.0f;
-            if (str3.startsWith("matrix(")) {
-                ArrayList arrayList2 = m(str3.substring(7)).b;
-                if (arrayList2.size() == 6) {
-                    matrix = new Matrix();
-                    matrix.setValues(new float[]{((Float) arrayList2.get(0)).floatValue(), ((Float) arrayList2.get(2)).floatValue(), ((Float) arrayList2.get(4)).floatValue(), ((Float) arrayList2.get(1)).floatValue(), ((Float) arrayList2.get(3)).floatValue(), ((Float) arrayList2.get(5)).floatValue(), 0.0f, 0.0f, 1.0f});
-                }
-                matrix = null;
-            } else if (str3.startsWith("translate(")) {
-                ArrayList arrayList3 = m(str3.substring(10)).b;
-                if (arrayList3.size() > 0) {
-                    float floatValue = ((Float) arrayList3.get(0)).floatValue();
-                    if (arrayList3.size() > 1) {
-                        f = ((Float) arrayList3.get(1)).floatValue();
-                    }
-                    matrix2 = new Matrix();
-                    matrix2.postTranslate(floatValue, f);
-                    matrix = matrix2;
-                }
-                matrix = null;
-            } else {
-                if (str3.startsWith("scale(")) {
-                    ArrayList arrayList4 = m(str3.substring(6)).b;
-                    if (arrayList4.size() > 0) {
-                        float floatValue2 = ((Float) arrayList4.get(0)).floatValue();
-                        if (arrayList4.size() > 1) {
-                            f = ((Float) arrayList4.get(1)).floatValue();
-                        }
-                        matrix2 = new Matrix();
-                        matrix2.postScale(floatValue2, f);
-                        matrix = matrix2;
-                    }
-                } else if (str3.startsWith("skewX(")) {
-                    ArrayList arrayList5 = m(str3.substring(6)).b;
-                    if (arrayList5.size() > 0) {
-                        float floatValue3 = ((Float) arrayList5.get(0)).floatValue();
-                        matrix = new Matrix();
-                        matrix.postSkew((float) Math.tan(floatValue3), 0.0f);
-                    }
-                } else if (str3.startsWith("skewY(")) {
-                    ArrayList arrayList6 = m(str3.substring(6)).b;
-                    if (arrayList6.size() > 0) {
-                        float floatValue4 = ((Float) arrayList6.get(0)).floatValue();
-                        matrix = new Matrix();
-                        matrix.postSkew(0.0f, (float) Math.tan(floatValue4));
-                    }
-                } else if (str3.startsWith("rotate(")) {
-                    ArrayList arrayList7 = m(str3.substring(7)).b;
-                    if (arrayList7.size() > 0) {
-                        matrix = new Matrix();
-                        float floatValue5 = ((Float) arrayList7.get(0)).floatValue();
-                        if (arrayList7.size() > 2) {
-                            matrix.postRotate(floatValue5, ((Float) arrayList7.get(1)).floatValue(), ((Float) arrayList7.get(2)).floatValue());
-                        } else {
-                            matrix.postRotate(floatValue5);
-                        }
-                    }
-                }
-                matrix = null;
-            }
-            if (matrix != null) {
-                matrix3.preConcat(matrix);
-            }
-        }
-        return matrix3;
+    @Override
+    public final void dismiss() {
+        cm.w1(this.S1.d);
+        cm.w1(this.T1.d);
+        super.dismiss();
+        v18.f(this.a).n(this, v18.y0);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        v18.f(this.a).b(this, v18.y0);
+        cm.g3(new kqb(this, (byte) 2), 150L);
     }
 }

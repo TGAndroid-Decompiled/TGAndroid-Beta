@@ -1,235 +1,245 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
+import android.animation.ValueAnimator;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_aicompose;
-public final class f0 extends wz0 implements qv7 {
-    public final TL_aicompose.AiComposeTone O1;
-    public final uc P1;
-    public final ImageView Q1;
-    public final FrameLayout R1;
-    public final TextView S1;
-    public final TextView T1;
-    public final FrameLayout U1;
-    public final FrameLayout V1;
-    public final o61 W1;
-    public vjc X1;
-    public int Y1;
-    public final TL_aicompose.aiComposeToneExample[] Z1;
-    public int a2;
+import java.util.Iterator;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class f0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    public f0(Context context, TL_aicompose.AiComposeTone aiComposeTone, cyb cybVar) {
-        super(context, null, false, false, 2, cybVar);
-        int i;
-        this.Y1 = 0;
-        uc Q1 = oj7.s1(this.a).Q1();
-        this.P1 = Q1;
-        Q1.b();
-        this.O1 = aiComposeTone;
-        TL_aicompose.aiComposeToneExample[] aicomposetoneexampleArr = new TL_aicompose.aiComposeToneExample[oj7.s1(this.a).n4.c0.f()];
-        this.Z1 = aicomposetoneexampleArr;
-        if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
-            aicomposetoneexampleArr[0] = ((TL_aicompose.TL_aiComposeTone) aiComposeTone).example_english;
-        }
-        ImageView imageView = new ImageView(context);
-        this.Q1 = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131231275);
-        int i2 = gyb.A6;
-        izb.s(imageView, i2, cybVar, PorterDuff.Mode.SRC_ATOP);
-        zv9 c0 = gyb.c0(gyb.p1(0.1f, gyb.u0(i2, this.H0)), 1, -1);
-        ezb K = izb.K(0.1f, i2);
-        imageView.setBackground(c0);
-        izb.j(imageView, c0, null, K, cybVar);
-        this.b.addView(imageView, l3f.d(54, 54.0f, 53, 0.0f, 0.0f, 8.0f, 0.0f));
-        v9f.b(imageView, 0.1f, 1.5f);
-        imageView.setOnClickListener(new b0(this, (byte) 0));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.R1 = frameLayout;
-        frameLayout.setClipToPadding(false);
-        frameLayout.setClipChildren(false);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        int M = bm.M(100.0f);
-        int i3 = gyb.X5;
-        ShapeDrawable H = gyb.H(M, gyb.u0(i3, cybVar));
-        ezb M2 = izb.M(i3);
-        frameLayout2.setBackground(H);
-        izb.j(frameLayout2, H, M2, null, cybVar);
-        frameLayout.addView(frameLayout2, l3f.d(100, 100.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
-        mf0 mf0Var = new mf0(context);
-        mf0Var.setAnimatedEmojiDrawable(new qm(4, this.a, aiComposeTone.emoji_id));
-        frameLayout2.addView(mf0Var, l3f.e(64, 64, 17));
-        TextView textView = new TextView(context);
-        this.S1 = textView;
-        zu2.s(textView, i2, cybVar, 1, 20.0f);
-        textView.setGravity(17);
-        textView.setText(aiComposeTone.title);
-        TextView textView2 = new TextView(context);
-        this.T1 = textView2;
-        izb.X(textView2, i2, cybVar);
-        textView2.setTextSize(1, 14.0f);
-        ss9.p(textView2, 17, null, 2131754963);
-        this.k1.setTitle(aiComposeTone.title);
-        int i4 = gyb.U6;
-        this.a0 = i4;
-        o0(gyb.u0(i4, this.H0));
-        gg9 gg9Var = this.j1;
-        int i5 = this.s0;
-        gg9Var.setPadding(i5, 0, i5, bm.M(66.0f));
-        this.j1.setClipToPadding(false);
-        this.j1.y1();
-        this.j1.setOnItemClickListener(new u(this, (byte) 1));
-        this.B1 = false;
-        this.A1 = bm.M(36.0f);
-        this.q1 = 0.35f;
-        this.E1 = true;
-        e0 e0Var = new e0(this);
-        e0Var.m = false;
-        e0Var.C = false;
-        e0Var.o(f73.h);
-        e0Var.n(350L);
-        this.j1.setItemAnimator(e0Var);
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        this.U1 = frameLayout3;
-        frameLayout3.setPadding(bm.M(16.0f), bm.M(6.0f), bm.M(16.0f), bm.M(12.0f));
-        frameLayout3.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{gyb.p1(0.0f, gyb.u0(i4, this.H0)), gyb.u0(i4, this.H0), gyb.u0(i4, this.H0)}));
-        FrameLayout.LayoutParams e = l3f.e(-1, -2, 80);
-        int i6 = e.leftMargin;
-        int i7 = this.s0;
-        e.leftMargin = i6 + i7;
-        e.rightMargin += i7;
-        this.b.addView(frameLayout3, e);
-        FrameLayout frameLayout4 = new FrameLayout(context);
-        this.V1 = frameLayout4;
-        FrameLayout.LayoutParams d = l3f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 60.0f);
-        int i8 = d.leftMargin;
-        int i9 = this.s0;
-        d.leftMargin = i8 + i9;
-        d.rightMargin += i9;
-        this.b.addView(frameLayout4, d);
-        o61 i10 = n4c.i(24, cybVar, context, true);
-        this.W1 = i10;
-        if (T0()) {
-            i = 2131754977;
-        } else {
-            i = 2131755002;
-        }
-        i10.setText(ki6.M0(i, null));
-        i10.setOnClickListener(new c0(this, aiComposeTone, cybVar, (byte) 0));
-        frameLayout3.addView(i10, l3f.e(-1, 48, 119));
-        this.X1.O(false);
-    }
-
-    public static SpannableStringBuilder U0() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        for (int i = 0; i < 5; i++) {
-            if (i > 0) {
-                spannableStringBuilder.append((CharSequence) "\n");
-            }
-            int M = bm.M((int) (Math.random() * 50.0d));
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) ki6.M0(2131748497, null));
-            th6 th6Var = new th6(null, M, 0, null);
-            th6Var.f = bm.M(6.0f);
-            th6Var.h = 0.5f;
-            th6Var.n = true;
-            spannableStringBuilder.setSpan(th6Var, length, spannableStringBuilder.length(), 33);
-        }
-        return spannableStringBuilder;
+    public f0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final fg9 B0(gg9 gg9Var) {
-        vjc vjcVar = new vjc(gg9Var, getContext(), this.a, 0, true, new c(this, (byte) 1), this.H0);
-        this.X1 = vjcVar;
-        vjcVar.r = false;
-        return vjcVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        TL_aicompose.AiComposeTone aiComposeTone = this.O1;
-        if (aiComposeTone == null) {
-            return "";
-        }
-        return aiComposeTone.title;
-    }
-
-    @Override
-    public final void G0(float f) {
-        sz0 sz0Var = this.k1;
-        yva titleTextView = sz0Var.getTitleTextView();
-        if (titleTextView != null) {
-            titleTextView.setAlpha(f);
-        }
-        float translationY = sz0Var.getTranslationY() + bm.m;
-        ImageView imageView = this.Q1;
-        imageView.setTranslationY(((1.0f - f) * bm.M(28.0f)) + (((sz0Var.getHeight() - bm.m) - imageView.getHeight()) / 2.0f) + translationY);
-    }
-
-    public final boolean T0() {
-        TL_aicompose.AiComposeTone aiComposeTone = this.O1;
-        if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
-            TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone;
-            int i = 0;
-            while (true) {
-                uc ucVar = this.P1;
-                if (i >= ucVar.b.size()) {
-                    break;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
+        float f2;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                h0 h0Var = (h0) obj;
+                h0Var.getClass();
+                h0Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h0Var.requestLayout();
+                return;
+            case 1:
+                y7 y7Var = (y7) obj;
+                y7Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y7Var.invalidate();
+                return;
+            case 2:
+                c8 c8Var = (c8) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c8Var.setTextColor(lq2.f(floatValue, -1, -9194260));
+                c8Var.setIconColor(lq2.f(floatValue, -1, -9194260));
+                return;
+            case 3:
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj;
+                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                while (i < itemsCount) {
+                    View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i);
+                    if (!(childAt instanceof l8)) {
+                        if (actionBarPopupWindow$ActionBarPopupWindowLayout.w) {
+                            f = (itemsCount - 1) - i;
+                        } else {
+                            f = i;
+                        }
+                        float s = cm.s(floatValue2, f, itemsCount, 4.0f);
+                        childAt.setTranslationY((1.0f - s) * cm.M(-6.0f));
+                        if (childAt.isEnabled()) {
+                            f2 = 1.0f;
+                        } else {
+                            f2 = 0.5f;
+                        }
+                        childAt.setAlpha(s * f2);
+                    }
+                    i++;
                 }
-                TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) ucVar.b.get(i);
-                if ((aiComposeTone2 instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.TL_aiComposeTone) aiComposeTone2).id == tL_aiComposeTone.id) {
-                    return true;
+                return;
+            case 4:
+                kb kbVar = (kb) obj;
+                if (!kbVar.e) {
+                    float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                    if (kbVar.r) {
+                        floatValue3 = 1.0f - floatValue3;
+                    }
+                    float z = (int) nk4.z(1.0f, floatValue3, kbVar.q, kbVar.p * floatValue3);
+                    if (!(kbVar instanceof qb2)) {
+                        kbVar.a.setTranslationY(z);
+                    }
+                    kbVar.e(-z, floatValue3, kbVar.s);
+                    return;
                 }
-                i++;
-            }
+                return;
+            case 5:
+                Float f3 = (Float) valueAnimator.getAnimatedValue();
+                f3.getClass();
+                ((yvc) obj).a(f3);
+                return;
+            case 6:
+                jo joVar = (jo) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                joVar.q = floatValue4;
+                i83 i83Var = joVar.x;
+                if (i83Var != null) {
+                    floatValue4 = i83Var.getInterpolation(floatValue4);
+                }
+                joVar.r = floatValue4;
+                joVar.invalidateSelf();
+                Runnable runnable = joVar.c0;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 7:
+                ((os) obj).a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 8:
+                bx bxVar = (bx) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bxVar.d.setTextColor(lq2.f(floatValue5, -16777216, -1));
+                bxVar.e.setTextColor(lq2.f(floatValue5, -16777216, -1));
+                bxVar.f.setTextColor(lq2.f(floatValue5, -16777216, -1));
+                return;
+            case 9:
+                az azVar = (az) obj;
+                azVar.a.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                azVar.invalidate();
+                return;
+            case 10:
+                ((jz) obj).invalidate();
+                return;
+            case 11:
+                z30 z30Var = (z30) obj;
+                z30Var.B1.setCustomPaddingRight(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                z30Var.E1.setCustomPaddingRight(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                return;
+            case 12:
+                md0 md0Var = (md0) obj;
+                float V1 = cm.V1(valueAnimator.getAnimatedFraction(), md0Var.n);
+                int i2 = (int) (255.0f * V1);
+                md0Var.f.setAlpha(i2);
+                md0Var.h.setAlpha(i2);
+                md0Var.r.setAlpha((int) (66.0f * V1));
+                md0Var.s.setAlpha((int) (85.0f * V1));
+                md0Var.w.setAlpha(i2);
+                md0Var.K = V1;
+                md0Var.invalidate();
+                return;
+            case 13:
+                ce0 ce0Var = (ce0) obj;
+                ce0Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ce0Var.d();
+                return;
+            case 14:
+                yi0 yi0Var = (yi0) obj;
+                yi0Var.g = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yi0Var.invalidateSelf();
+                return;
+            case 15:
+                xn0 xn0Var = (xn0) obj;
+                xn0Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xn0Var.b.invalidate();
+                return;
+            case 16:
+                mo0 mo0Var = (mo0) obj;
+                mo0Var.b = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                mo0Var.invalidate();
+                return;
+            case 17:
+                vq0 vq0Var = (vq0) obj;
+                vq0Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vq0Var.a.run();
+                return;
+            case 18:
+                ht0 ht0Var = (ht0) obj;
+                ht0Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ht0Var.r.setTranslationY(cm.X1(ht0Var.x, -cm.M(42.0f), 0));
+                ht0Var.n.setTranslationY(cm.X1(ht0Var.x, 0, cm.M(42.0f)));
+                return;
+            case 19:
+                ((nt0) obj).u0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 20:
+                im imVar = (im) obj;
+                ((gd0) imVar.R1).a.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                imVar.invalidate();
+                return;
+            case 21:
+                vz0 vz0Var = (vz0) obj;
+                vz0Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                Iterator it = vz0Var.M.iterator();
+                while (it.hasNext()) {
+                    ((Runnable) it.next()).run();
+                }
+                vz0Var.invalidate();
+                return;
+            case 22:
+                c01 c01Var = (c01) obj;
+                c01Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c01Var.b.invalidate();
+                return;
+            case 23:
+                v61 v61Var = (v61) obj;
+                v61Var.j = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v61Var.b();
+                return;
+            case 24:
+                pa1 pa1Var = (pa1) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                while (i < pa1Var.b.getChildCount()) {
+                    int i3 = ma1.H;
+                    ((ma1) pa1Var.b.getChildAt(i)).b(floatValue6);
+                    i++;
+                }
+                return;
+            case 25:
+                ((CameraView) obj).lambda$showTexture$6(valueAnimator);
+                return;
+            case 26:
+                ud1 ud1Var = (ud1) obj;
+                ud1Var.r0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                od1 od1Var = ud1Var.f;
+                lz3 editText = od1Var.getEditText();
+                int M = cm.M(-26.0f);
+                int M2 = cm.M(2.0f);
+                editText.setTranslationX(cm.X1(ud1Var.r0, ud1Var.getEditTextLeft() + M, M2));
+                FrameLayout frameLayout = ud1Var.s;
+                int M3 = cm.M(2.0f);
+                frameLayout.setTranslationX(cm.X1(ud1Var.r0, -cm.M(8.0f), M3));
+                frameLayout.setTranslationY(cm.X1(ud1Var.r0, -cm.M(8.0f), 0));
+                od1Var.getEmojiButton().setAlpha(ud1Var.r0);
+                ud1Var.r.setAlpha((float) Math.pow(ud1Var.r0, 16.0d));
+                ud1Var.u(ud1Var.r0);
+                qd1 qd1Var = ud1Var.Q;
+                if (qd1Var != null) {
+                    qd1Var.setAlpha((float) Math.pow(ud1Var.r0, 4.0d));
+                }
+                od1Var.getEditText().invalidate();
+                ud1Var.invalidate();
+                return;
+            case 27:
+                an1 an1Var = (an1) obj;
+                an1Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                an1Var.g.a.invalidate();
+                return;
+            case 28:
+                ((c83) obj).a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                fu1 fu1Var = (fu1) obj;
+                fu1Var.setBubbleOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                fu1Var.invalidate();
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        if (i == uv7.c4) {
-            if (T0()) {
-                i3 = 2131754977;
-            } else {
-                i3 = 2131755002;
-            }
-            this.W1.setText(ki6.M0(i3, null));
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        uv7.f(this.a).n(this, uv7.c4);
-    }
-
-    @Override
-    public final void l0() {
-        try {
-            super.l0();
-            int u0 = gyb.u0(gyb.U6, this.H0);
-            if (u0 != this.a2) {
-                this.a2 = u0;
-                o0(u0);
-                this.U1.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{gyb.p1(0.0f, u0), u0, u0}));
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        uv7.f(this.a).b(this, uv7.c4);
     }
 }

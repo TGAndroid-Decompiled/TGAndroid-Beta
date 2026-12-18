@@ -1,69 +1,61 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import java.lang.ref.WeakReference;
-public final class mm0 extends r4e {
-    public final Paint a;
-    public final Paint b;
-    public final Matrix c;
-    public WeakReference d;
-    public BitmapShader e;
-    public final rm0 f;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class mm0 {
+    public static long u = 1;
+    public final long a;
+    public TL_iv.PageBlock b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public nc7 g;
+    public ArrayList h;
+    public boolean i;
+    public final ArrayList j;
+    public final ArrayList k;
+    public int l;
+    public int m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public long t;
 
-    public mm0(rm0 rm0Var) {
-        this.f = rm0Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Matrix();
-        this.d = new WeakReference(null);
-        paint.setFilterBitmap(true);
+    public mm0(TL_iv.PageBlock pageBlock, int i, int i2, long j) {
+        this.j = new ArrayList();
+        this.k = new ArrayList();
+        this.b = pageBlock;
+        this.c = i;
+        this.d = i2;
+        this.a = j;
     }
 
-    @Override
-    public final void b(Canvas canvas, g55 g55Var) {
-        k55 k55Var = (k55) rm0.w(g55Var);
-        rm0 rm0Var = this.f;
-        qm0 qm0Var = rm0Var.T;
-        int i = rm0Var.c;
-        Bitmap bitmap = k55Var.f;
-        Object obj = this.d.get();
-        Paint paint = this.a;
-        if (bitmap != obj) {
-            this.d = new WeakReference(bitmap);
-            if (bitmap != null && !bitmap.isRecycled()) {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                this.e = bitmapShader;
-                paint.setShader(bitmapShader);
-            } else {
-                this.e = null;
-                paint.setShader(null);
-            }
+    public final boolean a() {
+        if (this.c > 0 && this.e) {
+            return true;
         }
-        if (Color.alpha(rm0Var.x) > 0) {
-            rm0Var.g0.c(canvas, 0);
+        return false;
+    }
+
+    public final boolean b() {
+        if (this.c > 0) {
+            return true;
         }
-        if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
-            Matrix b = k55Var.b();
-            Matrix matrix = this.c;
-            matrix.set(b);
-            matrix.postTranslate(-rm0Var.d, -rm0Var.e);
-            this.e.setLocalMatrix(matrix);
-            paint.setAlpha(i);
-            qm0Var.c(canvas, paint);
+        return false;
+    }
+
+    public final boolean c() {
+        if (this.d > 0) {
+            return true;
         }
-        int p1 = gyb.p1(i / 255.0f, rm0Var.y);
-        if (Color.alpha(p1) > 0) {
-            Paint paint2 = this.b;
-            paint2.setColor(p1);
-            qm0Var.c(canvas, paint2);
-        }
+        return false;
+    }
+
+    public mm0(org.telegram.tgnet.tl.TL_iv.PageBlock r7, int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm0.<init>(org.telegram.tgnet.tl.TL_iv$PageBlock, int, int):void");
     }
 }

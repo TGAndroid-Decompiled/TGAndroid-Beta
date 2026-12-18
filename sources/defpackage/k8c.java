@@ -1,46 +1,60 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class k8c extends FrameLayout implements zxb {
-    public boolean a;
-    public mf0 b;
-    public TextView c;
-    public TextView d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+public final class k8c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final f9c b;
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.W8));
+    public k8c(f9c f9cVar, byte b) {
+        this.a = b;
+        this.b = f9cVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.a) {
-            canvas.drawLine(bm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, gyb.h0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        mf0 mf0Var = this.b;
-        if (mf0Var != null) {
-            try {
-                if (mf0Var.getImageReceiver() != null && (mf0Var.getImageReceiver().t() instanceof os4)) {
-                    ((os4) mf0Var.getImageReceiver().t()).a(gyb.v0(null, gyb.W8, false));
-                    mf0Var.invalidate();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        f9c f9cVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                f9cVar.C0.invalidate();
+                f9cVar.B0[1].setVisibility(8);
+                f9cVar.h2 = null;
+                return;
+            case 1:
+                f9cVar.G0 = null;
+                return;
+            case 2:
+                if (f9cVar.I0.getTag() == null) {
+                    f9cVar.I0.setVisibility(4);
                 }
-            } catch (Exception e) {
-                cg4.g(e, true);
-            }
+                f9cVar.M0 = null;
+                return;
+            case 3:
+                if (f9cVar.J0.getTag() == null) {
+                    f9cVar.J0.setVisibility(4);
+                }
+                f9cVar.N0 = null;
+                return;
+            case 4:
+                mj1 mj1Var = f9cVar.m2;
+                if (mj1Var != null) {
+                    if (mj1Var.getParent() != null) {
+                        ((ViewGroup) f9cVar.m2.getParent()).removeView(f9cVar.m2);
+                    }
+                    f9cVar.m2 = null;
+                }
+                f9cVar.o2 = null;
+                super.onAnimationEnd(animator);
+                return;
+            default:
+                if (!f9cVar.u1.a()) {
+                    f9cVar.W1.setVisibility(8);
+                    return;
+                }
+                return;
         }
     }
 }

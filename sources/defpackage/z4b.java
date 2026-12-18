@@ -1,103 +1,259 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.graphics.Bitmap;
+import java.lang.ref.WeakReference;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.RadioButton;
-public final class z4b extends FrameLayout {
-    public final RadioButton a;
-    public final Drawable b;
-    public final Drawable c;
-    public final jo d;
-    public final jo e;
-    public final TextView f;
-    public final SpannableString h;
-    public final SpannableString n;
-    public TL_stars.TL_starsGiveawayOption r;
-    public int s;
-    public final gn w;
+import org.telegram.ui.Components.RLottieNative;
+public final class z4b extends ai9 {
+    public int d1;
+    public int e1;
+    public int f1;
+    public Bitmap g1;
+    public final RLottieNative[] h1;
+    public final int[] i1;
+    public final int[] j1;
+    public final RLottieNative[] k1;
+    public final int[] l1;
+    public final int[] m1;
+    public boolean n1;
 
-    public z4b(Context context, cyb cybVar) {
-        super(context);
-        this.w = new gn(this, 0L, 500L, f73.h);
-        Drawable e = o40.e(context, 2131232787);
-        this.b = e;
-        izb.x(this, e, gyb.b5, cybVar, PorterDuff.Mode.SRC_IN);
-        this.c = o40.e(context, 2131232786);
-        setWillNotDraw(false);
-        jo joVar = new jo(context, false, false, false);
-        this.d = joVar;
-        izb.U(joVar, gyb.A6, cybVar);
-        joVar.setTypeface(bm.o());
-        joVar.setTextSize(bm.M(16.0f));
-        addView(joVar, l3f.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        spannableString.setSpan(new th6(bm.M(90.0f), joVar), 0, 1, 33);
-        jo joVar2 = new jo(context, false, true, true);
-        this.e = joVar2;
-        int i = gyb.t6;
-        izb.U(joVar2, i, cybVar);
-        joVar2.setTextSize(bm.M(13.0f));
-        addView(joVar2, l3f.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        spannableString2.setSpan(new th6(bm.M(70.0f), joVar2), 0, 1, 33);
-        TextView textView = new TextView(context);
-        this.f = textView;
-        izb.X(textView, i, cybVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        addView(textView, l3f.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(bm.M(20.0f));
-        izb.O(radioButton, gyb.d7, gyb.y5, cybVar);
-        addView(radioButton, l3f.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
+    public z4b(String str, int i, int i2) {
+        super(str, i, i2);
+        this.h1 = new RLottieNative[5];
+        this.i1 = new int[5];
+        this.j1 = new int[5];
+        this.k1 = new RLottieNative[3];
+        this.l1 = new int[3];
+        this.m1 = new int[3];
     }
 
-    public TL_stars.TL_starsGiveawayOption getOption() {
-        return this.r;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float e = this.w.e(false, this.s);
-        float M = bm.M(24.0f);
-        float M2 = bm.M(24.0f);
-        float M3 = bm.M(2.5f);
-        float M4 = bm.M(64.0f);
-        float M5 = bm.M(8.0f);
-        for (int ceil = ((int) Math.ceil(e)) - 1; ceil >= 0; ceil--) {
-            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
-            float f = (((ceil - 1) - (1.0f - i)) * M3 * 1.0f) + M4;
-            int i2 = (int) f;
-            int i3 = (int) M5;
-            int i4 = (int) (f + M);
-            int i5 = (int) (M5 + M2);
-            Drawable drawable = this.b;
-            drawable.setBounds(i2, i3, i4, i5);
-            int i6 = (int) (i * 255.0f);
-            drawable.setAlpha(i6);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i2, i3, i4, i5);
-            drawable2.setAlpha(i6);
-            drawable2.draw(canvas);
+    public static int T(int i) {
+        if (i == 0) {
+            return 1;
         }
-        this.d.setTranslationX((M3 * e) + bm.M(22.0f));
+        if (i == 1) {
+            return 2;
+        }
+        if (i != 2) {
+            return 4;
+        }
+        return 3;
+    }
+
+    public final void S(boolean z) {
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            RLottieNative[] rLottieNativeArr = this.h1;
+            if (i2 >= rLottieNativeArr.length) {
+                break;
+            }
+            RLottieNative rLottieNative = rLottieNativeArr[i2];
+            if (rLottieNative != null) {
+                if (z && rLottieNative == this.o0) {
+                    this.o0 = null;
+                }
+                this.h1[i2].d();
+                this.h1[i2] = null;
+            }
+            i2++;
+        }
+        while (true) {
+            RLottieNative[] rLottieNativeArr2 = this.k1;
+            if (i < rLottieNativeArr2.length) {
+                RLottieNative rLottieNative2 = rLottieNativeArr2[i];
+                if (rLottieNative2 != null) {
+                    if (z && rLottieNative2 == this.W0) {
+                        this.W0 = null;
+                    }
+                    this.k1[i].d();
+                    this.k1[i] = null;
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), 1073741824));
+    public final int e() {
+        if (this.n0) {
+            return 3;
+        }
+        if (this.o0 == null || (this.N == 2 && this.W0 == null)) {
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void l() {
+        if (this.Z) {
+            i();
+            if (this.T == null) {
+                S(false);
+            }
+        }
+        if (this.o0 == null && this.W0 == null) {
+            A();
+            return;
+        }
+        this.X = true;
+        if (!r()) {
+            stop();
+        }
+        E();
+    }
+
+    @Override
+    public final int x(Bitmap bitmap, boolean z) {
+        Runnable runnable;
+        boolean z2;
+        if (this.g1 == null) {
+            try {
+                this.g1 = Bitmap.createBitmap(this.b, this.c, Bitmap.Config.ARGB_8888);
+            } catch (Throwable th) {
+                pj4.g(th, true);
+                return 2;
+            }
+        }
+        int i = -1;
+        if (this.N == 1) {
+            int i2 = 0;
+            while (true) {
+                RLottieNative[] rLottieNativeArr = this.h1;
+                if (i2 >= rLottieNativeArr.length) {
+                    break;
+                }
+                RLottieNative rLottieNative = rLottieNativeArr[i2];
+                int i3 = this.j1[i2];
+                Bitmap bitmap2 = this.g1;
+                if (i2 == 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                i = rLottieNative.c(i3, bitmap2, z2);
+                if (i2 != 0) {
+                    int[] iArr = this.j1;
+                    int i4 = iArr[i2] + 1;
+                    if (i4 < this.i1[i2]) {
+                        iArr[i2] = i4;
+                    } else if (i2 != 4) {
+                        iArr[i2] = 0;
+                        this.R = false;
+                        if (this.W0 != null) {
+                            this.N = (byte) 2;
+                        }
+                    }
+                }
+                i2++;
+            }
+        } else {
+            if (this.Z0) {
+                int i5 = 0;
+                while (true) {
+                    int[] iArr2 = this.m1;
+                    if (i5 >= iArr2.length) {
+                        break;
+                    }
+                    iArr2[i5] = this.l1[i5] - 1;
+                    i5++;
+                }
+            }
+            if (this.n1) {
+                int[] iArr3 = this.j1;
+                int i6 = iArr3[0] + 1;
+                if (i6 < this.i1[0]) {
+                    iArr3[0] = i6;
+                } else {
+                    iArr3[0] = -1;
+                }
+            }
+            this.h1[0].c(Math.max(this.j1[0], 0), this.g1, true);
+            int i7 = 0;
+            while (true) {
+                RLottieNative[] rLottieNativeArr2 = this.k1;
+                if (i7 >= rLottieNativeArr2.length) {
+                    break;
+                }
+                RLottieNative rLottieNative2 = rLottieNativeArr2[i7];
+                int i8 = this.m1[i7];
+                if (i8 < 0) {
+                    i8 = this.l1[i7] - 1;
+                }
+                rLottieNative2.c(i8, this.g1, false);
+                if (!this.R) {
+                    int[] iArr4 = this.m1;
+                    int i9 = iArr4[i7] + 1;
+                    if (i9 < this.l1[i7]) {
+                        iArr4[i7] = i9;
+                    } else {
+                        iArr4[i7] = -1;
+                    }
+                }
+                i7++;
+            }
+            int c = this.h1[4].c(this.j1[4], this.g1, false);
+            int[] iArr5 = this.j1;
+            int i10 = iArr5[4] + 1;
+            if (i10 < this.i1[4]) {
+                iArr5[4] = i10;
+            }
+            int[] iArr6 = this.m1;
+            if (iArr6[0] == -1 && iArr6[1] == -1 && iArr6[2] == -1) {
+                this.R = true;
+                this.Q++;
+            }
+            int i11 = this.d1;
+            int i12 = this.f1;
+            if (i11 == i12 && i12 == this.e1) {
+                if (this.m1[0] == this.l1[0] - 100) {
+                    this.n1 = true;
+                    if (i11 == 5) {
+                        WeakReference weakReference = this.L;
+                        if (weakReference == null) {
+                            runnable = null;
+                        } else {
+                            runnable = (Runnable) weakReference.get();
+                        }
+                        if (runnable != null) {
+                            cm.f3(runnable);
+                        }
+                    }
+                }
+            } else {
+                this.j1[0] = -1;
+            }
+            i = c;
+        }
+        if (i < 0) {
+            return 2;
+        }
+        Utilities.copyBitmaps(this.g1, bitmap);
+        return 1;
+    }
+
+    @Override
+    public final void y(boolean z) {
+        this.m0 = false;
+        this.n0 = true;
+        i();
+        g();
+        if (!this.a1 && !this.X0) {
+            if (this.T == null) {
+                S(true);
+                A();
+                return;
+            }
+            this.Z = true;
+            return;
+        }
+        this.Y0 = true;
+    }
+
+    @Override
+    public final void d() {
     }
 }

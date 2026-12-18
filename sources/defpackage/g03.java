@@ -1,61 +1,34 @@
 package defpackage;
-public abstract class g03 extends d2 implements b03 {
-    public static final f03 b = new f03(bm2.b, new e03((byte) 0));
 
-    public g03() {
-        super(bm2.b);
-    }
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class g03 extends o8 {
+    public final j03 p;
 
-    public void c(d03 d03Var, Runnable runnable) {
-        me3.d.c(d03Var, runnable);
-    }
-
-    public boolean d(d03 d03Var) {
-        return !(this instanceof yic);
-    }
-
-    public g03 e(int i) {
-        w3f.a(i);
-        return new fb6(this, i);
+    public g03(j03 j03Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = j03Var;
     }
 
     @Override
-    public final b03 get(c03 c03Var) {
-        b03 b03Var;
-        c03Var.getClass();
-        if (c03Var instanceof f03) {
-            f03 f03Var = (f03) c03Var;
-            c03 c03Var2 = this.a;
-            if ((c03Var2 != f03Var && f03Var.b != c03Var2) || (b03Var = (b03) f03Var.a.invoke(this)) == null) {
-                return null;
-            }
-            return b03Var;
-        } else if (bm2.b != c03Var) {
-            return null;
-        } else {
-            return this;
+    public final void dismiss() {
+        d(true);
+        n03 n03Var = this.p.a;
+        n03Var.k = null;
+        n03Var.K = false;
+        if (n03Var.R) {
+            n03Var.b();
         }
-    }
-
-    @Override
-    public final d03 minusKey(c03 c03Var) {
-        c03Var.getClass();
-        if (c03Var instanceof f03) {
-            f03 f03Var = (f03) c03Var;
-            c03 c03Var2 = this.a;
-            if (c03Var2 != f03Var && f03Var.b != c03Var2) {
-                return this;
+        View view = n03Var.h;
+        if (view != null) {
+            if (view instanceof pkb) {
+                ((pkb) view).setScaled(false);
+            } else if (view instanceof mkb) {
+                ((mkb) view).setScaled(false);
+            } else if (view instanceof r03) {
+                ((r03) view).setScaled(false);
             }
-            if (((b03) f03Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (bm2.b != c03Var) {
-            return this;
+            n03Var.h = null;
         }
-        return v54.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + gc3.a(this);
     }
 }

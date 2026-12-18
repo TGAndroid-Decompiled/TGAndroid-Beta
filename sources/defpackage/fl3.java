@@ -1,19 +1,33 @@
 package defpackage;
-public final class fl3 extends qb6 {
-    public final nm3 I;
-    public final gl3 J;
 
-    public fl3(gl3 gl3Var, nm3 nm3Var) {
-        this.J = gl3Var;
-        this.I = nm3Var;
-    }
+import android.text.SpannableStringBuilder;
+import android.util.SparseArray;
+public abstract class fl3 {
+    public static final SparseArray a = new SparseArray(6);
 
-    @Override
-    public final int Q0() {
-        nm3 nm3Var = this.I;
-        if (nm3Var.s == 0 && this.J.a0.y3() && nm3Var.w == 2) {
-            return 1;
+    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (charSequence instanceof SpannableStringBuilder) {
+            spannableStringBuilder = (SpannableStringBuilder) charSequence;
+        } else {
+            spannableStringBuilder = new SpannableStringBuilder(charSequence);
         }
-        return 0;
+        if (z) {
+            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
+        } else {
+            spannableStringBuilder.insert(0, (CharSequence) "* ");
+        }
+        SparseArray sparseArray = a;
+        mq2 mq2Var = (mq2) sparseArray.get(i);
+        if (mq2Var == null) {
+            mq2Var = new mq2(i, 0);
+            mq2Var.a(j6c.Rl);
+            sparseArray.put(i, mq2Var);
+        }
+        spannableStringBuilder.setSpan(mq2Var, 0, 1, 33);
+        if (z) {
+            spannableStringBuilder.append((char) 8297);
+        }
+        return spannableStringBuilder;
     }
 }

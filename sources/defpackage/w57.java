@@ -1,4 +1,4 @@
 package defpackage;
-public interface w57 {
-    Object k(g47 g47Var, d37 d37Var, int i);
+public interface w57 extends hpa {
+    void r(x57 x57Var);
 }

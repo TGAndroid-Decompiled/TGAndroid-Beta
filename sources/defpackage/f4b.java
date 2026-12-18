@@ -1,12 +1,12 @@
 package defpackage;
+public final class f4b {
+    public static final f4b b;
+    public final zr4 a = new zr4((byte) 0);
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class f4b extends b4b {
-    public final TL_stars.starGiftAttributePattern c;
-
-    public f4b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.a = stargiftattributepattern.name;
-        this.b = stargiftattributepattern.getRarityPermille();
-        this.c = stargiftattributepattern;
+    static {
+        f4b f4bVar = new f4b();
+        synchronized (f4b.class) {
+            b = f4bVar;
+        }
     }
 }

@@ -1,28 +1,23 @@
 package defpackage;
-public final class uf1 implements Runnable {
-    public final byte a;
-    public final vf1 b;
 
-    public uf1(vf1 vf1Var, byte b) {
+import android.database.ContentObserver;
+import android.os.Handler;
+public final class uf1 extends ContentObserver {
+    public final byte a;
+
+    public uf1(Handler handler, byte b) {
+        super(handler);
         this.a = b;
-        this.b = vf1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vf1 vf1Var = this.b;
-        switch (b) {
+    public final void onChange(boolean z) {
+        switch (this.a) {
             case 0:
-                n51 n51Var = vf1Var.a;
-                if (n51Var != null) {
-                    n51Var.d.requestFocus();
-                    bm.H3(vf1Var.a.d);
-                    return;
-                }
+                hp.C(hp.g());
                 return;
             default:
-                vf1Var.a0();
+                q7g.e.set(true);
                 return;
         }
     }

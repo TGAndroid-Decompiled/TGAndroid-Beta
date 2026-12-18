@@ -1,6 +1,18 @@
 package defpackage;
-public final class tgf extends IllegalArgumentException {
-    public tgf(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tgf.<init>(int, int):void");
+
+import com.google.android.gms.cast.framework.media.internal.ResourceProvider;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Map;
+public abstract class tgf {
+    public static int a(String str) {
+        try {
+            Map map = ResourceProvider.a;
+            Integer num = (Integer) ResourceProvider.class.getMethod("findResourceByName", String.class).invoke(null, str);
+            if (num != null) {
+                return num.intValue();
+            }
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+        }
+        return 0;
     }
 }

@@ -1,22 +1,42 @@
 package defpackage;
-public enum f5c extends e7c {
-    public f5c() {
-        super("ScriptDataEscapedLessthanSign", 24);
+
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
+public class f5c extends ViewSwitcher {
+    public final void a(CharSequence charSequence, boolean z, boolean z2) {
+        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
+            if (z) {
+                getNextView().setText(charSequence);
+                showNext();
+                return;
+            }
+            getCurrentView().setText(charSequence);
+        }
     }
 
     @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        if (ul1Var.o()) {
-            o4cVar.e();
-            o4cVar.h.append(ul1Var.i());
-            o4cVar.h("<" + ul1Var.i());
-            o4cVar.a(e7c.R);
-        } else if (ul1Var.m('/')) {
-            o4cVar.e();
-            o4cVar.a(e7c.P);
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        if (view instanceof TextView) {
+            super.addView(view, i, layoutParams);
         } else {
-            o4cVar.f('<');
-            o4cVar.c = e7c.L;
+            ce8.d();
         }
+    }
+
+    @Override
+    public TextView getCurrentView() {
+        return (TextView) super.getCurrentView();
+    }
+
+    @Override
+    public TextView getNextView() {
+        return (TextView) super.getNextView();
+    }
+
+    public void setText(CharSequence charSequence) {
+        a(charSequence, true, false);
     }
 }

@@ -1,8 +1,9 @@
 package defpackage;
-public abstract class gwd {
-    public static final int a = 0;
+public final class gwd {
+    public static final jq6 b = new jq6("DiscoveryManager", null);
+    public final xyd a;
 
-    static {
-        gwd.class.getClassLoader();
+    public gwd(xyd xydVar) {
+        this.a = xydVar;
     }
 }

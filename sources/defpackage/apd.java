@@ -1,3 +1,6 @@
 package defpackage;
-public final class apd extends yed implements lpd {
+
+import java.util.EnumMap;
+public interface apd {
+    ml0 r0(String str, vg0 vg0Var, EnumMap enumMap);
 }

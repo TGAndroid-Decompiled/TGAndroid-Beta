@@ -1,52 +1,38 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class l implements Runnable {
+import org.telegram.tgnet.tl.TL_aicompose;
+public final class l implements yvc {
     public final byte a;
-    public final EditTextBoldCursor b;
+    public final a1 b;
+    public final z0 c;
 
-    public l(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public l(a1 a1Var, z0 z0Var, byte b) {
         this.a = b;
-        this.b = editTextBoldCursor;
+        this.b = a1Var;
+        this.c = z0Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        z0 z0Var = this.c;
+        a1 a1Var = this.b;
         switch (b) {
             case 0:
-                bm.w1(editTextBoldCursor);
-                return;
-            case 1:
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
-                return;
-            case 2:
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
-                return;
-            case 3:
-                bm.H3(editTextBoldCursor);
-                return;
-            case 4:
-                bm.H3(editTextBoldCursor);
-                return;
-            case 5:
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
-                return;
-            case 6:
-                bm.H3(editTextBoldCursor);
-                return;
-            case 7:
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
+                Integer num = (Integer) obj;
+                if (a1Var.o2 != null) {
+                    z0Var.c(0, true);
+                    a1Var.l1(null);
+                    return;
+                }
                 return;
             default:
-                editTextBoldCursor.requestFocus();
-                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                bm.H3(editTextBoldCursor);
+                TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+                if (a1Var.o2 != aiComposeTone) {
+                    z0Var.d(aiComposeTone, true);
+                    a1Var.l1(aiComposeTone);
+                    return;
+                }
                 return;
         }
     }

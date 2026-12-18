@@ -1,11 +1,25 @@
 package defpackage;
+public final class t96 implements lx2 {
+    public final byte a;
+    public final sr8 b;
 
-import android.app.Activity;
-public final class t96 {
-    public final Activity a;
+    public t96(sr8 sr8Var, byte b) {
+        this.a = b;
+        this.b = sr8Var;
+    }
 
-    public t96(Activity activity) {
-        n7f.i(activity, "Activity must not be null");
-        this.a = activity;
+    @Override
+    public final void accept(Object obj) {
+        byte b = this.a;
+        sr8 sr8Var = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                sr8Var.g0(num);
+                return;
+            default:
+                sr8Var.f0(num);
+                return;
+        }
     }
 }

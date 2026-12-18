@@ -1,76 +1,59 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import androidx.core.widget.NestedScrollView;
-public final class fl2 extends NestedScrollView {
-    public boolean W;
-    public final jl2 a0;
+import java.util.Arrays;
+public final class fl2 implements sfa {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
 
-    public fl2(jl2 jl2Var, Activity activity) {
-        super(activity);
-        this.a0 = jl2Var;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        jl2 jl2Var = this.a0;
-        int scrollY = (int) ((getScrollY() + (jl2Var.m1 - jl2Var.r0)) - getTranslationY());
-        Drawable drawable = jl2Var.h1;
-        drawable.setBounds(0, scrollY, getMeasuredWidth(), bm.M(19.0f) + jl2Var.j1.getMeasuredHeight() + scrollY + jl2Var.r0);
-        drawable.draw(canvas);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            jl2 jl2Var = this.a0;
-            if (jl2Var.m1 != 0 && motionEvent.getY() < jl2Var.m1) {
-                jl2Var.dismiss();
-                return true;
-            }
+    public fl2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length > 0) {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
+            return;
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        this.f = 0L;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a0.y0();
+    public final boolean c() {
+        return true;
     }
 
     @Override
-    public final void onMeasure(int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fl2.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.a0.y0();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.a0.I && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
+    public final boolean e() {
         return false;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.W) {
-            return;
+    public final rfa f(long j) {
+        long[] jArr = this.e;
+        int f = ovc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        ufa ufaVar = new ufa(j2, jArr2[f]);
+        if (j2 < j && f != this.a - 1) {
+            int i = f + 1;
+            return new rfa(ufaVar, new ufa(jArr[i], jArr2[i]));
         }
-        super.requestLayout();
+        return new rfa(ufaVar, ufaVar);
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.a0.y0();
+    public final long h() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

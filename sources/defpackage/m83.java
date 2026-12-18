@@ -1,12 +1,14 @@
 package defpackage;
+public interface m83 {
+    long a(long j);
 
-import java.util.HashSet;
-public final class m83 {
-    public final qs2 a;
-    public final HashSet b = new HashSet();
-    public final HashSet c = new HashSet();
+    boolean b(n83 n83Var, long j);
 
-    public m83(qs2 qs2Var) {
-        this.a = qs2Var;
-    }
+    uz5 c(long j);
+
+    void clear();
+
+    long d(long j);
+
+    void e(long j);
 }

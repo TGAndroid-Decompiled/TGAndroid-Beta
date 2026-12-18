@@ -1,126 +1,50 @@
 package defpackage;
 
 import j$.util.Objects;
-import java.util.Arrays;
-import java.util.Set;
-public abstract class iyd extends efd implements Set, j$.util.Set {
-    public static final int r = 0;
-    public transient sxd n;
+public final class iyd extends ywd {
+    public static final iyd w = new iyd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public static iyd y(int i, Object... objArr) {
-        if (i != 0) {
-            if (i != 1) {
-                int z = z(i);
-                Object[] objArr2 = new Object[z];
-                int i2 = z - 1;
-                int i3 = 0;
-                int i4 = 0;
-                for (int i5 = 0; i5 < i; i5++) {
-                    Object obj = objArr[i5];
-                    if (obj != null) {
-                        int hashCode = obj.hashCode();
-                        int rotateLeft = (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
-                        while (true) {
-                            int i6 = rotateLeft & i2;
-                            Object obj2 = objArr2[i6];
-                            if (obj2 == null) {
-                                objArr[i4] = obj;
-                                objArr2[i6] = obj;
-                                i3 += hashCode;
-                                i4++;
-                                break;
-                            } else if (!obj2.equals(obj)) {
-                                rotateLeft++;
-                            }
-                        }
-                    } else {
-                        bbd.f(ss9.j(i5, "at index "));
-                        return null;
-                    }
-                }
-                Arrays.fill(objArr, i4, i, (Object) null);
-                if (i4 == 1) {
-                    Object obj3 = objArr[0];
-                    Objects.requireNonNull(obj3);
-                    return new v2e(obj3);
-                }
-                if (z(i4) < z / 2) {
-                    return y(i4, objArr);
-                }
-                if (i4 <= 0) {
-                    objArr = Arrays.copyOf(objArr, i4);
-                }
-                return new r1e(i3, i2, i4, objArr, objArr2);
-            }
-            Object obj4 = objArr[0];
-            Objects.requireNonNull(obj4);
-            return new v2e(obj4);
-        }
-        return r1e.G;
-    }
-
-    public static int z(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
-        } else if (max < 1073741824) {
-            return 1073741824;
-        } else {
-            ji6.j("collection too large");
-            return 0;
-        }
-    }
-
-    public sxd A() {
-        sxd sxdVar = this.n;
-        if (sxdVar == null) {
-            sxd B = B();
-            this.n = B;
-            return B;
-        }
-        return sxdVar;
-    }
-
-    public sxd B() {
-        Object[] array = toArray(efd.f);
-        yvd yvdVar = sxd.n;
-        return sxd.A(array.length, array);
+    public iyd(int i, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (obj != this) {
-            if (!(obj instanceof iyd) || !(this instanceof r1e) || !(((iyd) obj) instanceof r1e) || ((r1e) this).w == obj.hashCode()) {
-                if (obj != this) {
-                    if (obj instanceof Set) {
-                        Set set = (Set) obj;
-                        try {
-                            if (size() == set.size()) {
-                                if (containsAll(set)) {
-                                    return true;
-                                }
-                                return false;
-                            }
-                            return false;
-                        } catch (ClassCastException | NullPointerException unused) {
-                            return false;
-                        }
-                    }
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
+    public final Object get(int i) {
+        qwf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public int hashCode() {
-        return ghf.a(this);
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.s;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.r;
     }
 }

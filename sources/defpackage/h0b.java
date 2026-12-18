@@ -1,86 +1,72 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.ListIterator;
-public final class h0b implements kh3 {
-    public final char a;
-    public int b = 0;
-    public final LinkedList c = new LinkedList();
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+public final class h0b extends b4d {
+    public final j0b h;
 
-    public h0b(char c) {
-        this.a = c;
+    public h0b(j0b j0bVar, vnb vnbVar, long j, int i) {
+        super(i, j, vnbVar);
+        this.h = j0bVar;
     }
 
     @Override
-    public final void a(yub yubVar, yub yubVar2, int i) {
-        kh3 kh3Var;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
+    public final void a(ArrayList arrayList) {
+        txa txaVar;
+        ug7 messageObject;
+        j0b j0bVar = this.h;
+        m0b m0bVar = j0bVar.J;
+        int i = 0;
         while (true) {
-            if (it.hasNext()) {
-                kh3Var = (kh3) it.next();
-                if (kh3Var.c() <= i) {
+            hza[] hzaVarArr = m0bVar.b0;
+            if (i < hzaVarArr.length) {
+                txa txaVar2 = hzaVarArr[i].h;
+                if (txaVar2 != null && txaVar2.getAdapter() == j0bVar) {
+                    txaVar = m0bVar.b0[i].h;
                     break;
                 }
+                i++;
             } else {
-                kh3Var = (kh3) linkedList.getFirst();
+                txaVar = null;
                 break;
             }
         }
-        kh3Var.a(yubVar, yubVar2, i);
+        if (txaVar != null) {
+            for (int i2 = 0; i2 < txaVar.getChildCount(); i2++) {
+                View childAt = txaVar.getChildAt(i2);
+                if ((childAt instanceof p0b) && (messageObject = ((p0b) childAt).getMessageObject()) != null && messageObject.B4()) {
+                    arrayList.add(Integer.valueOf(messageObject.l.id));
+                }
+            }
+        }
     }
 
     @Override
-    public final char b() {
-        return this.a;
-    }
-
-    @Override
-    public final int c() {
-        return this.b;
-    }
-
-    @Override
-    public final int d(jh3 jh3Var, jh3 jh3Var2) {
-        kh3 kh3Var;
-        int i = jh3Var.g;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (it.hasNext()) {
-                kh3Var = (kh3) it.next();
-                if (kh3Var.c() <= i) {
+    public final boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        TL_stories.StoryItem storyItem;
+        onb onbVar = this.h.s;
+        ArrayList<TL_stories.StoryViews> arrayList2 = tL_stories_storyViews.views;
+        onbVar.getClass();
+        if (arrayList != null && arrayList2 != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList.size(); i++) {
+                Integer num = (Integer) arrayList.get(i);
+                num.getClass();
+                if (i >= arrayList2.size()) {
                     break;
                 }
-            } else {
-                kh3Var = (kh3) linkedList.getFirst();
-                break;
+                TL_stories.StoryViews storyViews = arrayList2.get(i);
+                ug7 ug7Var = (ug7) onbVar.j.get(num);
+                if (ug7Var != null && (storyItem = ug7Var.l) != null) {
+                    storyItem.views = storyViews;
+                    z = true;
+                }
+            }
+            if (z) {
+                onbVar.x();
             }
         }
-        return kh3Var.d(jh3Var, jh3Var2);
-    }
-
-    @Override
-    public final char e() {
-        return this.a;
-    }
-
-    public final void f(kh3 kh3Var) {
-        int c = kh3Var.c();
-        LinkedList linkedList = this.c;
-        ListIterator listIterator = linkedList.listIterator();
-        while (listIterator.hasNext()) {
-            int c2 = ((kh3) listIterator.next()).c();
-            if (c > c2) {
-                listIterator.previous();
-                listIterator.add(kh3Var);
-                return;
-            } else if (c == c2) {
-                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
-            }
-        }
-        linkedList.add(kh3Var);
-        this.b = c;
+        return true;
     }
 }

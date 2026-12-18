@@ -1,205 +1,84 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.util.SparseArray;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.drawable.ColorDrawable;
+import android.view.ViewGroup;
+import java.io.File;
+import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
-public final class v91 extends FrameLayout {
-    public static final int E = 0;
-    public final yva a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public SparseArray n;
-    public SparseArray r;
-    public final xl4 s;
-    public final SparseArray w;
-    public final SparseArray x;
-    public final y91 y;
+public final class v91 extends m91 {
+    public nu2 n;
+    public final ArrayList r;
+    public pq2 s;
+    public final aa1 w;
 
-    public v91(y91 y91Var, Context context) {
-        super(context);
-        this.y = y91Var;
-        this.n = new SparseArray();
-        this.r = new SparseArray();
-        this.w = new SparseArray();
-        this.x = new SparseArray();
-        setWillNotDraw(false);
-        yva yvaVar = new yva(context);
-        this.a = yvaVar;
-        if (y91Var.f0 == 0 && y91Var.e0) {
-            yvaVar.setOnLongClickListener(new yt(this, (byte) 1));
-            yvaVar.setOnClickListener(new h6(this, (byte) 2));
-        }
-        int i = gyb.c6;
-        zv9 c0 = gyb.c0(gyb.v0(null, i, false), 2, -1);
-        ezb M = izb.M(i);
-        yvaVar.setBackground(c0);
-        izb.j(yvaVar, c0, null, M, null);
-        yvaVar.setTextSize(15);
-        yvaVar.setTypeface(bm.o());
-        yvaVar.setGravity(17);
-        izb.W(yvaVar, gyb.A6, null);
-        addView(yvaVar, l3f.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
-        xl4 xl4Var = new xl4(context, new t91(this, context));
-        this.s = xl4Var;
-        ((GestureDetector) xl4Var.b).setIsLongpressEnabled(y91Var.f0 == 0);
+    public v91(aa1 aa1Var) {
+        super(aa1Var, 1);
+        this.w = aa1Var;
+        this.r = new ArrayList();
     }
 
-    public final void a(int i, int i2, int i3, boolean z, boolean z2) {
-        float f;
-        float f2;
-        final float f3;
-        float f4;
-        final float f5;
-        SparseArray sparseArray = this.w;
-        ValueAnimator valueAnimator = (ValueAnimator) sparseArray.get(i);
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    @Override
+    public final void F() {
+        boolean z;
+        super.F();
+        ArrayList arrayList = this.r;
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i < arrayList2.size()) {
+                String path = ((t91) arrayList2.get(i)).d.a.getPath();
+                if (((t91) arrayList2.get(i)).d.d == 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                arrayList.add(new p07(0, path, 0, z, 0, 0));
+                i++;
+            } else {
+                return;
+            }
         }
-        float measuredWidth = getMeasuredWidth() / 7.0f;
-        SparseArray sparseArray2 = this.x;
-        x91 x91Var = (x91) sparseArray2.get(i);
-        float f6 = 0.0f;
-        if (x91Var != null) {
-            float f7 = x91Var.a;
-            f2 = x91Var.b;
-            f3 = x91Var.c;
-            f = f7;
+    }
+
+    @Override
+    public final void t(co9 co9Var, int i) {
+        boolean z;
+        if (this.s == null) {
+            pq2 pq2Var = new pq2(new ColorDrawable(j6c.v0(null, j6c.R9, false)), j6c.L4);
+            this.s = pq2Var;
+            pq2Var.x = true;
+        }
+        p0b p0bVar = (p0b) co9Var.a;
+        f91 f91Var = ((t91) this.e.get(i)).d;
+        Object tag = p0bVar.getTag();
+        ImageReceiver imageReceiver = p0bVar.c;
+        if (f91Var == tag) {
+            z = true;
         } else {
-            f = (measuredWidth / 2.0f) + (i2 * measuredWidth);
-            f2 = f;
-            f3 = 0.0f;
+            z = false;
         }
-        if (z) {
-            float f8 = measuredWidth / 2.0f;
-            f4 = (i2 * measuredWidth) + f8;
-            float f9 = (measuredWidth * i3) + f8;
-            f6 = 1.0f;
-            f5 = f9;
+        p0bVar.setTag(f91Var);
+        int max = (int) Math.max(100.0f, cm.e1().x / cm.p);
+        byte b = f91Var.d;
+        File file = f91Var.a;
+        if (b == 1) {
+            imageReceiver.c0(qy5.g("vthumb://0:" + file.getAbsolutePath()), nk4.o(max, max, "_"), this.s, null, null, 0);
+            p0bVar.m(cm.j0(f91Var.c, false, false), true);
         } else {
-            f4 = f;
-            f5 = f2;
+            imageReceiver.c0(qy5.g("thumb://0:" + file.getAbsolutePath()), nk4.o(max, max, "_"), this.s, null, null, 0);
+            p0bVar.m(cm.j0(f91Var.c, false, false), false);
         }
-        final ?? obj = new Object();
-        obj.a = f;
-        obj.b = f2;
-        sparseArray2.put(i, obj);
-        if (z2) {
-            ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
-            duration.setInterpolator(ew3.e);
-            final float f10 = f4;
-            final float f11 = f;
-            final float f12 = f2;
-            final float f13 = f6;
-            duration.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                    float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                    float f14 = f10;
-                    float f15 = f11;
-                    float z3 = jo4.z(f14, f15, floatValue, f15);
-                    x91 x91Var2 = obj;
-                    x91Var2.a = z3;
-                    float f16 = f5;
-                    float f17 = f12;
-                    x91Var2.b = jo4.z(f16, f17, floatValue, f17);
-                    float f18 = f13;
-                    float f19 = f3;
-                    x91Var2.c = jo4.z(f18, f19, floatValue, f19);
-                    v91.this.invalidate();
-                }
-            });
-            duration.addListener(new u91(this, obj, f10, f5, f13, i, z));
-            duration.start();
-            sparseArray.put(i, duration);
-            return;
-        }
-        obj.a = f4;
-        obj.b = f5;
-        obj.c = f6;
-        invalidate();
-    }
-
-    public final void b(float f) {
-        if (this.n != null) {
-            for (int i = 0; i < this.d; i++) {
-                w91 w91Var = (w91) this.n.get(i, null);
-                if (w91Var != null) {
-                    float f2 = w91Var.m;
-                    w91Var.l = jo4.z(w91Var.n, f2, f, f2);
-                    float f3 = w91Var.j;
-                    w91Var.i = jo4.z(w91Var.k, f3, f, f3);
-                }
-            }
-        }
-        invalidate();
-    }
-
-    public final void c(int i, int i2) {
-        float f;
-        if (this.n != null) {
-            for (int i3 = 0; i3 < this.d; i3++) {
-                w91 w91Var = (w91) this.n.get(i3, null);
-                if (w91Var != null) {
-                    w91Var.m = w91Var.l;
-                    int i4 = w91Var.h;
-                    if (i4 >= i && i4 <= i2) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    w91Var.n = f;
-                    w91Var.j = w91Var.i;
-                    if (i4 != i && i4 != i2) {
-                        w91Var.k = 0.0f;
-                    } else {
-                        w91Var.k = 1.0f;
-                    }
-                }
-            }
-        }
+        p0bVar.j(this.w.h.j.contains(f91Var), z);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.r != null) {
-            for (int i = 0; i < this.r.size(); i++) {
-                ((ImageReceiver) this.r.valueAt(i)).I();
-            }
+    public final co9 x(ViewGroup viewGroup, int i) {
+        if (this.n == null) {
+            this.n = new nu2(viewGroup.getContext(), null);
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.r != null) {
-            for (int i = 0; i < this.r.size(); i++) {
-                ((ImageReceiver) this.r.valueAt(i)).K();
-            }
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v91.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M((this.f * 52) + 44), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return ((GestureDetector) this.s.b).onTouchEvent(motionEvent);
+        u91 u91Var = new u91(this, viewGroup.getContext(), this.n, this.w.e.getCurrentAccount());
+        u91Var.setStyle(1);
+        return new co9(u91Var);
     }
 }

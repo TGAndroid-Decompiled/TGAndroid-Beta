@@ -1,42 +1,19 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-public final class s11 implements DialogInterface.OnCancelListener {
-    public final byte a;
+import java.util.ArrayList;
+public final class s11 {
+    public final long a;
     public final int b;
+    public final byte[] c;
+    public final int d;
+    public final int e;
+    public final ArrayList f = new ArrayList();
 
-    public s11(int i, byte b) {
-        this.a = b;
+    public s11(long j, int i, byte[] bArr, int i2, int i3) {
+        this.a = j;
         this.b = i;
-    }
-
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(ilc.t0).cancelRequest(i, true);
-                return;
-            default:
-                ki6 D0 = ki6.D0();
-                if (i != 0) {
-                    Iterator it = D0.T.entrySet().iterator();
-                    while (it.hasNext()) {
-                        gi6 gi6Var = (gi6) ((Map.Entry) it.next()).getValue();
-                        if (gi6Var.c == i) {
-                            ConnectionsManager.getInstance(gi6Var.d).cancelRequest(i, true);
-                            it.remove();
-                            gi6Var.a();
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-        }
+        this.c = bArr;
+        this.d = i2;
+        this.e = i3;
     }
 }

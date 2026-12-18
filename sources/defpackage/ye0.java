@@ -1,4 +1,13 @@
 package defpackage;
-public interface ye0 {
-    void a(boolean z);
+
+import org.telegram.tgnet.TLRPC;
+public final class ye0 {
+    public Class a;
+    public int b;
+    public TLRPC.Chat c;
+    public TLRPC.User d;
+    public TLRPC.TL_forumTopic e;
+    public long f;
+    public int g;
+    public int h;
 }

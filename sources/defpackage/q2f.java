@@ -1,69 +1,20 @@
 package defpackage;
-
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.io.UnsupportedEncodingException;
-import java.util.Arrays;
-public abstract class q2f extends xed implements IInterface {
-    public final int b;
-
-    public q2f(byte[] bArr) {
-        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
-        boolean z;
-        if (bArr.length == 25) {
-            z = true;
-        } else {
-            z = false;
-        }
-        n7f.b(z);
-        this.b = Arrays.hashCode(bArr);
-    }
-
-    public static byte[] U(String str) {
-        try {
-            return str.getBytes("ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            l57.a(e);
-            return null;
-        }
-    }
-
-    public abstract byte[] T();
+public final class q2f implements j58 {
+    public static final q2f a = new Object();
+    public static final fi4 b = new fi4("inferenceCommonLogEvent", y40.o(cyb.o(mae.class, new e9e(1))));
+    public static final fi4 c = new fi4("options", y40.o(cyb.o(mae.class, new e9e(2))));
+    public static final fi4 d = new fi4("imageInfo", y40.o(cyb.o(mae.class, new e9e(3))));
+    public static final fi4 e = new fi4("labelCount", y40.o(cyb.o(mae.class, new e9e(4))));
+    public static final fi4 f = new fi4("highestConfidence", y40.o(cyb.o(mae.class, new e9e(5))));
 
     @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            parcel2.writeNoException();
-            parcel2.writeInt(this.b);
-            return true;
-        }
-        kz7 kz7Var = new kz7(T());
-        parcel2.writeNoException();
-        hwd.b(parcel2, kz7Var);
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof q2f) {
-            try {
-                q2f q2fVar = (q2f) obj;
-                if (q2fVar.b == this.b) {
-                    return Arrays.equals(T(), (byte[]) kz7.U(new kz7(q2fVar.T())));
-                }
-            } catch (RemoteException e) {
-                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
+    public final void a(Object obj, Object obj2) {
+        qmf qmfVar = (qmf) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, qmfVar.a);
+        k58Var.a(c, qmfVar.b);
+        k58Var.a(d, qmfVar.c);
+        k58Var.a(e, null);
+        k58Var.a(f, null);
     }
 }

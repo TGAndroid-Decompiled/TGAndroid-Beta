@@ -1,5 +1,9 @@
 package defpackage;
+public final class sq5 extends hm0 {
+    public int g;
 
-import android.os.IInterface;
-public interface sq5 extends IInterface {
+    @Override
+    public final void a(ube ubeVar) {
+        ubeVar.g(this);
+    }
 }

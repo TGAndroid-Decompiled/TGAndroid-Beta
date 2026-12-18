@@ -1,12 +1,15 @@
 package defpackage;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ScheduledExecutorService;
 public abstract class bgf {
-    public static int a(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+    public static jt7 a(ExecutorService executorService) {
+        if (executorService instanceof jt7) {
+            return (jt7) executorService;
         }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+        if (executorService instanceof ScheduledExecutorService) {
+            return new mt7((ScheduledExecutorService) executorService);
+        }
+        return new jt7(executorService);
     }
 }

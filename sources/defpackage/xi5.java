@@ -1,22 +1,47 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xi5 implements Comparator {
-    public static String a(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) tLObject;
-            return by2.m(0, user.first_name, user.last_name);
-        } else if (tLObject instanceof TLRPC.Chat) {
-            return ((TLRPC.Chat) tLObject).title;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class xi5 implements TextWatcher {
+    public final rk5 a;
+
+    public xi5(rk5 rk5Var) {
+        this.a = rk5Var;
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        String str;
+        int i;
+        rk5 rk5Var = this.a;
+        ko koVar = rk5Var.E1;
+        rk5Var.o5.a(TextUtils.isEmpty(editable), true);
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        int i2 = rk5Var.V1;
+        if (codePointCount + 25 > i2) {
+            str = String.valueOf(i2 - codePointCount);
         } else {
-            return "";
+            str = null;
+        }
+        koVar.a();
+        koVar.setText(str);
+        if (codePointCount >= i2) {
+            i = -1280137;
+        } else {
+            i = -1;
+        }
+        koVar.setTextColor(i);
+        if (codePointCount > i2) {
+            uy0.APP_ERROR.a();
         }
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return a((TLObject) obj).compareTo(a((TLObject) obj2));
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

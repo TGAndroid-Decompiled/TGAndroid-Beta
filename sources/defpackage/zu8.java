@@ -1,42 +1,71 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class zu8 extends fg9 {
-    public final ot8 c;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
+public final class zu8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = 255;
+    public float h = 300.0f;
 
-    public zu8(ot8 ot8Var) {
-        this.c = ot8Var;
+    public zu8(int i) {
+        this.b = cm.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
     }
 
-    @Override
-    public final boolean D(hh9 hh9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return Integer.MAX_VALUE;
-    }
-
-    @Override
-    public final void t(hh9 hh9Var, int i) {
-        ot8 ot8Var = this.c;
-        ArrayList arrayList = ot8Var.g3;
-        if (arrayList.isEmpty()) {
-            return;
+    public final void a(boolean z, boolean z2) {
+        float f;
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                this.d = f;
+            }
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
         }
-        bv8 bv8Var = (bv8) hh9Var.a;
-        bv8Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
-        bv8Var.s = true;
-        bv8Var.a(!ot8Var.l3, false, false);
     }
 
     @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        bv8 bv8Var = new bv8(this.c, viewGroup.getContext());
-        bv8Var.setLayoutParams(new tg9(-1, -2));
-        return new hh9(bv8Var);
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zu8.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.b;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

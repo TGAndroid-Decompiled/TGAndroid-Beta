@@ -1,88 +1,94 @@
 package defpackage;
 
-import android.app.Dialog;
-import org.telegram.messenger.Utilities;
+import android.content.SharedPreferences;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class thc implements Runnable {
-    public final byte a;
-    public final xhc b;
-    public final TLRPC.TL_error c;
+import org.telegram.ui.ActionBar.e;
+public final class thc implements tf2 {
+    public final TLRPC.TL_forumTopic a;
+    public final lic b;
 
-    public thc(xhc xhcVar, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = xhcVar;
-        this.c = tL_error;
+    public thc(lic licVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = licVar;
+        this.a = tL_forumTopic;
     }
 
     @Override
-    public final void run() {
-        String G;
-        String G2;
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        xhc xhcVar = this.b;
-        switch (b) {
-            case 0:
-                xhcVar.x0();
-                if (tL_error == null) {
-                    if (xhcVar.getParentActivity() != null) {
-                        xhcVar.e0(new phc(xhcVar, (byte) 4));
-                        return;
-                    }
-                    return;
-                } else if (tL_error.text.startsWith("CODE_INVALID")) {
-                    xhcVar.z0();
-                    return;
-                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                    int intValue = Utilities.z(tL_error.text).intValue();
-                    if (intValue < 60) {
-                        G = ki6.G(intValue, "Seconds", new Object[0]);
-                    } else {
-                        G = ki6.G(intValue / 60, "Minutes", new Object[0]);
-                    }
-                    xhcVar.H0(ki6.M0(2131689472, null), ki6.a0("FloodWaitTime", null, 2131750640, G));
-                    return;
-                } else {
-                    xhcVar.H0(ki6.M0(2131689472, null), tL_error.text);
-                    return;
-                }
-            case 1:
-                xhcVar.x0();
-                if (tL_error == null) {
-                    xhcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xhcVar.getParentActivity());
-                    alertDialog$Builder.j(ki6.M0(2131747473, null), new qhc(xhcVar, (byte) 3));
-                    String M0 = ki6.M0(2131747078, null);
-                    de deVar = alertDialog$Builder.a;
-                    deVar.U = M0;
-                    deVar.S = ki6.M0(2131743489, null);
-                    Dialog showDialog = xhcVar.showDialog(deVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        return;
-                    }
-                    return;
-                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                    int intValue2 = Utilities.z(tL_error.text).intValue();
-                    if (intValue2 < 60) {
-                        G2 = ki6.G(intValue2, "Seconds", new Object[0]);
-                    } else {
-                        G2 = ki6.G(intValue2 / 60, "Minutes", new Object[0]);
-                    }
-                    xhcVar.H0(ki6.M0(2131743489, null), ki6.a0("FloodWaitTime", null, 2131750640, G2));
-                    return;
-                } else {
-                    xhcVar.H0(ki6.M0(2131743489, null), tL_error.text);
-                    return;
-                }
-            case 2:
-                xhcVar.m0(tL_error);
+    public final void B(int i) {
+        lic licVar = this.b;
+        long j = licVar.a;
+        licVar.finishPreviewFragment();
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (i == 0) {
+            if (licVar.getMessagesController().p2(-j, tL_forumTopic.id, null)) {
+                licVar.getNotificationsController().G(-j, tL_forumTopic.id, false);
+            }
+            if (d51.a(licVar)) {
+                d51.z(licVar, 4, i, licVar.getResourceProvider()).j();
                 return;
-            default:
-                xhcVar.r0(tL_error);
-                return;
+            }
+            return;
         }
+        licVar.getNotificationsController().H(-j, i, tL_forumTopic.id);
+        if (d51.a(licVar)) {
+            d51.z(licVar, 5, i, licVar.getResourceProvider()).j();
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        this.b.finishPreviewFragment();
+    }
+
+    @Override
+    public final void q() {
+        int i;
+        int i2;
+        lic licVar = this.b;
+        licVar.finishPreviewFragment();
+        ep7 messagesController = licVar.getMessagesController();
+        long j = licVar.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        boolean p2 = messagesController.p2(-j, tL_forumTopic.id, null);
+        licVar.getNotificationsController().G(-j, tL_forumTopic.id, !p2);
+        if (d51.a(licVar)) {
+            if (!p2) {
+                i = 3;
+                i2 = Integer.MAX_VALUE;
+            } else {
+                i = 4;
+                i2 = 0;
+            }
+            d51.z(licVar, i, i2, licVar.getResourceProvider()).j();
+        }
+    }
+
+    @Override
+    public final void s() {
+        this.b.finishPreviewFragment();
+        cm.g3(new hob(this, this.a, (byte) 28), 500L);
+    }
+
+    @Override
+    public final void w() {
+        int i;
+        lic licVar = this.b;
+        i = ((e) licVar).currentAccount;
+        SharedPreferences sharedPreferences = ep7.s1(i).c4;
+        StringBuilder sb = new StringBuilder("sound_enabled_");
+        long j = licVar.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        sb.append(t38.p(-j, tL_forumTopic.id, false));
+        boolean z = sharedPreferences.getBoolean(sb.toString(), true);
+        boolean z2 = !z ? 1 : 0;
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putBoolean("sound_enabled_" + t38.p(-j, tL_forumTopic.id, false), z2).apply();
+        licVar.finishPreviewFragment();
+        if (d51.a(licVar)) {
+            d51.S(z ? 1 : 0, licVar.getResourceProvider(), licVar).j();
+        }
+    }
+
+    @Override
+    public final void a() {
     }
 }

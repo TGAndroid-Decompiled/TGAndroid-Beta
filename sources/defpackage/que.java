@@ -1,81 +1,22 @@
 package defpackage;
+public final class que implements j58 {
+    public static final que a = new Object();
+    public static final fi4 b = new fi4("maxMs", y40.o(cyb.o(mae.class, new e9e(1))));
+    public static final fi4 c = new fi4("minMs", y40.o(cyb.o(mae.class, new e9e(2))));
+    public static final fi4 d = new fi4("avgMs", y40.o(cyb.o(mae.class, new e9e(3))));
+    public static final fi4 e = new fi4("firstQuartileMs", y40.o(cyb.o(mae.class, new e9e(4))));
+    public static final fi4 f = new fi4("medianMs", y40.o(cyb.o(mae.class, new e9e(5))));
+    public static final fi4 g = new fi4("thirdQuartileMs", y40.o(cyb.o(mae.class, new e9e(6))));
 
-import java.math.RoundingMode;
-public abstract class que {
-    public static boolean a(double d) {
-        if (uue.b(d)) {
-            if (d == 0.0d || 52 - Long.numberOfTrailingZeros(uue.a(d)) <= Math.getExponent(d)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static boolean b(double d) {
-        if (d > 0.0d && uue.b(d)) {
-            long a = uue.a(d);
-            if ((a & (a - 1)) == 0) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static int c(double d) {
-        boolean z;
-        boolean b;
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        boolean z2 = false;
-        if (d > 0.0d && uue.b(d)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        o7f.e("x must be positive and finite", z);
-        int exponent = Math.getExponent(d);
-        if (Math.getExponent(d) >= -1022) {
-            switch (us3.a[roundingMode.ordinal()]) {
-                case 1:
-                    l4f.b(b(d));
-                    break;
-                case 2:
-                    break;
-                case 3:
-                    z2 = !b(d);
-                    break;
-                case 4:
-                    if (exponent < 0) {
-                        z2 = true;
-                    }
-                    b = b(d);
-                    z2 &= !b;
-                    break;
-                case 5:
-                    if (exponent >= 0) {
-                        z2 = true;
-                    }
-                    b = b(d);
-                    z2 &= !b;
-                    break;
-                case 6:
-                case 7:
-                case 8:
-                    double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
-                    if (longBitsToDouble * longBitsToDouble > 2.0d) {
-                        z2 = true;
-                        break;
-                    }
-                    break;
-                default:
-                    j95.i();
-                    return 0;
-            }
-            if (z2) {
-                return exponent + 1;
-            }
-            return exponent;
-        }
-        return c(d * 4.503599627370496E15d) - 52;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        uff uffVar = (uff) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, uffVar.a);
+        k58Var.a(c, uffVar.b);
+        k58Var.a(d, uffVar.c);
+        k58Var.a(e, uffVar.d);
+        k58Var.a(f, uffVar.e);
+        k58Var.a(g, uffVar.f);
     }
 }

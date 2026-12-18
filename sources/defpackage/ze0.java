@@ -1,100 +1,40 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.content.ComponentCallbacks2;
-import android.content.res.Configuration;
-import android.os.Bundle;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ze0 implements Application.ActivityLifecycleCallbacks, ComponentCallbacks2 {
-    public static final ze0 e = new ze0();
-    public final AtomicBoolean a = new AtomicBoolean();
-    public final AtomicBoolean b = new AtomicBoolean();
-    public final ArrayList c = new ArrayList();
-    public boolean d = false;
-
-    public static void b(Application application) {
-        ze0 ze0Var = e;
-        synchronized (ze0Var) {
-            if (!ze0Var.d) {
-                application.registerActivityLifecycleCallbacks(ze0Var);
-                application.registerComponentCallbacks(ze0Var);
-                ze0Var.d = true;
+import org.telegram.tgnet.TLRPC;
+public abstract class ze0 {
+    public static void a(zw1 zw1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
+        aw5 parentLayout;
+        if ((chat != null || user != null) && (parentLayout = zw1Var.getParentLayout()) != null) {
+            if (parentLayout.getPulledDialogs() == null) {
+                parentLayout.setPulledDialogs(new ArrayList());
             }
-        }
-    }
-
-    public final void a(ye0 ye0Var) {
-        synchronized (e) {
-            this.c.add(ye0Var);
-        }
-    }
-
-    public final void c(boolean z) {
-        synchronized (e) {
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((ye0) obj).a(z);
+            for (ye0 ye0Var : parentLayout.getPulledDialogs()) {
+                if (tL_forumTopic == null) {
+                    if (ye0Var.f == j) {
+                        return;
+                    }
+                } else {
+                    TLRPC.TL_forumTopic tL_forumTopic2 = ye0Var.e;
+                    if (tL_forumTopic2 != null && tL_forumTopic2.id == tL_forumTopic.id) {
+                        return;
+                    }
+                }
             }
+            ?? obj = new Object();
+            obj.a = zw1.class;
+            obj.b = i;
+            obj.f = j;
+            obj.h = i3;
+            obj.g = i2;
+            obj.c = chat;
+            obj.d = user;
+            obj.e = tL_forumTopic;
+            parentLayout.getPulledDialogs().add(obj);
         }
     }
 
-    @Override
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        boolean compareAndSet = this.a.compareAndSet(true, false);
-        this.b.set(true);
-        if (compareAndSet) {
-            c(false);
-        }
-    }
-
-    @Override
-    public final void onActivityResumed(Activity activity) {
-        boolean compareAndSet = this.a.compareAndSet(true, false);
-        this.b.set(true);
-        if (compareAndSet) {
-            c(false);
-        }
-    }
-
-    @Override
-    public final void onTrimMemory(int i) {
-        if (i == 20 && this.a.compareAndSet(false, true)) {
-            this.b.set(true);
-            c(true);
-        }
-    }
-
-    @Override
-    public final void onLowMemory() {
-    }
-
-    @Override
-    public final void onActivityDestroyed(Activity activity) {
-    }
-
-    @Override
-    public final void onActivityPaused(Activity activity) {
-    }
-
-    @Override
-    public final void onActivityStarted(Activity activity) {
-    }
-
-    @Override
-    public final void onActivityStopped(Activity activity) {
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-    }
-
-    @Override
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+    public static defpackage.o8 b(org.telegram.ui.ActionBar.e r35, android.view.View r36, long r37, long r39, defpackage.f6c r41) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ze0.b(org.telegram.ui.ActionBar.e, android.view.View, long, long, f6c):o8");
     }
 }

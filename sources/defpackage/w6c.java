@@ -1,35 +1,53 @@
 package defpackage;
-public enum w6c extends e7c {
-    public w6c() {
-        super("DoctypeSystemIdentifier_singleQuoted", 63);
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+public final class w6c extends View {
+    public static final int c = 0;
+    public final Paint a;
+    public int[] b;
+
+    public w6c(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new int[7];
     }
 
     @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        e4c e4cVar = o4cVar.m;
-        char d = ul1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                z4c z4cVar = e7c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        e4cVar.g.append(d);
-                        return;
-                    }
-                    o4cVar.l(this);
-                    o4cVar.j();
-                    o4cVar.c = z4cVar;
-                    return;
-                }
-                o4cVar.m(this);
-                o4cVar.j();
-                o4cVar.c = z4cVar;
-                return;
-            }
-            o4cVar.c = e7c.C0;
-            return;
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() * 0.5f;
+        float measuredHeight = getMeasuredHeight() * 0.5f;
+        float M = cm.M(5.0f);
+        float M2 = cm.M(20.0f) - M;
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.a;
+        paint.setStyle(style);
+        int i = 0;
+        paint.setColor(this.b[0]);
+        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
+        double d = 0.0d;
+        while (i < 6) {
+            i++;
+            paint.setColor(this.b[i]);
+            canvas.drawCircle((((float) Math.sin(d)) * M2) + measuredWidth, measuredHeight - (((float) Math.cos(d)) * M2), M, paint);
+            d += 1.0471975511965976d;
         }
-        o4cVar.m(this);
-        e4cVar.g.append((char) 65533);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setText(on6.M0(2131751974, "ColorPickerMainColor"));
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cm.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(62.0f), 1073741824));
     }
 }

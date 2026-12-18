@@ -1,18 +1,12 @@
 package defpackage;
-public enum ehe implements v3f {
-    LANDMARK_UNKNOWN(0),
-    LANDMARK_NONE(1),
-    LANDMARK_ALL(2),
-    LANDMARK_CONTOUR(3);
-    
-    public final byte a;
 
-    ehe(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final String toString() {
-        return "<" + ehe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+import java.util.List;
+public abstract class ehe {
+    public static String a(String str) {
+        if (str != null) {
+            return hsa.g(new hsa(str, (List) null));
+        }
+        nn6.k("applicationId cannot be null");
+        return null;
     }
 }

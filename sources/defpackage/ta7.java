@@ -1,29 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ta7 implements nm {
-    public final byte a;
-    public final Object b;
+import android.text.TextUtils;
+import j$.util.Objects;
+public class ta7 {
+    public final String a;
+    public final int b;
+    public final int c;
 
-    public ta7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ta7(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void a(TLRPC.Document document) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new qo6((db7) obj, document, (byte) 21));
-                return;
-            case 1:
-                bm.f3(new z79((j89) obj, document));
-                return;
-            default:
-                bm.f3(new dra((qdb) obj, document, (byte) 28));
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ta7)) {
+            return false;
+        }
+        ta7 ta7Var = (ta7) obj;
+        int i = ta7Var.c;
+        String str = ta7Var.a;
+        int i2 = ta7Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        if (i4 >= 0 && i2 >= 0) {
+            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
+                return true;
+            }
+            return false;
+        } else if (TextUtils.equals(str2, str) && i3 == i) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

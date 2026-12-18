@@ -1,19 +1,20 @@
 package defpackage;
-
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
 public interface hra {
-    void K();
+    void C(aqa aqaVar, int i);
 
-    void W();
+    void F(aqa aqaVar, int i);
 
-    boolean Y();
+    void L(aqa aqaVar, String str);
 
-    gg9 d();
+    void P(aqa aqaVar, String str);
 
-    TLRPC.Chat f();
+    void c(aqa aqaVar, int i);
 
-    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
+    void i(aqa aqaVar);
 
-    boolean t();
+    void k(aqa aqaVar, int i);
+
+    void t(aqa aqaVar);
+
+    void z(aqa aqaVar, boolean z);
 }

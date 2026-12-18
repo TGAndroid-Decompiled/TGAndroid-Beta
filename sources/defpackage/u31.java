@@ -1,65 +1,39 @@
 package defpackage;
+public final class u31 extends ls4 {
+    public final byte a;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class u31 extends FrameLayout {
-    public final gn a;
-    public final gn b;
-    public final Paint c;
-    public final RectF d;
-    public final long e;
-    public final v31 f;
-
-    public u31(v31 v31Var, Activity activity) {
-        super(activity);
-        this.f = v31Var;
-        f73 f73Var = f73.h;
-        this.a = new gn(320L, this, f73Var);
-        this.b = new gn(320L, this, f73Var);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(268435455);
-        paint.setStrokeWidth(bm.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.d = new RectF();
-        this.e = System.currentTimeMillis();
+    public u31(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        int i;
-        v31 v31Var = this.f;
-        float e = this.a.e(false, v31Var.a);
-        if (v31Var.a >= 1.0f) {
-            z = true;
-        } else {
-            z = false;
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((a41) obj).inOutOffset;
+            case 1:
+                return ((kv6) obj).R;
+            default:
+                return ((kv6) obj).Q;
         }
-        float d = this.b.d(z);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        RectF rectF = this.d;
-        rectF.set(width - bm.O(13.0f), height - bm.O(13.0f), bm.O(13.0f) + width, bm.O(13.0f) + height);
-        float currentTimeMillis = (((float) (System.currentTimeMillis() - this.e)) * 0.45f) % 5400.0f;
-        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
-        for (int i2 = 0; i2 < 4; i2++) {
-            vb4 vb4Var = nk2.h;
-            vb4Var.getInterpolation((currentTimeMillis - (i2 * 1350)) / 667.0f);
-            max += vb4Var.getInterpolation((currentTimeMillis - (i + 667)) / 667.0f) * 250.0f;
+    }
+
+    @Override
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                a41.b((a41) obj, f);
+                return;
+            case 1:
+                kv6 kv6Var = (kv6) obj;
+                kv6Var.R = f;
+                kv6Var.invalidate();
+                return;
+            default:
+                kv6 kv6Var2 = (kv6) obj;
+                kv6Var2.Q = f;
+                kv6Var2.invalidate();
+                return;
         }
-        int p1 = gyb.p1((1.0f - d) * 1.0f, -1);
-        Paint paint = this.c;
-        paint.setColor(p1);
-        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);
-        if (e < 1.0f && d < 1.0f) {
-            invalidate();
-        }
-        super.onDraw(canvas);
     }
 }

@@ -1,32 +1,3 @@
 package defpackage;
-
-import android.content.Context;
-public final class mpa extends qsa {
-    public final tsa H;
-
-    public mpa(tsa tsaVar, Context context) {
-        super(tsaVar, context, 0, true);
-        this.H = tsaVar;
-    }
-
-    @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        tsa tsaVar = this.H;
-        nra R = tsaVar.R(9);
-        if (R != null && R.n.getVisibility() == 0) {
-            tsaVar.i0.f();
-        }
-        if (R != null) {
-            iqa iqaVar = R.w;
-            xfb xfbVar = this.s;
-            if (xfbVar != null && (xfbVar.k() || (tsaVar.f0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            iqaVar.e(z, true);
-        }
-    }
+public abstract class mpa {
 }

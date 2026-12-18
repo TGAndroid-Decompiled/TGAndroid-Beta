@@ -1,104 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class igb extends View {
-    public final ff8 a;
-    public boolean b;
-    public final gn c;
-    public final ImageReceiver d;
-    public final ImageReceiver e;
-    public qm f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+public final class igb extends ReplacementSpan {
+    public final Paint a;
+    public final y2c b;
+    public final int c;
 
-    public igb(Context context, ff8 ff8Var) {
-        super(context);
-        this.c = new gn(this);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.d = imageReceiver;
-        this.e = new ImageReceiver(this);
-        this.h = true;
-        this.a = ff8Var;
-        imageReceiver.A1 = true;
-        imageReceiver.y = true;
+    public igb(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(j6c.p1(0.1f, i));
+        this.b = new y2c(str, 13.0f, cm.o());
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d.I();
-        this.e.I();
-        this.s = true;
-        qm qmVar = this.f;
-        if (qmVar != null) {
-            qmVar.b(this);
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = cm.P;
+        int i6 = i3 + i5;
+        rectF.set(f, (i6 - cm.M(20.0f)) / 2.0f, cm.M(12.0f) + f + this.b.c, (cm.M(20.0f) + i6) / 2.0f);
+        canvas.drawRoundRect(rectF, cm.M(4.0f), cm.M(4.0f), this.a);
+        int i7 = this.c;
+        this.b.c(f + cm.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.K();
-        this.e.K();
-        this.s = false;
-        qm qmVar = this.f;
-        if (qmVar != null) {
-            qmVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.igb.onDraw(android.graphics.Canvas):void");
-    }
-
-    public void setAllowDrawReaction(boolean z) {
-        if (this.h == z) {
-            return;
-        }
-        this.h = z;
-        invalidate();
-    }
-
-    public void setReaction(ae9 ae9Var) {
-        boolean z;
-        String str;
-        String str2;
-        if (ae9Var != null && ((str2 = ae9Var.f) == null || !str2.equals("❤"))) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.n = z;
-        if (ae9Var != null && (str = ae9Var.f) != null && str.equals("❤")) {
-            this.b = true;
-        } else {
-            this.b = false;
-        }
-        qm qmVar = this.f;
-        if (qmVar != null) {
-            qmVar.o(this);
-        }
-        this.f = null;
-        if (ae9Var != null) {
-            if (ae9Var.g != 0) {
-                qm qmVar2 = new qm(3, ilc.t0, ae9Var.g);
-                this.f = qmVar2;
-                if (this.s) {
-                    qmVar2.b(this);
-                }
-            } else {
-                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) sy6.d0(ilc.t0).r.get(ae9Var.f);
-                if (tL_availableReaction != null) {
-                    this.d.d0(vt5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", ls3.f(tL_availableReaction.static_icon, gyb.U6, 1.0f, null), "webp", tL_availableReaction, 1);
-                }
-            }
-        }
-        invalidate();
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (cm.M(12.0f) + this.b.c);
     }
 }

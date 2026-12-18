@@ -1,57 +1,25 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class axb extends MetricAffectingSpan {
-    public final int a;
-    public final zwb b;
+import android.content.Context;
+public final class axb extends qq5 {
+    public final ko r;
 
-    public axb(zwb zwbVar, int i) {
-        this.b = zwbVar;
-        if (i > 0) {
-            this.a = i;
+    public axb(Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        int i;
+        ko koVar = new ko(context, true, true, true);
+        this.r = koVar;
+        koVar.b(0.45f, 240L, i83.h);
+        if (on6.a0) {
+            i = 3;
+        } else {
+            i = 5;
         }
-    }
-
-    public final void a(TextPaint textPaint) {
-        zwb zwbVar = this.b;
-        if (n4e.a(zwbVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (n4e.a(zwbVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (n4e.a(zwbVar.a, 16384)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
-        }
-    }
-
-    public final boolean b() {
-        if ((this.b.a & 256) > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+        koVar.setGravity(i);
+        koVar.setTextSize(cm.M(15.0f));
+        koVar.setTypeface(cm.o());
+        m7c.U(koVar, j6c.F6, f6cVar);
+        addView(koVar, zdf.d(-2, 24.0f, (on6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        m7c.h(j6c.b5, f6cVar, this);
     }
 }

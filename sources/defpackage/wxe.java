@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class wxe {
-    public static final java.lang.Object a(defpackage.lq4 r8, defpackage.qx8 r9, boolean r10, defpackage.rz2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wxe.a(lq4, qx8, boolean, rz2):java.lang.Object");
+public final class wxe implements j58 {
+    public static final wxe a = new Object();
+
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

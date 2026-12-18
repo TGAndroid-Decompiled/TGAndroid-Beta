@@ -1,46 +1,26 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class s8c implements Runnable {
-    public final byte a;
-    public final d9c b;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class s8c extends tva {
+    public final u8c T2;
 
-    public s8c(d9c d9cVar, byte b) {
-        this.a = b;
-        this.b = d9cVar;
+    public s8c(u8c u8cVar, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.T2 = u8cVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        d9c d9cVar = this.b;
-        switch (b) {
-            case 0:
-                uv7 f = uv7.f(d9cVar.currentAccount);
-                int i = oj7.w5;
-                f.k(2, 512);
-                return;
-            default:
-                d9cVar.a.b();
-                d9cVar.b.b();
-                d9cVar.d.clear();
-                SharedPreferences.Editor edit = d9cVar.getUserConfig().j().edit();
-                for (String str : d9cVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
-                }
-                edit.apply();
-                return;
+    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        int m = cu6Var.m();
+        f9c f9cVar = this.T2.a;
+        if (m == 1) {
+            f9cVar.q0.m(((TLRPC.Dialog) cu6Var.n(0)).id, Integer.valueOf(i), 61);
+        } else {
+            f9cVar.q0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(cu6Var.m()), null, null);
         }
     }
 }

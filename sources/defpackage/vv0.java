@@ -1,108 +1,86 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import java.util.Arrays;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class vv0 implements DialogInterface.OnDismissListener {
+import org.json.JSONObject;
+import org.telegram.tgnet.TLRPC;
+public final class vv0 implements rvc {
     public final byte a;
-    public final boolean[] b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final nx0 b;
+    public final kx0 c;
 
-    public vv0(zw0 zw0Var, boolean[] zArr, ww0 ww0Var, String str) {
-        this.a = (byte) 0;
-        this.c = zw0Var;
-        this.b = zArr;
-        this.d = ww0Var;
-        this.e = str;
+    public vv0(nx0 nx0Var, kx0 kx0Var, byte b) {
+        this.a = b;
+        this.b = nx0Var;
+        this.c = kx0Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void a(Object obj, Object obj2) {
+        qw0 qw0Var;
+        String str;
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        boolean[] zArr = this.b;
-        Object obj3 = this.c;
+        kx0 kx0Var = this.c;
+        nx0 nx0Var = this.b;
         switch (b) {
             case 0:
-                zw0 zw0Var = (zw0) obj3;
-                ww0 ww0Var = (ww0) obj2;
-                String str = (String) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    zw0Var.u(ww0Var, "requested_chat_failed", zw0.x(str, "req_id"));
+                String str2 = (String) obj2;
+                nx0Var.u(kx0Var, "emoji_status_access_requested", nx0.x(str2, "status"));
+                if (((Boolean) obj).booleanValue() && "allowed".equalsIgnoreCase(str2) && (qw0Var = nx0Var.c) != null) {
+                    qw0Var.a();
                     return;
                 }
                 return;
             case 1:
-                TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = (TL_wallet.inputTonConnectOauthSession[]) obj3;
-                vy0[] vy0VarArr = (vy0[]) obj2;
-                vy0[] vy0VarArr2 = (vy0[]) obj;
-                zArr[0] = true;
-                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = inputtonconnectoauthsessionArr[0];
-                if (inputtonconnectoauthsession != null) {
-                    Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
-                    inputtonconnectoauthsessionArr[0] = null;
+                Boolean bool = (Boolean) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (nx0Var.c != null && bool.booleanValue()) {
+                    nx0Var.c.w(bool2.booleanValue());
                 }
-                vy0 vy0Var = vy0VarArr[0];
-                if (vy0Var != null) {
-                    vy0Var.dismiss();
-                    vy0VarArr[0] = null;
-                }
-                dz7.a = null;
-                vy0 vy0Var2 = vy0VarArr2[0];
-                if (vy0Var2 != null) {
-                    vy0Var2.dismiss();
-                    vy0VarArr2[0] = null;
-                    return;
-                }
+                nx0Var.o0.i(new wv0(nx0Var, kx0Var, (byte) 1));
                 return;
             case 2:
-                cnc cncVar = (cnc) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                vmc vmcVar = (vmc) obj;
-                if (cncVar != null && !zArr[0]) {
-                    cncVar.a(Boolean.FALSE);
-                    if (!zArr2[0]) {
-                        vmcVar.a("cancelled", 0L);
-                        zArr2[0] = true;
-                        return;
-                    }
-                    return;
+                String str3 = (String) obj2;
+                if (((Boolean) obj).booleanValue()) {
+                    tq0 tq0Var = nx0Var.n0;
+                    tq0Var.e = true;
+                    tq0Var.i();
                 }
+                nx0Var.s(kx0Var);
                 return;
+            case 3:
+                Boolean bool3 = (Boolean) obj;
+                String str4 = (String) obj2;
+                if (bool3.booleanValue()) {
+                    nx0Var.n0.e = true;
+                }
+                try {
+                    JSONObject jSONObject = new JSONObject();
+                    if (bool3.booleanValue()) {
+                        str = "authorized";
+                    } else {
+                        str = "failed";
+                    }
+                    jSONObject.put("status", str);
+                    jSONObject.put("token", str4);
+                    nx0Var.u(kx0Var, "biometry_auth_requested", jSONObject);
+                    return;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
+                }
             default:
-                cnc cncVar2 = (cnc) obj3;
-                boolean[] zArr3 = (boolean[]) obj2;
-                cnc cncVar3 = (cnc) obj;
-                if (cncVar2 != null && !zArr[0]) {
-                    cncVar2.a(Boolean.FALSE);
-                    if (!zArr3[0] && cncVar3 != null) {
-                        cncVar3.a("cancelled");
-                        zArr3[0] = true;
+                String str5 = (String) obj;
+                TLRPC.Document document = (TLRPC.Document) obj2;
+                if (str5 == null) {
+                    nx0Var.u(kx0Var, "emoji_status_set", null);
+                    qw0 qw0Var2 = nx0Var.c;
+                    if (qw0Var2 != null) {
+                        qw0Var2.d(document);
                         return;
                     }
                     return;
                 }
+                nx0Var.u(kx0Var, "emoji_status_failed", nx0.x(str5, "error"));
                 return;
         }
-    }
-
-    public vv0(g7b g7bVar, cnc cncVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
-        this.a = b;
-        this.c = cncVar;
-        this.b = zArr;
-        this.d = zArr2;
-        this.e = obj;
-    }
-
-    public vv0(boolean[] zArr, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, vy0[] vy0VarArr, vy0[] vy0VarArr2) {
-        this.a = (byte) 1;
-        this.b = zArr;
-        this.c = inputtonconnectoauthsessionArr;
-        this.d = vy0VarArr;
-        this.e = vy0VarArr2;
     }
 }

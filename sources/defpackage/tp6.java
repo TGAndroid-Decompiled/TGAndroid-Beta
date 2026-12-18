@@ -1,99 +1,105 @@
 package defpackage;
 
-import java.io.DataInputStream;
-import java.io.EOFException;
-public final class tp6 extends up6 {
-    public final byte g;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class tp6 extends ba4 {
+    public final Paint n;
+    private Path r;
 
-    public tp6(u61 u61Var, up6 up6Var, String str, byte b) {
-        super(u61Var, up6Var, str);
-        this.g = b;
-    }
-
-    public static void h(StringBuffer stringBuffer, up6 up6Var) {
-        up6 up6Var2 = (up6) up6Var.c;
-        if (up6Var2 != null) {
-            h(stringBuffer, up6Var2);
-            stringBuffer.append("/");
-        }
-        stringBuffer.append((String) up6Var.d);
-    }
-
-    public final long i() {
-        return ((rb9) ((u61) this.b)).e();
-    }
-
-    public final boolean j() {
-        long j;
-        tp6 tp6Var = (tp6) this.f;
-        if (tp6Var != null) {
-            j = tp6Var.i();
-        } else {
-            j = 0;
-        }
-        if (j < i()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final tp6 k(String str) {
-        while (i() > 0) {
-            tp6 c = c();
-            if (((String) c.d).matches(str)) {
-                return c;
-            }
-        }
-        wu3.d("atom type mismatch, not found: ".concat(str));
-        return null;
-    }
-
-    public final short l() {
-        return ((DataInputStream) this.e).readShort();
-    }
-
-    public final String m() {
-        byte[] bArr = new byte[(int) i()];
-        ((DataInputStream) this.e).readFully(bArr);
-        String str = new String(bArr, "UTF-8");
-        int indexOf = str.indexOf(0);
-        if (indexOf < 0) {
-            return str;
-        }
-        return str.substring(0, indexOf);
-    }
-
-    public final void n(int i) {
-        int i2 = 0;
-        while (i2 < i) {
-            int skipBytes = ((DataInputStream) this.e).skipBytes(i - i2);
-            if (skipBytes > 0) {
-                i2 += skipBytes;
-            } else {
-                throw new EOFException();
-            }
-        }
+    public tp6(up6 up6Var, Context context) {
+        super(up6Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final String toString() {
-        switch (this.g) {
-            case 0:
-                StringBuffer stringBuffer = new StringBuffer();
-                h(stringBuffer, this);
-                stringBuffer.append("[off=");
-                long j = ((u61) ((up6) this.c).b).b;
-                u61 u61Var = (u61) this.b;
-                stringBuffer.append(j - u61Var.b);
-                stringBuffer.append(",pos=");
-                stringBuffer.append(u61Var.b);
-                stringBuffer.append(",len=");
-                rb9 rb9Var = (rb9) u61Var;
-                stringBuffer.append(rb9Var.e() + rb9Var.b);
-                stringBuffer.append("]");
-                return stringBuffer.toString();
-            default:
-                return g37.p(new StringBuilder("mp4[pos="), ((u61) this.b).b, "]");
+    public final int a(float f, float f2) {
+        float M = cm.M(19.5f);
+        float M2 = cm.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float x = fr1.x(getMeasuredHeight(), f3, 2.0f, M2);
+        if (f > M2 - M && f2 > x - M && f < M2 + M && f2 < x + M) {
+            return 1;
         }
+        float f4 = M2 + measuredWidth;
+        if (f > f4 - M && f2 > x - M && f < f4 + M && f2 < x + M) {
+            return 2;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float O = cm.O(5.66f);
+        float M = cm.M(2.0f) + O + cm.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = cm.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = cm.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - cm.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - cm.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (cm.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + cm.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

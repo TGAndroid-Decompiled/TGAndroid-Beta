@@ -1,27 +1,35 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class j26 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final k5 b;
-    public final int c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import org.telegram.ui.Components.s;
+public final class j26 extends xf0 {
+    public final Paint K;
+    public final s L;
 
-    public j26(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
+    public j26(s sVar, Context context, Paint paint) {
+        super(context);
+        this.L = sVar;
+        this.K = paint;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
+    public final void onDraw(Canvas canvas) {
+        float min;
+        super.onDraw(canvas);
+        s sVar = this.L;
+        if (!sVar.r0) {
+            return;
         }
+        if (sVar.V1 != null) {
+            min = 0.0f;
+        } else {
+            min = Math.min(getWidth(), getHeight()) * 0.5f;
+        }
+        RectF rectF = cm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, min, min, this.K);
     }
 }

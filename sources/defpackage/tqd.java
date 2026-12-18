@@ -1,41 +1,19 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class tqd extends vod implements Set {
-    public transient ypd f;
-
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class tqd extends zpd {
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            eqd.b(parcel);
+            b((Bundle) eqd.a(parcel));
             return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
         }
         return false;
     }
 
-    @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
-    }
+    public abstract void b(Bundle bundle);
 }

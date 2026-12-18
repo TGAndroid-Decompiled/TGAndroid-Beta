@@ -1,52 +1,40 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class g79 extends c4 {
-    public static final Parcelable.Creator<g79> CREATOR = new qkd((byte) 29);
-    public final String a;
-    public final String b;
-    public final String c;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class g79 implements View.OnClickListener {
+    public final byte a;
+    public final s79 b;
 
-    public g79(String str, String str2, String str3) {
-        n7f.h(str);
-        this.a = str;
-        n7f.h(str2);
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof g79)) {
-            return false;
-        }
-        g79 g79Var = (g79) obj;
-        if (!l6f.a(this.a, g79Var.a) || !l6f.a(this.b, g79Var.b) || !l6f.a(this.c, g79Var.c)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
-        sb.append(this.a);
-        sb.append("', \n name='");
-        sb.append(this.b);
-        sb.append("', \n icon='");
-        return o40.l(sb, this.c, "'}");
+    public g79(s79 s79Var, byte b) {
+        this.a = b;
+        this.b = s79Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 2, this.a);
-        q9f.l(parcel, 3, this.b);
-        q9f.l(parcel, 4, this.c);
-        q9f.s(parcel, r);
+    public final void onClick(View view) {
+        byte b = this.a;
+        s79 s79Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = s79Var.f;
+                profileActivity.getMessagesController().H3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.h1)), null, profileActivity.getClassGuid(), null, false, false);
+                return;
+            default:
+                ProfileActivity profileActivity2 = s79Var.f;
+                profileActivity2.V4 = !profileActivity2.V4;
+                if (!profileActivity2.U4) {
+                    profileActivity2.U4 = true;
+                }
+                profileActivity2.B3();
+                view.requestLayout();
+                profileActivity2.d.g(profileActivity2.S3);
+                int i = profileActivity2.M6;
+                if (i >= 0) {
+                    profileActivity2.c.g1(i, profileActivity2.N6 - profileActivity2.a.getPaddingTop());
+                    return;
+                }
+                return;
+        }
     }
 }

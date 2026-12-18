@@ -1,51 +1,31 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-public final class ika implements Application.ActivityLifecycleCallbacks {
-    public final lta a;
+import android.text.TextUtils;
+import j$.util.Objects;
+public final class ika {
+    public boolean a = true;
+    public boolean b;
+    public String c;
 
-    public ika(lta ltaVar) {
-        ltaVar.getClass();
-        this.a = ltaVar;
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (this != obj) {
+            if (obj != null && ika.class == obj.getClass()) {
+                ika ikaVar = (ika) obj;
+                if ((TextUtils.isEmpty(this.c) && TextUtils.isEmpty(ikaVar.c)) || Objects.equals(this.c, ikaVar.c)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (this.a != ikaVar.a || this.b != ikaVar.b || !z) {
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityPaused(Activity activity) {
-        activity.getClass();
-        this.a.a();
-    }
-
-    @Override
-    public final void onActivityResumed(Activity activity) {
-        activity.getClass();
-        this.a.b();
-    }
-
-    @Override
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override
-    public final void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
     }
 }

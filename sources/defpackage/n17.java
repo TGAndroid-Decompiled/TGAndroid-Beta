@@ -1,67 +1,42 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class n17 {
-    public final Bundle a;
-    public j27 b;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.TLRPC;
+public final class n17 implements Runnable {
+    public final byte a;
+    public final l47 b;
+    public final TLRPC.Document c;
 
-    public n17(j27 j27Var, boolean z) {
-        if (j27Var != null) {
-            Bundle bundle = new Bundle();
-            this.a = bundle;
-            this.b = j27Var;
-            bundle.putBundle("selector", j27Var.a);
-            bundle.putBoolean("activeScan", z);
-            return;
+    public n17(l47 l47Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = l47Var;
+        this.c = document;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        l47 l47Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLiteDatabase sQLiteDatabase = l47Var.getMessagesStorage().b;
+                    sQLiteDatabase.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    return;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
+                }
+            default:
+                try {
+                    SQLiteDatabase sQLiteDatabase2 = l47Var.getMessagesStorage().b;
+                    sQLiteDatabase2.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
+                    return;
+                }
         }
-        ji6.j("selector must not be null");
-        throw null;
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            j27 b = j27.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = j27.c;
-            }
-        }
-    }
-
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof n17) {
-            n17 n17Var = (n17) obj;
-            a();
-            j27 j27Var = this.b;
-            n17Var.a();
-            if (j27Var.equals(n17Var.b) && b() == n17Var.b()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ b();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
-        sb.append(", isValid=");
-        a();
-        j27 j27Var = this.b;
-        j27Var.a();
-        sb.append(!j27Var.b.contains(null));
-        sb.append(" }");
-        return sb.toString();
     }
 }

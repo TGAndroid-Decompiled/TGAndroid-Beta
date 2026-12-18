@@ -1,53 +1,43 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.view.KeyEvent;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class hy1 extends p02 {
-    public final Rect G;
-    public final ChatActivityEnterView H;
+public final class hy1 implements ks0, wd, jz3, m8 {
+    public final ChatActivityEnterView a;
 
-    public hy1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity, 24);
-        this.H = chatActivityEnterView;
-        this.G = new Rect();
+    public hy1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Drawable drawable;
-        int i = ChatActivityEnterView.U7;
-        ChatActivityEnterView chatActivityEnterView = this.H;
-        if (chatActivityEnterView.k0()) {
-            if (chatActivityEnterView.p1 == null) {
-                Drawable mutate = getResources().getDrawable(2131231507).mutate();
-                chatActivityEnterView.p1 = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            }
-            int measuredWidth = getMeasuredWidth() / 2;
-            int measuredHeight = getMeasuredHeight() / 2;
-            int M = bm.M(12.0f);
-            chatActivityEnterView.p1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
-            chatActivityEnterView.p1.draw(canvas);
-        } else if (chatActivityEnterView.b1) {
-            int measuredWidth2 = getMeasuredWidth();
-            int measuredHeight2 = getMeasuredHeight();
-            Rect rect = this.G;
-            rect.set(0, 0, measuredWidth2, measuredHeight2);
-            rect.inset(bm.M(7.5f), bm.M(7.5f));
-            if (getCurrentState() == n02.b) {
-                drawable = chatActivityEnterView.C4;
-            } else {
-                drawable = chatActivityEnterView.B4;
-            }
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
-        } else {
-            super.draw(canvas);
+    public final void i() {
+        float f = ChatActivityEnterView.j9;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.I0.f();
+        c12 c12Var = chatActivityEnterView.R3;
+        if (c12Var != null) {
+            c12Var.V0(chatActivityEnterView.I0.getTextToUse());
+        }
+    }
+
+    @Override
+    public final void o(KeyEvent keyEvent) {
+        ChatActivityEnterView chatActivityEnterView;
+        tz1 tz1Var;
+        float f = ChatActivityEnterView.j9;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (tz1Var = (chatActivityEnterView = this.a).R0) != null && tz1Var.isShowing()) {
+            chatActivityEnterView.R0.dismiss();
+        }
+    }
+
+    @Override
+    public final void p(ee eeVar, int i) {
+        float f = ChatActivityEnterView.j9;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.U();
+        yz1 yz1Var = chatActivityEnterView.I0;
+        if (yz1Var != null) {
+            yz1Var.setText("");
         }
     }
 }

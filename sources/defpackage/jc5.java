@@ -1,102 +1,76 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.ViewConfiguration;
-import android.view.animation.DecelerateInterpolator;
-public final class jc5 implements wg9 {
-    public final x20 a;
-    public final ic5 b;
-    public final float c;
-    public float h;
-    public float i;
-    public int l;
-    public int m;
-    public byte e = 0;
-    public int f = -1;
-    public int g = -1;
-    public final long[] j = new long[6];
-    public final float[] k = new float[6];
-    public final float d = bm.M(48.0f);
+import org.telegram.SQLite.SQLitePreparedStatement;
+public final class jc5 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-    public jc5(x20 x20Var, ic5 ic5Var) {
-        this.a = x20Var;
-        this.b = ic5Var;
-        this.c = ViewConfiguration.get(x20Var.getContext()).getScaledTouchSlop();
+    public jc5(int i, long j, long j2, int i2, ps2 ps2Var) {
+        this.a = (byte) 0;
+        this.d = i;
+        this.b = j;
+        this.c = j2;
+        this.e = i2;
+        this.f = ps2Var;
     }
 
     @Override
-    public final void a(androidx.recyclerview.widget.RecyclerView r19, android.view.MotionEvent r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jc5.a(androidx.recyclerview.widget.RecyclerView, android.view.MotionEvent):void");
-    }
-
-    @Override
-    public final boolean b(androidx.recyclerview.widget.RecyclerView r7, android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jc5.b(androidx.recyclerview.widget.RecyclerView, android.view.MotionEvent):boolean");
-    }
-
-    public final void d(float f) {
-        this.j[this.m] = System.nanoTime();
-        int i = this.m;
-        this.k[i] = f;
-        this.m = (i + 1) % 6;
-        this.l = Math.min(6, this.l + 1);
-    }
-
-    public final void e() {
-        float abs;
-        byte b = this.e;
-        if (b == 1) {
-            this.e = (byte) 3;
-        } else if (b == 2) {
-            this.e = (byte) 3;
-            this.g = -1;
-            this.f = -1;
-            float f = 0.0f;
-            if (this.l >= 2) {
-                int i = (this.m + 5) % 6;
-                long[] jArr = this.j;
-                long j = jArr[i];
-                int i2 = i;
-                int i3 = 1;
-                while (i3 < this.l) {
-                    int i4 = ((i - i3) + 6) % 6;
-                    if (j - jArr[i4] > 100000000) {
-                        break;
+    public final void run() {
+        SQLitePreparedStatement executeFast;
+        int i;
+        byte b = this.a;
+        int i2 = this.e;
+        long j = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                lc5.a(this.d, this.b, this.c, i2 + 1, (ps2) obj);
+                return;
+            case 1:
+                l47 l47Var = (l47) obj;
+                long j2 = this.c;
+                int i3 = this.d;
+                int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                try {
+                    if (i4 != 0) {
+                        executeFast = l47Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_topics VALUES(?, ?, ?, ?, ?)");
+                    } else {
+                        executeFast = l47Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_v2 VALUES(?, ?, ?, ?)");
                     }
-                    i3++;
-                    i2 = i4;
+                    executeFast.requery();
+                    executeFast.bindLong(1, j2);
+                    if (i4 != 0) {
+                        executeFast.bindLong(2, j);
+                        i = 3;
+                    } else {
+                        i = 2;
+                    }
+                    executeFast.bindInteger(i, i3);
+                    executeFast.bindInteger(i + 1, i2);
+                    executeFast.bindInteger(i + 2, 0);
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
                 }
-                long j2 = j - jArr[i2];
-                if (j2 >= 8000000 && System.nanoTime() - j <= 100000000) {
-                    float[] fArr = this.k;
-                    f = (fArr[i] - fArr[i2]) / (((float) j2) / 1.0E9f);
-                }
-            }
-            ic5 ic5Var = this.b;
-            kc5 kc5Var = ic5Var.c;
-            if (ic5Var.e != 1) {
+            default:
+                ((sr7) obj).k2(this.d, this.e, -j, this.c);
                 return;
-            }
-            int h = kc5Var.h((float) (Math.exp(Math.max(-0.4f, Math.min(0.4f, f * 0.12f))) * kc5Var.w));
-            ic5Var.e = (byte) 2;
-            ic5Var.j = h;
-            float log = (float) Math.log(kc5Var.w);
-            float log2 = (float) Math.log(kc5Var.a[h]);
-            if (Math.abs(log2 - log) < 0.002f) {
-                ic5Var.d();
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ic5Var.k = ofFloat;
-            ofFloat.setDuration(Math.min(280.0f, (abs * 300.0f) + 160.0f));
-            ic5Var.k.setInterpolator(new DecelerateInterpolator(1.5f));
-            ic5Var.k.addUpdateListener(new nz1(ic5Var, log, log2, (byte) 5));
-            ic5Var.k.addListener(new sx4(ic5Var, (byte) 4));
-            ic5Var.k.start();
         }
     }
 
-    @Override
-    public final void c(boolean z) {
+    public jc5(kh0 kh0Var, long j, long j2, int i, int i2, byte b) {
+        this.a = b;
+        this.f = kh0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = i;
+        this.e = i2;
     }
 }

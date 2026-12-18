@@ -1,38 +1,28 @@
 package defpackage;
+public final class f81 extends na {
+    public final x71 c;
 
-import android.util.SparseArray;
-public final class f81 {
-    public long a;
-    public int b;
-    public long c;
-    public final SparseArray d = new SparseArray();
-
-    public f81(long j) {
-        this.a = j;
+    public f81(int i, x71 x71Var) {
+        super(i, false);
+        this.c = x71Var;
     }
 
-    public final void a(o81 o81Var, int i) {
-        SparseArray sparseArray = this.d;
-        g81 g81Var = (g81) sparseArray.get(i, null);
-        if (g81Var == null) {
-            g81Var = new g81();
-            sparseArray.put(i, g81Var);
+    public final boolean equals(Object obj) {
+        x71 x71Var;
+        if (this == obj) {
+            return true;
         }
-        long j = o81Var.c;
-        g81Var.a += j;
-        this.c += j;
-        this.b++;
-        g81Var.b.add(o81Var);
-    }
-
-    public final void b(o81 o81Var) {
-        g81 g81Var = (g81) this.d.get(o81Var.d, null);
-        if (g81Var != null && g81Var.b.remove(o81Var)) {
-            long j = g81Var.a;
-            long j2 = o81Var.c;
-            g81Var.a = j - j2;
-            this.c -= j2;
-            this.b--;
+        if (obj == null || f81.class != obj.getClass()) {
+            return false;
         }
+        f81 f81Var = (f81) obj;
+        if (this.a != f81Var.a) {
+            return false;
+        }
+        x71 x71Var2 = this.c;
+        if (x71Var2 == null || (x71Var = f81Var.c) == null || x71Var2.a == x71Var.a) {
+            return true;
+        }
+        return false;
     }
 }

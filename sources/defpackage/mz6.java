@@ -1,89 +1,193 @@
 package defpackage;
 
-import android.net.Uri;
+import android.media.MediaCodecInfo;
+import android.os.Build;
 import j$.util.Objects;
-public class mz6 {
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final Uri a;
-    public final String b;
-    public final String c;
-    public final int d;
-    public final int e;
-    public final String f;
-    public final String g;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+public abstract class mz6 {
+    public static final HashMap a = new HashMap();
 
-    static {
-        String str = smc.a;
-        h = "0";
-        i = "1";
-        j = "2";
-        k = "3";
-        l = "4";
-        m = "5";
-        n = "6";
-    }
-
-    public mz6(lz6 lz6Var) {
-        this.a = lz6Var.a;
-        this.b = lz6Var.b;
-        this.c = lz6Var.c;
-        this.d = lz6Var.d;
-        this.e = lz6Var.e;
-        this.f = lz6Var.f;
-        this.g = lz6Var.g;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static void a(String str, ArrayList arrayList) {
+        if ("audio/raw".equals(str)) {
+            if (Build.VERSION.SDK_INT < 26 && Build.DEVICE.equals("R9") && arrayList.size() == 1 && ((dz6) arrayList.get(0)).a.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
+                arrayList.add(dz6.i("OMX.google.raw.decoder", "audio/raw", "audio/raw", null, false, true, false, false));
+            }
+            Collections.sort(arrayList, new i11(new nn6((byte) 11), (byte) 6));
         }
-        if (!(obj instanceof mz6)) {
+        if (Build.VERSION.SDK_INT < 32 && arrayList.size() > 1 && "OMX.qti.audio.decoder.flac".equals(((dz6) arrayList.get(0)).a)) {
+            arrayList.add((dz6) arrayList.remove(0));
+        }
+    }
+
+    public static MediaCodecInfo.CodecProfileLevel b(int i, int i2) {
+        MediaCodecInfo.CodecProfileLevel codecProfileLevel = new MediaCodecInfo.CodecProfileLevel();
+        codecProfileLevel.profile = i;
+        codecProfileLevel.level = i2;
+        return codecProfileLevel;
+    }
+
+    public static String c(ew4 ew4Var) {
+        fo2 e;
+        boolean z;
+        String str = ew4Var.t;
+        if ("audio/eac3-joc".equals(str)) {
+            if (!Objects.equals(Build.MANUFACTURER, "Google")) {
+                return "audio/eac3";
+            }
+            return null;
+        } else if (!"audio/vnd.dts.hd".equals(str) && !"audio/vnd.dts.uhd;profile=p2".equals(str)) {
+            if ("video/dolby-vision".equals(str) && (e = go2.e(ew4Var)) != null && (z = e.c)) {
+                nif.q(z);
+                int i = e.a;
+                if (i != 16 && i != 256) {
+                    if (i == 512) {
+                        return "video/avc";
+                    }
+                    if (i == 1024) {
+                        rp2 rp2Var = ew4Var.L;
+                        if (rp2Var == null || rp2Var.c != 6 || rp2Var.b != 1) {
+                            return "video/av01";
+                        }
+                        return null;
+                    }
+                } else {
+                    return "video/hevc";
+                }
+            }
+            if ("video/mv-hevc".equals(str)) {
+                return "video/hevc";
+            }
+            return null;
+        } else {
+            return "audio/vnd.dts";
+        }
+    }
+
+    public static String d(MediaCodecInfo mediaCodecInfo, String str, String str2) {
+        String[] supportedTypes;
+        for (String str3 : mediaCodecInfo.getSupportedTypes()) {
+            if (str3.equalsIgnoreCase(str2)) {
+                return str3;
+            }
+        }
+        if (str2.equals("video/dolby-vision")) {
+            if ("OMX.MS.HEVCDV.Decoder".equals(str)) {
+                return "video/hevcdv";
+            }
+            if ("OMX.RTK.video.decoder".equals(str) || "OMX.realtek.video.decoder.tunneled".equals(str)) {
+                return "video/dv_hevc";
+            }
+            return null;
+        } else if (str2.equals("video/mv-hevc")) {
+            if ("c2.qti.mvhevc.decoder".equals(str) || "c2.qti.mvhevc.decoder.secure".equals(str)) {
+                return "video/x-mvhevc";
+            }
+            return null;
+        } else if (str2.equals("audio/alac") && "OMX.lge.alac.decoder".equals(str)) {
+            return "audio/x-lg-alac";
+        } else {
+            if (str2.equals("audio/flac") && "OMX.lge.flac.decoder".equals(str)) {
+                return "audio/x-lg-flac";
+            }
+            if (str2.equals("audio/ac3") && "OMX.lge.ac3.decoder".equals(str)) {
+                return "audio/lg-ac3";
+            }
+            return null;
+        }
+    }
+
+    public static synchronized List e(String str, boolean z, boolean z2) {
+        synchronized (mz6.class) {
+            iz6 iz6Var = new iz6(str, z, z2);
+            HashMap hashMap = a;
+            List list = (List) hashMap.get(iz6Var);
+            if (list != null) {
+                return list;
+            }
+            ArrayList f = f(iz6Var, new n51(z, z2, str.equals("video/mv-hevc")));
+            if (z && f.isEmpty() && Build.VERSION.SDK_INT == 23) {
+                f = f(iz6Var, new jsf((byte) 22));
+                if (!f.isEmpty()) {
+                    v0e.g("MediaCodecUtil", "MediaCodecList API didn't list secure decoder for: " + str + ". Assuming: " + ((dz6) f.get(0)).a);
+                }
+            }
+            a(str, f);
+            uz5 q = uz5.q(f);
+            hashMap.put(iz6Var, q);
+            return q;
+        }
+    }
+
+    public static java.util.ArrayList f(defpackage.iz6 r20, defpackage.kz6 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mz6.f(iz6, kz6):java.util.ArrayList");
+    }
+
+    public static hp9 g(ew4 ew4Var, boolean z, boolean z2) {
+        Iterable e;
+        List e2 = e(ew4Var.t, z, z2);
+        String c = c(ew4Var);
+        if (c == null) {
+            xu4 xu4Var = uz5.b;
+            e = hp9.e;
+        } else {
+            e = e(c, z, z2);
+        }
+        sz5 p = uz5.p();
+        p.d(e2);
+        p.d(e);
+        return p.g();
+    }
+
+    public static boolean h(MediaCodecInfo mediaCodecInfo, String str, boolean z, String str2) {
+        if (!mediaCodecInfo.isEncoder()) {
+            if (z || !str.endsWith(".secure")) {
+                int i = Build.VERSION.SDK_INT;
+                if (i < 24 && (("OMX.SEC.aac.dec".equals(str) || "OMX.Exynos.AAC.Decoder".equals(str)) && "samsung".equals(Build.MANUFACTURER))) {
+                    String str3 = Build.DEVICE;
+                    if (str3.startsWith("zeroflte") || str3.startsWith("zerolte") || str3.startsWith("zenlte") || "SC-05G".equals(str3) || "marinelteatt".equals(str3) || "404SC".equals(str3) || "SC-04G".equals(str3) || "SCV31".equals(str3)) {
+                        return false;
+                    }
+                }
+                if (i != 23 || !"audio/eac3-joc".equals(str2) || !"OMX.MTK.AUDIO.DECODER.DSPAC3".equals(str)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
-        }
-        mz6 mz6Var = (mz6) obj;
-        if (this.a.equals(mz6Var.a) && Objects.equals(this.b, mz6Var.b) && Objects.equals(this.c, mz6Var.c) && this.d == mz6Var.d && this.e == mz6Var.e && Objects.equals(this.f, mz6Var.f) && Objects.equals(this.g, mz6Var.g)) {
-            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4 = this.a.hashCode() * 31;
-        int i2 = 0;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
+    public static boolean i(MediaCodecInfo mediaCodecInfo, String str) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return mediaCodecInfo.isHardwareAccelerated();
         }
-        int i3 = (hashCode4 + hashCode) * 31;
-        String str2 = this.c;
-        if (str2 == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str2.hashCode();
+        return !j(mediaCodecInfo, str);
+    }
+
+    public static boolean j(MediaCodecInfo mediaCodecInfo, String str) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return mediaCodecInfo.isSoftwareOnly();
         }
-        int i4 = (((((i3 + hashCode2) * 31) + this.d) * 31) + this.e) * 31;
-        String str3 = this.f;
-        if (str3 == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = str3.hashCode();
+        if (!ns7.i(str)) {
+            String c = vde.c(mediaCodecInfo.getName());
+            if (!c.startsWith("arc.")) {
+                if (!c.startsWith("omx.google.") && !c.startsWith("omx.ffmpeg.")) {
+                    if ((!c.startsWith("omx.sec.") || !c.contains(".sw.")) && !c.equals("omx.qcom.video.decoder.hevcswvdec") && !c.startsWith("c2.android.") && !c.startsWith("c2.google.")) {
+                        if (c.startsWith("omx.") || c.startsWith("c2.")) {
+                            return false;
+                        }
+                        return true;
+                    }
+                    return true;
+                }
+                return true;
+            }
+            return false;
         }
-        int i5 = (i4 + hashCode3) * 31;
-        String str4 = this.g;
-        if (str4 != null) {
-            i2 = str4.hashCode();
-        }
-        return i5 + i2;
+        return true;
     }
 }

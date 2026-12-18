@@ -1,44 +1,29 @@
 package defpackage;
-public class oh6 extends asc {
-    public static final cm5 d = new cm5((byte) 21);
-    public final dya b = new dya();
-    public boolean c = false;
+
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.EditText;
+public final class oh6 extends EditText {
+    public final byte a;
+
+    public oh6(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
 
     @Override
-    public final void b() {
-        dya dyaVar = this.b;
-        int i = dyaVar.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            nh6 nh6Var = (nh6) dyaVar.b[i2];
-            rjd rjdVar = nh6Var.l;
-            rjdVar.b();
-            rjdVar.c = true;
-            w41 w41Var = nh6Var.n;
-            if (w41Var != null) {
-                nh6Var.h(w41Var);
-            }
-            nh6 nh6Var2 = rjdVar.a;
-            if (nh6Var2 != null) {
-                if (nh6Var2 == nh6Var) {
-                    rjdVar.a = null;
-                    rjdVar.d = true;
-                    rjdVar.b = false;
-                    rjdVar.c = false;
-                    rjdVar.e = false;
-                } else {
-                    ji6.j("Attempting to unregister the wrong listener");
-                    return;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
                 }
-            } else {
-                vrb.b("No listener register");
-                return;
-            }
+                return super.onTouchEvent(motionEvent);
+            default:
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
         }
-        int i3 = dyaVar.c;
-        Object[] objArr = dyaVar.b;
-        for (int i4 = 0; i4 < i3; i4++) {
-            objArr[i4] = null;
-        }
-        dyaVar.c = 0;
     }
 }

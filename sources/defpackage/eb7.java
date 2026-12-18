@@ -1,29 +1,26 @@
 package defpackage;
+public final class eb7 implements mb7 {
+    public final byte a;
+    public final mb7 b;
 
-import org.telegram.tgnet.TLRPC;
-public final class eb7 extends db7 {
-    public final byte v3;
-    public final hb7 w3;
-
-    public eb7(hb7 hb7Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.w3 = hb7Var;
-        this.v3 = i2;
+    public eb7(mb7 mb7Var, byte b) {
+        this.a = b;
+        this.b = mb7Var;
     }
 
     @Override
-    public final void n0(TLRPC.User user) {
-        super.n0(user);
-        if (this.v3 == 2) {
-            this.w3.b(this);
+    public final Object i(w97 w97Var, v87 v87Var, int i) {
+        byte b = this.a;
+        mb7 mb7Var = this.b;
+        switch (b) {
+            case 0:
+                if (w97Var == null) {
+                    pb7.e(null, v87Var, i, mb7Var, new rh(v87Var, i, (byte) 15));
+                    throw null;
+                }
+                throw new ClassCastException();
+            default:
+                return pb7.e(w97Var, v87Var, i, mb7Var, new xf(w97Var, v87Var, i, (byte) 9));
         }
-    }
-
-    @Override
-    public final boolean r5() {
-        if (this.w3.k) {
-            return false;
-        }
-        return super.r5();
     }
 }

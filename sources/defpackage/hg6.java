@@ -1,67 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
-public final class hg6 extends FrameLayout {
-    public final eg6 a;
-    public final mf0 b;
-    public final ad0 c;
-    public final ImageView d;
-    public final fg6 e;
-    public jg6 f;
+import android.opengl.GLES20;
+import java.io.Serializable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+public final class hg6 {
+    public int a;
+    public int b;
+    public int c;
+    public Serializable d;
+    public Comparable e = ByteBuffer.allocateDirect(2048).order(ByteOrder.nativeOrder());
+    public Comparable f;
 
-    public hg6(Context context) {
-        super(context);
-        v9f.a(this);
-        eg6 eg6Var = new eg6(this, context);
-        this.a = eg6Var;
-        eg6Var.setOrientation(0);
-        addView(eg6Var, l3f.d(-2, -2.0f, 119, 0.0f, 0.0f, 6.0f, 0.0f));
-        this.c = new ad0((cyb) null);
-        mf0 mf0Var = new mf0(context);
-        this.b = mf0Var;
-        mf0Var.setRoundRadius(bm.M(11.0f));
-        eg6Var.addView(mf0Var, l3f.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setVisibility(8);
-        eg6Var.addView(imageView, l3f.t(18, 18, 19, 0, 0, 3, 0));
-        fg6 fg6Var = new fg6(context);
-        this.e = fg6Var;
-        fg6Var.setLines(1);
-        fg6Var.setSingleLine();
-        fg6Var.setTextColor(-1);
-        fg6Var.setTextSize(1, 14.0f);
-        fg6Var.setTypeface(bm.o());
-        eg6Var.addView(fg6Var, l3f.t(-2, -2, 16, 0, 0, 7, 0));
+    public hg6() {
+        ?? r1 = new int[1];
+        this.d = r1;
+        int m = p4a.m(p4a.n(35633, "attribute vec4 aPosition;\nvarying vec2 vLocal;\nvoid main() {\n    gl_Position = aPosition;\n    vLocal = vec2(aPosition.x, -aPosition.y);\n}\n"), p4a.n(35632, "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vLocal;\nuniform sampler2D uRadii;\nuniform float uEdge;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    float r = shapeRadius(uRadii, vLocal);\n    float outside = smoothstep(r - uEdge, r + uEdge, length(vLocal));\n    if (outside <= 0.0) discard;\n    gl_FragColor = vec4(0.0, 0.0, 0.0, outside);\n}\n"));
+        this.a = m;
+        this.b = GLES20.glGetUniformLocation(m, "uRadii");
+        this.c = GLES20.glGetUniformLocation(m, "uEdge");
+        FloatBuffer m2 = y40.m(ByteBuffer.allocateDirect(32));
+        this.f = m2;
+        m2.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f}).position(0);
+        GLES20.glGenTextures(1, r1, 0);
+        GLES20.glBindTexture(3553, r1[0]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 10497);
+        GLES20.glTexParameteri(3553, 10243, 33071);
     }
 
-    public void set(jg6 jg6Var) {
-        this.f = jg6Var;
-        int i = (jg6Var.b > 0L ? 1 : (jg6Var.b == 0L ? 0 : -1));
-        int i2 = ilc.t0;
-        mf0 mf0Var = this.b;
-        ad0 ad0Var = this.c;
-        if (i >= 0) {
-            TLRPC.User X1 = oj7.s1(i2).X1(Long.valueOf(jg6Var.b));
-            ad0Var.q(X1);
-            mf0Var.g(X1, ad0Var);
-        } else {
-            TLRPC.Chat M0 = oj7.s1(i2).M0(Long.valueOf(-jg6Var.b));
-            ad0Var.p(M0);
-            mf0Var.g(M0, ad0Var);
+    public final void a(float[] fArr) {
+        ByteBuffer byteBuffer = (ByteBuffer) this.e;
+        byteBuffer.position(0);
+        for (int i = 0; i < 512; i++) {
+            int max = Math.max(0, Math.min(65535, Math.round(fArr[i] * 65535.0f)));
+            byteBuffer.put((byte) (max >> 8)).put((byte) (max & 255)).put((byte) 0).put((byte) -1);
         }
-        int i3 = jg6Var.e;
-        ImageView imageView = this.d;
-        if (i3 > 0) {
-            imageView.setImageDrawable(new sf1(getContext(), jg6Var.e));
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
-        }
-        this.e.setText(si3.k(ilc.t0, jg6Var.b));
-        this.a.invalidate();
+        byteBuffer.position(0);
+        GLES20.glBindTexture(3553, ((int[]) this.d)[0]);
+        GLES20.glTexImage2D(3553, 0, 6408, 512, 1, 0, 6408, 5121, (ByteBuffer) this.e);
     }
 }

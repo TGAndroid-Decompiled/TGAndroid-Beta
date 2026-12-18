@@ -2,27 +2,23 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class f72 extends rb6 {
-    public final js0 r;
+public final class f72 extends vg6 {
+    public final f52 r;
 
-    public f72(js0 js0Var, Context context) {
+    public f72(f52 f52Var, Context context) {
         super(context);
-        this.r = js0Var;
+        this.r = f52Var;
     }
 
     @Override
     public final int k(int i, View view) {
-        int topScrollOffset;
         int k = super.k(i, view);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
-        int paddingTop = chatAttachAlertPhotoLayout.Q.getPaddingTop();
-        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
-        return k - (paddingTop - topScrollOffset);
+        k72 k72Var = (k72) this.r.V;
+        return k - (k72Var.j0.getPaddingTop() - (k72Var.L0 - k72Var.K0));
     }
 
     @Override
     public final int m(int i) {
-        return super.m(i) << 1;
+        return super.m(i) << 2;
     }
 }

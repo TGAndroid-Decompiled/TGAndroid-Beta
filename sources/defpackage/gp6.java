@@ -1,67 +1,46 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public class gp6 {
+import android.location.Location;
+import java.io.Serializable;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+public final class gp6 implements Runnable {
     public final byte a;
-    public final yl4 b;
-    public final kn7 c;
-    public int d;
-    public int e;
-    public int f;
+    public final byte b;
+    public final Object c;
+    public final Serializable d;
+    public final Object e;
+    public final Object f;
 
-    public gp6(int i) {
-        this.a = i;
-        if (i > 0) {
-            this.b = new yl4((byte) 14);
-            this.c = new kn7((byte) 21);
-            return;
-        }
-        ji6.j("maxSize <= 0");
-        throw null;
+    public gp6(sr7 sr7Var, String str, int i, Object[] objArr, CountDownLatch countDownLatch) {
+        this.a = (byte) 2;
+        this.c = sr7Var;
+        this.d = str;
+        this.b = i;
+        this.e = objArr;
+        this.f = countDownLatch;
     }
 
-    public final Object a(Object obj) {
-        synchronized (this.c) {
-            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
-            if (obj2 != null) {
-                this.e++;
-                return obj2;
-            }
-            this.f++;
-            return null;
-        }
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gp6.run():void");
     }
 
-    public final Object b(Object obj, Object obj2) {
-        Object put;
-        synchronized (this.c) {
-            this.d++;
-            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
-            if (put != null) {
-                this.d--;
-            }
-        }
-        c(this.a);
-        return put;
+    public gp6(kh0 kh0Var, Serializable serializable, Object obj, int i, Serializable serializable2, byte b) {
+        this.a = b;
+        this.c = kh0Var;
+        this.d = serializable;
+        this.e = obj;
+        this.b = i;
+        this.f = serializable2;
     }
 
-    public final void c(int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gp6.c(int):void");
-    }
-
-    public final String toString() {
-        int i;
-        String str;
-        synchronized (this.c) {
-            int i2 = this.e;
-            int i3 = this.f + i2;
-            if (i3 != 0) {
-                i = (i2 * 100) / i3;
-            } else {
-                i = 0;
-            }
-            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + i + "%]";
-        }
-        return str;
+    public gp6(Locale locale, Location location, int i, Locale locale2, wo6 wo6Var) {
+        this.a = (byte) 0;
+        this.c = locale;
+        this.e = location;
+        this.b = i;
+        this.d = locale2;
+        this.f = wo6Var;
     }
 }

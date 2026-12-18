@@ -1,17 +1,56 @@
 package defpackage;
-public final class cge implements iz7 {
-    public static final cge a = new Object();
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)));
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public abstract class cge {
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
+
+    public static ArrayList a(yvc yvcVar) {
+        boolean z;
+        if (yvcVar != null && !b) {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(yvcVar);
+            z = true;
+        } else {
+            z = false;
+        }
+        b();
+        if (z) {
+            return null;
+        }
+        return c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public static void b() {
+        if (!a && !b) {
+            a = true;
+            c = new ArrayList();
+            d = new LongSparseArray();
+            Utilities.e.b(new vc((byte) 12));
         }
-        throw new ClassCastException();
+    }
+
+    public static void c(n21 n21Var) {
+        if (n21Var != null && n21Var.d != null) {
+            b();
+            n21 n21Var2 = (n21) d.get(n21Var.a);
+            if (n21Var2 != null) {
+                n21Var2.d = n21Var.d;
+            } else {
+                c.add(n21Var);
+                d.put(n21Var.a, n21Var);
+            }
+            cm.r(new vc((byte) 11));
+            cm.g3(new vc((byte) 11), 1000L);
+        }
     }
 }

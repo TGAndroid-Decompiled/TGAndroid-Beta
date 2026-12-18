@@ -1,263 +1,304 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.NumberTextView;
-import org.telegram.ui.Components.r;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-public final class sx4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Object b;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class sx4 extends FrameLayout implements df4, c6c {
+    public int H;
+    public int I;
+    public float J;
+    public float K;
+    public boolean L;
+    public final fo0 a;
+    public final fo0 b;
+    public final ei9 c;
+    public final RadialProgressView d;
+    public final f6c e;
+    public ArrayList f;
+    public final boolean h;
+    public final y95 n;
+    public final hn0 r;
+    public final nd1 s;
+    public w2a w;
+    public int x;
+    public boolean y;
 
-    public sx4(v06 v06Var, RectF rectF) {
-        this.a = (byte) 14;
-        this.b = v06Var;
+    public sx4(f6c f6cVar, Context context, boolean z) {
+        super(context);
+        i83 i83Var = i83.h;
+        this.a = new fo0(0, this, i83Var, 380L, true);
+        this.b = new fo0(1, this, i83Var, 380L, false);
+        this.e = f6cVar;
+        this.h = z;
+        ?? imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView((View) imageView, zdf.c(-1.0f, -1));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.d = radialProgressView;
+        radialProgressView.setSize(cm.M(18.0f));
+        radialProgressView.setStrokeWidth(2.0f);
+        addView(radialProgressView, zdf.c(-1.0f, -1));
+        d(radialProgressView, 0.0f);
+        nkf.a(this);
+        if (!z) {
+            setOutlineProvider(t2d.a);
+            setTranslationZ(cm.O(0.5f));
+        } else {
+            nd1 nd1Var = new nd1(j6c.b5, null);
+            this.s = nd1Var;
+            y95 y95Var = new y95();
+            this.n = y95Var;
+            hn0 hn0Var = new hn0(y95Var, y95Var, y95Var);
+            this.r = hn0Var;
+            hn0Var.q(nd1Var);
+            float O = cm.O(0.4f);
+            float O2 = cm.O(0.4f);
+            gn0 gn0Var = hn0Var.W;
+            gn0Var.i = O;
+            gn0Var.j = O2;
+            hn0Var.U = null;
+            wz8.s(hn0Var, cm.M(18.0f), 5.66f);
+        }
+        updateColors();
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 22:
-                ((an6) this.b).s = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+    public static FrameLayout.LayoutParams b() {
+        int i;
+        if (on6.a0) {
+            i = 3;
+        } else {
+            i = 5;
+        }
+        return zdf.d(48, 48.0f, i | 80, 20.0f, 0.0f, 20.0f, 14.0f);
+    }
+
+    public static FrameLayout.LayoutParams c() {
+        int i;
+        if (on6.a0) {
+            i = 3;
+        } else {
+            i = 5;
+        }
+        return zdf.d(48, 48.0f, i | 80, 20.0f, 0.0f, 20.0f, 14.0f);
+    }
+
+    public static void d(View view, float f) {
+        int i;
+        if (view == null) {
+            return;
+        }
+        view.setAlpha(f);
+        view.setScaleX(cm.U1(0.4f, 1.0f, f));
+        view.setScaleY(cm.U1(0.4f, 1.0f, f));
+        if (f > 0.0f) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        view.setVisibility(i);
+    }
+
+    private void setAdditionalTranslationY(float f) {
+        if (this.J != f) {
+            this.L = true;
+            super.setTranslationY(this.K + f);
+            this.L = false;
+            this.J = f;
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                dy4 dy4Var = (dy4) ((ln0) obj).c;
-                dy4Var.G.setVisibility(8);
-                dy4Var.d.setVisibility(8);
-                return;
-            case 1:
-                t05 t05Var = (t05) obj;
-                if (t05Var.w == animator) {
-                    t05Var.w = null;
-                    return;
+    public final void L(int i, float f, float f2, ef4 ef4Var) {
+        float f3;
+        int i2 = 0;
+        boolean z = false;
+        if (i == 0) {
+            d(this, f);
+            if (f >= 0.99f) {
+                z = true;
+            }
+            setClickable(z);
+            if (this.h) {
+                f3 = 64.0f;
+            } else {
+                f3 = 40.0f;
+            }
+            setAdditionalTranslationY((1.0f - f) * cm.M(f3));
+        } else if (i == 1) {
+            d(this.d, f);
+            float f4 = 1.0f - f;
+            d(this.c, f4);
+            ArrayList arrayList = this.f;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    d((View) obj, f4);
                 }
-                return;
-            case 2:
-                l15 l15Var = (l15) obj;
-                if (l15Var.F == animator) {
-                    l15Var.F = null;
-                    if (!l15Var.E) {
-                        l15Var.w.setVisibility(8);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                ((a25) obj).b.r1.setVisibility(8);
-                return;
-            case 4:
-                ic5 ic5Var = (ic5) obj;
-                if (ic5Var.k == animator) {
-                    ic5Var.k = null;
-                    if (ic5Var.e == 2) {
-                        ic5Var.d();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 5:
-                xf5 xf5Var = ((bf5) obj).p;
-                xf5 xf5Var2 = xf5.o5;
-                xf5Var.M0();
-                xf5Var.b.invalidate();
-                xf5Var.F1.invalidate();
-                if (xf5Var.h2) {
-                    xf5Var.h2 = false;
-                    xf5Var.y0(true);
-                    return;
-                }
-                return;
-            case 6:
-                super.onAnimationEnd(animator);
-                nf5 nf5Var = (nf5) obj;
-                nf5Var.G = null;
-                xf5 xf5Var3 = nf5Var.L;
-                xf5Var3.F1.invalidate();
-                xf5Var3.P3.invalidate();
-                xf5Var3.b.invalidate();
-                xf5Var3.A1();
-                nf5Var.H.clear();
-                nf5Var.I.clear();
-                return;
-            case 7:
-                yg5 yg5Var = ((ug5) obj).t0;
-                if (yg5Var.x0.getParent() != null) {
-                    yg5Var.a.removeView(yg5Var.x0);
-                    return;
-                }
-                return;
-            case 8:
-                mh5 mh5Var = (mh5) obj;
-                mh5Var.s = null;
-                mh5Var.r = 1.0f;
-                mh5Var.a();
-                mh5Var.d();
-                return;
-            case 9:
-                ((mj5) obj).H = null;
-                return;
-            case 10:
-                xm5 xm5Var = (xm5) obj;
-                xm5Var.A0 = 1.0f;
-                xm5Var.invalidate();
-                return;
-            case 11:
-                nw5 nw5Var = (nw5) obj;
-                nw5Var.a.getPainting().c(null, nw5Var.a.getCurrentColor(), true, null);
-                nw5Var.r = null;
-                return;
-            case 12:
-                r rVar = (r) obj;
-                if (animator == rVar.c0) {
-                    rVar.m();
-                    rVar.setVisibility(4);
-                    return;
-                }
-                return;
-            case 13:
-                uy5 uy5Var = (uy5) obj;
-                uy5Var.a = null;
-                uy5Var.b = false;
-                return;
-            case 14:
-                v06 v06Var = (v06) obj;
-                r06 r06Var = v06Var.E;
-                if (r06Var != null) {
-                    r06Var.setProgress(1.0f);
-                    v06Var.E.invalidate();
-                }
-                v06Var.y(1.0f);
-                v06Var.F0 = null;
-                return;
-            case 15:
-                rc2 rc2Var = (rc2) obj;
-                ((q26) rc2Var.e).w1 = false;
-                TextView[] textViewArr = (TextView[]) rc2Var.b;
-                TextView textView = textViewArr[0];
-                textViewArr[0] = textViewArr[1];
-                textViewArr[1] = textView;
-                return;
-            case 16:
-                c36 c36Var = (c36) obj;
-                if (!c36Var.f) {
-                    c36Var.c.setVisibility(8);
-                    return;
-                }
-                return;
-            case 17:
-                super.onAnimationEnd(animator);
-                k56 k56Var = (k56) obj;
-                ImageView imageView = k56Var.c;
-                k56Var.c = k56Var.d;
-                k56Var.d = imageView;
-                imageView.bringToFront();
-                k56Var.d.setVisibility(8);
-                k56Var.h = null;
-                return;
-            case 18:
-                ((i96) obj).h.setVisibility(8);
-                return;
-            case 19:
-                ai4 ai4Var = (ai4) obj;
-                FrameLayout frameLayout = ai4Var.b;
-                n91 n91Var = (n91) ai4Var.c;
-                if (n91Var.getParent() != null) {
-                    frameLayout.removeView(n91Var);
-                }
-                frameLayout.getViewTreeObserver().removeOnPreDrawListener((jb) ai4Var.d);
-                return;
-            case 20:
-                dg6 dg6Var = (dg6) obj;
-                ig6 ig6Var = dg6Var.L;
-                if (ig6Var != null && dg6Var.J == ig6Var.a) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    dg6Var.K = ofFloat;
-                    ofFloat.addUpdateListener(new vf6(this, (byte) 2));
-                    dg6Var.K.setStartDelay(3000L);
-                    dg6Var.K.setDuration(550L);
-                    dg6Var.K.setInterpolator(new LinearInterpolator());
-                    dg6Var.K.start();
-                    return;
-                }
-                return;
-            case 21:
-                qj6 qj6Var = (qj6) obj;
-                qj6Var.E = false;
-                qj6Var.z0();
-                return;
-            case 22:
-                an6 an6Var = (an6) obj;
-                if (an6Var.s != null && an6Var.n != null) {
-                    an6Var.r.setVisibility(4);
-                    an6Var.s = null;
-                    return;
-                }
-                return;
-            case 23:
-                xpc xpcVar = ((MediaController) obj).j0;
-                if (xpcVar != null) {
-                    xpcVar.f0();
-                    return;
-                }
-                return;
-            case 24:
-                try {
-                    ((xpc) obj).l0();
-                    return;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            case 25:
-                zb7 zb7Var = (zb7) obj;
-                zb7Var.d0.h = null;
-                zb7Var.e(zb7Var.T, zb7Var.S);
-                return;
-            case 26:
-                ((od7) obj).U.setVisibility(8);
-                return;
-            case 27:
-                cx7 cx7Var = (cx7) obj;
-                cx7Var.f = 1.0f;
-                cx7Var.invalidate();
-                return;
-            case 28:
-                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) obj;
-                if (animator.equals(notificationsCustomSettingsActivity.e)) {
-                    notificationsCustomSettingsActivity.e = null;
-                    return;
-                }
-                return;
-            default:
-                NumberTextView numberTextView = (NumberTextView) obj;
-                numberTextView.d = null;
-                numberTextView.b.clear();
-                return;
+            }
         }
     }
 
-    public sx4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void a(View view) {
+        ArrayList arrayList = this.f;
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            this.f = arrayList;
+        }
+        arrayList.add(view);
+        d(view, 1.0f - this.b.e);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        hn0 hn0Var = this.r;
+        if (hn0Var != null) {
+            hn0Var.draw(canvas);
+        }
+        super.draw(canvas);
+    }
+
+    public final void e(boolean z, boolean z2) {
+        this.a.a(z, z2);
+    }
+
+    public boolean getButtonVisible() {
+        return this.a.f;
+    }
+
+    public boolean getProgressVisible() {
+        return this.b.f;
+    }
+
+    @Override
+    public float getTranslationY() {
+        if (this.L) {
+            return super.getTranslationY();
+        }
+        return this.K;
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        hn0 hn0Var = this.r;
+        if (hn0Var != null) {
+            hn0Var.setBounds(0, 0, i, i2);
+        }
+    }
+
+    public void setImageResource(int i) {
+        this.c.setImageResource(i);
+    }
+
+    @Override
+    public void setTranslationY(float f) {
+        if (this.K != f) {
+            this.L = true;
+            super.setTranslationY(this.J + f);
+            this.L = false;
+            this.K = f;
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        RadialProgressView radialProgressView;
+        boolean z;
+        ei9 ei9Var = this.c;
+        if (ei9Var != null && (radialProgressView = this.d) != null) {
+            if (this.w != null && getBackground() == this.w) {
+                z = true;
+            } else {
+                z = false;
+            }
+            boolean z2 = this.h;
+            f6c f6cVar = this.e;
+            if (z2) {
+                int i = j6c.p8;
+                int u0 = j6c.u0(i, f6cVar);
+                if (u0 != this.x || !this.y) {
+                    this.x = u0;
+                    this.y = true;
+                    ei9Var.setColorFilter(u0, PorterDuff.Mode.SRC_IN);
+                }
+                radialProgressView.setProgressColor(j6c.u0(i, f6cVar));
+                y95 y95Var = this.n;
+                if (y95Var != null) {
+                    y95Var.a(j6c.v0(null, j6c.X5, false));
+                }
+                nd1 nd1Var = this.s;
+                if (nd1Var != null) {
+                    nd1Var.d();
+                }
+                hn0 hn0Var = this.r;
+                if (hn0Var != null) {
+                    hn0Var.updateColors();
+                }
+                invalidate();
+                int M = cm.M(18.0f);
+                int u02 = j6c.u0(j6c.c6, f6cVar);
+                if (z) {
+                    if (u02 != this.I) {
+                        this.I = u02;
+                        j6c.F1(this.w, u02, true);
+                        return;
+                    }
+                    return;
+                }
+                this.I = u02;
+                int M2 = cm.M(6.0f);
+                w2a T = j6c.T(M, u02, M2, M2, M2, M2);
+                this.w = T;
+                setBackground(T);
+                return;
+            }
+            int i2 = j6c.I9;
+            int u03 = j6c.u0(i2, f6cVar);
+            if (u03 != this.x || !this.y) {
+                this.x = u03;
+                this.y = true;
+                ei9Var.setColorFilter(u03, PorterDuff.Mode.SRC_IN);
+            }
+            radialProgressView.setProgressColor(j6c.u0(i2, f6cVar));
+            int u04 = j6c.u0(j6c.xi, f6cVar);
+            int u05 = j6c.u0(j6c.zi, f6cVar);
+            if (z) {
+                if (u04 != this.H || u05 != this.I) {
+                    this.H = u04;
+                    this.I = u05;
+                    j6c.F1(this.w, u04, false);
+                    j6c.F1(this.w, u05, true);
+                    this.w.invalidateSelf();
+                    return;
+                }
+                return;
+            }
+            this.H = u04;
+            this.I = u05;
+            w2a f0 = j6c.f0(cm.M(48.0f), u04, u05);
+            this.w = f0;
+            setBackground(f0);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override
+    public final void z0(float f, int i) {
+    }
+
+    public sx4(Context context, f6c f6cVar) {
+        this(f6cVar, context, false);
     }
 }

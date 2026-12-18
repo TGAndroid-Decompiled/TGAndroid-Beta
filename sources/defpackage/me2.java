@@ -1,61 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class me2 implements Runnable {
+import android.view.View;
+import java.util.Iterator;
+public final class me2 implements zm {
     public final byte a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final Object e;
-    public final Object f;
+    public final Object b;
 
-    public me2(int i, long j, long j2, c8 c8Var, c8 c8Var2) {
-        this.a = (byte) 0;
-        this.d = i;
-        this.b = j;
-        this.c = j2;
-        this.e = c8Var;
-        this.f = c8Var2;
+    public me2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.me2.run():void");
-    }
-
-    public me2(zg0 zg0Var, long j, long j2, Object obj, int i, byte b) {
-        this.a = b;
-        this.e = zg0Var;
-        this.b = j;
-        this.c = j2;
-        this.f = obj;
-        this.d = i;
-    }
-
-    public me2(oj7 oj7Var, long j, TLRPC.TL_messages_chatFull tL_messages_chatFull, int i, long j2) {
-        this.a = (byte) 2;
-        this.e = oj7Var;
-        this.b = j;
-        this.f = tL_messages_chatFull;
-        this.d = i;
-        this.c = j2;
-    }
-
-    public me2(cm7 cm7Var, long j, int i, long j2, zec zecVar) {
-        this.a = (byte) 3;
-        this.e = cm7Var;
-        this.b = j;
-        this.d = i;
-        this.c = j2;
-        this.f = zecVar;
-    }
-
-    public me2(cm7 cm7Var, long j, int i, rhb rhbVar, long j2) {
-        this.a = (byte) 5;
-        this.e = cm7Var;
-        this.b = j;
-        this.d = i;
-        this.f = rhbVar;
-        this.c = j2;
+    public final void invalidate() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((bf2) obj).t2();
+                return;
+            case 1:
+                Iterator it = ((gk5) obj).i.iterator();
+                while (it.hasNext()) {
+                    ((View) it.next()).invalidate();
+                }
+                return;
+            default:
+                rha rhaVar = (rha) obj;
+                if (!vt5.b && rhaVar.getParent() != null) {
+                    ((View) rhaVar.getParent()).invalidate();
+                    return;
+                }
+                return;
+        }
     }
 }

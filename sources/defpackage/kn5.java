@@ -1,31 +1,46 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class kn5 {
-    public final String a;
-    public Uri c;
-    public Uri d;
-    public boolean j;
-    public Boolean o;
-    public String p;
-    public String q;
-    public String t;
-    public final HashMap b = new HashMap();
-    public long e = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public ArrayList i = new ArrayList();
-    public long k = -9223372036854775807L;
-    public long l = -9223372036854775807L;
-    public ArrayList m = new ArrayList();
-    public ArrayList n = new ArrayList();
-    public long r = -9223372036854775807L;
-    public long s = -9223372036854775807L;
+import android.view.View;
+public final class kn5 implements ly4, wd, i68 {
+    public final byte a;
+    public final xn5 b;
 
-    public kn5(String str) {
-        this.a = str;
+    public kn5(xn5 xn5Var, byte b) {
+        this.a = b;
+        this.b = xn5Var;
+    }
+
+    @Override
+    public final cod J0(View view, cod codVar) {
+        int i = cm.I0(codVar, false).d;
+        xn5 xn5Var = this.b;
+        xn5Var.q0 = i;
+        ga1 ga1Var = xn5Var.J;
+        if (ga1Var != null) {
+            ga1Var.setPadding(0, 0, 0, i);
+        }
+        xn5Var.s0();
+        xn5Var.q0();
+        return cod.b;
+    }
+
+    @Override
+    public final void a(int i) {
+        xn5 xn5Var = this.b;
+        xn5Var.b.a(Math.min(i, xn5Var.g0));
+    }
+
+    @Override
+    public final void p(ee eeVar, int i) {
+        byte b = this.a;
+        xn5 xn5Var = this.b;
+        switch (b) {
+            case 1:
+                xn5Var.A0();
+                return;
+            default:
+                xn5Var.finishFragment();
+                return;
+        }
     }
 }

@@ -1,7 +1,9 @@
 package defpackage;
-public final class lyc {
-    public int a;
-    public int b;
-    public long c;
-    public float d;
+
+import java.util.concurrent.Callable;
+public final class lyc implements Callable {
+    @Override
+    public final Object call() {
+        return Thread.currentThread();
+    }
 }

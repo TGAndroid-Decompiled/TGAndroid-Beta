@@ -1,19 +1,29 @@
 package defpackage;
-public final class yq4 extends rz2 {
-    public Object a;
-    public int b;
-    public final x37 c;
-    public vq4 d;
 
-    public yq4(x37 x37Var, qz2 qz2Var) {
-        super(qz2Var);
-        this.c = x37Var;
+import android.content.Context;
+import java.io.File;
+public final class yq4 implements vz4 {
+    public final byte a;
+    public final Context b;
+
+    public yq4(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.g(null, this);
+    public final Object invoke() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                File a = s3f.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                zq4.b(a);
+                return a;
+            default:
+                File a2 = s3f.a(context, "firebaseSessions/sessionDataStore.data");
+                zq4.b(a2);
+                return a2;
+        }
     }
 }

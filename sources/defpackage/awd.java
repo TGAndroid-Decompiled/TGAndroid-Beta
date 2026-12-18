@@ -1,17 +1,37 @@
 package defpackage;
-public final class awd implements iz7 {
-    public static final awd a = new Object();
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import java.util.Iterator;
+public final class awd extends j7g {
+    public final transient lwd h;
+    public final transient cwd n;
+
+    public awd(lwd lwdVar, cwd cwdVar) {
+        super((byte) 3);
+        this.h = lwdVar;
+        this.n = cwdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int f(Object[] objArr) {
+        return this.n.f(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

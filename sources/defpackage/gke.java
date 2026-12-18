@@ -1,152 +1,98 @@
 package defpackage;
 
-import java.io.IOException;
-import java.lang.reflect.InvocationTargetException;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.lang.reflect.Field;
 import java.util.Arrays;
-public abstract class gke {
-    public static final void b(gke gkeVar, byte[] bArr, int i) {
+public final class gke {
+    public Object A;
+    public final tt5 a;
+    public final Object[] b;
+    public final Class c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final int l;
+    public final int[] m;
+    public int n;
+    public int o;
+    public int p = Integer.MAX_VALUE;
+    public int q = Integer.MIN_VALUE;
+    public int r = 0;
+    public int s;
+    public int t;
+    public int u;
+    public int v;
+    public int w;
+    public Field x;
+    public Object y;
+    public Object z;
+
+    public gke(Class cls, String str, Object[] objArr) {
+        this.c = cls;
+        tt5 tt5Var = new tt5(str, (byte) 4);
+        this.a = tt5Var;
+        this.b = objArr;
+        this.d = tt5Var.b();
+        int b = tt5Var.b();
+        this.e = b;
+        if (b == 0) {
+            this.f = 0;
+            this.g = 0;
+            this.h = 0;
+            this.i = 0;
+            this.k = 0;
+            this.j = 0;
+            this.l = 0;
+            this.m = null;
+            return;
+        }
+        int b2 = tt5Var.b();
+        this.f = b2;
+        int b3 = tt5Var.b();
+        this.g = tt5Var.b();
+        this.h = tt5Var.b();
+        this.k = tt5Var.b();
+        this.j = tt5Var.b();
+        this.i = tt5Var.b();
+        this.l = tt5Var.b();
+        int b4 = tt5Var.b();
+        this.m = b4 != 0 ? new int[b4] : null;
+        this.n = (b2 << 1) + b3;
+    }
+
+    public static Field b(Class cls, String str) {
         try {
-            ByteBuffer wrap = ByteBuffer.wrap(bArr, 0, i);
-            ?? obj = new Object();
-            obj.a = wrap;
-            wrap.order(ByteOrder.LITTLE_ENDIAN);
-            gkeVar.a(obj);
-            ByteBuffer byteBuffer = (ByteBuffer) obj.a;
-            if (byteBuffer.remaining() == 0) {
-                return;
+            return cls.getDeclaredField(str);
+        } catch (NoSuchFieldException unused) {
+            Field[] declaredFields = cls.getDeclaredFields();
+            for (Field field : declaredFields) {
+                if (str.equals(field.getName())) {
+                    return field;
+                }
             }
-            int remaining = byteBuffer.remaining();
-            throw new IllegalStateException("Did not write as much data as expected, " + remaining + " bytes remaining.");
-        } catch (IOException e) {
-            rfc.h("Serializing to a byte array threw an IOException (should never happen).", e);
+            String name = cls.getName();
+            String arrays = Arrays.toString(declaredFields);
+            StringBuilder sb = new StringBuilder(String.valueOf(arrays).length() + name.length() + String.valueOf(str).length() + 40);
+            sb.append("Field ");
+            sb.append(str);
+            sb.append(" for ");
+            sb.append(name);
+            cq4.i(y40.k(sb, " not found. Known fields are ", arrays));
+            return null;
         }
     }
 
-    public abstract void a(q1e q1eVar);
-
-    public final int c() {
-        int i;
-        int[] iArr;
-        int i2;
-        int i3;
-        nse nseVar = (nse) this;
-        String str = nseVar.x;
-        String str2 = nseVar.r;
-        String str3 = nseVar.n;
-        String str4 = nseVar.h;
-        byte[] bArr = nseVar.e;
-        long j = nseVar.a;
-        int i4 = 0;
-        if (j != 0) {
-            i = q1e.l(j) + q1e.m(1);
-        } else {
-            i = 0;
-        }
-        sse[] sseVarArr = nseVar.d;
-        if (sseVarArr != null && sseVarArr.length > 0) {
-            int i5 = 0;
-            while (true) {
-                sse[] sseVarArr2 = nseVar.d;
-                if (i5 >= sseVarArr2.length) {
-                    break;
-                }
-                sse sseVar = sseVarArr2[i5];
-                i5++;
-            }
-        }
-        byte[] bArr2 = jxd.b;
-        if (!Arrays.equals(bArr, bArr2)) {
-            i += q1e.n(bArr.length) + bArr.length + q1e.m(4);
-        }
-        if (!Arrays.equals(nseVar.f, bArr2)) {
-            byte[] bArr3 = nseVar.f;
-            i += q1e.n(bArr3.length) + bArr3.length + q1e.m(6);
-        }
-        if (str4 != null && !str4.equals("")) {
-            i += q1e.h(8, str4);
-        }
-        int i6 = nseVar.c;
-        if (i6 != 0) {
-            int m = q1e.m(11);
-            if (i6 >= 0) {
-                i3 = q1e.n(i6);
-            } else {
-                i3 = 10;
-            }
-            i += i3 + m;
-        }
-        if (str3 != null && !str3.equals("")) {
-            i += q1e.h(13, str3);
-        }
-        if (str2 != null && !str2.equals("")) {
-            i += q1e.h(14, str2);
-        }
-        long j2 = nseVar.s;
-        if (j2 != 180000) {
-            i += q1e.l((j2 << 1) ^ (j2 >> 63)) + q1e.m(15);
-        }
-        long j3 = nseVar.b;
-        if (j3 != 0) {
-            i += q1e.l(j3) + q1e.m(17);
-        }
-        if (!Arrays.equals(nseVar.w, bArr2)) {
-            byte[] bArr4 = nseVar.w;
-            i += q1e.n(bArr4.length) + bArr4.length + q1e.m(18);
-        }
-        int[] iArr2 = nseVar.y;
-        if (iArr2 != null && iArr2.length > 0) {
-            int i7 = 0;
-            while (true) {
-                iArr = nseVar.y;
-                if (i4 >= iArr.length) {
-                    break;
-                }
-                int i8 = iArr[i4];
-                if (i8 >= 0) {
-                    i2 = q1e.n(i8);
-                } else {
-                    i2 = 10;
-                }
-                i7 += i2;
-                i4++;
-            }
-            i = i + i7 + (iArr.length << 1);
-        }
-        if (str != null && !str.equals("")) {
-            i += q1e.h(24, str);
-        }
-        if (nseVar.E) {
-            return q1e.m(25) + 1 + i;
-        }
-        return i;
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gke.a():boolean");
     }
 
-    public final gke d() {
-        gke gkeVar = (gke) super.clone();
-        Object obj = ele.a;
-        return gkeVar;
-    }
-
-    public final String toString() {
-        String valueOf;
-        StringBuffer stringBuffer = new StringBuffer();
-        try {
-            fif.a(null, this, new StringBuffer(), stringBuffer);
-            return stringBuffer.toString();
-        } catch (IllegalAccessException e) {
-            valueOf = String.valueOf(e.getMessage());
-            if (valueOf.length() == 0) {
-                return new String("Error printing proto: ");
-            }
-            return "Error printing proto: ".concat(valueOf);
-        } catch (InvocationTargetException e2) {
-            valueOf = String.valueOf(e2.getMessage());
-            if (valueOf.length() == 0) {
-                return new String("Error printing proto: ");
-            }
-            return "Error printing proto: ".concat(valueOf);
-        }
+    public final Object c() {
+        int i = this.n;
+        this.n = i + 1;
+        return this.b[i];
     }
 }

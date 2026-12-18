@@ -1,57 +1,42 @@
 package defpackage;
-
-import android.view.View;
-public final class pv3 extends to4 {
+public final class pv3 implements Runnable {
     public final byte a;
+    public final vv3 b;
 
-    @Override
-    public final float a(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((View) obj).getAlpha();
-            case 1:
-                return ((View) obj).getTranslationX();
-            case 2:
-                return ((View) obj).getTranslationY();
-            case 3:
-                return ((View) obj).getScaleX();
-            case 4:
-                return ((View) obj).getScaleY();
-            case 5:
-                return ((View) obj).getRotation();
-            case 6:
-                return ((View) obj).getRotationX();
-            default:
-                return ((View) obj).getRotationY();
-        }
+    public pv3(vv3 vv3Var, byte b) {
+        this.a = b;
+        this.b = vv3Var;
     }
 
     @Override
-    public final void b(Object obj, float f) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        vv3 vv3Var = this.b;
+        switch (b) {
             case 0:
-                ((View) obj).setAlpha(f);
+                vv3Var.b();
                 return;
             case 1:
-                ((View) obj).setTranslationX(f);
-                return;
-            case 2:
-                ((View) obj).setTranslationY(f);
-                return;
-            case 3:
-                ((View) obj).setScaleX(f);
-                return;
-            case 4:
-                ((View) obj).setScaleY(f);
-                return;
-            case 5:
-                ((View) obj).setRotation(f);
-                return;
-            case 6:
-                ((View) obj).setRotationX(f);
+                vv3Var.e = false;
+                sv3 sv3Var = vv3Var.s;
+                if (sv3Var != null) {
+                    sv3Var.a(true);
+                    vv3Var.s = null;
+                }
+                uv3 uv3Var = vv3Var.n;
+                if (uv3Var != null) {
+                    uv3Var.a();
+                }
+                vv3Var.c = false;
+                vv3Var.d();
                 return;
             default:
-                ((View) obj).setRotationY(f);
+                if (vv3Var.c && vv3Var.r != null) {
+                    vv3Var.n.b(2131624012, 3500, on6.N0("VideoConvertFail"));
+                    vv3Var.c = false;
+                    vv3Var.d();
+                    return;
+                }
                 return;
         }
     }

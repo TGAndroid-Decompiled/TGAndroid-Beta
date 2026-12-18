@@ -1,43 +1,39 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewParent;
-public final class rs4 implements Runnable {
-    public final byte a;
-    public final ss4 b;
+public final class rs4 {
+    public final cu4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public rs4(ss4 ss4Var, byte b) {
-        this.a = b;
-        this.b = ss4Var;
+    public rs4(cu4 cu4Var) {
+        this.a = cu4Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ss4 ss4Var = this.b;
-        switch (b) {
-            case 0:
-                ViewParent parent = ss4Var.d.getParent();
-                if (parent != null) {
-                    parent.requestDisallowInterceptTouchEvent(true);
-                    return;
-                }
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            cu4 cu4Var = this.a;
+            if (!z && !this.c && !this.d && this.e) {
+                View view = cu4Var.a;
+                pt4 pt4Var = cu4Var.l;
+                view.removeOnLayoutChangeListener(pt4Var);
+                cu4Var.a.addOnLayoutChangeListener(pt4Var);
+                cu4Var.c();
+                this.g = System.currentTimeMillis();
                 return;
-            default:
-                ss4Var.a();
-                View view = ss4Var.d;
-                if (view.isEnabled() && !view.isLongClickable() && ss4Var.c()) {
-                    view.getParent().requestDisallowInterceptTouchEvent(true);
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                    view.onTouchEvent(obtain);
-                    obtain.recycle();
-                    ss4Var.h = true;
-                    return;
-                }
+            }
+            au4 au4Var = cu4Var.b;
+            if (!au4Var.e()) {
                 return;
+            }
+            au4Var.G = true;
+            au4Var.x.start();
+            au4Var.D.setEmpty();
         }
     }
 }

@@ -1,38 +1,19 @@
 package defpackage;
+public final class j4a {
+    public long a = Long.MIN_VALUE;
+    public long b = Long.MIN_VALUE;
+    public long c = Long.MIN_VALUE;
+    public long d;
 
-import java.util.ArrayList;
-public final class j4a implements r4a {
-    public final zw2 a;
-
-    public j4a(zw2 zw2Var) {
-        this.a = zw2Var;
+    public j4a(long j) {
+        this.d = j;
     }
 
-    @Override
-    public final wo6 S0() {
-        return null;
-    }
-
-    @Override
-    public final boolean T1(int i) {
-        return true;
-    }
-
-    @Override
-    public final void s(int i) {
-        zw2 zw2Var = this.a;
-        zw2Var.f();
-        if (i != 0) {
-            zw2Var.F();
+    public final long a() {
+        long j = this.c;
+        if (j == Long.MIN_VALUE) {
+            return 0L;
         }
-    }
-
-    @Override
-    public final wo6 u1() {
-        return null;
-    }
-
-    @Override
-    public final void l2(ArrayList arrayList) {
+        return Math.max(1L, this.d) + j;
     }
 }

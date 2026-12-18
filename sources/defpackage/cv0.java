@@ -1,88 +1,127 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class cv0 implements vd {
-    public final byte a = 1;
+public final class cv0 implements RequestDelegate {
+    public final byte a;
     public final long b;
-    public final int c;
-    public final long d;
+    public final Object c;
+    public final Object d;
     public final Object e;
-    public final Object f;
 
-    public cv0(long j, cnc cncVar, int i, long j2, m18 m18Var) {
+    public cv0(ee eeVar, long j, k5 k5Var, jr7 jr7Var) {
+        this.a = (byte) 2;
+        this.d = eeVar;
         this.b = j;
-        this.e = cncVar;
-        this.c = i;
-        this.d = j2;
-        this.f = m18Var;
+        this.c = k5Var;
+        this.e = jr7Var;
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                boolean[] zArr = (boolean[]) obj2;
-                zu0 zu0Var = (zu0) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    TL_bots.setCustomVerification setcustomverification = new TL_bots.setCustomVerification();
-                    setcustomverification.enabled = false;
-                    setcustomverification.flags |= 1;
-                    int i2 = this.c;
-                    setcustomverification.bot = oj7.s1(i2).o1(this.b);
-                    setcustomverification.peer = oj7.s1(i2).j1(this.d);
-                    ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new km(zArr, zu0Var, (byte) 7));
+                cm.f3(new lm7((hv0) this.c, (ee) this.d, tLObject, this.b, (yvc) this.e));
+                return;
+            case 1:
+                cm.f3(new qo1((e) this.c, tLObject, (ko7) this.d, tL_error, (b24) this.e, this.b, (byte) 2));
+                return;
+            case 2:
+                cm.f3(new lm7((ee) this.d, tLObject, this.b, (k5) this.c, (jr7) this.e, (byte) 8));
+                return;
+            case 3:
+                qw6 qw6Var = (qw6) this.c;
+                long j = this.b;
+                ow6 ow6Var = (ow6) this.d;
+                byte[] bArr = (byte[]) this.e;
+                synchronized (qw6Var) {
+                    if (tLObject instanceof Vector) {
+                        qw6Var.a(((Vector) tLObject).objects);
+                    }
+                    if (qw6Var.p.containsKey(Long.valueOf(j))) {
+                        qw6.q.postRunnable(new nw6(qw6Var, ow6Var, bArr, (byte) 0));
+                    } else {
+                        qw6Var.k = false;
+                        qw6Var.d(ow6Var, "RETRY_NO_CDN_HASH");
+                    }
+                }
+                return;
+            case 4:
+                cm.f3(new lm7((ep7) this.c, tLObject, this.b, (TLRPC.messages_SavedReactionTags) this.d, (TLRPC.TL_messages_getSavedReactionTags) this.e, (byte) 10));
+                return;
+            case 5:
+                ep7 ep7Var = (ep7) this.c;
+                long j2 = this.b;
+                int[] iArr = (int[]) this.d;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) this.e;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    if (tL_messages_affectedHistory.offset > 0) {
+                        ep7Var.g0(j2, iArr[0], inputPeer);
+                    }
+                    ep7Var.X3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+                    sr7 messagesStorage = ep7Var.getMessagesStorage();
+                    messagesStorage.a.b(new vq7(messagesStorage, j2, (byte) 4));
                     return;
                 }
                 return;
+            case 6:
+                cm.f3(new qo1((pcb) this.c, tLObject, (String) this.d, (TL_stars.InputSavedStarGift) this.e, tL_error, this.b, (byte) 4));
+                return;
+            case 7:
+                cm.f3(new lm7((afb) this.c, tLObject, (ug7) this.d, this.b, (Runnable) this.e, (byte) 17));
+                return;
             default:
-                final cnc cncVar = (cnc) obj2;
-                final m18 m18Var = (m18) obj;
-                final e S = LaunchActivity.S();
-                if (S != null) {
-                    final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                    final long j = this.b;
-                    final int i3 = this.c;
-                    final long j2 = this.d;
-                    nhc nhcVar = new nhc() {
-                        @Override
-                        public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-                            cnc cncVar2 = cncVar;
-                            int i4 = i3;
-                            long j3 = j2;
-                            e eVar = e.this;
-                            g00 g00Var = new g00(cncVar2, i4, j3, eVar, m18Var, (byte) 4);
-                            int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = x75.a;
-                            if (zArr2[currentAccount]) {
-                                return;
-                            }
-                            zArr2[currentAccount] = true;
-                            x75.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, g00Var);
+                khc khcVar = (khc) this.c;
+                e eVar = (e) this.d;
+                long j3 = this.b;
+                ArrayList arrayList = (ArrayList) this.e;
+                khcVar.getClass();
+                if (tL_error != null) {
+                    if ("PINNED_TOO_MUCH".equals(tL_error.text)) {
+                        if (eVar != null) {
+                            khcVar.a(j3, arrayList, true);
+                            cm.f3(new fi2(khcVar, eVar, (byte) 14));
+                            return;
                         }
-                    };
-                    twoStepVerificationActivity.Z = (byte) 1;
-                    twoStepVerificationActivity.b0 = nhcVar;
-                    twoStepVerificationActivity.y0(new n75(S, twoStepVerificationActivity, (byte) 1));
-                    return;
+                        return;
+                    } else if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
+                        cm.f3(new ts2((Object) khcVar, j3, false, (byte) 6));
+                        return;
+                    } else {
+                        return;
+                    }
                 }
                 return;
         }
     }
 
-    public cv0(boolean[] zArr, int i, long j, long j2, zu0 zu0Var) {
-        this.e = zArr;
-        this.c = i;
+    public cv0(Object obj, long j, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
         this.b = j;
-        this.d = j2;
-        this.f = zu0Var;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public cv0(Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
+        this.e = obj3;
+    }
+
+    public cv0(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = j;
     }
 }

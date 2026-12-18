@@ -1,183 +1,104 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.HashSet;
-public final class xsa extends FrameLayout implements zxb {
-    public usa[] a;
-    public db7[] b;
-    public int[] c;
-    public vsa d;
-    public int e;
-    public boolean f;
-    public boolean h;
-    public Paint n;
+public final class xsa extends LinearLayout implements c6c {
+    public final f6c a;
+    public final qh7 b;
+    public final FrameLayout c;
+    public final ImageView d;
+    public final TextView e;
+    public final TextView f;
+    public final TextView h;
+    public boolean n;
     public boolean r;
-    public int s;
 
-    public static int a(int i) {
-        if (bm.R1()) {
-            return (bm.M(490.0f) - (bm.M(2.0f) * (i - 1))) / i;
-        }
-        return (bm.q.x - (bm.M(2.0f) * (i - 1))) / i;
-    }
-
-    public final void b(int i, boolean z, boolean z2) {
-        float f;
-        usa usaVar = this.a[i];
-        FrameLayout frameLayout = usaVar.f;
-        yi2 yi2Var = usaVar.e;
-        if (yi2Var.getVisibility() != 0) {
-            yi2Var.setVisibility(0);
-        }
-        yi2Var.a(z, true);
-        AnimatorSet animatorSet = usaVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            usaVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        usaVar.h = animatorSet2;
-        float f2 = 0.81f;
-        if (z) {
-            f = 0.81f;
+    public xsa(Context context, f6c f6cVar) {
+        super(context);
+        this.n = true;
+        this.a = f6cVar;
+        setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        qh7 qh7Var = new qh7((byte) 1);
+        this.b = qh7Var;
+        frameLayout.setBackground(qh7Var);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, zdf.e(24, 24, 17));
+        LinearLayout k = le9.k(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = wz8.m(k, textView, zdf.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        this.f = m;
+        m.setTextSize(1, 13.0f);
+        TextView m2 = wz8.m(k, m, zdf.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
+        this.h = m2;
+        m2.setTextSize(1, 16.0f);
+        if (on6.a0) {
+            addView(m2, zdf.t(-2, -2, 16, 20, 0, 0, 0));
+            addView(k, zdf.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
+            addView(frameLayout, zdf.t(28, 28, 21, 0, 0, 18, 0));
         } else {
-            f = 1.0f;
+            addView(frameLayout, zdf.t(28, 28, 19, 18, 0, 0, 0));
+            addView(k, zdf.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
+            addView(m2, zdf.t(-2, -2, 16, 0, 0, 20, 0));
         }
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(frameLayout, View.SCALE_X, f);
-        if (!z) {
-            f2 = 1.0f;
-        }
-        animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(frameLayout, View.SCALE_Y, f2));
-        usaVar.h.setDuration(200L);
-        usaVar.h.addListener(new c19(usaVar, (byte) 23));
-        usaVar.h.start();
-    }
-
-    public final void c(int i, int i2, db7 db7Var) {
-        db7[] db7VarArr = this.b;
-        db7VarArr[i] = db7Var;
-        this.c[i] = i2;
-        usa[] usaVarArr = this.a;
-        if (db7Var != null) {
-            usaVarArr[i].setVisibility(0);
-            usaVarArr[i].setMessageObject(db7Var);
-            return;
-        }
-        usaVarArr[i].clearAnimation();
-        usaVarArr[i].setVisibility(4);
-        db7VarArr[i] = null;
-    }
-
-    public vsa getDelegate() {
-        return this.d;
-    }
-
-    @Override
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int a;
-        int M;
-        View[] viewArr = this.a;
-        if (this.r) {
-            a = (View.MeasureSpec.getSize(i) - (bm.M(2.0f) * (this.e - 1))) / this.e;
-        } else {
-            a = a(this.e);
-        }
-        this.h = true;
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.e; i4++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i4].getLayoutParams();
-            if (this.f) {
-                M = 0;
-            } else {
-                M = bm.M(2.0f);
-            }
-            layoutParams.topMargin = M;
-            layoutParams.leftMargin = (bm.M(2.0f) + a) * i4;
-            if (i4 == this.e - 1) {
-                if (bm.R1()) {
-                    layoutParams.width = bm.M(490.0f) - ((bm.M(2.0f) + a) * (this.e - 1));
-                } else {
-                    layoutParams.width = bm.q.x - ((bm.M(2.0f) + a) * (this.e - 1));
-                }
-            } else {
-                layoutParams.width = a;
-            }
-            layoutParams.height = a;
-            layoutParams.gravity = 51;
-            viewArr[i4].setLayoutParams(layoutParams);
-        }
-        this.h = false;
-        if (!this.f) {
-            i3 = bm.M(2.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3 + a, 1073741824));
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setDelegate(vsa vsaVar) {
-        this.d = vsaVar;
-    }
-
-    public void setIsFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setItemsCount(int i) {
-        int i2;
-        usa[] usaVarArr = this.a;
-        for (int i3 = 0; i3 < usaVarArr.length; i3++) {
-            usaVarArr[i3].clearAnimation();
-            usa usaVar = usaVarArr[i3];
-            if (i3 < i) {
-                i2 = 0;
-            } else {
-                i2 = 4;
-            }
-            usaVar.setVisibility(i2);
-        }
-        this.e = i;
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.n.setColor(gyb.v0(null, gyb.ui, false));
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+        updateColors();
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.A6));
+        hashSet.add(Integer.valueOf(j6c.s6));
+        hashSet.add(Integer.valueOf(j6c.h6));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.r) {
+            f = 60.0f;
+        } else {
+            f = 50.0f;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(cm.M(f), 1073741824));
+    }
+
+    public void setValue(CharSequence charSequence) {
+        int i;
+        if (!TextUtils.isEmpty(charSequence)) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        TextView textView = this.h;
+        textView.setVisibility(i);
+        textView.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        boolean z;
+        int i = j6c.A6;
+        f6c f6cVar = this.a;
+        this.e.setTextColor(j6c.u0(i, f6cVar));
+        this.f.setTextColor(j6c.u0(j6c.s6, f6cVar));
+        this.h.setTextColor(j6c.u0(j6c.h6, f6cVar));
+        if (this.n && (f6cVar == null ? j6c.I.o() : f6cVar.a())) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b.b = z;
     }
 }

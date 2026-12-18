@@ -1,24 +1,15 @@
 package defpackage;
 
-import java.util.Map;
-public final class h36 implements iz7 {
-    public final byte a;
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class h36 extends jpd implements IInterface {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                jz7 jz7Var = (jz7) obj2;
-                throw new RuntimeException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                jz7 jz7Var2 = (jz7) obj2;
-                jz7Var2.a(y59.f, entry.getKey());
-                jz7Var2.a(y59.g, entry.getValue());
-                return;
-            default:
-                jz7 jz7Var3 = (jz7) obj2;
-                throw new RuntimeException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-        }
+    public h36(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 7, false);
+        this.b = b;
+        this.c = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
     }
 }

@@ -1,69 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class s4d extends EditTextBoldCursor {
-    public final gn N1;
-    public final gn O1;
-    public float P1;
-    public float Q1;
-    public final w4d R1;
+import android.view.View;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VoIPService;
+public final class s4d implements wd, p4d, i68, a8d {
+    public final byte a;
+    public final i5d b;
 
-    public s4d(w4d w4dVar, Context context) {
-        super(context);
-        this.R1 = w4dVar;
-        this.N1 = new gn(180L, this, f73.h);
-        this.O1 = new gn(320L, this, w4d.T);
-        this.P1 = 1.0f;
+    public s4d(i5d i5dVar, byte b) {
+        this.a = b;
+        this.b = i5dVar;
     }
 
     @Override
-    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
-        gradientDrawable.setCornerRadius(bm.O(1.5f));
-        int lineBaseline = getLayout().getLineBaseline(0);
-        Rect bounds = gradientDrawable.getBounds();
-        float f = lineBaseline;
-        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
-        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
-        int i = bounds.left;
-        int width = bounds.width();
-        if (this.Q1 > 0.0f) {
-            float f2 = i;
-            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
+    public final cod J0(View view, cod codVar) {
+        WindowInsets g = codVar.g();
+        i5d i5dVar = this.b;
+        i5dVar.u0 = g;
+        ((FrameLayout.LayoutParams) i5dVar.m0.getLayoutParams()).bottomMargin = i5dVar.u0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) i5dVar.i0.getLayoutParams()).bottomMargin = i5dVar.u0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) i5dVar.L.getLayoutParams()).topMargin = i5dVar.u0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) i5dVar.M.getLayoutParams()).topMargin = i5dVar.u0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) i5dVar.O.getLayoutParams()).topMargin = i5dVar.u0.getSystemWindowInsetTop() + cm.M(56.0f);
+        ((FrameLayout.LayoutParams) i5dVar.b0.getLayoutParams()).topMargin = i5dVar.u0.getSystemWindowInsetTop() + cm.M(135.0f);
+        ((FrameLayout.LayoutParams) i5dVar.R.getLayoutParams()).topMargin = i5dVar.u0.getSystemWindowInsetTop() + cm.M(17.0f);
+        ((FrameLayout.LayoutParams) i5dVar.H.getLayoutParams()).topMargin = i5dVar.u0.getSystemWindowInsetTop() + cm.M(93.0f);
+        ((FrameLayout.LayoutParams) i5dVar.S.getLayoutParams()).topMargin = i5dVar.u0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) i5dVar.V.getLayoutParams()).topMargin = i5dVar.u0.getSystemWindowInsetTop() + cm.M(118.0f);
+        ((FrameLayout.LayoutParams) i5dVar.U.getLayoutParams()).topMargin = i5dVar.u0.getSystemWindowInsetTop() + cm.M(380.0f);
+        ((FrameLayout.LayoutParams) i5dVar.d0.getLayoutParams()).bottomMargin = i5dVar.u0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) i5dVar.P0.getLayoutParams()).bottomMargin = i5dVar.u0.getSystemWindowInsetBottom();
+        i5dVar.c0.setInsets(i5dVar.u0);
+        i5dVar.d0.setInsets(i5dVar.u0);
+        i5dVar.s.requestLayout();
+        c5d c5dVar = i5dVar.r0;
+        if (c5dVar != null) {
+            c5dVar.setBottomPadding(i5dVar.u0.getSystemWindowInsetBottom());
         }
-        gradientDrawable.setBounds(i, round, width + i, round2);
-        gradientDrawable.draw(canvas);
+        return cod.b;
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s4d.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        if (i != i2) {
-            this.R1.b();
+    public final void c(b8d b8dVar) {
+        int i;
+        byte b = this.a;
+        i5d i5dVar = this.b;
+        switch (b) {
+            case 4:
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    cm.r(i5dVar.V0);
+                    i5dVar.U0 = false;
+                    boolean isMicMute = sharedInstance.isMicMute();
+                    boolean z = !isMicMute;
+                    if (i5dVar.z0.isTouchExplorationEnabled()) {
+                        if (!isMicMute) {
+                            i = 2131754724;
+                        } else {
+                            i = 2131754723;
+                        }
+                        b8dVar.announceForAccessibility(on6.M0(i, null));
+                    }
+                    sharedInstance.setMicMute(z, false, true);
+                    i5dVar.t0 = i5dVar.s0;
+                    i5dVar.y();
+                    return;
+                }
+                return;
+            default:
+                cm.r(i5dVar.V0);
+                i5dVar.U0 = false;
+                if (i5dVar.b.checkSelfPermission("android.permission.CAMERA") != 0) {
+                    i5dVar.b.requestPermissions(new String[]{"android.permission.CAMERA"}, 102);
+                    return;
+                } else {
+                    i5dVar.t();
+                    return;
+                }
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        if (motionEvent.getActionMasked() == 0) {
-            this.R1.b();
-            if (length() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.O1.a(z);
-        }
-        return super.onTouchEvent(motionEvent);
+    public final void p(ee eeVar, int i) {
+        this.b.x0.b();
     }
 }

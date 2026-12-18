@@ -1,40 +1,34 @@
 package defpackage;
-public final class kof extends puf {
-    private static final kof zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
-    private boolean zzk;
+public final class kof implements vc9 {
+    public final byte a;
+    public final goc b;
 
-    static {
-        ?? pufVar = new puf();
-        zzb = pufVar;
-        puf.e(kof.class, pufVar);
+    public kof(goc gocVar, byte b) {
+        this.a = b;
+        this.b = gocVar;
     }
 
     @Override
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ouf(zzb);
-                }
-                return new puf();
-            }
-            cff cffVar = cff.w;
-            return new mwf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", cffVar, "zzj", cffVar, "zzk"});
+    public final Object get() {
+        byte b = this.a;
+        goc gocVar = this.b;
+        switch (b) {
+            case 0:
+                return gocVar.a("FIREBASE_ML_SDK", new k94("json"), pvf.y);
+            case 1:
+                return gocVar.a("FIREBASE_ML_SDK", new k94("proto"), ipf.y);
+            case 2:
+                return gocVar.a("FIREBASE_ML_SDK", new k94("json"), en2.H);
+            case 3:
+                return gocVar.a("FIREBASE_ML_SDK", new k94("proto"), e4g.H);
+            case 4:
+                return gocVar.a("FIREBASE_ML_SDK", new k94("json"), ewe.y);
+            case 5:
+                return gocVar.a("FIREBASE_ML_SDK", new k94("proto"), bt7.y);
+            case 6:
+                return gocVar.a("FIREBASE_ML_SDK", new k94("json"), jsf.I);
+            default:
+                return gocVar.a("FIREBASE_ML_SDK", new k94("proto"), ipf.I);
         }
-        return (byte) 1;
     }
 }

@@ -1,182 +1,198 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-public final class v55 extends Handler {
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public final y55 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.HashMap;
+import java.util.WeakHashMap;
+public final class v55 extends ViewGroup {
+    public final byte a;
+    public boolean b;
+    public final Object c;
+    public Object d;
 
-    public v55(y55 y55Var) {
-        this.c = y55Var;
-    }
-
-    public static void a(l27 l27Var, int i, Object obj, int i2) {
-        p27 p27Var;
-        p27 p27Var2;
-        boolean z;
-        r27 r27Var = l27Var.a;
-        k27 k27Var = l27Var.b;
-        int i3 = 65280 & i;
-        if (i3 != 256) {
-            if (i3 != 512) {
-                if (i3 == 768 && i == 769) {
-                    k27Var.l((t27) obj);
-                    return;
-                }
+    public v55(Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                super(context);
+                this.c = new Paint(1);
+                setClipToPadding(false);
                 return;
-            }
-            o27 o27Var = (o27) obj;
-            switch (i) {
-                case 513:
-                    k27Var.a();
-                    return;
-                case 514:
-                    k27Var.c();
-                    return;
-                case 515:
-                    k27Var.b();
-                    return;
-                default:
-                    return;
-            }
-        }
-        if (i != 264 && i != 262) {
-            p27Var = (p27) obj;
-        } else {
-            p27Var = (p27) ((j68) obj).b;
-        }
-        if (i != 264 && i != 262) {
-            p27Var2 = null;
-        } else {
-            p27Var2 = (p27) ((j68) obj).a;
-        }
-        if (p27Var != null) {
-            boolean z2 = true;
-            if ((l27Var.d & 2) == 0 && !p27Var.h(l27Var.c)) {
-                t27 t27Var = r27.c().u;
-                if (t27Var == null) {
-                    z = false;
-                } else {
-                    z = t27Var.d;
-                }
-                z2 = (z && p27Var.d() && i == 262 && i2 == 3 && p27Var2 != null) ? true ^ p27Var2.d() : false;
-            }
-            if (z2) {
-                switch (i) {
-                    case 257:
-                        k27Var.d(p27Var);
-                        return;
-                    case 258:
-                        k27Var.f(p27Var);
-                        return;
-                    case 259:
-                        k27Var.e(p27Var);
-                        return;
-                    case 260:
-                        k27Var.k(p27Var);
-                        return;
-                    case 261:
-                        k27Var.getClass();
-                        return;
-                    case 262:
-                        k27Var.h(r27Var, p27Var, i2);
-                        return;
-                    case 263:
-                        k27Var.j(r27Var, p27Var, i2);
-                        return;
-                    case 264:
-                        k27Var.h(r27Var, p27Var, i2);
-                        return;
-                    default:
-                        return;
-                }
-            }
+            default:
+                this.c = new HashMap();
+                this.d = i83.h;
+                return;
         }
     }
 
-    public final void b(int i, Object obj) {
-        obtainMessage(i, obj).sendToTarget();
+    public final boolean a() {
+        View view = (View) this.d;
+        if (view != null && view.getVisibility() == 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        int q;
-        ArrayList arrayList = this.a;
-        y55 y55Var = this.c;
-        ArrayList arrayList2 = y55Var.i;
-        ho8 ho8Var = y55Var.s;
-        int i = message.what;
-        Object obj = message.obj;
-        int i2 = message.arg1;
-        if (i == 259 && y55Var.e().c.equals(((p27) obj).c)) {
-            y55Var.o(true);
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                int paddingBottom = getPaddingBottom();
+                float U1 = cm.U1(0.1f, 0.75f, cm.S0(paddingBottom));
+                int v0 = j6c.v0(null, j6c.xi, false);
+                int k = lq2.k(j6c.p1(U1, j6c.v0(null, j6c.X5, false)), v0);
+                Paint paint = (Paint) this.c;
+                paint.setColor(v0);
+                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - paddingBottom, paint);
+                paint.setColor(k);
+                canvas.drawRect(0.0f, getMeasuredHeight() - paddingBottom, getMeasuredWidth(), getMeasuredHeight(), paint);
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        int i3 = 0;
-        ArrayList arrayList3 = this.b;
-        if (i != 262) {
-            if (i != 264) {
-                switch (i) {
-                    case 257:
-                        ho8Var.v((p27) obj);
-                        break;
-                    case 258:
-                        ho8Var.w((p27) obj);
-                        break;
-                    case 259:
-                        p27 p27Var = (p27) obj;
-                        ho8Var.getClass();
-                        if (p27Var.c() != ho8Var && (q = ho8Var.q(p27Var)) >= 0) {
-                            ho8Var.C((go8) ho8Var.I.get(q));
-                            break;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        switch (this.a) {
+            case 0:
+                HashMap hashMap = (HashMap) this.c;
+                int i6 = i3 - i;
+                int M = cm.M(6.0f);
+                int M2 = cm.M(28.0f);
+                boolean z2 = this.b;
+                this.b = false;
+                int i7 = 0;
+                int i8 = 0;
+                for (int i9 = 0; i9 < getChildCount(); i9++) {
+                    View childAt = getChildAt(i9);
+                    int measuredWidth = childAt.getMeasuredWidth();
+                    if (i7 > 0 && i7 + measuredWidth > i6) {
+                        i8 += M2 + M;
+                        i7 = 0;
+                    }
+                    if (childAt.getVisibility() != 8) {
+                        int[] iArr = (int[]) hashMap.get(childAt);
+                        childAt.layout(i7, i8, i7 + measuredWidth, i8 + M2);
+                        if (z2 && iArr != null && ((i5 = iArr[0]) != i7 || iArr[1] != i8)) {
+                            childAt.setTranslationX(childAt.getTranslationX() + (i5 - i7));
+                            childAt.setTranslationY(childAt.getTranslationY() + (iArr[1] - i8));
+                            childAt.animate().translationX(0.0f).translationY(0.0f).setStartDelay(0L).setDuration(240L).setInterpolator((i83) this.d).start();
                         }
-                        break;
+                        hashMap.put(childAt, new int[]{i7, i8});
+                    }
+                    i7 += measuredWidth + M;
                 }
-            } else {
-                p27 p27Var2 = (p27) ((j68) obj).b;
-                arrayList3.add(p27Var2);
-                ho8Var.v(p27Var2);
-                ho8Var.x(p27Var2);
-            }
-        } else {
-            p27 p27Var3 = (p27) ((j68) obj).b;
-            ho8Var.x(p27Var3);
-            if (y55Var.v != null && p27Var3.d()) {
-                int size = arrayList3.size();
-                int i4 = 0;
-                while (i4 < size) {
-                    Object obj2 = arrayList3.get(i4);
-                    i4++;
-                    ho8Var.w((p27) obj2);
+                return;
+            default:
+                int childCount = getChildCount();
+                for (int i10 = 0; i10 < childCount; i10++) {
+                    View childAt2 = getChildAt(i10);
+                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
                 }
-                arrayList3.clear();
-            }
+                return;
         }
-        try {
-            int size2 = arrayList2.size();
-            while (true) {
-                size2--;
-                if (size2 >= 0) {
-                    r27 r27Var = (r27) ((WeakReference) arrayList2.get(size2)).get();
-                    if (r27Var == null) {
-                        arrayList2.remove(size2);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        int i6 = 0;
+        switch (this.a) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int M = cm.M(6.0f);
+                int M2 = cm.M(28.0f);
+                int i7 = 0;
+                int i8 = 0;
+                for (int i9 = 0; i9 < getChildCount(); i9++) {
+                    View childAt = getChildAt(i9);
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M2, 1073741824));
+                    int measuredWidth = childAt.getMeasuredWidth();
+                    if (i7 > 0 && i7 + measuredWidth > size) {
+                        i8++;
+                        i7 = 0;
+                    }
+                    if (i8 < 3) {
+                        i4 = 0;
                     } else {
-                        arrayList.addAll(r27Var.b);
+                        i4 = 8;
                     }
+                    childAt.setVisibility(i4);
+                    i7 += measuredWidth + M;
+                }
+                if (getChildCount() == 0) {
+                    i3 = 0;
                 } else {
-                    int size3 = arrayList.size();
-                    while (i3 < size3) {
-                        Object obj3 = arrayList.get(i3);
-                        i3++;
-                        a((l27) obj3, i, obj, i2);
-                    }
+                    i3 = i8 + 1;
+                }
+                int min = Math.min(3, i3);
+                if (min != 0) {
+                    i6 = fr1.i(min, 1, M, M2 * min);
+                }
+                setMeasuredDimension(size, i6);
+                return;
+            default:
+                boolean a = a();
+                int size2 = View.MeasureSpec.getSize(i);
+                if (a) {
+                    i5 = getPaddingBottom() + cm.M(44.0f);
+                } else {
+                    i5 = 0;
+                }
+                setMeasuredDimension(size2, i5);
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
+                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(i5, 1073741824);
+                int childCount = getChildCount();
+                while (i6 < childCount) {
+                    getChildAt(i6).measure(makeMeasureSpec, makeMeasureSpec2);
+                    i6++;
+                }
+                if (this.b != a) {
+                    this.b = a;
+                    WeakHashMap weakHashMap = c2d.a;
+                    s1d.c(this);
                     return;
                 }
-            }
-        } finally {
-            arrayList.clear();
+                return;
+        }
+    }
+
+    @Override
+    public final void onViewAdded(View view) {
+        switch (this.a) {
+            case 1:
+                super.onViewAdded(view);
+                this.d = view;
+                return;
+            default:
+                super.onViewAdded(view);
+                return;
+        }
+    }
+
+    @Override
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.setPadding(i, i2, i3, i4);
+                int childCount = getChildCount();
+                for (int i5 = 0; i5 < childCount; i5++) {
+                    getChildAt(i5).setPadding(i, i2, i3, i4);
+                }
+                return;
+            default:
+                super.setPadding(i, i2, i3, i4);
+                return;
         }
     }
 }

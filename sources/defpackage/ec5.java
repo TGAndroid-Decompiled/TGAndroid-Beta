@@ -1,81 +1,52 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public abstract class ec5 extends dc5 {
-    public final ArrayList Q;
-    public boolean R;
+import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class ec5 implements RequestDelegate {
+    public final byte a = 1;
+    public final long b;
+    public final int c;
+    public final r18 d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public ec5(boolean z) {
-        super(1000, z);
-        this.Q = new ArrayList(4);
-        this.R = true;
-    }
-
-    public boolean A1(View view) {
-        return false;
+    public ec5(ep7 ep7Var, HashMap hashMap, String str, cu6 cu6Var, long j, int i) {
+        this.d = ep7Var;
+        this.e = hashMap;
+        this.f = str;
+        this.g = cu6Var;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
-    public final void Y0(defpackage.yj2 r22, defpackage.eh9 r23, defpackage.ob6 r24, defpackage.nb6 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ec5.Y0(yj2, eh9, ob6, nb6):void");
-    }
-
-    @Override
-    public final void d1(yj2 yj2Var, int i, int i2) {
-        if (i >= 0) {
-            int r = r();
-            if (this.v) {
-                int i3 = r - 1;
-                for (int i4 = i3; i4 >= 0; i4--) {
-                    View q = q(i4);
-                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((tg9) q.getLayoutParams())).bottomMargin <= i) {
-                        if (q.getHeight() + q.getTop() <= i) {
-                        }
-                    }
-                    c1(yj2Var, i3, i4);
-                    return;
-                }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.g;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        r18 r18Var = this.d;
+        switch (b) {
+            case 0:
+                cm.f3(new xt0(tL_error, tLObject, (TwoStepVerificationActivity) r18Var, (e) obj3, this.b, (nu0) obj2, (m00) obj, this.c));
                 return;
-            }
-            for (int i5 = 0; i5 < r; i5++) {
-                View q2 = q(i5);
-                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((tg9) q2.getLayoutParams())).bottomMargin <= i) {
-                    if (q2.getHeight() + q2.getTop() <= i) {
-                    }
-                }
-                c1(yj2Var, 0, i5);
+            default:
+                cm.f3(new mf((ep7) r18Var, (HashMap) obj3, (String) obj2, tLObject, (cu6) obj, this.b, this.c));
                 return;
-            }
         }
     }
 
-    @Override
-    public final boolean e() {
-        return this.R;
+    public ec5(TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, nu0 nu0Var, m00 m00Var, int i) {
+        this.d = twoStepVerificationActivity;
+        this.e = eVar;
+        this.b = j;
+        this.f = nu0Var;
+        this.g = m00Var;
+        this.c = i;
     }
-
-    @Override
-    public final int[] p1(int i, int i2, int[] iArr) {
-        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
-            iArr = new int[i + 1];
-        }
-        iArr[0] = 0;
-        for (int i3 = 1; i3 <= i; i3++) {
-            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
-        }
-        return iArr;
-    }
-
-    @Override
-    public final void v1(int i, View view, boolean z) {
-        cc5 cc5Var = (cc5) view.getLayoutParams();
-        Rect rect = cc5Var.b;
-        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) cc5Var).topMargin + ((ViewGroup.MarginLayoutParams) cc5Var).bottomMargin;
-        w1(sg9.s(false, this.K[cc5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) cc5Var).leftMargin + ((ViewGroup.MarginLayoutParams) cc5Var).rightMargin, ((ViewGroup.MarginLayoutParams) cc5Var).width), sg9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) cc5Var).height), view, z);
-    }
-
-    public abstract boolean z1(int i);
 }

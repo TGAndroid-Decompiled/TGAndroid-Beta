@@ -1,24 +1,49 @@
 package defpackage;
-public enum ayb {
-    DEFAULT(gyb.jg, gyb.kg, gyb.lg, gyb.yg, gyb.zg, gyb.Ag),
-    PRIMARY(gyb.mg, gyb.ng, gyb.og, gyb.Bg, gyb.Cg, gyb.Dg),
-    DANGER(gyb.pg, gyb.qg, gyb.rg, gyb.Eg, gyb.Fg, gyb.Gg),
-    SUCCESS(gyb.sg, gyb.tg, gyb.ug, gyb.Hg, gyb.Ig, gyb.Jg),
-    DEFAULT_IN_TEXT(gyb.vg, gyb.wg, gyb.xg, gyb.Kg, gyb.Lg, gyb.Mg);
-    
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
 
-    ayb(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-    }
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
+public interface ayb extends MenuItem {
+    ayb a(ie7 ie7Var);
+
+    ie7 b();
+
+    @Override
+    int getAlphabeticModifiers();
+
+    @Override
+    CharSequence getContentDescription();
+
+    @Override
+    ColorStateList getIconTintList();
+
+    @Override
+    PorterDuff.Mode getIconTintMode();
+
+    @Override
+    int getNumericModifiers();
+
+    @Override
+    CharSequence getTooltipText();
+
+    @Override
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override
+    ayb setContentDescription(CharSequence charSequence);
+
+    @Override
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override
+    ayb setTooltipText(CharSequence charSequence);
 }

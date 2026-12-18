@@ -1,92 +1,63 @@
 package defpackage;
+public final class ps7 {
+    public final zs7 a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final ps7 e;
+    public final int f;
 
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class ps7 implements cnc {
-    public final byte a;
-    public final pt7 b;
-
-    public ps7(pt7 pt7Var, byte b) {
-        this.a = b;
-        this.b = pt7Var;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        kt7 kt7Var;
-        byte b = this.a;
-        pt7 pt7Var = this.b;
-        switch (b) {
-            case 0:
-                if (((Boolean) obj).booleanValue() && !pt7Var.h) {
-                    bm.g3(new os7(pt7Var, (byte) 3), 420L);
-                    return;
-                }
-                return;
-            case 1:
-                if (((Boolean) obj).booleanValue() && !pt7Var.h) {
-                    bm.g3(new os7(pt7Var, (byte) 3), 420L);
-                    pt7Var.t1(1, true);
-                    return;
-                }
-                return;
-            case 2:
-                Integer num = (Integer) obj;
-                num.getClass();
-                HashSet hashSet = pt7Var.d;
-                if (!pt7Var.f) {
-                    if (!hashSet.remove(num)) {
-                        hashSet.add(num);
-                    }
-                    pt7Var.Z1(pt7Var.b[0]);
-                    pt7Var.a2(true);
-                    return;
-                }
-                return;
-            case 3:
-                pt7Var.p1((String) obj);
-                return;
-            case 4:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (tL_error != null && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text) && !pt7Var.h) {
-                    zu2.u(null, 2131747948, m41.b0(pt7Var), 2131624012, 36);
-                    return;
-                }
-                return;
-            case 5:
-                pt7Var.getClass();
-                Integer z = Utilities.z((String) obj);
-                HashSet hashSet2 = pt7Var.j0;
-                if (!hashSet2.remove(z)) {
-                    hashSet2.add(z);
-                }
-                pt7Var.Z1(pt7Var.b[1]);
-                pt7Var.a2(true);
-                return;
-            case 6:
-                TLRPC.Message message = (TLRPC.Message) obj;
-                if (!pt7Var.h && (kt7Var = pt7Var.b[0].g) != null) {
-                    for (int i = 0; i < kt7Var.getChildCount(); i++) {
-                        View childAt = kt7Var.getChildAt(i);
-                        if (childAt instanceof fd4) {
-                            fd4 fd4Var = (fd4) childAt;
-                            if (fd4Var.getMessage() != null && fd4Var.getMessage().k == message) {
-                                fd4Var.D(true);
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
-            default:
-                HashSet hashSet3 = pt7Var.r0;
-                hashSet3.clear();
-                hashSet3.addAll((HashSet) obj);
-                pt7Var.Z1(pt7Var.b[0]);
-                pt7Var.a2(true);
-                return;
+    public ps7(pp4 pp4Var, zs7 zs7Var, int i, int i2, int i3, ps7 ps7Var, jxc jxcVar) {
+        int i4;
+        int i5;
+        this.a = zs7Var;
+        this.b = i;
+        zs7 zs7Var2 = zs7.BYTE;
+        if (zs7Var != zs7Var2 && ps7Var != null) {
+            i4 = ps7Var.c;
+        } else {
+            i4 = i2;
         }
+        this.c = i4;
+        this.d = i3;
+        this.e = ps7Var;
+        boolean z = false;
+        if (ps7Var != null) {
+            i5 = ps7Var.f;
+        } else {
+            i5 = 0;
+        }
+        if ((zs7Var == zs7Var2 && ps7Var == null && i4 != 0) || (ps7Var != null && i4 != ps7Var.c)) {
+            z = true;
+        }
+        int i6 = 4;
+        i5 = (ps7Var == null || zs7Var != ps7Var.a || z) ? i5 + zs7Var.a(jxcVar) + 4 : i5;
+        int ordinal = zs7Var.ordinal();
+        if (ordinal != 1) {
+            if (ordinal != 2) {
+                if (ordinal != 4) {
+                    if (ordinal == 6) {
+                        i5 += 13;
+                    }
+                } else {
+                    i5 += ((String) pp4Var.b).substring(i, i3 + i).getBytes(((ly3) pp4Var.c).a[i2].charset()).length << 3;
+                    if (z) {
+                        i5 += 12;
+                    }
+                }
+            } else {
+                i5 += i3 != 1 ? 11 : 6;
+            }
+        } else {
+            if (i3 != 1) {
+                if (i3 == 2) {
+                    i6 = 7;
+                } else {
+                    i6 = 10;
+                }
+            }
+            i5 += i6;
+        }
+        this.f = i5;
     }
 }

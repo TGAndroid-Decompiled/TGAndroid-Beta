@@ -1,46 +1,58 @@
 package defpackage;
 
-import android.view.View;
-public final class ro1 implements View.OnLongClickListener {
+import android.content.SharedPreferences;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class ro1 implements Runnable {
     public final byte a;
-    public final gw1 b;
+    public final boolean[] b;
 
-    public ro1(gw1 gw1Var, byte b) {
+    public ro1(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = gw1Var;
+        this.b = zArr;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
-        db7 db7Var;
-        db7 db7Var2;
+    public final void run() {
         byte b = this.a;
-        gw1 gw1Var = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                return gw1Var.J9();
+                zArr[0] = true;
+                return;
             case 1:
-                gw1 gw1Var2 = this.b;
-                byte b2 = gw1Var2.pc;
-                if (b2 == 1 && (db7Var2 = gw1Var2.H5) != null) {
-                    gw1Var2.k(db7Var2.f1(), 0, true, 0, true, 0);
-                    return true;
-                } else if (gw1Var2.x5 == null || b2 != 2 || (db7Var = gw1Var2.F5) == null) {
-                    return false;
-                } else {
-                    gw1Var2.k(db7Var.f1(), 0, true, 0, true, 0);
-                    return true;
+                yr3[] yr3VarArr = DictationAsr.a;
+                zArr[0] = true;
+                return;
+            case 2:
+                yr3[] yr3VarArr2 = DictationAsr.a;
+                zArr[0] = true;
+                return;
+            case 3:
+                zArr[0] = true;
+                return;
+            case 4:
+                zArr[0] = true;
+                return;
+            case 5:
+                zArr[0] = true;
+                return;
+            case 6:
+                zArr[0] = true;
+                return;
+            case 7:
+                zArr[0] = true;
+                return;
+            case 8:
+                if (!zArr[0]) {
+                    SharedPreferences e1 = ep7.e1();
+                    e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
+                    zArr[0] = true;
+                    return;
                 }
+                return;
             default:
-                db7 db7Var3 = gw1Var.v5;
-                if (db7Var3 == null) {
-                    return false;
-                }
-                if (!bm.g(db7Var3.T0)) {
-                    return true;
-                }
-                new m41(x21.a(gw1Var.getParentActivity()), gw1Var.Ga).k(false).j();
-                return true;
+                zArr[0] = true;
+                return;
         }
     }
 }

@@ -1,34 +1,22 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class m76 implements Runnable {
-    public final byte a;
-    public final gw1 b;
-    public final long c;
-    public final TLRPC.Chat d;
-
-    public m76(gw1 gw1Var, long j, TLRPC.Chat chat, byte b) {
-        this.a = b;
-        this.b = gw1Var;
-        this.c = j;
-        this.d = chat;
-    }
+public final class m76 extends x05 implements n05 {
+    public static final m76 a = new x05(3, n76.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Chat chat = this.d;
-        long j = this.c;
-        gw1 gw1Var = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.D1;
-                m41.b0(gw1Var).I(2131624223, ki6.M0(2131744554, null), bm.V2(ki6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
-                return;
-            default:
-                m41.b0(gw1Var).I(2131624223, ki6.M0(2131744554, null), bm.V2(ki6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
-                return;
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        n76 n76Var = (n76) obj;
+        if (obj2 == null) {
+            int i = n76.c;
+            do {
+                v = n76Var.v();
+                if (!(v instanceof o06)) {
+                    throw null;
+                }
+            } while (n76Var.K(v) < 0);
+            ddf.c(n76Var, true, new wp6());
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

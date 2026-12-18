@@ -1,22 +1,31 @@
 package defpackage;
 
-import java.util.Set;
-public final class qfc implements pfc {
-    public final Set a;
-    public final cc0 b;
-    public final tfc c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class qfc extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ufc b;
 
-    public qfc(Set set, cc0 cc0Var, tfc tfcVar) {
-        this.a = set;
-        this.b = cc0Var;
-        this.c = tfcVar;
+    public qfc(ufc ufcVar, byte b) {
+        this.a = b;
+        this.b = ufcVar;
     }
 
-    public final sfc a(String str, o64 o64Var, idc idcVar) {
-        Set set = this.a;
-        if (set.contains(o64Var)) {
-            return new sfc(this.b, str, o64Var, idcVar, this.c);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ufc ufcVar = this.b;
+        switch (b) {
+            case 0:
+                ufcVar.w = 0;
+                ufcVar.n.setVisibility(8);
+                return;
+            case 1:
+                ufcVar.w = 0;
+                return;
+            default:
+                ufcVar.J.setVisibility(8);
+                return;
         }
-        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", o64Var, set));
     }
 }

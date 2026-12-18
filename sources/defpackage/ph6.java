@@ -1,26 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.RadialProgressView;
-public final class ph6 extends FrameLayout {
-    public final int a;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class ph6 implements TextWatcher {
+    public final byte a;
+    public final th6 b;
 
-    public ph6(Context context, int i, int i2) {
-        super(context);
-        this.a = i2;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(i);
-        addView(radialProgressView, l3f.e(-2, -2, 17));
+    public ph6(th6 th6Var, byte b) {
+        this.a = b;
+        this.b = th6Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        th6 th6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!th6Var.R) {
+                    if (editable.toString().equals("0")) {
+                        th6Var.J.setText("");
+                        return;
+                    }
+                    try {
+                        int parseInt = Integer.parseInt(editable.toString());
+                        if (parseInt > 100000) {
+                            th6Var.j0();
+                            return;
+                        } else {
+                            th6Var.i0(parseInt);
+                            return;
+                        }
+                    } catch (NumberFormatException unused) {
+                        th6Var.j0();
+                        return;
+                    }
+                }
+                return;
+            default:
+                m14.l(editable, th6Var.O.getPaint().getFontMetricsInt(), false);
+                return;
+        }
     }
 
-    public ph6(Context context) {
-        this(context, bm.M(40.0f), bm.M(54.0f));
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

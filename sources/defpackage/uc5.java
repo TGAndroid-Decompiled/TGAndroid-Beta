@@ -1,34 +1,99 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class uc5 implements vmc {
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
+public final class uc5 implements Runnable {
     public final byte a;
-    public final xf5 b;
+    public final c b;
+    public final boolean[] c;
+    public final rvc d;
+    public final vf5 e;
 
-    public uc5(xf5 xf5Var, byte b) {
+    public uc5(c cVar, boolean[] zArr, rvc rvcVar, vf5 vf5Var, byte b) {
         this.a = b;
-        this.b = xf5Var;
+        this.b = cVar;
+        this.c = zArr;
+        this.d = rvcVar;
+        this.e = vf5Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        xf5 xf5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+        vf5 vf5Var = this.e;
+        final rvc rvcVar = this.d;
+        final boolean[] zArr = this.c;
+        c cVar = this.b;
         switch (b) {
             case 0:
-                if (updates != null) {
-                    oj7.s1(xf5Var.j1.a).Z3(updates, false);
-                } else {
-                    xf5Var.getClass();
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine2 = cVar.b;
+                    if (walletEngine2 == null) {
+                        rvcVar.a(null, "NULL_ENGINE");
+                        return;
+                    } else {
+                        walletEngine2.previewTonConnect(vf5Var, new rvc() {
+                            @Override
+                            public final void a(Object obj, Object obj2) {
+                                byte b2 = r1;
+                                rvc rvcVar2 = rvcVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b2) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            rvcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            rvcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    }
                 }
-                bm.f3(new nc5(xf5Var, (byte) 8));
                 return;
             default:
-                if (updates != null) {
-                    oj7.s1(xf5Var.j1.a).Z3(updates, false);
-                    return;
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine22 = cVar.b;
+                    if (walletEngine22 == null) {
+                        rvcVar.a(null, "NULL_ENGINE");
+                        return;
+                    } else {
+                        walletEngine22.previewTonConnect(vf5Var, new rvc() {
+                            @Override
+                            public final void a(Object obj, Object obj2) {
+                                byte b2 = r1;
+                                rvc rvcVar2 = rvcVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b2) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            rvcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            rvcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    }
                 }
                 return;
         }

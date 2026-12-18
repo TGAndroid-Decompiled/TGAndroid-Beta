@@ -1,53 +1,93 @@
 package defpackage;
 
-import android.content.Context;
-import java.nio.ByteBuffer;
-public final class spc extends kf3 {
-    public final xpc d;
+import android.text.Layout;
+public final class spc {
+    public String a;
+    public int b;
+    public boolean c;
+    public int d;
+    public boolean e;
+    public float k;
+    public String l;
+    public Layout.Alignment o;
+    public Layout.Alignment p;
+    public o3c r;
+    public String t;
+    public String u;
+    public String v;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public int j = -1;
+    public int m = -1;
+    public int n = -1;
+    public int q = -1;
+    public float s = Float.MAX_VALUE;
 
-    public spc(xpc xpcVar, Context context) {
-        super(context);
-        this.d = xpcVar;
-    }
-
-    @Override
-    public final ed3 b(Context context) {
-        k40 k40Var = new k40(context, (byte) 2);
-        ?? obj = new Object();
-        obj.f = this.d;
-        ?? obj2 = new Object();
-        obj2.d = new float[0];
-        obj2.e = (byte) 3;
-        obj2.c = new float[513];
-        obj2.a = new float[1024];
-        obj2.b = new float[1024];
-        int[] iArr = new int[1024];
-        obj2.f = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = obj2.f;
-                iArr2[i3 + i2] = iArr2[i3] + i;
+    public final void a(spc spcVar) {
+        int i;
+        Layout.Alignment alignment;
+        Layout.Alignment alignment2;
+        String str;
+        if (spcVar != null) {
+            if (!this.c && spcVar.c) {
+                this.b = spcVar.b;
+                this.c = true;
             }
-            i2 <<= 1;
-            i >>= 1;
+            if (this.h == -1) {
+                this.h = spcVar.h;
+            }
+            if (this.i == -1) {
+                this.i = spcVar.i;
+            }
+            if (this.a == null && (str = spcVar.a) != null) {
+                this.a = str;
+            }
+            if (this.f == -1) {
+                this.f = spcVar.f;
+            }
+            if (this.g == -1) {
+                this.g = spcVar.g;
+            }
+            if (this.n == -1) {
+                this.n = spcVar.n;
+            }
+            if (this.o == null && (alignment2 = spcVar.o) != null) {
+                this.o = alignment2;
+            }
+            if (this.p == null && (alignment = spcVar.p) != null) {
+                this.p = alignment;
+            }
+            if (this.q == -1) {
+                this.q = spcVar.q;
+            }
+            if (this.j == -1) {
+                this.j = spcVar.j;
+                this.k = spcVar.k;
+            }
+            if (this.r == null) {
+                this.r = spcVar.r;
+            }
+            if (this.s == Float.MAX_VALUE) {
+                this.s = spcVar.s;
+            }
+            if (this.t == null) {
+                this.t = spcVar.t;
+            }
+            if (this.u == null) {
+                this.u = spcVar.u;
+            }
+            if (this.v == null) {
+                this.v = spcVar.v;
+            }
+            if (!this.e && spcVar.e) {
+                this.d = spcVar.d;
+                this.e = true;
+            }
+            if (this.m == -1 && (i = spcVar.m) != -1) {
+                this.m = i;
+            }
         }
-        obj2.g = new float[1024];
-        obj2.h = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            obj2.g[i4] = (float) Math.sin(d);
-            obj2.h[i4] = (float) Math.cos(d);
-        }
-        obj.c = obj2;
-        obj.d = new float[1024];
-        obj.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
-        obj.e = allocateDirect;
-        allocateDirect.position(0);
-        k40Var.d = new y37(new w30[]{new hub(obj)});
-        return k40Var.b();
     }
 }

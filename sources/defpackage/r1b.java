@@ -1,35 +1,37 @@
 package defpackage;
-public final class r1b implements Runnable {
-    public final byte a;
-    public final v4b b;
-    public final d25 c;
 
-    public r1b(v4b v4bVar, d25 d25Var, byte b) {
-        this.a = b;
-        this.b = v4bVar;
-        this.c = d25Var;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.concurrent.Callable;
+public final class r1b implements Callable {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
+
+    public r1b(ys7 ys7Var, q16 q16Var) {
+        this.b = ys7Var;
+        this.c = q16Var;
     }
 
     @Override
-    public final void run() {
+    public final Object call() {
         byte b = this.a;
-        d25 d25Var = this.c;
-        v4b v4bVar = this.b;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                if (d25Var != null) {
-                    d25Var.dismiss();
-                    v4bVar.M0 = true;
-                }
-                v4bVar.dismiss();
-                return;
+                return (t1b) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
             default:
-                if (d25Var != null) {
-                    d25Var.dismiss();
-                    v4bVar.M0 = true;
-                }
-                v4bVar.dismiss();
-                return;
+                int i = jpf.a;
+                jsf.g2();
+                int i2 = fsf.a;
+                jsf.g2();
+                int i3 = jpf.a;
+                return ((ys7) obj2).b.u((q16) obj);
         }
+    }
+
+    public r1b(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
+        this.c = shortcutInfoCompatSaverImpl;
+        this.b = str;
     }
 }

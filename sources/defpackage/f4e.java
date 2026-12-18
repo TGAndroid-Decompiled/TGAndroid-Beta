@@ -1,35 +1,123 @@
 package defpackage;
 
 import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.location.LocationRequest;
-public final class f4e extends c4 {
-    public static final Parcelable.Creator<f4e> CREATOR = new dwd((byte) 28);
-    public final LocationRequest a;
+import android.os.RemoteException;
+public final class f4e implements Runnable {
+    public final byte a;
+    public final v4e b;
+    public final int c;
 
-    public f4e(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f4e.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
+    public f4e(v4e v4eVar, int i, byte b) {
+        this.a = b;
+        this.b = v4eVar;
+        this.c = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof f4e) {
-            return l6f.a(this.a, ((f4e) obj).a);
+    private final void a() {
+        v4e v4eVar = this.b;
+        c5e c5eVar = v4eVar.c;
+        c5eVar.y = -1;
+        c5eVar.z = -1;
+        c5eVar.u = null;
+        c5eVar.v = null;
+        c5eVar.w = 0.0d;
+        c5eVar.j();
+        c5eVar.x = false;
+        c5eVar.A = null;
+        c5e c5eVar2 = v4eVar.c;
+        c5eVar2.G = (byte) 1;
+        int i = this.c;
+        synchronized (c5eVar2.F) {
+            for (tvd tvdVar : v4eVar.c.F) {
+                myd mydVar = tvdVar.a.e;
+                if (mydVar != null) {
+                    try {
+                        sw2 sw2Var = new sw2(i, null, null);
+                        byd bydVar = (byd) mydVar;
+                        Parcel R = bydVar.R();
+                        l6e.c(R, sw2Var);
+                        bydVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        rf1.m.a(e, "Unable to call %s on %s.", "onDisconnected", myd.class.getSimpleName());
+                    }
+                }
+            }
         }
-        return false;
+        v4eVar.c.h();
+        c5e c5eVar3 = v4eVar.c;
+        vj6 vj6Var = kn4.o(c5eVar3.g, c5eVar3.l, "castDeviceControllerListenerKey").b;
+        mif.i(vj6Var, "Key must not be null");
+        c5eVar3.c(vj6Var, 8415);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    private final void b() {
+        v4e v4eVar = this.b;
+        int i = this.c;
+        c5e c5eVar = v4eVar.c;
+        if (i == 0) {
+            c5eVar.G = (byte) 2;
+            c5eVar.n = true;
+            c5eVar.o = true;
+            synchronized (c5eVar.F) {
+                for (tvd tvdVar : v4eVar.c.F) {
+                    tvdVar.a();
+                }
+            }
+            return;
+        }
+        c5eVar.G = (byte) 1;
+        synchronized (c5eVar.F) {
+            for (tvd tvdVar2 : v4eVar.c.F) {
+                myd mydVar = tvdVar2.a.e;
+                if (mydVar != null) {
+                    try {
+                        sw2 sw2Var = new sw2(i, null, null);
+                        byd bydVar = (byd) mydVar;
+                        Parcel R = bydVar.R();
+                        l6e.c(R, sw2Var);
+                        bydVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        rf1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", myd.class.getSimpleName());
+                    }
+                }
+            }
+        }
+        v4eVar.c.h();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.k(parcel, 1, this.a, i);
-        q9f.s(parcel, r);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            case 1:
+                b();
+                return;
+            case 2:
+                this.b.c.E.b(this.c);
+                return;
+            default:
+                v4e v4eVar = this.b;
+                c5e c5eVar = v4eVar.c;
+                c5eVar.G = (byte) 3;
+                int i = this.c;
+                synchronized (c5eVar.F) {
+                    for (tvd tvdVar : v4eVar.c.F) {
+                        myd mydVar = tvdVar.a.e;
+                        if (mydVar != null) {
+                            try {
+                                byd bydVar = (byd) mydVar;
+                                Parcel R = bydVar.R();
+                                R.writeInt(i);
+                                bydVar.V(R, 2);
+                            } catch (RemoteException e) {
+                                rf1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", myd.class.getSimpleName());
+                            }
+                        }
+                    }
+                }
+                return;
+        }
     }
 }

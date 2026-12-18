@@ -1,15 +1,20 @@
 package defpackage;
-public final class j28 implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public j28(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+import android.app.Notification;
+import android.os.Build;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public final class j28 extends r28 {
+    public int[] e;
+    public MediaSessionCompat$Token f;
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j28.run():void");
+    public final void b(q51 q51Var) {
+        int i = Build.VERSION.SDK_INT;
+        Notification.Builder builder = (Notification.Builder) q51Var.c;
+        if (i >= 34) {
+            y18.d(builder, y18.b(z18.a(y18.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
+        } else {
+            y18.d(builder, y18.b(y18.a(), this.e, this.f));
+        }
     }
 }

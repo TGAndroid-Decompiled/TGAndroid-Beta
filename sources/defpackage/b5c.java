@@ -1,16 +1,57 @@
 package defpackage;
-public enum b5c extends e7c {
-    public b5c() {
-        super("ScriptDataEscapeStartDash", 20);
+
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class b5c extends MetricAffectingSpan {
+    public final int a;
+    public final a5c b;
+
+    public b5c(a5c a5cVar, int i) {
+        this.b = a5cVar;
+        if (i > 0) {
+            this.a = i;
+        }
+    }
+
+    public final void a(TextPaint textPaint) {
+        a5c a5cVar = this.b;
+        if (dfe.a(a5cVar.a, 49152)) {
+            float textSize = textPaint.getTextSize();
+            textPaint.setTextSize(0.75f * textSize);
+            if (dfe.a(a5cVar.a, 32768)) {
+                textPaint.baselineShift -= (int) (textSize * 0.35f);
+            } else if (dfe.a(a5cVar.a, 16384)) {
+                textPaint.baselineShift += (int) (textSize * 0.12f);
+            }
+        }
+    }
+
+    public final boolean b() {
+        if ((this.b.a & 256) > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        if (ul1Var.m('-')) {
-            o4cVar.f('-');
-            o4cVar.a(e7c.N);
-            return;
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
         }
-        o4cVar.c = e7c.f;
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
     }
 }

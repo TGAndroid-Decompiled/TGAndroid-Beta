@@ -1,8 +1,4 @@
 package defpackage;
-
-import android.text.Layout;
-public interface rwb extends qwb {
-    Layout getStaticTextLayout();
-
-    CharSequence getText();
+public interface rwb {
+    public static final kf8 D = new kf8((byte) 29);
 }

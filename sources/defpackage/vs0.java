@@ -1,31 +1,33 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-public final class vs0 implements Runnable {
+import android.view.View;
+public final class vs0 implements View.OnClickListener {
     public final byte a;
-    public final zs0 b;
-    public final AnimatorSet c;
+    public final dt0 b;
 
-    public vs0(zs0 zs0Var, AnimatorSet animatorSet, byte b) {
+    public vs0(dt0 dt0Var, byte b) {
         this.a = b;
-        this.b = zs0Var;
-        this.c = animatorSet;
+        this.b = dt0Var;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
+        String str;
         byte b = this.a;
-        AnimatorSet animatorSet = this.c;
-        zs0 zs0Var = this.b;
+        dt0 dt0Var = this.b;
         switch (b) {
             case 0:
-                zs0Var.c.postOnAnimation(new vs0(zs0Var, animatorSet, (byte) 1));
+                lxa lxaVar = dt0Var.J;
+                inb inbVar = dt0Var.a;
+                if (inbVar == null) {
+                    str = "";
+                } else {
+                    str = inbVar.E;
+                }
+                lxaVar.a(str);
                 return;
             default:
-                if (zs0Var.y == animatorSet) {
-                    animatorSet.start();
-                    return;
-                }
+                dt0Var.J.b(dt0Var.a.E);
                 return;
         }
     }

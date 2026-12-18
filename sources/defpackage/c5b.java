@@ -1,185 +1,219 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.view.View;
-import java.util.HashSet;
-public class c5b extends View implements zxb {
-    public b5b a;
-    public final dua b;
-    public int c;
-    public kp9 d;
-    public boolean e;
-    public Paint f;
-    public LinearGradient h;
-    public Matrix n;
+import java.util.AbstractMap;
+import java.util.AbstractSet;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
+public final class c5b extends AbstractMap {
+    public static final int f = 0;
+    public List a;
+    public Map b;
+    public boolean c;
+    public volatile nt d;
+    public Map e;
 
-    public c5b(Context context) {
-        super(context);
+    public static c5b g() {
+        ?? abstractMap = new AbstractMap();
+        abstractMap.a = Collections.EMPTY_LIST;
+        Map map = Collections.EMPTY_MAP;
+        abstractMap.b = map;
+        abstractMap.e = map;
+        return abstractMap;
+    }
+
+    public final int b(Comparable comparable) {
         int i;
-        if (joa.o() == 2) {
-            i = 200;
-        } else if (joa.o() == 1) {
-            i = 100;
-        } else {
-            i = 50;
+        int size = this.a.size();
+        int i2 = size - 1;
+        if (i2 >= 0) {
+            int compareTo = comparable.compareTo(((d5b) this.a.get(i2)).a);
+            if (compareTo > 0) {
+                i = size + 1;
+                return -i;
+            } else if (compareTo == 0) {
+                return i2;
+            }
         }
-        this.b = new dua(this, (byte) 1);
-        this.e = true;
-        this.a = new b5b(i);
-        a();
-    }
-
-    public void a() {
-        b5b b5bVar = this.a;
-        b5bVar.N = 100;
-        b5bVar.L = true;
-        b5bVar.G = true;
-        b5bVar.J = true;
-        b5bVar.H = true;
-        b5bVar.r = (byte) 4;
-        b5bVar.w = 0.98f;
-        b5bVar.v = 0.98f;
-        b5bVar.u = 0.98f;
-        b5bVar.c();
-    }
-
-    public final void b(float f) {
-        float f2;
-        if (f < 60.0f) {
-            f2 = 5.0f;
-        } else if (f < 180.0f) {
-            f2 = 9.0f;
-        } else {
-            f2 = 15.0f;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) / 2;
+            int compareTo2 = comparable.compareTo(((d5b) this.a.get(i4)).a);
+            if (compareTo2 < 0) {
+                i2 = i4 - 1;
+            } else if (compareTo2 > 0) {
+                i3 = i4 + 1;
+            } else {
+                return i4;
+            }
         }
-        AnimatorSet animatorSet = new AnimatorSet();
-        gaa gaaVar = new gaa(this, (byte) 16);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, f2);
-        ofFloat.addUpdateListener(gaaVar);
-        ofFloat.setDuration(600L);
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 1.0f);
-        ofFloat2.addUpdateListener(gaaVar);
-        ofFloat2.setDuration(2000L);
-        animatorSet.playTogether(ofFloat, ofFloat2);
-        animatorSet.start();
+        i = i3 + 1;
+        return -i;
     }
 
     public final void c() {
-        Paint paint = new Paint(1);
-        this.f = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(12.0f), new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.h = linearGradient;
-        this.f.setShader(linearGradient);
-        this.n = new Matrix();
-    }
-
-    public int getStarsRectWidth() {
-        return bm.M(140.0f);
-    }
-
-    @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        kp9 kp9Var = new kp9(this, (byte) 11);
-        this.d = kp9Var;
-        bf6.a(kp9Var);
-        boolean e = bf6.e(131072);
-        if (this.e != e) {
-            this.e = e;
-            invalidate();
-        }
-    }
-
-    @Override
-    public void onDetachedFromWindow() {
-        HashSet hashSet;
-        super.onDetachedFromWindow();
-        kp9 kp9Var = this.d;
-        if (kp9Var != null && (hashSet = bf6.n) != null) {
-            hashSet.remove(kp9Var);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        if (this.e) {
-            if (this.f != null) {
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-            }
-            this.a.d(canvas2);
-            if (this.f != null) {
-                canvas2.save();
-                this.n.reset();
-                this.n.postTranslate(0.0f, (getHeight() + 1) - bm.M(12.0f));
-                this.h.setLocalMatrix(this.n);
-                canvas2.drawRect(0.0f, getHeight() - bm.M(12.0f), getWidth(), getHeight(), this.f);
-                this.n.reset();
-                this.n.postRotate(180.0f);
-                this.n.postTranslate(0.0f, bm.M(12.0f));
-                this.h.setLocalMatrix(this.n);
-                canvas2.drawRect(0.0f, 0.0f, getWidth(), bm.M(12.0f), this.f);
-                canvas2.restore();
-                canvas2.restore();
-            }
-            if (!this.a.g) {
-                invalidate();
-            }
-        }
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int measuredHeight = getMeasuredHeight() + (getMeasuredWidth() << 16);
-        this.a.a.set(0.0f, 0.0f, getStarsRectWidth(), bm.M(140.0f));
-        this.a.a.offset((getMeasuredWidth() - this.a.a.width()) / 2.0f, (getMeasuredHeight() - this.a.a.height()) / 2.0f);
-        this.a.b.set(-bm.M(15.0f), -bm.M(15.0f), bm.M(15.0f) + getMeasuredWidth(), bm.M(15.0f) + getMeasuredHeight());
-        if (this.c != measuredHeight) {
-            this.c = measuredHeight;
-            this.a.f();
-        }
-    }
-
-    public void setPaused(boolean z) {
-        b5b b5bVar = this.a;
-        if (z == b5bVar.g) {
+        if (!this.c) {
             return;
         }
-        b5bVar.g = z;
-        if (z) {
-            b5bVar.Q = System.currentTimeMillis();
-            return;
-        }
-        for (int i = 0; i < this.a.n.size(); i++) {
-            a5b a5bVar = (a5b) this.a.n.get(i);
-            a5bVar.a = (System.currentTimeMillis() - this.a.Q) + a5bVar.a;
-        }
-        invalidate();
+        hpd.a();
     }
 
     @Override
-    public final void updateColors() {
-        dua duaVar = this.b;
-        removeCallbacks(duaVar);
-        postDelayed(duaVar, 150L);
+    public final void clear() {
+        c();
+        if (!this.a.isEmpty()) {
+            this.a.clear();
+        }
+        if (!this.b.isEmpty()) {
+            this.b.clear();
+        }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final boolean containsKey(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        if (b(comparable) < 0 && !this.b.containsKey(comparable)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Map.Entry d(int i) {
+        return (Map.Entry) this.a.get(i);
+    }
+
+    public final Set e() {
+        if (this.b.isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return this.b.entrySet();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (this.d == null) {
+            this.d = new nt(this, (byte) 1);
+        }
+        return this.d;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (!(obj instanceof c5b)) {
+                return super.equals(obj);
+            }
+            c5b c5bVar = (c5b) obj;
+            int size = size();
+            if (size == c5bVar.size()) {
+                int size2 = this.a.size();
+                if (size2 != c5bVar.a.size()) {
+                    return ((AbstractSet) entrySet()).equals(c5bVar.entrySet());
+                }
+                for (int i = 0; i < size2; i++) {
+                    if (d(i).equals(c5bVar.d(i))) {
+                    }
+                }
+                if (size2 != size) {
+                    return this.b.equals(c5bVar.b);
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final SortedMap f() {
+        c();
+        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
+            TreeMap treeMap = new TreeMap();
+            this.b = treeMap;
+            this.e = treeMap.descendingMap();
+        }
+        return (SortedMap) this.b;
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((d5b) this.a.get(b)).b;
+        }
+        return this.b.get(comparable);
+    }
+
+    @Override
+    public final Object put(Comparable comparable, Object obj) {
+        c();
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((d5b) this.a.get(b)).setValue(obj);
+        }
+        c();
+        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
+            this.a = new ArrayList(16);
+        }
+        int i = -(b + 1);
+        if (i >= 16) {
+            return f().put(comparable, obj);
+        }
+        if (this.a.size() == 16) {
+            d5b d5bVar = (d5b) this.a.remove(15);
+            f().put(d5bVar.a, d5bVar.b);
+        }
+        this.a.add(i, new d5b(this, comparable, obj));
+        return null;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = this.a.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += ((d5b) this.a.get(i2)).hashCode();
+        }
+        if (this.b.size() > 0) {
+            return this.b.hashCode() + i;
+        }
+        return i;
+    }
+
+    public final Object i(int i) {
+        c();
+        Object obj = ((d5b) this.a.remove(i)).b;
+        if (!this.b.isEmpty()) {
+            Iterator it = f().entrySet().iterator();
+            List list = this.a;
+            Map.Entry entry = (Map.Entry) it.next();
+            list.add(new d5b(this, (Comparable) entry.getKey(), entry.getValue()));
+            it.remove();
+        }
+        return obj;
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        c();
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return i(b);
+        }
+        if (this.b.isEmpty()) {
+            return null;
+        }
+        return this.b.remove(comparable);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size() + this.a.size();
     }
 }

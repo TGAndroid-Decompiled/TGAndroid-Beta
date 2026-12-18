@@ -1,29 +1,66 @@
 package defpackage;
-public final class ijc implements b03, c03 {
-    public static final ijc a = new Object();
 
-    @Override
-    public final Object fold(Object obj, jw4 jw4Var) {
-        return jw4Var.invoke(obj, this);
+import android.content.Context;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class ijc {
+    public final Context a;
+    public final ds7 b;
+    public final e29 c;
+    public final ScheduledThreadPoolExecutor e;
+    public final gjc g;
+    public final rt d = new j3b(0);
+    public boolean f = false;
+
+    public ijc(ds7 ds7Var, gjc gjcVar, e29 e29Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.b = ds7Var;
+        this.g = gjcVar;
+        this.c = e29Var;
+        this.a = context;
+        this.e = scheduledThreadPoolExecutor;
     }
 
-    @Override
-    public final b03 get(c03 c03Var) {
-        return bpe.a(this, c03Var);
+    public static boolean a() {
+        if (!Log.isLoggable("FirebaseMessaging", 3)) {
+            if (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3)) {
+                return false;
+            }
+            return true;
+        }
+        return true;
     }
 
-    @Override
-    public final d03 minusKey(c03 c03Var) {
-        return bpe.b(this, c03Var);
+    public final void b(sgc sgcVar) {
+        synchronized (this.d) {
+            String str = sgcVar.c;
+            if (!this.d.containsKey(str)) {
+                return;
+            }
+            ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
+            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(null);
+            }
+            if (arrayDeque.isEmpty()) {
+                this.d.remove(str);
+            }
+        }
     }
 
-    @Override
-    public final d03 plus(d03 d03Var) {
-        return bpe.c(this, d03Var);
+    public final synchronized void c(boolean z) {
+        this.f = z;
     }
 
-    @Override
-    public final c03 getKey() {
-        return this;
+    public final boolean d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ijc.d():boolean");
+    }
+
+    public final void e(long j) {
+        this.e.schedule(new kjc(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
+        c(true);
     }
 }

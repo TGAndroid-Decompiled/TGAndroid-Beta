@@ -1,10 +1,17 @@
 package defpackage;
-public final class bfe implements iz7 {
+public final class bfe implements j58 {
     public static final bfe a = new Object();
-    public static final se4 b = new se4("identifiedLanguage", o40.o(n4c.o(fod.class, new ymd(1))));
+
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((jz7) obj2).a(b, ((b3f) obj).a);
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

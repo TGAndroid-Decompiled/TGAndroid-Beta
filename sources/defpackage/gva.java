@@ -1,22 +1,47 @@
 package defpackage;
-public final class gva {
-    public static final gva a;
-    public static final gva b;
-    public static final gva[] c;
 
-    static {
-        ?? r0 = new Enum("GLASS", 0);
-        a = r0;
-        ?? r1 = new Enum("ACCENT", 1);
-        b = r1;
-        c = new gva[]{r0, r1};
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class gva extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final tva c;
+
+    public gva(tva tvaVar) {
+        this.c = tvaVar;
     }
 
-    public static gva valueOf(String str) {
-        return (gva) Enum.valueOf(gva.class, str);
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float M = cm.M(25.0f);
+        tva tvaVar = this.c;
+        float min = Math.min(bounds.top, tvaVar.q1 - tvaVar.k1.getY());
+        int u0 = j6c.u0(j6c.b5, tvaVar.K0);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        this.b.rewind();
+        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(bounds);
+        canvas.drawPath(this.b, paint);
+        canvas.restore();
     }
 
-    public static gva[] values() {
-        return (gva[]) c.clone();
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

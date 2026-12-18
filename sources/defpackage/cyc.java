@@ -1,105 +1,98 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-public final class cyc implements cnc {
-    public final byte a;
-    public final jyc b;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.util.concurrent.atomic.AtomicLong;
+public final class cyc implements ng5 {
+    public final dzc a;
+    public final int b;
+    public final long c;
+    public final AtomicLong d = new AtomicLong();
 
-    public cyc(jyc jycVar, byte b) {
-        this.a = b;
-        this.b = jycVar;
+    public cyc(dzc dzcVar, int i, long j) {
+        this.a = dzcVar;
+        this.b = i;
+        this.c = j;
     }
 
     @Override
-    public final void a(Object obj) {
-        myc mycVar;
-        String str;
-        int I0;
-        byte b = this.a;
-        jyc jycVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj;
-                if (jycVar.c == 3 && (mycVar = jycVar.h) != null) {
-                    mycVar.setBusy(false);
-                    if (str2 != null && !str2.trim().isEmpty()) {
-                        jycVar.n = str2;
-                        jycVar.h.r(str2);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (!jycVar.n.trim().isEmpty()) {
-                    c cVar = jycVar.b;
-                    String trim = jycVar.n.trim();
-                    if (!trim.isEmpty() && jycVar.h != null) {
-                        bm.r(jycVar.p0);
-                        bm.r(jycVar.o0);
-                        Drawable drawable = null;
-                        if (fef.a == jycVar) {
-                            fef.a = null;
-                        }
-                        cr3 cr3Var = jycVar.f;
-                        if (cr3Var != null) {
-                            cr3Var.c();
-                            jycVar.f = null;
-                        }
-                        qp3 qp3Var = jycVar.d;
-                        if (qp3Var != null) {
-                            qp3Var.d();
-                            jycVar.d = null;
-                        }
-                        jycVar.e = null;
-                        jycVar.c = (byte) 3;
-                        cg4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
-                        jycVar.h.setListening(false);
-                        cVar.e();
-                        if (jycVar.K == null) {
-                            jycVar.K = trim;
-                        }
-                        myc mycVar2 = jycVar.h;
-                        boolean z = obj instanceof uo3;
-                        if (z) {
-                            str = ((uo3) obj).a();
-                        } else {
-                            str = null;
-                        }
-                        mycVar2.setStyleLabel(str);
-                        myc mycVar3 = jycVar.h;
-                        ChatActivityEnterView chatActivityEnterView = cVar.a;
-                        if (z) {
-                            uo3 uo3Var = (uo3) obj;
-                            long j = uo3Var.b;
-                            if (j != 0) {
-                                drawable = qm.m(chatActivityEnterView.R, j, null, 2);
-                            } else if (uo3Var.d) {
-                                drawable = new sc(chatActivityEnterView.getContext());
-                                if (gyb.I.o()) {
-                                    I0 = -1;
-                                } else {
-                                    int i = gyb.A6;
-                                    int i2 = ChatActivityEnterView.U7;
-                                    I0 = chatActivityEnterView.I0(i);
-                                }
-                                drawable.setColorFilter(new PorterDuffColorFilter(I0, PorterDuff.Mode.SRC_IN));
-                            }
-                        }
-                        mycVar3.setStyleIcon(drawable);
-                        jycVar.h.setReview(true);
-                        jycVar.h.setBusy(true);
-                        cVar.f(obj, jycVar.K, new cyc(jycVar, (byte) 0));
-                        bm.g3(jycVar.L, 400L);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final Surface a() {
+        return this.a.j(this.b);
+    }
+
+    @Override
+    public final xd3 b() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void c(j04 j04Var, long j, ew4 ew4Var, boolean z) {
+        boolean z2;
+        int i;
+        String scheme;
+        b57 b57Var = j04Var.a.b;
+        if (b57Var == null || (scheme = b57Var.a.getScheme()) == null) {
+            z2 = false;
+        } else {
+            z2 = scheme.equals("transformer_surface_asset");
         }
+        long b = j04Var.b(j);
+        AtomicLong atomicLong = this.d;
+        if (ew4Var != null) {
+            if (ew4Var.G % 180 != 0) {
+                dw4 a = ew4Var.a();
+                a.z = ew4Var.B;
+                a.A = ew4Var.A;
+                a.F = 0;
+                ew4Var = new ew4(a);
+            }
+            ew4 ew4Var2 = ew4Var;
+            if (z2) {
+                i = 4;
+            } else {
+                String str = ew4Var2.t;
+                str.getClass();
+                if (ns7.k(str)) {
+                    i = 2;
+                } else if (str.equals("video/raw")) {
+                    i = 3;
+                } else if (ns7.m(str)) {
+                    i = 1;
+                } else {
+                    nn6.k("MIME type not supported ".concat(str));
+                    return;
+                }
+            }
+            this.a.l(this.b, i, ew4Var2, j04Var.f.b, atomicLong.get() + this.c);
+        }
+        atomicLong.addAndGet(b);
+    }
+
+    @Override
+    public final int d() {
+        return this.a.g(this.b);
+    }
+
+    @Override
+    public final int e(Bitmap bitmap, gx2 gx2Var) {
+        if (this.a.n(this.b, bitmap, gx2Var)) {
+            return 1;
+        }
+        return 2;
+    }
+
+    @Override
+    public final void f() {
+        this.a.q(this.b);
+    }
+
+    @Override
+    public final boolean g() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean h(long j) {
+        return this.a.f(this.b);
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class bvd implements iz7 {
-    public static final bvd a = new Object();
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.os.Handler;
+import android.os.Looper;
+public final class bvd extends Handler {
+    public bvd(Looper looper) {
+        super(looper);
+        Looper.getMainLooper();
     }
 }

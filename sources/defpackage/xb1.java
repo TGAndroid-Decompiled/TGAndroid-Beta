@@ -1,128 +1,115 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.Spanned;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.widget.TextView;
-public final class xb1 extends TextView {
-    public yc6 a;
-    public jd6 b;
-    public final fd6 c;
-    public final Paint d;
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
+public abstract class xb1 implements w86, Serializable {
+    public static final Object NO_RECEIVER = wb1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient w86 reflected;
+    private final String signature;
 
-    public xb1(Context context, Paint paint) {
-        super(context);
-        this.d = paint;
-        this.c = new fd6(this);
+    public xb1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        yc6 yc6Var = this.a;
-        if (yc6Var != null) {
-            canvas.drawPath(yc6Var, this.d);
-        }
-        if (this.c.g(canvas)) {
-            invalidate();
-        }
-        super.onDraw(canvas);
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        float f;
-        super.onMeasure(i, i2);
-        if (getText() instanceof Spanned) {
-            Spanned spanned = (Spanned) getText();
-            oic[] oicVarArr = (oic[]) spanned.getSpans(0, spanned.length(), oic.class);
-            if (oicVarArr != null && oicVarArr.length > 0) {
-                yc6 yc6Var = new yc6(true);
-                this.a = yc6Var;
-                yc6Var.n = false;
-                for (int i5 = 0; i5 < oicVarArr.length; i5++) {
-                    int spanStart = spanned.getSpanStart(oicVarArr[i5]);
-                    int spanEnd = spanned.getSpanEnd(oicVarArr[i5]);
-                    this.a.d(getLayout(), spanStart, 0.0f);
-                    if (getText() != null) {
-                        i3 = getPaint().baselineShift;
-                    } else {
-                        i3 = 0;
-                    }
-                    yc6 yc6Var2 = this.a;
-                    if (i3 != 0) {
-                        if (i3 > 0) {
-                            f = 5.0f;
-                        } else {
-                            f = -2.0f;
-                        }
-                        i4 = bm.M(f) + i3;
-                    } else {
-                        i4 = 0;
-                    }
-                    yc6Var2.o = i4;
-                    getLayout().getSelectionPath(spanStart, spanEnd, this.a);
-                }
-                this.a.n = true;
-            }
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
+    }
+
+    public w86 compute() {
+        w86 w86Var = this.reflected;
+        if (w86Var == null) {
+            w86 computeReflected = computeReflected();
+            this.reflected = computeReflected;
+            return computeReflected;
         }
+        return w86Var;
+    }
+
+    public w86 computeReflected() {
+        po9.a.getClass();
+        return this;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        Layout layout = getLayout();
-        int x = (int) (motionEvent.getX() - 0.0f);
-        int y = (int) (motionEvent.getY() - 0.0f);
-        int action = motionEvent.getAction();
-        fd6 fd6Var = this.c;
-        if (action == 0 || motionEvent.getAction() == 1) {
-            int lineForVertical = layout.getLineForVertical(y);
-            float f = x;
-            int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
-            float lineLeft = layout.getLineLeft(lineForVertical);
-            if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && y >= 0 && y <= layout.getHeight()) {
-                Spannable spannable = (Spannable) layout.getText();
-                ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-                if (clickableSpanArr.length != 0) {
-                    fd6Var.e(true);
-                    if (motionEvent.getAction() == 0) {
-                        jd6 jd6Var = new jd6(clickableSpanArr[0], null, motionEvent.getX(), motionEvent.getY(), 0);
-                        this.b = jd6Var;
-                        jd6Var.d(771751935);
-                        fd6Var.a(this.b, null);
-                        int spanStart = spannable.getSpanStart(this.b.i);
-                        int spanEnd = spannable.getSpanEnd(this.b.i);
-                        yc6 b = this.b.b();
-                        b.d(layout, spanStart, 0.0f);
-                        layout.getSelectionPath(spanStart, spanEnd, b);
-                        return true;
-                    }
-                    if (motionEvent.getAction() == 1) {
-                        jd6 jd6Var2 = this.b;
-                        if (jd6Var2 != null) {
-                            CharacterStyle characterStyle = jd6Var2.i;
-                            ClickableSpan clickableSpan = clickableSpanArr[0];
-                            if (characterStyle == clickableSpan) {
-                                clickableSpan.onClick(this);
-                            }
-                        }
-                        this.b = null;
-                    }
-                    return true;
-                }
-            }
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
+    }
+
+    public Object getBoundReceiver() {
+        return this.receiver;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public x86 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            fd6Var.e(true);
-            this.b = null;
+        if (this.isTopLevel) {
+            po9.a.getClass();
+            return new s98(cls);
         }
-        return super.onTouchEvent(motionEvent);
+        return po9.a(cls);
+    }
+
+    @Override
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract w86 getReflected();
+
+    @Override
+    public b96 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override
+    public c96 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

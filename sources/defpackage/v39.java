@@ -1,8 +1,12 @@
 package defpackage;
 
-import android.view.Choreographer;
-public abstract class v39 {
-    public static void a(Runnable runnable) {
-        Choreographer.getInstance().postFrameCallback(new kv4(runnable, (byte) 2));
+import org.webrtc.RendererCommon;
+public final class v39 implements RendererCommon.RendererEvents {
+    @Override
+    public final void onFirstFrameRendered() {
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

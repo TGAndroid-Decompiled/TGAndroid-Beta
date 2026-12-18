@@ -1,29 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class kc9 implements Runnable {
-    public final byte a;
-    public final tc9 b;
-    public final TLObject c;
+import java.util.HashMap;
+public abstract class kc9 {
+    public static final rc9 a;
 
-    public kc9(tc9 tc9Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = tc9Var;
-        this.c = tLObject;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.c;
-        tc9 tc9Var = this.b;
-        switch (b) {
-            case 0:
-                uv7.f(tc9Var.b).d(new kc9(tc9Var, tLObject, (byte) 1));
-                return;
-            default:
-                tc9Var.b(tLObject);
-                return;
-        }
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(kc9.class, e90.a);
+        hashMap2.remove(kc9.class);
+        hashMap.put(vm2.class, x80.a);
+        hashMap2.remove(vm2.class);
+        hashMap.put(oac.class, g90.a);
+        hashMap2.remove(oac.class);
+        hashMap.put(gq6.class, a90.a);
+        hashMap2.remove(gq6.class);
+        hashMap.put(eq6.class, z80.a);
+        hashMap2.remove(eq6.class);
+        hashMap.put(ma5.class, y80.a);
+        hashMap2.remove(ma5.class);
+        hashMap.put(wmb.class, f90.a);
+        hashMap2.remove(wmb.class);
+        a = new rc9(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

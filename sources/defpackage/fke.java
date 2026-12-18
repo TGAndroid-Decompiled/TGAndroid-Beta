@@ -1,17 +1,10 @@
 package defpackage;
-public final class fke implements iz7 {
-    public static final fke a = new Object();
+public final class fke {
+    public final x8e a;
+    public final gke b;
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public fke(x8e x8eVar, String str, Object[] objArr) {
+        this.a = x8eVar;
+        this.b = new gke(x8eVar.getClass(), str, objArr);
     }
 }

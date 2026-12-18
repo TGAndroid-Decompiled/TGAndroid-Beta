@@ -1,12 +1,24 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class dd4 {
-    public final vt5 a;
-    public final TLRPC.PhotoSize b;
+    public final sb7 a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final byte i;
 
-    public dd4(vt5 vt5Var, TLRPC.PhotoSize photoSize) {
-        this.a = vt5Var;
-        this.b = photoSize;
+    public dd4(sb7 sb7Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
+        this.a = sb7Var;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.g = z4;
+        this.h = z5;
+        this.i = i;
     }
 }

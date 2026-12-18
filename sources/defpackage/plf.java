@@ -1,29 +1,17 @@
 package defpackage;
+public final class plf implements j58 {
+    public static final plf a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class plf extends yed implements ulf {
-    public final nlf Z(kz7 kz7Var, cmf cmfVar) {
-        nlf yedVar;
-        Parcel R = R();
-        int i = qwd.a;
-        R.writeStrongBinder(kz7Var);
-        R.writeInt(1);
-        cmfVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            yedVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabeler");
-            if (queryLocalInterface instanceof nlf) {
-                yedVar = (nlf) queryLocalInterface;
-            } else {
-                yedVar = new yed(readStrongBinder, "com.google.mlkit.vision.label.aidls.IImageLabeler", (byte) 7);
-            }
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-        T.recycle();
-        return yedVar;
+        throw new ClassCastException();
     }
 }

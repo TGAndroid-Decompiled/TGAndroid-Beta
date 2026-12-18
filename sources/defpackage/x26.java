@@ -1,56 +1,61 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-public final class x26 extends gw1 {
-    public boolean Yd;
-    public final boolean Zd;
-    public final long ae;
-    public final y26 be;
+import java.util.Iterator;
+public final class x26 implements Iterable {
+    public static final x26 d = new x26(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public x26(y26 y26Var, Bundle bundle, boolean z, long j) {
-        super(bundle);
-        this.be = y26Var;
-        this.Zd = z;
-        this.ae = j;
-        this.Yd = false;
+    public x26(int i, int i2, int i3) {
+        if (i3 != 0) {
+            if (i3 != Integer.MIN_VALUE) {
+                this.a = i;
+                this.b = xif.a(i, i2, i3);
+                this.c = i3;
+                return;
+            }
+            nn6.k("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
+        }
+        nn6.k("Step must be non-zero.");
+        throw null;
     }
 
-    public final void Id(long j, TLRPC.Chat chat) {
-        boolean z;
-        if (!bm.F1(getParentActivity())) {
-            return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof x26) {
+            if (!isEmpty() || !((x26) obj).isEmpty()) {
+                x26 x26Var = (x26) obj;
+                if (this.a == x26Var.a && this.b == x26Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
         }
-        Activity parentActivity = getParentActivity();
-        int i = this.currentAccount;
-        long j2 = -j;
-        TLRPC.User f = getUserConfig().f();
-        if (chat.admin_rights != null) {
-            z = true;
-        } else {
-            z = false;
+        return false;
+    }
+
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
         }
-        ztb.c(parentActivity, i, j2, f, null, z, chat.creator, this.be.H0);
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        if (this.a > this.b) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.Yd && this.Zd) {
-            this.Yd = true;
-            oj7 messagesController = getMessagesController();
-            long j = this.ae;
-            TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
-            if (bf2.h(M0)) {
-                e41 K = m41.b0(this).K(2131623990, ki6.M0(2131748792, null), ki6.M0(2131748791, null), new bh2(this, j, M0, (byte) 25));
-                K.s = false;
-                K.k(true);
-                return;
-            }
-            e41 Q = m41.b0(this).Q(2131623990, 36, ki6.M0(2131748792, null));
-            Q.s = false;
-            Q.k(true);
-        }
+    public final Iterator iterator() {
+        return new w26(this.a, this.b, this.c);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

@@ -1,121 +1,189 @@
 package defpackage;
 
+import android.content.Context;
 import android.content.res.ColorStateList;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.RippleDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import android.graphics.drawable.shapes.RoundRectShape;
-import android.util.StateSet;
-public abstract class yxb {
-    public static final int a = gyb.X5;
-    public static float[] b;
+import android.graphics.PorterDuff;
+import android.os.Build;
+import android.util.Log;
+import android.view.InflateException;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
+public final class yxb {
+    public CharSequence A;
+    public CharSequence B;
+    public final zxb E;
+    public final Menu a;
+    public boolean h;
+    public int i;
+    public int j;
+    public CharSequence k;
+    public CharSequence l;
+    public int m;
+    public char n;
+    public int o;
+    public char p;
+    public int q;
+    public int r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public int v;
+    public int w;
+    public String x;
+    public String y;
+    public ie7 z;
+    public ColorStateList C = null;
+    public PorterDuff.Mode D = null;
+    public int b = 0;
+    public int c = 0;
+    public int d = 0;
+    public int e = 0;
+    public boolean f = true;
+    public boolean g = true;
 
-    public static float[] a(float... fArr) {
-        if (fArr.length == 0) {
-            return new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
-        }
-        return fArr.length == 1 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0])} : fArr.length == 2 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[1])} : fArr.length == 3 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[2]), bm.M(fArr[2]), bm.M(fArr[2]), bm.M(fArr[2])} : fArr.length < 8 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[2]), bm.M(fArr[2]), bm.M(fArr[3]), bm.M(fArr[3])} : new float[]{bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[2]), bm.M(fArr[3]), bm.M(fArr[4]), bm.M(fArr[5]), bm.M(fArr[6]), bm.M(fArr[7])};
+    public yxb(zxb zxbVar, Menu menu) {
+        this.E = zxbVar;
+        this.a = menu;
     }
 
-    public static int b(int i) {
-        float f;
-        float f2;
-        float f3;
-        float[] fArr = b;
-        if (fArr == null) {
-            fArr = new float[3];
-            b = fArr;
+    public final Object a(String str, Class[] clsArr, Object[] objArr) {
+        try {
+            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
+            constructor.setAccessible(true);
+            return constructor.newInstance(objArr);
+        } catch (Exception e) {
+            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
+            return null;
         }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = b;
-        float f4 = fArr2[1];
-        if (f4 > 0.01f) {
-            if (gyb.I.o()) {
-                f2 = 0.25f;
-            } else {
-                f2 = -0.25f;
-            }
-            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f4 + f2));
-            float[] fArr3 = b;
-            float f5 = fArr3[2];
-            if (gyb.I.o()) {
-                f3 = 0.05f;
-            } else {
-                f3 = -0.05f;
-            }
-            fArr3[2] = Math.min(1.0f, Math.max(0.0f, f5 + f3));
+    }
+
+    public final void b(MenuItem menuItem) {
+        boolean z;
+        zxb zxbVar = this.E;
+        Context context = zxbVar.c;
+        MenuItem enabled = menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u);
+        boolean z2 = false;
+        if (this.r >= 1) {
+            z = true;
         } else {
-            float f6 = fArr2[2];
-            if (gyb.I.o()) {
-                f = 0.1f;
+            z = false;
+        }
+        enabled.setCheckable(z).setTitleCondensed(this.l).setIcon(this.m);
+        int i = this.v;
+        if (i >= 0) {
+            menuItem.setShowAsAction(i);
+        }
+        if (this.y != null) {
+            if (!context.isRestricted()) {
+                Object obj = zxbVar.d;
+                if (obj == null) {
+                    obj = zxb.a(context);
+                    zxbVar.d = obj;
+                }
+                String str = this.y;
+                xxb xxbVar = new xxb();
+                xxbVar.b = obj;
+                Class<?> cls = obj.getClass();
+                try {
+                    xxbVar.c = cls.getMethod(str, xxb.d);
+                    menuItem.setOnMenuItemClickListener(xxbVar);
+                } catch (Exception e) {
+                    StringBuilder p = wz8.p("Couldn't resolve menu item onClick handler ", str, " in class ");
+                    p.append(cls.getName());
+                    InflateException inflateException = new InflateException(p.toString());
+                    inflateException.initCause(e);
+                    throw inflateException;
+                }
             } else {
-                f = -0.1f;
+                wzb.b("The android:onClick attribute cannot be used within a restricted context");
+                return;
             }
-            fArr2[2] = Math.min(1.0f, Math.max(0.0f, f6 + f));
         }
-        return Color.HSVToColor(127, b);
-    }
-
-    public static zv9 c(my9 my9Var, int i) {
-        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
-        my9 my9Var2 = new my9((byte) 1);
-        if (my9.c == null) {
-            Paint paint = new Paint(1);
-            my9.c = paint;
-            paint.setColor(-1);
-        }
-        my9Var2.b = my9.c;
-        return new RippleDrawable(colorStateList, my9Var, my9Var2);
-    }
-
-    public static zv9 d(int i, int i2, float... fArr) {
-        ShapeDrawable shapeDrawable;
-        ShapeDrawable shapeDrawable2;
-        if (i != 0) {
-            int i3 = 0;
-            while (true) {
-                if (i3 < Math.min(8, fArr.length)) {
-                    if (fArr[i3] > 0.0f) {
-                        ShapeDrawable shapeDrawable3 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
-                        shapeDrawable3.getPaint().setColor(i);
-                        shapeDrawable = shapeDrawable3;
-                        break;
+        if (this.r >= 2) {
+            if (menuItem instanceof he7) {
+                he7 he7Var = (he7) menuItem;
+                he7Var.x = (he7Var.x & (-5)) | 4;
+            } else if (menuItem instanceof le7) {
+                le7 le7Var = (le7) menuItem;
+                ayb aybVar = le7Var.c;
+                try {
+                    Method method = le7Var.d;
+                    if (method == null) {
+                        method = aybVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
+                        le7Var.d = method;
                     }
-                    i3++;
-                } else {
-                    shapeDrawable = new ColorDrawable(i);
-                    break;
+                    method.invoke(aybVar, Boolean.TRUE);
+                } catch (Exception e2) {
+                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
                 }
             }
-        } else {
-            shapeDrawable = null;
         }
-        int i4 = 0;
-        while (true) {
-            if (i4 < Math.min(8, fArr.length)) {
-                if (fArr[i4] > 0.0f) {
-                    shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
-                    shapeDrawable2.getPaint().setColor(-1);
-                    break;
-                }
-                i4++;
+        String str2 = this.x;
+        if (str2 != null) {
+            menuItem.setActionView((View) a(str2, zxb.e, zxbVar.a));
+            z2 = true;
+        }
+        int i2 = this.w;
+        if (i2 > 0) {
+            if (!z2) {
+                menuItem.setActionView(i2);
             } else {
-                shapeDrawable2 = new ShapeDrawable(new RectShape());
-                shapeDrawable2.getPaint().setColor(-1);
-                break;
+                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
             }
         }
-        return new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), shapeDrawable, shapeDrawable2);
-    }
-
-    public static zv9 e(int i, float... fArr) {
-        return d(i, b(i), fArr);
-    }
-
-    public static zv9 f(int i, float... fArr) {
-        return e(gyb.v0(null, i, false), fArr);
+        ie7 ie7Var = this.z;
+        if (ie7Var != null) {
+            if (menuItem instanceof ayb) {
+                ((ayb) menuItem).a(ie7Var);
+            } else {
+                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
+            }
+        }
+        CharSequence charSequence = this.A;
+        boolean z3 = menuItem instanceof ayb;
+        if (z3) {
+            ((ayb) menuItem).setContentDescription(charSequence);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            a20.l(menuItem, charSequence);
+        }
+        CharSequence charSequence2 = this.B;
+        if (z3) {
+            ((ayb) menuItem).setTooltipText(charSequence2);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            a20.p(menuItem, charSequence2);
+        }
+        char c = this.n;
+        int i3 = this.o;
+        if (z3) {
+            ((ayb) menuItem).setAlphabeticShortcut(c, i3);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            a20.k(menuItem, c, i3);
+        }
+        char c2 = this.p;
+        int i4 = this.q;
+        if (z3) {
+            ((ayb) menuItem).setNumericShortcut(c2, i4);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            a20.o(menuItem, c2, i4);
+        }
+        PorterDuff.Mode mode = this.D;
+        if (mode != null) {
+            if (z3) {
+                ((ayb) menuItem).setIconTintMode(mode);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                a20.n(menuItem, mode);
+            }
+        }
+        ColorStateList colorStateList = this.C;
+        if (colorStateList != null) {
+            if (z3) {
+                ((ayb) menuItem).setIconTintList(colorStateList);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                a20.m(menuItem, colorStateList);
+            }
+        }
     }
 }

@@ -1,116 +1,151 @@
 package defpackage;
 
-import j$.util.Map;
-import java.util.Arrays;
+import java.lang.reflect.Array;
 import java.util.Collection;
-import java.util.Map;
+import java.util.Iterator;
 import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class pt extends ova implements Map, j$.util.Map {
-    public lt d;
-    public nt e;
-    public jt f;
+public final class pt implements Set {
+    public final rt a;
 
-    @Override
-    public final Object compute(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$compute(this, obj, biFunction);
+    public pt(rt rtVar) {
+        this.a = rtVar;
     }
 
     @Override
-    public final Object computeIfAbsent(Object obj, Function function) {
-        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final Set entrySet() {
-        lt ltVar = this.d;
-        if (ltVar == null) {
-            lt ltVar2 = new lt(this, (byte) 0);
-            this.d = ltVar2;
-            return ltVar2;
-        }
-        return ltVar;
+    public final void clear() {
+        this.a.clear();
     }
 
     @Override
-    public final void forEach(BiConsumer biConsumer) {
-        Map.CC.$default$forEach(this, biConsumer);
+    public final boolean contains(Object obj) {
+        return this.a.containsKey(obj);
     }
 
-    public final boolean j(Collection collection) {
-        for (Object obj : collection) {
-            if (!super.containsKey(obj)) {
-                return false;
+    @Override
+    public final boolean containsAll(Collection collection) {
+        return this.a.j(collection);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        rt rtVar = this.a;
+        if (this != obj) {
+            if (obj instanceof Set) {
+                Set set = (Set) obj;
+                try {
+                    if (rtVar.c == set.size()) {
+                        if (rtVar.j(set)) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                } catch (ClassCastException | NullPointerException unused) {
+                    return false;
+                }
             }
+            return false;
         }
         return true;
     }
 
-    public final boolean k(Collection collection) {
-        int i = this.c;
-        for (Object obj : collection) {
-            super.remove(obj);
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        rt rtVar = this.a;
+        int i = 0;
+        for (int i2 = rtVar.c - 1; i2 >= 0; i2--) {
+            Object f = rtVar.f(i2);
+            if (f == null) {
+                hashCode = 0;
+            } else {
+                hashCode = f.hashCode();
+            }
+            i += hashCode;
         }
-        if (i != this.c) {
+        return i;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new ot(this.a, (byte) 0);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        rt rtVar = this.a;
+        int d = rtVar.d(obj);
+        if (d >= 0) {
+            rtVar.g(d);
             return true;
         }
         return false;
     }
 
     @Override
-    public final Set keySet() {
-        nt ntVar = this.e;
-        if (ntVar == null) {
-            nt ntVar2 = new nt(this);
-            this.e = ntVar2;
-            return ntVar2;
-        }
-        return ntVar;
+    public final boolean removeAll(Collection collection) {
+        return this.a.k(collection);
     }
 
     @Override
-    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override
-    public final void putAll(java.util.Map map) {
-        int size = map.size() + this.c;
-        int i = this.c;
-        int[] iArr = this.a;
-        if (iArr.length < size) {
-            this.a = Arrays.copyOf(iArr, size);
-            this.b = Arrays.copyOf(this.b, size << 1);
-        }
-        if (this.c == i) {
-            for (Map.Entry entry : map.entrySet()) {
-                put(entry.getKey(), entry.getValue());
+    public final boolean retainAll(Collection collection) {
+        rt rtVar = this.a;
+        int i = rtVar.c;
+        for (int i2 = i - 1; i2 >= 0; i2--) {
+            if (!collection.contains(rtVar.f(i2))) {
+                rtVar.g(i2);
             }
-            return;
         }
-        vg.b();
+        if (i != rtVar.c) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void replaceAll(BiFunction biFunction) {
-        Map.CC.$default$replaceAll(this, biFunction);
+    public final int size() {
+        return this.a.c;
     }
 
     @Override
-    public final Collection values() {
-        jt jtVar = this.f;
-        if (jtVar == null) {
-            jt jtVar2 = new jt(this);
-            this.f = jtVar2;
-            return jtVar2;
+    public final Object[] toArray(Object[] objArr) {
+        rt rtVar = this.a;
+        int i = rtVar.c;
+        if (objArr.length < i) {
+            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
         }
-        return jtVar;
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = rtVar.f(i2);
+        }
+        if (objArr.length > i) {
+            objArr[i] = null;
+        }
+        return objArr;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        rt rtVar = this.a;
+        int i = rtVar.c;
+        Object[] objArr = new Object[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = rtVar.f(i2);
+        }
+        return objArr;
     }
 }

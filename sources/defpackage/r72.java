@@ -1,189 +1,63 @@
 package defpackage;
 
-import android.graphics.RectF;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class r72 extends ul8 {
-    public ArrayList a = new ArrayList();
-    public final u72 b;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class r72 implements lx2 {
+    public final byte a;
+    public final Object b;
+    public final boolean c;
 
-    public r72(u72 u72Var) {
-        this.b = u72Var;
+    public r72(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.b = obj;
+        this.c = z;
     }
 
     @Override
-    public final void C() {
-        u72 u72Var = this.b;
-        u72Var.c();
-        u72Var.i(u72Var.Q.e0, false);
-    }
-
-    @Override
-    public final int D(int i, bpc bpcVar) {
-        if (i >= 0 && i < this.a.size()) {
-            Integer valueOf = Integer.valueOf(((wu6) this.a.get(i)).C);
-            u72 u72Var = this.b;
-            int indexOf = u72Var.h.indexOf(valueOf);
-            ArrayList arrayList = u72Var.h;
-            if (indexOf >= 0) {
-                if (arrayList.size() > 1) {
-                    u72Var.h.remove(indexOf);
-                    u72Var.c();
-                    return indexOf;
+    public final void accept(Object obj) {
+        w41 w41Var;
+        byte b = this.a;
+        boolean z = false;
+        boolean z2 = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj2;
+                View view = (View) obj;
+                boolean z3 = ChatAttachAlertPhotoLayout.T1;
+                if (view instanceof mn8) {
+                    mn8 mn8Var = (mn8) view;
+                    p07 photoEntry = mn8Var.getPhotoEntry();
+                    if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
+                        z = true;
+                    }
+                    mn8Var.setHasSpoiler(z);
+                    return;
                 }
-                return -1;
-            }
-            arrayList.add(valueOf);
-            u72Var.c();
-            return u72Var.h.size() - 1;
-        }
-        return -1;
-    }
-
-    @Override
-    public final int G() {
-        return this.b.h.size();
-    }
-
-    @Override
-    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        wu6 wu6Var;
-        ArrayList arrayList;
-        u72 u72Var = this.b;
-        v72 v72Var = u72Var.Q;
-        ArrayList arrayList2 = u72Var.b;
-        if (i >= 0 && i < this.a.size() && w(i) && (wu6Var = (wu6) this.a.get(i)) != null) {
-            int size = arrayList2.size();
-            t72 t72Var = null;
-            s72 s72Var = null;
-            for (int i2 = 0; i2 < size; i2++) {
-                t72Var = (t72) arrayList2.get(i2);
-                if (t72Var != null && (arrayList = t72Var.h) != null) {
-                    int size2 = arrayList.size();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= size2) {
-                            break;
-                        }
-                        s72 s72Var2 = (s72) arrayList.get(i3);
-                        if (s72Var2 != null && s72Var2.b == wu6Var && s72Var2.k > 0.5d) {
-                            s72Var = (s72) arrayList.get(i3);
-                            break;
-                        }
-                        i3++;
+                return;
+            case 1:
+                ArrayList arrayList2 = (ArrayList) obj2;
+                View view2 = (View) obj;
+                boolean z4 = ChatAttachAlertPhotoLayout.T1;
+                if (view2 instanceof mn8) {
+                    mn8 mn8Var2 = (mn8) view2;
+                    p07 photoEntry2 = mn8Var2.getPhotoEntry();
+                    if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
+                        z = true;
                     }
-                    if (s72Var != null) {
-                        break;
-                    }
+                    mn8Var2.setHighQuality(z);
+                    return;
                 }
-            }
-            if (t72Var != null && s72Var != null) {
-                bm8 bm8Var = new bm8();
-                int[] iArr = new int[2];
-                u72Var.getLocationInWindow(iArr);
-                bm8Var.b = iArr[0];
-                bm8Var.c = iArr[1] + ((int) t72Var.a);
-                bm8Var.k = 1.0f;
-                bm8Var.d = u72Var;
-                ImageReceiver imageReceiver = s72Var.c;
-                bm8Var.a = imageReceiver;
-                bm8Var.e = imageReceiver.p();
-                bm8Var.h = r4;
-                RectF rectF = s72Var.q;
-                int[] iArr2 = {(int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom};
-                bm8Var.j = (int) (-u72Var.getY());
-                bm8Var.i = u72Var.getHeight() - ((int) (((-u72Var.getY()) + v72Var.K.getHeight()) - v72Var.d.i0()));
-                return bm8Var;
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final int R(Object obj) {
-        int indexOf;
-        Integer valueOf = Integer.valueOf(((wu6) obj).C);
-        u72 u72Var = this.b;
-        if (u72Var.h.size() > 1 && (indexOf = u72Var.h.indexOf(valueOf)) >= 0) {
-            u72Var.h.remove(indexOf);
-            u72Var.c();
-            return indexOf;
-        }
-        return -1;
-    }
-
-    @Override
-    public final int S(int i) {
-        wu6 wu6Var;
-        if (i >= 0 && i < this.a.size() && (wu6Var = (wu6) this.a.get(i)) != null) {
-            return this.b.h.indexOf(Integer.valueOf(wu6Var.C));
-        }
-        return -1;
-    }
-
-    @Override
-    public final void X(int i) {
-        wu6 wu6Var;
-        ArrayList arrayList;
-        boolean z;
-        u72 u72Var = this.b;
-        ArrayList arrayList2 = u72Var.b;
-        if (i >= 0 && i < this.a.size() && (wu6Var = (wu6) this.a.get(i)) != null) {
-            int i2 = wu6Var.C;
-            u72Var.invalidate();
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                t72 t72Var = (t72) arrayList2.get(i3);
-                if (t72Var != null && (arrayList = t72Var.h) != null) {
-                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                        s72 s72Var = (s72) arrayList.get(i4);
-                        if (s72Var != null && s72Var.b.C == i2) {
-                            s72Var.f(wu6Var);
-                        }
-                    }
-                    p72 p72Var = t72Var.k;
-                    if (p72Var != null && ((ArrayList) p72Var.f) != null) {
-                        z = false;
-                        for (int i5 = 0; i5 < ((ArrayList) t72Var.k.f).size(); i5++) {
-                            if (((wu6) ((ArrayList) t72Var.k.f).get(i5)).C == i2) {
-                                ((ArrayList) t72Var.k.f).set(i5, wu6Var);
-                                z = true;
-                            }
-                        }
-                    } else {
-                        z = false;
-                    }
-                    if (z) {
-                        t72Var.b(t72Var.k, true);
-                    }
+                return;
+            default:
+                Float f = (Float) obj;
+                s31 s31Var = ((n31) obj2).b.q;
+                if (s31Var != null && !z2) {
+                    s31Var.b(w41Var.e.getHeight() - f.floatValue());
+                    return;
                 }
-            }
-            u72Var.g();
-            u72Var.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final ArrayList d() {
-        return this.b.h;
-    }
-
-    @Override
-    public final boolean t() {
-        return false;
-    }
-
-    @Override
-    public final HashMap u() {
-        return this.b.d;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        if (i >= 0 && i < this.a.size()) {
-            return this.b.h.contains(Integer.valueOf(((wu6) this.a.get(i)).C));
-        }
-        return false;
     }
 }

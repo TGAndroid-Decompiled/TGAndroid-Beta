@@ -1,6 +1,17 @@
 package defpackage;
-public interface fw4 {
-    Object apply(Object obj);
+public final class fw4 extends al9 {
+    public static final fw4 c;
 
-    boolean equals(Object obj);
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(al9.b);
+    }
+
+    public static fw4 a() {
+        if (al9.a) {
+            return new Exception();
+        }
+        return c;
+    }
 }

@@ -1,13 +1,4 @@
 package defpackage;
 public abstract class x1e {
-    public boolean a() {
-        return false;
-    }
-
-    public abstract void c();
-
-    public abstract void d();
-
-    public void b() {
-    }
+    public static final cv3 a = new cv3("NULL", (byte) 3);
 }

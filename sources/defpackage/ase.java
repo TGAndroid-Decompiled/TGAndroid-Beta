@@ -1,14 +1,17 @@
 package defpackage;
+public final class ase implements j58 {
+    public static final ase a = new Object();
 
-import java.util.concurrent.Executor;
-public final class ase {
-    public static final ase d = new ase(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public ase c;
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)));
+    }
 
-    public ase(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,60 +1,88 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-public final class hi3 {
-    public long a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
-    public int f;
-    public Integer g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public float l;
-    public boolean m;
-    public int n;
-    public boolean o = false;
-    public long p;
-    public final ki3 q;
+import android.opengl.GLES30;
+import java.util.ArrayDeque;
+import java.util.concurrent.ConcurrentLinkedQueue;
+public final class hi3 implements oyc {
+    public final byte a;
+    public final long b;
+    public final Object c;
 
-    public hi3(ki3 ki3Var) {
-        this.q = ki3Var;
+    public hi3(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hi3.a():boolean");
-    }
-
-    public final void b() {
-        boolean z = this.o;
-        ki3 ki3Var = this.q;
-        if (!z) {
-            Integer num = this.g;
-            if (num != null && ki3Var.f3 != null) {
-                float f = this.l;
-                if (f != 1.0f) {
-                    this.l = f + 0.08f;
-                    ki3Var.invalidate();
-                    this.l = Utilities.i(this.l, 1.0f, 0.0f);
+    @Override
+    public final void run() {
+        boolean z = false;
+        switch (this.a) {
+            case 0:
+                mi3 mi3Var = (mi3) this.c;
+                long j = this.b;
+                synchronized (mi3Var) {
+                    while (mi3Var.h.d() < mi3Var.h.c && mi3Var.i.f() <= j) {
+                        i5c i5cVar = mi3Var.h;
+                        ArrayDeque arrayDeque = i5cVar.b;
+                        nif.q(!arrayDeque.isEmpty());
+                        i5cVar.a.add((l85) arrayDeque.remove());
+                        mi3Var.i.k();
+                        long k = mi3Var.j.k();
+                        if (k != -1) {
+                            GLES30.glDeleteSync(k);
+                        }
+                        c0e.d();
+                    }
+                    mi3Var.c();
+                }
+                return;
+            case 1:
+                wi3 wi3Var = (wi3) this.c;
+                long j2 = this.b;
+                mp4 mp4Var = wi3Var.k;
+                e85 e85Var = wi3Var.c;
+                ConcurrentLinkedQueue concurrentLinkedQueue = mp4Var.k;
+                mp4Var.h.h();
+                if (mp4Var.o == null) {
+                    nif.q(!mp4Var.p);
+                    if (!concurrentLinkedQueue.isEmpty()) {
+                        pac pacVar = (pac) concurrentLinkedQueue.remove();
+                        mp4Var.i(e85Var, pacVar.a, pacVar.b, j2);
+                        if (concurrentLinkedQueue.isEmpty() && mp4Var.t) {
+                            pp2 pp2Var = mp4Var.w;
+                            pp2Var.getClass();
+                            pp2Var.z();
+                            mp4Var.t = false;
+                            return;
+                        }
+                        return;
+                    }
                     return;
                 }
-            }
-            if (num == null) {
-                float f2 = this.l;
-                if (f2 != 0.0f) {
-                    this.l = f2 - 0.08f;
-                    ki3Var.invalidate();
+                return;
+            default:
+                mp4 mp4Var2 = (mp4) this.c;
+                long j3 = this.b;
+                o15 o15Var = mp4Var2.m;
+                i5c i5cVar2 = mp4Var2.l;
+                if (mp4Var2.o != null) {
+                    z = true;
                 }
-            }
-            this.l = Utilities.i(this.l, 1.0f, 0.0f);
-            return;
+                nif.q(z);
+                while (i5cVar2.d() < i5cVar2.c && o15Var.f() <= j3) {
+                    ArrayDeque arrayDeque2 = i5cVar2.b;
+                    nif.q(!arrayDeque2.isEmpty());
+                    i5cVar2.a.add((l85) arrayDeque2.remove());
+                    o15Var.k();
+                    long k2 = mp4Var2.n.k();
+                    if (k2 != -1) {
+                        GLES30.glDeleteSync(k2);
+                    }
+                    c0e.d();
+                    mp4Var2.u.G();
+                }
+                return;
         }
-        if (System.currentTimeMillis() - this.p > 100) {
-            this.o = false;
-        }
-        ki3Var.invalidate();
     }
 }

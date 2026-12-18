@@ -1,140 +1,94 @@
 package defpackage;
 
-import j$.lang.Iterable$CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
+import android.content.Context;
+import android.content.Intent;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
-public abstract class jud extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
+public final class jud extends oa5 {
+    public final GoogleSignInOptions F;
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void forEach(Consumer consumer) {
-        Iterable$CC.$default$forEach(this, consumer);
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int j() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract avd k();
-
-    public abstract boolean l();
-
-    public Object[] m() {
-        return null;
-    }
-
-    @Override
-    public final Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeIf(Predicate predicate) {
-        return Collection.CC.$default$removeIf(this, predicate);
-    }
-
-    @Override
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override
-    public final java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] m = m();
-            if (m == null) {
-                if (length != 0) {
-                    objArr = Arrays.copyOf(objArr, 0);
-                }
-                objArr = Arrays.copyOf(objArr, size);
-            } else {
-                return Arrays.copyOfRange(m, j(), i(), objArr.getClass());
-            }
-        } else if (length > size) {
-            objArr[size] = null;
+    public jud(Context context, Looper looper, wk4 wk4Var, GoogleSignInOptions googleSignInOptions, wa5 wa5Var, xa5 xa5Var) {
+        super(91, wk4Var, wa5Var, xa5Var, context, looper);
+        pb5 pb5Var;
+        Set<Scope> set = (Set) wk4Var.c;
+        if (googleSignInOptions != null) {
+            ?? obj = new Object();
+            obj.a = new HashSet();
+            obj.h = new HashMap();
+            obj.a = new HashSet(googleSignInOptions.b);
+            obj.b = googleSignInOptions.e;
+            obj.c = googleSignInOptions.f;
+            obj.d = googleSignInOptions.d;
+            obj.e = googleSignInOptions.h;
+            obj.f = googleSignInOptions.c;
+            obj.g = googleSignInOptions.n;
+            obj.h = GoogleSignInOptions.c(googleSignInOptions.r);
+            obj.i = googleSignInOptions.s;
+            pb5Var = obj;
+        } else {
+            ?? obj2 = new Object();
+            obj2.a = new HashSet();
+            obj2.h = new HashMap();
+            pb5Var = obj2;
         }
-        h(objArr);
-        return objArr;
+        pb5Var.i = cud.a();
+        if (!set.isEmpty()) {
+            for (Scope scope : set) {
+                HashSet hashSet = pb5Var.a;
+                hashSet.add(scope);
+                hashSet.addAll(Arrays.asList(new Scope[0]));
+            }
+        }
+        HashSet hashSet2 = pb5Var.a;
+        if (hashSet2.contains(GoogleSignInOptions.I)) {
+            Scope scope2 = GoogleSignInOptions.H;
+            if (hashSet2.contains(scope2)) {
+                hashSet2.remove(scope2);
+            }
+        }
+        if (pb5Var.d && (pb5Var.f == null || !hashSet2.isEmpty())) {
+            hashSet2.add(GoogleSignInOptions.y);
+        }
+        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), pb5Var.f, pb5Var.d, pb5Var.b, pb5Var.c, pb5Var.e, pb5Var.g, pb5Var.h, pb5Var.i);
     }
 
     @Override
-    public final j$.util.stream.Stream parallelStream() {
-        return Collection.CC.$default$parallelStream(this);
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
+        if (queryLocalInterface instanceof tud) {
+            return (tud) queryLocalInterface;
+        }
+        return new kpd(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
     }
 
     @Override
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
+    public final int i() {
+        return 12451000;
     }
 
     @Override
-    public final j$.util.stream.Stream stream() {
-        return Collection.CC.$default$stream(this);
+    public final String l() {
+        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
     }
 
     @Override
-    public final Object[] toArray() {
-        return toArray(a);
+    public final Intent m() {
+        return rud.a(this.h, this.F);
     }
 
     @Override
-    public final Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    public final String n() {
+        return "com.google.android.gms.auth.api.signin.service.START";
     }
 }

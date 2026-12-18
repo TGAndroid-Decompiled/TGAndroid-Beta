@@ -1,72 +1,104 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-public final class m8d extends jic {
-    public static final int b = 0;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class m8d implements yvc {
+    public final byte a;
+    public final s8d b;
+    public final String[] c;
 
-    static {
-        jic.h(new jic());
+    public m8d(s8d s8dVar, String[] strArr, byte b) {
+        this.a = b;
+        this.b = s8dVar;
+        this.c = strArr;
     }
 
     @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        n8d n8dVar = (n8d) view;
-        CharSequence charSequence = kicVar.o;
-        String str = (String) kicVar.m;
-        long j = kicVar.C;
-        ImageView imageView = n8dVar.a;
-        n8dVar.b.setText(charSequence);
-        ny0 ny0Var = n8dVar.c;
-        ny0Var.setText(str);
-        if (TextUtils.isEmpty(charSequence)) {
-            ny0Var.setTranslationY(-bm.M(14.0f));
-            ny0Var.setScaleX(1.3f);
-            ny0Var.setScaleY(1.3f);
-        } else {
-            ny0Var.setTranslationY(0.0f);
-            ny0Var.setScaleX(1.0f);
-            ny0Var.setScaleY(1.0f);
+    public final void a(Object obj) {
+        qt3 qt3Var;
+        boolean z;
+        qt3 qt3Var2;
+        v8d v8dVar;
+        byte b = this.a;
+        boolean z2 = true;
+        String[] strArr = this.c;
+        s8d s8dVar = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                if (num.intValue() == 0) {
+                    DictationAsr.s0(true);
+                    return;
+                }
+                String str = strArr[num.intValue() - 1];
+                yr3 Z = DictationAsr.Z(str);
+                if (Z == null || DictationAsr.D(Z)) {
+                    z2 = false;
+                }
+                DictationAsr.r0(str);
+                DictationAsr.v(Z, str);
+                if (z2 && s8dVar.c == 2 && s8dVar.e0 == null && s8dVar.m0 == null) {
+                    s8dVar.T.clear();
+                    s8dVar.r();
+                }
+                String L = ns3.L(str);
+                s8dVar.t0 = L;
+                j8d j8dVar = s8dVar.R;
+                if (j8dVar != null) {
+                    j8dVar.setLanguage(L);
+                }
+                if (s8dVar.c == 2 && (qt3Var = s8dVar.f) != null) {
+                    qt3Var.m(str);
+                }
+                s8dVar.x();
+                return;
+            default:
+                s8dVar.getClass();
+                if (num.intValue() == 0) {
+                    DictationAsr.s0(true);
+                    return;
+                }
+                String str2 = strArr[num.intValue() - 1];
+                yr3 Z2 = DictationAsr.Z(str2);
+                if (Z2 != null && !DictationAsr.D(Z2)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                DictationAsr.r0(str2);
+                DictationAsr.v(Z2, str2);
+                if (z && s8dVar.c == 2 && (v8dVar = s8dVar.h) != null) {
+                    s8dVar.n = "";
+                    if (v8dVar.V1) {
+                        v8dVar.D1 = null;
+                    }
+                    v8dVar.q0 = "";
+                    v8dVar.E1 = -1;
+                    v8dVar.r0 = null;
+                    v8dVar.u0.clear();
+                    v8dVar.a1 = true;
+                    v8dVar.J0 = 0.0f;
+                    v8dVar.I0 = 0.0f;
+                    v8dVar.K0 = 0.0f;
+                    v8dVar.L0 = 0.0f;
+                    v8dVar.N0 = -1.0f;
+                    v8dVar.M0 = -1.0f;
+                    v8dVar.P0 = -1.0f;
+                    v8dVar.R0 = false;
+                    v8dVar.Y0 = 0L;
+                    v8dVar.Z0 = 0.0f;
+                    v8dVar.G0 = true;
+                    v8dVar.f1 = true;
+                    v8dVar.invalidate();
+                }
+                v8d v8dVar2 = s8dVar.h;
+                if (v8dVar2 != null) {
+                    v8dVar2.setLanguage(ns3.L(str2));
+                }
+                if (s8dVar.c == 2 && (qt3Var2 = s8dVar.f) != null) {
+                    qt3Var2.m(str2);
+                }
+                s8dVar.x();
+                return;
         }
-        n8dVar.e = str;
-        if (TextUtils.isEmpty(charSequence)) {
-            if (!str.isEmpty() && !TextUtils.isEmpty(str)) {
-                charSequence = str;
-            } else {
-                charSequence = "";
-            }
-        }
-        String charSequence2 = charSequence.toString();
-        qm qmVar = n8dVar.d;
-        if (qmVar != null) {
-            qmVar.o(imageView);
-            n8dVar.d = null;
-        }
-        n8dVar.h = null;
-        if (j != 0) {
-            qm m = qm.m(ilc.t0, j, null, 1);
-            n8dVar.d = m;
-            m.b(imageView);
-            imageView.setImageDrawable(n8dVar.d);
-        } else {
-            ShapeDrawable Y = gyb.Y(bm.M(6.0f), gyb.p1(0.1f, gyb.v0(null, gyb.A6, false)));
-            n8dVar.h = Y;
-            lp2 lp2Var = new lp2(Y, new wm5(charSequence2));
-            int M = bm.M(28.0f);
-            int M2 = bm.M(28.0f);
-            lp2Var.h = M;
-            lp2Var.n = M2;
-            imageView.setImageDrawable(lp2Var);
-        }
-        n8dVar.f = z;
-        n8dVar.invalidate();
-    }
-
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new n8d(context);
     }
 }

@@ -1,64 +1,82 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-public final class kk7 implements Runnable {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class kk7 implements rvc {
     public final byte a;
-    public final cm7 b;
-    public final ArrayList c;
-    public final ArrayList d;
+    public final ep7 b;
 
-    public kk7(cm7 cm7Var, ArrayList arrayList, ArrayList arrayList2, byte b) {
+    public kk7(ep7 ep7Var, byte b) {
         this.a = b;
-        this.b = cm7Var;
-        this.c = arrayList;
-        this.d = arrayList2;
+        this.b = ep7Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.c;
-        cm7 cm7Var = this.b;
+        int i = 0;
+        ep7 ep7Var = this.b;
         switch (b) {
             case 0:
-                if (!arrayList2.isEmpty()) {
-                    cm7Var.getMessagesController().k4(arrayList2, true);
-                }
-                if (!arrayList.isEmpty()) {
-                    cm7Var.getMessagesController().d4(arrayList, true);
+                Long l = (Long) obj;
+                cm.f3(new uk7(ep7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 1));
+                return;
+            case 1:
+                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
+                    ep7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings);
                     return;
                 }
                 return;
-            default:
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLitePreparedStatement = cm7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
-                        int size = arrayList2.size();
-                        for (int i = 0; i < size; i++) {
-                            sQLitePreparedStatement.requery();
-                            sQLitePreparedStatement.bindInteger(1, ((Integer) arrayList.get(i)).intValue());
-                            sQLitePreparedStatement.bindLong(2, ((Long) arrayList2.get(i)).longValue());
-                            sQLitePreparedStatement.step();
-                        }
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    } catch (Exception e) {
-                        cm7Var.p(e, true);
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                            return;
-                        }
-                        return;
-                    }
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (updates != null) {
+                    ep7Var.Z3(updates, false);
                 }
+                cm.f3(new qk7(ep7Var, (byte) 29));
+                return;
+            case 3:
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (updates2 != null) {
+                    ep7Var.Z3(updates2, false);
+                }
+                cm.f3(new pm7(ep7Var, (byte) 2));
+                return;
+            case 4:
+                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
+                    ep7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
+                    return;
+                }
+                return;
+            case 5:
+                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
+                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
+                if (emojiGameInfo != null) {
+                    ep7Var.t5 = emojiGameInfo;
+                }
+                ArrayList arrayList = ep7Var.s5;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj3 = arrayList.get(i);
+                    i++;
+                    ((yvc) obj3).a(Boolean.valueOf(ep7Var.t5 instanceof TLRPC.TL_emojiGameDiceInfo));
+                }
+                ep7Var.s5 = null;
+                return;
+            default:
+                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;
+                if (updates3 != null) {
+                    ep7Var.Z3(updates3, false);
+                    return;
+                }
+                return;
         }
     }
 }

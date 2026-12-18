@@ -10,7 +10,7 @@ public final class r6 {
     public int e;
     public Drawable f;
     public int g;
-    public cyb h;
+    public f6c h;
     public float i;
     public Boolean j;
     public Boolean k;
@@ -50,11 +50,11 @@ public final class r6 {
             }
             Boolean bool = this.k;
             if (bool != null) {
-                this.m.S = bool.booleanValue();
+                this.m.V = bool.booleanValue();
             }
             Boolean bool2 = this.j;
             if (bool2 != null) {
-                this.m.T = bool2.booleanValue();
+                this.m.W = bool2.booleanValue();
             }
             this.m.setAlpha(this.i);
             ArrayList arrayList2 = this.n;
@@ -63,17 +63,17 @@ public final class r6 {
                 while (i < size) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    ((cnc) obj).a(this.m);
+                    ((yvc) obj).a(this.m);
                 }
                 this.n = null;
             }
         }
     }
 
-    public final void b(pm1 pm1Var) {
+    public final void b(kn1 kn1Var) {
         t7 t7Var = this.m;
         if (t7Var != null) {
-            pm1Var.a(t7Var);
+            kn1Var.a(t7Var);
             return;
         }
         ArrayList arrayList = this.n;
@@ -81,14 +81,14 @@ public final class r6 {
             arrayList = new ArrayList();
             this.n = arrayList;
         }
-        arrayList.add(pm1Var);
+        arrayList.add(kn1Var);
     }
 
     public final void c() {
         this.k = Boolean.FALSE;
         t7 t7Var = this.m;
         if (t7Var != null) {
-            t7Var.S = false;
+            t7Var.V = false;
         }
     }
 
@@ -96,7 +96,7 @@ public final class r6 {
         this.j = Boolean.TRUE;
         t7 t7Var = this.m;
         if (t7Var != null) {
-            t7Var.T = true;
+            t7Var.W = true;
         }
     }
 

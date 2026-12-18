@@ -1,31 +1,31 @@
 package defpackage;
-public final class k94 implements ue6, v57 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public final class k94 {
+    public final String a;
 
-    public k94(int i, zo8 zo8Var, zo8 zo8Var2) {
-        this.a = i;
-        this.b = zo8Var;
-        this.c = zo8Var2;
+    public k94(String str) {
+        if (str != null) {
+            this.a = str;
+        } else {
+            ild.c("name is null");
+            throw null;
+        }
     }
 
-    @Override
-    public final void a(d37 d37Var, int i) {
-        ((z57) this.b).S(d37Var, i, this.a, (w57) this.c);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof k94)) {
+            return false;
+        }
+        return this.a.equals(((k94) obj).a);
     }
 
-    @Override
-    public final void invoke(Object obj) {
-        yo8 yo8Var = (yo8) obj;
-        byte b = this.a;
-        yo8Var.h(b);
-        yo8Var.A(b, (zo8) this.b, (zo8) this.c);
+    public final int hashCode() {
+        return this.a.hashCode() ^ 1000003;
     }
 
-    public k94(z57 z57Var, int i, w57 w57Var) {
-        this.b = z57Var;
-        this.a = i;
-        this.c = w57Var;
+    public final String toString() {
+        return y40.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
     }
 }

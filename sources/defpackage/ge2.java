@@ -1,91 +1,73 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
 import android.view.View;
+import android.widget.FrameLayout;
 import java.util.HashSet;
-public final class ge2 extends View implements zxb {
-    public final pkc a;
-    public final aia b;
-    public int c;
-    public int d;
-    public sd2 e;
-    public float f;
-    public int h;
+import org.telegram.ui.Components.RadialProgressView;
+public final class ge2 extends FrameLayout implements c6c {
+    public final gfa a;
+    public final RadialProgressView b;
+    public final f6c c;
+    public final xpa d;
+    public float e;
+    public int f;
 
-    public ge2(Context context, cyb cybVar) {
+    public ge2(Context context, f6c f6cVar) {
         super(context);
-        this.b = new aia(cybVar);
-        pkc pkcVar = new pkc();
-        this.a = pkcVar;
-        pkcVar.setCallback(this);
-        pkcVar.n = ki6.M0(2131743385, null);
-        pkcVar.o = ki6.M0(2131743386, null);
-        pkcVar.p = ki6.M0(2131743384, null);
-        pkcVar.j = new hp1(this, (byte) 29);
-    }
-
-    public final void a(Canvas canvas) {
-        float f = this.f;
-        aia aiaVar = this.b;
-        aiaVar.c(getMeasuredWidth(), this.h, 0.0f, f);
-        RectF rectF = bm.P;
-        rectF.set(bm.M(18.0f), bm.M(6.0f), bm.M(18.0f) + this.c, bm.M(6.0f) + this.d);
-        canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), aiaVar.b(1.0f, 1));
-    }
-
-    public final void b(float f, int i) {
-        this.f = f;
-        this.h = i;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        pkc pkcVar = this.a;
-        pkcVar.setBounds(bm.M(18.0f), bm.M(6.0f), bm.M(18.0f) + this.c, bm.M(6.0f) + this.d);
-        pkcVar.draw(canvas);
+        int i;
+        this.c = f6cVar;
+        this.d = new xpa(f6cVar);
+        gfa gfaVar = new gfa(this, context);
+        this.a = gfaVar;
+        gfaVar.setWillNotDraw(false);
+        addView(gfaVar, zdf.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, f6cVar);
+        this.b = radialProgressView;
+        radialProgressView.setSize(cm.M(28.0f));
+        if (j6c.g1(f6cVar)) {
+            i = j6c.Ea;
+        } else {
+            i = j6c.Tc;
+        }
+        radialProgressView.setProgressColor(j6c.u0(i, f6cVar));
+        gfaVar.addView(radialProgressView, zdf.e(32, 32, 17));
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - bm.M(36.0f);
-        this.c = M;
-        int a = this.a.a(M);
-        this.d = a;
-        setMeasuredDimension(size, bm.M(12.0f) + a);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(44.0f), 1073741824));
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.i.a(this, motionEvent);
-    }
-
-    public void setDelegate(sd2 sd2Var) {
-        this.e = sd2Var;
+    public void setProgressVisible(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        this.a.setVisibility(i);
     }
 
     @Override
     public final void updateColors() {
-        this.a.b();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && drawable != this.a) {
-            return false;
+        int i;
+        f6c f6cVar = this.c;
+        try {
+            RadialProgressView radialProgressView = this.b;
+            if (j6c.g1(f6cVar)) {
+                i = j6c.Ea;
+            } else {
+                i = j6c.Tc;
+            }
+            radialProgressView.setProgressColor(j6c.u0(i, f6cVar));
+            invalidate();
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        return true;
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
     }
 }

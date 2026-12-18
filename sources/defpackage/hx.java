@@ -1,41 +1,21 @@
 package defpackage;
 
-import android.text.style.URLSpan;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.ui.o;
-public final class hx extends URLSpan {
-    public final byte a;
-    public final ix b;
+public final class hx extends w42 {
+    public boolean g0;
 
-    public hx(ix ixVar, String str, byte b) {
-        super(str);
-        this.a = b;
-        this.b = ixVar;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        this.g0 = true;
+        setOffsetY(View.MeasureSpec.getSize(i2) * 0.4f);
+        this.g0 = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i2) - cm.M(56.0f)) - cm.m, 1073741824));
     }
 
     @Override
-    public final void onClick(View view) {
-        su suVar;
-        byte b = this.a;
-        ix ixVar = this.b;
-        switch (b) {
-            case 0:
-                o oVar = ixVar.c;
-                String url = getURL();
-                jd6 jd6Var = oVar.b;
-                yw ywVar = oVar.d;
-                HashSet hashSet = o.d1;
-                if (jd6Var == null) {
-                    suVar = null;
-                } else {
-                    suVar = new su(oVar, ywVar, jd6Var);
-                }
-                oVar.O(url, null, suVar);
-                return;
-            default:
-                ixVar.c.O(getURL(), null, null);
-                return;
+    public final void requestLayout() {
+        if (!this.g0) {
+            super.requestLayout();
         }
     }
 }

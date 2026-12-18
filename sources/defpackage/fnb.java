@@ -1,42 +1,21 @@
 package defpackage;
-public final class fnb {
-    public static final fnb e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
 
-    static {
-        ?? obj = new Object();
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
-        e = obj;
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class fnb implements RequestDelegate {
+    public final long a;
+    public final md6 b;
+    public final vnb c;
+
+    public fnb(vnb vnbVar, long j, md6 md6Var) {
+        this.c = vnbVar;
+        this.a = j;
+        this.b = md6Var;
     }
 
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
-        }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        } else if (z) {
-            int lastIndexOf = str.lastIndexOf(46);
-            if (lastIndexOf != -1) {
-                str = str.substring(lastIndexOf + 1);
-            }
-            return str.replace('$', '.');
-        } else {
-            return str.replace('$', '.');
-        }
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        cm.f3(new zg9(this, tLObject, this.a, this.b, (byte) 11));
     }
 }

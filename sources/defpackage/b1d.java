@@ -1,36 +1,44 @@
 package defpackage;
+public final class b1d {
+    public static final b1d d = new b1d(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class b1d extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final nd d;
-    public final m1d e;
-
-    public b1d(m1d m1dVar, Context context) {
-        super(context);
-        this.e = m1dVar;
-        this.d = new nd(this, (byte) 11);
+    static {
+        String str = ovc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
+    public b1d(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof b1d) {
+            b1d b1dVar = (b1d) obj;
+            if (this.a == b1dVar.a && this.b == b1dVar.b && this.c == b1dVar.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.c1();
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((217 + this.a) * 31) + this.b) * 31);
+    }
+
+    public b1d(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

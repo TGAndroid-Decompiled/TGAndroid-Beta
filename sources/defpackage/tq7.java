@@ -1,12 +1,17 @@
 package defpackage;
-public final class tq7 {
-    public final int a;
-    public final byte b;
-    public final int c;
+public final class tq7 implements Runnable {
+    public final byte a;
+    public final sr7 b;
+    public final boolean c;
 
-    public tq7(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public tq7(sr7 sr7Var, boolean z, byte b) {
+        this.a = b;
+        this.b = sr7Var;
+        this.c = z;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tq7.run():void");
     }
 }

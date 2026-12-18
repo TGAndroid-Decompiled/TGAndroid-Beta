@@ -1,34 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class h42 implements m42 {
-    public final byte a;
-    public final TLRPC.User b;
+import android.view.View;
+import java.io.Serializable;
+public final class h42 implements a42, wvc, xvc {
+    public final n42 a;
 
-    public h42(TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = user;
+    public h42(n42 n42Var) {
+        this.a = n42Var;
     }
 
     @Override
-    public final String run() {
-        yf8 g;
-        StringBuilder sb;
-        String str;
-        byte b = this.a;
-        TLRPC.User user = this.b;
-        switch (b) {
-            case 0:
-                g = yf8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
-            default:
-                g = yf8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
+    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
+        this.a.d0(zqcVar, view);
+        return Boolean.TRUE;
+    }
+
+    @Override
+    public final float get() {
+        n42 n42Var = this.a;
+        float bottom = n42Var.O.getBottom();
+        ep3 ep3Var = n42Var.R;
+        if (ep3Var == null) {
+            return bottom;
         }
-        return n4c.k(sb, str, g);
+        return Math.max(bottom, cm.U1(bottom, ((ep3Var.getPaddingBottom() + (ep3Var.getPaddingTop() + ep3Var.getTop())) + ep3Var.getMetadata().g.a) - cm.M(14.0f), ep3Var.getMetadata().c.a));
+    }
+
+    @Override
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.d0((zqc) obj, (View) obj2);
     }
 }

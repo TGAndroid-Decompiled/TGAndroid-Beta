@@ -1,25 +1,47 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class t8c implements Runnable {
-    public final byte a;
-    public final d9c b;
-    public final long c;
-    public final ArrayList d;
-    public final boolean e;
-    public final long f;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import org.telegram.messenger.Utilities;
+public final class t8c extends js8 {
+    public final p07 a;
+    public final u8c b;
 
-    public t8c(d9c d9cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
-        this.a = b;
-        this.b = d9cVar;
-        this.c = j;
-        this.d = arrayList;
-        this.e = z;
-        this.f = j2;
+    public t8c(u8c u8cVar, p07 p07Var) {
+        this.b = u8cVar;
+        this.a = p07Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t8c.run():void");
+    public final void L(int i, byc bycVar, boolean z, int i2, int i3, boolean z2) {
+        f9c f9cVar = this.b.a;
+        p07 p07Var = this.a;
+        if (p07Var.h != null) {
+            File A = kj4.A(4);
+            File file = new File(A, Utilities.b.nextInt() + ".jpg");
+            Point e1 = cm.e1();
+            Bitmap H = py5.H(p07Var.h, null, (float) e1.x, (float) e1.y, true);
+            try {
+                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+            }
+            File file2 = new File(p07Var.h);
+            f9cVar.G1 = new mhd(file2, file2, "");
+            f9cVar.H1 = H;
+            f9cVar.g2 = 0;
+            f9cVar.C0.requestLayout();
+            f9cVar.o1(false);
+            f9cVar.B1 = null;
+            f9cVar.v1();
+        }
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
     }
 }

@@ -1,46 +1,32 @@
 package defpackage;
 
-import j$.util.Objects;
+import android.content.Context;
+import java.util.ArrayList;
 public final class ok {
-    public final long a;
-    public final l2c b;
-    public final int c;
-    public final c67 d;
-    public final long e;
-    public final l2c f;
-    public final int g;
-    public final c67 h;
-    public final long i;
-    public final long j;
+    public volatile Object a;
+    public final Object b;
+    public volatile Object c;
 
-    public ok(long j, l2c l2cVar, int i, c67 c67Var, long j2, l2c l2cVar2, int i2, c67 c67Var2, long j3, long j4) {
-        this.a = j;
-        this.b = l2cVar;
-        this.c = i;
-        this.d = c67Var;
-        this.e = j2;
-        this.f = l2cVar2;
-        this.g = i2;
-        this.h = c67Var2;
-        this.i = j3;
-        this.j = j4;
+    public ok(b98 b98Var) {
+        Object obj = new Object();
+        en2 en2Var = new en2((byte) 29);
+        this.c = obj;
+        this.b = new ArrayList();
+        this.a = en2Var;
+        b98Var.a(new wg(this));
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ok.class == obj.getClass()) {
-                ok okVar = (ok) obj;
-                if (this.a == okVar.a && this.c == okVar.c && this.e == okVar.e && this.g == okVar.g && this.i == okVar.i && this.j == okVar.j && this.b.equals(okVar.b) && Objects.equals(this.d, okVar.d) && Objects.equals(this.f, okVar.f) && Objects.equals(this.h, okVar.h)) {
-                    return true;
-                }
-                return false;
-            }
+    public final boolean a() {
+        try {
+            Context context = (Context) this.b;
+            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
+        } catch (Exception e) {
+            z6e.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
             return false;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
+    public ok(Object obj) {
+        this.b = obj;
     }
 }

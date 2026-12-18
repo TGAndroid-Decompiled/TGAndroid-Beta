@@ -1,154 +1,51 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.GradientDrawable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class jt5 implements Runnable {
-    public Thread a;
-    public final Object b = new Object();
-    public final it5 c;
-    public boolean d;
-    public final ut5 e;
+import java.util.regex.Pattern;
+public final class jt5 extends x1 {
+    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
+    public final Pattern b;
+    public final it5 a = new bv6();
+    public boolean c = false;
+    public rd d = new rd((byte) 1);
 
-    public jt5(ut5 ut5Var, it5 it5Var) {
-        this.e = ut5Var;
-        this.c = it5Var;
-    }
-
-    public static Bitmap a(Bitmap bitmap, TLRPC.WallPaper wallPaper) {
-        int o;
-        int i;
-        if (wallPaper.pattern && wallPaper.settings != null) {
-            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
-            boolean z = true;
-            if (wallPaperSettings.second_background_color == 0) {
-                i = bm.W0(wallPaperSettings.background_color, false);
-                canvas.drawColor(hp2.o(wallPaper.settings.background_color, 255));
-            } else {
-                int i2 = wallPaperSettings.third_background_color;
-                int i3 = wallPaperSettings.background_color;
-                if (i2 == 0) {
-                    int o2 = hp2.o(i3, 255);
-                    int o3 = hp2.o(wallPaper.settings.second_background_color, 255);
-                    int x0 = bm.x0(o2, o3);
-                    GradientDrawable gradientDrawable = new GradientDrawable(hf0.c(wallPaper.settings.rotation), new int[]{o2, o3});
-                    gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                    gradientDrawable.draw(canvas);
-                    i = x0;
-                } else {
-                    int o4 = hp2.o(i3, 255);
-                    int o5 = hp2.o(wallPaper.settings.second_background_color, 255);
-                    int o6 = hp2.o(wallPaper.settings.third_background_color, 255);
-                    int i4 = wallPaper.settings.fourth_background_color;
-                    if (i4 == 0) {
-                        o = 0;
-                    } else {
-                        o = hp2.o(i4, 255);
-                    }
-                    if (ao7.j(o4, o5, o6, o)) {
-                        i = -1;
-                    } else {
-                        i = -16777216;
-                    }
-                    ao7 ao7Var = new ao7();
-                    ao7Var.q(true, o4, o5, o6, o);
-                    ao7Var.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                    ao7Var.v(wallPaper.settings.intensity, bitmap);
-                    ao7Var.draw(canvas);
-                    z = false;
-                }
-            }
-            if (z) {
-                Paint paint = new Paint(2);
-                paint.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-                paint.setAlpha((int) ((wallPaper.settings.intensity / 100.0f) * 255.0f));
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-            }
-            return createBitmap;
-        }
-        TLRPC.WallPaperSettings wallPaperSettings2 = wallPaper.settings;
-        if (wallPaperSettings2 != null && wallPaperSettings2.blur) {
-            return Utilities.e(bitmap);
-        }
-        return bitmap;
-    }
-
-    public final void b(gb9 gb9Var, int i, int i2, boolean z, boolean z2) {
-        Bitmap.Config config;
-        Bitmap createBitmap;
-        Canvas canvas;
-        int i3;
-        BitmapDrawable bitmapDrawable;
-        if (z && z2) {
-            float f = i * 1.2f;
-            float f2 = i2 * 1.2f;
-            config = Bitmap.Config.ARGB_8888;
-            createBitmap = Bitmap.createBitmap((int) f, (int) f2, config);
-            canvas = new Canvas(createBitmap);
-            canvas.scale(2.0f, 2.0f, f / 2.0f, f2 / 2.0f);
-        } else {
-            config = Bitmap.Config.ARGB_8888;
-            createBitmap = Bitmap.createBitmap(i, i2, config);
-            canvas = new Canvas(createBitmap);
-        }
-        gb9Var.b();
-        Bitmap createBitmap2 = Bitmap.createBitmap(gb9Var.b, gb9Var.c, config);
-        if (z) {
-            i3 = gb9Var.e[0] - 1;
-        } else {
-            i3 = 0;
-        }
-        gb9Var.D0 = i3;
-        gb9Var.a(createBitmap2);
-        gb9Var.c();
-        canvas.save();
-        if (!z || !z2) {
-            canvas.scale(createBitmap2.getWidth() / i, createBitmap2.getHeight() / i2, i / 2.0f, i2 / 2.0f);
-        }
-        Paint paint = new Paint(1);
-        paint.setFilterBitmap(true);
-        if (z && z2) {
-            canvas.drawBitmap(createBitmap2, (createBitmap.getWidth() - createBitmap2.getWidth()) / 2.0f, (createBitmap.getHeight() - createBitmap2.getHeight()) / 2.0f, paint);
-            bitmapDrawable = new BitmapDrawable(createBitmap);
-        } else {
-            canvas.drawBitmap(createBitmap2, 0.0f, 0.0f, paint);
-            bitmapDrawable = new BitmapDrawable(createBitmap);
-        }
-        gb9Var.y(false);
-        createBitmap2.recycle();
-        c(bitmapDrawable);
-    }
-
-    public final void c(BitmapDrawable bitmapDrawable) {
-        bm.f3(new uj5(this, bitmapDrawable, (byte) 11));
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jt5.d():void");
+    public jt5(Pattern pattern) {
+        this.b = pattern;
     }
 
     @Override
-    public final void run() {
-        try {
-            d();
-            synchronized (this.b) {
-                this.a = null;
-            }
-            Thread.interrupted();
-        } catch (Throwable th) {
-            synchronized (this.b) {
-                this.a = null;
-                Thread.interrupted();
-                throw th;
-            }
+    public final void a(CharSequence charSequence) {
+        rd rdVar = this.d;
+        StringBuilder sb = (StringBuilder) rdVar.c;
+        if (rdVar.b != 0) {
+            sb.append('\n');
         }
+        sb.append(charSequence);
+        rdVar.b++;
+        Pattern pattern = this.b;
+        if (pattern != null && pattern.matcher(charSequence).find()) {
+            this.c = true;
+        }
+    }
+
+    @Override
+    public final void d() {
+        this.a.g = ((StringBuilder) this.d.c).toString();
+        this.d = null;
+    }
+
+    @Override
+    public final hm0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final fo2 h(bv3 bv3Var) {
+        if (!this.c) {
+            if (bv3Var.h && this.b == null) {
+                return null;
+            }
+            return fo2.a(bv3Var.b);
+        }
+        return null;
     }
 }

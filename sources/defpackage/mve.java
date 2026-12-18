@@ -1,38 +1,17 @@
 package defpackage;
+public final class mve implements j58 {
+    public static final mve a = new Object();
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-public abstract class mve implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
     }
 
-    public static mve d(byte... bArr) {
-        bArr.getClass();
-        bwe bweVar = new bwe(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return wif.a(bweVar);
-        } finally {
-            try {
-                bweVar.close();
-            } catch (IOException unused) {
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final mve b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (mve) cls.cast(this);
-        }
-        throw new Exception(jo4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+        throw new ClassCastException();
     }
 }

@@ -1,48 +1,34 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class wxd extends svd {
-    public final transient cnd c;
-    public final transient Object[] d;
-    public final transient int e;
+import android.util.Log;
+public final class wxd extends nwd {
+    public final byte i;
 
-    public wxd(cnd cndVar, Object[] objArr, int i) {
-        this.c = cndVar;
-        this.d = objArr;
-        this.e = i;
+    public wxd(e29 e29Var, String str, Object obj, byte b) {
+        super(e29Var, str, obj);
+        this.i = b;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
+    public final Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (q7g.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (q7g.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return k().h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return k().listIterator(0);
-    }
-
-    @Override
-    public final avd n() {
-        return new pxd(this);
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
     }
 }

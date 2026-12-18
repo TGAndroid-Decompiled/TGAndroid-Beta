@@ -1,85 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class zg8 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public lu5 c;
-    public yg8 d;
-    public boolean e;
-    public boolean f;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class zg8 {
+    private Path a = new Path();
+    public float b = -1.0f;
+    public final ArrayList c = new ArrayList();
 
-    @Override
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.K(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.L(-1, false);
-        this.actionBar.setBackButtonImage(2131231246);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(ki6.M0(2131751657, null));
-        this.actionBar.setActionBarMenuOnItemClick(new qy5(this, (byte) 19));
-        this.actionBar.x().g(1, 2131231248, bm.M(56.0f), ki6.M0(2131751313, null));
-        yg8 yg8Var = new yg8(this, context);
-        this.d = yg8Var;
-        this.fragmentView = yg8Var;
-        yg8Var.H = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
-    }
-
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
+    public final void a(String str, float f) {
+        try {
+            ?? obj = new Object();
+            obj.a = new ArrayList();
+            obj.b = f * 1.0f;
+            String[] split = str.split(" ");
+            int i = 0;
+            while (i < split.length) {
+                char charAt = split[i].charAt(0);
+                if (charAt != 'C') {
+                    if (charAt != 'L') {
+                        if (charAt == 'M') {
+                            ?? obj2 = new Object();
+                            obj2.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                            i += 2;
+                            obj2.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                            obj.a.add(obj2);
+                        }
+                    } else {
+                        ?? obj3 = new Object();
+                        obj3.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                        i += 2;
+                        obj3.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                        obj.a.add(obj3);
+                    }
+                } else {
+                    ?? obj4 = new Object();
+                    obj4.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    obj4.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
+                    obj4.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
+                    obj4.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
+                    obj4.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
+                    i += 6;
+                    obj4.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    obj.a.add(obj4);
                 }
-            } else if (!ds1.u(string)) {
-                return false;
+                i++;
             }
-            if (bm.R1()) {
-                max = bm.M(520.0f);
-            } else {
-                Point point = bm.q;
-                max = Math.max(point.x, point.y);
-            }
-            float f = max;
-            Bitmap H = ut5.H(string, uri, f, f, true);
-            this.a = H;
-            if (H == null) {
-                return false;
-            }
+            this.c.add(obj);
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
     }
 
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
-        }
-        this.b = null;
+    public final void b(android.graphics.Canvas r20, android.graphics.Paint r21, float r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zg8.b(android.graphics.Canvas, android.graphics.Paint, float):void");
     }
 }

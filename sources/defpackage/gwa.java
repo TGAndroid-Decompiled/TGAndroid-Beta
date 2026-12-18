@@ -1,61 +1,68 @@
 package defpackage;
-public final class gwa extends zh0 {
-    public final int F;
-    public final is4 G;
-    public long H;
-    public boolean I;
 
-    public gwa(ca3 ca3Var, ia3 ia3Var, is4 is4Var, int i, Object obj, long j, long j2, long j3, int i2, is4 is4Var2) {
-        super(ca3Var, ia3Var, is4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.F = i2;
-        this.G = is4Var2;
+import android.text.TextUtils;
+import org.telegram.tgnet.SerializedData;
+public final class gwa {
+    public jd9 a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
+
+    public gwa(jd9 jd9Var) {
+        this.a = jd9Var;
     }
 
-    @Override
-    public final void a() {
-        y1a[] y1aVarArr;
-        acb acbVar = this.r;
-        vj2 vj2Var = this.y;
-        vj2Var.getClass();
-        int i = 0;
-        for (y1a y1aVar : (y1a[]) vj2Var.c) {
-            if (y1aVar.I != 0) {
-                y1aVar.I = 0L;
-                y1aVar.C = true;
-            }
+    public static gwa a(int i, SerializedData serializedData) {
+        long j;
+        long j2;
+        ji6 a = jd9.a();
+        boolean z = false;
+        String readString = serializedData.readString(false);
+        String str = "";
+        if (readString == null) {
+            readString = "";
         }
-        hcc P = vj2Var.P(this.F);
-        P.g(this.G);
-        try {
-            long open = acbVar.open(this.b.b(this.H));
-            if (open != -1) {
-                open += this.H;
-            }
-            yd3 yd3Var = new yd3(acbVar, this.H, open);
-            while (true) {
-                long j = this.H;
-                if (i != -1) {
-                    this.H = j + i;
-                    i = P.f(yd3Var, Integer.MAX_VALUE, true);
-                } else {
-                    P.a(this.h, 1, (int) j, 0, null);
-                    use.a(acbVar);
-                    this.I = true;
-                    return;
-                }
-            }
-        } catch (Throwable th) {
-            use.a(acbVar);
-            throw th;
+        a.c = readString;
+        a.b = serializedData.readInt32(false);
+        String readString2 = serializedData.readString(false);
+        if (readString2 == null) {
+            readString2 = "";
         }
-    }
-
-    @Override
-    public final boolean d() {
-        return this.I;
-    }
-
-    @Override
-    public final void c() {
+        a.d = readString2;
+        String readString3 = serializedData.readString(false);
+        if (readString3 == null) {
+            readString3 = "";
+        }
+        a.e = readString3;
+        String readString4 = serializedData.readString(false);
+        if (readString4 != null) {
+            str = readString4;
+        }
+        a.f = str;
+        int i2 = 2;
+        if (i >= 2) {
+            j = serializedData.readInt64(false);
+            j2 = serializedData.readInt64(false);
+        } else {
+            j = 0;
+            j2 = 0;
+        }
+        if (i >= 3) {
+            a.o(jd9.f(serializedData.readInt32(false)));
+        } else {
+            if (TextUtils.isEmpty(readString4)) {
+                i2 = 1;
+            }
+            a.o(i2);
+        }
+        gwa gwaVar = new gwa(a.c());
+        gwaVar.e = j2;
+        gwaVar.b = j;
+        if (j > 0) {
+            z = true;
+        }
+        gwaVar.d = z;
+        return gwaVar;
     }
 }

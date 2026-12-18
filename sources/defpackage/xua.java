@@ -1,185 +1,112 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.tl.TL_account;
-public final class xua {
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public TL_account.inputSimBindDiagnosticEvent i;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
+public final class xua extends FrameLayout {
+    public final byte a;
+    public final tva b;
 
-    public xua(int i) {
-        this.a = i;
+    public xua(tva tvaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = tvaVar;
     }
 
-    public final void a() {
-        this.b.clear();
-        this.h = false;
-        this.c = true;
-        g().edit().remove("queue").remove("flush").apply();
-    }
-
-    public final void b() {
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            long j = currentTimeMillis - ((wua) arrayList.get(size)).a;
-            if (j > 2592000000L || j < -2592000000L) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void c(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
-        String str;
-        d();
-        b();
-        wua wuaVar = new wua(System.currentTimeMillis(), inputsimbinddiagnosticevent);
-        ArrayList arrayList = this.b;
-        arrayList.add(wuaVar);
-        while (arrayList.size() > 20) {
-            arrayList.remove(0);
-        }
-        String str2 = inputsimbinddiagnosticevent.trigger;
-        if (!"foreground".equals(str2) && !"resume".equals(str2) && !"background".equals(str2)) {
-            this.h = true;
-        }
-        h();
-        StringBuilder sb = new StringBuilder("queued ");
-        sb.append(inputsimbinddiagnosticevent.trigger);
-        String str3 = "";
-        if (inputsimbinddiagnosticevent.ui_event == null) {
-            str = "";
-        } else {
-            str = "/" + inputsimbinddiagnosticevent.ui_event;
-        }
-        sb.append(str);
-        if (inputsimbinddiagnosticevent.reason != null) {
-            str3 = " reason=" + inputsimbinddiagnosticevent.reason;
-        }
-        sb.append(str3);
-        sb.append(", pending ");
-        sb.append(arrayList.size());
-        f(sb.toString());
-    }
-
-    public final void d() {
-        ArrayList arrayList = this.b;
-        if (!this.c) {
-            this.c = true;
-            this.h = g().getBoolean("flush", false);
-            SerializedData serializedData = null;
-            String string = g().getString("queue", null);
-            if (string == null) {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                tva tvaVar = this.b;
+                hn0 hn0Var = tvaVar.Q2;
+                hn0Var.setBounds(0, (int) tvaVar.o2, getMeasuredWidth(), getMeasuredHeight());
+                hn0Var.draw(canvas);
+                canvas.save();
+                canvas.clipRect(0.0f, tvaVar.o2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
                 return;
-            }
-            try {
-                SerializedData serializedData2 = new SerializedData(Base64.decode(string, 0));
-                try {
-                    int readInt32 = serializedData2.readInt32(true);
-                    for (int i = 0; i < readInt32; i++) {
-                        long readInt64 = serializedData2.readInt64(true);
-                        TL_account.inputSimBindDiagnosticEvent TLdeserialize = TL_account.inputSimBindDiagnosticEvent.TLdeserialize(serializedData2, serializedData2.readInt32(true), true);
-                        if (TLdeserialize != null) {
-                            arrayList.add(new wua(readInt64, TLdeserialize));
-                        }
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                tva tvaVar = this.b;
+                xua xuaVar = tvaVar.l1;
+                float f = tvaVar.p2;
+                if (f != 0.0f && f != xuaVar.getTop() + tvaVar.p2) {
+                    ValueAnimator valueAnimator = tvaVar.q2;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
                     }
-                    serializedData2.cleanup();
-                } catch (Throwable th) {
-                    th = th;
-                    serializedData = serializedData2;
-                    try {
-                        cg4.g(th, true);
-                        arrayList.clear();
-                        b();
-                    } finally {
-                        if (serializedData != null) {
-                            serializedData.cleanup();
-                        }
-                    }
+                    float top = tvaVar.p2 - (xuaVar.getTop() + tvaVar.o2);
+                    tvaVar.o2 = top;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
+                    tvaVar.q2 = ofFloat;
+                    ofFloat.addUpdateListener(new vha(this, (byte) 7));
+                    tvaVar.q2.setInterpolator(i83.f);
+                    tvaVar.q2.setDuration(200L);
+                    tvaVar.q2.start();
+                    tvaVar.p2 = 0.0f;
                 }
-            } catch (Throwable th2) {
-                th = th2;
-            }
-            b();
+                tvaVar.M1[1].setTranslationY((-(xuaVar.getMeasuredHeight() - cm.M(48.0f))) + tvaVar.o2 + tvaVar.n2 + ((1.0f - getAlpha()) * (xuaVar.getMeasuredHeight() - cm.M(48.0f))));
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
     }
 
-    public final boolean e() {
-        return oj7.s1(this.a).n4.A.f;
-    }
-
-    public final void f(String str) {
-        if (o21.a) {
-            cg4.b("simbind" + this.a + " diag: " + str);
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(on6.G(this.b.O1.m(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
         }
     }
 
-    public final SharedPreferences g() {
-        return ds1.o(new StringBuilder("simbind_diag"), this.a, a.b, 0);
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
     }
 
-    public final void h() {
-        ArrayList arrayList = this.b;
-        int i = 0;
-        if (arrayList.isEmpty()) {
-            this.h = false;
-            g().edit().remove("queue").remove("flush").apply();
-            return;
-        }
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(arrayList.size());
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wua wuaVar = (wua) obj;
-            serializedData.writeInt64(wuaVar.a);
-            wuaVar.b.serializeToStream(serializedData);
-        }
-        g().edit().putString("queue", Base64.encodeToString(serializedData.toByteArray(), 2)).putBoolean("flush", this.h).apply();
-        serializedData.cleanup();
-    }
-
-    public final boolean i(hq9 hq9Var) {
-        b();
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        TL_account.reportSimBindDiagnostics reportsimbinddiagnostics = new TL_account.reportSimBindDiagnostics();
-        HashSet hashSet = new HashSet();
-        for (int i = 0; i < arrayList.size() && i < 20; i++) {
-            reportsimbinddiagnostics.events.add(((wua) arrayList.get(i)).b);
-            hashSet.add(((wua) arrayList.get(i)).b.event_id);
-        }
-        this.d = true;
-        f("upload " + reportsimbinddiagnostics.events.size());
-        ConnectionsManager.getInstance(this.a).sendRequest(reportsimbinddiagnostics, new kw8(this, hashSet, hq9Var, (byte) 16), 2);
-        return true;
-    }
-
-    public final void j() {
-        int currentTime;
-        if (!this.d && !this.g && e()) {
-            d();
-            ArrayList arrayList = this.b;
-            if (!arrayList.isEmpty() && (currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime()) >= this.f && currentTime >= this.e) {
-                if (this.h || arrayList.size() >= 20 || System.currentTimeMillis() - ((wua) arrayList.get(0)).a >= 86400000) {
-                    i(null);
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                if (i != 0) {
+                    this.b.M1[1].setTranslationY(0.0f);
+                    return;
                 }
-            }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
         }
     }
 }

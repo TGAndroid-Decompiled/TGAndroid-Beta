@@ -19,11 +19,11 @@ public final class k6 extends AnimatorListenerAdapter {
         ActionBarLayout actionBarLayout = this.b;
         switch (b) {
             case 0:
-                Drawable drawable = ActionBarLayout.w1;
+                Drawable drawable = ActionBarLayout.z1;
                 actionBarLayout.D(false);
                 return;
             default:
-                Drawable drawable2 = ActionBarLayout.w1;
+                Drawable drawable2 = ActionBarLayout.z1;
                 actionBarLayout.D(false);
                 return;
         }
@@ -33,7 +33,7 @@ public final class k6 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
-                this.b.C0 = System.currentTimeMillis();
+                this.b.F0 = System.currentTimeMillis();
                 return;
             default:
                 super.onAnimationStart(animator);

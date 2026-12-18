@@ -1,98 +1,144 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.os.Handler;
+import android.os.Looper;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class c34 extends x34 {
-    public final e F0;
-    public final boolean G0;
-    public final p54 H0;
+import java.util.Arrays;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
+public final class c34 {
+    public static final Object i = new Object();
+    public static volatile c34 j;
+    public final ReentrantReadWriteLock a;
+    public final tt b;
+    public volatile byte c;
+    public final Handler d;
+    public final ok e;
+    public final b34 f;
+    public final boolean g;
+    public final vf3 h;
 
-    public c34(p54 p54Var, Context context, cyb cybVar, e eVar, boolean z) {
-        super(p54Var, context, cybVar);
-        this.H0 = p54Var;
-        this.F0 = eVar;
-        this.G0 = z;
-    }
-
-    @Override
-    public final void j() {
-        d34 d34Var = this.H0.D0;
-        if (d34Var != null) {
-            d34Var.invalidate();
+    public c34(qv4 qv4Var) {
+        ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
+        this.a = reentrantReadWriteLock;
+        this.c = (byte) 3;
+        b34 b34Var = qv4Var.a;
+        this.f = b34Var;
+        boolean z = qv4Var.b;
+        this.g = z;
+        this.h = qv4Var.c;
+        this.d = new Handler(Looper.getMainLooper());
+        this.b = new tt(0);
+        ok okVar = new ok(this);
+        this.e = okVar;
+        reentrantReadWriteLock.writeLock().lock();
+        if (!z) {
+            try {
+                this.c = (byte) 0;
+            } catch (Throwable th) {
+                this.a.writeLock().unlock();
+                throw th;
+            }
+        }
+        reentrantReadWriteLock.writeLock().unlock();
+        if (b() == 0) {
+            try {
+                b34Var.a(new y24(okVar));
+            } catch (Throwable th2) {
+                d(th2);
+            }
         }
     }
 
-    @Override
-    public final void o(int i, int i2) {
-        p54 p54Var = this.H0;
-        ex3 ex3Var = p54Var.g2;
-        int i3 = p54Var.F1;
-        int i4 = i - i3;
-        int i5 = i2 - i3;
-        int i6 = p54Var.d1;
-        sy6 d0 = sy6.d0(i6);
-        ArrayList arrayList = p54Var.e1;
-        arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
-        Collections.sort(d0.t0(0), new s01(this, (byte) 4));
-        ArrayList arrayList2 = p54Var.F2;
-        if (arrayList2 != null) {
-            arrayList2.clear();
-            p54Var.F2.addAll(arrayList);
+    public static c34 a() {
+        c34 c34Var;
+        boolean z;
+        synchronized (i) {
+            c34Var = j;
+            if (c34Var != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (!z) {
+                throw new IllegalStateException("EmojiCompat is not initialized.\n\nYou must initialize EmojiCompat prior to referencing the EmojiCompat instance.\n\nThe most likely cause of this error is disabling the EmojiCompatInitializer\neither explicitly in AndroidManifest.xml, or by including\nandroidx.emoji2:emoji2-bundled.\n\nAutomatic initialization is typically performed by EmojiCompatInitializer. If\nyou are not expecting to initialize EmojiCompat manually in your application,\nplease check to ensure it has not been removed from your APK's manifest. You can\ndo this in Android Studio using Build > Analyze APK.\n\nIn the APK Analyzer, ensure that the startup entry for\nEmojiCompatInitializer and InitializationProvider is present in\n AndroidManifest.xml. If it is missing or contains tools:node=\"remove\", and you\nintend to use automatic configuration, verify:\n\n  1. Your application does not include emoji2-bundled\n  2. All modules do not contain an exclusion manifest rule for\n     EmojiCompatInitializer or InitializationProvider. For more information\n     about manifest exclusions see the documentation for the androidx startup\n     library.\n\nIf you intend to use emoji2-bundled, please call EmojiCompat.init. You can\nlearn more in the documentation for BundledEmojiCompatConfig.\n\nIf you intended to perform manual configuration, it is recommended that you call\nEmojiCompat.init immediately on application startup.\n\nIf you still cannot resolve this issue, please open a bug with your specific\nconfiguration to help improve error message.");
+            }
         }
-        p54Var.C();
-        bm.r(ex3Var);
-        bm.g3(ex3Var, 1500L);
-        sy6 d02 = sy6.d0(i6);
-        d02.Y[0] = sy6.s(d02.H[0]);
-        TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
-        tL_messages_reorderStickerSets.masks = false;
-        tL_messages_reorderStickerSets.emojis = false;
-        for (int i7 = p54Var.f0; i7 < arrayList.size(); i7 = gaf.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tL_messages_reorderStickerSets.order)) {
+        return c34Var;
+    }
+
+    public final int b() {
+        this.a.readLock().lock();
+        try {
+            return this.c;
+        } finally {
+            this.a.readLock().unlock();
         }
-        ConnectionsManager.getInstance(i6).sendRequest(tL_messages_reorderStickerSets, new eh2((byte) 0));
-        uv7.f(i6).k(uv7.z0, 0, Boolean.TRUE);
-        p54Var.Y(true);
-        if (joa.W) {
-            joa.N();
-            e eVar = this.F0;
-            if (eVar != null) {
-                m41.b0(eVar).L(2131624018, ki6.M0(2131751296, null), ki6.M0(2131751295, null), ki6.N0("Settings"), new hh0(eVar, (byte) 2)).j();
+    }
+
+    public final void c() {
+        boolean z;
+        if (this.g) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            if (b() == 1) {
                 return;
             }
-            FrameLayout frameLayout = p54Var.r;
-            if (frameLayout != null) {
-                new m41(frameLayout, p54Var.a2).I(2131624018, ki6.M0(2131751296, null), ki6.M0(2131751295, null)).j();
+            this.a.writeLock().lock();
+            try {
+                if (this.c == 0) {
+                    return;
+                }
+                this.c = (byte) 0;
+                this.a.writeLock().unlock();
+                ok okVar = this.e;
+                c34 c34Var = (c34) okVar.b;
+                try {
+                    c34Var.f.a(new y24(okVar));
+                    return;
+                } catch (Throwable th) {
+                    c34Var.d(th);
+                    return;
+                }
+            } finally {
+                this.a.writeLock().unlock();
             }
+        }
+        wzb.b("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
+    }
+
+    public final void d(Throwable th) {
+        ArrayList arrayList = new ArrayList();
+        this.a.writeLock().lock();
+        try {
+            this.c = (byte) 2;
+            arrayList.addAll(this.b);
+            this.b.clear();
+            this.a.writeLock().unlock();
+            this.d.post(new a34(arrayList, this.c, th));
+        } catch (Throwable th2) {
+            this.a.writeLock().unlock();
+            throw th2;
         }
     }
 
-    @Override
-    public final void p() {
-        p54 p54Var = this.H0;
-        p54Var.Z();
-        d34 d34Var = p54Var.D0;
-        if (d34Var != null) {
-            d34Var.invalidate();
-        }
-        invalidate();
-        q44 q44Var = p54Var.u1;
-        if (q44Var != null) {
-            q44Var.t();
-        }
+    public final java.lang.CharSequence e(int r11, int r12, java.lang.CharSequence r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c34.e(int, int, java.lang.CharSequence):java.lang.CharSequence");
     }
 
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            if (!this.G0) {
-                this.H0.y0.invalidate();
+    public final void f(z24 z24Var) {
+        rif.a(z24Var, "initCallback cannot be null");
+        this.a.writeLock().lock();
+        try {
+            if (this.c != 1 && this.c != 2) {
+                this.b.add(z24Var);
+            } else {
+                this.d.post(new a34(Arrays.asList(z24Var), this.c, null));
             }
+        } finally {
+            this.a.writeLock().unlock();
         }
     }
 }

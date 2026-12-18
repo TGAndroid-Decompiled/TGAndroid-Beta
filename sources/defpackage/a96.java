@@ -1,29 +1,8 @@
 package defpackage;
-public final class a96 implements d69 {
-    public static final Object c = new Object();
-    public volatile Object a = c;
-    public volatile d69 b;
+public interface a96 {
+    void b(u40 u40Var, Object obj);
 
-    public a96(d69 d69Var) {
-        this.b = d69Var;
-    }
+    Object c(i6g i6gVar);
 
-    @Override
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.a;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.a;
-                if (obj == obj3) {
-                    obj = this.b.get();
-                    this.a = obj;
-                    this.b = null;
-                }
-            }
-            return obj;
-        }
-        return obj2;
-    }
+    opa d();
 }

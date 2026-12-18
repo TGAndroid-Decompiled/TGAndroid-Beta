@@ -1,82 +1,130 @@
 package defpackage;
-public final class l41 {
-    public static final l41 E;
-    public static final l41 F;
-    public static final l41 G;
-    public static final l41 H;
-    public static final l41 I;
-    public static final l41 J;
-    public static final l41[] K;
-    public static final l41 e;
-    public static final l41 f;
-    public static final l41 h;
-    public static final l41 n;
-    public static final l41 r;
-    public static final l41 s;
-    public static final l41 w;
-    public static final l41 x;
-    public static final l41 y;
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final k41 d;
 
-    static {
-        k41 k41Var = k41.SAVED_TO_GALLERY;
-        l41 l41Var = new l41("PHOTO", 0, "PhotoSavedHint", 2131746906, k41Var);
-        e = l41Var;
-        l41 l41Var2 = new l41("PHOTOS", 1, "PhotosSavedHint", k41Var);
-        f = l41Var2;
-        l41 l41Var3 = new l41("VIDEO", 2, "VideoSavedHint", 2131743140, k41Var);
-        h = l41Var3;
-        l41 l41Var4 = new l41("VIDEOS", 3, "VideosSavedHint", k41Var);
-        n = l41Var4;
-        l41 l41Var5 = new l41("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748552, k41Var);
-        r = l41Var5;
-        l41 l41Var6 = new l41("LIVEPHOTOS", 5, "LivePhotosSavedHint", k41Var);
-        s = l41Var6;
-        l41 l41Var7 = new l41("MEDIA", 6, "MediaSavedHint", k41Var);
-        w = l41Var7;
-        k41 k41Var2 = k41.SAVED_TO_DOWNLOADS;
-        l41 l41Var8 = new l41("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746905, k41Var2);
-        x = l41Var8;
-        l41 l41Var9 = new l41("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743139, k41Var2);
-        y = l41Var9;
-        l41 l41Var10 = new l41("GIF", 9, "GifSavedHint", 2131750421, k41.SAVED_TO_GIFS);
-        E = l41Var10;
-        l41 l41Var11 = new l41("GIF_TO_DOWNLOADS", 10, "GifSavedToDownloadsHintLinked", 2131750420, k41Var2);
-        F = l41Var11;
-        k41 k41Var3 = k41.SAVED_TO_MUSIC;
-        l41 l41Var12 = new l41("AUDIO", 11, "AudioSavedHint", 2131753894, k41Var3);
-        G = l41Var12;
-        l41 l41Var13 = new l41("AUDIOS", 12, "AudiosSavedHint", k41Var3);
-        H = l41Var13;
-        l41 l41Var14 = new l41("UNKNOWN", 13, "FileSavedHintLinked", 2131750787, k41Var2);
-        I = l41Var14;
-        l41 l41Var15 = new l41("UNKNOWNS", 14, "FilesSavedHintLinked", k41Var2);
-        J = l41Var15;
-        K = new l41[]{l41Var, l41Var2, l41Var3, l41Var4, l41Var5, l41Var6, l41Var7, l41Var8, l41Var9, l41Var10, l41Var11, l41Var12, l41Var13, l41Var14, l41Var15};
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
+public final class l41 extends GestureDetector.SimpleOnGestureListener {
+    public final a41 a;
+    public final m31 b;
+
+    public l41(m31 m31Var, a41 a41Var) {
+        this.b = m31Var;
+        this.a = a41Var;
     }
 
-    public l41(String str, int i, String str2, k41 k41Var) {
-        this.a = str2;
-        this.d = k41Var;
-        this.b = 0;
-        this.c = true;
+    @Override
+    public final boolean onDown(MotionEvent motionEvent) {
+        m31 m31Var = this.b;
+        if (m31Var.s) {
+            return false;
+        }
+        ls4 ls4Var = a41.IN_OUT_OFFSET_Y;
+        a41 a41Var = this.a;
+        m31Var.w = a41Var.c(true);
+        m31Var.x = a41Var.c(false);
+        return true;
     }
 
-    public static l41 valueOf(String str) {
-        return (l41) Enum.valueOf(l41.class, str);
+    @Override
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        boolean z;
+        if (Math.abs(f) <= 2000.0f) {
+            return false;
+        }
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        m31 m31Var = this.b;
+        if ((i < 0 && m31Var.w) || (f > 0.0f && m31Var.x)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        float signum = Math.signum(f);
+        a41 a41Var = this.a;
+        j7b j7bVar = new j7b(a41Var, j7b.o, signum * a41Var.getWidth() * 2.0f);
+        if (!z) {
+            j7bVar.a(new dy3(this) {
+                public final l41 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void a(j7b j7bVar2, boolean z2, float f3, float f4) {
+                    byte b = r2;
+                    l41 l41Var = this.b;
+                    switch (b) {
+                        case 0:
+                            l41Var.b.H.b();
+                            return;
+                        default:
+                            l41Var.b.H.b();
+                            return;
+                    }
+                }
+            });
+            j7bVar.b(new z20(a41Var, (byte) 2));
+        }
+        j7bVar.m.a(1.0f);
+        j7bVar.m.b(100.0f);
+        j7bVar.a = f;
+        j7bVar.h();
+        if (z) {
+            j7b j7bVar2 = new j7b((Object) a41Var, (ls4) j7b.v, 0.0f);
+            j7bVar2.a(new dy3(this) {
+                public final l41 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void a(j7b j7bVar22, boolean z2, float f3, float f4) {
+                    byte b = r2;
+                    l41 l41Var = this.b;
+                    switch (b) {
+                        case 0:
+                            l41Var.b.H.b();
+                            return;
+                        default:
+                            l41Var.b.H.b();
+                            return;
+                    }
+                }
+            });
+            j7bVar2.b(new Object());
+            j7bVar.m.a(1.0f);
+            j7bVar.m.b(10.0f);
+            j7bVar.a = f;
+            j7bVar2.h();
+        }
+        m31Var.s = true;
+        return true;
     }
 
-    public static l41[] values() {
-        return (l41[]) K.clone();
-    }
-
-    public l41(String str, int i, String str2, int i2, k41 k41Var) {
-        this.a = str2;
-        this.b = i2;
-        this.d = k41Var;
-        this.c = false;
+    @Override
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        m31 m31Var = this.b;
+        float f3 = m31Var.h + f;
+        m31Var.h = f3;
+        float f4 = m31Var.n + f2;
+        m31Var.n = f4;
+        if (Utilities.t(0.0f, 0.0f, f3, f4) > cm.e) {
+            m31Var.r = true;
+        }
+        if (!m31Var.d) {
+            return false;
+        }
+        float f5 = m31Var.f - f;
+        m31Var.f = f5;
+        a41 a41Var = this.a;
+        a41Var.setTranslationX(f5);
+        float f6 = m31Var.f;
+        int i = (f6 > 0.0f ? 1 : (f6 == 0.0f ? 0 : -1));
+        if (i != 0 && ((f6 >= 0.0f || !m31Var.w) && (i <= 0 || !m31Var.x))) {
+            return true;
+        }
+        a41Var.setAlpha(1.0f - (Math.abs(f6) / a41Var.getWidth()));
+        return true;
     }
 }

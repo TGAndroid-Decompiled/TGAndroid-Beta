@@ -1,67 +1,220 @@
 package defpackage;
+public abstract class yb4 extends qi0 {
+    public long N;
+    public g9a O;
+    public we3 P;
+    public boolean Q;
+    public ew4 R;
+    public ew4 S;
+    public final mk2 T;
+    public final my U;
+    public final xd3 V;
+    public boolean W;
+    public boolean X;
+    public boolean Y;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class yb4 extends c4 {
-    public static final Parcelable.Creator<yb4> CREATOR = new hpd((byte) 18);
-    public final String a;
-    public final int b;
-    public final long c;
-    public final boolean d;
-
-    public yb4(String str, int i, long j, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public yb4(int i, mk2 mk2Var, my myVar) {
+        super(i);
+        this.T = mk2Var;
+        this.U = myVar;
+        this.V = new xd3(0, 0);
     }
 
-    public final long b() {
-        long j = this.c;
-        if (j == -1) {
-            return this.b;
-        }
-        return j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof yb4) {
-            yb4 yb4Var = (yb4) obj;
-            if (l6f.a(this.a, yb4Var.a) && b() == yb4Var.b() && this.d == yb4Var.d) {
-                return true;
+    @Override
+    public final void B(long j, long j2) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        try {
+            if (this.W && !this.Q && S()) {
+                if (this.P != null) {
+                    do {
+                        if (K()) {
+                            z2 = L();
+                        } else {
+                            z2 = false;
+                        }
+                        we3 we3Var = this.P;
+                        xd3 xd3Var = this.V;
+                        if (!we3Var.f(xd3Var) || !R(xd3Var)) {
+                            z3 = false;
+                        } else {
+                            if (!T(xd3Var)) {
+                                N(xd3Var);
+                                this.P.h(xd3Var);
+                            }
+                            z3 = true;
+                        }
+                    } while (z2 | z3);
+                } else if (K()) {
+                    do {
+                        xd3 b = this.O.b();
+                        if (b != null) {
+                            if (!this.Y) {
+                                if (R(b)) {
+                                    if (T(b)) {
+                                        z = true;
+                                        continue;
+                                    } else {
+                                        this.Y = true;
+                                    }
+                                }
+                            }
+                            boolean isEndOfStream = b.isEndOfStream();
+                            if (this.O.g()) {
+                                this.Y = false;
+                                this.Q = isEndOfStream;
+                                z = !isEndOfStream;
+                                continue;
+                            }
+                        }
+                        z = false;
+                        continue;
+                    } while (z);
+                }
             }
+        } catch (td4 e) {
+            this.W = false;
+            this.U.a(e);
+        }
+    }
+
+    @Override
+    public final int G(ew4 ew4Var) {
+        int i;
+        if (ns7.h(ew4Var.t) == this.b) {
+            i = 4;
+        } else {
+            i = 0;
+        }
+        return le9.c(i, 0, 0, 0);
+    }
+
+    public final boolean K() {
+        if (this.O != null) {
+            return true;
+        }
+        ew4 ew4Var = this.S;
+        if (ew4Var == null) {
+            if (this.P != null && xnf.b(this.R.t) == 1) {
+                we3 we3Var = this.P;
+                we3Var.g(false);
+                ew4 ew4Var2 = we3Var.j;
+                if (ew4Var2 != null) {
+                    ew4Var = Q(ew4Var2);
+                    this.S = ew4Var;
+                }
+                return false;
+            }
+            ew4Var = Q(this.R);
+            this.S = ew4Var;
+        }
+        g9a d = this.U.d(ew4Var);
+        if (d != null) {
+            this.O = d;
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
+    public abstract boolean L();
+
+    public abstract void M(ew4 ew4Var);
+
+    public final boolean R(xd3 xd3Var) {
+        bb4 bb4Var = this.c;
+        bb4Var.b();
+        int A = A(bb4Var, xd3Var, 0);
+        if (A != -5) {
+            if (A != -4) {
+                return false;
+            }
+            xd3Var.e();
+            if (!xd3Var.isEndOfStream()) {
+                this.T.K(this.b, xd3Var.e);
+                return true;
+            }
+            return true;
+        }
+        wzb.b("Format changes are not supported.");
+        return false;
     }
 
-    public final String toString() {
-        yt4 yt4Var = new yt4(this);
-        yt4Var.e(this.a, "name");
-        yt4Var.e(Long.valueOf(b()), "version");
-        yt4Var.e(Boolean.valueOf(this.d), "is_fully_rolled_out");
-        return yt4Var.toString();
+    public final boolean S() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yb4.S():boolean");
+    }
+
+    public boolean T(xd3 xd3Var) {
+        if (!xd3Var.isEndOfStream()) {
+            long j = xd3Var.e - this.N;
+            xd3Var.e = j;
+            if (this.P != null && j < 0) {
+                xd3Var.clear();
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public boolean U(ew4 ew4Var) {
+        return false;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 1, this.a);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        long b = b();
-        q9f.q(parcel, 3, 8);
-        parcel.writeLong(b);
-        q9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        q9f.s(parcel, r);
+    public final xy6 h() {
+        return this.T;
     }
 
-    public yb4(String str, long j) {
-        this(str, -1, j, false);
+    @Override
+    public final boolean l() {
+        return this.Q;
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final void q(boolean z, boolean z2) {
+        this.T.K(this.b, 0L);
+    }
+
+    @Override
+    public final void v() {
+        we3 we3Var = this.P;
+        if (we3Var != null) {
+            we3Var.i();
+        }
+    }
+
+    @Override
+    public final void w() {
+        this.W = true;
+    }
+
+    @Override
+    public final void x() {
+        this.W = false;
+    }
+
+    @Override
+    public final void y(ew4[] ew4VarArr, long j, long j2, sb7 sb7Var) {
+        this.N = j;
+    }
+
+    public void N(xd3 xd3Var) {
+    }
+
+    public void O(ew4 ew4Var) {
+    }
+
+    public ew4 P(ew4 ew4Var) {
+        return ew4Var;
+    }
+
+    public ew4 Q(ew4 ew4Var) {
+        return ew4Var;
     }
 }

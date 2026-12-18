@@ -1,17 +1,14 @@
 package defpackage;
 public abstract class h1f {
-    public static qz2 a(qz2 qz2Var) {
-        rz2 rz2Var;
-        qz2 intercepted;
-        qz2Var.getClass();
-        if (qz2Var instanceof rz2) {
-            rz2Var = (rz2) qz2Var;
-        } else {
-            rz2Var = null;
+    public static final t03 a(i13 i13Var) {
+        if (i13Var.get(bt7.b) == null) {
+            i13Var = i13Var.plus(new b76());
         }
-        if (rz2Var != null && (intercepted = rz2Var.intercepted()) != null) {
-            return intercepted;
-        }
-        return qz2Var;
+        return new t03(i13Var);
+    }
+
+    public static final Object b(l05 l05Var, v03 v03Var) {
+        zaa zaaVar = new zaa(v03Var, v03Var.getContext());
+        return iof.a(zaaVar, zaaVar, l05Var);
     }
 }

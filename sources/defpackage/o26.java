@@ -1,6 +1,7 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface o26 {
-    void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3);
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+public abstract class o26 extends FrameLayout {
+    public abstract void setImageReceiver(ImageReceiver imageReceiver);
 }

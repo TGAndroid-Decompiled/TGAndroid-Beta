@@ -1,293 +1,262 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.Context;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Stack;
-import org.telegram.messenger.Utilities;
-public final class iza {
-    public static iza l;
-    public final ur3 a = new ur3("SpoilerEffectBitmapFactory", 3);
-    public final qd[] b = new qd[fza.C.length];
-    public final hza[] c = new hza[2];
-    public int d = 0;
-    public Bitmap e;
-    public Canvas f;
-    public Paint g;
-    public long h;
-    public ArrayList i;
-    public boolean j;
-    public final int k;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class iza extends an9 {
+    public final Context c;
+    public gka e;
+    public int n;
+    public final byte r;
+    public int s;
+    public final m0b w;
+    public ArrayList d = new ArrayList();
+    public ArrayList f = new ArrayList();
+    public int h = 0;
 
-    public iza() {
-        float f;
-        if (joa.o() == 2) {
-            f = 150.0f;
-        } else {
-            f = 100.0f;
+    public iza(m0b m0bVar, Context context, int i) {
+        this.w = m0bVar;
+        this.c = context;
+        this.r = i;
+    }
+
+    @Override
+    public final boolean D(co9 co9Var) {
+        if (this.f.size() + this.d.size() != 0) {
+            return true;
         }
-        int M = bm.M(f);
-        Point point = bm.q;
-        int min = (int) Math.min(Math.min(point.x, point.y) * 0.5f, M);
-        this.k = min < bm.M(80.0f) ? bm.M(80.0f) : min;
+        return false;
+    }
+
+    public final ug7 E(int i) {
+        if (i < this.d.size()) {
+            return (ug7) this.d.get(i);
+        }
+        return (ug7) this.f.get(i - this.d.size());
+    }
+
+    public final void F(int i, long j, long j2, String str) {
+        e eVar = this.w.i1;
+        if (!gl3.B(j)) {
+            if (this.h != 0) {
+                eVar.getConnectionsManager().cancelRequest(this.h, true);
+                this.h = 0;
+                this.s--;
+            }
+            if (str != null && str.length() != 0) {
+                TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+                tL_messages_search.limit = 50;
+                tL_messages_search.offset_id = i;
+                byte b = this.r;
+                if (b == 1) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterDocument();
+                } else if (b == 3) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterUrl();
+                } else if (b == 4) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterMusic();
+                }
+                tL_messages_search.q = str;
+                tL_messages_search.peer = eVar.getMessagesController().j1(j);
+                if (j2 != 0) {
+                    int i2 = (j > eVar.getUserConfig().e() ? 1 : (j == eVar.getUserConfig().e() ? 0 : -1));
+                    int i3 = tL_messages_search.flags;
+                    if (i2 == 0) {
+                        tL_messages_search.flags = i3 | 4;
+                        tL_messages_search.saved_peer_id = eVar.getMessagesController().j1(j2);
+                    } else {
+                        tL_messages_search.flags = i3 | 2;
+                        tL_messages_search.top_msg_id = (int) j2;
+                    }
+                }
+                if (tL_messages_search.peer == null) {
+                    return;
+                }
+                int i4 = this.n + 1;
+                this.n = i4;
+                this.s++;
+                this.h = eVar.getConnectionsManager().sendRequest(tL_messages_search, new ql7(this, i, i4, str, (byte) 1), 2);
+                eVar.getConnectionsManager().bindRequestToGuid(this.h, eVar.getClassGuid());
+                return;
+            }
+            this.f.clear();
+            this.n = 0;
+            f();
+        }
+    }
+
+    public final void G(String str, boolean z) {
+        gka gkaVar = this.e;
+        if (gkaVar != null) {
+            cm.r(gkaVar);
+            this.e = null;
+        }
+        if (!this.d.isEmpty() || !this.f.isEmpty()) {
+            this.d.clear();
+            this.f.clear();
+            f();
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
         int i = 0;
+        m0b m0bVar = this.w;
+        if (isEmpty) {
+            if (!this.d.isEmpty() || !this.f.isEmpty() || this.s != 0) {
+                this.d.clear();
+                this.f.clear();
+                if (this.h != 0) {
+                    m0bVar.i1.getConnectionsManager().cancelRequest(this.h, true);
+                    this.h = 0;
+                    this.s--;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
         while (true) {
-            qd[] qdVarArr = this.b;
-            if (i < qdVarArr.length) {
-                qd qdVar = new qd((byte) 17, false);
-                qdVar.c = new float[64];
-                qdVar.b = 0;
-                qdVarArr[i] = qdVar;
+            hza[] hzaVarArr = m0bVar.b0;
+            if (i < hzaVarArr.length) {
+                hza hzaVar = hzaVarArr[i];
+                if (hzaVar.y == this.r) {
+                    hzaVar.r.e(true, z);
+                }
                 i++;
             } else {
+                gka gkaVar2 = new gka(this, str, (byte) 15);
+                this.e = gkaVar2;
+                cm.g3(gkaVar2, 300L);
                 return;
             }
         }
     }
 
-    public final void a(Canvas canvas) {
-        ArrayList arrayList;
-        int i;
-        int[] iArr;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        bza bzaVar;
-        sed sedVar;
-        int i7;
-        int i8;
+    @Override
+    public final int b() {
+        int size = this.d.size();
+        int size2 = this.f.size();
+        if (size2 != 0) {
+            return size + size2;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        return 24;
+    }
+
+    @Override
+    public final void t(co9 co9Var, int i) {
         boolean z;
-        iza izaVar = this;
-        qd[] qdVarArr = izaVar.b;
-        int i9 = 0;
-        for (qd qdVar : qdVarArr) {
-            qdVar.b = 0;
-        }
-        int i10 = 0;
-        while (true) {
-            arrayList = izaVar.i;
-            if (i10 >= 100) {
-                break;
-            }
-            fza fzaVar = (fza) arrayList.get(i10);
-            float[][] fArr = fza.D;
-            int[] iArr2 = fzaVar.f;
-            float[] fArr2 = fzaVar.e;
-            int length = qdVarArr.length;
-            float[] fArr3 = fza.C;
-            if (length != fArr3.length) {
-                i = i10;
-                i2 = i9;
-            } else {
-                long currentTimeMillis = System.currentTimeMillis();
-                int min = (int) Math.min(currentTimeMillis - fzaVar.j, 34L);
-                fzaVar.j = currentTimeMillis;
-                ArrayList arrayList2 = fzaVar.h;
-                Stack stack = fzaVar.c;
-                int i11 = fzaVar.d;
-                int length2 = fArr3.length;
-                Rect bounds = fzaVar.getBounds();
-                float f = bounds.left;
-                float f2 = bounds.top;
-                float width = bounds.width();
-                float height = bounds.height();
-                RectF rectF = fzaVar.z;
-                i = i10;
-                float f3 = rectF.left;
-                float f4 = rectF.top;
-                float f5 = rectF.right;
-                float f6 = rectF.bottom;
-                float f7 = min;
-                float f8 = f7 / 500.0f;
-                int size = arrayList2.size();
-                int i12 = 0;
-                while (i12 < size) {
-                    int i13 = size;
-                    bza bzaVar2 = (bza) arrayList2.get(i12);
-                    float f9 = width;
-                    float[][] fArr4 = fArr;
-                    float min2 = Math.min(bzaVar2.g + f7, bzaVar2.f);
-                    bzaVar2.g = min2;
-                    float f10 = bzaVar2.a;
-                    float f11 = bzaVar2.b;
-                    if (f10 >= f3 && f10 <= f5 && f11 >= f4 && f11 <= f6) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    if (min2 < bzaVar2.f && !z) {
-                        float f12 = bzaVar2.e * f8;
-                        bzaVar2.a = (bzaVar2.c * f12) + f10;
-                        bzaVar2.b = (bzaVar2.d * f12) + f11;
-                        size = i13;
-                    } else {
-                        if (stack.size() < i11) {
-                            stack.push(bzaVar2);
-                        }
-                        int i14 = i13 - 1;
-                        if (i12 != i14) {
-                            arrayList2.set(i12, (bza) arrayList2.get(i14));
-                        }
-                        arrayList2.remove(i14);
-                        size = i13 - 1;
-                        i12--;
-                    }
-                    i12++;
-                    width = f9;
-                    fArr = fArr4;
-                }
-                float f13 = width;
-                float[][] fArr5 = fArr;
-                int size2 = arrayList2.size();
-                if (size2 < i11) {
-                    int i15 = i11 - size2;
-                    int i16 = 14;
-                    float f14 = -1.0f;
-                    Arrays.fill(fArr2, 0, Math.min(i15, 14), -1.0f);
-                    int i17 = 0;
-                    int i18 = 0;
-                    while (i17 < i15) {
-                        float f15 = fArr2[i18];
-                        if (f15 == f14) {
-                            f15 = Utilities.c.nextFloat();
-                            fArr2[i18] = f15;
-                        }
-                        int i19 = i18 + 1;
-                        if (i19 == i16) {
-                            i19 = 0;
-                        }
-                        if (!stack.isEmpty()) {
-                            bzaVar = (bza) stack.pop();
-                        } else {
-                            bzaVar = new Object();
-                        }
-                        bza bzaVar3 = bzaVar;
-                        int i20 = 0;
-                        while (true) {
-                            sedVar = Utilities.c;
-                            i7 = i17;
-                            bzaVar3.a = (sedVar.nextFloat() * f13) + f;
-                            float nextFloat = (sedVar.nextFloat() * height) + f2;
-                            bzaVar3.b = nextFloat;
-                            int i21 = i20 + 1;
-                            i8 = i19;
-                            float f16 = bzaVar3.a;
-                            if ((f16 < f3 || f16 > f5 || nextFloat < f4 || nextFloat > f6) && i21 < 4) {
-                                i19 = i8;
-                                i20 = i21;
-                                i17 = i7;
-                            }
-                        }
-                        double d = ((f15 * 3.141592653589793d) * 2.0d) - 3.141592653589793d;
-                        bzaVar3.c = (float) Math.cos(d);
-                        bzaVar3.d = (float) Math.sin(d);
-                        bzaVar3.g = 0.0f;
-                        bzaVar3.f = sedVar.nextInt(2000) + 1000;
-                        bzaVar3.e = (f15 * 6.0f) + 4.0f;
-                        bzaVar3.h = sedVar.nextInt(length2);
-                        arrayList2.add(bzaVar3);
-                        i17 = i7 + 1;
-                        i18 = i8;
-                        iArr2 = iArr2;
-                        i16 = 14;
-                        f14 = -1.0f;
-                    }
-                    iArr = iArr2;
-                    size2 = arrayList2.size();
+        char c;
+        boolean z2;
+        char c2;
+        boolean z3;
+        char c3;
+        View view = co9Var.a;
+        m0b m0bVar = this.w;
+        long j = m0bVar.a1;
+        SparseArray[] sparseArrayArr = m0bVar.Q0;
+        boolean z4 = false;
+        byte b = this.r;
+        if (b == 1) {
+            if (view instanceof jwa) {
+                jwa jwaVar = (jwa) view;
+                ug7 E = E(i);
+                if (i != b() - 1) {
+                    z3 = true;
                 } else {
-                    iArr = iArr2;
+                    z3 = false;
                 }
-                for (int i22 = 0; i22 < length2; i22++) {
-                    iArr[i22] = 0;
-                }
-                int i23 = fzaVar.x;
-                int i24 = 0;
-                while (i24 < size2) {
-                    bza bzaVar4 = (bza) arrayList2.get(i24);
-                    float f17 = bzaVar4.a;
-                    float f18 = bzaVar4.b;
-                    int i25 = bzaVar4.h;
-                    float[] fArr6 = fArr5[i25];
-                    int i26 = iArr[i25];
-                    int i27 = i26 + 1;
-                    if (i27 >= fArr6.length) {
-                        i3 = size2;
+                jwaVar.c(E, z3);
+                if (m0bVar.p1) {
+                    if (ug7.B0(E.k) == j) {
+                        c3 = 0;
                     } else {
-                        fArr6[i26] = f17;
-                        fArr6[i27] = f18;
-                        int i28 = i26 + 2;
-                        float f19 = fzaVar.b[i25];
-                        if (f17 < f19 && (i6 = i26 + 3) < fArr6.length) {
-                            fArr6[i28] = i23 + f17;
-                            fArr6[i6] = f18;
-                            i28 = i26 + 4;
-                        }
-                        float f20 = i23;
-                        float f21 = f20 - f19;
-                        if (f17 > f21) {
-                            int i29 = i28 + 1;
-                            i3 = size2;
-                            if (i29 < fArr6.length) {
-                                fArr6[i28] = f17 - f20;
-                                fArr6[i29] = f18;
-                                i28 += 2;
-                            }
-                        } else {
-                            i3 = size2;
-                        }
-                        if (f18 < f19 && (i5 = i28 + 1) < fArr6.length) {
-                            fArr6[i28] = f17;
-                            fArr6[i5] = f18 + f20;
-                            i28 += 2;
-                        }
-                        if (f18 > f21 && (i4 = i28 + 1) < fArr6.length) {
-                            fArr6[i28] = f17;
-                            fArr6[i4] = f18 - f20;
-                            i28 += 2;
-                        }
-                        iArr[i25] = i28;
+                        c3 = 1;
                     }
-                    i24++;
-                    size2 = i3;
-                }
-                for (int i30 = 0; i30 < length2; i30++) {
-                    qd qdVar2 = qdVarArr[i30];
-                    float[] fArr7 = fArr5[i30];
-                    int i31 = iArr[i30];
-                    int i32 = qdVar2.b + i31;
-                    float[] fArr8 = (float[]) qdVar2.c;
-                    if (i32 > fArr8.length) {
-                        fArr8 = Arrays.copyOf((float[]) qdVar2.c, Math.max(i32, fArr8.length << 1));
-                        qdVar2.c = fArr8;
+                    if (sparseArrayArr[c3].indexOfKey(E.f1()) >= 0) {
+                        z4 = true;
                     }
-                    System.arraycopy(fArr7, 0, fArr8, qdVar2.b, i31);
-                    qdVar2.b += i31;
+                    jwaVar.b(z4, !m0bVar.S0);
+                    return;
                 }
-                i2 = 0;
+                jwaVar.b(false, !m0bVar.S0);
             }
-            i10 = i + 1;
-            izaVar = this;
-            i9 = i2;
-        }
-        fza fzaVar2 = (fza) arrayList.get(i9);
-        fzaVar2.getClass();
-        float[] fArr9 = fza.C;
-        if (qdVarArr.length == fArr9.length) {
-            for (int i33 = 0; i33 < fArr9.length; i33++) {
-                qd qdVar3 = qdVarArr[i33];
-                Paint paint = fzaVar2.a[i33];
-                int i34 = qdVar3.b;
-                if (i34 > 0) {
-                    canvas.drawPoints((float[]) qdVar3.c, 0, i34, paint);
+        } else if (b == 3) {
+            if (view instanceof mwa) {
+                mwa mwaVar = (mwa) view;
+                ug7 E2 = E(i);
+                if (i != b() - 1) {
+                    z2 = true;
+                } else {
+                    z2 = false;
                 }
+                mwaVar.H = z2;
+                mwaVar.e();
+                mwaVar.f0 = E2;
+                mwaVar.requestLayout();
+                if (m0bVar.p1) {
+                    if (ug7.B0(E2.k) == j) {
+                        c2 = 0;
+                    } else {
+                        c2 = 1;
+                    }
+                    if (sparseArrayArr[c2].indexOfKey(E2.f1()) >= 0) {
+                        z4 = true;
+                    }
+                    mwaVar.f(z4, !m0bVar.S0);
+                    return;
+                }
+                mwaVar.f(false, !m0bVar.S0);
             }
+        } else if (b == 4 && (view instanceof fwa)) {
+            fwa fwaVar = (fwa) view;
+            ug7 E3 = E(i);
+            if (i != b() - 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            fwaVar.f(E3, z);
+            if (m0bVar.p1) {
+                if (ug7.B0(E3.k) == j) {
+                    c = 0;
+                } else {
+                    c = 1;
+                }
+                if (sparseArrayArr[c].indexOfKey(E3.f1()) >= 0) {
+                    z4 = true;
+                }
+                fwaVar.e(z4, !m0bVar.S0);
+                return;
+            }
+            fwaVar.e(false, !m0bVar.S0);
         }
+    }
+
+    @Override
+    public final co9 x(ViewGroup viewGroup, int i) {
+        FrameLayout jo4Var;
+        m0b m0bVar = this.w;
+        f6c f6cVar = m0bVar.s1;
+        Context context = this.c;
+        byte b = this.r;
+        if (b == 1) {
+            jo4Var = new jwa(0, f6cVar, context);
+        } else if (b == 4) {
+            jo4Var = new jo4(this, context, f6cVar, (byte) 1);
+        } else {
+            mwa mwaVar = new mwa(0, f6cVar, context);
+            mwaVar.setDelegate(m0bVar.H1);
+            jo4Var = mwaVar;
+        }
+        jo4Var.setLayoutParams(new on9(-1, -2));
+        return new co9(jo4Var);
     }
 }

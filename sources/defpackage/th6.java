@@ -1,108 +1,301 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-public final class th6 extends ReplacementSpan {
-    public final int a;
-    public View b;
-    public final qh6 c;
-    public final int d;
-    public float e;
-    public float f;
-    public float h;
-    public boolean n;
-    public boolean r;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class th6 extends e {
+    public r3c H;
+    public qq5 I;
+    public oh6 J;
+    public r3c K;
+    public FrameLayout L;
+    public z4c M;
+    public cfa N;
+    public oh6 O;
+    public r3c P;
+    public int Q;
+    public boolean R;
+    public final ArrayList S;
+    public final int[] T;
+    public final ArrayList U;
+    public final int[] V;
+    public sh6 W;
+    public ee X;
+    public boolean Y;
+    public int Z;
+    public final boolean a;
+    public final long b;
+    public o4b c;
+    public o4b d;
+    public TLRPC.TL_chatInviteExported e;
+    public qh6 f;
+    public r3c h;
+    public f3c n;
+    public rh6 r;
+    public TextView s;
+    public r3c w;
+    public TextView x;
+    public qq5 y;
 
-    public th6(View view, int i, int i2, cyb cybVar) {
-        this.e = 1.0f;
-        this.f = -1.0f;
-        this.h = 1.0f;
-        this.n = false;
-        this.b = view;
+    public th6(int i, long j) {
+        super(null);
+        this.Q = -3;
+        this.S = new ArrayList();
+        this.T = new int[]{3600, 86400, 604800};
+        this.U = new ArrayList();
+        this.V = new int[]{1, 10, 100};
         this.a = i;
-        this.d = i2;
-        qh6 qh6Var = new qh6(cybVar);
-        this.c = qh6Var;
-        qh6Var.k(4.0f);
-    }
-
-    public final void a(int i, int i2) {
-        this.r = false;
-        Integer valueOf = Integer.valueOf(i);
-        qh6 qh6Var = this.c;
-        qh6Var.o = valueOf;
-        qh6Var.p = Integer.valueOf(i2);
+        this.b = j;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int alpha;
-        View view;
-        boolean z = this.n;
-        int i6 = this.a;
-        if (z && (view = this.b) != null && view.getMeasuredWidth() > 0) {
-            i6 = ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i6;
-        }
-        float f2 = this.f;
-        int i7 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-        qh6 qh6Var = this.c;
-        if (i7 > 0) {
-            float f3 = (i3 + i5) / 2.0f;
-            int i8 = (int) f;
-            float f4 = f2 / 2.0f;
-            qh6Var.setBounds(i8, (int) (f3 - f4), i6 + i8, (int) (f4 + f3));
-        } else {
-            int i9 = (int) f;
-            float z2 = jo4.z(1.0f, this.e, g37.x(2.0f, i5, i3) / 2.0f, i3);
-            float f5 = this.d;
-            qh6Var.setBounds(i9, (int) (z2 + f5), i6 + i9, (int) (((i5 - bm.M(2.0f)) - ((1.0f - this.e) * (g37.x(2.0f, i5, i3) / 2.0f))) + f5));
-        }
-        if (this.r && paint != null) {
-            int color = paint.getColor();
-            qh6Var.g(gyb.p1(0.1f, color), gyb.p1(0.25f, color));
-        }
-        if (paint == null) {
-            alpha = 255;
-        } else {
-            alpha = paint.getAlpha();
-        }
-        qh6Var.setAlpha((int) (alpha * this.h));
-        qh6Var.draw(canvas);
-        View view2 = this.b;
-        if (view2 != null) {
-            view2.invalidate();
-        }
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(j6c.zi));
+        hashSet.add(Integer.valueOf(j6c.xi));
+        hashSet.add(Integer.valueOf(j6c.n8));
+        hashSet.add(Integer.valueOf(j6c.u8));
+        hashSet.add(Integer.valueOf(j6c.p8));
+        hashSet.add(Integer.valueOf(j6c.m8));
+        hashSet.add(Integer.valueOf(j6c.v6));
+        hashSet.add(Integer.valueOf(j6c.F6));
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        View view;
-        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = (int) fontMetrics.ascent;
-            fontMetricsInt.bottom = (int) fontMetrics.bottom;
-            fontMetricsInt.descent = (int) fontMetrics.descent;
-            fontMetricsInt.leading = (int) fontMetrics.leading;
-            fontMetricsInt.top = (int) fontMetrics.top;
-        }
-        boolean z = this.r;
-        qh6 qh6Var = this.c;
-        if (z || (qh6Var.o == null && qh6Var.p == null)) {
-            this.r = true;
-            int color = paint.getColor();
-            qh6Var.g(gyb.p1(0.1f, color), gyb.p1(0.25f, color));
-        }
-        boolean z2 = this.n;
-        int i3 = this.a;
-        if (z2 && (view = this.b) != null && view.getMeasuredWidth() > 0) {
-            return ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i3;
-        }
-        return i3;
+    public final android.view.View createView(android.content.Context r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.th6.createView(android.content.Context):android.view.View");
     }
 
-    public th6(int i, View view) {
-        this(view, i, bm.M(2.0f), null);
+    @Override
+    public final void finishFragment() {
+        this.N.getLayoutParams().height = this.N.getHeight();
+        super.finishFragment();
+    }
+
+    @Override
+    public final cfa getScrollViewForSimpleGlass() {
+        return this.N;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    public final void h0(int i) {
+        int[] iArr;
+        long j = i;
+        this.x.setText(on6.s(j, false));
+        int currentTime = i - getConnectionsManager().getCurrentTime();
+        ArrayList arrayList = this.S;
+        arrayList.clear();
+        int i2 = 0;
+        boolean z = false;
+        int i3 = 0;
+        while (true) {
+            iArr = this.T;
+            if (i2 >= iArr.length) {
+                break;
+            }
+            if (!z && currentTime < iArr[i2]) {
+                arrayList.add(Integer.valueOf(currentTime));
+                i3 = i2;
+                z = true;
+            }
+            i2 = ny6.e(iArr[i2], i2, 1, arrayList);
+        }
+        if (!z) {
+            arrayList.add(Integer.valueOf(currentTime));
+            i3 = iArr.length;
+        }
+        int size = arrayList.size();
+        int i4 = size + 1;
+        String[] strArr = new String[i4];
+        for (int i5 = 0; i5 < i4; i5++) {
+            if (i5 == size) {
+                strArr[i5] = on6.M0(2131747812, null);
+            } else if (((Integer) arrayList.get(i5)).intValue() == iArr[0]) {
+                strArr[i5] = on6.G(1, "Hours", new Object[0]);
+            } else if (((Integer) arrayList.get(i5)).intValue() == iArr[1]) {
+                strArr[i5] = on6.G(1, "Days", new Object[0]);
+            } else if (((Integer) arrayList.get(i5)).intValue() == iArr[2]) {
+                strArr[i5] = on6.G(1, "Weeks", new Object[0]);
+            } else {
+                long j2 = currentTime;
+                if (j2 < 86400) {
+                    strArr[i5] = on6.M0(2131748213, null);
+                } else if (j2 < 31449600) {
+                    strArr[i5] = on6.D0().v0().format(1000 * j);
+                } else {
+                    strArr[i5] = on6.D0().B0().format(1000 * j);
+                }
+            }
+        }
+        this.d.b(i3, null, strArr);
+    }
+
+    public final void i0(int i) {
+        int[] iArr;
+        int i2;
+        ArrayList arrayList = this.U;
+        arrayList.clear();
+        int i3 = 0;
+        boolean z = false;
+        int i4 = 0;
+        while (true) {
+            iArr = this.V;
+            if (i3 >= iArr.length) {
+                break;
+            }
+            if (!z && i <= (i2 = iArr[i3])) {
+                if (i != i2) {
+                    arrayList.add(Integer.valueOf(i));
+                }
+                i4 = i3;
+                z = true;
+            }
+            i3 = ny6.e(iArr[i3], i3, 1, arrayList);
+        }
+        if (!z) {
+            arrayList.add(Integer.valueOf(i));
+            i4 = iArr.length;
+        }
+        int size = arrayList.size();
+        int i5 = size + 1;
+        String[] strArr = new String[i5];
+        for (int i6 = 0; i6 < i5; i6++) {
+            if (i6 == size) {
+                strArr[i6] = on6.M0(2131747812, null);
+            } else {
+                strArr[i6] = ((Integer) arrayList.get(i6)).toString();
+            }
+        }
+        this.c.b(i4, null, strArr);
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0() {
+        ArrayList arrayList = this.U;
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            int[] iArr = this.V;
+            if (i < iArr.length) {
+                i = ny6.e(iArr[i], i, 1, arrayList);
+            } else {
+                this.c.b(3, null, "1", "10", "100", on6.M0(2131747812, null));
+                return;
+            }
+        }
+    }
+
+    public final void k0(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        int i;
+        this.e = tL_chatInviteExported;
+        if (this.fragmentView != null && tL_chatInviteExported != null) {
+            int i2 = tL_chatInviteExported.expire_date;
+            if (i2 > 0) {
+                h0(i2);
+                this.Z = ((Integer) this.S.get(this.d.getSelectedIndex())).intValue();
+            } else {
+                this.Z = 0;
+            }
+            int i3 = tL_chatInviteExported.usage_limit;
+            if (i3 > 0) {
+                i0(i3);
+                this.J.setText(Integer.toString(tL_chatInviteExported.usage_limit));
+            }
+            qh6 qh6Var = this.f;
+            if (qh6Var != null) {
+                m7c.h(j6c.X5, null, qh6Var);
+                this.f.setChecked(tL_chatInviteExported.request_needed);
+            }
+            boolean z = true;
+            l0(!tL_chatInviteExported.request_needed);
+            if (!TextUtils.isEmpty(tL_chatInviteExported.title)) {
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_chatInviteExported.title);
+                m14.l(spannableStringBuilder, this.O.getPaint().getFontMetricsInt(), false);
+                this.O.setText(spannableStringBuilder);
+            }
+            f3c f3cVar = this.n;
+            if (f3cVar != null) {
+                if (tL_chatInviteExported.subscription_pricing == null) {
+                    z = false;
+                }
+                f3cVar.setChecked(z);
+            }
+            if (tL_chatInviteExported.subscription_pricing != null) {
+                qh6 qh6Var2 = this.f;
+                if (qh6Var2 != null) {
+                    qh6Var2.setChecked(false);
+                    this.f.setCheckBoxIcon(2131232543);
+                }
+                r3c r3cVar = this.h;
+                if (r3cVar != null) {
+                    r3cVar.setText(on6.M0(2131754186, null));
+                }
+            }
+            rh6 rh6Var = this.r;
+            if (rh6Var != null) {
+                if (tL_chatInviteExported.subscription_pricing != null) {
+                    i = 0;
+                } else {
+                    i = 8;
+                }
+                rh6Var.setVisibility(i);
+                this.r.setText(Long.toString(tL_chatInviteExported.subscription_pricing.amount));
+                this.r.d.setClickable(false);
+                this.r.d.setFocusable(false);
+                this.r.d.setFocusableInTouchMode(false);
+                this.r.d.setLongClickable(false);
+            }
+        }
+    }
+
+    public final void l0(boolean z) {
+        int i;
+        int i2;
+        int i3;
+        qq5 qq5Var = this.I;
+        int i4 = 8;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        qq5Var.setVisibility(i);
+        o4b o4bVar = this.c;
+        if (z) {
+            i2 = 0;
+        } else {
+            i2 = 8;
+        }
+        o4bVar.setVisibility(i2);
+        oh6 oh6Var = this.J;
+        if (z) {
+            i3 = 0;
+        } else {
+            i3 = 8;
+        }
+        oh6Var.setVisibility(i3);
+        r3c r3cVar = this.K;
+        if (z) {
+            i4 = 0;
+        }
+        r3cVar.setVisibility(i4);
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,46 +1,79 @@
 package defpackage;
-public class eed {
-    public static final aed c;
-    public static final bed d;
-    public static final ced e;
-    public static final eed[] f;
-    public final fed a;
-    public final byte b;
-    eed EF0;
-    eed EF1;
-    eed EF2;
 
-    static {
-        eed eedVar = new eed("DOUBLE", 0, fed.d, 1);
-        eed eedVar2 = new eed("FLOAT", 1, fed.c, 5);
-        fed fedVar = fed.b;
-        eed eedVar3 = new eed("INT64", 2, fedVar, 0);
-        eed eedVar4 = new eed("UINT64", 3, fedVar, 0);
-        fed fedVar2 = fed.a;
-        eed eedVar5 = new eed("INT32", 4, fedVar2, 0);
-        eed eedVar6 = new eed("FIXED64", 5, fedVar, 1);
-        eed eedVar7 = new eed("FIXED32", 6, fedVar2, 5);
-        eed eedVar8 = new eed("BOOL", 7, fed.e, 0);
-        ?? eedVar9 = new eed("STRING", 8, fed.f, 2);
-        c = eedVar9;
-        fed fedVar3 = fed.r;
-        ?? eedVar10 = new eed("GROUP", 9, fedVar3, 3);
-        d = eedVar10;
-        ?? eedVar11 = new eed("MESSAGE", 10, fedVar3, 2);
-        e = eedVar11;
-        f = new eed[]{eedVar, eedVar2, eedVar3, eedVar4, eedVar5, eedVar6, eedVar7, eedVar8, eedVar9, eedVar10, eedVar11, new eed("BYTES", 11, fed.h, 2), new eed("UINT32", 12, fedVar2, 0), new eed("ENUM", 13, fed.n, 0), new eed("SFIXED32", 14, fedVar2, 5), new eed("SFIXED64", 15, fedVar, 1), new eed("SINT32", 16, fedVar2, 0), new eed("SINT64", 17, fedVar, 0)};
+import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
+public final class eed implements rvc {
+    public final byte a;
+    public final jed b;
+    public final k21 c;
+    public final c d;
+
+    public eed(jed jedVar, k21 k21Var, c cVar, byte b) {
+        this.a = b;
+        this.b = jedVar;
+        this.c = k21Var;
+        this.d = cVar;
     }
 
-    public eed(String str, int i, fed fedVar, int i2) {
-        this.a = fedVar;
-        this.b = i2;
-    }
-
-    public static eed valueOf(String str) {
-        return (eed) Enum.valueOf(eed.class, str);
-    }
-
-    public static eed[] values() {
-        return (eed[]) f.clone();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = "NULL_ERROR";
+        c cVar = this.d;
+        k21 k21Var = this.c;
+        jed jedVar = this.b;
+        switch (b) {
+            case 0:
+                pd5 pd5Var = (pd5) obj;
+                String str2 = (String) obj2;
+                k21Var.c(false);
+                if (pd5Var == null) {
+                    d51 b0 = d51.b0(jedVar);
+                    if (str2 != null) {
+                        str = str2;
+                    }
+                    b0.f0(str, false);
+                    return;
+                }
+                red redVar = new red();
+                redVar.h = true;
+                ArrayList arrayList = redVar.a;
+                arrayList.clear();
+                if (!pd5Var.d()) {
+                    arrayList.addAll(pd5Var.h());
+                }
+                redVar.h0();
+                redVar.f = new mad(jedVar, cVar, (byte) 12);
+                jedVar.presentFragment(redVar);
+                return;
+            default:
+                md5 md5Var = (md5) obj;
+                String str3 = (String) obj2;
+                k21Var.c(false);
+                if (md5Var == null) {
+                    d51 b02 = d51.b0(jedVar);
+                    if (str3 != null) {
+                        str = str3;
+                    }
+                    b02.f0(str, false);
+                    return;
+                } else if (jedVar.f) {
+                    md5Var.close();
+                    return;
+                } else {
+                    jedVar.e.add(md5Var);
+                    red redVar2 = new red();
+                    pd5 pd5Var2 = md5Var.b;
+                    ArrayList arrayList2 = redVar2.a;
+                    arrayList2.clear();
+                    if (!pd5Var2.d()) {
+                        arrayList2.addAll(pd5Var2.h());
+                    }
+                    redVar2.h0();
+                    redVar2.f = new i4d(jedVar, cVar, md5Var, (byte) 14);
+                    jedVar.presentFragment(redVar2);
+                    return;
+                }
+        }
     }
 }

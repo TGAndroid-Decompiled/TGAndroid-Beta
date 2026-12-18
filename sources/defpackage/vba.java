@@ -1,21 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class vba extends ReplacementSpan {
-    public final byte a;
+import j$.util.Objects;
+public final class vba {
+    public static final vba b;
+    public final g06 a;
 
-    public vba(int i) {
-        this.a = i;
+    static {
+        d99 d99Var = new d99((byte) 9);
+        d99Var.b = g06.p(2, 1, 5);
+        b = new vba(d99Var);
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(this.a);
+    public vba(d99 d99Var) {
+        this.a = (g06) d99Var.b;
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final boolean equals(Object obj) {
+        if ((obj instanceof vba) && this.a.equals(((vba) obj).a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

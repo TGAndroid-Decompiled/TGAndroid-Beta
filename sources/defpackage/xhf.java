@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class xhf {
-    public final byte a = 1;
+public final class xhf implements j58 {
+    public static final xhf a = new Object();
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return ((jsf) this).b.toString();
-            default:
-                return super.toString();
+    static {
+        cyb.w(cyb.n(i8e.class, new d6e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

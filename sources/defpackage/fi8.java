@@ -1,90 +1,165 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class fi8 extends FrameLayout {
-    public di8[] a;
-    public lu6[] b;
-    public int c;
-    public ei8 d;
-    public Paint e;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
+public final class fi8 implements TextWatcher {
+    public final String[] a = {"34", "37"};
+    public final String[] b = {"300", "301", "302", "303", "304", "305", "309", "36", "38", "39"};
+    public final String[] c = {"2221", "2222", "2223", "2224", "2225", "2226", "2227", "2228", "2229", "2200", "2201", "2202", "2203", "2204", "8600", "9860", "223", "224", "225", "226", "227", "228", "229", "23", "24", "25", "26", "270", "271", "2720", "50", "51", "52", "53", "54", "55", "4", "60", "62", "64", "65", "35"};
+    public int d = -1;
+    public int e;
+    public final p f;
 
-    public final void a(int i, lu6 lu6Var) {
-        this.b[i] = lu6Var;
-        di8[] di8VarArr = this.a;
-        if (lu6Var != null) {
-            wu6 wu6Var = lu6Var.d;
-            di8 di8Var = di8VarArr[i];
-            mf0 mf0Var = (mf0) di8Var.b;
-            mf0Var.r();
-            if (wu6Var != null && wu6Var.I != null) {
-                mf0Var.s(wu6Var.J, wu6Var.K, true);
-                boolean z = wu6Var.b;
-                int i2 = wu6Var.C;
-                if (z) {
-                    StringBuilder l = ss9.l(i2, "vthumb://", ":");
-                    l.append(wu6Var.I);
-                    mf0Var.p(l.toString(), null, gyb.L4);
-                } else {
-                    StringBuilder l2 = ss9.l(i2, "thumb://", ":");
-                    l2.append(wu6Var.I);
-                    mf0Var.p(l2.toString(), null, gyb.L4);
-                }
-            } else {
-                mf0Var.setImageDrawable(gyb.L4);
-            }
-            ((TextView) di8Var.c).setText(lu6Var.c);
-            ((TextView) di8Var.d).setText(String.format("%d", Integer.valueOf(lu6Var.e.size())));
-            return;
-        }
-        di8VarArr[i].setVisibility(4);
+    public fi8(p pVar) {
+        this.f = pVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        View[] viewArr = this.a;
-        if (bm.R1()) {
-            M = ((bm.M(490.0f) - bm.M(12.0f)) - (bm.M(4.0f) * (this.c - 1))) / this.c;
-        } else {
-            M = ((bm.q.x - bm.M(12.0f)) - (bm.M(4.0f) * (this.c - 1))) / this.c;
-        }
-        for (int i3 = 0; i3 < this.c; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = bm.M(4.0f);
-            layoutParams.leftMargin = (bm.M(4.0f) + M) * i3;
-            layoutParams.width = M;
-            layoutParams.height = M;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(4.0f) + M, 1073741824));
-    }
-
-    public void setAlbumsCount(int i) {
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        boolean z;
         int i2;
-        int i3 = 0;
-        while (true) {
-            di8[] di8VarArr = this.a;
-            if (i3 < di8VarArr.length) {
-                di8 di8Var = di8VarArr[i3];
-                if (i3 < i) {
-                    i2 = 0;
+        int i3;
+        String[] strArr;
+        int i4;
+        String str;
+        p pVar = this.f;
+        if (pVar.s0) {
+            return;
+        }
+        int i5 = 0;
+        EditTextBoldCursor editTextBoldCursor = pVar.f[0];
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        String obj = editTextBoldCursor.getText().toString();
+        int i6 = 3;
+        int i7 = 1;
+        if (this.d == 3) {
+            obj = obj.substring(0, this.e).concat(obj.substring(this.e + 1));
+            selectionStart--;
+        }
+        StringBuilder sb = new StringBuilder(obj.length());
+        int i8 = 0;
+        while (i8 < obj.length()) {
+            int i9 = i8 + 1;
+            String substring = obj.substring(i8, i9);
+            if ("0123456789".contains(substring)) {
+                sb.append(substring);
+            }
+            i8 = i9;
+        }
+        pVar.s0 = true;
+        String str2 = null;
+        int i10 = 100;
+        if (sb.length() > 0) {
+            String sb2 = sb.toString();
+            int i11 = 0;
+            while (true) {
+                if (i11 < i6) {
+                    if (i11 != 0) {
+                        if (i11 != i7) {
+                            strArr = this.b;
+                            i4 = 14;
+                            str = "xxxx xxxx xxxx xx";
+                        } else {
+                            strArr = this.a;
+                            i4 = 15;
+                            str = "xxxx xxxx xxxx xxx";
+                        }
+                    } else {
+                        strArr = this.c;
+                        i4 = 16;
+                        str = "xxxx xxxx xxxx xxxx";
+                    }
+                    i = i7;
+                    for (int i12 = i5; i12 < strArr.length; i12++) {
+                        String str3 = strArr[i12];
+                        if (sb2.length() <= str3.length()) {
+                            if (str3.startsWith(sb2)) {
+                                i10 = i4;
+                                str2 = str;
+                                break;
+                            }
+                        } else if (sb2.startsWith(str3)) {
+                            i10 = i4;
+                            str2 = str;
+                            break;
+                        }
+                    }
+                    if (str2 != null) {
+                        break;
+                    }
+                    i11++;
+                    i7 = i;
+                    i5 = 0;
+                    i6 = 3;
                 } else {
-                    i2 = 4;
+                    i = i7;
+                    break;
                 }
-                di8Var.setVisibility(i2);
-                i3++;
-            } else {
-                this.c = i;
-                return;
+            }
+            if (sb.length() > i10) {
+                sb.setLength(i10);
+            }
+        } else {
+            i = 1;
+        }
+        if (str2 != null) {
+            if (sb.length() == i10) {
+                pVar.f[i].requestFocus();
+            }
+            m7c.X(editTextBoldCursor, j6c.A6, pVar.c1);
+            int i13 = 0;
+            while (true) {
+                if (i13 >= sb.length()) {
+                    break;
+                } else if (i13 < str2.length()) {
+                    if (str2.charAt(i13) == ' ') {
+                        sb.insert(i13, ' ');
+                        i13++;
+                        if (selectionStart == i13 && (i3 = this.d) != 2 && i3 != 3) {
+                            selectionStart++;
+                        }
+                    }
+                    i13++;
+                } else {
+                    sb.insert(i13, ' ');
+                    if (selectionStart == i13 + 1 && (i2 = this.d) != 2 && i2 != 3) {
+                        selectionStart++;
+                    }
+                }
             }
         }
+        if (!sb.toString().equals(editable.toString())) {
+            z = false;
+            editable.replace(0, editable.length(), sb);
+        } else {
+            z = false;
+        }
+        if (selectionStart >= 0) {
+            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+        }
+        pVar.s0 = z;
     }
 
-    public void setDelegate(ei8 ei8Var) {
-        this.d = ei8Var;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i2 == 0 && i3 == 1) {
+            this.d = 1;
+        } else if (i2 == 1 && i3 == 0) {
+            if (charSequence.charAt(i) == ' ' && i > 0) {
+                this.d = 3;
+                this.e = i - 1;
+                return;
+            }
+            this.d = 2;
+        } else {
+            this.d = -1;
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

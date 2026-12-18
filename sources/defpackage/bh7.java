@@ -1,27 +1,28 @@
 package defpackage;
-public final class bh7 implements Runnable {
-    public final byte a;
-    public final fw2 b;
-    public final int c;
 
-    public bh7(fw2 fw2Var, int i, byte b) {
-        this.a = b;
-        this.b = fw2Var;
-        this.c = i;
+import android.content.Context;
+import android.view.View;
+public final class bh7 extends h3d {
+    public final Context a;
+    public final vh7 b;
+
+    public bh7(vh7 vh7Var, Context context) {
+        this.b = vh7Var;
+        this.a = context;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        fw2 fw2Var = this.b;
-        switch (b) {
-            case 0:
-                fw2Var.accept(Integer.valueOf(i));
-                return;
-            default:
-                fw2Var.accept(Integer.valueOf(i));
-                return;
-        }
+    public final View d(int i) {
+        return new ph7(this.b, this.a, i);
+    }
+
+    @Override
+    public final int e() {
+        return this.b.e.a.size();
+    }
+
+    @Override
+    public final int h(int i) {
+        return ((sh7) this.b.e.a.get(i)).a;
     }
 }

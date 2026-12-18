@@ -1,15 +1,41 @@
 package defpackage;
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
 import java.util.Set;
-public final class e3e extends PhantomReference {
-    public final Set a;
-    public final pw b;
+public abstract class e3e extends dzd implements Set {
+    public transient q2e f;
 
-    public e3e(zk2 zk2Var, ReferenceQueue referenceQueue, Set set, pw pwVar) {
-        super(zk2Var, referenceQueue);
-        this.a = set;
-        this.b = pwVar;
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

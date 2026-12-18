@@ -1,69 +1,50 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class o31 implements ld9 {
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+public final class o31 extends FrameLayout {
     public final p31 a;
 
-    public o31(p31 p31Var) {
+    public o31(p31 p31Var, Context context) {
+        super(context);
         this.a = p31Var;
     }
 
     @Override
-    public final void m(View view, ae9 ae9Var, boolean z, boolean z2) {
-        boolean z3;
+    public final void addView(View view) {
+        super.addView(view);
+        this.a.show();
+    }
+
+    public WindowManager.LayoutParams getLayout() {
+        return this.a.b;
+    }
+
+    @Override
+    public final void removeView(View view) {
         p31 p31Var = this.a;
-        e eVar = p31Var.f;
-        if (p31Var.e == null) {
+        super.removeView(view);
+        try {
+            p31Var.dismiss();
+        } catch (Exception unused) {
+        }
+        w41.h(p31Var.a);
+    }
+
+    public void setTouchable(boolean z) {
+        p31 p31Var = this.a;
+        WindowManager.LayoutParams layoutParams = p31Var.b;
+        if (layoutParams == null) {
             return;
         }
-        long e = ilc.h(eVar.getCurrentAccount()).e();
-        if ((eVar instanceof gw1) && ((gw1) eVar).a() == e) {
-            z3 = true;
+        int i = layoutParams.flags;
+        if (!z) {
+            layoutParams.flags = i | 16;
         } else {
-            z3 = false;
+            layoutParams.flags = i & (-17);
         }
-        int i = 0;
-        for (int i2 = 0; i2 < p31Var.e.size(); i2++) {
-            int keyAt = p31Var.e.keyAt(i2);
-            TLRPC.Message message = new TLRPC.Message();
-            message.dialog_id = eVar.getUserConfig().e();
-            message.id = keyAt;
-            db7 db7Var = new db7(eVar.getCurrentAccount(), message, false, false);
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(ae9Var);
-            eVar.getSendMessagesHelper().r0(db7Var, arrayList, ae9Var, false, false, p31Var.f, null);
-            i = message.id;
-        }
-        p31Var.j();
-        e41.e();
-        bm.g3(new n31(this, ae9Var, !z3, eVar.getCurrentAccount(), i), 300L);
-    }
-
-    @Override
-    public final boolean n() {
-        return true;
-    }
-
-    @Override
-    public final boolean o() {
-        return false;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
-    }
-
-    @Override
-    public final void u() {
-    }
-
-    @Override
-    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        p31Var.getWindow().setAttributes(layoutParams);
     }
 }

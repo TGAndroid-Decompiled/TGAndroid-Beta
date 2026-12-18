@@ -1,44 +1,42 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ScrollView;
-public final class oec extends ScrollView {
-    public Drawable a;
-    public gn b;
-    public boolean c;
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        super.dispatchDraw(canvas);
-        gn gnVar = this.b;
-        if (canScrollVertically(-1)) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float e = gnVar.e(false, f) * 0.5f;
-        if (e > 0.0f) {
-            Drawable drawable = this.a;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(2131231243);
-                this.a = drawable;
-            }
-            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
-            this.a.setAlpha((int) (e * 255.0f));
-            this.a.draw(canvas);
-        }
+public enum oec extends lfc {
+    public oec() {
+        super("CommentEndBang", 49);
     }
 
     @Override
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        super.onNestedScroll(view, i, i2, i3, i4);
-        boolean canScrollVertically = canScrollVertically(-1);
-        if (this.c != canScrollVertically) {
-            invalidate();
-            this.c = canScrollVertically;
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        lcc lccVar = vccVar.n;
+        char d = qm1Var.d();
+        kec kecVar = lfc.n0;
+        if (d != 0) {
+            if (d != '-') {
+                gdc gdcVar = lfc.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        StringBuilder sb = lccVar.e;
+                        sb.append("--!");
+                        sb.append(d);
+                        vccVar.c = kecVar;
+                        return;
+                    }
+                    vccVar.l(this);
+                    vccVar.i();
+                    vccVar.c = gdcVar;
+                    return;
+                }
+                vccVar.i();
+                vccVar.c = gdcVar;
+                return;
+            }
+            lccVar.e.append("--!");
+            vccVar.c = lfc.o0;
+            return;
         }
+        vccVar.m(this);
+        StringBuilder sb2 = lccVar.e;
+        sb2.append("--!");
+        sb2.append((char) 65533);
+        vccVar.c = kecVar;
     }
 }

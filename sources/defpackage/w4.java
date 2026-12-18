@@ -12,62 +12,62 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.ui.ProfileActivity;
 public class w4 extends AccessibilityNodeProvider {
-    public final byte a = 0;
+    public final byte a = 1;
     public final Object b;
 
-    public w4(aj9 aj9Var) {
-        this.b = aj9Var;
+    public w4(uu6 uu6Var) {
+        this.b = uu6Var;
     }
 
     @Override
     public final AccessibilityNodeInfo createAccessibilityNodeInfo(int i) {
-        vx8 vx8Var;
+        o49 o49Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                v4 H = ((aj9) obj).H(i);
-                if (H == null) {
+                v4 Y = ((uu6) obj).Y(i);
+                if (Y == null) {
                     return null;
                 }
-                return H.a;
+                return Y.a;
             default:
                 int[] iArr = {0, 0};
-                yx8 yx8Var = (yx8) obj;
-                ArrayList arrayList = yx8Var.a;
-                yx8Var.getLocationOnScreen(iArr);
+                r49 r49Var = (r49) obj;
+                ArrayList arrayList = r49Var.a;
+                r49Var.getLocationOnScreen(iArr);
                 if (i == -1) {
-                    AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain(yx8Var);
-                    yx8Var.onInitializeAccessibilityNodeInfo(obtain);
+                    AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain(r49Var);
+                    r49Var.onInitializeAccessibilityNodeInfo(obtain);
                     obtain.setEnabled(true);
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        obtain.addChild(yx8Var, ((vx8) arrayList.get(i2)).a);
+                        obtain.addChild(r49Var, ((o49) arrayList.get(i2)).a);
                     }
                     return obtain;
                 }
                 int i3 = 0;
                 while (true) {
                     if (i3 < arrayList.size()) {
-                        if (((vx8) arrayList.get(i3)).a == i) {
-                            vx8Var = (vx8) arrayList.get(i3);
+                        if (((o49) arrayList.get(i3)).a == i) {
+                            o49Var = (o49) arrayList.get(i3);
                         } else {
                             i3++;
                         }
                     } else {
-                        vx8Var = null;
+                        o49Var = null;
                     }
                 }
-                if (vx8Var == null) {
+                if (o49Var == null) {
                     return null;
                 }
-                RectF rectF = vx8Var.d;
+                RectF rectF = o49Var.d;
                 if (rectF.isEmpty()) {
                     return null;
                 }
                 AccessibilityNodeInfo obtain2 = AccessibilityNodeInfo.obtain();
-                obtain2.setSource(yx8Var, i);
-                obtain2.setParent(yx8Var);
-                obtain2.setPackageName(yx8Var.getContext().getPackageName());
+                obtain2.setSource(r49Var, i);
+                obtain2.setParent(r49Var);
+                obtain2.setPackageName(r49Var.getContext().getPackageName());
                 obtain2.addAction(16);
                 obtain2.addAction(64);
                 obtain2.setClickable(true);
@@ -75,7 +75,7 @@ public class w4 extends AccessibilityNodeProvider {
                 obtain2.setEnabled(true);
                 obtain2.setVisibleToUser(true);
                 obtain2.setClassName(Button.class.getName());
-                obtain2.setText(vx8Var.l.i());
+                obtain2.setText(o49Var.l.i());
                 Rect rect = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
                 obtain2.setBoundsInParent(rect);
                 rect.offset(iArr[0], iArr[1]);
@@ -88,7 +88,7 @@ public class w4 extends AccessibilityNodeProvider {
     public final List findAccessibilityNodeInfosByText(String str, int i) {
         switch (this.a) {
             case 0:
-                ((aj9) this.b).getClass();
+                ((uu6) this.b).getClass();
                 return null;
             default:
                 return super.findAccessibilityNodeInfosByText(str, i);
@@ -99,11 +99,11 @@ public class w4 extends AccessibilityNodeProvider {
     public final AccessibilityNodeInfo findFocus(int i) {
         switch (this.a) {
             case 0:
-                v4 N = ((aj9) this.b).N(i);
-                if (N == null) {
+                v4 Z = ((uu6) this.b).Z(i);
+                if (Z == null) {
                     return null;
                 }
-                return N.a;
+                return Z.a;
             default:
                 return super.findFocus(i);
         }
@@ -111,46 +111,46 @@ public class w4 extends AccessibilityNodeProvider {
 
     @Override
     public final boolean performAction(int i, int i2, Bundle bundle) {
-        vx8 vx8Var;
+        o49 o49Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                return ((aj9) obj).Q(i, i2, bundle);
+                return ((uu6) obj).e0(i, i2, bundle);
             default:
-                yx8 yx8Var = (yx8) obj;
-                ArrayList arrayList = yx8Var.a;
+                r49 r49Var = (r49) obj;
+                ArrayList arrayList = r49Var.a;
                 if (i == -1) {
-                    return yx8Var.performAccessibilityAction(i2, bundle);
+                    return r49Var.performAccessibilityAction(i2, bundle);
                 }
                 int i3 = 0;
                 while (true) {
                     if (i3 < arrayList.size()) {
-                        if (((vx8) arrayList.get(i3)).a == i) {
-                            vx8Var = (vx8) arrayList.get(i3);
+                        if (((o49) arrayList.get(i3)).a == i) {
+                            o49Var = (o49) arrayList.get(i3);
                         } else {
                             i3++;
                         }
                     } else {
-                        vx8Var = null;
+                        o49Var = null;
                     }
                 }
-                if (vx8Var != null) {
+                if (o49Var != null) {
                     if (i2 == 64) {
-                        if (((AccessibilityManager) yx8Var.getContext().getSystemService("accessibility")).isTouchExplorationEnabled()) {
+                        if (((AccessibilityManager) r49Var.getContext().getSystemService("accessibility")).isTouchExplorationEnabled()) {
                             AccessibilityEvent obtain = AccessibilityEvent.obtain(32768);
-                            obtain.setPackageName(yx8Var.getContext().getPackageName());
-                            obtain.setSource(yx8Var, i);
-                            if (yx8Var.getParent() != null) {
-                                yx8Var.getParent().requestSendAccessibilityEvent(yx8Var, obtain);
+                            obtain.setPackageName(r49Var.getContext().getPackageName());
+                            obtain.setSource(r49Var, i);
+                            if (r49Var.getParent() != null) {
+                                r49Var.getParent().requestSendAccessibilityEvent(r49Var, obtain);
                             }
                         }
                     } else if (i2 == 16) {
-                        xx8 xx8Var = yx8Var.y;
-                        if (xx8Var != null) {
-                            ProfileActivity profileActivity = ((zx8) xx8Var).b;
-                            RectF rectF = ProfileActivity.s7;
-                            profileActivity.F2(0.0f, 0.0f, i);
+                        q49 q49Var = r49Var.y;
+                        if (q49Var != null) {
+                            ProfileActivity profileActivity = ((s49) q49Var).b;
+                            RectF rectF = ProfileActivity.v7;
+                            profileActivity.M2(0.0f, 0.0f, i);
                         }
                     }
                     return true;
@@ -159,7 +159,7 @@ public class w4 extends AccessibilityNodeProvider {
         }
     }
 
-    public w4(yx8 yx8Var) {
-        this.b = yx8Var;
+    public w4(r49 r49Var) {
+        this.b = r49Var;
     }
 }

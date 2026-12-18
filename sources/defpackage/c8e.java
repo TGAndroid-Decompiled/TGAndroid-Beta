@@ -1,17 +1,15 @@
 package defpackage;
-public final class c8e implements iz7 {
-    public static final c8e a = new Object();
+public final class c8e {
+    public static final c8e a;
+    public static final c8e[] b;
 
     static {
-        n4c.y(n4c.n(dnd.class, new amd(1)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new c8e[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static c8e[] values() {
+        return (c8e[]) b.clone();
     }
 }

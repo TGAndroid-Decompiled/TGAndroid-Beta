@@ -1,6 +1,13 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface zi5 {
-    void b(ArrayList arrayList, boolean z, boolean z2);
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class zi5 extends FrameLayout {
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() <= 0.95f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
 }

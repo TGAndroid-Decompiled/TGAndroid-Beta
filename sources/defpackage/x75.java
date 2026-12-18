@@ -1,134 +1,113 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import java.util.Collections;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.Wallet.c;
-public abstract class x75 {
-    public static final boolean[] a = new boolean[4];
-    public static final w75[] b = new w75[4];
-    public static final HashSet[] c = new HashSet[4];
+public abstract class x75 extends jz0 {
+    public static final int k1 = 0;
 
-    public static void a(int i, long j, long j2, int i2, kr2 kr2Var) {
-        c D = c.D(i);
-        if (D.A() >= j) {
-            kr2Var.a(Boolean.TRUE);
-        } else if (System.currentTimeMillis() > j2) {
-            kr2Var.a(Boolean.FALSE);
-        } else {
-            if (i2 % 5 == 0) {
-                D.M();
-            }
-            bm.g3(new v75(i, j, j2, i2, kr2Var), 2000L);
-        }
-    }
-
-    public static void b(e eVar, long j, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, zt0 zt0Var, g00 g00Var) {
-        TLRPC.InputCheckPasswordSRP tL_inputCheckPasswordEmpty;
-        int currentAccount = eVar.getCurrentAccount();
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(currentAccount);
-        TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
-        if (tL_inputCheckPasswordSRP != null) {
-            tL_inputCheckPasswordEmpty = tL_inputCheckPasswordSRP;
-        } else {
-            tL_inputCheckPasswordEmpty = new TLRPC.TL_inputCheckPasswordEmpty();
-        }
-        gettmppassword.password = tL_inputCheckPasswordEmpty;
-        gettmppassword.period = 60;
-        connectionsManager.sendRequest(gettmppassword, new o75(connectionsManager, twoStepVerificationActivity, eVar, j, zt0Var, g00Var, currentAccount, tL_inputCheckPasswordSRP));
-    }
-
-    public static boolean c(int i) {
-        return oj7.s1(i).n4.w0.f;
-    }
-
-    public static void d(w75 w75Var) {
-        int i = w75Var.a;
-        w75[] w75VarArr = b;
-        if (w75VarArr[i] == w75Var && !w75Var.h) {
-            if (System.currentTimeMillis() - w75Var.e > 600000) {
-                w75VarArr[i] = null;
-                uv7.f(i).k(uv7.C3, new Object[0]);
-                return;
-            }
-            TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
-            tL_payments_getStarsTransactions.ton = true;
-            tL_payments_getStarsTransactions.peer = new TLRPC.TL_inputPeerSelf();
-            tL_payments_getStarsTransactions.offset = "";
-            tL_payments_getStarsTransactions.limit = 10;
-            ConnectionsManager.getInstance(i).sendRequest(tL_payments_getStarsTransactions, new u75(w75Var, (byte) 0));
-        }
-    }
-
-    public static HashSet e(int i) {
-        HashSet[] hashSetArr = c;
-        if (hashSetArr[i] == null) {
-            hashSetArr[i] = new HashSet(oj7.s1(i).a4.getStringSet("gram_earnings_wallet_withdraws", Collections.EMPTY_SET));
-        }
-        return hashSetArr[i];
-    }
-
-    public static void f(SpannableStringBuilder spannableStringBuilder, String str, int i, int i2) {
+    public x75(Activity activity, e eVar) {
+        super(activity, true);
+        int i;
+        int i2 = 0;
+        this.x0 = false;
+        this.w0 = false;
+        LinearLayout m = nk4.m(activity, 1);
+        this.Q = m;
+        ?? imageView = new ImageView(activity);
+        imageView.setAutoRepeat(true);
+        imageView.f(2131624334, 120, 120, null);
+        imageView.d();
+        m.addView((View) imageView, zdf.t(160, 160, 49, 17, 30, 17, 0));
+        TextView textView = new TextView(activity);
+        wz8.w(textView, 1, 24.0f);
+        wz8.y(textView, j6c.d5, null, null, 2131749256);
+        m.addView(textView, zdf.t(-2, -2, 49, 17, 18, 17, 0));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        m.addView(linearLayout, zdf.t(-2, -2, 1, 0, 12, 0, 0));
+        int i3 = 0;
         while (true) {
-            int indexOf = spannableStringBuilder.toString().indexOf(str);
-            if (indexOf >= 0) {
-                ip2 ip2Var = new ip2(i, 0);
-                ip2Var.c(bm.M(16.0f));
-                if (i2 >= 0) {
-                    ip2Var.a(i2);
+            if (i3 < 3) {
+                LinearLayout m2 = nk4.m(activity, i2);
+                if (on6.a0) {
+                    i = 5;
+                } else {
+                    i = 3;
                 }
-                spannableStringBuilder.replace(indexOf, str.length() + indexOf, "x");
-                spannableStringBuilder.setSpan(ip2Var, indexOf, indexOf + 1, 33);
+                linearLayout.addView(m2, zdf.t(-2, -2, i, 0, 8, 0, 0));
+                ImageView imageView2 = new ImageView(activity);
+                int i4 = j6c.l5;
+                m7c.s(imageView2, i4, null, PorterDuff.Mode.MULTIPLY);
+                imageView2.setImageResource(2131231632);
+                TextView textView2 = new TextView(activity);
+                int i5 = i2;
+                textView2.setTextSize(1, 15.0f);
+                m7c.X(textView2, i4, null);
+                textView2.setGravity((on6.a0 ? 5 : 3) | 16);
+                textView2.setMaxWidth(cm.M(260.0f));
+                if (i3 != 0) {
+                    if (i3 != 1) {
+                        if (i3 == 2) {
+                            textView2.setText(on6.M0(2131749258, null));
+                        }
+                    } else {
+                        textView2.setText(on6.M0(2131749259, null));
+                    }
+                } else {
+                    textView2.setText(on6.M0(2131749260, null));
+                }
+                if (on6.a0) {
+                    m2.addView(textView2, zdf.o(-2, -2));
+                    m2.addView(imageView2, zdf.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
+                } else {
+                    m2.addView(imageView2, zdf.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
+                    m2.addView(textView2, zdf.o(-2, -2));
+                }
+                i3++;
+                i2 = i5;
             } else {
+                int i6 = i2;
+                ?? frameLayout = new FrameLayout(activity);
+                View view = new View(activity);
+                frameLayout.a = view;
+                int i7 = j6c.xi;
+                float[] fArr = new float[1];
+                fArr[i6] = 4.0f;
+                view.setBackground(b6c.f(i7, fArr));
+                frameLayout.addView(view, zdf.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                TextView textView3 = new TextView(activity);
+                frameLayout.b = textView3;
+                textView3.setLines(1);
+                textView3.setSingleLine(true);
+                textView3.setGravity(1);
+                textView3.setEllipsize(TextUtils.TruncateAt.END);
+                textView3.setGravity(17);
+                nk4.w(textView3, j6c.Bi, null, 1, 14.0f);
+                frameLayout.addView(textView3, zdf.e(-2, -2, 17));
+                frameLayout.setBackground(null);
+                frameLayout.setText(on6.M0(2131749257, null));
+                view.setOnClickListener(new i65(this, activity, eVar, (byte) 2));
+                m.addView((View) frameLayout, zdf.t(-1, 50, 51, 0, 29, 0, 0));
+                TextView textView4 = new TextView(activity);
+                textView4.setTextSize(1, 14.0f);
+                wz8.y(textView4, j6c.h5, null, null, 2131749262);
+                textView4.setGravity(17);
+                m.addView(textView4, zdf.t(-2, 48, 49, 17, 0, 17, 16));
+                textView4.setOnClickListener(new kk3(this, (byte) 29));
                 return;
             }
         }
     }
 
-    public static void g(e eVar, long j, zt0 zt0Var) {
-        if (eVar.getContext() == null) {
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, eVar.getResourceProvider(), eVar.getContext());
-        String a0 = ki6.a0(null, null, 2131749235, c.w(j, false));
-        de deVar = alertDialog$Builder.a;
-        deVar.S = a0;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131749236, null));
-        f(spannableStringBuilder, "⚙", 2131232370, -1);
-        f(spannableStringBuilder, "💎", 2131231964, gyb.p6);
-        deVar.U = spannableStringBuilder;
-        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-        alertDialog$Builder.j(ki6.M0(2131749243, null), new yt0(eVar, j, zt0Var, (byte) 3));
-        alertDialog$Builder.o();
-    }
+    public abstract void y0();
 
-    public static boolean h(TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity) {
-        String str;
-        if (tL_error == null || (str = tL_error.text) == null || (!str.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_"))) {
-            return false;
-        }
-        if (twoStepVerificationActivity.getParentActivity() == null) {
-            return true;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) ki6.M0(2131742321, null));
-        spannableStringBuilder.append((CharSequence) "\n\n• ").append((CharSequence) bm.V2(ki6.M0(2131751259, null)));
-        spannableStringBuilder.append((CharSequence) "\n• ").append((CharSequence) bm.V2(ki6.M0(2131751258, null)));
-        spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) ki6.M0(2131751257, null));
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, twoStepVerificationActivity.getResourceProvider(), twoStepVerificationActivity.getParentActivity());
-        String M0 = ki6.M0(2131751256, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = spannableStringBuilder;
-        alertDialog$Builder.j(ki6.M0(2131747473, null), null);
-        twoStepVerificationActivity.showDialog(deVar);
-        return true;
+    public void x0() {
     }
 }

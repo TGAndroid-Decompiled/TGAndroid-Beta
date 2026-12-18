@@ -1,33 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class x38 extends View {
-    public final Paint a;
-    public float b;
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class x38 implements ToDoubleFunction {
+    public final byte a;
 
-    public x38(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(bm.M(2.0f));
+    public x38(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(-6.7f, -7.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(0.71f, 0.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(-2.45f, 7.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(4.79f, 0.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(-2.45f, 0.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(4.79f, 7.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(6.59f, 0.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(-4.27f, -7.0f, this.b)), paint);
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 1:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 2:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 3:
+                return t8b.U0((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return t8b.U0((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return t8b.U0((TL_stars.starGiftAttributeModel) obj);
+            default:
+                return ((v0d) obj).a;
+        }
     }
 }

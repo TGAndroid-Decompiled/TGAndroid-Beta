@@ -1,88 +1,81 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public class e61 {
-    public View a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public byte e;
-    public Runnable f;
-    public ValueAnimator g;
-    public final float h;
-    public boolean i;
-    public float j;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
+public final class e61 extends nz3 {
+    public final byte I;
+    public final e J;
 
-    public e61(t58 t58Var) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = t58Var;
-        this.b = 1.5f;
-        this.c = 1.0f;
-        this.d = 2.0f;
-    }
-
-    public final float a(float f) {
-        return jo4.z(1.0f, this.j, f, 1.0f - f) * this.h;
-    }
-
-    public void b() {
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
-        }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            runnable.run();
+    public e61(g61 g61Var, Context context, String str, int i, f6c f6cVar, byte b) {
+        super(context, str, false, false, i, f6cVar);
+        this.I = b;
+        switch (b) {
+            case 1:
+                this.J = g61Var;
+                super(context, str, true, false, i, f6cVar);
+                return;
+            default:
+                this.J = g61Var;
+                return;
         }
     }
 
-    public final void c(boolean z) {
-        float f;
-        if (this.i != z) {
-            this.i = z;
-            ValueAnimator valueAnimator = this.g;
-            this.g = null;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            float f2 = this.j;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.g = ofFloat;
-            ofFloat.addUpdateListener(new g0(this, (byte) 23));
-            this.g.addListener(new a8((byte) 9, this, z));
-            boolean z2 = this.i;
-            ValueAnimator valueAnimator2 = this.g;
-            if (z2) {
-                valueAnimator2.setInterpolator(f73.f);
-                this.g.setDuration(this.b * 60.0f);
-                this.g.setStartDelay(0L);
-            } else {
-                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
-                this.g.setDuration(this.c * 350.0f);
-                this.g.setStartDelay(this.e);
-            }
-            this.g.start();
+    @Override
+    public final void a(boolean z) {
+        za zaVar;
+        za zaVar2;
+        byte b = this.I;
+        e eVar = this.J;
+        switch (b) {
+            case 0:
+                if (z && (zaVar = ((g61) eVar).a) != null) {
+                    zaVar.E0(2);
+                    return;
+                }
+                return;
+            case 1:
+                if (z && (zaVar2 = ((g61) eVar).a) != null) {
+                    zaVar2.E0(3);
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 
-    public e61(View view, float f, float f2) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = view;
-        this.c = f;
-        this.b = f;
-        this.d = f2;
+    @Override
+    public final void b(Editable editable) {
+        e61 e61Var;
+        byte b = this.I;
+        e eVar = this.J;
+        switch (b) {
+            case 0:
+                g61 g61Var = (g61) eVar;
+                g61Var.n.c(g61Var.s.getText().toString(), g61Var.w.getText().toString());
+                g61Var.n0(true);
+                return;
+            case 1:
+                g61 g61Var2 = (g61) eVar;
+                g61Var2.n.c(g61Var2.s.getText().toString(), g61Var2.w.getText().toString());
+                g61Var2.n0(true);
+                return;
+            default:
+                pg1 pg1Var = (pg1) eVar;
+                c3b c3bVar = pg1Var.c;
+                if (c3bVar != null && (e61Var = pg1Var.a) != null) {
+                    c3bVar.a(!TextUtils.isEmpty(e61Var.getText()), true);
+                    return;
+                }
+                return;
+        }
     }
 
-    public e61(View view) {
-        this(view, 1.0f, 5.0f);
+    public e61(pg1 pg1Var, Context context, String str, f6c f6cVar) {
+        super(context, str, false, false, -1, f6cVar);
+        this.I = (byte) 2;
+        this.J = pg1Var;
     }
 }

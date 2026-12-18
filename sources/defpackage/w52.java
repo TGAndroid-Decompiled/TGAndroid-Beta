@@ -1,72 +1,88 @@
 package defpackage;
 
-import android.location.Location;
-import android.view.View;
-public final class w52 implements Runnable {
-    public final byte a;
-    public final i62 b;
+import android.content.Context;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+public final class w52 extends rkb {
+    public final byte O = 1;
+    public final Object P;
 
-    public w52(i62 i62Var, byte b) {
-        this.a = b;
-        this.b = i62Var;
+    public w52(lic licVar, Context context, js4 js4Var) {
+        super(context, js4Var, 0, null);
+        this.P = licVar;
     }
 
     @Override
-    public final void run() {
-        Location location;
-        byte b = this.a;
-        i62 i62Var = this.b;
-        switch (b) {
-            case 0:
-            case 3:
-                i62Var.e0();
-                return;
-            case 1:
-                i62Var.r0();
-                return;
+    public final void e(boolean z, boolean z2) {
+        switch (this.O) {
             case 2:
-                double[] dArr = i62Var.d.z4;
-                i62Var.w0(dArr[0], dArr[1]);
-                return;
-            case 4:
-                i62Var.getClass();
-                bm.f3(new w52(i62Var, (byte) 7));
-                return;
-            case 5:
-                rj6 rj6Var = i62Var.f0;
-                i62Var.s0();
-                if (i62Var.C0) {
-                    i62Var.C0 = false;
+                super.e(z, z2);
+                lic licVar = (lic) this.P;
+                ogc ogcVar = licVar.n;
+                float f = 1.0f;
+                if (z2) {
+                    ViewPropertyAnimator animate = ((TextView) ogcVar.d).animate();
+                    if (z) {
+                        f = 0.0f;
+                    }
+                    animate.alpha(f).start();
                     return;
                 }
-                v65 v65Var = i62Var.V;
-                if (v65Var != null && (location = i62Var.A0) != null) {
-                    location.setLatitude(((mq5) v65Var.d().b).a);
-                    i62Var.A0.setLongitude(((mq5) i62Var.V.d().b).b);
+                ((TextView) ogcVar.d).animate().cancel();
+                TextView textView = (TextView) licVar.n.d;
+                if (z) {
+                    f = 0.0f;
                 }
-                rj6Var.L(i62Var.A0);
-                rj6Var.H();
-                return;
-            case 6:
-                View view = i62Var.d0;
-                if (view.getTag() == null) {
-                    view.animate().alpha(0.0f).setDuration(180L).start();
-                    return;
-                }
-                return;
-            case 7:
-                View view2 = i62Var.d0;
-                view2.setTag(1);
-                view2.animate().alpha(0.0f).setDuration(180L).start();
-                i62Var.s0();
-                return;
-            case 8:
-                i62Var.w0(0.0d, 0.0d);
+                textView.setAlpha(f);
                 return;
             default:
-                i62Var.o();
-                i62Var.invalidate();
+                super.e(z, z2);
                 return;
         }
+    }
+
+    @Override
+    public final float getTranslationY() {
+        switch (this.O) {
+            case 0:
+                return super.getTranslationY() - ((j62) this.P).e0;
+            default:
+                return super.getTranslationY();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.O) {
+            case 1:
+                uka ukaVar = ((qka) this.P).d;
+                super.onMeasure(i, wz8.f(ukaVar.e, ukaVar.n - ukaVar.r.getPaddingTop(), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.O) {
+            case 0:
+                super.setTranslationY(f + ((j62) this.P).e0);
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
+    }
+
+    public w52(int i, y93 y93Var, qka qkaVar, Context context) {
+        super(context, null, i, y93Var);
+        this.P = qkaVar;
+    }
+
+    public w52(j62 j62Var, Context context, js4 js4Var, f6c f6cVar) {
+        super(context, js4Var, 1, f6cVar);
+        this.P = j62Var;
     }
 }

@@ -1,24 +1,30 @@
 package defpackage;
 
-import java.util.Random;
-public final class tb4 extends ThreadLocal {
-    public final byte a;
-
-    @Override
-    public final Object initialValue() {
-        switch (this.a) {
-            case 0:
-                return new Random();
-            case 1:
-                ?? obj = new Object();
-                obj.a = new byte[4096];
-                return obj;
-            case 2:
-                return Long.valueOf(System.currentTimeMillis() - 1000);
-            case 3:
-                return Boolean.FALSE;
-            default:
-                return 0L;
+import java.io.InputStream;
+public final class tb4 extends pb4 {
+    public tb4(InputStream inputStream) {
+        super(inputStream);
+        if (inputStream.markSupported()) {
+            this.a.mark(Integer.MAX_VALUE);
+        } else {
+            nn6.k("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            throw null;
         }
+    }
+
+    public final void b(long j) {
+        int i = this.c;
+        if (i > j) {
+            this.c = 0;
+            this.a.reset();
+        } else {
+            j -= i;
+        }
+        a((int) j);
+    }
+
+    public tb4(byte[] bArr) {
+        super(bArr);
+        this.a.mark(Integer.MAX_VALUE);
     }
 }

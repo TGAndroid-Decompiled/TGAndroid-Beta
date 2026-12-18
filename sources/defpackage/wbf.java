@@ -1,17 +1,17 @@
 package defpackage;
-public final class wbf implements iz7 {
-    public static final wbf a = new Object();
-
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
+public abstract class wbf {
+    public static v03 a(v03 v03Var) {
+        w03 w03Var;
+        v03 intercepted;
+        v03Var.getClass();
+        if (v03Var instanceof w03) {
+            w03Var = (w03) v03Var;
+        } else {
+            w03Var = null;
         }
-        throw new ClassCastException();
+        if (w03Var != null && (intercepted = w03Var.intercepted()) != null) {
+            return intercepted;
+        }
+        return v03Var;
     }
 }

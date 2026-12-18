@@ -1,135 +1,166 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.TextView;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class exc extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Object b;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class exc {
+    public final HashMap a = new HashMap();
 
-    public exc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
+    public static exc a(byte[] bArr) {
         int i;
         int i2;
-        int i3 = 4;
-        switch (this.a) {
-            case 0:
-                ((fxc) this.b).c.e();
-                bm.N3(((fxc) this.b).a);
-                if (((fxc) this.b).getParent() != null) {
-                    WindowManager windowManager = (WindowManager) ((fxc) this.b).a.getSystemService("window");
-                    ((fxc) this.b).setVisibility(8);
-                    try {
-                        windowManager.removeView((fxc) this.b);
-                    } catch (Exception unused) {
+        int i3;
+        int i4;
+        Object f;
+        boolean z;
+        exc excVar = new exc();
+        int i5 = 0;
+        nl0 nl0Var = new nl0(bArr, 0, bArr.length);
+        while (nl0Var.b < nl0Var.c) {
+            int g = (int) nl0Var.g();
+            int i6 = 3;
+            if ((g >>> 3) == 3) {
+                int i7 = 2;
+                if ((g & 7) == 2) {
+                    int g2 = (int) nl0Var.g();
+                    int i8 = nl0Var.b;
+                    nl0 nl0Var2 = new nl0(bArr, i8, i8 + g2);
+                    dxc dxcVar = new dxc();
+                    ArrayList arrayList = new ArrayList();
+                    while (true) {
+                        int i9 = 1;
+                        if (nl0Var2.b < nl0Var2.c) {
+                            i2 = 1;
+                        } else {
+                            i2 = i5;
+                        }
+                        byte[] bArr2 = nl0Var2.a;
+                        if (i2 != 0) {
+                            int g3 = (int) nl0Var2.g();
+                            int i10 = g3 >>> 3;
+                            if (i10 == 1) {
+                                dxcVar.a = nl0Var2.f();
+                            } else if (i10 == i7) {
+                                int g4 = (int) nl0Var2.g();
+                                int i11 = nl0Var2.b;
+                                arrayList.add(new int[]{i11, i11 + g4});
+                                nl0Var2.b += g4;
+                            } else if (i10 == i6) {
+                                dxcVar.c.add(nl0Var2.f());
+                            } else {
+                                if (i10 == 4) {
+                                    int g5 = (int) nl0Var2.g();
+                                    int i12 = nl0Var2.b;
+                                    nl0 nl0Var3 = new nl0(bArr2, i12, i12 + g5);
+                                    Object obj = null;
+                                    while (nl0Var3.b < nl0Var3.c) {
+                                        int g6 = (int) nl0Var3.g();
+                                        switch (g6 >>> 3) {
+                                            case 1:
+                                                i4 = i5;
+                                                f = nl0Var3.f();
+                                                obj = f;
+                                                i5 = i4;
+                                            case 2:
+                                                i4 = i5;
+                                                f = Double.valueOf(Float.intBitsToFloat(nl0Var3.b()));
+                                                obj = f;
+                                                i5 = i4;
+                                            case 3:
+                                                i4 = i5;
+                                                f = Double.valueOf(Double.longBitsToDouble((nl0Var3.b() & 4294967295L) | ((nl0Var3.b() & 4294967295L) << 32)));
+                                                obj = f;
+                                                i5 = i4;
+                                            case 4:
+                                            case 5:
+                                                obj = Double.valueOf(nl0Var3.g());
+                                                i4 = i5;
+                                                i5 = i4;
+                                            case 6:
+                                                long g7 = nl0Var3.g();
+                                                obj = Double.valueOf((-(g7 & 1)) ^ (g7 >>> 1));
+                                                i4 = i5;
+                                                i5 = i4;
+                                            case 7:
+                                                if (nl0Var3.g() != 0) {
+                                                    z = 1;
+                                                } else {
+                                                    z = i5;
+                                                }
+                                                obj = Boolean.valueOf(z);
+                                                i4 = i5;
+                                                i5 = i4;
+                                            default:
+                                                nl0Var3.e(g6 & 7);
+                                                i4 = i5;
+                                                i5 = i4;
+                                        }
+                                    }
+                                    i3 = i5;
+                                    dxcVar.d.add(obj);
+                                    nl0Var2.b += g5;
+                                } else {
+                                    i3 = i5;
+                                    if (i10 == 5) {
+                                        dxcVar.b = (int) nl0Var2.g();
+                                    } else {
+                                        nl0Var2.e(g3 & 7);
+                                    }
+                                }
+                                i5 = i3;
+                                i6 = 3;
+                                i7 = 2;
+                            }
+                            i3 = i5;
+                            i5 = i3;
+                            i6 = 3;
+                            i7 = 2;
+                        } else {
+                            i = i5;
+                            int size = arrayList.size();
+                            ArrayList arrayList2 = dxcVar.e;
+                            arrayList2.ensureCapacity(size);
+                            int size2 = arrayList.size();
+                            int i13 = i;
+                            while (i13 < size2) {
+                                Object obj2 = arrayList.get(i13);
+                                i13++;
+                                int[] iArr = (int[]) obj2;
+                                nl0 nl0Var4 = new nl0(bArr2, iArr[i], iArr[i9]);
+                                ?? obj3 = new Object();
+                                while (nl0Var4.b < nl0Var4.c) {
+                                    int g8 = (int) nl0Var4.g();
+                                    int i14 = g8 >>> 3;
+                                    if (i14 == i9) {
+                                        obj3.b = nl0Var4.g();
+                                    } else if (i14 == 2) {
+                                        obj3.d = nl0Var4.c();
+                                    } else if (i14 == 3) {
+                                        obj3.c = (int) nl0Var4.g();
+                                    } else if (i14 == 4) {
+                                        obj3.e = nl0Var4.c();
+                                    } else {
+                                        nl0Var4.e(g8 & 7);
+                                    }
+                                    i9 = 1;
+                                }
+                                obj3.a = dxcVar;
+                                arrayList2.add(obj3);
+                                i9 = 1;
+                            }
+                            nl0Var.b += g2;
+                            String str = dxcVar.a;
+                            if (str != null) {
+                                excVar.a.put(str, dxcVar);
+                            }
+                            i5 = i;
+                        }
                     }
-                    OrientationHelper.cameraRotationDisabled = false;
-                    return;
                 }
-                return;
-            case 1:
-                lxc lxcVar = (lxc) this.b;
-                AnimatorSet animatorSet = lxcVar.R;
-                lxcVar.K = false;
-                lxcVar.U.e = false;
-                if (lxcVar.V && animatorSet != null) {
-                    animatorSet.cancel();
-                    animatorSet.start();
-                }
-                lxcVar.c();
-                return;
-            case 2:
-                ((txc) this.b).e.setVisibility(8);
-                return;
-            case 3:
-                ((qzc) this.b).o();
-                return;
-            case 4:
-                m1d m1dVar = (m1d) this.b;
-                if (m1dVar.S0 == animator) {
-                    m1dVar.S0 = null;
-                    return;
-                }
-                return;
-            case 5:
-                k1d k1dVar = (k1d) this.b;
-                k1dVar.n = false;
-                k1dVar.r = null;
-                k1dVar.c.setLayerType(0, null);
-                return;
-            case 6:
-                s1d s1dVar = (s1d) this.b;
-                s1dVar.O = 0.0f;
-                s1dVar.P = 0.0f;
-                s1dVar.c0 = null;
-                return;
-            case 7:
-                t2d t2dVar = (t2d) this.b;
-                t2dVar.J = null;
-                t2dVar.j0 = 1.0f;
-                t2dVar.i0 = 0.0f;
-                t2dVar.h0 = 0.0f;
-                t2dVar.b();
-                return;
-            case 8:
-                g4d g4dVar = (g4d) this.b;
-                EditTextBoldCursor editTextBoldCursor = g4dVar.b;
-                if (g4dVar.s == animator) {
-                    g4dVar.s = null;
-                    View view = g4dVar.a;
-                    if (g4dVar.E) {
-                        i = 4;
-                    } else {
-                        i = 0;
-                    }
-                    view.setVisibility(i);
-                    if (g4dVar.E) {
-                        i3 = 0;
-                    }
-                    editTextBoldCursor.setVisibility(i3);
-                    if (g4dVar.E && !g4dVar.F) {
-                        editTextBoldCursor.requestFocus();
-                        bm.H3(editTextBoldCursor);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 9:
-                w4d w4dVar = (w4d) this.b;
-                w4dVar.n = null;
-                t2d t2dVar2 = w4dVar.d;
-                if (w4dVar.x) {
-                    i2 = 4;
-                } else {
-                    i2 = 0;
-                }
-                t2dVar2.setVisibility(i2);
-                TextView textView = w4dVar.f;
-                if (w4dVar.y) {
-                    i3 = 0;
-                }
-                textView.setVisibility(i3);
-                return;
-            case 10:
-                ((o9d) this.b).f0 = null;
-                return;
-            case 11:
-                ((pad) ((pv) this.b).b).c.setVisibility(4);
-                return;
-            default:
-                ((ued) this.b).L = null;
-                return;
+            }
+            i = i5;
+            nl0Var.e(g & 7);
+            i5 = i;
         }
+        return excVar;
     }
 }

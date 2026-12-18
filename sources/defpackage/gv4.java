@@ -1,57 +1,82 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class gv4 implements a8a {
-    public final SparseArray a;
-    public final SparseArray b;
-    public final long c;
-    public final long d;
-    public final int e;
+import android.content.Context;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class gv4 extends FrameLayout {
+    public final ko a;
+    public final ko b;
 
-    public gv4(SparseArray sparseArray, SparseArray sparseArray2, long j, long j2, int i) {
-        this.a = sparseArray;
-        this.b = sparseArray2;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
+    public gv4(Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        ko koVar = new ko(context, true, true, false);
+        this.a = koVar;
+        koVar.setTextSize(cm.M(15.0f));
+        koVar.setTypeface(cm.o());
+        int i4 = j6c.F6;
+        m7c.U(koVar, i4, null);
+        if (on6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        koVar.setGravity(i);
+        if (on6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        addView(koVar, zdf.d(-1, 20.0f, i2 | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        ko koVar2 = new ko(context, true, true, true);
+        this.b = koVar2;
+        koVar2.b(0.45f, 250L, i83.h);
+        koVar2.setTextSize(cm.M(15.0f));
+        m7c.U(koVar2, i4, null);
+        if (on6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        koVar2.setGravity(i3);
+        addView(koVar2, zdf.d(-2, 20.0f, (on6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        WeakHashMap weakHashMap = c2d.a;
+        new q1d(2131296686, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
     }
 
-    @Override
-    public final boolean d() {
-        return true;
+    public final void a(String str, Runnable runnable) {
+        ko koVar = this.b;
+        koVar.c(str, !on6.a0, true);
+        koVar.setOnClickListener(new lq3(runnable, (byte) 3));
     }
 
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final z7a f(long j) {
-        SparseArray sparseArray = this.a;
-        int i = this.e;
-        long[] jArr = (long[]) sparseArray.get(i);
-        SparseArray sparseArray2 = this.b;
-        long[] jArr2 = (long[]) sparseArray2.get(i);
-        if (jArr == null || jArr2 == null) {
-            jArr = (long[]) sparseArray.get(i);
-            jArr2 = (long[]) sparseArray2.get(i);
-            if (jArr == null || jArr2 == null) {
-                jArr = (long[]) sparseArray.valueAt(0);
-                jArr2 = (long[]) sparseArray2.valueAt(0);
+    public final void b(String str, boolean z) {
+        boolean z2;
+        ko koVar = this.a;
+        if (z) {
+            koVar.a();
+            if (!on6.a0) {
+                z2 = true;
+                koVar.c(str, z2, true);
             }
         }
-        if (jArr.length != 0 && j >= jArr[0]) {
-            int f = smc.f(jArr, j, true);
-            c8a c8aVar = new c8a(jArr[f], jArr2[f]);
-            return new z7a(c8aVar, c8aVar);
-        }
-        c8a c8aVar2 = new c8a(0L, this.d);
-        return new z7a(c8aVar2, c8aVar2);
+        z2 = false;
+        koVar.c(str, z2, true);
     }
 
     @Override
-    public final long h() {
-        return this.c;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setText(this.a.getText());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

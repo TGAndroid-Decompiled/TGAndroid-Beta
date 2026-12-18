@@ -1,8 +1,15 @@
 package defpackage;
-
-import android.view.View;
 public abstract class aef {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(bm.M(f), bm.M(f2), bm.M(f3), bm.M(f4));
+    public static de6 a(vz4 vz4Var) {
+        ewe eweVar = ewe.c;
+        ?? obj = new Object();
+        obj.a = vz4Var;
+        obj.b = eweVar;
+        return obj;
+    }
+
+    public static bzb b(vz4 vz4Var) {
+        vz4Var.getClass();
+        return new bzb(vz4Var);
     }
 }

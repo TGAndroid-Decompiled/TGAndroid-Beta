@@ -1,75 +1,53 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public abstract class ev0 {
-    public static void a(Activity activity, int i, long j, long j2, TL_bots.BotVerifierSettings botVerifierSettings, zu0 zu0Var) {
-        String str;
-        TLRPC.User user;
-        int i2;
-        int i3 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-        if (i3 >= 0) {
-            TLRPC.User X1 = oj7.s1(i).X1(Long.valueOf(j2));
-            str = wlc.l(X1);
-            user = X1;
-        } else {
-            TLRPC.Chat M0 = oj7.s1(i).M0(Long.valueOf(-j2));
-            if (M0 == null) {
-                str = "";
-                user = M0;
-            } else {
-                str = M0.title;
-                user = M0;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_payments;
+public final class ev0 {
+    public final int a;
+    public final long b;
+    public int c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
+    public long f;
+    public boolean g;
+    public boolean h;
+    public int i;
+
+    public ev0(int i, long j) {
+        this.g = false;
+        this.h = false;
+        this.a = i;
+        this.b = j;
+        if (System.currentTimeMillis() - this.f > 900000) {
+            this.c = 0;
+            this.h = false;
+            this.d = false;
+            if (this.i != 0) {
+                ConnectionsManager.getInstance(i).cancelRequest(this.i, true);
+                this.i = 0;
             }
+            this.g = false;
+            a();
         }
-        FrameLayout frameLayout = new FrameLayout(activity);
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        int M = bm.M(28.0f);
-        int M2 = bm.M(28.0f);
-        int i4 = gyb.Li;
-        ShapeDrawable Z = gyb.Z(M, M2, gyb.v0(null, i4, false));
-        ezb M3 = izb.M(i4);
-        frameLayout2.setBackground(Z);
-        izb.j(frameLayout2, Z, M3, null, null);
-        mf0 mf0Var = new mf0(activity);
-        mf0Var.setRoundRadius(bm.M(28.0f));
-        ad0 ad0Var = new ad0((cyb) null);
-        ad0Var.k(user);
-        mf0Var.g(user, ad0Var);
-        frameLayout2.addView(mf0Var, l3f.e(28, 28, 51));
-        mf0 mf0Var2 = new mf0(activity);
-        mf0Var2.setEmojiColorFilter(new PorterDuffColorFilter(gyb.v0(null, gyb.t9, false), PorterDuff.Mode.SRC_IN));
-        mf0Var2.setAnimatedEmojiDrawable(qm.m(i, botVerifierSettings.icon, null, 3));
-        frameLayout2.addView(mf0Var2, l3f.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
-        yva yvaVar = new yva(activity);
-        izb.W(yvaVar, gyb.d5, null);
-        yvaVar.setTextSize(13);
-        yvaVar.setEllipsizeByGradient(true);
-        yvaVar.l(str, false);
-        yvaVar.setWidthWrapContent(true);
-        frameLayout2.addView(yvaVar, l3f.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
-        frameLayout.addView(frameLayout2, l3f.d(-2, -2.0f, 17, 16.0f, 0.0f, 16.0f, 0.0f));
-        boolean[] zArr = new boolean[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-        String M02 = ki6.M0(2131752972, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M02;
-        if (i3 >= 0) {
-            i2 = 2131752973;
-        } else {
-            i2 = 2131752974;
+    }
+
+    public final void a() {
+        if (!this.g && !this.h && !this.d) {
+            this.f = System.currentTimeMillis();
+            this.g = true;
+            TL_payments.getConnectedStarRefBots getconnectedstarrefbots = new TL_payments.getConnectedStarRefBots();
+            int i = this.a;
+            getconnectedstarrefbots.peer = ep7.s1(i).j1(this.b);
+            getconnectedstarrefbots.limit = 20;
+            ArrayList arrayList = this.e;
+            if (!arrayList.isEmpty()) {
+                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) y40.g(1, arrayList);
+                getconnectedstarrefbots.flags |= 4;
+                getconnectedstarrefbots.offset_date = connectedbotstarref.date;
+                getconnectedstarrefbots.offset_link = connectedbotstarref.url;
+            }
+            this.i = ConnectionsManager.getInstance(i).sendRequest(getconnectedstarrefbots, new uf(this, (byte) 6));
         }
-        deVar.U = ki6.M0(i2, null);
-        alertDialog$Builder.n(frameLayout);
-        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-        alertDialog$Builder.j(ki6.M0(2131745963, null), new cv0(zArr, i, j, j2, zu0Var));
-        alertDialog$Builder.c(-1);
-        alertDialog$Builder.o();
     }
 }

@@ -1,25 +1,21 @@
 package defpackage;
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Set;
-public final class gp7 {
-    public final HashMap a = new HashMap();
+import android.content.Context;
+import android.view.View;
+public final class gp7 extends yqc {
+    public static final int b = 0;
 
-    public gp7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            fp7 fp7Var = (fp7) it.next();
-            fp7Var.getClass();
-            if (this.a.containsKey(xs5.class)) {
-                Integer num = (Integer) hashMap.get(xs5.class);
-                n7f.h(num);
-                if (num.intValue() <= 0) {
-                }
-            }
-            this.a.put(xs5.class, fp7Var.a);
-            hashMap.put(xs5.class, 0);
-        }
+    static {
+        yqc.h(new yqc());
+    }
+
+    @Override
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ((hp7) view).a((jnb) zqcVar.H);
+    }
+
+    @Override
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new hp7(context, f6cVar);
     }
 }

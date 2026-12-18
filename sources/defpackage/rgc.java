@@ -1,70 +1,46 @@
 package defpackage;
-public final class rgc {
-    public final byte[] a = new byte[10];
-    public boolean b;
-    public int c;
-    public long d;
-    public int e;
-    public int f;
-    public int g;
 
-    public final void a(hcc hccVar, gcc gccVar) {
-        if (this.c > 0) {
-            hccVar.a(this.d, this.e, this.f, this.g, gccVar);
-            this.c = 0;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class rgc extends FrameLayout implements c6c {
+    public boolean a;
+    public xf0 b;
+    public TextView c;
+    public TextView d;
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.W8));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(cm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, j6c.h0);
         }
     }
 
-    public final void b(hcc hccVar, long j, int i, int i2, int i3, gcc gccVar) {
-        boolean z;
-        if (this.g <= i2 + i3) {
-            z = true;
-        } else {
-            z = false;
-        }
-        o7f.o("TrueHD chunk samples must be contiguous in the sample queue.", z);
-        if (this.b) {
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            if (i4 == 0) {
-                this.d = j;
-                this.e = i;
-                this.f = 0;
-            }
-            this.f += i2;
-            this.g = i3;
-            if (i5 >= 16) {
-                a(hccVar, gccVar);
-            }
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(56.0f), 1073741824));
     }
 
-    public final void c(db4 db4Var) {
-        char c;
-        if (!this.b) {
-            int i = 0;
-            byte[] bArr = this.a;
-            db4Var.b(0, 10, bArr);
-            db4Var.i();
-            if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
-                byte b = bArr[7];
-                if ((b & 254) == 186) {
-                    if ((b & 255) == 187) {
-                        i = 1;
-                    }
-                    if (i != 0) {
-                        c = '\t';
-                    } else {
-                        c = '\b';
-                    }
-                    i = 40 << ((bArr[c] >> 4) & 7);
+    @Override
+    public final void updateColors() {
+        xf0 xf0Var = this.b;
+        if (xf0Var != null) {
+            try {
+                if (xf0Var.getImageReceiver() != null && (xf0Var.getImageReceiver().s() instanceof kw4)) {
+                    ((kw4) xf0Var.getImageReceiver().s()).a(j6c.v0(null, j6c.W8, false));
+                    xf0Var.invalidate();
                 }
+            } catch (Exception e) {
+                pj4.g(e, true);
             }
-            if (i == 0) {
-                return;
-            }
-            this.b = true;
         }
     }
 }

@@ -1,95 +1,71 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class opb extends Drawable {
-    public boolean a;
-    public final gn b;
-    public final Drawable c;
-    public final Drawable d;
-    public int e = 255;
+import android.media.MediaDataSource;
+import android.net.Uri;
+import java.io.IOException;
+public final class opb extends MediaDataSource {
+    public final Uri a;
+    public final long b;
+    public volatile xk4 c;
+    public long d = -1;
+    public volatile boolean e;
 
-    public opb(yd2 yd2Var) {
-        this.b = new gn(420L, yd2Var, f73.h);
-        this.c = yd2Var.getContext().getResources().getDrawable(2131232803);
-        this.d = yd2Var.getContext().getResources().getDrawable(2131232804);
+    public opb(long j, Uri uri) {
+        this.a = uri;
+        this.b = j;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.d;
-        drawable.setBounds(bounds);
-        drawable.setAlpha(this.e);
-        drawable.draw(canvas);
-        float d = this.b.d(this.a);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        canvas.save();
-        if (d < 0.5f) {
-            float abs = Math.abs(d - 0.5f) + 0.5f;
-            canvas.scale(abs, abs, centerX, centerY);
+    public final void close() {
+        this.e = true;
+        xk4 xk4Var = this.c;
+        if (xk4Var != null) {
+            try {
+                xk4Var.close();
+            } catch (Throwable unused) {
+            }
         }
-        canvas.save();
-        int i = (d > 0.5f ? 1 : (d == 0.5f ? 0 : -1));
-        if (i > 0) {
-            float abs2 = Math.abs(d - 0.5f) + 0.5f;
-            float f = -abs2;
-            float f2 = width * 0.32f;
-            canvas.scale(f, f, getBounds().left + f2, getBounds().bottom - f2);
-            float f3 = 1.0f - abs2;
-            canvas.translate((-width) * f3 * 0.4f, f3 * width * 0.4f);
+    }
+
+    @Override
+    public final long getSize() {
+        return this.b;
+    }
+
+    @Override
+    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
+        if (!this.e) {
+            int i3 = -1;
+            if (j >= this.b) {
+                return -1;
+            }
+            if (i2 == 0) {
+                return 0;
+            }
+            if (this.c == null || j != this.d) {
+                xk4 xk4Var = this.c;
+                this.c = null;
+                if (xk4Var != null) {
+                    xk4Var.close();
+                }
+                xk4 xk4Var2 = new xk4();
+                xk4Var2.open(new ob3(j, this.a));
+                this.c = xk4Var2;
+                this.d = j;
+            }
+            int read = this.c.read(bArr, i, i2);
+            if (!this.e) {
+                if (read <= 0) {
+                    if (read == 0) {
+                        i3 = 0;
+                    }
+                    return i3;
+                }
+                this.d += read;
+                return read;
+            }
+            throw new IOException("closed");
         }
-        Rect bounds2 = getBounds();
-        Drawable drawable2 = this.c;
-        drawable2.setBounds(bounds2);
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        if (i > 0) {
-            float f4 = -(Math.abs(d - 0.5f) + 0.5f);
-            float f5 = 0.32f * width;
-            canvas.scale(f4, f4, getBounds().right - f5, getBounds().top + f5);
-        }
-        canvas.rotate(180.0f, centerX, centerY);
-        if (i > 0) {
-            float abs3 = 1.0f - (Math.abs(d - 0.5f) + 0.5f);
-            canvas.translate((-width) * abs3 * 0.4f, width * abs3 * 0.4f);
-        }
-        drawable2.setBounds(getBounds());
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.c.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.c.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.e = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
+        throw new IOException("closed");
     }
 }

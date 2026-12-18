@@ -1,125 +1,66 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class ay8 implements cnc {
-    public final byte a = 0;
-    public final boolean b;
-    public final Object c;
-    public final qv7 d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import android.app.Activity;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
+public final class ay8 extends k01 {
+    public ksc R1;
+    public final ajb S1;
+    public boolean T1;
+    public int U1;
 
-    public ay8(paa paaVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
-        this.d = paaVar;
-        this.b = z;
-        this.e = linkedHashSet;
-        this.c = str;
-        this.f = hashMap;
-        this.g = arrayList;
+    public ay8(Activity activity, f6c f6cVar, TL_stats.TL_statsPollStats tL_statsPollStats) {
+        super(activity, null, true, false, 2, f6cVar);
+        n0(j6c.u0(j6c.U6, f6cVar));
+        this.w = true;
+        this.h = false;
+        this.E1 = false;
+        this.D1 = cm.M(12.0f);
+        this.S1 = njb.n0(tL_statsPollStats.votes_graph, on6.M0(2131746725, null), 2, false);
+        bn9 bn9Var = this.m1;
+        int i = this.v0;
+        bn9Var.setPadding(i, 0, i, cm.n);
+        this.m1.setClipToPadding(false);
+        this.m1.setSections(true);
+        s6 w = this.n1.w();
+        w.a(-1, 2131231277);
+        w.setTranslationX(-cm.M(5.0f));
+        this.R1.O(false);
+    }
+
+    public static int T0(int i, long j, int i2, x0 x0Var) {
+        TL_stats.TL_statsGetPollStats tL_statsGetPollStats = new TL_stats.TL_statsGetPollStats();
+        tL_statsGetPollStats.peer = ep7.s1(i).j1(j);
+        tL_statsGetPollStats.msg_id = i2;
+        return ConnectionsManager.getInstance(i).sendRequestTyped(tL_statsGetPollStats, new tc((byte) 0), new zx8(x0Var, (byte) 1));
     }
 
     @Override
-    public final void a(Object obj) {
-        boolean z;
-        ArrayList<TLRPC.Document> arrayList;
-        ArrayList<TLRPC.Document> arrayList2;
-        byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.g;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        qv7 qv7Var = this.d;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) qv7Var;
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
-                TLRPC.User user = (TLRPC.User) obj4;
-                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) obj3;
-                String str = (String) obj2;
-                Integer num = (Integer) obj;
-                RectF rectF = ProfileActivity.s7;
-                boolean z2 = this.b;
-                if (channelParticipant != null) {
-                    profileActivity.p3(num.intValue(), user, chatParticipant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z2);
-                    return;
-                } else {
-                    profileActivity.p3(num.intValue(), user, chatParticipant, null, null, str, z2);
-                    return;
-                }
-            case 1:
-                paa paaVar = (paa) qv7Var;
-                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
-                String str2 = (String) obj2;
-                HashMap hashMap = (HashMap) obj4;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                Runnable runnable = (Runnable) obj;
-                int i = paaVar.W;
-                if (this.b) {
-                    ArrayList t0 = sy6.d0(i).t0(5);
-                    for (int i2 = 0; i2 < t0.size(); i2++) {
-                        if (((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents != null && (arrayList2 = ((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents) != null) {
-                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                String V = db7.V(arrayList2.get(i3), null, null);
-                                long j = arrayList2.get(i3).id;
-                                if (V != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(V.toLowerCase())) {
-                                    linkedHashSet.add(Long.valueOf(j));
-                                }
-                            }
-                        }
-                    }
-                    ArrayList arrayList4 = sy6.d0(i).t0[1];
-                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
-                        if ((arrayList4.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).keywords != null && (arrayList = ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).documents) != null) {
-                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                                String V2 = db7.V(arrayList.get(i5), null, null);
-                                long j2 = arrayList.get(i5).id;
-                                if (V2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(V2)) {
-                                    linkedHashSet.add(Long.valueOf(j2));
-                                }
-                            }
-                        }
-                    }
-                    runnable.run();
-                    return;
-                }
-                sy6 d0 = sy6.d0(i);
-                String[] strArr = paa.c2;
-                rh rhVar = new rh(paaVar, linkedHashSet, hashMap, arrayList3, runnable);
-                if (paaVar.a0 == 3) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                d0.X(strArr, str2, false, rhVar, true, z, false, false, 30);
+    public final an9 B0(bn9 bn9Var) {
+        ksc kscVar = new ksc(bn9Var, getContext(), this.a, 0, true, new zx8(this, (byte) 0), this.K0);
+        this.R1 = kscVar;
+        kscVar.r = false;
+        return kscVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return on6.M0(2131746726, null);
+    }
+
+    @Override
+    public final void k0() {
+        super.k0();
+        try {
+            int u0 = j6c.u0(j6c.U6, this.K0);
+            if (this.T1 && u0 == this.U1) {
                 return;
-            default:
-                ((tga) qv7Var).O((TLObject) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (fga) obj2, this.b);
-                return;
+            }
+            this.T1 = true;
+            this.U1 = u0;
+            n0(u0);
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-    }
-
-    public ay8(tga tgaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, fga fgaVar, boolean z) {
-        this.d = tgaVar;
-        this.e = arrayList;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.c = fgaVar;
-        this.b = z;
-    }
-
-    public ay8(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
-        this.d = profileActivity;
-        this.e = channelParticipant;
-        this.f = user;
-        this.g = chatParticipant;
-        this.b = z;
-        this.c = str;
     }
 }

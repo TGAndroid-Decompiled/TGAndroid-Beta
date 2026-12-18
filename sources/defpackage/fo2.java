@@ -1,21 +1,17 @@
 package defpackage;
+public final class fo2 {
+    public static final fo2 d = new fo2(0, 0, false);
+    public final int a;
+    public final int b;
+    public final boolean c;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public abstract class fo2 {
-    public static List a(Object obj) {
-        List singletonList = Collections.singletonList(obj);
-        singletonList.getClass();
-        return singletonList;
+    public fo2(int i, int i2, boolean z) {
+        this.c = z;
+        this.a = i;
+        this.b = i2;
     }
 
-    public static List b(Object... objArr) {
-        if (objArr.length > 0) {
-            List asList = Arrays.asList(objArr);
-            asList.getClass();
-            return asList;
-        }
-        return y54.a;
+    public static fo2 a(int i) {
+        return new fo2(i, -1, false);
     }
 }

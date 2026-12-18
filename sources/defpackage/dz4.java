@@ -1,4 +1,4 @@
 package defpackage;
-public interface dz4 extends w36 {
-    w36[] a();
+public abstract class dz4 implements tp5, kaa, n2d {
+    public abstract void a();
 }

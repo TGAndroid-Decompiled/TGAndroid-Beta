@@ -1,208 +1,131 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
-public final class u45 extends e45 {
-    public v45 E;
-    public v45 F;
-    public v45 G;
-    public l55 H;
-    public int I;
-    public short J;
-    public int K;
-    public short L;
-    public final RectF M;
-    public final g55 f;
-    public final p45 h;
-    public final kze n;
-    public final kze r;
-    public kze s;
-    public boolean w = true;
-    public boolean x = true;
-    public int y = 1;
+import android.view.View;
+public final class u45 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RectF d;
+    private final Path e;
+    private final Path f;
+    public final PathMeasure h;
+    public float n;
+    public boolean r;
+    public float s;
+    public ValueAnimator w;
 
-    public u45(g55 g55Var) {
-        p45 p45Var;
-        boolean z;
-        kze q45Var;
-        v45 v45Var = v45.b;
-        this.E = v45Var;
-        this.F = v45Var;
-        this.G = v45Var;
-        this.J = (short) 255;
-        this.L = (short) 255;
-        this.M = new RectF();
-        this.f = g55Var;
-        if (g55Var instanceof p45) {
-            p45Var = (p45) g55Var;
-        } else {
-            p45Var = null;
-        }
-        this.h = p45Var;
-        if (g55Var instanceof n55) {
-            z = true;
-        } else {
-            z = true;
-        }
-        int i = Build.VERSION.SDK_INT;
-        if (z) {
-            if (i >= 29) {
-                q45Var = new r45(this);
-            } else {
-                q45Var = new q45(this, false);
-            }
-            this.n = q45Var;
-            this.r = q45Var;
-        } else if (i >= 33) {
-            this.n = new t45(this);
-            this.r = new r45(this);
-        } else if (i >= 31) {
-            this.n = new s45(this);
-            this.r = new r45(this);
-        } else {
-            this.n = new q45(this, true);
-            this.r = new q45(this, false);
-        }
-        g(this.b);
+    public u45(Context context, f6c f6cVar) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.d = new RectF();
+        this.e = new Path();
+        this.f = new Path();
+        this.h = new PathMeasure();
+        this.n = -1.0f;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(cm.M(1.4f));
+        paint.setColor(lq2.f(0.15f, j6c.u0(j6c.u6, f6cVar), j6c.u0(j6c.X5, f6cVar)));
+        paint2.setColor(j6c.u0(j6c.xi, f6cVar));
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(cm.M(1.6f));
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setStrokeJoin(Paint.Join.ROUND);
+        paint3.setColor(j6c.u0(j6c.Bi, f6cVar));
     }
 
-    public static float k(float f, int i, int i2) {
-        float f2;
-        float f3;
-        return (((float) Math.floor((f - f2) / f3)) * i2) + i;
-    }
-
-    @Override
-    public final void a() {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty()) {
-            this.s.b();
+    public final void a(boolean z, boolean z2) {
+        if (this.r == z && (z2 || this.w == null)) {
             return;
         }
-        RectF rectF = this.M;
-        rectF.set(bounds);
-        rectF.offset(this.d, this.e);
-        this.s.a(bounds, rectF);
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u45.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean e() {
-        return this.s.d();
-    }
-
-    @Override
-    public final void f(int i) {
-        this.s.e(i / 255.0f);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void g(f55 f55Var) {
-        kze kzeVar;
-        boolean z = f55Var.a;
-        kze kzeVar2 = this.r;
-        if (z) {
-            kzeVar = this.n;
-        } else {
-            kzeVar = kzeVar2;
+        this.r = z;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.w = null;
         }
-        kze kzeVar3 = this.s;
-        if (kzeVar3 != kzeVar) {
-            if (kzeVar3 != null) {
-                kzeVar3.b();
+        float f = 0.0f;
+        if (z2 && isAttachedToWindow()) {
+            float f2 = this.s;
+            if (z) {
+                f = 1.0f;
             }
-            this.s = kzeVar;
-            kzeVar.e(this.c / 255.0f);
-            if (this.s == kzeVar2) {
-                this.x = true;
-            } else {
-                this.w = true;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.w = ofFloat;
+            ofFloat.addUpdateListener(new kg4(this, (byte) 12));
+            this.w.addListener(new g15(this, (byte) 2));
+            this.w.setDuration(200L);
+            this.w.setInterpolator(i83.g);
+            this.w.start();
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.s = f;
+        invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float width = getWidth();
+        float height = getHeight();
+        float min = Math.min(1.0f, this.s / 0.6f);
+        float j = xv2.j(this.s, 0.3f, 0.7f, 1.0f, 0.0f);
+        int i = (min > 1.0f ? 1 : (min == 1.0f ? 0 : -1));
+        RectF rectF = this.d;
+        if (i < 0) {
+            Paint paint = this.a;
+            float strokeWidth = paint.getStrokeWidth() / 2.0f;
+            f = 0.6f;
+            rectF.set(strokeWidth, strokeWidth, width - strokeWidth, height - strokeWidth);
+            paint.setAlpha((int) ((1.0f - min) * 255.0f));
+            canvas.drawRoundRect(rectF, cm.M(5.0f) - strokeWidth, cm.M(5.0f) - strokeWidth, paint);
+        } else {
+            f = 0.6f;
+        }
+        if (min > 0.0f) {
+            float interpolation = (i83.k.getInterpolation(min) * 0.4f) + f;
+            canvas.save();
+            canvas.scale(interpolation, interpolation, width / 2.0f, height / 2.0f);
+            Paint paint2 = this.b;
+            paint2.setAlpha((int) (min * 255.0f));
+            rectF.set(0.0f, 0.0f, width, height);
+            canvas.drawRoundRect(rectF, cm.M(5.0f), cm.M(5.0f), paint2);
+            canvas.restore();
+        }
+        if (j > 0.0f) {
+            int i2 = (this.n > width ? 1 : (this.n == width ? 0 : -1));
+            PathMeasure pathMeasure = this.h;
+            if (i2 != 0) {
+                this.n = width;
+                float f2 = width / 18.0f;
+                this.e.rewind();
+                this.e.moveTo(4.5f * f2, 9.3f * f2);
+                this.e.lineTo(7.6f * f2, 12.3f * f2);
+                this.e.lineTo(13.6f * f2, f2 * 6.2f);
+                pathMeasure.setPath(this.e, false);
             }
-            invalidateSelf();
+            this.f.rewind();
+            pathMeasure.getSegment(0.0f, pathMeasure.getLength() * j, this.f, true);
+            canvas.drawPath(this.f, this.c);
         }
     }
 
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final boolean j() {
-        kze kzeVar = this.s;
-        kzeVar.getClass();
-        return !(kzeVar instanceof q45);
-    }
-
-    public final LinearGradient l(v45 v45Var, float f, float f2, int i, int i2) {
-        int i3;
-        boolean z;
-        if (v45Var == null) {
-            i3 = -1;
-        } else {
-            i3 = v45Var.a;
-        }
-        float f3 = 0.0f;
-        float f4 = f - 0.0f;
-        float max = Math.max(0.0f, f4 - f2);
-        if (i3 != -1) {
-            max = Math.min(i3, max);
-        }
-        float f5 = 1.0f;
-        float f6 = 1.0f / i2;
-        int i4 = this.y;
-        if (i4 != 1 && i4 != 2) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (z) {
-            f3 = -0.0f;
-        } else {
-            f4 = 0.0f;
-        }
-        float f7 = (f4 + f3) * f6;
-        if (z) {
-            f5 = -1.0f;
-        }
-        float max2 = (Math.max(max * f6, 0.001f) * f5) + f7;
-        int[] iArr = new int[8];
-        l75.a(l75.i, i, iArr);
-        int i5 = this.y;
-        if (i5 != 1 && i5 != 4) {
-            return new LinearGradient(max2, 0.0f, f7, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
-        }
-        return new LinearGradient(0.0f, max2, 0.0f, f7, iArr, (float[]) null, Shader.TileMode.CLAMP);
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.w = true;
-        this.x = true;
-    }
-
-    @Override
-    public final void updateColors() {
-        l55 l55Var = this.H;
-        if (l55Var != null) {
-            this.I = gyb.p1(this.J / 255.0f, l55Var.b);
-            this.K = gyb.p1(this.L / 255.0f, this.H.b);
-        }
-        this.w = true;
-        this.x = true;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setChecked(boolean z) {
+        a(z, false);
     }
 }

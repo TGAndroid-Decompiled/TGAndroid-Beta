@@ -1,24 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class y5e extends c4 {
-    public static final Parcelable.Creator<y5e> CREATOR = new m5e((byte) 1);
-    public final int a;
-    public final int b;
+import java.util.Iterator;
+public final class y5e extends e3e {
+    public final transient i6e h;
+    public final transient c6e n;
 
-    public y5e(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public y5e(i6e i6eVar, c6e c6eVar) {
+        super((byte) 1);
+        this.h = i6eVar;
+        this.n = c6eVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        q9f.s(parcel, r);
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int f(Object[] objArr) {
+        return this.n.f(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

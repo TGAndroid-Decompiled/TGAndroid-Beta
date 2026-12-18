@@ -1,20 +1,19 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-public final class bsc {
-    public final cm5 a = new cm5((byte) 27);
-    public final LinkedHashMap b = new LinkedHashMap();
-    public final LinkedHashSet c = new LinkedHashSet();
-    public volatile boolean d;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
+public final class bsc implements View.OnTouchListener {
+    public final byte a;
 
-    public static void a(AutoCloseable autoCloseable) {
-        if (autoCloseable != null) {
-            try {
-                n4c.w(autoCloseable);
-            } catch (Exception e) {
-                vrb.c(e);
-            }
+    @Override
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                int i = UndoView.m0;
+                return true;
+            default:
+                return true;
         }
     }
 }

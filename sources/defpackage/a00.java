@@ -1,204 +1,199 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.ActionMode;
-import android.view.MotionEvent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class a00 extends yw3 {
-    public final byte f2;
-    public final Object g2;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.Collections;
+public final class a00 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public a00(Context context, cyb cybVar, Drawable drawable) {
-        super(context, cybVar);
-        this.f2 = (byte) 0;
-        this.g2 = drawable;
+    public a00(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.f2) {
+    public final void run() {
+        int i;
+        String str;
+        byte b = this.a;
+        int i2 = -1;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                super.dispatchDraw(canvas);
-                Drawable drawable = (Drawable) this.g2;
-                drawable.setBounds(0, bm.M(8.0f), bm.M(20.0f), bm.M(28.0f));
-                drawable.draw(canvas);
+                k00 k00Var = (k00) obj;
+                k00Var.b2.setTranslationX(k00Var.a2.getAnimatedWidth() + cm.M(28.0f));
                 return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final int e() {
-        switch (this.f2) {
             case 1:
+                ((c10) obj).onBackPressed();
+                return;
             case 2:
-                return 3;
-            default:
-                return super.e();
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.f2) {
+                pp4 pp4Var = (pp4) obj;
+                ((Context) pp4Var.b).unregisterReceiver((f10) pp4Var.c);
+                return;
             case 3:
-                if (!dp5.b) {
-                    super.invalidate();
+                f10 f10Var = (f10) obj;
+                if (f10Var.c.a) {
+                    f10Var.a.a.y1(3, false);
                     return;
                 }
                 return;
-            default:
-                super.invalidate();
+            case 4:
+                ((k10) obj).o();
                 return;
-        }
-    }
-
-    @Override
-    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        switch (this.f2) {
-            case 1:
-                InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-                editorInfo.imeOptions &= -1073741825;
-                return onCreateInputConnection;
-            case 2:
-                InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
-                if (((wq8) this.g2).s) {
-                    editorInfo.imeOptions &= -1073741825;
+            case 5:
+                ((y30) obj).n.q1.setVisibility(8);
+                return;
+            case 6:
+                bk6 bk6Var = (bk6) obj;
+                bk6Var.getClass();
+                if (Thread.currentThread() == bk6Var.b) {
+                    bk6Var.e(-1, new xz((byte) 4));
+                    return;
                 }
-                return onCreateInputConnection2;
-            default:
-                return super.onCreateInputConnection(editorInfo);
-        }
-    }
-
-    @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.f2;
-        Object obj = this.g2;
-        switch (b) {
-            case 2:
-                super.onFocusChanged(z, i, rect);
-                ((wq8) obj).j(z);
                 return;
-            case 3:
-                if (z) {
-                    ((f9a) obj).G.p();
-                    bm.g3(new baa(this, (byte) 0), 200L);
+            case 7:
+                ((t80) ((u80) obj).d).j();
+                return;
+            case 8:
+                xd0 xd0Var = (xd0) obj;
+                if (!xd0Var.x) {
+                    xd0Var.x = true;
+                    cba.d(new c(xd0Var, (byte) 13));
+                    return;
                 }
-                super.onFocusChanged(z, i, rect);
                 return;
-            default:
-                super.onFocusChanged(z, i, rect);
+            case 9:
+                xe0 xe0Var = (xe0) obj;
+                xe0Var.b.k3.O(true);
+                xe0Var.g0(true);
                 return;
-        }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.f2) {
-            case 1:
-                super.onSizeChanged(i, i2, i3, i4);
-                postOnAnimation(new vp1(this, (byte) 1));
+            case 10:
+                cg0 cg0Var = (cg0) obj;
+                new vgb(cg0Var.getContext(), cg0Var.b).show();
                 return;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
+            case 11:
+                wm0 wm0Var = (wm0) obj;
+                wm0Var.o = true;
+                wm0Var.d.invalidate();
                 return;
-        }
-    }
-
-    @Override
-    public final boolean onTextContextMenuItem(int i) {
-        ClipData primaryClip;
-        switch (this.f2) {
-            case 2:
-                if (i == 16908322 && (primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip()) != null && primaryClip.getItemCount() == 1 && bm.t(primaryClip.getItemAt(0).getText(), "\n") > 0) {
-                    CharSequence text = primaryClip.getItemAt(0).getText();
-                    ArrayList arrayList = new ArrayList();
-                    StringBuilder sb = new StringBuilder();
-                    for (int i2 = 0; i2 < text.length(); i2++) {
-                        char charAt = text.charAt(i2);
-                        if (charAt == '\n') {
-                            arrayList.add(sb.toString());
-                            sb.setLength(0);
+            case 12:
+                vm0 vm0Var = (vm0) obj;
+                if (!vm0Var.a) {
+                    wm0 wm0Var2 = vm0Var.d;
+                    Bitmap[] bitmapArr = wm0Var2.g;
+                    Canvas[] canvasArr = wm0Var2.h;
+                    wm0Var2.g = wm0Var2.f;
+                    wm0Var2.h = wm0Var2.i;
+                    wm0Var2.f = bitmapArr;
+                    wm0Var2.i = canvasArr;
+                    wm0Var2.k = false;
+                    ea1 ea1Var = wm0Var2.d;
+                    if (ea1Var != null) {
+                        ea1Var.invalidate();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 13:
+                tn0 tn0Var = ((yn0) obj).t;
+                if (tn0Var != null) {
+                    tn0Var.d();
+                    return;
+                }
+                return;
+            case 14:
+                tn0 tn0Var2 = (tn0) obj;
+                tn0Var2.o = (Bitmap) tn0Var2.n.c;
+                tn0Var2.d();
+                return;
+            case 15:
+                do0 do0Var = (do0) obj;
+                int i3 = 0;
+                while (true) {
+                    if (i3 < do0Var.a.getChildCount()) {
+                        View childAt = do0Var.a.getChildAt(i3);
+                        do0Var.a.getClass();
+                        int U = RecyclerView.U(childAt);
+                        if (U < 0) {
+                            i3++;
+                            i2 = U;
                         } else {
-                            sb.append(charAt);
+                            i = childAt.getTop();
+                            i2 = U;
                         }
-                    }
-                    if (!TextUtils.isEmpty(sb)) {
-                        arrayList.add(sb);
-                    }
-                    if (((wq8) this.g2).m(arrayList)) {
-                        return true;
+                    } else {
+                        i = 0;
                     }
                 }
-                return super.onTextContextMenuItem(i);
-            default:
-                return super.onTextContextMenuItem(i);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        byte b = this.f2;
-        Object obj = this.g2;
-        switch (b) {
-            case 2:
-                if (!isEnabled()) {
-                    return false;
+                do0Var.a.k3.O(true);
+                za zaVar = do0Var.a;
+                if (i2 >= 0) {
+                    zaVar.j3.g1(i2, i);
+                    return;
+                } else {
+                    zaVar.j3.g1(0, 0);
+                    return;
                 }
-                if (motionEvent.getAction() == 1) {
-                    ((wq8) obj).l(this);
+            case 16:
+                gb gbVar = ((do0) ((co0) obj).c).f;
+                if (gbVar != null) {
+                    gbVar.d();
+                    return;
                 }
-                return super.onTouchEvent(motionEvent);
-            case 3:
-                if (motionEvent.getAction() == 1 && ((f9a) obj).G.t()) {
-                    bm.g3(new baa(this, (byte) 1), 200L);
-                    return false;
+                return;
+            case 17:
+                ((sp0) obj).a(null);
+                return;
+            case 18:
+                ((vp0) obj).a(null);
+                return;
+            case 19:
+                ((cd5) obj).a(Collections.EMPTY_LIST);
+                return;
+            case 20:
+                ((hr0) obj).invalidateSelf();
+                return;
+            case 21:
+                ((ir0) obj).invalidateSelf();
+                return;
+            case 22:
+                ((kr0) obj).d();
+                return;
+            case 23:
+                xr0 xr0Var = (xr0) obj;
+                cm.r(xr0Var.e0);
+                xr0Var.Q = false;
+                xr0Var.invalidate();
+                return;
+            case 24:
+                ((wr0) obj).invalidateSelf();
+                return;
+            case 25:
+                dt0 dt0Var = (dt0) obj;
+                lxa lxaVar = dt0Var.J;
+                inb inbVar = dt0Var.a;
+                if (inbVar == null) {
+                    str = "";
+                } else {
+                    str = inbVar.E;
                 }
-                return super.onTouchEvent(motionEvent);
+                lxaVar.a(str);
+                return;
+            case 26:
+                ((ot0) obj).f();
+                return;
+            case 27:
+            case 28:
+                ((pt0) obj).c();
+                return;
             default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final ActionMode startActionMode(ActionMode.Callback callback, int i) {
-        switch (this.f2) {
-            case 2:
-                ActionMode startActionMode = super.startActionMode(callback, i);
-                ((wq8) this.g2).h(this, startActionMode);
-                return startActionMode;
-            default:
-                return super.startActionMode(callback, i);
-        }
-    }
-
-    public a00(FrameLayout frameLayout, Context context, cyb cybVar, byte b) {
-        super(context, cybVar);
-        this.f2 = b;
-        this.g2 = frameLayout;
-    }
-
-    @Override
-    public final ActionMode startActionMode(ActionMode.Callback callback) {
-        switch (this.f2) {
-            case 2:
-                ActionMode startActionMode = super.startActionMode(callback);
-                ((wq8) this.g2).h(this, startActionMode);
-                return startActionMode;
-            default:
-                return super.startActionMode(callback);
+                ((qt0) obj).a();
+                return;
         }
     }
 }

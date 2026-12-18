@@ -37,7 +37,7 @@ public final class vc implements Runnable {
 
     @Override
     public final void run() {
-        jp3[] a0;
+        yr3[] a0;
         int i = 0;
         switch (this.a) {
             case 0:
@@ -53,14 +53,14 @@ public final class vc implements Runnable {
                 }
                 return;
             case 2:
-                bm.r(qm.w);
+                cm.r(rm.w);
                 try {
-                    if (qm.r != null) {
-                        for (int i3 = 0; i3 < qm.r.size(); i3++) {
-                            LongSparseArray longSparseArray = (LongSparseArray) qm.r.valueAt(i3);
+                    if (rm.r != null) {
+                        for (int i3 = 0; i3 < rm.r.size(); i3++) {
+                            LongSparseArray longSparseArray = (LongSparseArray) rm.r.valueAt(i3);
                             int i4 = 0;
                             while (i4 < longSparseArray.size()) {
-                                if (!((qm) longSparseArray.valueAt(i4)).a) {
+                                if (!((rm) longSparseArray.valueAt(i4)).a) {
                                     longSparseArray.removeAt(i4);
                                     i4--;
                                 }
@@ -71,15 +71,15 @@ public final class vc implements Runnable {
                     }
                     return;
                 } catch (Exception unused) {
-                    boolean z = o21.a;
+                    boolean z = g31.a;
                     return;
                 }
             case 3:
                 int i5 = AppStartReceiver.a;
-                joa.s();
-                if (joa.r.length() > 0) {
-                    joa.w = true;
-                    joa.x();
+                hwa.s();
+                if (hwa.r.length() > 0) {
+                    hwa.w = true;
+                    hwa.x();
                 }
                 a.w();
                 return;
@@ -87,7 +87,7 @@ public final class vc implements Runnable {
                 Utilities.e.b(new vc((byte) 7));
                 return;
             case 5:
-                boolean z2 = cg4.j;
+                boolean z2 = pj4.j;
                 StringBuilder sb = new StringBuilder();
                 for (Map.Entry<Thread, StackTraceElement[]> entry : Thread.getAllStackTraces().entrySet()) {
                     StackTraceElement[] value = entry.getValue();
@@ -101,9 +101,9 @@ public final class vc implements Runnable {
                     }
                     sb.append("\n\n");
                 }
-                cg4.d("ANR thread dump\n".concat(sb.toString()));
-                cg4.j();
-                cg4.c(false);
+                pj4.d("ANR thread dump\n".concat(sb.toString()));
+                pj4.j();
+                pj4.c(false);
                 return;
             case 6:
                 a.w();
@@ -113,8 +113,8 @@ public final class vc implements Runnable {
                 Context context = a.b;
                 ExecutorService executorService = DictationLid.a;
                 if (context != null) {
-                    for (jp3 jp3Var : DictationAsr.a0()) {
-                        if (DictationAsr.D(jp3Var) && DictationAsr.L(jp3Var)) {
+                    for (yr3 yr3Var : DictationAsr.a0()) {
+                        if (DictationAsr.D(yr3Var) && DictationAsr.L(yr3Var)) {
                             DictationLid.a(context, true, false);
                             return;
                         }
@@ -127,33 +127,33 @@ public final class vc implements Runnable {
                     ((b) a.k()).onRequestPushToken();
                     return;
                 }
-                if (o21.a) {
+                if (g31.a) {
                     a.k();
-                    cg4.b("No valid Google Play Services APK found.");
+                    pj4.b("No valid Google Play Services APK found.");
                 }
-                joa.g = "__NO_GOOGLE_PLAY_SERVICES__";
+                hwa.g = "__NO_GOOGLE_PLAY_SERVICES__";
                 a.k();
                 PushListenerController.sendRegistrationToServer(2, null);
                 return;
             case 9:
-                kq kqVar = ol0.B;
-                if (kqVar != null) {
+                lq lqVar = em0.B;
+                if (lqVar != null) {
                     ArrayList arrayList = null;
-                    while (i < ol0.y) {
-                        if (((Bitmap[]) kqVar.d)[i] != null) {
+                    while (i < em0.y) {
+                        if (((Bitmap[]) lqVar.d)[i] != null) {
                             if (arrayList == null) {
                                 arrayList = new ArrayList();
                             }
-                            arrayList.add(((Bitmap[]) kqVar.d)[i]);
+                            arrayList.add(((Bitmap[]) lqVar.d)[i]);
                         }
-                        ((Bitmap[]) kqVar.d)[i] = null;
-                        ((su5[]) kqVar.c)[i] = null;
+                        ((Bitmap[]) lqVar.d)[i] = null;
+                        ((mz5[]) lqVar.c)[i] = null;
                         i++;
                     }
                     if (arrayList != null) {
-                        Utilities.e.b(new nf(arrayList, (byte) 3));
+                        Utilities.e.b(new of(arrayList, (byte) 3));
                     }
-                    ol0.B = null;
+                    em0.B = null;
                     return;
                 }
                 return;
@@ -166,7 +166,7 @@ public final class vc implements Runnable {
                 ArrayList arrayList2 = new ArrayList();
                 LongSparseArray longSparseArray2 = new LongSparseArray();
                 try {
-                    File file = new File(xf4.A(4), "webhistory.dat");
+                    File file = new File(kj4.A(4), "webhistory.dat");
                     if (file.exists()) {
                         SerializedData serializedData = new SerializedData(file);
                         long readInt64 = serializedData.readInt64(true);
@@ -178,35 +178,35 @@ public final class vc implements Runnable {
                         }
                     }
                 } catch (Exception e) {
-                    cg4.g(e, true);
+                    pj4.g(e, true);
                 }
-                bm.f3(new d40(arrayList2, longSparseArray2, (byte) 29));
+                cm.f3(new m21(arrayList2, longSparseArray2, (byte) 0));
                 return;
             case 13:
                 try {
-                    File file2 = new File(xf4.A(4), "webhistory.dat");
+                    File file2 = new File(kj4.A(4), "webhistory.dat");
                     if (!file2.exists()) {
                         file2.createNewFile();
                     }
-                    long size = k5e.c.size();
+                    long size = cge.c.size();
                     SerializedData serializedData2 = new SerializedData(true);
                     serializedData2.writeInt64(size);
-                    ArrayList arrayList3 = k5e.c;
+                    ArrayList arrayList3 = cge.c;
                     int size2 = arrayList3.size();
                     int i6 = 0;
                     while (i6 < size2) {
                         Object obj2 = arrayList3.get(i6);
                         i6++;
-                        ((w11) obj2).serializeToStream(serializedData2);
+                        ((n21) obj2).serializeToStream(serializedData2);
                     }
                     SerializedData serializedData3 = new SerializedData(serializedData2.length());
                     serializedData3.writeInt64(size);
-                    ArrayList arrayList4 = k5e.c;
+                    ArrayList arrayList4 = cge.c;
                     int size3 = arrayList4.size();
                     while (i < size3) {
                         Object obj3 = arrayList4.get(i);
                         i++;
-                        ((w11) obj3).serializeToStream(serializedData3);
+                        ((n21) obj3).serializeToStream(serializedData3);
                     }
                     try {
                         FileOutputStream fileOutputStream = new FileOutputStream(file2);
@@ -214,19 +214,19 @@ public final class vc implements Runnable {
                         fileOutputStream.close();
                         return;
                     } catch (Exception e2) {
-                        cg4.g(e2, true);
+                        pj4.g(e2, true);
                         return;
                     }
                 } catch (Exception e3) {
-                    cg4.g(e3, true);
+                    pj4.g(e3, true);
                     return;
                 }
             case 14:
-                LaunchActivity launchActivity = LaunchActivity.I1;
+                LaunchActivity launchActivity = LaunchActivity.L1;
                 if (launchActivity != null && !launchActivity.isFinishing()) {
                     Intent intent = new Intent("android.intent.action.VIEW_DOWNLOADS");
                     intent.setFlags(268468224);
-                    LaunchActivity.I1.startActivity(intent);
+                    LaunchActivity.L1.startActivity(intent);
                     return;
                 }
                 return;
@@ -234,8 +234,8 @@ public final class vc implements Runnable {
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", ilc.h(Q.getCurrentAccount()).e());
-                    Q.presentFragment(new gw1(bundle));
+                    bundle.putLong("user_id", ztc.h(Q.getCurrentAccount()).e());
+                    Q.presentFragment(new zw1(bundle));
                     return;
                 }
                 return;
@@ -243,37 +243,37 @@ public final class vc implements Runnable {
                 e Q2 = LaunchActivity.Q();
                 if (Q2 != null) {
                     Bundle bundle2 = new Bundle();
-                    bundle2.putLong("user_id", ilc.h(Q2.getCurrentAccount()).e());
+                    bundle2.putLong("user_id", ztc.h(Q2.getCurrentAccount()).e());
                     bundle2.putInt("chatMode", 1);
-                    Q2.presentFragment(new gw1(bundle2));
+                    Q2.presentFragment(new zw1(bundle2));
                     return;
                 }
                 return;
             case 17:
-                wd9.b(true);
+                rk9.b(true);
                 return;
             case 18:
-                uv7 e4 = uv7.e();
+                v18 e4 = v18.e();
                 Boolean bool = Boolean.TRUE;
                 e4.k(270, Boolean.FALSE, bool, bool);
                 return;
             case 19:
-                int i7 = ChatActivityEnterView.U7;
+                float f = ChatActivityEnterView.j9;
                 return;
             case 20:
-                MediaController.y().A0(0, 0, false, false);
+                MediaController.x().A0(0, 0, false, false);
                 return;
             case 21:
-                MediaController.y().A0(0, 0, false, false);
+                MediaController.x().A0(0, 0, false, false);
                 return;
             case 22:
-                uv7.e().k(102, 512);
+                v18.e().k(102, 512);
                 return;
             case 23:
-                PhotoViewer.r0().A(false, false);
+                PhotoViewer.q0().A(false, false);
                 return;
             case 24:
-                PhotoViewer.r0().A(false, false);
+                PhotoViewer.q0().A(false, false);
                 return;
             case 25:
                 ConnectionsManager.lambda$onProxyError$19();
@@ -283,15 +283,15 @@ public final class vc implements Runnable {
             case 27:
                 return;
             case 28:
-                ecb.y0();
+                xjb.x0();
                 return;
             default:
                 return;
         }
         while (i < 4) {
-            if (ilc.h(i).o()) {
+            if (ztc.h(i).o()) {
                 ConnectionsManager.getInstance(i).resumeNetworkMaybe();
-                Utilities.e.b(new hx2(by2.r(i), (byte) 3));
+                Utilities.e.b(new ly2(gz2.r(i), (byte) 3));
             }
             i++;
         }

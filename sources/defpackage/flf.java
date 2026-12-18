@@ -1,36 +1,14 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.text.Spannable;
 public abstract class flf {
-    public static ref a;
-
-    public static synchronized ujf a(bjf bjfVar) {
-        ujf ujfVar;
-        synchronized (flf.class) {
-            ref refVar = a;
-            if (refVar == null) {
-                refVar = new ref((byte) 2);
-                a = refVar;
-            }
-            ujfVar = (ujf) refVar.c(bjfVar);
-        }
-        return ujfVar;
-    }
-
-    public static boolean b(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, prf prfVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(prfVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(prfVar) != obj && atomicReferenceFieldUpdater.get(prfVar) != obj) {
-                return false;
+    public static void a(Spannable spannable, Object obj, int i, int i2) {
+        Object[] spans;
+        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
+            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
+                spannable.removeSpan(obj2);
             }
         }
-        return true;
-    }
-
-    public static synchronized ujf c() {
-        ujf a2;
-        synchronized (flf.class) {
-            a2 = a(new Object());
-        }
-        return a2;
+        spannable.setSpan(obj, i, i2, 33);
     }
 }

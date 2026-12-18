@@ -1,51 +1,42 @@
 package defpackage;
-
-import android.util.SparseIntArray;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
 public final class kh4 implements Runnable {
     public final byte a;
-    public final oh4 b;
+    public final String b;
+    public final th4 c;
 
-    public kh4(oh4 oh4Var, byte b) {
+    public kh4(String str, th4 th4Var, byte b) {
         this.a = b;
-        this.b = oh4Var;
+        this.b = str;
+        this.c = th4Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = 0;
-        int i2 = 1;
-        oh4 oh4Var = this.b;
+        th4 th4Var = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                oh4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
-                oh4Var.i = a.p();
-                if (o21.a) {
-                    cg4.b("start upload on slow network = " + oh4Var.i);
+                vh4 h = qh4.h(str);
+                h.b();
+                th4 th4Var2 = h.l;
+                if (th4Var2 != null && th4Var2.c == th4Var.c) {
+                    h.l = null;
                 }
-                if (!oh4Var.i) {
-                    i2 = 8;
+                h.b.add(th4Var);
+                h.c();
+                if (h.h) {
+                    qh4.e.cancelRunnable(h.d);
+                    h.g = false;
+                    h.h = false;
                 }
-                while (i < i2) {
-                    oh4Var.d();
-                    i++;
-                }
-                oh4Var.e();
-                return;
-            case 1:
-                SparseIntArray sparseIntArray = oh4Var.p;
-                while (i < sparseIntArray.size()) {
-                    ConnectionsManager.getInstance(oh4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
-                    i++;
-                }
-                return;
-            case 2:
-                oh4Var.q.clear();
+                h.d(1000L);
                 return;
             default:
-                oh4Var.e();
+                vh4 h2 = qh4.h(str);
+                h2.b();
+                h2.l = th4Var;
+                h2.c();
                 return;
         }
     }

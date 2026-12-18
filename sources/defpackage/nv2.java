@@ -1,142 +1,90 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class nv2 {
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public static final String q;
-    public static final String r;
-    public static final String s;
-    public static final String t;
-    public static final String u;
-    public static final String v;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public final z57 a;
-    public final qia b;
-    public final wo8 c;
-    public final wo8 d;
-    public final Bundle e;
-    public final Bundle f;
-    public final hp8 g;
-    public final bv5 h;
-    public final bv5 i;
-    public final MediaSession.Token j;
-    public final li9 k;
+import android.view.View;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class nv2 implements RequestDelegate {
+    public final byte a;
+    public final long b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    static {
-        String str = smc.a;
-        l = "0";
-        m = "1";
-        n = "2";
-        o = "9";
-        p = "e";
-        q = "d";
-        r = "3";
-        s = "4";
-        t = "5";
-        u = "6";
-        v = "b";
-        w = "7";
-        x = "8";
-        y = "c";
+    public nv2(zw1 zw1Var, TLRPC.FileLocation[] fileLocationArr, String str, TLRPC.FileLocation[] fileLocationArr2, long j) {
+        this.a = (byte) 2;
+        this.c = zw1Var;
+        this.d = fileLocationArr;
+        this.e = str;
+        this.f = fileLocationArr2;
+        this.b = j;
     }
 
-    public nv2(z57 z57Var, bv5 bv5Var, bv5 bv5Var2, li9 li9Var, qia qiaVar, wo8 wo8Var, wo8 wo8Var2, Bundle bundle, Bundle bundle2, hp8 hp8Var, MediaSession.Token token) {
-        this.a = z57Var;
-        this.h = bv5Var;
-        this.i = bv5Var2;
-        this.k = li9Var;
-        this.b = qiaVar;
-        this.c = wo8Var;
-        this.d = wo8Var2;
-        this.e = bundle;
-        this.f = bundle2;
-        this.g = hp8Var;
-        this.j = token;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                ((ConferenceCall) obj4).lambda$poll$8((TL_phone.getGroupCallChainBlocks) obj3, this.b, (AtomicBoolean) obj2, (AtomicInteger) obj, tLObject, tL_error);
+                return;
+            case 1:
+                ep7 ep7Var = (ep7) obj4;
+                TLRPC.TL_messages_setChatAvailableReactions tL_messages_setChatAvailableReactions = (TLRPC.TL_messages_setChatAvailableReactions) obj3;
+                mb2 mb2Var = (mb2) obj2;
+                nb2 nb2Var = (nb2) obj;
+                ep7Var.getClass();
+                if (tLObject != null) {
+                    ep7Var.Z3((TLRPC.Updates) tLObject, false);
+                    long j = this.b;
+                    TLRPC.ChatFull N0 = ep7Var.N0(j);
+                    if (N0 != null) {
+                        if (N0 instanceof TLRPC.TL_chatFull) {
+                            N0.flags |= 262144;
+                        }
+                        if (N0 instanceof TLRPC.TL_channelFull) {
+                            N0.flags |= 1073741824;
+                        }
+                        N0.available_reactions = tL_messages_setChatAvailableReactions.available_reactions;
+                        ep7Var.getMessagesStorage().S1(N0, false);
+                    }
+                    cm.f3(new xn6(ep7Var, mb2Var, j, (byte) 6));
+                    return;
+                }
+                cm.f3(new kg7(nb2Var, tL_error, (byte) 19));
+                return;
+            case 2:
+                cm.f3(new u17(tL_error, (zw1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
+                return;
+            default:
+                cm.f3(new qo1((lob) obj4, tLObject, this.b, (View) obj3, (job) obj2, (ep7) obj, (byte) 6));
+                return;
+        }
     }
 
-    public final Bundle a(int i) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(l, 1011001300);
-        bundle.putBinder(m, this.a);
-        bundle.putParcelable(n, null);
-        bv5 bv5Var = this.h;
-        boolean isEmpty = bv5Var.isEmpty();
-        String str = o;
-        if (!isEmpty) {
-            ArrayList<? extends Parcelable> arrayList = new ArrayList<>(bv5Var.size());
-            int size = bv5Var.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = bv5Var.get(i2);
-                i2++;
-                arrayList.add(((np2) obj).j(i));
-            }
-            bundle.putParcelableArrayList(str, arrayList);
-        }
-        bv5 bv5Var2 = this.i;
-        if (!bv5Var2.isEmpty()) {
-            if (i >= 7) {
-                ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>(bv5Var2.size());
-                int size2 = bv5Var2.size();
-                int i3 = 0;
-                while (i3 < size2) {
-                    Object obj2 = bv5Var2.get(i3);
-                    i3++;
-                    arrayList2.add(((np2) obj2).j(i));
-                }
-                bundle.putParcelableArrayList(p, arrayList2);
-            } else {
-                li9 f = np2.f(bv5Var2);
-                ArrayList<? extends Parcelable> arrayList3 = new ArrayList<>(f.d);
-                zu5 listIterator = f.listIterator(0);
-                while (listIterator.hasNext()) {
-                    arrayList3.add(((np2) listIterator.next()).j(i));
-                }
-                bundle.putParcelableArrayList(str, arrayList3);
-            }
-        }
-        li9 li9Var = this.k;
-        if (!li9Var.isEmpty()) {
-            ArrayList<? extends Parcelable> arrayList4 = new ArrayList<>(li9Var.d);
-            zu5 listIterator2 = li9Var.listIterator(0);
-            while (listIterator2.hasNext()) {
-                arrayList4.add(((np2) listIterator2.next()).j(i));
-            }
-            bundle.putParcelableArrayList(q, arrayList4);
-        }
-        qia qiaVar = this.b;
-        qiaVar.getClass();
-        Bundle bundle2 = new Bundle();
-        ArrayList<? extends Parcelable> arrayList5 = new ArrayList<>();
-        fkc n2 = qiaVar.a.n();
-        while (n2.hasNext()) {
-            arrayList5.add(((pia) n2.next()).a());
-        }
-        bundle2.putParcelableArrayList(qia.c, arrayList5);
-        bundle.putBundle(r, bundle2);
-        String str2 = s;
-        wo8 wo8Var = this.c;
-        bundle.putBundle(str2, wo8Var.b());
-        String str3 = t;
-        wo8 wo8Var2 = this.d;
-        bundle.putBundle(str3, wo8Var2.b());
-        bundle.putBundle(u, this.e);
-        bundle.putBundle(v, this.f);
-        bundle.putBundle(w, this.g.e(a5f.a(wo8Var, wo8Var2), false, false).f(i));
-        bundle.putInt(x, 10);
-        MediaSession.Token token = this.j;
-        if (token != null) {
-            bundle.putParcelable(y, token);
-        }
-        return bundle;
+    public nv2(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+    }
+
+    public nv2(ConferenceCall conferenceCall, TL_phone.getGroupCallChainBlocks getgroupcallchainblocks, long j, AtomicBoolean atomicBoolean, AtomicInteger atomicInteger) {
+        this.a = (byte) 0;
+        this.c = conferenceCall;
+        this.d = getgroupcallchainblocks;
+        this.b = j;
+        this.e = atomicBoolean;
+        this.f = atomicInteger;
     }
 }

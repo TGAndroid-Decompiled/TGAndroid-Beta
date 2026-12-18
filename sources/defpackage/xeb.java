@@ -1,28 +1,26 @@
 package defpackage;
+public final class xeb implements Runnable {
+    public final byte a;
+    public final yeb b;
+    public final long c;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
-public final class xeb implements TextWatcher {
-    public final NumberTextView a;
-    public final web b;
-
-    public xeb(NumberTextView numberTextView, web webVar) {
-        this.a = numberTextView;
-        this.b = webVar;
+    public xeb(yeb yebVar, long j, byte b) {
+        this.a = b;
+        this.b = yebVar;
+        this.c = j;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void run() {
+        byte b = this.a;
+        yeb yebVar = this.b;
+        switch (b) {
+            case 0:
+                yebVar.q.c0(yebVar.b, yebVar.c, this.c, true, true, yebVar.n);
+                return;
+            default:
+                yebVar.q.c0(yebVar.b, yebVar.c, this.c, true, true, yebVar.n);
+                return;
+        }
     }
 }

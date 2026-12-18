@@ -1,10 +1,20 @@
 package defpackage;
-public abstract class cub implements Runnable {
-    public long a;
-    public boolean b;
 
-    public cub(long j, boolean z) {
-        this.a = j;
-        this.b = z;
+import android.content.Context;
+public final class cub extends yt5 {
+    public final kub a;
+
+    public cub(kub kubVar, Context context) {
+        super(context);
+        this.a = kubVar;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        u40 u40Var = this.a.J0;
+        if (u40Var != null) {
+            u40Var.m();
+        }
     }
 }

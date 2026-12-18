@@ -1,84 +1,51 @@
 package defpackage;
+public final class np9 extends e06 {
+    public static final np9 n;
+    public final transient g58 e;
+    public final transient int f;
+    public transient d06 h;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class np9 implements v22 {
-    public final b32 a;
-    public final wp9 b;
-
-    public np9(wp9 wp9Var, b32 b32Var) {
-        this.b = wp9Var;
-        this.a = b32Var;
+    static {
+        ?? obj = new Object();
+        obj.d(3);
+        n = new np9(obj);
     }
 
-    @Override
-    public final void A(p1 p1Var) {
-        uv7.f(this.b.getCurrentAccount()).d(p1Var);
-    }
-
-    @Override
-    public final void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        b32 b32Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
-        wp9 wp9Var = this.b;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            mr9 mr9Var = wp9Var.Q;
-            wl0 wl0Var = mr9Var.k4;
-            mr9Var.k4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof wu6) {
-                    mr9 mr9Var2 = wp9Var.Q;
-                    if (wl0Var != null) {
-                        mr9Var2.W1(wl0Var, (wu6) obj);
-                    } else {
-                        mr9Var2.h2((wu6) obj);
-                    }
-                } else {
-                    i4++;
-                }
+    public np9(g58 g58Var) {
+        this.e = g58Var;
+        long j = 0;
+        int i = 0;
+        while (true) {
+            int i2 = g58Var.c;
+            if (i < i2) {
+                nif.j(i, i2);
+                j += g58Var.b[i];
+                i++;
+            } else {
+                this.f = bcf.e(j);
+                return;
             }
         }
-        wp9Var.Q.k4 = null;
-        b32Var.W(true);
     }
 
     @Override
-    public final boolean U1() {
-        return false;
+    public final boolean m() {
+        throw null;
     }
 
     @Override
-    public final boolean V() {
-        return false;
+    public final g06 o() {
+        d06 d06Var = this.h;
+        if (d06Var == null) {
+            d06 d06Var2 = new d06(this, (byte) 1);
+            this.h = d06Var2;
+            return d06Var2;
+        }
+        return d06Var;
     }
 
     @Override
-    public final void B0() {
-    }
-
-    @Override
-    public final void M0() {
-    }
-
-    @Override
-    public final void T0(Object obj) {
-    }
-
-    @Override
-    public final void i1(TLRPC.User user) {
-    }
-
-    @Override
-    public final void V0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public final int size() {
+        return this.f;
     }
 }

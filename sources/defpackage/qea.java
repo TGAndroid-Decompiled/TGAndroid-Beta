@@ -1,34 +1,60 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class qea implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.SecretMediaViewer;
+public final class qea extends AnimatorListenerAdapter {
     public final byte a;
-    public final tga b;
-    public final long c;
-    public final ArrayList d;
+    public final wr8 b;
 
-    public qea(tga tgaVar, long j, ArrayList arrayList, byte b) {
+    public qea(wr8 wr8Var, byte b) {
         this.a = b;
-        this.b = tgaVar;
-        this.c = j;
-        this.d = arrayList;
+        this.b = wr8Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        tga tgaVar = this.b;
+        wr8 wr8Var = this.b;
         switch (b) {
             case 0:
-                tgaVar.getMessagesController().t3(arrayList, j);
-                return;
-            case 1:
-                tgaVar.getMessagesController().t3(arrayList, j);
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) wr8Var.b;
+                secretMediaViewer.b0.getNextView().setText((CharSequence) null);
+                tr8 tr8Var = secretMediaViewer.c0;
+                tr8Var.o0 = false;
+                if (tr8Var.p0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) tr8Var.r0.getLayoutParams()).topMargin = tr8Var.p0;
+                    tr8Var.p0 = -1;
+                    tr8Var.requestLayout();
+                    return;
+                }
                 return;
             default:
-                tgaVar.getMessagesController().t3(arrayList, j);
+                ((SecretMediaViewer) wr8Var.b).b0.setTranslationY(0.0f);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                tr8 tr8Var = ((SecretMediaViewer) this.b.b).c0;
+                Method method = tr8Var.i0;
+                if (method != null) {
+                    try {
+                        method.invoke(tr8Var, null);
+                        return;
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
                 return;
         }
     }

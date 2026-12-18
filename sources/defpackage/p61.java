@@ -1,42 +1,106 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Arrays;
-public final class p61 extends v28 implements Serializable {
-    public final fw4 a;
-    public final v28 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class p61 implements RequestDelegate {
+    public final byte a;
+    public final r61 b;
 
-    public p61(fw4 fw4Var, v28 v28Var) {
-        this.a = fw4Var;
-        this.b = v28Var;
+    public p61(r61 r61Var, byte b) {
+        this.a = b;
+        this.b = r61Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        fw4 fw4Var = this.a;
-        return this.b.compare(fw4Var.apply(obj), fw4Var.apply(obj2));
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof p61) {
-                p61 p61Var = (p61) obj;
-                if (this.a.equals(p61Var.a) && this.b.equals(p61Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final r61 r61Var = this.b;
+        switch (b) {
+            case 0:
+                cm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        r61 r61Var2 = r61Var;
+                        switch (b2) {
+                            case 0:
+                                int i = r61Var2.a;
+                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
+                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
+                                    r61Var2.b.add(tL_businessChatLink);
+                                    v18.f(i).k(128, new Object[0]);
+                                    v18.f(i).k(129, tL_businessChatLink);
+                                    r61Var2.f();
+                                    return;
+                                }
+                                return;
+                            default:
+                                ArrayList arrayList = r61Var2.b;
+                                int i2 = r61Var2.a;
+                                if (tLObject2 instanceof TL_account.businessChatLinks) {
+                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
+                                    arrayList.clear();
+                                    arrayList.addAll(businesschatlinks.links);
+                                    ep7.s1(i2).k4(businesschatlinks.users, false);
+                                    ep7.s1(i2).d4(businesschatlinks.chats, false);
+                                    sr7.a0(i2).q1(businesschatlinks.users, businesschatlinks.chats, true, true);
+                                    v18.f(i2).k(128, new Object[0]);
+                                    r61Var2.f();
+                                } else {
+                                    pj4.g(new RuntimeException("Unexpected response from server!"), true);
+                                }
+                                r61Var2.c = false;
+                                r61Var2.d = true;
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                cm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        r61 r61Var2 = r61Var;
+                        switch (b2) {
+                            case 0:
+                                int i = r61Var2.a;
+                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
+                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
+                                    r61Var2.b.add(tL_businessChatLink);
+                                    v18.f(i).k(128, new Object[0]);
+                                    v18.f(i).k(129, tL_businessChatLink);
+                                    r61Var2.f();
+                                    return;
+                                }
+                                return;
+                            default:
+                                ArrayList arrayList = r61Var2.b;
+                                int i2 = r61Var2.a;
+                                if (tLObject2 instanceof TL_account.businessChatLinks) {
+                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
+                                    arrayList.clear();
+                                    arrayList.addAll(businesschatlinks.links);
+                                    ep7.s1(i2).k4(businesschatlinks.users, false);
+                                    ep7.s1(i2).d4(businesschatlinks.chats, false);
+                                    sr7.a0(i2).q1(businesschatlinks.users, businesschatlinks.chats, true, true);
+                                    v18.f(i2).k(128, new Object[0]);
+                                    r61Var2.f();
+                                } else {
+                                    pj4.g(new RuntimeException("Unexpected response from server!"), true);
+                                }
+                                r61Var2.c = false;
+                                r61Var2.d = true;
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        return this.b + ".onResultOf(" + this.a + ")";
     }
 }

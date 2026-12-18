@@ -1,19 +1,32 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class q6d {
-    public final pnc a;
-    public int b;
-    public Bitmap c;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class q6d implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final TLRPC.Updates c;
+    public final long d;
 
-    public q6d(byte b) {
+    public q6d(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = updates;
+        this.d = j;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        TLRPC.Updates updates = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
-            case 1:
-                this.a = new Object();
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$49(updates, j);
                 return;
             default:
-                this.a = new Object();
-                this.b = -1;
+                voIPService.lambda$startConferenceGroupCall$41(updates, j);
                 return;
         }
     }

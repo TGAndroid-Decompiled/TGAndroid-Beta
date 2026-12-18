@@ -1,33 +1,32 @@
 package defpackage;
-public final class cj0 {
-    public static final String b;
-    public static final String c;
-    public static final cj0 d;
-    public static final cj0 e;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class cj0 extends c4 {
+    public static final Parcelable.Creator<cj0> CREATOR = new ird((byte) 22);
     public final boolean a;
 
-    static {
-        w41 w41Var = mvb.c;
-        b = "\u200e";
-        c = "\u200f";
-        d = new cj0(false);
-        e = new cj0(true);
-    }
-
     public cj0(boolean z) {
-        w41 w41Var = mvb.a;
         this.a = z;
     }
 
-    public static int a(java.lang.CharSequence r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cj0.a(java.lang.CharSequence):int");
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof cj0) || this.a != ((cj0) obj).a) {
+            return false;
+        }
+        return true;
     }
 
-    public static int b(java.lang.CharSequence r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cj0.b(java.lang.CharSequence):int");
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
-    public final android.text.SpannableStringBuilder c(java.lang.CharSequence r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cj0.c(java.lang.CharSequence):android.text.SpannableStringBuilder");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        hkf.s(parcel, r);
     }
 }

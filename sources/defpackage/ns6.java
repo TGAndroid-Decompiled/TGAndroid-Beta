@@ -1,37 +1,37 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ns6 implements Comparable {
-    public final long a;
-    public final long b;
-    public final long c;
+import android.os.Bundle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ns6 implements RequestDelegate {
+    public final byte a;
+    public final ys6 b;
+    public final Bundle c;
 
-    public ns6(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public ns6(ys6 ys6Var, Bundle bundle, byte b) {
+        this.a = b;
+        this.b = ys6Var;
+        this.c = bundle;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((ns6) obj).a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                ys6 ys6Var = this.b;
+                if (tLObject != null) {
+                    cm.f3(new qs6(ys6Var, this.c, tLObject, (byte) 0));
+                    return;
+                } else if (tL_error != null && tL_error.text != null) {
+                    cm.f3(new ps6(ys6Var, tL_error, (byte) 1));
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                cm.f3(new yf5(this.b, tL_error, this.c, tLObject, (byte) 19));
+                return;
         }
-        if (!(obj instanceof ns6)) {
-            return false;
-        }
-        ns6 ns6Var = (ns6) obj;
-        if (this.a == ns6Var.a && this.b == ns6Var.b && this.c == ns6Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
     }
 }

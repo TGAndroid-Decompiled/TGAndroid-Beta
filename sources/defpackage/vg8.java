@@ -1,4 +1,9 @@
 package defpackage;
-public interface vg8 {
-    void d(wg8 wg8Var);
+public final class vg8 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
 }

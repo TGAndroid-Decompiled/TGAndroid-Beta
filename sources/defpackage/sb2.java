@@ -1,87 +1,65 @@
 package defpackage;
 
+import android.app.Activity;
+import android.text.SpannableString;
 import android.view.View;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import org.telegram.tgnet.TLRPC;
-public final class sb2 extends fg9 {
-    public final tb2 c;
+import org.telegram.tgnet.tl.TL_stars;
+public final class sb2 extends iia {
+    public boolean i2;
+    public final ub2 j2;
 
-    public sb2(tb2 tb2Var) {
-        this.c = tb2Var;
+    public sb2(ub2 ub2Var, ub2 ub2Var2, Activity activity, f6c f6cVar, int i) {
+        super(ub2Var2, activity, false, null, 6, false, f6cVar, 16, i);
+        this.j2 = ub2Var;
+        this.i2 = true;
+        setDrawBackground(false);
     }
 
     @Override
-    public final boolean D(hh9 hh9Var) {
-        if (hh9Var.f == 1) {
-            return true;
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        ub2 ub2Var = this.j2;
+        int i = ub2Var.R;
+        ArrayList arrayList = ub2Var.M;
+        LinkedHashMap linkedHashMap = ub2Var.L;
+        if (linkedHashMap.containsKey(l)) {
+            arrayList.remove(l);
+            cn cnVar = (cn) linkedHashMap.remove(l);
+            cnVar.setRemoved(new e02(this, cnVar, (byte) 23));
+            ub2Var.j0(cnVar);
+            ub2Var.b.w(l, true);
+            ub2Var.l0(false);
+        } else if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
+            d51.b0(ub2Var).t(on6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
+        } else {
+            try {
+                int editTextSelectionEnd = ub2Var.h.getEditTextSelectionEnd();
+                SpannableString spannableString = new SpannableString("b");
+                cn e = yk9.e(document, l, ub2Var.h.getFontMetricsInt());
+                e.cacheType = rm.f();
+                e.setAdded();
+                arrayList.add(dff.b(editTextSelectionEnd, 0, arrayList.size()), l);
+                linkedHashMap.put(l, e);
+                spannableString.setSpan(e, 0, spannableString.length(), 33);
+                ub2Var.h.getText().insert(editTextSelectionEnd, spannableString);
+                ub2Var.h.setSelection(editTextSelectionEnd + spannableString.length());
+                ub2Var.b.w(l, true);
+                ub2Var.l0(true);
+                ub2Var.j0(e);
+            } catch (Exception e2) {
+                pj4.g(e2, true);
+            }
         }
-        return false;
     }
 
     @Override
-    public final int b() {
-        return this.c.j3.O.size() + 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.i2) {
+            this.i2 = false;
+            this.j2.b.q(null);
         }
-        if (i <= this.c.j3.O.size()) {
-            return 1;
-        }
-        return 2;
-    }
-
-    @Override
-    public final void t(hh9 hh9Var, int i) {
-        tb2 tb2Var = this.c;
-        ub2 ub2Var = tb2Var.j3;
-        int i2 = hh9Var.f;
-        View view = hh9Var.a;
-        if (i2 != 0) {
-            boolean z = true;
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    ((qvb) view).setText(ki6.M0(2131743201, null));
-                    return;
-                }
-                return;
-            }
-            TLRPC.TL_username tL_username = (TLRPC.TL_username) ub2Var.O.get(i - 1);
-            eg1 eg1Var = (eg1) view;
-            if (eg1Var.I) {
-                ub2Var.P = null;
-            }
-            if (i >= ub2Var.O.size()) {
-                z = false;
-            }
-            eg1Var.a(tL_username, z, false, 0L);
-            if (tL_username != null && tL_username.editable) {
-                ub2Var.P = eg1Var;
-                return;
-            }
-            return;
-        }
-        yl5 yl5Var = (yl5) view;
-        izb.h(gyb.X5, tb2Var.o2, yl5Var);
-        yl5Var.setText(ki6.M0(2131743202, null));
-    }
-
-    @Override
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        tb2 tb2Var = this.c;
-        cyb cybVar = tb2Var.o2;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return new hh9(new qvb(12, cybVar, tb2Var.getContext()));
-            }
-            return new hh9(new ag1(this, tb2Var.getContext(), cybVar));
-        }
-        return new hh9(new yl5(tb2Var.getContext(), cybVar));
     }
 }

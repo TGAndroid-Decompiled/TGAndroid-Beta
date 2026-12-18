@@ -1,5 +1,52 @@
 package defpackage;
-public abstract class psd {
-    public static final float[][] a = {new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 33.0f, 3.8f, 1.0f, -1.0f, 1.0f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 27.0f, 0.79f, 23.0f, 0.86f, 33.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 2.0f, 3.0f}, new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 18.0f, 3.8f, 1.0f, -1.0f, 1.2f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 13.0f, 0.79f, 11.0f, 0.86f, 16.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 1.0f, 1.5f}};
-    public static final float[] b = {20.0f, 10.0f, 17.5f, 6.0f, 85.0f, 55.0f, 26.0f, 50.0f, 40.0f, 5.0f, 7.0f, 9.0f, 33.0f, 46.0f, 24.0f, 0.0f, 30.0f, 45.0f, 67.0f, 15.0f, 70.0f, 139.0f, 100.0f, 61.0f, 193.0f, 4.0f, 2.0f, 100.0f, 55.0f, 0.3f, 100.0f, 30.0f, 1.5f, 2.5f, 0.0f, 1.0f, 1.3f, 200.0f, 0.7f, 207.0f, 0.0f, 0.0f, 3.5f, 0.0f, 1.5f, 2.5f, 34.0f, 27.0f, 360.0f, 780.0f, 1.1f, 920.0f, 1.0f, 10.0f};
+
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
+public final class psd extends frd implements wa5, xa5 {
+    public static final g36 l = usd.a;
+    public final Context c;
+    public final yo9 d;
+    public final g36 e;
+    public final Set f;
+    public final wk4 i;
+    public f2b j;
+    public dsd k;
+
+    public psd(Context context, yo9 yo9Var, wk4 wk4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = yo9Var;
+        this.i = wk4Var;
+        this.f = (Set) wk4Var.b;
+        this.e = l;
+    }
+
+    @Override
+    public final void U(jtd jtdVar) {
+        this.d.post(new a15((Object) this, (Object) jtdVar, false, (byte) 16));
+    }
+
+    @Override
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
+    }
+
+    @Override
+    public final void onConnectionFailed(sw2 sw2Var) {
+        this.k.b(sw2Var);
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        dsd dsdVar = this.k;
+        bsd bsdVar = (bsd) dsdVar.f.s.get(dsdVar.b);
+        if (bsdVar != null) {
+            if (bsdVar.k) {
+                bsdVar.k(new sw2(17, null, null));
+            } else {
+                bsdVar.onConnectionSuspended(i);
+            }
+        }
+    }
 }

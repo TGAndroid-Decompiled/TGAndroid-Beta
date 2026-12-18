@@ -1,23 +1,15 @@
 package defpackage;
+public final class kba implements Runnable {
+    public final byte a;
+    public final nba b;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class kba extends q31 {
-    public int c;
+    public kba(nba nbaVar, byte b) {
+        this.a = b;
+        this.b = nbaVar;
+    }
 
     @Override
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            int themedColor = getThemedColor(gyb.qj);
-            mf0 mf0Var = this.a;
-            if (mf0Var != null && themedColor != this.c) {
-                this.c = themedColor;
-                mf0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-            }
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kba.run():void");
     }
 }

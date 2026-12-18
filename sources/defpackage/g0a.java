@@ -1,59 +1,51 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class g0a implements VideoSink {
-    public volatile hn8 a;
-    public volatile uwc b;
-    public volatile int c;
-    public volatile int d;
-    public volatile long e;
-    public final du9 f = new du9(this, (byte) 9);
-    public final j0a h;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class g0a extends yz9 {
+    public final Paint c0;
 
-    public g0a(j0a j0aVar) {
-        this.h = j0aVar;
-    }
-
-    public final boolean a(long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (this.e < j) {
-            if (elapsedRealtime - j >= 700) {
-                return false;
-            }
-            return true;
-        } else if (elapsedRealtime - this.e >= 5000) {
-            return false;
-        } else {
-            return true;
-        }
+    public g0a(d1a d1aVar, Rect rect, int i) {
+        super(d1aVar, rect, i);
+        this.c0 = new Paint(1);
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.e > 5000) {
-            z = true;
+    public final int J() {
+        Rect rect = this.b;
+        return cm.M(12.0f) + rect.top + rect.bottom;
+    }
+
+    @Override
+    public final int L() {
+        return cm.M(32.0f);
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        int i;
+        d1a d1aVar = this.a;
+        int i2 = d1aVar.C;
+        int i3 = d1aVar.S;
+        int i4 = i2 + i3 + d1aVar.T;
+        Rect rect = this.b;
+        int i5 = rect.left;
+        int i6 = (i4 - i5) - rect.right;
+        int i7 = i6 / 2;
+        float f = (((i6 - i7) / 2.0f) - i3) + i5;
+        float M = (cm.M(12.0f) - cm.M(1.0f)) / 2.0f;
+        if (d1aVar.D()) {
+            i = j6c.fl;
         } else {
-            z = false;
+            i = j6c.el;
         }
-        this.e = elapsedRealtime;
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
-            this.c = rotatedWidth;
-            this.d = rotatedHeight;
-            bm.f3(this.f);
-        }
-        hn8 hn8Var = this.a;
-        uwc uwcVar = this.b;
-        if (hn8Var != null) {
-            hn8Var.onFrame(videoFrame);
-        }
-        if (uwcVar != null) {
-            uwcVar.onFrame(videoFrame);
-        }
+        int u0 = j6c.u0(i, d1aVar.D);
+        Paint paint = this.c0;
+        paint.setColor(u0);
+        RectF rectF = cm.P;
+        rectF.set(f, M, i7 + f, cm.M(1.0f) + M);
+        canvas.drawRoundRect(rectF, cm.M(0.5f), cm.M(0.5f), paint);
     }
 }

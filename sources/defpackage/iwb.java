@@ -1,6 +1,10 @@
 package defpackage;
 
 import java.util.ArrayList;
-public interface iwb extends qwb {
-    void j(ArrayList arrayList);
+public final class iwb {
+    public final ArrayList a;
+
+    public iwb(ArrayList arrayList) {
+        this.a = arrayList;
+    }
 }

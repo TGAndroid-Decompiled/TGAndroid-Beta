@@ -1,27 +1,16 @@
 package defpackage;
+
+import java.util.LinkedHashSet;
 public final class rk4 {
-    public long a;
-    public int b;
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final spa a;
+    public final xz4 b;
+    public final vz4 c;
 
-    public rk4(int i, long j) {
-        this.a = j;
-        this.b = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && rk4.class == obj.getClass()) {
-            rk4 rk4Var = (rk4) obj;
-            if (this.a == rk4Var.a && this.b == rk4Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
+    public rk4(spa spaVar, xz4 xz4Var, vz4 vz4Var) {
+        this.a = spaVar;
+        this.b = xz4Var;
+        this.c = vz4Var;
     }
 }

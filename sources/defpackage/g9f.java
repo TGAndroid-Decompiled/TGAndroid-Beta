@@ -1,51 +1,67 @@
 package defpackage;
-public abstract class g9f {
-    public static void a(ck9 ck9Var, cyb cybVar) {
-        boolean o;
-        if (cybVar != null) {
-            o = cybVar.a();
-        } else {
-            o = gyb.I.o();
-        }
-        ck9Var.p(gyb.u0(gyb.xi, cybVar), o);
+public final class g9f extends dse {
+    private static final g9f zzb;
+    private int zzd;
+    private int zze;
+    private int zzg;
+    private int zzi;
+    private String zzf = "";
+    private String zzh = "";
+
+    static {
+        g9f g9fVar = new g9f();
+        zzb = g9fVar;
+        dse.k(g9f.class, g9fVar);
     }
 
-    public static int b(wl0 wl0Var) {
-        int i = 0;
-        if (wl0Var == null) {
-            return 0;
-        }
-        int c = c(wl0Var);
-        int max = Math.max(0, wl0Var.c);
-        if (max > 0) {
-            i = bm.M(ds1.l(max, 1, 24, 28));
-        }
-        return c + i;
+    public static void n(g9f g9fVar, String str) {
+        g9fVar.zzd |= 8;
+        g9fVar.zzh = str;
     }
 
-    public static int c(wl0 wl0Var) {
-        int size;
-        if (wl0Var == null) {
-            size = 0;
-        } else {
-            size = wl0Var.k.size();
-        }
-        if (size <= 0) {
-            return 0;
-        }
-        return bm.M(((size - 1) << 4) + 12);
+    public static void o(g9f g9fVar, String str) {
+        str.getClass();
+        g9fVar.zzd |= 2;
+        g9fVar.zzf = str;
     }
 
-    public static int d(wl0 wl0Var) {
-        int size;
-        if (wl0Var == null) {
-            size = 0;
-        } else {
-            size = wl0Var.k.size();
+    public static void p(g9f g9fVar, int i) {
+        g9fVar.zzd |= 16;
+        g9fVar.zzi = i;
+    }
+
+    public static void q(g9f g9fVar, int i) {
+        g9fVar.zzg = mke.c(i);
+        g9fVar.zzd |= 4;
+    }
+
+    public static void r(g9f g9fVar, int i) {
+        g9fVar.zzd |= 1;
+        g9fVar.zze = i;
+    }
+
+    public static n8f s() {
+        return (n8f) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new fqe(zzb);
+                }
+                return new g9f();
+            }
+            return new v0f(zzb, "\u0004\u0005\u0000\u0001\u0001\u0007\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001\u0004᠌\u0002\u0005ဈ\u0003\u0007င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", yge.d, "zzh", "zzi"});
         }
-        if (size <= 0) {
-            return 0;
-        }
-        return bm.M(((size - 1) << 4) + 8);
+        return (byte) 1;
     }
 }

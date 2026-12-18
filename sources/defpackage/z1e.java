@@ -1,126 +1,65 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public final class z1e extends bqd implements k2e, RandomAccess {
-    public final ArrayList b;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class z1e extends q3e {
+    public final byte r;
+    public final double s;
+    public final tp9 t;
 
-    static {
-        new z1e(10).a = false;
-    }
-
-    public z1e(int i) {
-        this(new ArrayList(i));
+    public z1e(tp9 tp9Var, double d, byte b) {
+        super(tp9Var, false);
+        this.r = b;
+        this.t = tp9Var;
+        this.s = d;
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        h();
-        if (collection instanceof k2e) {
-            collection = ((k2e) collection).c();
+    public final void n() {
+        byte b = this.r;
+        double d = this.s;
+        tp9 tp9Var = this.t;
+        switch (b) {
+            case 0:
+                ezd ezdVar = tp9Var.c;
+                lzd o = o();
+                ezdVar.getClass();
+                if (!Double.isInfinite(d) && !Double.isNaN(d)) {
+                    JSONObject jSONObject = new JSONObject();
+                    long l = ezdVar.l();
+                    try {
+                        jSONObject.put("requestId", l);
+                        jSONObject.put("type", "SET_VOLUME");
+                        jSONObject.put("mediaSessionId", ezdVar.p());
+                        JSONObject jSONObject2 = new JSONObject();
+                        jSONObject2.put("level", d);
+                        jSONObject.put("volume", jSONObject2);
+                    } catch (JSONException unused) {
+                    }
+                    ezdVar.n(l, jSONObject.toString());
+                    ezdVar.n.a(l, o);
+                    return;
+                }
+                throw new IllegalArgumentException("Volume cannot be " + d);
+            default:
+                ezd ezdVar2 = tp9Var.c;
+                lzd o2 = o();
+                if (ezdVar2.f != null) {
+                    JSONObject jSONObject3 = new JSONObject();
+                    long l2 = ezdVar2.l();
+                    try {
+                        jSONObject3.put("requestId", l2);
+                        jSONObject3.put("type", "SET_PLAYBACK_RATE");
+                        jSONObject3.put("playbackRate", d);
+                        mif.i(ezdVar2.f, "mediaStatus should not be null");
+                        jSONObject3.put("mediaSessionId", ezdVar2.f.b);
+                    } catch (JSONException unused2) {
+                    }
+                    ezdVar2.n(l2, jSONObject3.toString());
+                    ezdVar2.u.a(l2, o2);
+                    return;
+                }
+                throw new Exception();
         }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
-    }
-
-    @Override
-    public final List c() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    @Override
-    public final void clear() {
-        h();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final i0e f(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new z1e(arrayList2);
-        }
-        ld8.h();
-        return null;
-    }
-
-    @Override
-    public final k2e g() {
-        if (this.a) {
-            return new zee(this);
-        }
-        return this;
-    }
-
-    @Override
-    public final java.lang.Object get(int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z1e.get(int):java.lang.Object");
-    }
-
-    @Override
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
-        }
-        if (remove instanceof atd) {
-            atd atdVar = (atd) remove;
-            Charset charset = azd.a;
-            if (atdVar.size() == 0) {
-                return "";
-            }
-            return new String(atdVar.b, atdVar.h(), atdVar.size(), charset);
-        }
-        return new String((byte[]) remove, azd.a);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
-        }
-        if (obj2 instanceof atd) {
-            atd atdVar = (atd) obj2;
-            Charset charset = azd.a;
-            if (atdVar.size() == 0) {
-                return "";
-            }
-            return new String(atdVar.b, atdVar.h(), atdVar.size(), charset);
-        }
-        return new String((byte[]) obj2, azd.a);
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
-    }
-
-    public z1e(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
     }
 }

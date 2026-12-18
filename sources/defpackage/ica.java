@@ -1,335 +1,183 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableStringBuilder;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.Scroller;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
-public abstract class ica extends View {
-    public float E;
-    public ArrayList F;
-    public ArrayList G;
-    public ArrayList H;
-    public GradientDrawable I;
-    public GestureDetector J;
-    public float K;
-    public int L;
-    public boolean M;
-    public ValueAnimator N;
-    public int a;
-    public int b;
-    public int c;
-    public Scroller d;
-    public float e;
-    public float f;
-    public float h;
-    public int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public int x;
-    public float y;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public class ica {
+    public hca a;
+    public ArrayList k;
+    public ArrayList l;
+    public String n;
+    public final boolean o;
+    public ArrayList q;
+    public HashMap r;
+    public final ArrayList b = new ArrayList();
+    public String c = null;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final cu6 f = new cu6();
+    public final ArrayList g = new ArrayList();
+    public final cu6 h = new cu6();
+    public final cu6 i = new cu6();
+    public final ArrayList j = new ArrayList();
+    public final int m = ztc.w0;
+    public boolean p = true;
+    public boolean s = false;
 
-    public static void a(SpannableStringBuilder spannableStringBuilder, TL_stories.StoryViews storyViews, boolean z) {
-        int i;
-        String str;
-        if (storyViews == null) {
-            i = 0;
-        } else {
-            i = storyViews.views_count;
-        }
-        if (i > 0) {
-            spannableStringBuilder.append("d");
-            spannableStringBuilder.setSpan(new ip2(2131232434, 0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-            spannableStringBuilder.append(" ").append((CharSequence) bm.p0(i, 0));
-            if (storyViews != null && storyViews.reactions_count > 0) {
-                if (z) {
-                    str = "\n";
+    public ica(boolean z) {
+        this.o = z;
+    }
+
+    public final void a(CharSequence charSequence) {
+        if (charSequence != null) {
+            Matcher matcher = Pattern.compile("(^|\\s)#[^0-9][\\w@.]+").matcher(charSequence);
+            boolean z = false;
+            while (matcher.find()) {
+                int start = matcher.start();
+                int end = matcher.end();
+                if (charSequence.charAt(start) != '@' && charSequence.charAt(start) != '#') {
+                    start++;
+                }
+                String charSequence2 = charSequence.subSequence(start, end).toString();
+                if (this.r == null) {
+                    this.r = new HashMap();
+                    this.q = new ArrayList();
+                }
+                gca gcaVar = (gca) this.r.get(charSequence2);
+                if (gcaVar == 0) {
+                    gcaVar = new Object();
+                    gcaVar.a = charSequence2;
+                    this.r.put(charSequence2, gcaVar);
                 } else {
-                    str = "  ";
+                    this.q.remove((Object) gcaVar);
                 }
-                spannableStringBuilder.append((CharSequence) str);
-                spannableStringBuilder.append("d");
-                spannableStringBuilder.setSpan(new ip2(2131231972, 0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-                spannableStringBuilder.append(" ").append((CharSequence) bm.p0(storyViews.reactions_count, 0));
+                gcaVar.b = (int) (System.currentTimeMillis() / 1000);
+                this.q.add(0, gcaVar);
+                z = true;
+            }
+            if (z) {
+                sr7.a0(this.m).a.b(new ay9(this, this.q, (byte) 20));
             }
         }
     }
 
-    public abstract void b(int i);
-
-    public final void c(int i, boolean z, boolean z2) {
-        if ((this.L != i || z2) && getMeasuredHeight() > 0) {
-            if (this.L != i) {
-                this.L = i;
-                b(i);
-            }
-            this.d.abortAnimation();
-            this.M = false;
-            ValueAnimator valueAnimator = this.N;
-            if (valueAnimator != null) {
-                valueAnimator.removeAllListeners();
-                this.N.cancel();
-                this.N = null;
-            }
-            if (!z) {
-                int i2 = this.s;
-                this.e = (i2 / 2.0f) + ((-getMeasuredWidth()) / 2.0f) + ((i2 + this.n) * i);
-                invalidate();
-                return;
-            }
-            int i3 = this.s;
-            float f = (i3 / 2.0f) + ((-getMeasuredWidth()) / 2.0f) + ((i3 + this.n) * i);
-            float f2 = this.e;
-            if (f == f2) {
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.N = ofFloat;
-            ofFloat.addUpdateListener(new lf0(this, (byte) 12));
-            this.N.addListener(new c19(this, (byte) 17));
-            this.N.setInterpolator(f73.f);
-            this.N.setDuration(200L);
-            this.N.start();
-        }
+    public final void b() {
+        this.e.clear();
+        this.f.b();
+        this.d.clear();
     }
 
-    public final void d() {
-        int measuredWidth = getMeasuredWidth();
-        int i = this.s;
-        this.f = (-(measuredWidth - i)) / 2.0f;
-        int i2 = i + this.n;
-        this.h = ((getMeasuredWidth() - this.s) / 2.0f) + (((this.F.size() * i2) - this.n) - getMeasuredWidth());
+    public final void c() {
+        this.q = new ArrayList();
+        this.r = new HashMap();
+        sr7.a0(this.m).a.b(new fca(this, (byte) 1));
     }
 
-    public hca getCenteredImageReciever() {
-        ArrayList arrayList = this.H;
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((hca) arrayList.get(i)).b == this.L) {
-                return (hca) arrayList.get(i);
-            }
-        }
-        return null;
-    }
-
-    public int getClosestPosition() {
-        return this.L;
-    }
-
-    public float getFinalHeight() {
-        return bm.M(180.0f);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.w = true;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        ArrayList arrayList = this.H;
-        super.onDetachedFromWindow();
-        this.w = false;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((hca) arrayList.get(i)).a.K();
-        }
-        arrayList.clear();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Scroller scroller;
-        int i;
-        float f;
-        float f2;
-        float f3;
-        float z;
-        ArrayList arrayList;
-        float f4;
-        float f5;
-        int i2;
-        float f6;
-        hca hcaVar;
-        ArrayList arrayList2;
-        int i3;
-        GradientDrawable gradientDrawable = this.I;
-        ArrayList arrayList3 = this.H;
-        ArrayList arrayList4 = this.G;
-        super.onDraw(canvas);
-        if (this.d.computeScrollOffset()) {
-            this.e = scroller.getCurrX();
-            invalidate();
-            this.M = true;
-        } else if (this.M && (i = this.L) >= 0) {
-            c(i, true, true);
-        }
-        float f7 = 2.0f;
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList3);
-        arrayList3.clear();
-        int i4 = -1;
-        float f8 = 2.1474836E9f;
-        int i5 = -1;
-        int i6 = 0;
-        while (i6 < this.F.size()) {
-            int i7 = this.s;
-            float f9 = (-this.e) + ((this.n + i7) * i6);
-            float f10 = ((i7 / f7) + f9) - measuredWidth;
-            float abs = Math.abs(f10);
-            int i8 = this.s;
-            if (abs < i8) {
-                float abs2 = Math.abs(f10);
-                i8 = this.s;
-                f = 1.0f;
-                f2 = 1.0f - (abs2 / i8);
-                f3 = (0.2f * f2) + 1.0f;
-            } else {
-                f = 1.0f;
-                f2 = 0.0f;
-                f3 = 1.0f;
-            }
-            if (i5 == i4 || abs < f8) {
-                i5 = i6;
-                f8 = abs;
-            }
-            if (f10 < 0.0f) {
-                z = g37.z(f, f2, i8 * 0.1f, f9);
-            } else {
-                z = jo4.z(f, f2, i8 * 0.1f, f9);
-            }
-            if (z <= getMeasuredWidth() && this.s + z >= 0.0f) {
-                int i9 = 0;
-                while (true) {
-                    if (i9 < arrayList4.size()) {
-                        if (((hca) arrayList4.get(i9)).b == i6) {
-                            hcaVar = (hca) arrayList4.remove(i9);
-                            break;
-                        }
-                        i9++;
-                    } else {
-                        hcaVar = new hca(this);
-                        hcaVar.a(i6);
-                        hcaVar.b = i6;
-                        break;
-                    }
-                }
-                float f11 = this.s;
-                float f12 = f11 * f3;
-                float f13 = this.r;
-                float f14 = f3 * f13;
-                f4 = measuredWidth;
-                float w = jo4.w(f12, f11, 2.0f, z);
-                float w2 = jo4.w(f14, f13, 2.0f, this.y);
-                if (this.E != 0.0f && i6 != (i3 = this.L)) {
-                    f5 = f8;
-                    i2 = i5;
-                    arrayList = arrayList4;
-                    arrayList2 = arrayList3;
-                    hcaVar.a.i0(bm.U1(getMeasuredWidth() * (i6 - i3), w, this.E), bm.U1(this.a, w2, this.E), bm.U1(this.b, f12, this.E), bm.U1(this.c, f14, this.E));
-                } else {
-                    arrayList2 = arrayList3;
-                    arrayList = arrayList4;
-                    f5 = f8;
-                    i2 = i5;
-                    hcaVar.a.i0(w, w2, f12, f14);
-                }
-                if (this.E != 1.0f && i6 == this.L) {
-                    arrayList3 = arrayList2;
-                    f6 = 2.0f;
-                } else {
-                    ImageReceiver imageReceiver = hcaVar.a;
-                    imageReceiver.h(canvas, null);
-                    if (hcaVar.c != null) {
-                        int f15 = (int) n4c.f(f2, 0.3f, 0.7f, 255.0f);
-                        gradientDrawable.setAlpha(f15);
-                        gradientDrawable.setBounds((int) imageReceiver.L0, (int) (imageReceiver.x() - bm.M(24.0f)), (int) imageReceiver.w(), ((int) imageReceiver.x()) + 2);
-                        gradientDrawable.draw(canvas);
-                        canvas.save();
-                        f6 = 2.0f;
-                        canvas.translate(imageReceiver.r() - (this.K / 2.0f), (imageReceiver.x() - bm.M(8.0f)) - hcaVar.c.getHeight());
-                        hcaVar.d.setAlpha(f15);
-                        hcaVar.c.draw(canvas);
-                        canvas.restore();
-                    } else {
-                        f6 = 2.0f;
-                    }
-                    arrayList3 = arrayList2;
-                }
-                arrayList3.add(hcaVar);
-            } else {
-                arrayList = arrayList4;
-                f4 = measuredWidth;
-                f5 = f8;
-                i2 = i5;
-                f6 = 2.0f;
-            }
-            i6++;
-            f8 = f5;
-            f7 = f6;
-            measuredWidth = f4;
-            i5 = i2;
-            arrayList4 = arrayList;
-            i4 = -1;
-        }
-        ArrayList arrayList5 = arrayList4;
-        if (this.N == null && this.L != i5) {
-            this.L = i5;
-            b(i5);
-        }
-        for (int i10 = 0; i10 < arrayList5.size(); i10++) {
-            ((hca) arrayList5.get(i10)).a.K();
-        }
-        arrayList5.clear();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList = this.H;
-        super.onMeasure(i, i2);
-        this.n = bm.M(8.0f);
-        int M = (int) (bm.M(180.0f) / 1.2f);
-        this.r = M;
-        int i3 = (int) ((M / 16.0f) * 9.0f);
-        this.s = i3;
-        float M2 = i3 - bm.M(8.0f);
-        this.y = ((bm.M(180.0f) - this.r) / 2.0f) + bm.M(20.0f);
-        d();
-        if (this.x >= 0 && getMeasuredWidth() > 0) {
-            this.L = -1;
-            c(this.x, false, false);
-            this.x = -1;
-        }
-        if (this.K != M2) {
-            this.K = M2;
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                ((hca) arrayList.get(i4)).a(((hca) arrayList.get(i4)).b);
-            }
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        this.J.onTouchEvent(motionEvent);
-        if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && this.d.isFinished() && (i = this.L) >= 0) {
-            c(i, true, true);
-        }
+    public boolean d(TLObject tLObject) {
         return true;
     }
 
-    public void setProgressToOpen(float f) {
-        if (this.E == f) {
-            return;
+    public final boolean e() {
+        if (this.b.size() > 0) {
+            return true;
         }
-        this.E = f;
-        invalidate();
+        return false;
+    }
+
+    public final void f(ArrayList arrayList, ArrayList arrayList2) {
+        int size;
+        int size2;
+        Object obj;
+        TLRPC.Chat chat;
+        this.k = arrayList;
+        this.l = arrayList2;
+        cu6 cu6Var = this.f;
+        if (cu6Var.m() != 0) {
+            if (arrayList == null) {
+                if (arrayList2 != null) {
+                    size = 0;
+                } else {
+                    return;
+                }
+            } else {
+                size = arrayList.size();
+            }
+            if (arrayList2 == null) {
+                size2 = 0;
+            } else {
+                size2 = arrayList2.size();
+            }
+            int i = size2 + size;
+            for (int i2 = 0; i2 < i; i2++) {
+                if (i2 < size) {
+                    obj = arrayList.get(i2);
+                } else {
+                    obj = arrayList2.get(i2 - size);
+                }
+                if (obj instanceof zq3) {
+                    obj = ((zq3) obj).a;
+                }
+                if (obj instanceof iva) {
+                    obj = ((iva) obj).b;
+                }
+                boolean z = obj instanceof TLRPC.User;
+                ArrayList arrayList3 = this.d;
+                ArrayList arrayList4 = this.e;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) obj;
+                    TLRPC.User user2 = (TLRPC.User) cu6Var.f(user.id);
+                    if (user2 != null) {
+                        arrayList4.remove(user2);
+                        arrayList3.remove(user2);
+                        cu6Var.l(user2.id);
+                    }
+                    long j = user.id;
+                    cu6 cu6Var2 = this.h;
+                    TLObject tLObject = (TLObject) cu6Var2.f(j);
+                    if (tLObject != null) {
+                        this.g.remove(tLObject);
+                        cu6Var2.l(user.id);
+                    }
+                    long j2 = user.id;
+                    cu6 cu6Var3 = this.i;
+                    Object f = cu6Var3.f(j2);
+                    if (f != null) {
+                        this.j.remove(f);
+                        cu6Var3.l(user.id);
+                    }
+                } else if ((obj instanceof TLRPC.Chat) && (chat = (TLRPC.Chat) cu6Var.f(-((TLRPC.Chat) obj).id)) != null) {
+                    arrayList4.remove(chat);
+                    arrayList3.remove(chat);
+                    cu6Var.l(-chat.id);
+                }
+            }
+        }
+    }
+
+    public final void g(String str, boolean z, boolean z2, boolean z3, boolean z4, long j, boolean z5, int i, int i2) {
+        h(str, z, z2, z3, z4, false, j, z5, i, i2, 0L, null);
+    }
+
+    public final void h(final java.lang.String r22, boolean r23, final boolean r24, final boolean r25, boolean r26, final boolean r27, long r28, boolean r30, int r31, final int r32, final long r33, final java.lang.Runnable r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ica.h(java.lang.String, boolean, boolean, boolean, boolean, boolean, long, boolean, int, int, long, java.lang.Runnable):void");
+    }
+
+    public final void i() {
+        cu6 cu6Var = this.f;
+        if (cu6Var.m() != 0) {
+            cu6 cu6Var2 = this.h;
+            int m = cu6Var2.m();
+            for (int i = 0; i < m; i++) {
+                TLRPC.User user = (TLRPC.User) cu6Var.f(cu6Var2.j(i));
+                if (user != null) {
+                    this.e.remove(user);
+                    this.d.remove(user);
+                    cu6Var.l(user.id);
+                }
+            }
+        }
     }
 }

@@ -1,8 +1,10 @@
 package defpackage;
-public final class d2c {
-    public static final d2c a = new Object();
+public abstract class d2c implements Runnable {
+    public long a;
+    public boolean b;
 
-    public static z1c a() {
-        return new z1c(System.currentTimeMillis());
+    public d2c(long j, boolean z) {
+        this.a = j;
+        this.b = z;
     }
 }

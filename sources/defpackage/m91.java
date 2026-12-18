@@ -1,79 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.widget.FrameLayout;
-public final class m91 extends FrameLayout {
-    public final byte a;
-    public int b;
-    public final qv7 c;
+import java.util.ArrayList;
+public abstract class m91 extends l91 {
+    public final ArrayList f;
+    public final aa1 h;
 
-    public m91(qv7 qv7Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.c = qv7Var;
-        this.b = -1;
+    public m91(aa1 aa1Var, int i) {
+        super(i);
+        this.h = aa1Var;
+        this.f = new ArrayList();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.a;
-        qv7 qv7Var = this.c;
-        switch (b) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
-                if (this.b != measuredWidth) {
-                    this.b = measuredWidth;
-                    ((y91) qv7Var).M.f();
-                    return;
-                }
-                return;
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                int i5 = i4 - i2;
-                int i6 = this.b;
-                if (i6 != -1 && Math.abs(i6 - i5) > bm.M(20.0f)) {
-                    xf2 xf2Var = (xf2) qv7Var;
-                    xf2Var.b.D0(xf2Var.W - 1);
-                }
-                this.b = i5;
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                Point point = bm.q;
-                int i7 = point.x + point.y;
-                int i8 = this.b;
-                if (i8 > 0 && i8 != i7) {
-                    setVisibility(8);
-                    fh5 fh5Var = (fh5) qv7Var;
-                    fh5Var.y = false;
-                    fh5Var.a();
-                }
-                this.b = i7;
-                return;
-        }
+    public final boolean D(co9 co9Var) {
+        return !(this instanceof v91);
     }
 
     @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 2:
-                super.setVisibility(i);
-                if (i == 8) {
-                    this.b = -1;
-                    return;
+    public void F() {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.f;
+        arrayList2.clear();
+        ArrayList arrayList3 = this.e;
+        arrayList2.addAll(arrayList3);
+        arrayList3.clear();
+        g91 g91Var = this.h.h;
+        if (g91Var != null) {
+            byte b = this.d;
+            if (b == 1) {
+                arrayList = g91Var.d;
+            } else if (b == 2) {
+                arrayList = g91Var.e;
+            } else if (b == 3) {
+                arrayList = g91Var.f;
+            } else if (b == 5) {
+                arrayList = g91Var.g;
+            } else if (b == 4) {
+                arrayList = g91Var.h;
+            } else {
+                arrayList = null;
+            }
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ?? naVar = new na(2, true);
+                    naVar.d = (f91) arrayList.get(i);
+                    arrayList3.add(naVar);
                 }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+            }
         }
-    }
-
-    public m91(y91 y91Var, Context context) {
-        super(context);
-        this.a = (byte) 0;
-        this.c = y91Var;
+        E(arrayList2, arrayList3);
     }
 }

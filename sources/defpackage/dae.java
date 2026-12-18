@@ -1,17 +1,18 @@
 package defpackage;
-public final class dae implements iz7 {
-    public static final dae a = new Object();
 
-    static {
-        n4c.y(n4c.n(dnd.class, new amd(1)));
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class dae extends kw5 {
+    public final Boolean b;
+    public final TaskCompletionSource c;
+
+    public dae(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            jz7 jz7Var = (jz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void T(Status status) {
+        amf.a(status, this.b, this.c);
     }
 }

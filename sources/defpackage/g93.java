@@ -1,157 +1,62 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.net.Uri;
-import android.text.TextUtils;
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.DataAutoDownloadActivity;
-import org.telegram.ui.Wallet.c;
-public final class g93 implements View.OnClickListener {
-    public final byte a = 1;
-    public final int b;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class g93 extends ImageView {
+    public final byte a;
+    public Object b;
     public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
 
-    public g93(o61 o61Var, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, boolean[] zArr, vy0 vy0Var, o61 o61Var2, zw0 zw0Var, int i) {
-        this.c = o61Var;
-        this.d = tL_messages_requestUrlAuth;
-        this.e = zArr;
-        this.f = vy0Var;
-        this.h = o61Var2;
-        this.n = zw0Var;
-        this.b = i;
+    public g93(Object obj, Context context, Object obj2, byte b) {
+        super(context);
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        JSONObject jSONObject = null;
-        int i = this.b;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        switch (b) {
-            case 0:
-                ((DataAutoDownloadActivity) obj6).p0((bvb) obj5, (bvb[]) obj4, this.b, (rs6[]) obj3, (evb[]) obj2, (AnimatorSet[]) obj, view);
-                return;
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
             case 1:
-                TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = (TLRPC.TL_messages_requestUrlAuth) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                vy0 vy0Var = (vy0) obj3;
-                o61 o61Var = (o61) obj2;
-                zw0 zw0Var = (zw0) obj;
-                if (!((o61) obj6).R) {
-                    if (tL_messages_requestUrlAuth != null && !TextUtils.isEmpty(tL_messages_requestUrlAuth.url)) {
-                        if (!o61Var.R) {
-                            o61Var.setLoading(true);
-                            if (zw0Var != null) {
-                                boolean z = zw0.R0;
-                                try {
-                                    jSONObject = new JSONObject();
-                                } catch (Exception unused) {
-                                }
-                                zw0Var.v("oauth_result_failed", jSONObject);
-                            }
-                            TLRPC.TL_messages_declineUrlAuth tL_messages_declineUrlAuth = new TLRPC.TL_messages_declineUrlAuth();
-                            tL_messages_declineUrlAuth.url = tL_messages_requestUrlAuth.url;
-                            ConnectionsManager.getInstance(i).sendRequestTyped(tL_messages_declineUrlAuth, new tc((byte) 0), new eh7(zArr, vy0Var, (byte) 3));
-                            return;
-                        }
-                        return;
-                    }
-                    zArr[0] = true;
-                    vy0Var.dismiss();
-                    return;
+                FrameLayout frameLayout = (FrameLayout) this.b;
+                int min = Math.min(View.MeasureSpec.getSize(i), cm.M(360.0f));
+                ex5 ex5Var = (ex5) this.c;
+                if (ex5Var.a.getHeight() > 0) {
+                    min = Math.min(min, Math.max(cm.M(120.0f), ((((ex5Var.a.getHeight() - ex5Var.a.getPaddingTop()) - ex5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - cm.M(16.0f)));
                 }
-                return;
-            case 2:
-                o61 o61Var2 = (o61) obj6;
-                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj5;
-                vy0[] vy0VarArr = (vy0[]) obj4;
-                cyb cybVar = (cyb) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                Activity activity = (Activity) obj;
-                if (!o61Var2.R) {
-                    o61Var2.setLoading(true);
-                    if (starsSubscription.chat_invite_hash != null) {
-                        TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite = new TLRPC.TL_messages_checkChatInvite();
-                        tL_messages_checkChatInvite.hash = starsSubscription.chat_invite_hash;
-                        int i2 = this.b;
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_checkChatInvite, new nv0(o61Var2, vy0VarArr, cybVar, i2, tL_messages_checkChatInvite));
-                        return;
-                    } else if (starsSubscription.invoice_slug != null) {
-                        zArr2[0] = true;
-                        v11.t(activity, Uri.parse("https://t.me/$" + starsSubscription.invoice_slug), true, false, false, new o8b(o61Var2), null, false, true, false, false);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
                 return;
             default:
-                boolean[] zArr3 = (boolean[]) obj6;
-                as7[] as7VarArr = (as7[]) obj5;
-                cyb cybVar2 = (cyb) obj4;
-                nza nzaVar = (nza) obj3;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
-                String str = (String) obj;
-                if (!zArr3[0]) {
-                    zArr3[0] = true;
-                    wv0 wv0Var = new wv0(zArr3, as7VarArr, cybVar2, nzaVar, (byte) 17);
-                    if (wallettransaction.comment_encrypted_preparing) {
-                        wv0Var.a(wallettransaction.comment, null);
-                        return;
-                    }
-                    c D = c.D(i);
-                    String str2 = wallettransaction.comment;
-                    c.S("decrypting transaction comment");
-                    D.F(true, false, false, new p(D, wv0Var, str, str2));
-                    return;
-                }
+                super.onMeasure(i, i2);
                 return;
         }
     }
 
-    public g93(o61 o61Var, TL_stars.StarsSubscription starsSubscription, int i, vy0[] vy0VarArr, cyb cybVar, boolean[] zArr, Activity activity) {
-        this.c = o61Var;
-        this.d = starsSubscription;
-        this.b = i;
-        this.e = vy0VarArr;
-        this.f = cybVar;
-        this.h = zArr;
-        this.n = activity;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                i93 i93Var = (i93) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (i93Var.n || i93Var.f)) {
+                    i93Var.n = false;
+                    i93Var.f = false;
+                    removeCallbacks(i93Var.r);
+                    removeCallbacks(i93Var.h);
+                }
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((hn4) this.b).b).onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 
-    public g93(DataAutoDownloadActivity dataAutoDownloadActivity, bvb bvbVar, bvb[] bvbVarArr, int i, rs6[] rs6VarArr, evb[] evbVarArr, AnimatorSet[] animatorSetArr) {
-        this.c = dataAutoDownloadActivity;
-        this.d = bvbVar;
-        this.e = bvbVarArr;
-        this.b = i;
-        this.f = rs6VarArr;
-        this.h = evbVarArr;
-        this.n = animatorSetArr;
-    }
-
-    public g93(boolean[] zArr, as7[] as7VarArr, cyb cybVar, nza nzaVar, TL_wallet.walletTransaction wallettransaction, int i, String str) {
-        this.c = zArr;
-        this.d = as7VarArr;
-        this.e = cybVar;
-        this.f = nzaVar;
-        this.h = wallettransaction;
-        this.b = i;
-        this.n = str;
+    public g93(hk9 hk9Var, Context context) {
+        super(context);
+        this.a = (byte) 2;
+        this.c = hk9Var;
     }
 }

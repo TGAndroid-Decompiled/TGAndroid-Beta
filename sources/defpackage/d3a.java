@@ -1,225 +1,78 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class d3a extends View {
-    public boolean E;
-    public c3a F;
-    public nlb G;
-    public Object H;
-    public o2c I;
-    public String J;
-    public final int[] K;
-    public final int[] L;
-    public boolean M;
-    public final int a;
-    public final ikb b;
-    public jkb c;
-    public final gn d;
-    public final RectF e;
-    public final RectF f;
-    public final ImageReceiver h;
-    public boolean n;
-    public xub r;
-    public xub s;
-    private final Path w;
-    public final Paint x;
-    public final e61 y;
+import android.hardware.camera2.CameraAccessException;
+import android.hardware.camera2.CameraCaptureSession;
+import android.hardware.camera2.CameraDevice;
+import android.hardware.camera2.CaptureRequest;
+import android.view.Surface;
+public final class d3a implements Runnable {
+    public final byte a;
+    public final o3a b;
+    public final boolean c;
 
-    public d3a(Activity activity, int i, ikb ikbVar) {
-        super(activity);
-        this.d = new gn(this, 0L, 320L, f73.h);
-        this.e = new RectF();
-        this.f = new RectF();
-        this.h = new ImageReceiver(this);
-        this.w = new Path();
-        this.x = new Paint(1);
-        this.y = new e61(this);
-        this.K = new int[2];
-        this.L = new int[2];
-        this.a = i;
-        this.b = ikbVar;
-    }
-
-    public final void a() {
-        c3a c3aVar = this.F;
-        if (c3aVar == null) {
-            return;
-        }
-        this.r = new xub(c3aVar.b(), 16.0f, bm.o());
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.F.a());
-        if (spannableStringBuilder.toString().contains(">")) {
-            spannableStringBuilder.clear();
-            spannableStringBuilder.append((CharSequence) bm.G2(this.F.a(), false));
-        } else {
-            spannableStringBuilder.append((CharSequence) " ");
-            spannableStringBuilder.append((CharSequence) ">");
-            ip2 ip2Var = new ip2(2131232723, 0);
-            ip2Var.I = 1.25f;
-            ip2Var.J = 1.25f;
-            spannableStringBuilder.setSpan(ip2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-        }
-        this.s = new xub(spannableStringBuilder, 14.0f, null);
-        this.F.d(this.h);
-        this.n = true;
+    public d3a(o3a o3aVar, boolean z, byte b) {
+        this.a = b;
+        this.b = o3aVar;
+        this.c = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        Object obj;
-        int[] iArr;
-        int[] iArr2;
-        float d = this.d.d(this.E);
-        xub xubVar = this.r;
-        if (xubVar != null && this.s != null && d > 0.0f) {
-            xubVar.p = getWidth() * 0.7f;
-            this.s.p = getWidth() * 0.7f;
-            float M = bm.M(5.0f);
-            float M2 = bm.M(10.0f);
-            float M3 = bm.M(32.0f);
-            float M4 = bm.M(2.0f);
-            float M5 = bm.M(11.0f);
-            float min = Math.min(bm.M(200.0f), getWidth() * 0.8f);
-            if (this.n) {
-                f = M5 + M3 + M5;
-            } else {
-                f = 0.0f;
-            }
-            float max = Math.max(min, Math.max(this.r.c, this.s.c) + f + M + bm.M(15.0f) + M);
-            if (this.n) {
-                f2 = M3;
-            } else {
-                f2 = 0.0f;
-            }
-            float max2 = Math.max(f2, this.s.h() + this.r.h() + M4) + M2 + M2;
-            float U1 = bm.U1(0.6f, 1.0f, d) * this.y.a(0.05f);
-            float M6 = (1.0f - d) * bm.M(15.0f);
-            RectF rectF = this.e;
-            rectF.set((getWidth() - max) / 2.0f, (getHeight() - max2) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + max2) / 2.0f);
-            RectF rectF2 = this.f;
-            rectF2.set(rectF);
-            bm.h3(rectF2, U1, rectF2.centerX(), rectF2.centerY());
-            rectF2.offset(0.0f, M6);
-            int i = Build.VERSION.SDK_INT;
-            Paint paint = this.x;
-            if (i >= 29 && (obj = this.H) != null && this.G != null) {
-                RenderNode f6 = ao0.f(obj);
-                this.w.rewind();
-                f4 = 2.0f;
-                f3 = M;
-                this.w.addRoundRect(rectF2, bm.M(12.0f), bm.M(12.0f), Path.Direction.CW);
-                getLocationOnScreen(this.K);
-                this.G.getLocationOnScreen(this.L);
-                canvas.saveLayerAlpha(rectF2, (int) (255.0f * d), 31);
-                canvas.clipPath(this.w);
-                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                float max3 = Math.max(this.G.getWidth() / f6.getWidth(), this.G.getHeight() / f6.getHeight());
-                canvas.scale(max3, max3);
-                canvas.drawRenderNode(f6);
-                canvas.restore();
-                paint.setColor(gyb.p1(d, 1879048192));
-                canvas.drawRoundRect(rectF2, bm.M(12.0f), bm.M(12.0f), paint);
-            } else {
-                f3 = M;
-                f4 = 2.0f;
-                paint.setColor(gyb.p1(d, -587202560));
-                canvas.drawRoundRect(rectF2, bm.M(12.0f), bm.M(12.0f), paint);
-            }
-            canvas.save();
-            float f7 = 0.0f;
-            canvas.translate(0.0f, M6);
-            canvas.scale(U1, U1, rectF.centerX(), rectF.centerY());
-            if (this.n) {
-                float f8 = M3 / f4;
-                ImageReceiver imageReceiver = this.h;
-                imageReceiver.q0((int) f8);
-                imageReceiver.i0(rectF.left + f3 + M5, rectF.centerY() - f8, M3, M3);
-                imageReceiver.setAlpha(d);
-                imageReceiver.h(canvas, null);
-            }
-            float centerY = rectF.centerY() - ((this.s.h() + (this.r.h() + M4)) / f4);
-            xub xubVar2 = this.r;
-            float f9 = rectF.left;
-            if (this.n) {
-                f5 = M5 + M3 + M5;
-            } else {
-                f5 = 0.0f;
-            }
-            xubVar2.c(f9 + f5 + f3, (xubVar2.h() / f4) + centerY, d, -1, canvas);
-            xub xubVar3 = this.s;
-            float f10 = rectF.left;
-            if (this.n) {
-                f7 = M3 + M5 + M5;
-            }
-            xubVar3.c(f10 + f7 + f3, (this.s.h() / f4) + this.r.h() + centerY + M4, d, gyb.s(-16777216, -1610612737), canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        jkb jkbVar;
-        boolean z = this.E;
-        e61 e61Var = this.y;
-        if (z && this.F != null) {
-            int action = motionEvent.getAction();
-            RectF rectF = this.e;
-            if (action == 0) {
-                if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                    this.M = true;
-                    e61Var.c(true);
+    public final void run() {
+        String str;
+        CameraDevice cameraDevice;
+        m3a m3aVar;
+        Surface surface;
+        byte b = this.a;
+        boolean z = false;
+        boolean z2 = this.c;
+        switch (b) {
+            case 0:
+                o3a o3aVar = this.b;
+                r3a r3aVar = o3aVar.j;
+                if (o3aVar.P != z2) {
+                    o3aVar.P = z2;
+                    CameraCaptureSession cameraCaptureSession = o3aVar.A;
+                    StringBuilder sb = new StringBuilder("standby torch requested: enabled=");
+                    sb.append(z2);
+                    sb.append(", available=");
+                    m3a m3aVar2 = o3aVar.s0;
+                    if (m3aVar2 != null && m3aVar2.b == k5a.b && o3a.D(m3aVar2.c)) {
+                        z = true;
+                    }
+                    sb.append(z);
+                    sb.append(", standbyId=");
+                    CameraDevice cameraDevice2 = o3aVar.r0;
+                    if (cameraDevice2 != null) {
+                        str = cameraDevice2.getId();
+                    } else {
+                        str = null;
+                    }
+                    sb.append(str);
+                    r3aVar.b(sb.toString());
+                    if (o3aVar.n0 && cameraCaptureSession != null && (cameraDevice = o3aVar.r0) != null && (m3aVar = o3aVar.s0) != null && (surface = o3aVar.u) != null) {
+                        try {
+                            CaptureRequest.Builder v = o3aVar.v(cameraDevice, surface, m3aVar, false, false);
+                            o3aVar.C = v;
+                            cameraCaptureSession.setRepeatingRequest(v.build(), o3aVar.A1, o3aVar.n);
+                            return;
+                        } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e) {
+                            r3aVar.b("standby torch request failed: " + e.getMessage());
+                            return;
+                        }
+                    }
+                    return;
                 }
-            } else if (motionEvent.getAction() == 2) {
-                if (e61Var.i && !rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                    e61Var.c(false);
-                }
-            } else if (motionEvent.getAction() == 1) {
-                if (e61Var.i && (jkbVar = this.c) != null && this.F != null) {
-                    jkbVar.a(new z2a(this, (byte) 1));
-                }
-                e61Var.c(false);
-                this.M = false;
-            } else if (motionEvent.getAction() == 3) {
-                e61Var.c(false);
-                this.M = false;
-            }
-            if (!this.M && !e61Var.i) {
-                return false;
-            }
-            return true;
+                return;
+            default:
+                o3a o3aVar2 = this.b;
+                o3aVar2.O = z2;
+                o3aVar2.Q = o3aVar2.G();
+                o3aVar2.R = 0;
+                o3aVar2.S = 0;
+                r3a r3aVar2 = o3aVar2.j;
+                r3aVar2.b("torch requested: enabled=" + z2 + ", available=" + o3aVar2.G() + ", cameraId=" + o3aVar2.o + ", facing=" + o3aVar2.F);
+                o3aVar2.a();
+                return;
         }
-        this.M = false;
-        e61Var.c(false);
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.h.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.h.K();
-    }
-
-    public void setLink(java.lang.String r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d3a.setLink(java.lang.String):void");
     }
 }

@@ -1,7 +1,18 @@
 package defpackage;
-public final class ti extends ry7 {
+
+import android.view.View;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class ti extends drc {
+    public final AlertDialog$Builder e;
+
+    public ti(String str, AlertDialog$Builder alertDialog$Builder) {
+        super(str, (a5c) null);
+        this.e = alertDialog$Builder;
+    }
+
     @Override
-    public final CharSequence d(int i) {
-        return ki6.G(i, "Hours", new Object[0]);
+    public final void onClick(View view) {
+        this.e.a.M0.run();
+        super.onClick(view);
     }
 }

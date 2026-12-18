@@ -1,49 +1,100 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.view.MenuItem;
-public interface bqb extends MenuItem {
-    bqb a(s87 s87Var);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class bqb extends FrameLayout implements c6c {
+    public final Paint a;
+    public final Paint b;
+    public final TextView c;
+    public final TextView d;
+    public final TextView e;
+    public final y93 f;
 
-    s87 b();
+    public bqb(Context context, y93 y93Var) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.f = y93Var;
+        paint.setColor(j6c.u0(j6c.k7, y93Var));
+        paint2.setColor(-1);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        xv2.q(14.0f, 1, 2131744189, textView, null);
+        textView.setTextColor(-1);
+        addView(textView, zdf.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 8.0f);
+        textView2.setTextColor(j6c.p1(0.5f, -1));
+        textView2.setVisibility(8);
+        textView2.setTranslationY(cm.M(9.0f));
+        addView(textView2, zdf.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.e = textView3;
+        textView3.setPadding(cm.M(13.0f), 0, cm.M(13.0f), 0);
+        int M = cm.M(16.0f);
+        textView3.setBackground(j6c.g0(M, M, M, M, 536870911, 956301311, 956301311));
+        textView3.setTypeface(cm.o());
+        nk4.u(14.0f, 2131743465, 1, textView3, null);
+        textView3.setTextColor(-1);
+        textView3.setGravity(17);
+        addView(textView3, zdf.d(-2, 32.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+    }
 
     @Override
-    int getAlphabeticModifiers();
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float M = cm.M(23.0f);
+        float height = getHeight() / 2.0f;
+        canvas.drawCircle(M, height, cm.M(10.0f), this.a);
+        RectF rectF = cm.P;
+        rectF.set(M - cm.M(1.0f), height - cm.O(4.6f), cm.M(1.0f) + M, cm.O(1.6f) + height);
+        Paint paint = this.b;
+        canvas.drawRoundRect(rectF, cm.M(3.0f), cm.M(3.0f), paint);
+        rectF.set(M - cm.M(1.0f), cm.O(2.6f) + height, M + cm.M(1.0f), cm.O(4.6f) + height);
+        canvas.drawRoundRect(rectF, cm.M(3.0f), cm.M(3.0f), paint);
+    }
+
+    public void set(TLRPC.TL_error tL_error) {
+        TextView textView = this.c;
+        TextView textView2 = this.d;
+        if (tL_error != null && !TextUtils.isEmpty(tL_error.text)) {
+            textView.setTranslationY(-cm.O(5.33f));
+            textView2.setText(tL_error.text);
+            textView2.setVisibility(0);
+            return;
+        }
+        textView.setTranslationY(0.0f);
+        textView2.setVisibility(8);
+    }
 
     @Override
-    CharSequence getContentDescription();
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.e.setOnClickListener(onClickListener);
+    }
 
     @Override
-    ColorStateList getIconTintList();
+    public final void updateColors() {
+        try {
+            this.a.setColor(j6c.u0(j6c.k7, this.f));
+            invalidate();
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
 
     @Override
-    PorterDuff.Mode getIconTintMode();
-
-    @Override
-    int getNumericModifiers();
-
-    @Override
-    CharSequence getTooltipText();
-
-    @Override
-    MenuItem setAlphabeticShortcut(char c, int i);
-
-    @Override
-    bqb setContentDescription(CharSequence charSequence);
-
-    @Override
-    MenuItem setIconTintList(ColorStateList colorStateList);
-
-    @Override
-    MenuItem setIconTintMode(PorterDuff.Mode mode);
-
-    @Override
-    MenuItem setNumericShortcut(char c, int i);
-
-    @Override
-    MenuItem setShortcut(char c, char c2, int i, int i2);
-
-    @Override
-    bqb setTooltipText(CharSequence charSequence);
+    public final void addColorKeys(HashSet hashSet) {
+    }
 }

@@ -1,122 +1,98 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
+import android.content.Context;
 import android.content.Intent;
-import android.content.IntentSender;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ResolveInfo;
+import android.content.res.XmlResourceParser;
 import android.os.Bundle;
-import android.os.Parcel;
 import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
-public final class c3e extends Fragment {
-    public static final int d = 0;
-    public int a;
-    public zwd b;
-    public boolean c;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class c3e {
+    public static volatile ArrayList a;
+    public static final Object b = new Object();
 
-    public final void a(Task task) {
-        if (!this.c) {
-            int i = 1;
-            this.c = true;
-            Activity activity = getActivity();
-            activity.getFragmentManager().beginTransaction().remove(this).commit();
-            int i2 = this.a;
-            if (task != null) {
-                int i3 = w80.b;
-                if (activity.isFinishing()) {
-                    if (Log.isLoggable("AutoResolveHelper", 3)) {
-                        Log.d("AutoResolveHelper", "Ignoring task result for, Activity is finishing.");
-                        return;
-                    }
-                    return;
-                }
-                Exception exception = task.getException();
-                if (exception instanceof om9) {
-                    try {
-                        ((om9) exception).getStatus().c(activity, i2);
-                        return;
-                    } catch (IntentSender.SendIntentException e) {
-                        if (Log.isLoggable("AutoResolveHelper", 6)) {
-                            Log.e("AutoResolveHelper", "Error starting pending intent!", e);
-                            return;
+    public static String a(XmlResourceParser xmlResourceParser, String str) {
+        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        if (attributeValue == null) {
+            return xmlResourceParser.getAttributeValue(null, str);
+        }
+        return attributeValue;
+    }
+
+    public static awa b(XmlResourceParser xmlResourceParser) {
+        String a2 = a(xmlResourceParser, "targetClass");
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        while (true) {
+            int next = xmlResourceParser.next();
+            if (next != 1) {
+                if (next == 2) {
+                    String name = xmlResourceParser.getName();
+                    name.getClass();
+                    if (!name.equals("data")) {
+                        if (name.equals("category")) {
+                            arrayList2.add(a(xmlResourceParser, "name"));
                         }
-                        return;
+                    } else {
+                        a(xmlResourceParser, "scheme");
+                        a(xmlResourceParser, "host");
+                        a(xmlResourceParser, "port");
+                        a(xmlResourceParser, "path");
+                        a(xmlResourceParser, "pathPattern");
+                        a(xmlResourceParser, "pathPrefix");
+                        arrayList.add(new zva(a(xmlResourceParser, "mimeType")));
                     }
+                } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
+                    break;
                 }
-                Intent intent = new Intent();
-                if (task.isSuccessful()) {
-                    na8 na8Var = (na8) task.getResult();
-                    na8Var.getClass();
-                    Parcel obtain = Parcel.obtain();
-                    na8Var.writeToParcel(obtain, 0);
-                    byte[] marshall = obtain.marshall();
-                    obtain.recycle();
-                    intent.putExtra("com.google.android.gms.wallet.PaymentData", marshall);
-                    i = -1;
-                } else if (exception instanceof bp) {
-                    bp bpVar = (bp) exception;
-                    intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(bpVar.getStatusCode(), bpVar.getMessage(), null, null));
-                } else {
-                    if (Log.isLoggable("AutoResolveHelper", 6)) {
-                        Log.e("AutoResolveHelper", "Unexpected non API exception!", exception);
-                    }
-                    intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!", null, null));
-                }
-                w80.b(activity, i2, i, intent);
-                return;
+            } else {
+                break;
             }
-            w80.b(activity, i2, 0, new Intent());
         }
+        if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
+            return new awa((zva[]) arrayList.toArray(new zva[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
+        }
+        return null;
     }
 
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a = getArguments().getInt("requestCode");
-        if (w80.a != getArguments().getLong("initializationElapsedRealtime")) {
-            this.b = null;
-        } else {
-            this.b = (zwd) zwd.e.get(getArguments().getInt("resolveCallId"));
+    public static ArrayList c(Context context) {
+        awa b2;
+        ArrayList arrayList = new ArrayList();
+        Intent intent = new Intent("android.intent.action.MAIN");
+        intent.addCategory("android.intent.category.LAUNCHER");
+        intent.setPackage(context.getPackageName());
+        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
+        if (queryIntentActivities != null) {
+            for (ResolveInfo resolveInfo : queryIntentActivities) {
+                ActivityInfo activityInfo = resolveInfo.activityInfo;
+                Bundle bundle = activityInfo.metaData;
+                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
+                    ArrayList arrayList2 = new ArrayList();
+                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
+                    if (loadXmlMetaData != null) {
+                        while (true) {
+                            try {
+                                int next = loadXmlMetaData.next();
+                                if (next == 1) {
+                                    break;
+                                } else if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
+                                    arrayList2.add(b2);
+                                }
+                            } catch (Exception e) {
+                                Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
+                            }
+                        }
+                        loadXmlMetaData.close();
+                        arrayList.addAll(arrayList2);
+                    } else {
+                        dz1.c(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
+                        return null;
+                    }
+                }
+            }
         }
-        boolean z = false;
-        if (bundle != null && bundle.getBoolean("delivered")) {
-            z = true;
-        }
-        this.c = z;
-    }
-
-    @Override
-    public final void onPause() {
-        super.onPause();
-        zwd zwdVar = this.b;
-        if (zwdVar != null && zwdVar.b == this) {
-            zwdVar.b = null;
-        }
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        zwd zwdVar = this.b;
-        if (zwdVar != null) {
-            zwdVar.b = this;
-            zwdVar.a();
-            return;
-        }
-        if (Log.isLoggable("AutoResolveHelper", 5)) {
-            Log.w("AutoResolveHelper", "Sending canceled result for garbage collected task!");
-        }
-        a(null);
-    }
-
-    @Override
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        bundle.putBoolean("delivered", this.c);
-        zwd zwdVar = this.b;
-        if (zwdVar != null && zwdVar.b == this) {
-            zwdVar.b = null;
-        }
+        return arrayList;
     }
 }

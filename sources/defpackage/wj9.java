@@ -1,34 +1,21 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.ImageView;
-public final class wj9 extends w31 {
-    public final xj9 c;
+import android.animation.ValueAnimator;
+public final class wj9 implements ValueAnimator.AnimatorUpdateListener {
+    public final float a;
+    public final hk9 b;
 
-    public wj9(Activity activity, String str) {
-        super(activity, null);
-        this.b.setText(str);
-        this.b.setTranslationY(-1.0f);
-        ImageView imageView = this.a;
-        xj9 xj9Var = new xj9();
-        this.c = xj9Var;
-        imageView.setImageDrawable(xj9Var);
+    public wj9(hk9 hk9Var, float f) {
+        this.b = hk9Var;
+        this.a = f;
     }
 
     @Override
-    public final void onEnterTransitionEnd() {
-        super.onEnterTransitionEnd();
-        xj9 xj9Var = this.c;
-        xj9Var.getClass();
-        xj9Var.g = System.currentTimeMillis();
-        xj9Var.invalidateSelf();
-    }
-
-    @Override
-    public final void onExitTransitionEnd() {
-        super.onExitTransitionEnd();
-        xj9 xj9Var = this.c;
-        xj9Var.g = -1L;
-        xj9Var.invalidateSelf();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        hk9 hk9Var = this.b;
+        hk9Var.s0 = floatValue;
+        hk9Var.r0 = (1.0f - floatValue) * this.a;
+        hk9Var.invalidate();
     }
 }

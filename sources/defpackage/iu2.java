@@ -1,35 +1,46 @@
 package defpackage;
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class iu2 implements RequestDelegate {
+import android.util.Log;
+import com.google.firebase.components.ComponentRegistrar;
+import java.lang.reflect.InvocationTargetException;
+public final class iu2 implements vc9 {
     public final byte a;
-    public final ConferenceCall b;
-    public final long c;
+    public final Object b;
 
-    public iu2(ConferenceCall conferenceCall, long j, byte b) {
+    public iu2(Object obj, byte b) {
         this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
+        this.b = obj;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final Object get() {
         byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
-                return;
+                String str = (String) obj;
+                try {
+                    Class<?> cls = Class.forName(str);
+                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
+                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
+                    }
+                    throw new RuntimeException("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
+                } catch (ClassNotFoundException unused) {
+                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
+                    return null;
+                } catch (IllegalAccessException e) {
+                    throw new RuntimeException(ny6.m("Could not instantiate ", str, "."), e);
+                } catch (InstantiationException e2) {
+                    throw new RuntimeException(ny6.m("Could not instantiate ", str, "."), e2);
+                } catch (NoSuchMethodException e3) {
+                    throw new RuntimeException(y40.i("Could not instantiate ", str), e3);
+                } catch (InvocationTargetException e4) {
+                    throw new RuntimeException(y40.i("Could not instantiate ", str), e4);
+                }
             case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
-                return;
+                return (ComponentRegistrar) obj;
             default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
-                return;
+                return new hx5((aq4) obj);
         }
     }
 }

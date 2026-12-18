@@ -1,32 +1,17 @@
 package defpackage;
-public final class f38 implements sk2 {
-    public final Class a;
 
-    public f38(Class cls) {
-        cls.getClass();
-        this.a = cls;
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
+public final class f38 extends Switch {
+    public final g38 e0;
+
+    public f38(g38 g38Var, Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        this.e0 = g38Var;
     }
 
     @Override
-    public final Class a() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof f38) {
-            if (gy5.a(this.a, ((f38) obj).a)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+    public final int a(int i) {
+        return this.e0.a(i);
     }
 }

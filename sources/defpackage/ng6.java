@@ -1,72 +1,132 @@
 package defpackage;
-public abstract class ng6 {
-    public final lz7 a;
-    public boolean b;
-    public int c = -1;
-    public final fq7 d;
 
-    public ng6(fq7 fq7Var, lz7 lz7Var) {
-        this.d = fq7Var;
-        this.a = lz7Var;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class ng6 extends ih0 {
+    @Override
+    public final lg6 h(vm1 vm1Var) {
+        return new lg6(vm1Var, false, null);
     }
 
-    public final void a(boolean z) {
+    @Override
+    public final void k(android.graphics.Canvas r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ng6.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void n(Canvas canvas) {
+        boolean z;
+        ArrayList arrayList;
         int i;
-        boolean z2;
-        boolean z3;
-        if (z != this.b) {
-            this.b = z;
-            if (z) {
-                i = 1;
-            } else {
-                i = -1;
-            }
-            fq7 fq7Var = this.d;
-            int i2 = fq7Var.c;
-            fq7Var.c = i + i2;
-            if (!fq7Var.d) {
-                fq7Var.d = true;
-                while (true) {
-                    try {
-                        int i3 = fq7Var.c;
-                        if (i2 == i3) {
+        float f;
+        ArrayList arrayList2;
+        int i2;
+        float f2;
+        float f3;
+        getMeasuredHeight();
+        getMeasuredHeight();
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        if (this.l0 != null) {
+            int i3 = 0;
+            while (i3 < size) {
+                lg6 lg6Var = (lg6) arrayList3.get(i3);
+                boolean z2 = lg6Var.n;
+                float[] fArr = lg6Var.l;
+                Paint paint = lg6Var.b;
+                float f4 = 0.0f;
+                if (!z2 && lg6Var.o == 0.0f) {
+                    arrayList = arrayList3;
+                    i = size;
+                } else {
+                    lg6Var.e.reset();
+                    int length = this.l0.b.length;
+                    long[] jArr = lg6Var.a.a;
+                    lg6Var.f.reset();
+                    int i4 = 0;
+                    int i5 = 0;
+                    while (true) {
+                        z = ih0.E1;
+                        if (i4 >= length) {
                             break;
                         }
-                        if (i2 == 0 && i3 > 0) {
-                            z2 = true;
+                        float f5 = f4;
+                        long[] jArr2 = jArr;
+                        long j = jArr2[i4];
+                        if (j < 0) {
+                            arrayList2 = arrayList3;
+                            i2 = size;
+                            f = f5;
                         } else {
-                            z2 = false;
+                            f = f5;
+                            wm1 wm1Var = this.l0;
+                            arrayList2 = arrayList3;
+                            float f6 = wm1Var.b[i4] * this.G0;
+                            if (ih0.F1) {
+                                f3 = this.n0;
+                                f2 = this.o0;
+                                i2 = size;
+                            } else {
+                                i2 = size;
+                                float f7 = (float) wm1Var.e;
+                                f2 = (float) wm1Var.f;
+                                f3 = f7;
+                            }
+                            float f8 = (1.0f - ((((float) j) - f2) / (f3 - f2))) * this.F0;
+                            if (z) {
+                                int i6 = i5 + 1;
+                                if (i5 == 0) {
+                                    fArr[i5] = f6;
+                                    i5 += 2;
+                                    fArr[i6] = f8;
+                                } else {
+                                    fArr[i5] = f6;
+                                    fArr[i6] = f8;
+                                    int i7 = i5 + 3;
+                                    fArr[i5 + 2] = f6;
+                                    i5 += 4;
+                                    fArr[i7] = f8;
+                                }
+                            } else {
+                                Path path = lg6Var.e;
+                                if (i4 == 0) {
+                                    path.moveTo(f6, f8);
+                                } else {
+                                    path.lineTo(f6, f8);
+                                }
+                            }
                         }
-                        if (i2 > 0 && i3 == 0) {
-                            z3 = true;
+                        i4++;
+                        jArr = jArr2;
+                        f4 = f;
+                        arrayList3 = arrayList2;
+                        size = i2;
+                    }
+                    arrayList = arrayList3;
+                    i = size;
+                    float f9 = f4;
+                    lg6Var.j = i5;
+                    if (lg6Var.n || lg6Var.o != f9) {
+                        paint.setAlpha((int) (lg6Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr, 0, lg6Var.j, paint);
                         } else {
-                            z3 = false;
+                            canvas.drawPath(lg6Var.e, paint);
                         }
-                        if (z2) {
-                            fq7Var.e();
-                        } else if (z3) {
-                            fq7Var.f();
-                        }
-                        i2 = i3;
-                    } finally {
-                        fq7Var.d = false;
                     }
                 }
-            }
-            if (this.b) {
-                fq7Var.c(this);
+                i3++;
+                arrayList3 = arrayList;
+                size = i;
             }
         }
     }
 
-    public boolean d(aa6 aa6Var) {
-        return false;
-    }
-
-    public boolean e() {
-        return true;
-    }
-
-    public void c() {
+    @Override
+    public final void t() {
+        this.T0 = true;
+        super.t();
     }
 }

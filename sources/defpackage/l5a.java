@@ -1,18 +1,25 @@
 package defpackage;
 public final class l5a {
-    public ae9 a;
-    public int b;
-    public String c;
-    public int d;
+    public static final l5a a;
+    public static final l5a b;
+    public static final l5a c;
+    public static final l5a[] d;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof l5a) {
-            l5a l5aVar = (l5a) obj;
-            if (this.b == l5aVar.b && this.a.h == l5aVar.a.h && this.d == l5aVar.d) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    static {
+        ?? r0 = new Enum("HIGH", 0);
+        a = r0;
+        ?? r1 = new Enum("MEDIUM", 1);
+        b = r1;
+        ?? r3 = new Enum("LOW", 2);
+        c = r3;
+        d = new l5a[]{r0, r1, r3};
+    }
+
+    public static l5a valueOf(String str) {
+        return (l5a) Enum.valueOf(l5a.class, str);
+    }
+
+    public static l5a[] values() {
+        return (l5a[]) d.clone();
     }
 }

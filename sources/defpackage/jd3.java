@@ -1,21 +1,36 @@
 package defpackage;
-public final class jd3 extends ai0 {
-    public final id3 d;
 
-    public jd3(id3 id3Var, long j, long j2) {
-        super(j, j2);
-        this.d = id3Var;
+import android.content.DialogInterface;
+public final class jd3 implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final int b;
+
+    public jd3(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
     @Override
-    public final long a() {
-        b();
-        return this.d.e(this.c);
-    }
-
-    @Override
-    public final long d() {
-        b();
-        return this.d.d(this.c);
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = 2 - i;
+                if (i2 == this.b) {
+                    hwa.v(-1);
+                    return;
+                } else {
+                    hwa.v(i2);
+                    return;
+                }
+            default:
+                int i3 = 2 - i;
+                if (i3 == this.b) {
+                    hwa.v(-1);
+                    return;
+                } else {
+                    hwa.v(i3);
+                    return;
+                }
+        }
     }
 }

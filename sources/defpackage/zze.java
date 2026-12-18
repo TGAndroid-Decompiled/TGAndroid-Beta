@@ -1,21 +1,44 @@
 package defpackage;
+public final class zze extends q0f {
+    public final int d;
+    public final int e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class zze {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
+    public zze(byte[] bArr, int i, int i2) {
+        super(bArr);
+        q0f.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable, int i) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, i);
-            return;
+    @Override
+    public final byte f(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(le9.l(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(y40.h(i, i2, "Index > length: ", ", "));
         }
-        parcel.writeInt(0);
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final byte g(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final int j() {
+        return this.d;
+    }
+
+    @Override
+    public final int k() {
+        return this.e;
+    }
+
+    @Override
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

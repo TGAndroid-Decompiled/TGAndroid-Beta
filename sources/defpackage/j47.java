@@ -1,31 +1,32 @@
 package defpackage;
-public final class j47 implements w47 {
-    public final byte a;
-    public final x47 b;
-    public final long c;
 
-    public j47(x47 x47Var, long j, byte b) {
-        this.a = b;
-        this.b = x47Var;
-        this.c = j;
+import j$.util.Objects;
+public final class j47 {
+    public final boolean a;
+    public final String b;
+    public final String c;
+
+    public j47(String str, String str2, boolean z) {
+        this.a = z;
+        this.b = str;
+        this.c = str2;
     }
 
-    @Override
-    public final void a(d37 d37Var) {
-        byte b = this.a;
-        long j = this.c;
-        x47 x47Var = this.b;
-        switch (b) {
-            case 0:
-                g47 g47Var = x47Var.j;
-                g47Var.t();
-                g47Var.t.W((int) j);
-                return;
-            default:
-                g47 g47Var2 = x47Var.j;
-                g47Var2.t();
-                g47Var2.t.g(j);
-                return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && j47.class == obj.getClass()) {
+                j47 j47Var = (j47) obj;
+                if (this.a == j47Var.a && Objects.equals(this.b, j47Var.b) && Objects.equals(this.c, j47Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

@@ -1,26 +1,21 @@
 package defpackage;
 
-import org.webrtc.RenderSynchronizer;
-public final class kj9 implements Runnable {
-    public final byte a;
-    public final RenderSynchronizer b;
+import android.content.Context;
+public final class kj9 extends js4 {
+    public final pj9 b0;
 
-    public kj9(RenderSynchronizer renderSynchronizer, byte b) {
-        this.a = b;
-        this.b = renderSynchronizer;
+    public kj9(pj9 pj9Var, Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        this.b0 = pj9Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        RenderSynchronizer renderSynchronizer = this.b;
-        switch (b) {
-            case 0:
-                RenderSynchronizer.a(renderSynchronizer);
-                return;
-            default:
-                RenderSynchronizer.c(renderSynchronizer);
-                return;
+    public final int getAdditionalHeight() {
+        of7 of7Var;
+        pj9 pj9Var = this.b0;
+        if (!pj9Var.L.isEmpty() && (of7Var = pj9Var.N) != null) {
+            return cm.M(8.0f) + of7Var.getMeasuredHeight();
         }
+        return 0;
     }
 }

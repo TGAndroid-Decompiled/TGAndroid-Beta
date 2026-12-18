@@ -1,16 +1,16 @@
 package defpackage;
 
-import android.text.TextPaint;
-import java.util.ArrayList;
-public final class ncd {
-    public static final TextPaint b = new TextPaint();
-    public final ArrayList a;
+import android.content.Context;
+public final class ncd extends ucd {
+    public final pcd H;
 
-    public ncd(ArrayList arrayList) {
-        this.a = arrayList;
+    public ncd(pcd pcdVar, Context context, lcd lcdVar) {
+        super(context, lcdVar, 2);
+        this.H = pcdVar;
     }
 
-    public static defpackage.ncd a(java.lang.String r38, defpackage.h3c r39, float r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ncd.a(java.lang.String, h3c, float):ncd");
+    @Override
+    public final void a() {
+        this.H.s = true;
     }
 }

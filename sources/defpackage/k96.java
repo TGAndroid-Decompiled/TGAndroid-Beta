@@ -1,144 +1,103 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-public final class k96 extends Drawable {
-    public static final Paint k = new Paint();
-    public static TextPaint l;
-    public static TextPaint m;
-    public static TextPaint n;
-    public StaticLayout b;
-    public float c;
-    public float d;
-    public float e;
-    public final boolean g;
-    public final TextPaint h;
-    public final cyb j;
-    public final RectF a = new RectF();
-    public final StringBuilder f = new StringBuilder(5);
-    public float i = 1.0f;
+import android.view.View;
+import java.util.WeakHashMap;
+public class k96 {
+    public final View a;
+    public View b;
+    public final yvc c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final Rect h = new Rect();
+    public final xm1 i;
+    public final hf5 j;
+    public int k;
+    public int l;
 
-    public k96(int i, cyb cybVar) {
-        this.g = i;
-        this.j = cybVar;
-        if (i == 0) {
-            TextPaint textPaint = l;
-            if (textPaint == null) {
-                textPaint = new TextPaint(1);
-                l = textPaint;
+    public k96(View view, boolean z, yvc yvcVar) {
+        xm1 xm1Var = new xm1(this, (byte) 7);
+        this.i = xm1Var;
+        hf5 hf5Var = new hf5(this, (byte) 1);
+        this.j = hf5Var;
+        this.a = view;
+        this.c = yvcVar;
+        this.b = view;
+        if (view.isAttachedToWindow()) {
+            view.getViewTreeObserver().addOnGlobalLayoutListener(hf5Var);
+            view.addOnLayoutChangeListener(xm1Var);
+        }
+        view.addOnAttachStateChangeListener(new j96(this, z, view));
+    }
+
+    public final void a() {
+        if (this.e) {
+            if (this.l >= cm.M(20.0f) + cm.n) {
+                this.e = false;
+            } else {
+                return;
             }
-            textPaint.setTextSize(bm.M(28.0f));
-            k.setColor(gyb.u0(gyb.si, cybVar));
-            l.setColor(gyb.u0(gyb.ti, cybVar));
-            this.h = l;
-        } else if (i == 1) {
-            TextPaint textPaint2 = m;
-            if (textPaint2 == null) {
-                textPaint2 = new TextPaint(1);
-                m = textPaint2;
-            }
-            textPaint2.setColor(-1);
-            m.setTextSize(bm.M(13.0f));
-            m.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-            this.h = m;
-        } else {
-            TextPaint textPaint3 = n;
-            if (textPaint3 == null) {
-                textPaint3 = new TextPaint(1);
-                n = textPaint3;
-            }
-            textPaint3.setColor(-1);
-            n.setTextSize(gyb.X2.getTextSize() * 0.75f);
-            n.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-            this.h = n;
+        }
+        yvc yvcVar = this.c;
+        if (yvcVar != null) {
+            yvcVar.a(Integer.valueOf(this.l));
         }
     }
 
-    public final void a(String str) {
-        StringBuilder sb = this.f;
-        sb.setLength(0);
-        if (str != null && str.length() > 0) {
-            sb.append(str.substring(0, 1));
+    public void b(boolean z) {
+        this.d = z;
+        d();
+    }
+
+    public final boolean c() {
+        if (this.l <= cm.M(20.0f) + cm.n && !this.e) {
+            return false;
         }
-        if (sb.length() > 0) {
-            try {
-                StaticLayout staticLayout = new StaticLayout(sb.toString().toUpperCase(), this.h, bm.M(100.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                this.b = staticLayout;
-                if (staticLayout.getLineCount() > 0) {
-                    this.e = this.b.getLineLeft(0);
-                    this.c = this.b.getLineWidth(0);
-                    this.d = this.b.getLineBottom(0);
-                    return;
+        return true;
+    }
+
+    public final void d() {
+        int height;
+        if (!this.d) {
+            boolean z = this.f;
+            boolean z2 = false;
+            View view = this.a;
+            if (z) {
+                View view2 = this.b;
+                if (view2 != null) {
+                    view = view2;
                 }
-                return;
-            } catch (Exception e) {
-                cg4.g(e, true);
-                return;
+                WeakHashMap weakHashMap = c2d.a;
+                cod a = v1d.a(view);
+                if (a != null) {
+                    height = a.a.f(8).d;
+                } else {
+                    height = 0;
+                }
+                this.l = height;
+            } else {
+                Rect rect = this.h;
+                view.getWindowVisibleDisplayFrame(rect);
+                View view3 = this.b;
+                if (view3 != null) {
+                    view = view3;
+                }
+                height = view.getHeight() - rect.bottom;
+                this.l = height;
+            }
+            if (this.g) {
+                height = Math.max(0, height - cm.n);
+                this.l = height;
+            }
+            if (this.k != height) {
+                z2 = true;
+            }
+            this.k = height;
+            if (z2) {
+                a();
             }
         }
-        this.b = null;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds == null) {
-            return;
-        }
-        if (!this.g) {
-            int i = gyb.si;
-            cyb cybVar = this.j;
-            int u0 = gyb.u0(i, cybVar);
-            Paint paint = k;
-            paint.setColor(u0);
-            this.h.setColor(gyb.u0(gyb.ti, cybVar));
-            RectF rectF = this.a;
-            rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-            canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
-        }
-        canvas.save();
-        float f = this.i;
-        if (f != 1.0f) {
-            canvas.scale(f, f, bounds.centerX(), bounds.centerY());
-        }
-        if (this.b != null) {
-            float width = bounds.width();
-            canvas.translate(ds1.y(width, this.c, 2.0f, bounds.left) - this.e, ds1.y(width, this.d, 2.0f, bounds.top));
-            this.b.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return 0;
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return 0;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.h.setAlpha(i);
-        k.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

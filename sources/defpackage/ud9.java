@@ -1,77 +1,13 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class ud9 extends mf0 {
-    public boolean H;
-    public qm I;
-    public sm J;
-    public boolean K;
-    public final wd9 L;
+import java.util.LinkedHashMap;
+public abstract class ud9 {
+    public static final LinkedHashMap a;
 
-    public ud9(wd9 wd9Var, Context context) {
-        super(context);
-        this.L = wd9Var;
-        getImageReceiver().T(3);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.K = true;
-        qm qmVar = this.I;
-        if (qmVar != null) {
-            qmVar.b(this);
-        }
-        sm smVar = this.J;
-        if (smVar != null) {
-            smVar.f(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.K = false;
-        qm qmVar = this.I;
-        if (qmVar != null) {
-            qmVar.o(this);
-        }
-        sm smVar = this.J;
-        if (smVar != null) {
-            smVar.d(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        qm qmVar = this.I;
-        if (qmVar != null) {
-            qmVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.I.setAlpha(255);
-            this.I.draw(canvas);
-            this.H = true;
-            return;
-        }
-        sm smVar = this.J;
-        if (smVar != null) {
-            smVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.J.b(canvas);
-            this.H = true;
-            return;
-        }
-        if (getImageReceiver().y() != null && getImageReceiver().y().l0) {
-            this.H = true;
-        }
-        if (!this.H && getImageReceiver().y() != null && !getImageReceiver().y().l0) {
-            wd9 wd9Var = this.L;
-            if (wd9Var.a == 2 && !wd9Var.z) {
-                getImageReceiver().y().J(getImageReceiver().y().e[0] - 1, false, false);
-            } else {
-                getImageReceiver().y().J(0, false, false);
-                getImageReceiver().y().start();
-            }
-        }
-        super.onDraw(canvas);
+    static {
+        wc8[] wc8VarArr = {new wc8(la4.UNKNOWN_ERR, new h1((byte) 26)), new wc8(la4.ABORT_ERR, new h1((byte) 0)), new wc8(la4.ATTESTATION_NOT_PRIVATE_ERR, new h1((byte) 16)), new wc8(la4.CONSTRAINT_ERR, new h1((byte) 1)), new wc8(la4.DATA_ERR, new h1((byte) 3)), new wc8(la4.INVALID_STATE_ERR, new h1((byte) 10)), new wc8(la4.ENCODING_ERR, new h1((byte) 4)), new wc8(la4.NETWORK_ERR, new h1((byte) 12)), new wc8(la4.NOT_ALLOWED_ERR, new h1((byte) 14)), new wc8(la4.NOT_SUPPORTED_ERR, new h1((byte) 17)), new wc8(la4.SECURITY_ERR, new h1((byte) 22)), new wc8(la4.TIMEOUT_ERR, new h1((byte) 24))};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(kx6.b(12));
+        kx6.d(linkedHashMap, wc8VarArr);
+        a = linkedHashMap;
     }
 }

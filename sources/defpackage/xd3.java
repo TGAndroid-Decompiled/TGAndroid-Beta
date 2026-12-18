@@ -1,33 +1,88 @@
 package defpackage;
-public abstract class xd3 {
-    public static final rg3 a;
+
+import java.nio.ByteBuffer;
+public class xd3 extends w21 {
+    public ew4 a;
+    public final e83 b = new e83();
+    public ByteBuffer c;
+    public boolean d;
+    public long e;
+    public ByteBuffer f;
+    public final byte h;
+    public final int n;
 
     static {
-        String str;
-        boolean z;
-        rg3 rg3Var;
-        int i = jrb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.main.delay");
-        } catch (SecurityException unused) {
-            str = null;
+        h57.a("media3.decoder");
+    }
+
+    public xd3(int i, int i2) {
+        this.h = i;
+        this.n = i2;
+    }
+
+    public final ByteBuffer b(int i) {
+        int capacity;
+        byte b = this.h;
+        if (b == 1) {
+            return ByteBuffer.allocate(i);
         }
-        if (str != null) {
-            z = Boolean.parseBoolean(str);
+        if (b == 2) {
+            return ByteBuffer.allocateDirect(i);
+        }
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer == null) {
+            capacity = 0;
         } else {
-            z = false;
+            capacity = byteBuffer.capacity();
         }
-        if (!z) {
-            rg3Var = wd3.w;
-        } else {
-            mf3 mf3Var = bs3.a;
-            xk5 xk5Var = vp6.a;
-            xk5 xk5Var2 = xk5Var.e;
-            rg3Var = xk5Var;
-            if (xk5Var == null) {
-                rg3Var = wd3.w;
-            }
+        throw new IllegalStateException("Buffer too small (" + capacity + " < " + i + ")");
+    }
+
+    public final void c(int i) {
+        int i2 = i + this.n;
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer == null) {
+            this.c = b(i2);
+            return;
         }
-        a = rg3Var;
+        int capacity = byteBuffer.capacity();
+        int position = byteBuffer.position();
+        int i3 = i2 + position;
+        if (capacity >= i3) {
+            this.c = byteBuffer;
+            return;
+        }
+        ByteBuffer b = b(i3);
+        b.order(byteBuffer.order());
+        if (position > 0) {
+            byteBuffer.flip();
+            b.put(byteBuffer);
+        }
+        this.c = b;
+    }
+
+    @Override
+    public void clear() {
+        super.clear();
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer != null) {
+            byteBuffer.clear();
+        }
+        ByteBuffer byteBuffer2 = this.f;
+        if (byteBuffer2 != null) {
+            byteBuffer2.clear();
+        }
+        this.d = false;
+    }
+
+    public final void e() {
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer != null) {
+            byteBuffer.flip();
+        }
+        ByteBuffer byteBuffer2 = this.f;
+        if (byteBuffer2 != null) {
+            byteBuffer2.flip();
+        }
     }
 }

@@ -1,4 +1,10 @@
 package defpackage;
-public interface cs8 {
-    void a(float f, float f2);
+
+import android.view.animation.DecelerateInterpolator;
+public final class cs8 {
+    public static final cs8 e = new cs8();
+    public DecelerateInterpolator b;
+    public short a = 200;
+    public boolean c = true;
+    public boolean d = true;
 }

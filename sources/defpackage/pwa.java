@@ -1,401 +1,151 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-public class pwa extends FrameLayout implements zxb {
-    public static final int T = 0;
-    public float E;
-    public int F;
-    public boolean G;
-    public final ir5 H;
-    public kb I;
-    public int J;
-    public boolean K;
-    public pxa L;
-    public mwa M;
-    public nwa N;
-    public mwa O;
-    public boolean P;
-    public float Q;
-    public final zn7 R;
-    public final bfa S;
-    public final Rect a;
-    public Drawable b;
-    public boolean c;
-    public Drawable d;
-    public boolean e;
-    public int f;
-    public int h;
-    public owa n;
-    public final ArrayList r;
-    public boolean s;
-    public t6d w;
-    public float x;
-    public float y;
+import android.os.Bundle;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class pwa implements Runnable {
+    public final byte a;
+    public final m0b b;
 
-    public pwa(Context context, ir5 ir5Var) {
-        super(context);
-        this.a = new Rect();
-        this.r = new ArrayList();
-        this.s = true;
-        this.E = 1.0f;
-        this.G = true;
-        this.Q = 1.0f;
-        this.R = new Object();
-        this.S = new bfa(this, (byte) 17);
-        setWillNotDraw(false);
-        this.H = ir5Var;
-        this.I = null;
+    public pwa(m0b m0bVar, byte b) {
+        this.a = b;
+        this.b = m0bVar;
     }
 
-    public static void O(View view, int i, int i2) {
-        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-        if (layoutParams.width == i && layoutParams.height == i2 && view.getWidth() == i && view.getHeight() == i2) {
-            return;
-        }
-        layoutParams.width = i;
-        layoutParams.height = i2;
-        view.requestLayout();
-        view.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, 1073741824));
-        view.layout(view.getLeft(), view.getTop(), view.getLeft() + i, view.getTop() + i2);
-    }
-
-    public final void E() {
-        int i;
-        if (this.M != null) {
-            Drawable drawable = this.b;
-            if ((drawable instanceof ao7) && ((ao7) drawable).l() && this.w == null && this.d == null && this.L == null) {
-                i = 2;
-            } else {
-                i = 0;
-            }
-            if (this.M.getLayerType() != i) {
-                this.M.setLayerType(i, null);
-            }
-        }
-    }
-
-    public final void F() {
-        if (!this.e && !this.c) {
-            t6d t6dVar = this.w;
-            if (t6dVar != null) {
-                t6dVar.b(false);
-                this.w = null;
-                this.E = 1.0f;
-                this.x = 0.0f;
-                this.y = 0.0f;
-            }
-        } else {
-            if (this.w == null) {
-                t6d t6dVar2 = new t6d(getContext());
-                this.w = t6dVar2;
-                t6dVar2.n = new ppa(this, (byte) 2);
-                if (getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
-                    t6d t6dVar3 = this.w;
-                    int measuredWidth = getMeasuredWidth();
-                    int measuredHeight = getMeasuredHeight();
-                    t6dVar3.getClass();
-                    this.E = t6d.a(measuredWidth, measuredHeight);
+    @Override
+    public final void run() {
+        txa txaVar;
+        byte b = this.a;
+        int i = 0;
+        m0b m0bVar = this.b;
+        switch (b) {
+            case 0:
+                m0bVar.i0();
+                return;
+            case 1:
+                m0bVar.d2 = (int) m0bVar.G0.c(m0b.k2);
+                m0bVar.n();
+                if (m0bVar.O != null) {
+                    m0bVar.I1();
                 }
-            }
-            if (!this.G) {
-                this.w.b(true);
-            }
+                hza[] hzaVarArr = m0bVar.b0;
+                if (hzaVarArr != null) {
+                    for (hza hzaVar : hzaVarArr) {
+                        if (hzaVar != null) {
+                            int paddingTop = hzaVar.h.getPaddingTop();
+                            txa txaVar2 = hzaVar.h;
+                            int paddingLeft = txaVar2.getPaddingLeft();
+                            int T = m0bVar.T(hzaVar.y);
+                            int paddingRight = hzaVar.h.getPaddingRight();
+                            txa txaVar3 = hzaVar.h;
+                            int S = m0bVar.S(m0bVar.x0());
+                            txaVar3.m3 = S;
+                            txaVar2.setPadding(paddingLeft, T, paddingRight, S);
+                            cm.K(hzaVar.h, new twa(hzaVar, paddingTop - hzaVar.h.getPaddingTop(), (byte) 0));
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                m0bVar.setVisibleHeight(m0bVar.B1);
+                return;
+            case 3:
+                ek.P(m0bVar.getContext(), m0bVar.i1, m0bVar.s1, new rwa(m0bVar));
+                return;
+            case 4:
+                Bundle j = le9.j(2, "type");
+                j.putLong("dialog_id", -m0bVar.U0.id);
+                uy6 uy6Var = new uy6(j, null);
+                uy6Var.c = m0bVar.U0;
+                m0bVar.i1.presentFragment(uy6Var);
+                return;
+            case 5:
+                e eVar = m0bVar.i1;
+                qtb D = qtb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
+                long j2 = m0bVar.a1;
+                String currentLang = m0bVar.N.getCurrentLang();
+                D.z0 = j2;
+                D.A0 = currentLang;
+                D.R(null);
+                D.z0 = j2;
+                D.A0 = currentLang;
+                return;
+            case 6:
+                m0bVar.N.f();
+                return;
+            case 7:
+                lxa lxaVar = m0bVar.N;
+                if (lxaVar.d()) {
+                    lxaVar.h();
+                    return;
+                } else {
+                    lxaVar.f();
+                    return;
+                }
+            case 8:
+                lxa lxaVar2 = m0bVar.N;
+                lxaVar2.b(lxaVar2.getCurrentLang());
+                return;
+            case 9:
+                e eVar2 = m0bVar.i1;
+                eVar2.getMessagesController().c5(false);
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", eVar2.getUserConfig().e());
+                eVar2.presentFragment(new zw1(bundle), true);
+                return;
+            case 10:
+                e eVar3 = m0bVar.i1;
+                try {
+                    l47 mediaDataController = eVar3.getMediaDataController();
+                    long e = eVar3.getUserConfig().e();
+                    Pattern pattern = l47.X1;
+                    mediaDataController.z0(e, 0, null);
+                    return;
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
+                    return;
+                }
+            case 11:
+                e eVar4 = m0bVar.i1;
+                TLRPC.User f = eVar4.getUserConfig().f();
+                ek.r(eVar4, false, null, f, false, true, false, true, new g8a(m0bVar, f, (byte) 8));
+                return;
+            case 12:
+                mxa mxaVar = m0bVar.O;
+                mxaVar.getClass();
+                mxaVar.i(new j99(mxaVar, (byte) 1), null);
+                return;
+            case 13:
+                m0bVar.O.setReordering(true);
+                return;
+            case 14:
+                break;
+            default:
+                m0bVar.q1(false);
+                z2b z2bVar = m0bVar.f;
+                if (z2bVar != null) {
+                    z2bVar.w(true);
+                } else {
+                    m0bVar.e.r(true);
+                }
+                m0bVar.R0 = 0;
+                return;
         }
-        bm.f3(this.S);
-    }
-
-    public final void G(Canvas canvas) {
-        if (this.M != null && gyb.E1 && bf6.e(32)) {
-            if (this.L == null) {
-                pxa pxaVar = new pxa(1);
-                this.L = pxaVar;
-                pxaVar.g = -1;
-                pxaVar.c();
-            }
-            this.L.b(canvas, this.M);
-        }
-    }
-
-    public boolean H() {
-        return !(this instanceof zg1);
-    }
-
-    public boolean I() {
-        return !(this instanceof zg1);
-    }
-
-    public int J() {
-        int i;
-        View rootView = getRootView();
-        Rect rect = this.a;
-        getWindowVisibleDisplayFrame(rect);
-        if (rect.bottom == 0 && rect.top == 0) {
-            return 0;
-        }
-        int height = rootView.getHeight();
-        if (rect.top != 0) {
-            i = bm.m;
-        } else {
-            i = 0;
-        }
-        int max = Math.max(0, ((height - i) - bm.r1(rootView)) - (rect.bottom - rect.top));
-        this.f = max;
-        return max;
-    }
-
-    public void K() {
-        boolean z;
-        if (this.w != null) {
-            this.E = t6d.a(getMeasuredWidth(), getMeasuredHeight());
-        }
-        if (this.n == null && this.r.isEmpty()) {
-            return;
-        }
-        this.f = J();
-        Point point = bm.q;
-        if (point.x > point.y) {
-            z = true;
-        } else {
-            z = false;
-        }
-        post(new kc8((byte) 12, this, z));
-    }
-
-    public final void P(Drawable drawable) {
-        if (this.b == drawable) {
-            return;
-        }
-        if (this.M == null) {
-            mwa mwaVar = new mwa(this, getContext(), (byte) 0);
-            this.M = mwaVar;
-            addView(mwaVar, 0, l3f.c(-1.0f, -1));
-            nwa nwaVar = new nwa(this, getContext());
-            this.N = nwaVar;
-            addView(nwaVar, 1, new FrameLayout.LayoutParams(0, 0, 51));
-            this.O = this.N.a;
-            E();
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof ao7) {
-            ((ao7) drawable2).s(null);
-            ((ao7) this.b).r(null);
-        }
-        if (drawable instanceof ao7) {
-            ao7 ao7Var = (ao7) drawable;
-            ao7Var.t(this.M);
-            ao7Var.s(this.S);
-            ao7Var.r(this.O);
-        }
-        if (this.P) {
-            Drawable drawable3 = this.b;
-            if (drawable3 instanceof ba2) {
-                ((ba2) drawable3).g(this.M);
-            }
-        }
-        this.b = drawable;
-        if (this.P && (drawable instanceof ba2)) {
-            ((ba2) drawable).f(this.M);
-        }
-        if (this.P) {
-            Drawable drawable4 = this.b;
-            if (drawable4 instanceof ao7) {
-                ((ao7) drawable4).n();
-            }
-        }
-        if (this.P) {
-            Drawable drawable5 = this.b;
-            if (drawable5 instanceof ao7) {
-                ((ao7) drawable5).m();
-            }
-        }
-        N(this.b);
-        F();
-        this.M.invalidate();
-        E();
-    }
-
-    public boolean Q() {
-        return !(this instanceof vda);
-    }
-
-    public Drawable getBackgroundImage() {
-        return this.b;
-    }
-
-    public int getBackgroundSizeY() {
-        int i;
-        if (this.b instanceof ba2) {
-            i = this.F;
-        } else {
-            i = 0;
-        }
-        return getMeasuredHeight() - i;
-    }
-
-    public int getBackgroundTranslationY() {
-        Drawable drawable = this.b;
-        if (drawable instanceof ao7) {
-            return this.F;
-        }
-        if (drawable instanceof ba2) {
-            return this.F;
-        }
-        return 0;
-    }
-
-    public int getBottomPadding() {
-        return 0;
-    }
-
-    public int getHeightWithKeyboard() {
-        return getMeasuredHeight() + this.f;
-    }
-
-    public int getKeyboardHeight() {
-        return this.f;
-    }
-
-    public Drawable getNewDrawable() {
-        return gyb.q0();
-    }
-
-    public boolean getNewDrawableMotion() {
-        return gyb.f0;
-    }
-
-    @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.P = true;
-        Drawable drawable = this.b;
-        if (drawable instanceof ao7) {
-            ((ao7) drawable).s(this.S);
-            E();
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof ba2) {
-            ((ba2) drawable2).f(this.M);
-        }
-        Drawable drawable3 = this.b;
-        if (drawable3 instanceof ao7) {
-            ((ao7) drawable3).m();
-        }
-        Drawable drawable4 = this.d;
-        if (drawable4 instanceof ba2) {
-            ((ba2) drawable4).f(this.M);
-        }
-        Drawable drawable5 = this.d;
-        if (drawable5 instanceof ao7) {
-            ((ao7) drawable5).m();
-        }
-    }
-
-    @Override
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.P = false;
-        Drawable drawable = this.b;
-        if (drawable instanceof ao7) {
-            ((ao7) drawable).s(null);
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof ba2) {
-            ((ba2) drawable2).g(this.M);
-        }
-        Drawable drawable3 = this.d;
-        if (drawable3 instanceof ba2) {
-            ((ba2) drawable3).g(this.M);
-        }
-        Drawable drawable4 = this.b;
-        if (drawable4 instanceof ao7) {
-            ((ao7) drawable4).n();
-        }
-        Drawable drawable5 = this.d;
-        if (drawable5 instanceof ao7) {
-            ((ao7) drawable5).n();
-        }
-    }
-
-    @Override
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        K();
-    }
-
-    public void setBackgroundTranslation(int i) {
-        if (i != this.F) {
-            this.F = i;
-            mwa mwaVar = this.M;
-            if (mwaVar != null) {
-                mwaVar.invalidate();
+        while (true) {
+            hza[] hzaVarArr2 = m0bVar.b0;
+            if (i < hzaVarArr2.length) {
+                hza hzaVar2 = hzaVarArr2[i];
+                if (hzaVar2 == null || (txaVar = hzaVar2.h) == null || !txaVar.g0()) {
+                    i++;
+                } else {
+                    return;
+                }
+            } else {
+                m0bVar.F1();
+                return;
             }
         }
-    }
-
-    public void setBottomClip(int i) {
-        if (i != this.h) {
-            this.h = i;
-            mwa mwaVar = this.M;
-            if (mwaVar != null) {
-                mwaVar.invalidate();
-            }
-        }
-    }
-
-    public void setDelegate(owa owaVar) {
-        this.n = owaVar;
-    }
-
-    public void setEmojiKeyboardHeight(int i) {
-        if (this.J != i) {
-            this.J = i;
-            mwa mwaVar = this.M;
-            if (mwaVar != null) {
-                mwaVar.invalidate();
-            }
-        }
-    }
-
-    public void setOccupyStatusBar(boolean z) {
-        this.s = z;
-    }
-
-    public void setSkipBackgroundDrawing(boolean z) {
-        if (this.K != z) {
-            this.K = z;
-            mwa mwaVar = this.M;
-            if (mwaVar != null) {
-                mwaVar.invalidate();
-            }
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != getBackgroundImage() && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    public void L() {
-    }
-
-    public void N(Drawable drawable) {
-    }
-
-    public void addColorKeys(HashSet hashSet) {
-    }
-
-    public void updateColors() {
     }
 }

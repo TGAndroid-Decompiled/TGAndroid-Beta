@@ -1,202 +1,93 @@
 package defpackage;
 
-import java.util.AbstractMap;
-import java.util.Iterator;
-public abstract class ur2 implements Iterator {
-    public final byte a = 0;
-    public int b;
-    public int c;
-    public int d;
-    public final AbstractMap e;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class ur2 extends yqc {
+    public static final int b = 0;
 
-    public ur2(wr2 wr2Var, byte b) {
+    static {
+        yqc.h(new yqc());
+    }
+
+    @Override
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
         int i;
-        this.e = wr2Var;
-        this.b = wr2Var.f;
-        if (wr2Var.isEmpty()) {
-            i = -1;
+        String p0;
+        vr2 vr2Var = (vr2) view;
+        tr2 tr2Var = (tr2) zqcVar.H;
+        TLRPC.User user = tr2Var.b;
+        long j = tr2Var.a;
+        boolean z2 = tr2Var.c;
+        boolean z3 = !zqcVar.j;
+        int i2 = vr2.L;
+        TextView textView = vr2Var.d;
+        vr2Var.I = (sr2) zqcVar.I;
+        vr2Var.J = j;
+        vr2Var.K = user.id;
+        int i3 = vr2Var.b;
+        TLRPC.Chat M0 = ep7.s1(i3).M0(Long.valueOf(-j));
+        TLRPC.User X1 = ep7.s1(i3).X1(Long.valueOf(j));
+        vr2Var.f.setText(gl3.k(ztc.w0, j));
+        TextView textView2 = vr2Var.h;
+        if (X1 != null) {
+            i = 2131751857;
+        } else if (dg2.V(M0)) {
+            i = 2131751856;
         } else {
-            i = 0;
+            i = 2131751855;
         }
-        this.c = i;
-        this.d = -1;
-    }
-
-    public abstract Object a(int i);
-
-    public abstract Object b(int i);
-
-    @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.c >= 0) {
-                    return true;
-                }
-                return false;
-            case 1:
-                if (this.c >= 0) {
-                    return true;
-                }
-                return false;
-            default:
-                if (this.c >= 0) {
-                    return true;
-                }
-                return false;
+        textView2.setText(cm.P2(on6.a0(null, null, i, gl3.t(user)), j6c.Rl, null, new vc((byte) 10), false));
+        if (X1 != null) {
+            textView.setVisibility(8);
+        } else if (M0 != null && M0.participants_count > 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
+            spannableStringBuilder.setSpan(vr2Var.s, 0, 1, 33);
+            long j2 = M0.participants_count;
+            if (j2 < 1000000) {
+                p0 = on6.E(j2, ',');
+            } else {
+                p0 = cm.p0((int) j2, 1000000);
+            }
+            spannableStringBuilder.append((CharSequence) p0);
+            textView.setText(spannableStringBuilder);
+            textView.setVisibility(0);
+        } else {
+            textView.setVisibility(8);
         }
-    }
-
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        int i = -1;
-        AbstractMap abstractMap = this.e;
-        Object obj = null;
-        switch (b) {
-            case 0:
-                wr2 wr2Var = (wr2) abstractMap;
-                if (wr2Var.f == this.b) {
-                    if (hasNext()) {
-                        int i2 = this.c;
-                        this.d = i2;
-                        obj = a(i2);
-                        int i3 = this.c + 1;
-                        if (i3 < wr2Var.h) {
-                            i = i3;
-                        }
-                        this.c = i;
-                    } else {
-                        j95.p();
-                    }
-                } else {
-                    vg.b();
-                }
-                return obj;
-            case 1:
-                wr2 wr2Var2 = (wr2) abstractMap;
-                if (wr2Var2.f == this.b) {
-                    if (hasNext()) {
-                        int i4 = this.c;
-                        this.d = i4;
-                        obj = b(i4);
-                        int i5 = this.c + 1;
-                        if (i5 < wr2Var2.h) {
-                            i = i5;
-                        }
-                        this.c = i;
-                    } else {
-                        j95.p();
-                    }
-                } else {
-                    vg.b();
-                }
-                return obj;
-            default:
-                wr2 wr2Var3 = (wr2) abstractMap;
-                if (wr2Var3.f == this.b) {
-                    if (hasNext()) {
-                        int i6 = this.c;
-                        this.d = i6;
-                        obj = b(i6);
-                        int i7 = this.c + 1;
-                        if (i7 < wr2Var3.h) {
-                            i = i7;
-                        }
-                        this.c = i;
-                    } else {
-                        j95.p();
-                    }
-                } else {
-                    vg.b();
-                }
-                return obj;
+        TextView textView3 = vr2Var.n;
+        if (z2) {
+            textView3.setVisibility(0);
+        } else {
+            textView3.setVisibility(8);
         }
+        vr2Var.y = z3;
+        xf0 xf0Var = vr2Var.c;
+        if (X1 != null) {
+            xf0Var.g(X1, new ld0(0, X1));
+        } else {
+            xf0Var.g(M0, new ld0(M0));
+        }
+        vr2Var.e.g(user, new ld0(0, user));
     }
 
     @Override
-    public final void remove() {
-        byte b = this.a;
-        boolean z = false;
-        AbstractMap abstractMap = this.e;
-        switch (b) {
-            case 0:
-                wr2 wr2Var = (wr2) abstractMap;
-                if (wr2Var.f == this.b) {
-                    if (this.d >= 0) {
-                        z = true;
-                    }
-                    o7f.o("no calls to next() since the last call to remove()", z);
-                    this.b += 32;
-                    int i = this.d;
-                    Object obj = wr2.w;
-                    wr2Var.remove(wr2Var.g(i));
-                    this.c--;
-                    this.d = -1;
-                    return;
-                }
-                vg.b();
-                return;
-            case 1:
-                wr2 wr2Var2 = (wr2) abstractMap;
-                int i2 = wr2Var2.f;
-                int i3 = this.b;
-                if (i2 == i3) {
-                    int i4 = this.d;
-                    if (i4 >= 0) {
-                        z = true;
-                    }
-                    if (z) {
-                        this.b = i3 + 32;
-                        Object[] objArr = wr2Var2.d;
-                        objArr.getClass();
-                        wr2Var2.remove(objArr[i4]);
-                        this.c--;
-                        this.d = -1;
-                        return;
-                    }
-                    vrb.b("no calls to next() since the last call to remove()");
-                    return;
-                }
-                vg.b();
-                return;
-            default:
-                wr2 wr2Var3 = (wr2) abstractMap;
-                int i5 = wr2Var3.f;
-                int i6 = this.b;
-                if (i5 == i6) {
-                    int i7 = this.d;
-                    if (i7 >= 0) {
-                        z = true;
-                    }
-                    if (z) {
-                        this.b = i6 + 32;
-                        Object[] objArr2 = wr2Var3.d;
-                        objArr2.getClass();
-                        wr2Var3.remove(objArr2[i7]);
-                        this.c--;
-                        this.d = -1;
-                        return;
-                    }
-                    vrb.b("no calls to next() since the last call to remove()");
-                    return;
-                }
-                vg.b();
-                return;
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        vr2 vr2Var = new vr2(i, f6cVar, context);
+        vr2Var.setLayoutParams(new on9(-1, -2));
+        vr2Var.setClickable(false);
+        return vr2Var;
+    }
+
+    @Override
+    public final boolean e(zqc zqcVar, zqc zqcVar2) {
+        tr2 tr2Var = (tr2) zqcVar.H;
+        tr2 tr2Var2 = (tr2) zqcVar2.H;
+        if (tr2Var.a == tr2Var2.a && gl3.d(tr2Var.b) == gl3.d(tr2Var2.b)) {
+            return true;
         }
-    }
-
-    public ur2(wr2 wr2Var, char c) {
-        this.e = wr2Var;
-        this.b = wr2Var.f;
-        this.c = wr2Var.isEmpty() ? -1 : 0;
-        this.d = -1;
-    }
-
-    public ur2(wr2 wr2Var) {
-        this.e = wr2Var;
-        this.b = wr2Var.f;
-        this.c = wr2Var.isEmpty() ? -1 : 0;
-        this.d = -1;
+        return false;
     }
 }

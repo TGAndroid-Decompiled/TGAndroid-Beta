@@ -1,34 +1,8 @@
 package defpackage;
+public interface gub {
+    void b0(long j, int i, hl8 hl8Var);
 
-import java.util.concurrent.TimeUnit;
-public abstract class gub {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final cif f;
+    void h(boolean z);
 
-    static {
-        String str;
-        int i = jrb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
-        }
-        if (str == null) {
-            str = "DefaultDispatcher";
-        }
-        a = str;
-        b = dbf.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = jrb.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = dbf.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = dbf.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(dbf.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = cif.d;
-    }
+    boolean s(long j, int i, int i2, int i3, hub hubVar);
 }

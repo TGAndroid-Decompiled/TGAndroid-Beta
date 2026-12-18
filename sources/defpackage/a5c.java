@@ -1,16 +1,81 @@
 package defpackage;
-public enum a5c extends e7c {
-    public a5c() {
-        super("ScriptDataEscapeStart", 19);
+
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import org.telegram.tgnet.TLRPC;
+public final class a5c {
+    public int a;
+    public int b;
+    public int c;
+    public TLRPC.MessageEntity d;
+    public boolean e;
+
+    public a5c(a5c a5cVar) {
+        this.a = a5cVar.a;
+        this.b = a5cVar.b;
+        this.c = a5cVar.c;
+        this.d = a5cVar.d;
+        this.e = a5cVar.e;
     }
 
-    @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        if (ul1Var.m('-')) {
-            o4cVar.f('-');
-            o4cVar.a(e7c.K);
-            return;
+    public final void a(TextPaint textPaint) {
+        Typeface b = b();
+        if (b != null) {
+            textPaint.setTypeface(b);
         }
-        o4cVar.c = e7c.f;
+        if ((this.a & 16) != 0) {
+            textPaint.setFlags(textPaint.getFlags() | 8);
+        } else {
+            textPaint.setFlags(textPaint.getFlags() & (-9));
+        }
+        int i = this.a;
+        if ((i & 8) == 0 && (i & 8192) == 0) {
+            textPaint.setFlags(textPaint.getFlags() & (-17));
+        } else {
+            textPaint.setFlags(textPaint.getFlags() | 16);
+        }
+        if ((this.a & 512) != 0) {
+            textPaint.bgColor = j6c.v0(null, j6c.L9, false);
+        }
+        int i2 = this.a;
+        if ((i2 & 8192) != 0) {
+            textPaint.setColor(j6c.v0(null, j6c.k7, false));
+        } else if ((i2 & 4096) != 0) {
+            textPaint.setColor(j6c.v0(null, j6c.xi, false));
+        }
+    }
+
+    public final Typeface b() {
+        boolean z = this.e;
+        int i = this.a;
+        if (z) {
+            if ((i & 2) != 0) {
+                return cm.q1("fonts/mw_bolditalic.ttf");
+            }
+            return cm.q1("fonts/mw_bold.ttf");
+        } else if ((i & 4) == 0 && (i & 2048) == 0) {
+            int i2 = i & 1;
+            int i3 = i & 2;
+            if (i2 != 0) {
+                if (i3 != 0) {
+                    return cm.q1("fonts/rmediumitalic.ttf");
+                }
+                return cm.o();
+            } else if (i3 != 0) {
+                return cm.q1("fonts/ritalic.ttf");
+            } else {
+                return null;
+            }
+        } else {
+            return Typeface.MONOSPACE;
+        }
+    }
+
+    public final void c(a5c a5cVar) {
+        TLRPC.MessageEntity messageEntity;
+        this.a |= a5cVar.a;
+        if (this.d == null && (messageEntity = a5cVar.d) != null) {
+            this.d = messageEntity;
+        }
     }
 }

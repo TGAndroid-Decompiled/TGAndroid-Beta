@@ -1,112 +1,32 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Deque;
-import java.util.List;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class en7 implements ExecutorService, AutoCloseable {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final ThreadPoolExecutor a;
+import org.telegram.tgnet.TLRPC;
+public final class en7 implements lr7 {
+    public final ep7 a;
+    public final long b;
+    public final int c;
+    public final boolean d;
+    public final TLRPC.InputPeer e;
+    public final long f;
 
-    public en7() {
-        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
-        int availableProcessors = Runtime.getRuntime().availableProcessors();
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new rf3(defaultThreadFactory, (byte) 2));
-        this.a = threadPoolExecutor;
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
+    public en7(ep7 ep7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.a = ep7Var;
+        this.b = j;
+        this.c = i;
+        this.d = z;
+        this.e = inputPeer;
+        this.f = j2;
     }
 
     @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public final void close() {
-        a3.e(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        Deque deque = (Deque) b.get();
-        if (deque != null && deque.size() <= 1) {
-            deque.add(runnable);
-            if (deque.size() <= 1) {
-                do {
-                    runnable.run();
-                    deque.removeFirst();
-                    runnable = (Runnable) deque.peekFirst();
-                } while (runnable != null);
-                return;
-            }
-            return;
+    public final void a(int i) {
+        ep7 ep7Var = this.a;
+        long e = ep7Var.getUserConfig().e();
+        long j = this.b;
+        if (j == e) {
+            ep7Var.F1().b();
         }
-        this.a.execute(new p1a(runnable, (byte) 3));
-    }
-
-    @Override
-    public final List invokeAll(Collection collection) {
-        return this.a.invokeAll(collection);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection) {
-        return this.a.invokeAny(collection);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return this.a.submit(runnable);
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override
-    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAll(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAny(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return this.a.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return this.a.submit(callable);
+        ep7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
+        ep7Var.H(1);
     }
 }

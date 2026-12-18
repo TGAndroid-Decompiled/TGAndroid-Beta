@@ -1,91 +1,22 @@
 package defpackage;
 
 import android.content.Context;
-public final class gc4 extends jx4 {
-    public final byte j0;
+import android.media.metrics.LogSessionId;
+public final class gc4 {
+    public final Context a;
+    public final f63 b;
+    public final vh3 c;
+    public final LogSessionId d;
+    public final sxb e;
 
-    public gc4(pu8 pu8Var, Context context, int i, int i2, Context context2) {
-        super(context, i, i2);
-        this.j0 = (byte) 4;
-    }
-
-    @Override
-    public final void g() {
-        switch (this.j0) {
-            case 4:
-                boolean z = o21.a;
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void n() {
-        switch (this.j0) {
-            case 5:
-                return;
-            default:
-                super.n();
-                return;
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 1:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 2:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 3:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 1:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 2:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 3:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    public gc4(Context context, int i, int i2, byte b) {
-        super(context, i, i2);
-        this.j0 = b;
-    }
-
-    private final void p() {
+    public gc4(Context context, f63 f63Var, LogSessionId logSessionId) {
+        this.a = context;
+        this.b = f63Var;
+        zh3 zh3Var = new zh3();
+        zh3Var.G = true;
+        zh3Var.N = false;
+        this.c = new vh3(new ai3(zh3Var));
+        this.d = logSessionId;
+        this.e = new f60((byte) 3);
     }
 }

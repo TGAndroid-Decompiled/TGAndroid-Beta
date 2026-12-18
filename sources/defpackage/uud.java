@@ -1,7 +1,12 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Set;
-public interface uud extends Collection {
-    Set zza();
+import java.util.Arrays;
+public final class uud implements yo {
+    public final boolean equals(Object obj) {
+        return obj instanceof uud;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{uud.class});
+    }
 }

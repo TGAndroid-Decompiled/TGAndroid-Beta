@@ -1,18 +1,20 @@
 package defpackage;
-public final class ta3 extends rz2 {
-    public Object a;
-    public int b;
-    public final ua3 c;
+public enum ta3 implements u48 {
+    COLLECTION_UNKNOWN(0),
+    COLLECTION_SDK_NOT_INSTALLED(1),
+    COLLECTION_ENABLED(2),
+    COLLECTION_DISABLED(3),
+    COLLECTION_DISABLED_REMOTE(4),
+    COLLECTION_SAMPLED(5);
+    
+    public final byte a;
 
-    public ta3(ua3 ua3Var, qz2 qz2Var) {
-        super(qz2Var);
-        this.c = ua3Var;
+    ta3(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.c(null, this);
+    public final int a() {
+        return this.a;
     }
 }

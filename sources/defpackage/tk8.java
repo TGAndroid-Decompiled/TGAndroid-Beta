@@ -1,29 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-public final class tk8 extends qqc {
-    public final PhotoViewer i0;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+public final class tk8 extends zd7 {
+    public final xl8 c0;
 
-    public tk8(PhotoViewer photoViewer, Context context, yi8 yi8Var) {
-        super(context, yi8Var);
-        this.i0 = photoViewer;
+    public tk8(xl8 xl8Var, Context context, long j, e eVar, y93 y93Var) {
+        super(context, j, 0L, eVar, y93Var);
+        this.c0 = xl8Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Drawable[] drawableArr = PhotoViewer.f9;
-        this.i0.R2();
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.f9;
-            this.i0.R2();
+    public final void f(Canvas canvas, Rect rect, float f) {
+        xl8 xl8Var = this.c0;
+        fq fqVar = xl8Var.t1;
+        fqVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = cm.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) fqVar.a);
+        canvas.drawRoundRect(rectF, f, f, xl8Var.R1);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, xl8Var.f0.c("paintDivider"));
         }
     }
 }

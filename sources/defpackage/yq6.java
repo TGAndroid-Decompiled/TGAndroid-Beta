@@ -1,581 +1,186 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
-public final class yq6 extends e implements qv7 {
-    public int E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public int U;
-    public int V;
-    public int W;
-    public boolean X;
-    public int Y;
-    public Drawable Z;
-    public xq6 a;
-    public Drawable a0;
-    public gg9 b;
-    public Drawable b0;
-    public TLRPC.Chat c;
-    public boolean c0;
-    public TLRPC.ChatFull d;
-    public boolean d0;
-    public TLRPC.TL_chatInviteExported e;
-    public boolean e0;
-    public final long f;
-    public boolean f0;
-    public final int g0;
-    public final boolean h;
-    public boolean h0;
-    public kf9 i0;
-    public final ArrayList j0;
-    public final ArrayList k0;
-    public final HashMap l0;
-    public oz5 m0;
-    public final long n;
-    public final ArrayList n0;
-    public long o0;
-    public boolean p0;
-    public final boolean q0;
-    public int r;
-    public final oq6 r0;
-    public int s;
-    public boolean s0;
-    public final pq6 t0;
-    public final qo u0;
-    public int w;
-    public int x;
-    public int y;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class yq6 implements Runnable {
+    public final byte a = 0;
+    public final fr6 b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
+    public final String e;
 
-    public yq6(long j, int i, long j2) {
-        super(null);
-        boolean z;
-        this.j0 = new ArrayList();
-        this.k0 = new ArrayList();
-        this.l0 = new HashMap();
-        this.n0 = new ArrayList();
-        this.r0 = new oq6(this);
-        boolean z2 = false;
-        this.s0 = false;
-        this.t0 = new pq6(this);
-        this.u0 = new qo((int[]) null);
-        this.n = j;
-        this.g0 = i;
-        TLRPC.Chat M0 = oj7.s1(this.currentAccount).M0(Long.valueOf(j));
-        this.c = M0;
-        if (bf2.T(M0) && !this.c.megagroup) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h = z;
-        if (j2 == 0) {
-            j2 = ilc.h(getAccountInstance().a).n;
-            this.f = j2;
-        } else {
-            this.f = j2;
-        }
-        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
-        if (j2 == ilc.h(getAccountInstance().a).n || (X1 != null && !X1.bot)) {
-            z2 = true;
-        }
-        this.q0 = z2;
+    public yq6(fr6 fr6Var, TLRPC.TL_error tL_error, String str, TLObject tLObject) {
+        this.b = fr6Var;
+        this.c = tL_error;
+        this.e = str;
+        this.d = tLObject;
     }
 
     @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(gyb.Di));
-        hashSet.add(Integer.valueOf(gyb.s6));
-        hashSet.add(Integer.valueOf(gyb.A6));
-        hashSet.add(Integer.valueOf(gyb.F6));
-        hashSet.add(Integer.valueOf(gyb.i6));
-        hashSet.add(Integer.valueOf(gyb.p6));
-        hashSet.add(Integer.valueOf(gyb.o6));
-        hashSet.add(Integer.valueOf(gyb.P8));
-        hashSet.add(Integer.valueOf(gyb.a9));
-        hashSet.add(Integer.valueOf(gyb.O7));
-        hashSet.add(Integer.valueOf(gyb.N7));
-        hashSet.add(Integer.valueOf(gyb.M7));
-        hashSet.add(Integer.valueOf(gyb.L7));
-        hashSet.add(Integer.valueOf(gyb.K7));
-        hashSet.add(Integer.valueOf(gyb.J7));
-        hashSet.add(Integer.valueOf(gyb.I7));
-        hashSet.add(Integer.valueOf(gyb.D7));
-        hashSet.add(Integer.valueOf(gyb.v6));
-        hashSet.add(Integer.valueOf(gyb.V6));
-        hashSet.add(Integer.valueOf(gyb.X6));
-        hashSet.add(Integer.valueOf(gyb.c6));
-        hashSet.add(Integer.valueOf(gyb.n8));
-        hashSet.add(Integer.valueOf(gyb.u8));
-        hashSet.add(Integer.valueOf(gyb.p8));
-        hashSet.add(Integer.valueOf(gyb.m8));
-        hashSet.add(Integer.valueOf(gyb.X5));
-    }
-
-    @Override
-    public final View createView(Context context) {
+    public final void run() {
         int i;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ki6.M0(2131748861, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new qy5(this, (byte) 7));
-        v86 v86Var = new v86((byte) 3, context, this);
-        this.fragmentView = v86Var;
-        v86Var.setTag(Integer.valueOf(gyb.U6));
-        FrameLayout frameLayout = (FrameLayout) this.fragmentView;
-        gg9 gg9Var = new gg9(context, null);
-        this.b = gg9Var;
-        gg9Var.y1();
-        this.b.setSectionsDrawBackground(true);
-        ys ysVar = new ys((byte) 8, 1, false);
-        this.b.setLayoutManager(ysVar);
-        gg9 gg9Var2 = this.b;
-        xq6 xq6Var = new xq6(this, context);
-        this.a = xq6Var;
-        gg9Var2.setAdapter(xq6Var);
-        this.b.setOnScrollListener(new ok1(this, ysVar, (byte) 4));
-        this.i0 = new kf9(this.b, false);
-        ve3 ve3Var = new ve3();
-        ve3Var.n(420L);
-        ve3Var.o(f73.h);
-        ve3Var.C = false;
-        ve3Var.m = false;
-        this.b.setItemAnimator(ve3Var);
-        gg9 gg9Var3 = this.b;
-        if (ki6.a0) {
-            i = 1;
-        } else {
-            i = 2;
-        }
-        gg9Var3.setVerticalScrollbarPosition(i);
-        frameLayout.addView(this.b, l3f.c(-1.0f, -1));
-        this.b.setOnItemClickListener(new l0(this, context, (byte) 15));
-        this.b.setOnItemLongClickListener(new mq6(this));
-        this.Z = context.getDrawable(2131232215);
-        this.a0 = context.getDrawable(2131232216);
-        this.b0 = context.getDrawable(2131231616);
-        this.Z.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        p0(true);
-        this.o0 = getConnectionsManager().getCurrentTime() - (System.currentTimeMillis() / 1000);
-        return this.fragmentView;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == uv7.A1 && ((Long) objArr[0]).longValue() == (-this.n)) {
-            ir5 ir5Var = this.parentLayout;
-            if (ir5Var != null && ir5Var.getLastFragment() == this) {
-                finishFragment();
-            } else {
-                removeSelfFromStack();
-            }
-        }
-    }
-
-    public final void e0() {
-        gg9 gg9Var = this.b;
-        if (gg9Var != null) {
-            int childCount = gg9Var.getChildCount();
-            for (int i = 0; i < childCount; i++) {
-                View childAt = this.b.getChildAt(i);
-                if (childAt instanceof cc6) {
-                    ((cc6) childAt).h();
-                }
-            }
-        }
-        oz5 oz5Var = this.m0;
-        if (oz5Var != null) {
-            oz5Var.updateColors();
-        }
-    }
-
-    public final void f0(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        TLRPC.TL_messages_deleteExportedChatInvite tL_messages_deleteExportedChatInvite = new TLRPC.TL_messages_deleteExportedChatInvite();
-        tL_messages_deleteExportedChatInvite.link = tL_chatInviteExported.link;
-        tL_messages_deleteExportedChatInvite.peer = getMessagesController().j1(-this.n);
-        getConnectionsManager().sendRequest(tL_messages_deleteExportedChatInvite, new kq6(this, tL_chatInviteExported, (byte) 2));
-    }
-
-    public final void g0(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        boolean z = false;
-        if (tL_chatInviteExported.expire_date > 0) {
-            if (getConnectionsManager().getCurrentTime() >= tL_chatInviteExported.expire_date) {
-                z = true;
-            }
-            tL_chatInviteExported.expired = z;
-            return;
-        }
-        int i = tL_chatInviteExported.usage_limit;
-        if (i > 0) {
-            if (tL_chatInviteExported.usage >= i) {
-                z = true;
-            }
-            tL_chatInviteExported.expired = z;
-        }
-    }
-
-    @Override
-    public final gg9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        b20 b20Var = new b20(this, (byte) 10);
-        arrayList.add(new kzb(this.b, 0, new Class[]{hq6.class}, new String[]{"statusColor"}, (Drawable[]) null, b20Var, gyb.s6));
-        arrayList.add(new kzb(this.b, 0, new Class[]{hq6.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, b20Var, gyb.h6));
-        arrayList.add(new kzb(this.b, 32, new Class[]{y43.class}, new String[]{"imageView"}, (Drawable[]) null, (jzb) null, gyb.H6));
-        arrayList.add(new kzb(this.b, 0, new Class[]{y43.class}, new String[]{"imageView"}, (Drawable[]) null, (jzb) null, gyb.e7));
-        return arrayList;
-    }
-
-    public final void h0(org.telegram.tgnet.TLObject r8, org.telegram.tgnet.TLRPC.TL_error r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yq6.h0(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
-    }
-
-    public final void i0(org.telegram.tgnet.TLRPC.TL_chatInviteExported r10, org.telegram.tgnet.TLRPC.TL_error r11, org.telegram.tgnet.TLObject r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yq6.i0(org.telegram.tgnet.TLRPC$TL_chatInviteExported, org.telegram.tgnet.TLRPC$TL_error, org.telegram.tgnet.TLObject, boolean):void");
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void j0(boolean z) {
-        TLRPC.TL_chatInviteExported tL_chatInviteExported;
-        boolean z2 = this.e0;
-        long j = this.n;
-        if (z2 && !this.f0) {
-            this.X = true;
-            TLRPC.TL_messages_getAdminsWithInvites tL_messages_getAdminsWithInvites = new TLRPC.TL_messages_getAdminsWithInvites();
-            tL_messages_getAdminsWithInvites.peer = getMessagesController().j1(-j);
-            getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_messages_getAdminsWithInvites, new jq6(this, (byte) 1)), getClassGuid());
-        } else {
-            TLRPC.TL_messages_getExportedChatInvites tL_messages_getExportedChatInvites = new TLRPC.TL_messages_getExportedChatInvites();
-            tL_messages_getExportedChatInvites.peer = getMessagesController().j1(-j);
-            long e = getUserConfig().e();
-            long j2 = this.f;
-            if (j2 == e) {
-                tL_messages_getExportedChatInvites.admin_id = getMessagesController().q1(getUserConfig().f());
-            } else {
-                tL_messages_getExportedChatInvites.admin_id = getMessagesController().o1(j2);
-            }
-            boolean z3 = this.s0;
-            if (z3) {
-                tL_messages_getExportedChatInvites.revoked = true;
-                ArrayList arrayList = this.k0;
-                if (!arrayList.isEmpty()) {
-                    tL_messages_getExportedChatInvites.flags |= 4;
-                    tL_messages_getExportedChatInvites.offset_link = ((TLRPC.TL_chatInviteExported) o40.h(1, arrayList)).link;
-                    tL_messages_getExportedChatInvites.offset_date = ((TLRPC.TL_chatInviteExported) o40.h(1, arrayList)).date;
-                }
-            } else {
-                ArrayList arrayList2 = this.j0;
-                if (!arrayList2.isEmpty()) {
-                    tL_messages_getExportedChatInvites.flags |= 4;
-                    tL_messages_getExportedChatInvites.offset_link = ((TLRPC.TL_chatInviteExported) o40.h(1, arrayList2)).link;
-                    tL_messages_getExportedChatInvites.offset_date = ((TLRPC.TL_chatInviteExported) o40.h(1, arrayList2)).date;
-                }
-            }
-            this.X = true;
-            if (this.p0) {
-                tL_chatInviteExported = null;
-            } else {
-                tL_chatInviteExported = this.e;
-            }
-            getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_messages_getExportedChatInvites, new ik1(this, tL_chatInviteExported, z3, (byte) 5)), getClassGuid());
-        }
-        if (z) {
-            p0(true);
-        }
-    }
-
-    public final void k0(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        TLRPC.TL_messages_editExportedChatInvite tL_messages_editExportedChatInvite = new TLRPC.TL_messages_editExportedChatInvite();
-        tL_messages_editExportedChatInvite.link = tL_chatInviteExported.link;
-        tL_messages_editExportedChatInvite.revoked = true;
-        tL_messages_editExportedChatInvite.peer = getMessagesController().j1(-this.n);
-        getConnectionsManager().sendRequest(tL_messages_editExportedChatInvite, new kq6(this, tL_chatInviteExported, (byte) 1));
-    }
-
-    public final void l0() {
-        if (this.f == ilc.h(getAccountInstance().a).n) {
-            TLRPC.TL_messages_exportChatInvite tL_messages_exportChatInvite = new TLRPC.TL_messages_exportChatInvite();
-            tL_messages_exportChatInvite.peer = getMessagesController().j1(-this.n);
-            tL_messages_exportChatInvite.legacy_revoke_permanent = true;
-            TLRPC.TL_chatInviteExported tL_chatInviteExported = this.e;
-            this.e = null;
-            this.d.exported_invite = null;
-            int sendRequest = getConnectionsManager().sendRequest(tL_messages_exportChatInvite, new kq6(this, tL_chatInviteExported, (byte) 0));
-            bm.Y3(this.b);
-            getConnectionsManager().bindRequestToGuid(sendRequest, this.classGuid);
-            return;
-        }
-        k0(this.e);
-    }
-
-    public final qq6 m0() {
-        qq6 qq6Var = new qq6(this);
-        qq6Var.e(qq6Var.h);
-        qq6Var.b = this.E;
-        qq6Var.c = this.F;
-        qq6Var.d = this.I;
-        qq6Var.e = this.J;
-        qq6Var.f = this.V;
-        qq6Var.g = this.W;
-        qq6Var.a = this.Y;
-        qq6Var.j.clear();
-        qq6Var.j.addAll(this.j0);
-        qq6Var.k.clear();
-        qq6Var.k.addAll(this.k0);
-        return qq6Var;
-    }
-
-    public final void n0(TLRPC.ChatFull chatFull, TLRPC.ExportedChatInvite exportedChatInvite) {
-        this.d = chatFull;
-        this.e = (TLRPC.TL_chatInviteExported) exportedChatInvite;
-        this.p0 = bf2.t0(this.c);
-        j0(true);
-    }
-
-    @Override
-    public final boolean needDelayOpenAnimation() {
-        return true;
-    }
-
-    public final void o0(qq6 qq6Var) {
-        if (!this.isPaused && this.a != null && this.b != null) {
-            p0(false);
-            qq6Var.e(qq6Var.i);
-            t68.a(qq6Var, true).c(this.a);
-            bm.Y3(this.b);
-            return;
-        }
-        p0(true);
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, uv7.A1);
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, uv7.A1);
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        xq6 xq6Var = this.a;
-        if (xq6Var != null) {
-            xq6Var.f();
-        }
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        try {
-            super.onThemeColorsChanged();
-            e0();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        oz5 oz5Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (z) {
-            this.h0 = true;
-            if (z2 && (oz5Var = this.m0) != null && oz5Var.b2) {
-                oz5Var.show();
-            }
-        }
-        this.u0.e();
-    }
-
-    @Override
-    public final void onTransitionAnimationStart(boolean z, boolean z2) {
-        super.onTransitionAnimationStart(z, z2);
-        this.u0.d();
-    }
-
-    public final void p0(boolean z) {
-        int i;
-        xq6 xq6Var;
-        TLRPC.Chat M0 = oj7.s1(this.currentAccount).M0(Long.valueOf(this.n));
-        this.c = M0;
-        if (M0 != null) {
-            this.R = -1;
-            this.S = -1;
-            this.E = -1;
-            this.F = -1;
-            this.G = -1;
-            this.I = -1;
-            this.J = -1;
-            this.M = -1;
-            this.K = -1;
-            this.L = -1;
-            this.O = -1;
-            this.N = -1;
-            this.P = -1;
-            this.r = -1;
-            this.y = -1;
-            this.W = -1;
-            this.V = -1;
-            this.U = -1;
-            this.T = -1;
-            this.Q = -1;
-            this.x = -1;
-            this.H = -1;
-            boolean z2 = false;
-            this.Y = 0;
-            if (this.f != ilc.h(getAccountInstance().a).n) {
-                z2 = true;
-            }
-            int i2 = this.Y;
-            int i3 = i2 + 1;
-            if (z2) {
-                this.R = i2;
-                i = i2 + 2;
-                this.Y = i;
-                this.S = i3;
-            } else {
-                this.Y = i3;
-                this.r = i2;
-                i = i3;
-            }
-            this.s = i;
-            int i4 = i + 2;
-            this.Y = i4;
-            this.w = i + 1;
-            ArrayList arrayList = this.j0;
-            if (!z2) {
-                this.x = i4;
-                this.Y = i + 4;
-                this.y = i + 3;
-            } else if (!arrayList.isEmpty()) {
-                int i5 = this.Y;
-                this.x = i5;
-                this.Y = i5 + 2;
-                this.Q = i5 + 1;
-            }
-            if (!arrayList.isEmpty()) {
-                int i6 = this.Y;
-                this.E = i6;
-                int size = arrayList.size() + i6;
-                this.Y = size;
-                this.F = size;
-            }
-            if (!z2 && arrayList.isEmpty() && this.y >= 0 && (!this.X || this.e0 || this.s0)) {
-                int i7 = this.Y;
-                this.Y = i7 + 1;
-                this.P = i7;
-            }
-            if (!z2) {
-                ArrayList arrayList2 = this.n0;
-                if (arrayList2.size() > 0) {
-                    if ((!arrayList.isEmpty() || this.y >= 0) && this.P == -1) {
-                        int i8 = this.Y;
-                        this.Y = i8 + 1;
-                        this.U = i8;
+        byte b = this.a;
+        String str = this.e;
+        TLRPC.TL_error tL_error = this.c;
+        switch (b) {
+            case 0:
+                final fr6 fr6Var = this.b;
+                dr6 dr6Var = fr6Var.a;
+                ut6 ut6Var = fr6Var.d0;
+                ut6Var.G1(false, true);
+                if (tL_error == null) {
+                    fr6Var.I = false;
+                    ut6Var.T1(false, true);
+                    final Bundle bundle = new Bundle();
+                    bundle.putString("phone", fr6Var.M);
+                    bundle.putString("ephone", fr6Var.N);
+                    bundle.putString("phoneFormated", fr6Var.P);
+                    bundle.putString("phoneHash", fr6Var.Q);
+                    bundle.putString("code", str);
+                    TLObject tLObject = this.d;
+                    if (tLObject instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
+                        TLRPC.TL_help_termsOfService tL_help_termsOfService = ((TLRPC.TL_auth_authorizationSignUpRequired) tLObject).terms_of_service;
+                        if (tL_help_termsOfService != null) {
+                            ut6Var.x0 = tL_help_termsOfService;
+                        }
+                        fr6Var.n(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                Bundle bundle2 = bundle;
+                                fr6 fr6Var2 = fr6Var;
+                                switch (b2) {
+                                    case 0:
+                                        fr6Var2.d0.S1(5, true, bundle2, false);
+                                        return;
+                                    default:
+                                        fr6Var2.d0.S1(6, true, bundle2, false);
+                                        return;
+                                }
+                            }
+                        });
+                    } else {
+                        fr6Var.n(new t46(fr6Var, tLObject, bundle, false, (byte) 26));
                     }
-                    int i9 = this.Y;
-                    int i10 = i9 + 1;
-                    this.Y = i10;
-                    this.T = i9;
-                    this.V = i10;
-                    int size2 = arrayList2.size() + i10;
-                    this.Y = size2;
-                    this.W = size2;
+                } else if (tL_error.text.contains("SESSION_PASSWORD_NEEDED")) {
+                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                    i = ((e) ut6Var).currentAccount;
+                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new wq6(fr6Var, str, (byte) 1), 10);
+                } else {
+                    fr6Var.I = false;
+                    ut6Var.T1(false, true);
+                    if (tL_error.text.contains("EMAIL_ADDRESS_INVALID")) {
+                        ut6Var.H1(on6.M0(2131745674, null), on6.M0(2131751163, null));
+                    } else if (tL_error.text.contains("PHONE_NUMBER_INVALID")) {
+                        ut6Var.H1(on6.M0(2131745674, null), on6.M0(2131748864, "InvalidPhoneNumber"));
+                    } else if (!tL_error.text.contains("CODE_EMPTY") && !tL_error.text.contains("CODE_INVALID") && !tL_error.text.contains("EMAIL_CODE_INVALID") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
+                        if (tL_error.text.contains("EMAIL_NOT_ALLOWED")) {
+                            ut6Var.H1(on6.M0(2131745674, null), on6.M0(2131751159, null));
+                        } else if (tL_error.text.contains("EMAIL_TOKEN_INVALID")) {
+                            ut6Var.H1(on6.M0(2131745674, null), on6.M0(2131751156, null));
+                        } else if (tL_error.text.contains("EMAIL_VERIFY_EXPIRED")) {
+                            ut6Var.S1(0, true, null, true);
+                            ut6Var.H1(on6.M0(2131745674, null), on6.M0(2131751980, "CodeExpired"));
+                        } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                            ut6Var.H1(on6.M0(2131745674, null), on6.M0(2131750641, "FloodWait"));
+                        } else {
+                            ut6Var.H1(on6.M0(2131745674, null), on6.M0(2131751064, "ErrorOccurred") + "\n" + tL_error.text);
+                        }
+                    } else {
+                        zq6 zq6Var = fr6Var.W;
+                        er6 er6Var = fr6Var.U;
+                        try {
+                            dr6Var.performHapticFeedback(3, 2);
+                        } catch (Exception unused) {
+                        }
+                        int i2 = 0;
+                        while (true) {
+                            co2[] co2VarArr = dr6Var.f;
+                            if (i2 < co2VarArr.length) {
+                                co2VarArr[i2].setText("");
+                                dr6Var.f[i2].B(1.0f);
+                                i2++;
+                            } else {
+                                if (er6Var.getCurrentView() == fr6Var.e) {
+                                    er6Var.showNext();
+                                    cm.W3(fr6Var.h, false, 1.0f, true, true);
+                                }
+                                dr6Var.f[0].requestFocus();
+                                cm.D3(10.0f, dr6Var, new zq6(fr6Var, (byte) 3));
+                                fr6Var.removeCallbacks(zq6Var);
+                                fr6Var.postDelayed(zq6Var, 5000L);
+                                fr6Var.V = true;
+                            }
+                        }
+                    }
+                    if (dr6Var.f != null) {
+                        int i3 = 0;
+                        while (true) {
+                            co2[] co2VarArr2 = dr6Var.f;
+                            if (i3 < co2VarArr2.length) {
+                                co2VarArr2[i3].setText("");
+                                i3++;
+                            } else {
+                                co2VarArr2[0].requestFocus();
+                            }
+                        }
+                    }
+                    dr6Var.e = false;
                 }
-            }
-            ArrayList arrayList3 = this.k0;
-            if (!arrayList3.isEmpty()) {
-                if (this.V >= 0) {
-                    int i11 = this.Y;
-                    this.Y = i11 + 1;
-                    this.K = i11;
-                } else if ((!arrayList.isEmpty() || this.y >= 0) && this.P == -1) {
-                    int i12 = this.Y;
-                    this.Y = i12 + 1;
-                    this.K = i12;
-                } else if (z2 && this.E == -1) {
-                    int i13 = this.Y;
-                    this.Y = i13 + 1;
-                    this.K = i13;
-                }
-                int i14 = this.Y;
-                int i15 = i14 + 1;
-                this.Y = i15;
-                this.M = i14;
-                this.I = i15;
-                int size3 = arrayList3.size() + i15;
-                this.J = size3;
-                this.N = size3;
-                this.Y = size3 + 2;
-                this.O = size3 + 1;
-            }
-            if (!this.e0 && !this.s0 && ((this.X || this.c0) && !z2)) {
-                int i16 = this.Y;
-                this.Y = i16 + 1;
-                this.G = i16;
-            }
-            if (!arrayList.isEmpty()) {
-                int i17 = this.F;
-                int i18 = this.Y;
-                if (i17 == i18) {
-                    this.Y = i18 + 1;
-                    this.H = i18;
-                    xq6Var = this.a;
-                    if (xq6Var == null && z) {
-                        xq6Var.f();
+                fr6Var.J = null;
+                return;
+            default:
+                final fr6 fr6Var2 = this.b;
+                fr6Var2.I = false;
+                ut6 ut6Var2 = fr6Var2.d0;
+                ut6Var2.T1(false, true);
+                if (tL_error == null) {
+                    TL_account.Password password = (TL_account.Password) this.d;
+                    if (!TwoStepVerificationActivity.i0(password, true)) {
+                        ek.u0(ut6Var2.getParentActivity(), on6.M0(2131743342, "UpdateAppAlert"), true);
                         return;
                     }
+                    final Bundle bundle2 = new Bundle();
+                    SerializedData serializedData = new SerializedData(password.getObjectSize());
+                    password.serializeToStream(serializedData);
+                    bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
+                    bundle2.putString("phoneFormated", fr6Var2.P);
+                    bundle2.putString("phoneHash", fr6Var2.Q);
+                    bundle2.putString("code", str);
+                    fr6Var2.n(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            Bundle bundle22 = bundle2;
+                            fr6 fr6Var22 = fr6Var2;
+                            switch (b2) {
+                                case 0:
+                                    fr6Var22.d0.S1(5, true, bundle22, false);
+                                    return;
+                                default:
+                                    fr6Var22.d0.S1(6, true, bundle22, false);
+                                    return;
+                            }
+                        }
+                    });
+                    return;
                 }
-            }
-            if (!arrayList.isEmpty() || !arrayList3.isEmpty()) {
-                int i19 = this.Y;
-                this.Y = i19 + 1;
-                this.L = i19;
-            }
-            xq6Var = this.a;
-            if (xq6Var == null) {
-            }
+                ut6Var2.H1(on6.M0(2131745674, null), tL_error.text);
+                return;
         }
     }
 
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public yq6(fr6 fr6Var, TLRPC.TL_error tL_error, TLObject tLObject, String str) {
+        this.b = fr6Var;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.e = str;
     }
 }

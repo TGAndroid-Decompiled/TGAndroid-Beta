@@ -1,33 +1,13 @@
 package defpackage;
+public final class d87 {
+    public final j87 a;
+    public final c87 b;
+    public b87 c = b87.c;
+    public int d;
+    public long e;
 
-import org.telegram.tgnet.TLRPC;
-public final class d87 extends yp {
-    public final j87 c;
-
-    public d87(j87 j87Var) {
-        this.c = j87Var;
-    }
-
-    @Override
-    public final int i(int i) {
-        j87 j87Var = this.c;
-        z77 z77Var = j87Var.f;
-        if (i != 0) {
-            int i2 = i - 1;
-            Object J = z77Var.J(i2);
-            if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
-                return 100;
-            }
-            if (J instanceof TLRPC.Document) {
-                return 20;
-            }
-            if (z77Var.I() != null || z77Var.V != null) {
-                i = i2;
-            }
-            c87 c87Var = j87Var.d;
-            c87Var.z1();
-            return c87Var.R.get(i);
-        }
-        return 100;
+    public d87(j87 j87Var, c87 c87Var) {
+        this.a = j87Var;
+        this.b = c87Var;
     }
 }

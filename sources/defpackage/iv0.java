@@ -1,37 +1,46 @@
 package defpackage;
 
-import org.json.JSONObject;
-public final class iv0 implements cnc {
+import j$.util.function.Predicate$CC;
+import java.util.HashSet;
+import java.util.function.Predicate;
+public final class iv0 implements Predicate {
     public final byte a;
-    public final zw0 b;
-    public final ww0 c;
+    public final HashSet b;
 
-    public iv0(zw0 zw0Var, ww0 ww0Var, byte b) {
+    public iv0(HashSet hashSet, byte b) {
         this.a = b;
-        this.b = zw0Var;
-        this.c = ww0Var;
+        this.b = hashSet;
+    }
+
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final void a(Object obj) {
+    public final boolean test(Object obj) {
+        boolean contains;
         byte b = this.a;
-        ww0 ww0Var = this.c;
-        zw0 zw0Var = this.b;
+        HashSet hashSet = this.b;
+        kv0 kv0Var = (kv0) obj;
         switch (b) {
             case 0:
-                zw0Var.u(ww0Var, "location_requested", (JSONObject) obj);
-                return;
-            case 1:
-                zw0Var.u(ww0Var, "location_requested", (JSONObject) obj);
-                return;
+                contains = hashSet.contains(Long.valueOf(kv0Var.b));
+                break;
             default:
-                if (((Boolean) obj).booleanValue()) {
-                    zw0Var.u(ww0Var, "home_screen_added", null);
-                    return;
-                } else {
-                    zw0Var.u(ww0Var, "home_screen_failed", zw0.x("UNSUPPORTED", "error"));
-                    return;
-                }
+                contains = hashSet.contains(Long.valueOf(kv0Var.b));
+                break;
         }
+        return !contains;
     }
 }

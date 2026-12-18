@@ -1,52 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.o;
-public final class lu implements RequestDelegate {
+import android.view.View;
+public final class lu implements Runnable {
     public final byte a = 0;
-    public final int b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+    public final ax b;
+    public final View c;
 
-    public lu(u11 u11Var, de[] deVarArr, int i, Uri uri, Context context, boolean z) {
-        this.d = u11Var;
-        this.e = deVarArr;
-        this.b = i;
-        this.f = uri;
-        this.g = context;
-        this.c = z;
+    public lu(ax axVar, View view) {
+        this.b = axVar;
+        this.c = view;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.g;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
+        View view = this.c;
+        ax axVar = this.b;
         switch (b) {
             case 0:
-                bm.f3(new du((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (db7) obj2, this.c, (String) obj));
+                view.post(new lu(axVar, view));
                 return;
             default:
-                bm.f3(new du((u11) obj4, (de[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                axVar.M.clear();
+                axVar.O.set(null);
+                view.invalidate();
                 return;
         }
     }
 
-    public lu(o oVar, int i, TLRPC.WebPage webPage, db7 db7Var, boolean z, String str) {
-        this.d = oVar;
-        this.b = i;
-        this.e = webPage;
-        this.f = db7Var;
-        this.c = z;
-        this.g = str;
+    public lu(View view, ax axVar) {
+        this.c = view;
+        this.b = axVar;
     }
 }

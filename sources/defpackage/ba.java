@@ -28,13 +28,13 @@ public final class ba extends Drawable {
             case 1:
                 return;
             case 2:
-                wg8 wg8Var = (wg8) this.c;
-                Drawable drawable = gyb.L4;
+                mn8 mn8Var = (mn8) this.c;
+                Drawable drawable = j6c.L4;
                 Rect bounds = getBounds();
                 int intrinsicWidth = drawable.getIntrinsicWidth();
                 if (intrinsicWidth > 0 && !bounds.isEmpty()) {
                     float f = intrinsicWidth;
-                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * wg8Var.b0) / f) / wg8Var.b0;
+                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * mn8Var.e0) / f) / mn8Var.e0;
                     int i = intrinsicWidth / 2;
                     int centerX = bounds.centerX() - i;
                     int centerY = bounds.centerY() - i;
@@ -118,7 +118,7 @@ public final class ba extends Drawable {
             case 1:
                 if (this.b != i) {
                     this.b = i;
-                    ((yy) this.c).run();
+                    ((dz) this.c).run();
                     return;
                 }
                 return;
@@ -144,16 +144,16 @@ public final class ba extends Drawable {
         }
     }
 
-    public ba(wg8 wg8Var) {
+    public ba(mn8 mn8Var) {
         this.a = (byte) 2;
-        this.c = wg8Var;
+        this.c = mn8Var;
         this.b = 255;
     }
 
-    public ba(yy yyVar) {
+    public ba(dz dzVar) {
         this.a = (byte) 1;
         this.b = 255;
-        this.c = yyVar;
+        this.c = dzVar;
     }
 
     private final void a(Canvas canvas) {

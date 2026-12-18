@@ -1,20 +1,18 @@
 package defpackage;
-public final class z2c extends j3a implements Runnable {
-    public final long f;
+public final class z2c extends bv6 {
+    public String g;
 
-    public z2c(long j, qz2 qz2Var) {
-        super(qz2Var, qz2Var.getContext());
-        this.f = j;
+    public z2c(String str) {
+        this.g = str;
     }
 
     @Override
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
+    public final void a(ube ubeVar) {
+        ubeVar.o(this);
     }
 
     @Override
-    public final void run() {
-        mte.b(this.d);
-        i(new y2c("Timed out waiting for " + this.f + " ms", this));
+    public final String f() {
+        return "literal=" + this.g;
     }
 }

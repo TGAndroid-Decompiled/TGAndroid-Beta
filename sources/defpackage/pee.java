@@ -1,63 +1,62 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.util.Log;
-public final class pee extends jkd {
-    public final IBinder g;
-    public final rh0 h;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class pee {
+    public static final jq6 j = new jq6("ConnectivityMonitor", null);
+    public final n2g a;
+    public final ConnectivityManager c;
+    public boolean f;
+    public final Context g;
+    public final Object h = new Object();
+    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
+    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
+    public final List e = DesugarCollections.synchronizedList(new ArrayList());
+    public final iee b = new iee(this);
 
-    public pee(rh0 rh0Var, int i, IBinder iBinder, Bundle bundle) {
-        super(rh0Var, i, bundle);
-        this.h = rh0Var;
-        this.g = iBinder;
+    public pee(Context context, n2g n2gVar) {
+        this.a = n2gVar;
+        this.g = context;
+        this.c = (ConnectivityManager) context.getSystemService("connectivity");
     }
 
-    @Override
-    public final boolean a() {
-        IBinder iBinder = this.g;
-        try {
-            n7f.h(iBinder);
-            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-            rh0 rh0Var = this.h;
-            String l = rh0Var.l();
-            u89 u89Var = rh0Var.t;
-            if (!l.equals(interfaceDescriptor)) {
-                String l2 = rh0Var.l();
-                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
-                sb.append("service descriptor mismatch: ");
-                sb.append(l2);
-                sb.append(" vs. ");
-                sb.append(interfaceDescriptor);
-                Log.w("GmsClient", sb.toString());
-                return false;
+    public final void a(Network network, LinkProperties linkProperties) {
+        synchronized (this.h) {
+            if (this.d != null && this.e != null) {
+                j.b("a new network is available", new Object[0]);
+                if (this.d.containsKey(network)) {
+                    this.e.remove(network);
+                }
+                this.d.put(network, linkProperties);
+                this.e.add(network);
+                b();
             }
-            IInterface b = rh0Var.b(iBinder);
-            if (b == null || (!rh0Var.y(2, 4, b) && !rh0Var.y(3, 4, b))) {
-                return false;
-            }
-            rh0Var.z = null;
-            Bundle g = rh0Var.g();
-            if (u89Var != null) {
-                ((i65) u89Var.b).onConnected(g);
-                return true;
-            }
-            return true;
-        } catch (RemoteException unused) {
-            Log.w("GmsClient", "service probably died");
-            return false;
         }
     }
 
-    @Override
-    public final void b(mv2 mv2Var) {
-        rh0 rh0Var = this.h;
-        lv8 lv8Var = rh0Var.u;
-        if (lv8Var != null) {
-            ((j65) lv8Var.b).onConnectionFailed(mv2Var);
+    public final void b() {
+        if (this.a == null) {
+            return;
         }
-        rh0Var.s(mv2Var);
+        synchronized (this.i) {
+            for (Object obj : this.i) {
+                if (obj == null) {
+                    if (!this.a.a.isShutdown()) {
+                        this.a.execute(new cee(this, (byte) 1));
+                    }
+                } else {
+                    throw new ClassCastException();
+                }
+            }
+        }
     }
 }

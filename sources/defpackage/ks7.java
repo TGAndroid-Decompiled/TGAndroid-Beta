@@ -1,39 +1,26 @@
 package defpackage;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class ks7 extends iw5 {
-    public static final Pattern e = Pattern.compile(" *$");
+import android.util.SparseArray;
+public final class ks7 {
+    public final SparseArray a;
+    public l34 b;
 
-    @Override
-    public final up6 b() {
-        int i;
-        this.d++;
-        up6 up6Var = (up6) this.b.d;
-        if (up6Var instanceof yub) {
-            yub yubVar = (yub) up6Var;
-            if (yubVar.g.endsWith(" ")) {
-                String str = yubVar.g;
-                Matcher matcher = e.matcher(str);
-                if (matcher.find()) {
-                    i = matcher.end() - matcher.start();
-                } else {
-                    i = 0;
-                }
-                if (i > 0) {
-                    yubVar.g = zu2.l(i, 0, str);
-                }
-                if (i >= 2) {
-                    return new q54((byte) 1);
-                }
-                return new q54((byte) 2);
-            }
-        }
-        return new q54((byte) 2);
+    public ks7(int i) {
+        this.a = new SparseArray(i);
     }
 
-    @Override
-    public final char c() {
-        return '\n';
+    public final void a(l34 l34Var, int i, int i2) {
+        int a = l34Var.a(i);
+        SparseArray sparseArray = this.a;
+        ks7 ks7Var = (ks7) sparseArray.get(a);
+        if (ks7Var == null) {
+            ks7Var = new ks7(1);
+            sparseArray.put(l34Var.a(i), ks7Var);
+        }
+        if (i2 > i) {
+            ks7Var.a(l34Var, i + 1, i2);
+        } else {
+            ks7Var.b = l34Var;
+        }
     }
 }

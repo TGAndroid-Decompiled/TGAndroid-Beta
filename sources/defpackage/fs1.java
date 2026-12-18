@@ -1,41 +1,63 @@
 package defpackage;
-public final class fs1 implements Runnable {
-    public final byte a;
-    public final gs1 b;
+public final class fs1 extends k21 {
+    public final byte d;
+    public final int e;
+    public final bf2 f;
+    public final zw1 g;
 
-    public fs1(gs1 gs1Var, byte b) {
-        this.a = b;
-        this.b = gs1Var;
+    public fs1(zw1 zw1Var, int i, bf2 bf2Var, byte b) {
+        this.d = b;
+        this.g = zw1Var;
+        this.e = i;
+        this.f = bf2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        gs1 gs1Var = this.b;
-        switch (b) {
+    public final void c(boolean z) {
+        switch (this.d) {
             case 0:
-                gs1Var.W = null;
-                gw1 gw1Var = gs1Var.X;
-                if (gw1Var.ja != -1) {
-                    gw1Var.getNotificationCenter().j(gw1Var.ja);
-                    gw1Var.ja = -1;
+                if (!z) {
+                    cm.g3(new ce(this, this.e, (byte) 16), 240L);
+                    return;
                 }
-                if (o21.a) {
-                    cg4.b("chatItemAnimator enable notifications");
+                return;
+            case 1:
+                if (!z) {
+                    cm.g3(new ce(this, this.e, (byte) 19), 240L);
                     return;
                 }
                 return;
             default:
-                gs1Var.W = null;
-                gw1 gw1Var2 = gs1Var.X;
-                if (gw1Var2.ja != -1) {
-                    gw1Var2.getNotificationCenter().j(gw1Var2.ja);
-                    gw1Var2.ja = -1;
-                }
-                if (o21.a) {
-                    cg4.b("chatItemAnimator enable notifications");
+                if (!z) {
+                    cm.g3(new ce(this, this.e, (byte) 20), 240L);
                     return;
                 }
+                return;
+        }
+    }
+
+    @Override
+    public final void d() {
+        byte b = this.d;
+        bf2 bf2Var = this.f;
+        int i = this.e;
+        zw1 zw1Var = this.g;
+        switch (b) {
+            case 0:
+                zw1Var.Bc = i;
+                zw1Var.Cc = 6;
+                bf2Var.invalidate();
+                return;
+            case 1:
+                zw1Var.Bc = i;
+                zw1Var.Cc = 5;
+                zw1Var.Ec = null;
+                bf2Var.invalidate();
+                return;
+            default:
+                zw1Var.Bc = i;
+                zw1Var.Cc = 7;
+                bf2Var.invalidate();
                 return;
         }
     }

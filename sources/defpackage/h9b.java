@@ -1,27 +1,27 @@
 package defpackage;
-public final class h9b implements Runnable {
-    public final long a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+public final class h9b implements qvc {
+    public final byte a;
+    public final pcb b;
 
-    public h9b(int i, int i2, long j, boolean z) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public h9b(pcb pcbVar, byte b) {
+        this.a = b;
+        this.b = pcbVar;
     }
 
     @Override
-    public final void run() {
-        long j = this.a;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        int i2 = this.b;
-        int i3 = this.c;
-        if (i != 0) {
-            tu0.g(i2).p(i3, j);
-        } else {
-            g7b.v(i2, this.d).W(i3);
+    public final Object run() {
+        byte b = this.a;
+        pcb pcbVar = this.b;
+        switch (b) {
+            case 0:
+                if (!pcbVar.L) {
+                    az0 az0Var = pcbVar.c;
+                    w41.a(az0Var, new vab(pcbVar, az0Var));
+                    return new d51(az0Var, pcbVar.K0);
+                }
+                return null;
+            default:
+                return pcbVar.j();
         }
     }
 }

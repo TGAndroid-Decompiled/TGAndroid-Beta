@@ -1,15 +1,18 @@
 package defpackage;
-public final class tdd extends sdd {
-    @Override
-    public final boolean b() {
-        if ((this.a.getDecorView().getSystemUiVisibility() & 16) != 0) {
-            return true;
-        }
-        return false;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+public final class tdd extends View {
+    public final zdd a;
+
+    public tdd(zdd zddVar, Context context) {
+        super(context);
+        this.a = zddVar;
     }
 
     @Override
-    public final void d() {
-        i(16);
+    public final void onDraw(Canvas canvas) {
+        this.a.s(canvas);
     }
 }

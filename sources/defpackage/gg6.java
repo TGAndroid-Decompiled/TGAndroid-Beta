@@ -1,29 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class gg6 extends jic {
-    public static final int b = 0;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class gg6 extends LinearLayout {
+    public TextView a;
+    public TextView b;
+    public final mo0 c;
+    public LinearLayout d;
+    public final ig6 e;
 
-    static {
-        jic.h(new jic());
-    }
-
-    @Override
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        ((hg6) view).set((jg6) kicVar.H);
-    }
-
-    @Override
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new hg6(context);
-    }
-
-    @Override
-    public final boolean e(kic kicVar, kic kicVar2) {
-        if (kicVar.H == kicVar2.H) {
-            return true;
-        }
-        return false;
+    public gg6(defpackage.ig6 r44, android.content.Context r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gg6.<init>(ig6, android.content.Context):void");
     }
 }

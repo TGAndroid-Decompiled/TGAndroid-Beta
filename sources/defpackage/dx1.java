@@ -1,57 +1,58 @@
 package defpackage;
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class dx1 implements Runnable {
-    public final byte a;
-    public final ChatActivityEnterView b;
-    public final boolean c;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class dx1 extends FrameLayout {
+    public final f6c a;
+    public cx1 b;
+    public a23 c;
+    public boolean d;
 
-    public dx1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = z;
+    public dx1(Context context, f6c f6cVar) {
+        super(context);
+        this.a = f6cVar;
+    }
+
+    public final void a(int i, boolean z) {
+        if (this.c == null) {
+            a23 a23Var = new a23(getContext(), this.a);
+            this.c = a23Var;
+            a23Var.setReverse(this.d);
+            addView(this.c, zdf.e(-1, 28, 48));
+        }
+        this.c.a.c(i, z);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        super.setEnabled(z);
+        this.b.e(z, z2);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        cx1 cx1Var = this.b;
+        if (cx1Var.d == null) {
+            if (!z) {
+                return;
+            }
+            ql2 ql2Var = new ql2(cm.M(18.0f), cm.M(1.7f), -9079435);
+            cx1Var.e = ql2Var;
+            ql2Var.f = 90.0f;
+            ImageView imageView = new ImageView(cx1Var.getContext());
+            cx1Var.d = imageView;
+            imageView.setBackground(cx1Var.e);
+            cx1Var.d.setVisibility(8);
+            cx1Var.addView(cx1Var.d, zdf.e(46, 46, 17));
+        }
+        fo0 fo0Var = cx1Var.a;
+        if (!fo0Var.f && fo0Var.e == 0.0f) {
+            cx1Var.e.c = -1L;
+        }
+        fo0Var.a(z, z2);
     }
 
     @Override
-    public final void run() {
-        ed7 ed7Var;
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        boolean z = this.c;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.U7;
-                chatActivityEnterView.d2(z);
-                return;
-            case 1:
-                int i2 = ChatActivityEnterView.U7;
-                if (!z) {
-                    chatActivityEnterView.i2.setVisibility(8);
-                    return;
-                }
-                return;
-            case 2:
-                int i3 = ChatActivityEnterView.U7;
-                if (!z) {
-                    chatActivityEnterView.j2.setVisibility(8);
-                    return;
-                }
-                return;
-            default:
-                int i4 = ChatActivityEnterView.U7;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                vw1 vw1Var = chatActivityEnterView2.o6;
-                chatActivityEnterView2.N0 = System.currentTimeMillis();
-                boolean E1 = chatActivityEnterView2.E1(false, 0, 0, 0L, true);
-                if (!z && (ed7Var = chatActivityEnterView2.M0) != null) {
-                    ed7Var.f(!E1);
-                    chatActivityEnterView2.M0 = null;
-                    return;
-                }
-                chatActivityEnterView2.n6 = !E1;
-                bm.r(vw1Var);
-                bm.g3(vw1Var, 500L);
-                return;
-        }
+    public void setEnabled(boolean z) {
+        b(z, false);
     }
 }

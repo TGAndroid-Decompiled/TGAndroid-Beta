@@ -1,34 +1,22 @@
 package defpackage;
-public final class aa0 extends a23 {
-    public final int a;
+public final class aa0 extends w23 {
+    public final String a;
     public final String b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final boolean f;
-    public final int g;
-    public final String h;
-    public final String i;
+    public final String c;
 
-    public aa0(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
-        this.f = z;
-        this.g = i3;
-        this.h = str2;
-        this.i = str3;
+    public aa0(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof a23) {
-            aa0 aa0Var = (aa0) ((a23) obj);
-            if (this.a == aa0Var.a && this.b.equals(aa0Var.b) && this.c == aa0Var.c && this.d == aa0Var.d && this.e == aa0Var.e && this.f == aa0Var.f && this.g == aa0Var.g && this.h.equals(aa0Var.h) && this.i.equals(aa0Var.i)) {
+        if (obj instanceof w23) {
+            aa0 aa0Var = (aa0) ((w23) obj);
+            if (this.a.equals(aa0Var.a) && this.b.equals(aa0Var.b) && this.c.equals(aa0Var.c)) {
                 return true;
             }
         }
@@ -36,36 +24,15 @@ public final class aa0 extends a23 {
     }
 
     public final int hashCode() {
-        int i;
-        long j = this.d;
-        long j2 = this.e;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.f) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return ((((((hashCode ^ i) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Device{arch=");
+        StringBuilder sb = new StringBuilder("BuildIdMappingForArch{arch=");
         sb.append(this.a);
-        sb.append(", model=");
+        sb.append(", libraryName=");
         sb.append(this.b);
-        sb.append(", cores=");
-        sb.append(this.c);
-        sb.append(", ram=");
-        sb.append(this.d);
-        sb.append(", diskSpace=");
-        sb.append(this.e);
-        sb.append(", simulator=");
-        sb.append(this.f);
-        sb.append(", state=");
-        sb.append(this.g);
-        sb.append(", manufacturer=");
-        sb.append(this.h);
-        sb.append(", modelClass=");
-        return o40.l(sb, this.i, "}");
+        sb.append(", buildId=");
+        return y40.k(sb, this.c, "}");
     }
 }

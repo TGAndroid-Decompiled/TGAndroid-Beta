@@ -1,9 +1,20 @@
 package defpackage;
-public final class lc1 extends js2 {
-    public static final long c = cy.a.objectFieldOffset(lc1.class.getDeclaredField("_resumed$volatile"));
-    private volatile int _resumed$volatile;
+public final class lc1 extends qc1 {
+    public final mc1 l0;
 
-    public lc1(defpackage.jc1 r3, java.lang.Throwable r4, boolean r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lc1.<init>(jc1, java.lang.Throwable, boolean):void");
+    public lc1(mc1 mc1Var, int i) {
+        super(i);
+        this.l0 = mc1Var;
+    }
+
+    @Override
+    public final void finishFragment() {
+        setFinishing(true);
+        this.l0.dismiss();
+    }
+
+    @Override
+    public final void removeSelfFromStack() {
+        this.l0.dismiss();
     }
 }

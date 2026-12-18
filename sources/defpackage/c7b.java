@@ -1,48 +1,47 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import org.telegram.messenger.Utilities;
 public final class c7b implements Runnable {
     public final byte a;
-    public final e7b b;
+    public final d7b b;
+    public final int c;
 
-    public c7b(e7b e7bVar, byte b) {
+    public c7b(d7b d7bVar, int i, byte b) {
         this.a = b;
-        this.b = e7bVar;
+        this.b = d7bVar;
+        this.c = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        e7b e7bVar = this.b;
+        int i = this.c;
+        d7b d7bVar = this.b;
         switch (b) {
             case 0:
-                e7bVar.b();
-                return;
-            case 1:
-                e7bVar.a();
+                int i2 = d7bVar.k;
+                hsa[] hsaVarArr = d7bVar.c;
+                if (hsaVarArr[i] == null) {
+                    hsaVarArr[i] = new hsa(i2);
+                }
+                Bitmap bitmap = d7bVar.e;
+                if (bitmap == null) {
+                    d7bVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
+                    d7bVar.f = new Canvas(d7bVar.e);
+                } else {
+                    bitmap.eraseColor(0);
+                }
+                d7bVar.a(d7bVar.f);
+                Utilities.copyBitmaps(d7bVar.e, (Bitmap) hsaVarArr[i].b);
+                cm.f3(new c7b(d7bVar, i, (byte) 1));
                 return;
             default:
-                e41 e41Var = e7bVar.d;
-                g7b g7bVar = e7bVar.q;
-                c7b c7bVar = e7bVar.p;
-                db7 db7Var = e7bVar.b;
-                if (!e7bVar.l) {
-                    e7bVar.l = true;
-                    db7Var.f((int) e7bVar.k, e7bVar.c(), true);
-                    long j = g7bVar.g;
-                    int i = g7bVar.a;
-                    g7bVar.g = j + e7bVar.k;
-                    uv7.f(i).k(225, new Object[0]);
-                    e7bVar.k = 0L;
-                    uv7.f(i).k(106, Long.valueOf(db7.B0(db7Var.k)), Integer.valueOf(db7Var.f1()), db7Var.k.reactions);
-                }
-                if (!e7bVar.m) {
-                    e7bVar.m = true;
-                    e7bVar.f.b = 5000L;
-                    bm.r(c7bVar);
-                    bm.g3(c7bVar, 5000L);
-                    e41Var.k(true);
-                    e41Var.w = c7bVar;
-                }
-                e7bVar.e.b.setText(e7bVar.d());
+                d7bVar.d = i;
+                d7bVar.g.setShader((BitmapShader) d7bVar.c[i].c);
+                d7bVar.j = false;
                 return;
         }
     }

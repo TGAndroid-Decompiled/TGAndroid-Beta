@@ -1,65 +1,67 @@
 package defpackage;
+public final class rq0 extends wee {
+    public final byte a;
+    public final Object b;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class rq0 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final int c;
-    private final Path d;
-    public boolean e;
-    public int f;
-    public final gn g;
-    public final gn h;
-
-    public rq0(int i) {
-        Path path = new Path();
-        this.d = path;
-        uz uzVar = new uz(this, (byte) 21);
-        f73 f73Var = f73.h;
-        this.g = new gn(uzVar, 320L, f73Var, 0);
-        this.h = new gn(new uz(this, (byte) 21), 320L, f73Var, 0);
-        this.c = i;
-        path.moveTo(-bm.M(6.5f), 0.0f);
-        path.lineTo(bm.M(6.5f), 0.0f);
-        path.lineTo(0.0f, -bm.M(6.16f));
-        path.close();
+    public rq0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        rectF.inset(bm.M(8.0f), bm.M(8.0f));
-        float f = this.c;
-        Paint paint = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        float d = this.g.d(this.e);
-        float M = (rectF.right + bm.M(8.0f)) - this.h.e(false, this.f);
-        if (d > 0.0f) {
-            canvas.save();
-            canvas.translate(M, jo4.z(1.0f, d, bm.M(6.16f), bm.M(8.0f)));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
+    public final void a(int i, CharSequence charSequence) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                pj4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                tq0 tq0Var = (tq0) obj;
+                ai2 ai2Var = tq0Var.j;
+                if (ai2Var != null) {
+                    tq0Var.j = null;
+                    ai2Var.a(Boolean.FALSE, null);
+                    return;
+                }
+                return;
+            default:
+                pj4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ((me8) obj).o(true);
+                return;
         }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void b() {
+        switch (this.a) {
+            case 0:
+                pj4.b("BotBiometry onAuthenticationFailed");
+                return;
+            default:
+                pj4.b("PasscodeView onAuthenticationFailed");
+                ((me8) this.b).o(true);
+                return;
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void c(bl0 bl0Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                pj4.b("BotBiometry onAuthenticationSucceeded");
+                tq0 tq0Var = (tq0) obj;
+                ai2 ai2Var = tq0Var.j;
+                if (ai2Var != null) {
+                    tq0Var.j = null;
+                    ai2Var.a(Boolean.TRUE, bl0Var);
+                    return;
+                }
+                return;
+            default:
+                pj4.b("PasscodeView onAuthenticationSucceeded");
+                ((me8) obj).n(true);
+                return;
+        }
     }
 }

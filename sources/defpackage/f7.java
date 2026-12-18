@@ -1,15 +1,15 @@
 package defpackage;
 
 import android.widget.FrameLayout;
-public final class f7 extends cm2 {
+public final class f7 extends fn2 {
     public final byte h;
     public final Object i;
 
-    public f7(d54 d54Var) {
+    public f7(w74 w74Var) {
         super(1.25f);
         this.h = (byte) 2;
-        this.i = d54Var;
-        this.f = bm.M(7.0f);
+        this.i = w74Var;
+        this.f = cm.M(7.0f);
     }
 
     @Override
@@ -18,24 +18,24 @@ public final class f7 extends cm2 {
         Object obj = this.i;
         switch (b) {
             case 0:
-                return ((t7) obj).c.b.s0;
+                return ((t7) obj).c.b.v0;
             case 1:
-                return gyb.u0(gyb.vf, (cyb) obj);
+                return j6c.u0(j6c.vf, (f6c) obj);
             case 2:
-                return gyb.u0(gyb.vf, ((d54) obj).H.a2);
+                return j6c.u0(j6c.vf, ((w74) obj).K.d2);
             case 3:
-                return ((l15) obj).q;
+                return ((m55) obj).q;
             case 4:
-                return gyb.u0(gyb.K5, ((c5a) obj).e);
+                return j6c.u0(j6c.K5, ((tca) obj).e);
             default:
-                return gyb.u0(gyb.vf, ((f9a) obj).G.a1);
+                return j6c.u0(j6c.vf, ((zga) obj).J.d1);
         }
     }
 
-    public f7(l15 l15Var) {
+    public f7(m55 m55Var) {
         super(1.5f);
         this.h = (byte) 3;
-        this.i = l15Var;
+        this.i = m55Var;
     }
 
     public f7(FrameLayout frameLayout, byte b) {
@@ -43,17 +43,17 @@ public final class f7 extends cm2 {
         this.i = frameLayout;
     }
 
-    public f7(cyb cybVar) {
+    public f7(f6c f6cVar) {
         super(1.25f);
         this.h = (byte) 1;
-        this.i = cybVar;
-        this.f = bm.M(7.0f);
+        this.i = f6cVar;
+        this.f = cm.M(7.0f);
     }
 
-    public f7(f9a f9aVar) {
+    public f7(zga zgaVar) {
         super(1.25f);
         this.h = (byte) 5;
-        this.i = f9aVar;
-        this.f = bm.M(7.0f);
+        this.i = zgaVar;
+        this.f = cm.M(7.0f);
     }
 }

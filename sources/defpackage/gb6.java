@@ -1,128 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-public final class gb6 extends View {
-    public static DecelerateInterpolator w;
-    public static Paint x;
-    public long a;
-    public float b;
-    public float c;
-    public long d;
-    public float e;
-    public float f;
-    public int h;
-    public int n;
-    public final RectF r;
-    public tf1 s;
+import android.telephony.PhoneNumberUtils;
+import j$.util.function.Predicate$CC;
+import java.util.function.Predicate;
+public final class gb6 implements Predicate {
+    public final byte a;
+    public final String b;
 
-    public gb6(Context context) {
-        super(context);
-        this.f = 1.0f;
-        this.r = new RectF();
-        if (w == null) {
-            w = new DecelerateInterpolator();
-            Paint paint = new Paint(1);
-            x = paint;
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            x.setStrokeWidth(bm.M(2.0f));
-        }
+    public gb6(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 
-    public final void a(boolean z, float f) {
-        if (!z) {
-            this.e = f;
-            this.c = f;
-        } else {
-            this.c = this.e;
-        }
-        if (f != 1.0f) {
-            this.f = 1.0f;
-        }
-        this.b = f;
-        this.d = 0L;
-        this.a = System.currentTimeMillis();
-        invalidate();
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
     }
 
-    public float getCurrentProgress() {
-        return this.b;
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i = this.h;
-        RectF rectF = this.r;
-        if (i != 0 && this.e != 1.0f) {
-            x.setColor(i);
-            x.setAlpha((int) (this.f * 255.0f));
-            getWidth();
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
-        }
-        x.setColor(this.n);
-        x.setAlpha((int) (this.f * 255.0f));
-        rectF.set(0.0f, 0.0f, getWidth() * this.e, getHeight());
-        canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
-        if (this.f > 0.0f) {
-            tf1 tf1Var = this.s;
-            if (tf1Var == null) {
-                tf1Var = new tf1(160, 0);
-                this.s = tf1Var;
-                tf1Var.k = false;
-                tf1Var.n = 0.8f;
-                tf1Var.m = 1.2f;
-            }
-            tf1Var.f = getMeasuredWidth();
-            this.s.a(getHeight() / 2.0f, canvas, rectF, null);
-            invalidate();
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        this.a = currentTimeMillis;
-        float f = this.e;
-        if (f != 1.0f) {
-            float f2 = this.b;
-            if (f != f2) {
-                float f3 = this.c;
-                float f4 = f2 - f3;
-                if (f4 > 0.0f) {
-                    long j2 = this.d + j;
-                    this.d = j2;
-                    if (j2 >= 300) {
-                        this.e = f2;
-                        this.c = f2;
-                        this.d = 0L;
-                    } else {
-                        this.e = (w.getInterpolation(((float) j2) / 300.0f) * f4) + f3;
-                    }
+    public final boolean test(Object obj) {
+        byte b = this.a;
+        String str = this.b;
+        String str2 = (String) obj;
+        switch (b) {
+            case 0:
+                if (str2 == null || !str2.equals(str)) {
+                    return false;
                 }
-                invalidate();
-            }
-        }
-        int i2 = (this.e > 1.0f ? 1 : (this.e == 1.0f ? 0 : -1));
-        if (i2 >= 0 && i2 == 0) {
-            float f5 = this.f;
-            if (f5 != 0.0f) {
-                float f6 = f5 - (((float) j) / 200.0f);
-                this.f = f6;
-                if (f6 <= 0.0f) {
-                    this.f = 0.0f;
+                return true;
+            case 1:
+                return PhoneNumberUtils.compare(str, str2);
+            default:
+                if (str2 == null || !str2.equals(str)) {
+                    return false;
                 }
-                invalidate();
-            }
+                return true;
         }
-    }
-
-    public void setBackColor(int i) {
-        this.h = i;
-    }
-
-    public void setProgressColor(int i) {
-        this.n = i;
     }
 }

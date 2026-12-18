@@ -1,10 +1,28 @@
 package defpackage;
-public abstract class qoe {
-    public static final uk2 a(rha rhaVar) {
-        rhaVar.getClass();
-        if (rhaVar instanceof sha) {
-            return a(((sha) rhaVar).a);
+
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class qoe implements IInterface {
+    public final IBinder a;
+
+    public qoe(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
         }
-        return null;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

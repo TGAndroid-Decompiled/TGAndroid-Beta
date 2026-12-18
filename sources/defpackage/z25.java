@@ -1,9 +1,3 @@
 package defpackage;
-
-import android.view.ViewTreeObserver;
-public final class z25 implements ViewTreeObserver.OnPreDrawListener {
-    @Override
-    public final boolean onPreDraw() {
-        return false;
-    }
+public interface z25 {
 }

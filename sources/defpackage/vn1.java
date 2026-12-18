@@ -1,37 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class vn1 implements Runnable {
+import android.content.DialogInterface;
+public final class vn1 implements DialogInterface.OnShowListener {
     public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final zw1 b;
 
-    public vn1(Object obj, Object obj2, long j, Object obj3, Object obj4, Object obj5, byte b) {
+    public vn1(zw1 zw1Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-        this.e = obj3;
-        this.f = obj4;
-        this.h = obj5;
+        this.b = zw1Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vn1.run():void");
-    }
-
-    public vn1(Object obj, Object obj2, Object obj3, TLObject tLObject, Object obj4, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = tLObject;
-        this.h = obj4;
-        this.b = j;
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        zw1 zw1Var = this.b;
+        switch (b) {
+            case 0:
+                zw1Var.vc(false);
+                return;
+            default:
+                zw1Var.vc(false);
+                return;
+        }
     }
 }

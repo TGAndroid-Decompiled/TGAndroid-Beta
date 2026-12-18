@@ -1,327 +1,212 @@
 package defpackage;
 
-import android.util.Pair;
-import android.util.SparseArray;
-import j$.util.DesugarCollections;
-import java.math.RoundingMode;
-import java.util.ArrayDeque;
+import android.content.Context;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.PriorityQueue;
-import java.util.UUID;
-public final class iv4 implements cb4 {
-    public static final byte[] P = {-94, 57, 79, 82, 90, -101, 79, 20, -94, 68, 108, 66, 124, 100, -115, -12};
-    public static final is4 Q;
-    public long A;
-    public long B;
-    public hv4 C;
-    public int D;
-    public int E;
-    public int F;
-    public boolean G;
-    public boolean H;
-    public eb4 I;
-    public hcc[] J;
-    public hcc[] K;
-    public boolean L;
-    public boolean M;
-    public long N;
-    public long O;
-    public final wob a;
-    public final int b;
-    public final List c;
-    public final byte[] h;
-    public final v68 i;
-    public final g3c j;
-    public final ty4 o;
-    public final cp8 p;
-    public final bw9 q;
-    public li9 r;
-    public byte s;
-    public int t;
-    public long u;
-    public int v;
-    public v68 w;
-    public long x;
-    public int y;
-    public long z;
-    public final vj2 k = new vj2((byte) 26);
-    public final v68 l = new v68(16);
-    public final v68 e = new v68(xqd.a);
-    public final v68 f = new v68(6);
-    public final v68 g = new v68();
-    public final ArrayDeque m = new ArrayDeque();
-    public final ArrayDeque n = new ArrayDeque();
-    public final SparseArray d = new SparseArray();
+import java.util.HashSet;
+public final class iv4 extends FrameLayout implements c6c {
+    public final boolean a;
+    public final CharSequence b;
+    public final hv4 c;
+    public final bn d;
+    public final bn e;
+    public final jv4 f;
 
-    static {
-        hs4 hs4Var = new hs4();
-        hs4Var.s = wm7.n("application/x-emsg");
-        Q = new is4(hs4Var);
-    }
-
-    public iv4(wob wobVar, int i, g3c g3cVar, List list, cp8 cp8Var) {
-        this.a = wobVar;
-        this.b = i;
-        this.j = g3cVar;
-        this.c = DesugarCollections.unmodifiableList(list);
-        this.p = cp8Var;
-        byte[] bArr = new byte[16];
-        this.h = bArr;
-        this.i = new v68(bArr);
-        zu5 zu5Var = bv5.b;
-        this.r = li9.e;
-        this.A = -9223372036854775807L;
-        this.z = -9223372036854775807L;
-        this.B = -9223372036854775807L;
-        this.I = eb4.v;
-        this.J = new hcc[0];
-        this.K = new hcc[0];
-        this.o = new ty4(new hx3(this, (byte) 24));
-        this.q = new bw9((byte) 24);
-        this.N = -1L;
-        this.O = -1L;
-    }
-
-    public static int g(int i) {
-        int i2;
-        if ((i & 1) != 0) {
-            i2 = 64;
-        } else {
-            i2 = 0;
-        }
-        if ((i & 2) != 0) {
-            return i2 | 128;
-        }
-        return i2;
-    }
-
-    public static hu3 i(ArrayList arrayList) {
-        UUID uuid;
-        int size = arrayList.size();
-        ArrayList arrayList2 = null;
-        for (int i = 0; i < size; i++) {
-            lo7 lo7Var = (lo7) arrayList.get(i);
-            if (lo7Var.b == 1886614376) {
-                if (arrayList2 == null) {
-                    arrayList2 = new ArrayList();
-                }
-                byte[] bArr = lo7Var.e.a;
-                a79 b = i8f.b(bArr);
-                if (b == null) {
-                    uuid = null;
-                } else {
-                    uuid = (UUID) b.c;
-                }
-                if (uuid == null) {
-                    nqd.f("FragmentedMp4Extractor", "Skipped pssh atom (failed to extract uuid)");
-                } else {
-                    arrayList2.add(new gu3(uuid, null, "video/mp4", bArr));
-                }
-            }
-        }
-        if (arrayList2 == null) {
-            return null;
-        }
-        return new hu3(null, false, (gu3[]) arrayList2.toArray(new gu3[0]));
-    }
-
-    public static void k(v68 v68Var, int i, ccc cccVar) {
-        boolean z;
-        v68Var.N(i + 8);
-        int m = v68Var.m();
-        byte[] bArr = i01.a;
-        if ((m & 1) == 0) {
-            if ((m & 2) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int E = v68Var.E();
-            if (E == 0) {
-                Arrays.fill(cccVar.l, 0, cccVar.e, false);
-                return;
-            }
-            int i2 = cccVar.e;
-            v68 v68Var2 = cccVar.n;
-            if (E == i2) {
-                Arrays.fill(cccVar.l, 0, E, z);
-                v68Var2.K(v68Var.a());
-                cccVar.k = true;
-                cccVar.o = true;
-                v68Var.k(0, v68Var2.c, v68Var2.a);
-                v68Var2.N(0);
-                cccVar.o = false;
-                return;
-            }
-            StringBuilder l = ss9.l(E, "Senc sample count ", " is different from fragment sample count");
-            l.append(cccVar.e);
-            throw y68.a(l.toString(), null);
-        }
-        throw y68.d("Overriding TrackEncryptionBox parameters is unsupported.");
-    }
-
-    public static Pair l(long j, v68 v68Var) {
-        long G;
-        long G2;
-        v68 v68Var2 = v68Var;
-        v68Var2.N(8);
-        int e = i01.e(v68Var2.m());
-        v68Var2.O(4);
-        long C = v68Var2.C();
-        if (e == 0) {
-            G = v68Var2.C();
-            G2 = v68Var2.C();
-        } else {
-            G = v68Var2.G();
-            G2 = v68Var2.G();
-        }
-        long j2 = G2 + j;
-        String str = smc.a;
-        long b0 = smc.b0(G, 1000000L, C, RoundingMode.DOWN);
-        v68Var2.O(2);
-        int H = v68Var2.H();
-        int[] iArr = new int[H];
-        long[] jArr = new long[H];
-        long[] jArr2 = new long[H];
-        long[] jArr3 = new long[H];
-        long j3 = j2;
-        long j4 = b0;
-        int i = 0;
-        while (i < H) {
-            int m = v68Var2.m();
-            if ((Integer.MIN_VALUE & m) == 0) {
-                long C2 = v68Var2.C();
-                iArr[i] = m & Integer.MAX_VALUE;
-                jArr[i] = j3;
-                jArr3[i] = j4;
-                G += C2;
-                long[] jArr4 = jArr2;
-                long[] jArr5 = jArr3;
-                long b02 = smc.b0(G, 1000000L, C, RoundingMode.DOWN);
-                jArr4[i] = b02 - jArr5[i];
-                v68Var2.O(4);
-                j3 += iArr[i];
-                i++;
-                H = H;
-                v68Var2 = v68Var;
-                j4 = b02;
-                jArr2 = jArr4;
-                jArr3 = jArr5;
-            } else {
-                throw y68.a("Unhandled indirect reference", null);
-            }
-        }
-        return Pair.create(Long.valueOf(b0), new ck2(iArr, jArr, jArr2, jArr3));
-    }
-
-    @Override
-    public final int b(defpackage.db4 r50, defpackage.e31 r51) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iv4.b(db4, e31):int");
-    }
-
-    @Override
-    public final boolean c(db4 db4Var) {
-        li9 li9Var;
-        nxa a = xsd.a(db4Var, true);
-        if (a != null) {
-            li9Var = bv5.u(a);
-        } else {
-            zu5 zu5Var = bv5.b;
-            li9Var = li9.e;
-        }
-        this.r = li9Var;
-        if (a == null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        SparseArray sparseArray = this.d;
-        int size = sparseArray.size();
-        for (int i = 0; i < size; i++) {
-            ((hv4) sparseArray.valueAt(i)).e();
-        }
-        this.n.clear();
-        this.y = 0;
-        ((PriorityQueue) this.o.e).clear();
-        this.z = j2;
-        this.m.clear();
-        this.O = -1L;
-        h();
-    }
-
-    @Override
-    public final List e() {
-        return this.r;
-    }
-
-    @Override
-    public final void f(eb4 eb4Var) {
+    public iv4(jv4 jv4Var, Context context, boolean z, CharSequence charSequence, ArrayList arrayList, boolean z2) {
+        super(context);
+        CharSequence spannableStringBuilder;
         int i;
-        int i2 = this.b;
-        if ((i2 & 32) == 0) {
-            eb4Var = new wl4(eb4Var, this.a);
+        int i2;
+        this.f = jv4Var;
+        this.a = z;
+        String M0 = on6.M0(2131750605, null);
+        String M02 = on6.M0(2131750604, null);
+        if (charSequence == null) {
+            spannableStringBuilder = "";
+        } else {
+            spannableStringBuilder = new SpannableStringBuilder(charSequence);
         }
-        this.I = eb4Var;
-        h();
-        hcc[] hccVarArr = new hcc[2];
-        this.J = hccVarArr;
-        int i3 = 0;
-        cp8 cp8Var = this.p;
-        if (cp8Var != null) {
-            hccVarArr[0] = cp8Var;
-            i = 1;
+        ?? view = new View(context);
+        TextPaint textPaint = new TextPaint(1);
+        view.a = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        view.b = textPaint2;
+        Paint paint = new Paint(1);
+        view.c = paint;
+        view.d = new Path();
+        float[] fArr = new float[8];
+        view.e = fArr;
+        Paint paint2 = new Paint(1);
+        view.w = paint2;
+        Paint paint3 = new Paint(1);
+        view.x = paint3;
+        view.y = new Matrix();
+        view.H = new Matrix();
+        int i3 = j6c.ni;
+        textPaint.setColor(j6c.p1(0.8f, j6c.v0(null, i3, false)));
+        le9.p(textPaint, cm.M(15.33f));
+        int i4 = j6c.i6;
+        textPaint2.setColor(j6c.v0(null, i4, false));
+        le9.p(textPaint2, cm.M(17.0f));
+        paint.setColor(j6c.v0(null, j6c.Ci, false));
+        jo joVar = new jo(false, true, true);
+        view.I = joVar;
+        joVar.n(0.3f, 250L, i83.h);
+        joVar.setCallback(view);
+        joVar.w(cm.M(11.66f));
+        joVar.u(j6c.v0(null, j6c.X5, false));
+        joVar.x(cm.o());
+        joVar.b = 1;
+        int p1 = j6c.p1(0.8f, j6c.v0(null, i3, false));
+        int v0 = j6c.v0(null, i4, false);
+        y2c y2cVar = new y2c(hv4.a(M0), 15.33f, cm.o());
+        y2cVar.q(view);
+        y2cVar.a.setColor(p1);
+        view.f = y2cVar;
+        CharSequence a = hv4.a(spannableStringBuilder);
+        y2c y2cVar2 = new y2c(a, 15.33f, cm.o());
+        y2cVar2.q(view);
+        TextPaint textPaint3 = y2cVar2.a;
+        textPaint3.setColor(v0);
+        view.h = y2cVar2;
+        y2cVar2.p(ug7.H5(m14.m(a, textPaint3.getFontMetricsInt(), false, null, 0), arrayList, textPaint3.getFontMetricsInt(), false));
+        if (z2) {
+            i = 26;
         } else {
             i = 0;
         }
-        int i4 = 100;
-        if ((i2 & 4) != 0) {
-            hccVarArr[i] = this.I.m0(100, 5);
-            i4 = 101;
-            i++;
+        y2cVar2.n(i);
+        y2c y2cVar3 = new y2c(hv4.a(M02), 15.33f, cm.o());
+        y2cVar3.q(view);
+        y2cVar3.a.setColor(p1);
+        view.n = y2cVar3;
+        float M = cm.M(3.0f);
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        float M2 = cm.M(1.0f);
+        fArr[7] = M2;
+        fArr[6] = M2;
+        fArr[5] = M2;
+        fArr[4] = M2;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, cm.M(80.0f), 0.0f, new int[]{-1, 16777215}, new float[]{0.0f, 1.0f}, tileMode);
+        view.r = linearGradient;
+        paint2.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, cm.M(80.0f), 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, tileMode);
+        view.s = linearGradient2;
+        paint3.setShader(linearGradient2);
+        paint3.setXfermode(new PorterDuffXfermode(mode));
+        this.c = view;
+        addView((View) view, zdf.d(-1, 44.0f, 55, 0.0f, 17.33f, 0.0f, 0.0f));
+        bn bnVar = new bn(context);
+        this.d = bnVar;
+        int i5 = j6c.A6;
+        m7c.X(bnVar, i5, null);
+        bnVar.setTextSize(1, 20.0f);
+        bnVar.setTypeface(cm.o());
+        bnVar.setGravity(17);
+        bnVar.setLineSpacing(cm.M(-1.0f), 1.0f);
+        CharSequence n = m14.n(new SpannableStringBuilder(charSequence), bnVar.getPaint().getFontMetricsInt(), false, null, 0, 0.8f, 0);
+        this.b = n;
+        this.b = ug7.I5(n, arrayList, bnVar.getPaint().getFontMetricsInt(), false, 0.8f, 0);
+        bnVar.setText(jv4Var.E0());
+        if (z2) {
+            i2 = 26;
+        } else {
+            i2 = 0;
         }
-        hcc[] hccVarArr2 = (hcc[]) smc.V(i, this.J);
-        this.J = hccVarArr2;
-        for (hcc hccVar : hccVarArr2) {
-            hccVar.g(Q);
-        }
-        List list = this.c;
-        this.K = new hcc[list.size()];
-        while (i3 < this.K.length) {
-            hcc m0 = this.I.m0(i4, 3);
-            m0.g((is4) list.get(i3));
-            this.K[i3] = m0;
-            i3++;
-            i4++;
-        }
+        bnVar.setCacheType(i2);
+        bnVar.setEmojiColor(j6c.u0(j6c.xi, jv4Var.K0));
+        addView(bnVar, zdf.d(-1, -2.0f, 48, 32.0f, 78.3f, 32.0f, 0.0f));
+        bn bnVar2 = new bn(context);
+        this.e = bnVar2;
+        m7c.X(bnVar2, i5, null);
+        bnVar2.setTextSize(1, 14.0f);
+        bnVar2.setLines(2);
+        bnVar2.setGravity(17);
+        bnVar2.setLineSpacing(0.0f, 1.15f);
+        addView(bnVar2, zdf.d(-1, -2.0f, 48, 32.0f, 113.0f, 32.0f, 0.0f));
+        a();
     }
 
-    public final void h() {
-        this.s = (byte) 0;
-        this.v = 0;
-    }
-
-    public final void j(a8a a8aVar, e31 e31Var) {
-        this.I.w0(a8aVar);
-        this.L = true;
-        e31Var.a = this.O;
-        h();
-    }
-
-    public final void m(long r56) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iv4.m(long):void");
+    public final void a() {
+        int i;
+        String str;
+        int i2;
+        jv4 jv4Var = this.f;
+        ArrayList arrayList = jv4Var.a2;
+        boolean z = jv4Var.V1;
+        CharSequence charSequence = this.b;
+        bn bnVar = this.e;
+        if (z) {
+            bnVar.setText(cm.U2(on6.V(null, null, 2131750591, charSequence)));
+        } else if (this.a) {
+            if (arrayList != null) {
+                i = arrayList.size();
+            } else {
+                i = 0;
+            }
+            hv4 hv4Var = this.c;
+            jo joVar = hv4Var.I;
+            if (i > 0) {
+                str = le9.l(i, "+");
+            } else {
+                str = "";
+            }
+            joVar.t(str, false, true);
+            hv4Var.invalidate();
+            if (arrayList != null && !arrayList.isEmpty()) {
+                if (arrayList != null) {
+                    i2 = arrayList.size();
+                } else {
+                    i2 = 0;
+                }
+                bnVar.setText(cm.U2(on6.F("FolderLinkSubtitleChats", i2, charSequence)));
+                return;
+            }
+            bnVar.setText(cm.U2(on6.V(null, null, 2131750595, charSequence)));
+        } else if (arrayList != null && !arrayList.isEmpty()) {
+            bnVar.setText(cm.U2(on6.V(null, null, 2131750596, charSequence)));
+        } else {
+            bnVar.setText(cm.U2(on6.V(null, null, 2131750595, charSequence)));
+        }
     }
 
     @Override
-    public final cb4 a() {
-        return this;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(172.0f), 1073741824));
     }
 
     @Override
-    public final void release() {
+    public final void updateColors() {
+        try {
+            bn bnVar = this.d;
+            if (bnVar != null) {
+                int i = j6c.xi;
+                jv4 jv4Var = this.f;
+                int i2 = jv4.z2;
+                bnVar.setEmojiColor(j6c.u0(i, jv4Var.K0));
+            }
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

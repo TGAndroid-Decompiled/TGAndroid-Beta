@@ -1,81 +1,88 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class of2 implements vd, zi7, wl7 {
+import org.telegram.tgnet.tl.TL_bots;
+public final class of2 implements Runnable {
     public final byte a;
-    public final xf2 b;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public of2(xf2 xf2Var, byte b) {
+    public of2(y56 y56Var, int i, long j, long j2, zw1 zw1Var, f6c f6cVar) {
+        this.a = (byte) 0;
+        this.e = y56Var;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.f = zw1Var;
+        this.h = f6cVar;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.of2.run():void");
+    }
+
+    public of2(int i, Object obj, long j, long j2, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = xf2Var;
+        this.b = i;
+        this.e = obj;
+        this.c = j;
+        this.d = j2;
+        this.f = obj2;
+        this.h = obj3;
     }
 
-    @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        xf2 xf2Var = this.b;
-        switch (b) {
-            case 2:
-                xf2Var.r0(false);
-                return true;
-            case 3:
-                xf2Var.r0(false);
-                return true;
-            default:
-                return xf2Var.o0(tL_error);
-        }
+    public of2(ol6 ol6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.a = (byte) 1;
+        this.e = ol6Var;
+        this.b = i;
+        this.f = tL_error;
+        this.c = j;
+        this.d = j2;
+        this.h = tL_textWithEntities;
     }
 
-    @Override
-    public final void o(de deVar, int i) {
-        TLRPC.TL_chatAdminRights f0;
-        byte b = this.a;
-        xf2 xf2Var = this.b;
-        switch (b) {
-            case 0:
-                xf2Var.p0(true);
-                return;
-            case 1:
-                xf2 xf2Var2 = this.b;
-                xf2Var2.r0(true);
-                qf2 qf2Var = new qf2(xf2Var2, (byte) 0);
-                if (!xf2Var2.L && !xf2Var2.M) {
-                    xf2Var2.getMessagesController().k(xf2Var2.x.id, xf2Var2.w, xf2Var2.Z0, xf2Var2, true, qf2Var, new of2(xf2Var2, (byte) 3));
-                    return;
-                }
-                oj7 messagesController = xf2Var2.getMessagesController();
-                long j = xf2Var2.x.id;
-                TLRPC.User user = xf2Var2.w;
-                if (xf2Var2.L) {
-                    f0 = xf2Var2.N;
-                } else {
-                    f0 = xf2.f0(false);
-                }
-                messagesController.e5(j, user, f0, xf2Var2.T, false, xf2Var2, xf2Var2.a1, xf2Var2.L, xf2Var2.Z0, qf2Var, new of2(xf2Var2, (byte) 2));
-                return;
-            case 2:
-            case 3:
-            default:
-                xf2Var.getClass();
-                xf2Var.presentFragment(new xhc(6, null));
-                return;
-            case 4:
-                xf2Var.finishFragment();
-                return;
-            case 5:
-                xf2Var.getClass();
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                l92 l92Var = new l92(xf2Var, twoStepVerificationActivity, (byte) 5);
-                twoStepVerificationActivity.Z = (byte) 0;
-                twoStepVerificationActivity.b0 = l92Var;
-                xf2Var.presentFragment(twoStepVerificationActivity);
-                return;
-        }
+    public of2(l47 l47Var, long j, long j2, TL_bots.BotInfo botInfo, gl7 gl7Var, int i) {
+        this.a = (byte) 2;
+        this.e = l47Var;
+        this.c = j;
+        this.d = j2;
+        this.f = botInfo;
+        this.h = gl7Var;
+        this.b = i;
     }
 
-    @Override
-    public final void run(long j) {
-        this.b.n0(j);
+    public of2(ep7 ep7Var, long j, long j2, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
+        this.a = (byte) 3;
+        this.e = ep7Var;
+        this.c = j;
+        this.d = j2;
+        this.f = inputPeer;
+        this.b = i;
+        this.h = iArr;
+    }
+
+    public of2(sr7 sr7Var, int i, long j, String str, long j2, String str2) {
+        this.a = (byte) 5;
+        this.e = sr7Var;
+        this.b = i;
+        this.c = j;
+        this.f = str;
+        this.d = j2;
+        this.h = str2;
+    }
+
+    public of2(sr7 sr7Var, long j, String str, long j2, int i, tz7 tz7Var) {
+        this.a = (byte) 4;
+        this.e = sr7Var;
+        this.c = j;
+        this.f = str;
+        this.d = j2;
+        this.b = i;
+        this.h = tz7Var;
     }
 }

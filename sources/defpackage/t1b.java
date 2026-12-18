@@ -1,27 +1,12 @@
 package defpackage;
-public final class t1b implements vd {
-    public final byte a;
-    public final v4b b;
+public final class t1b {
+    public final String a;
+    public final String b;
+    public final n1b c;
 
-    public t1b(v4b v4bVar, byte b) {
-        this.a = b;
-        this.b = v4bVar;
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        v4b v4bVar = this.b;
-        switch (b) {
-            case 0:
-                v4bVar.U1();
-                return;
-            case 1:
-                m1d.P0(v4bVar.a, v4bVar.H0, v4bVar.getContext());
-                return;
-            default:
-                v4bVar.U1();
-                return;
-        }
+    public t1b(n1b n1bVar, String str, String str2) {
+        this.c = n1bVar;
+        this.a = str;
+        this.b = str2;
     }
 }

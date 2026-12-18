@@ -1,18 +1,30 @@
 package defpackage;
-public abstract class r5d {
-    public static ur3 a;
-    public static final int[] b = new int[129];
 
-    static {
-        int i = 0;
-        while (true) {
-            int[] iArr = b;
-            if (i < 129) {
-                iArr[i] = (int) (Math.max(0.0d, Math.min(1.0d, 7.5d - Math.sqrt(i))) * 255.0d);
-                i++;
-            } else {
+import android.app.Activity;
+import android.content.Intent;
+public final class r5d implements wd {
+    public final byte a;
+    public final Activity b;
+    public final Intent c;
+
+    public r5d(Activity activity, Intent intent, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = intent;
+    }
+
+    @Override
+    public final void p(ee eeVar, int i) {
+        byte b = this.a;
+        Intent intent = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                activity.startActivity(intent);
                 return;
-            }
+            default:
+                activity.startActivity(intent);
+                return;
         }
     }
 }

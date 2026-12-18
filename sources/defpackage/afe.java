@@ -1,124 +1,17 @@
 package defpackage;
+public final class afe implements j58 {
+    public static final afe a = new Object();
 
-import java.util.ListIterator;
-public final class afe implements ListIterator {
-    public final byte a;
-    public ListIterator b;
-
-    public afe(ywf ywfVar, int i) {
-        this.a = (byte) 2;
-        this.b = ywfVar.a.listIterator(i);
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
     }
 
     @Override
-    public final void add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                String str = (String) obj;
-                throw new UnsupportedOperationException();
-            default:
-                String str2 = (String) obj;
-                throw new UnsupportedOperationException();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            k58 k58Var = (k58) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasNext();
-            case 1:
-                return this.b.hasNext();
-            default:
-                return this.b.hasNext();
-        }
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasPrevious();
-            case 1:
-                return this.b.hasPrevious();
-            default:
-                return this.b.hasPrevious();
-        }
-    }
-
-    @Override
-    public final Object next() {
-        switch (this.a) {
-            case 0:
-                return (String) this.b.next();
-            case 1:
-                return (String) this.b.next();
-            default:
-                return (String) this.b.next();
-        }
-    }
-
-    @Override
-    public final int nextIndex() {
-        switch (this.a) {
-            case 0:
-                return this.b.nextIndex();
-            case 1:
-                return this.b.nextIndex();
-            default:
-                return this.b.nextIndex();
-        }
-    }
-
-    @Override
-    public final Object previous() {
-        switch (this.a) {
-            case 0:
-                return (String) this.b.previous();
-            case 1:
-                return (String) this.b.previous();
-            default:
-                return (String) this.b.previous();
-        }
-    }
-
-    @Override
-    public final int previousIndex() {
-        switch (this.a) {
-            case 0:
-                return this.b.previousIndex();
-            case 1:
-                return this.b.previousIndex();
-            default:
-                return this.b.previousIndex();
-        }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final void set(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                String str = (String) obj;
-                throw new UnsupportedOperationException();
-            default:
-                String str2 = (String) obj;
-                throw new UnsupportedOperationException();
-        }
+        throw new ClassCastException();
     }
 }

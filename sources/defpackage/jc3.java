@@ -1,85 +1,53 @@
 package defpackage;
+public final class jc3 extends gyb implements l05 {
+    public final byte a;
+    public byte b;
+    public boolean c;
+    public final pc3 d;
+    public final int e;
+    public Object f;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.logging.Logger;
-public final class jc3 extends bh0 {
-    public static final Logger m = Logger.getLogger(jc3.class.getName());
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public long h;
-    public long i;
-    public h50 j;
-    public ArrayList k;
-    public byte[] l;
+    public jc3(pc3 pc3Var, int i, v03 v03Var, byte b) {
+        super(2, v03Var);
+        this.a = b;
+        this.d = pc3Var;
+        this.e = i;
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        bh0 a;
-        this.d = k1f.a(byteBuffer.get());
-        int a2 = k1f.a(byteBuffer.get());
-        this.e = a2 >>> 2;
-        this.f = (a2 >> 1) & 1;
-        this.g = k1f.a(byteBuffer.get()) + (k1f.f(byteBuffer) << 8);
-        this.h = k1f.g(byteBuffer);
-        this.i = k1f.g(byteBuffer);
-        int remaining = byteBuffer.remaining();
-        Logger logger = m;
-        if (remaining > 2) {
-            int position = byteBuffer.position();
-            bh0 a3 = hz7.a(this.d, byteBuffer);
-            int position2 = byteBuffer.position() - position;
-            logger.finer(a3 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a3.a()));
-            int a4 = a3.a();
-            if (position2 < a4) {
-                byte[] bArr = new byte[a4 - position2];
-                this.l = bArr;
-                byteBuffer.get(bArr);
-            }
-            if (a3 instanceof h50) {
-                this.j = (h50) a3;
-            }
-        }
-        while (byteBuffer.remaining() > 2) {
-            long position3 = byteBuffer.position();
-            logger.finer(hz7.a(this.d, byteBuffer) + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a.a()));
+    public final v03 create(Object obj, v03 v03Var) {
+        byte b = this.a;
+        int i = this.e;
+        pc3 pc3Var = this.d;
+        switch (b) {
+            case 0:
+                jc3 jc3Var = new jc3(pc3Var, i, v03Var, (byte) 0);
+                jc3Var.c = ((Boolean) obj).booleanValue();
+                return jc3Var;
+            default:
+                jc3 jc3Var2 = new jc3(pc3Var, i, v03Var, (byte) 1);
+                jc3Var2.c = ((Boolean) obj).booleanValue();
+                return jc3Var2;
         }
     }
 
-    public final String toString() {
-        String obj;
-        StringBuilder sb = new StringBuilder("DecoderConfigDescriptor{objectTypeIndication=");
-        sb.append(this.d);
-        sb.append(", streamType=");
-        sb.append(this.e);
-        sb.append(", upStream=");
-        sb.append(this.f);
-        sb.append(", bufferSizeDB=");
-        sb.append(this.g);
-        sb.append(", maxBitRate=");
-        sb.append(this.h);
-        sb.append(", avgBitRate=");
-        sb.append(this.i);
-        sb.append(", decoderSpecificInfo=null, audioSpecificInfo=");
-        sb.append(this.j);
-        sb.append(", configDescriptorDeadBytes=");
-        byte[] bArr = this.l;
-        if (bArr == null) {
-            bArr = new byte[0];
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fsc fscVar = fsc.a;
+        Boolean bool = (Boolean) obj;
+        bool.booleanValue();
+        v03 v03Var = (v03) obj2;
+        switch (b) {
+            case 0:
+                return ((jc3) create(bool, v03Var)).invokeSuspend(fscVar);
+            default:
+                return ((jc3) create(bool, v03Var)).invokeSuspend(fscVar);
         }
-        sb.append(dqd.a(0, bArr));
-        sb.append(", profileLevelIndicationDescriptors=");
-        ArrayList arrayList = this.k;
-        if (arrayList == null) {
-            obj = "null";
-        } else {
-            obj = Arrays.asList(arrayList).toString();
-        }
-        sb.append(obj);
-        sb.append('}');
-        return sb.toString();
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jc3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

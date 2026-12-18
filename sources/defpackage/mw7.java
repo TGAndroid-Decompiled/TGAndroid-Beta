@@ -1,13 +1,10 @@
 package defpackage;
 
-import android.app.Notification;
-import android.net.Uri;
-public abstract class mw7 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
-    }
+import java.nio.ByteBuffer;
+public interface mw7 extends AutoCloseable {
+    void f(cs7 cs7Var);
 
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
-    }
+    void g(int i, ByteBuffer byteBuffer, x21 x21Var);
+
+    int j(ew4 ew4Var);
 }

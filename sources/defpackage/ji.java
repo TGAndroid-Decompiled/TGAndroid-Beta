@@ -1,9 +1,26 @@
 package defpackage;
 
-import android.widget.TextView;
-public final class ji extends TextView {
+import android.content.DialogInterface;
+import java.util.ArrayList;
+public final class ji implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public ji(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(ry3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+    public final void onClick(android.content.DialogInterface r20, int r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ji.onClick(android.content.DialogInterface, int):void");
+    }
+
+    public ji(Object obj, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = arrayList;
     }
 }

@@ -1,150 +1,99 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.os.SystemClock;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class za1 extends View {
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    public final ad0 c;
-    public final ql0 d;
-    public final ql0 e;
-    public final Paint f;
-    public final Paint h;
-    public float n;
-    public float r;
-    public float s;
-    public boolean w;
-    public long x;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ExternalActionActivity;
+public final class za1 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public za1(Context context) {
-        super(context);
-        this.a = new ImageReceiver(this);
-        this.b = new ImageReceiver(this);
-        this.c = new ad0((cyb) null);
-        ql0 ql0Var = new ql0(9);
-        this.d = ql0Var;
-        ql0 ql0Var2 = new ql0(12);
-        this.e = ql0Var2;
-        Paint paint = new Paint(1);
-        this.f = paint;
-        Paint paint2 = new Paint();
-        this.h = paint2;
-        paint2.setColor(Integer.MIN_VALUE);
-        paint.setColor(gyb.v0(null, gyb.Zg, false));
-        ql0Var.a = 48.0f;
-        ql0Var.b = 58.999996f;
-        ql0Var2.a = 51.0f;
-        ql0Var2.b = 61.0f;
-        ql0Var.b();
-        ql0Var2.b();
-    }
-
-    public final void a(TLObject tLObject) {
-        vt5 vt5Var;
-        vt5 a;
-        ad0 ad0Var = this.c;
-        ad0Var.o(tLObject);
-        this.a.U(tLObject, ad0Var, null);
-        if (tLObject instanceof TLRPC.User) {
-            a = vt5.l(ilc.t0, 1, (TLRPC.User) tLObject);
-        } else if (tLObject instanceof TLRPC.Chat) {
-            a = vt5.a(1, (TLRPC.Chat) tLObject);
-        } else {
-            vt5Var = null;
-            this.b.d0(vt5Var, "50_50_b", new ColorDrawable(gyb.v0(null, gyb.ch, false)), null, tLObject, 0);
-            invalidate();
-        }
-        vt5Var = a;
-        this.b.d0(vt5Var, "50_50_b", new ColorDrawable(gyb.v0(null, gyb.ch, false)), null, tLObject, 0);
-        invalidate();
+    public za1(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, mi6 mi6Var, jz0 jz0Var, f6c f6cVar) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.c = inputGroupCall;
+        this.d = strArr;
+        this.e = frameLayout;
+        this.f = mi6Var;
+        this.g = jz0Var;
+        this.h = f6cVar;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-        this.b.I();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        Object obj6 = this.c;
+        switch (b) {
+            case 0:
+                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
+                String[] strArr = (String[]) obj5;
+                FrameLayout frameLayout = (FrameLayout) obj4;
+                mi6 mi6Var = (mi6) obj3;
+                jz0 jz0Var = (jz0) obj2;
+                f6c f6cVar = (f6c) obj;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                int i = this.b;
+                if (z) {
+                    ep7.s1(i).Z3((TLRPC.Updates) tLObject, false);
+                }
+                TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
+                exportgroupcallinvite.call = inputGroupCall;
+                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new hp0(strArr, frameLayout, mi6Var, jz0Var, f6cVar, (byte) 2));
+                return;
+            case 1:
+                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
+                int[] iArr = (int[]) obj5;
+                ee eeVar = (ee) obj4;
+                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj3;
+                String str = (String) obj2;
+                String str2 = (String) obj;
+                ArrayList arrayList = ExternalActionActivity.y;
+                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
+                if (authorizationform != null) {
+                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                    int i2 = this.b;
+                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new za1(externalActionActivity, eeVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
+                    return;
+                }
+                cm.f3(new l43(externalActionActivity, eeVar, tL_error, (byte) 20));
+                return;
+            case 2:
+                String str3 = (String) obj2;
+                String str4 = (String) obj;
+                ArrayList arrayList2 = ExternalActionActivity.y;
+                cm.f3(new zl0((ExternalActionActivity) obj6, (ee) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
+                return;
+            default:
+                cm.f3(new i02((dt6) obj6, tLObject, tL_error, (j49) obj5, this.b, (n49) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                return;
+        }
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-        this.b.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int height;
-        long min;
-        float f;
-        int width = getWidth();
-        float f2 = width;
-        float height2 = getHeight();
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(0.0f, 0.0f, f2, height2);
-        imageReceiver.h(canvas, null);
-        canvas.drawRect(0.0f, 0.0f, f2, height2, this.h);
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j = this.x;
-        if (j == 0) {
-            min = 16;
-        } else {
-            min = Math.min(48L, uptimeMillis - j);
-        }
-        this.x = uptimeMillis;
-        float f3 = this.n;
-        float f4 = (float) min;
-        this.n = (Math.min(1.0f, f4 / 120.0f) * (this.r - f3)) + f3;
-        float f5 = this.s;
-        if (this.w) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.s = (Math.min(1.0f, f4 / 200.0f) * (f - f5)) + f5;
-        float min2 = Math.min(width, height) * 0.42f;
-        float f6 = f2 / 2.0f;
-        float min3 = (height2 / 2.0f) - (Math.min(width, height) * 0.04f);
-        if (this.s > 0.01f) {
-            float f7 = this.n;
-            ql0 ql0Var = this.e;
-            ql0Var.e(f7, 1.0f);
-            float f8 = this.n;
-            ql0 ql0Var2 = this.d;
-            ql0Var2.e(f8, 1.0f);
-            float f9 = (((this.n * 0.8f) + 1.0f) * min2) / 100.0f;
-            canvas.save();
-            canvas.translate(f6, min3);
-            canvas.scale(f9, f9);
-            int i = (int) (this.s * 76.0f);
-            Paint paint = this.f;
-            paint.setAlpha(i);
-            ql0Var.a(0.0f, 0.0f, canvas, paint);
-            paint.setAlpha((int) (this.s * 110.0f));
-            ql0Var2.a(0.0f, 0.0f, canvas, paint);
-            canvas.restore();
-        }
-        float f10 = (this.n * 0.2f * this.s) + 1.0f;
-        float f11 = min2 / 2.0f;
-        ImageReceiver imageReceiver2 = this.a;
-        imageReceiver2.q0((int) f11);
-        imageReceiver2.i0(f6 - f11, min3 - f11, min2, min2);
-        canvas.save();
-        canvas.scale(f10, f10, f6, min3);
-        imageReceiver2.h(canvas, null);
-        canvas.restore();
-        if (this.s <= 0.01f && Math.abs(this.r - this.n) <= 0.005f) {
-            this.x = 0L;
-        } else {
-            invalidate();
-        }
+    public za1(KeyEvent.Callback callback, Object obj, int i, Object obj2, TLObject tLObject, String str, Object obj3, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.d = obj;
+        this.b = i;
+        this.e = obj2;
+        this.f = tLObject;
+        this.g = str;
+        this.h = obj3;
     }
 }

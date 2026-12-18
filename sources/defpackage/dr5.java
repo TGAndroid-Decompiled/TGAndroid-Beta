@@ -1,22 +1,48 @@
 package defpackage;
+
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import java.util.ArrayList;
+import java.util.HashMap;
 public final class dr5 {
-    public static final dr5 a;
-    public static final dr5 b;
-    public static final dr5[] c;
+    public final TextPaint a;
+    public final float b;
+    public final HashMap c;
+    public final RectF d;
+    public final RectF e;
+    public final Paint f;
+    public final ArrayList g;
+    public final float h;
 
-    static {
-        ?? r0 = new Enum("BACK", 0);
-        a = r0;
-        ?? r1 = new Enum("MENU", 1);
-        b = r1;
-        c = new dr5[]{r0, r1};
-    }
-
-    public static dr5 valueOf(String str) {
-        return (dr5) Enum.valueOf(dr5.class, str);
-    }
-
-    public static dr5[] values() {
-        return (dr5[]) c.clone();
+    public dr5() {
+        float f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = 1.0f;
+        this.c = new HashMap();
+        this.d = new RectF();
+        this.e = new RectF();
+        Paint paint = new Paint();
+        this.f = paint;
+        this.g = new ArrayList();
+        this.h = 1000.0f / cm.r;
+        textPaint.setTypeface(cm.o());
+        textPaint.setColor(-1);
+        int o = hwa.o();
+        if (o != 0) {
+            if (o != 1) {
+                f = 0.75f;
+                this.b = 0.75f;
+            } else {
+                f = 0.5f;
+                this.b = 0.5f;
+            }
+        } else {
+            f = 0.25f;
+            this.b = 0.25f;
+        }
+        textPaint.setTextSize(cm.M(f * 24.0f));
+        paint.setColor(-1);
     }
 }

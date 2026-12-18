@@ -1,86 +1,149 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.os.SystemClock;
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
-public final class fr3 extends ReplacementSpan {
-    public final long a;
-    public final int b;
-    public int c;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+public final class fr3 extends GestureDetector.SimpleOnGestureListener {
+    public final byte a;
+    public final View b;
 
-    public fr3(long j, int i) {
-        this.a = j;
-        this.b = i;
+    public fr3(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float f2;
-        float f3;
-        fr3 fr3Var = this;
-        CharSequence charSequence2 = charSequence;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int color = paint.getColor();
-        float f4 = i4;
-        float textSize = f4 - (paint.getTextSize() * 0.35f);
-        paint.setColor(fr3Var.b);
-        int i7 = i;
-        while (i7 < i2) {
-            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
-            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
-                charCount++;
-            }
-            float f5 = f4;
-            float d = g37.d((float) ((uptimeMillis - fr3Var.a) - ((i7 - i) * 22)), 320.0f, 1.0f, 0.0f);
-            if (d > 0.0f) {
-                float measureText = paint.measureText(charSequence2, i, i7) + f;
-                float measureText2 = paint.measureText(charSequence2, i7, charCount);
-                float f6 = d - 1.0f;
-                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
-                float min = 1.0f - Math.min(1.0f, d * 1.6f);
-                float alpha = (1.0f - ((min * min) * min)) * Color.alpha(i6);
-                if (!(charSequence2 instanceof Spanned)) {
-                    f2 = alpha;
-                    f3 = 1.0f;
-                } else {
-                    f2 = alpha;
-                    dr3[] dr3VarArr = (dr3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, dr3.class);
-                    int length = dr3VarArr.length;
-                    int i8 = 0;
-                    float f8 = 1.0f;
-                    while (i8 < length) {
-                        dr3[] dr3VarArr2 = dr3VarArr;
-                        f8 *= dr3VarArr2[i8].a(uptimeMillis);
-                        i8++;
-                        dr3VarArr = dr3VarArr2;
-                    }
-                    f3 = f8;
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 2:
+                b68 b68Var = (b68) view;
+                float min = Math.min(19.0f, (float) Math.floor(b68Var.f + 1.0f));
+                float x = motionEvent.getX();
+                float y = motionEvent.getY();
+                ValueAnimator valueAnimator = b68Var.I;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
                 }
-                paint.setAlpha((int) (f2 * f3));
-                canvas.save();
-                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
-                f4 = f5;
-                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
-                canvas.restore();
-            } else {
-                f4 = f5;
-            }
-            fr3Var = this;
-            charSequence2 = charSequence;
-            i7 = charCount;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(b68Var.f, min);
+                b68Var.I = ofFloat;
+                ofFloat.setDuration(250L);
+                b68Var.I.addUpdateListener(new m02(b68Var, x, y, (byte) 6));
+                b68Var.I.start();
+                return true;
+            case 3:
+                h9c h9cVar = (h9c) view;
+                int i = h9cVar.g6;
+                if (h9cVar.te != 2 || l47.d0(i).S() == null) {
+                    return false;
+                }
+                boolean O5 = h9cVar.getMessageObject().O5(vk9.b(l47.d0(i).S()), false);
+                h9cVar.D3(h9cVar.getMessageObject(), null, false, false, false, false);
+                h9cVar.requestLayout();
+                rk9.b(false);
+                if (O5) {
+                    k9c k9cVar = h9cVar.ue;
+                    rk9.d(k9cVar.y, null, k9cVar.r[1], null, motionEvent.getX(), motionEvent.getY(), vk9.b(l47.d0(i).S()), h9cVar.g6, 0);
+                    rk9.f();
+                }
+                h9cVar.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 10));
+                return true;
+            default:
+                return super.onDoubleTap(motionEvent);
         }
-        paint.setColor(color);
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
+    public final boolean onDown(MotionEvent motionEvent) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                gr3 gr3Var = (gr3) view;
+                gr3Var.n = true;
+                gr3Var.a();
+                return true;
+            case 1:
+                break;
+            case 2:
+                ((b68) view).H.forceFinished(true);
+                break;
+            default:
+                return super.onDown(motionEvent);
         }
-        return Math.round(paint.measureText(charSequence, i, i2));
+        return true;
+    }
+
+    @Override
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        switch (this.a) {
+            case 2:
+                b68 b68Var = (b68) this.b;
+                b68Var.S = 0;
+                b68Var.R = 0;
+                b68Var.H.fling(0, 0, (int) (-f), (int) (-f2), Integer.MIN_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MAX_VALUE);
+                b68Var.postInvalidateOnAnimation();
+                return true;
+            default:
+                return super.onFling(motionEvent, motionEvent2, f, f2);
+        }
+    }
+
+    @Override
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                b15 b15Var = ((gr3) view).a;
+                b15Var.d -= f * 0.5f;
+                b15Var.i -= f2 * 0.05f;
+                return true;
+            case 1:
+            default:
+                return super.onScroll(motionEvent, motionEvent2, f, f2);
+            case 2:
+                ((b68) view).c(f, f2);
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                gr3 gr3Var = (gr3) view;
+                b15 b15Var = gr3Var.a;
+                if (Math.abs(b15Var.d) <= 10.0f) {
+                    float max = Math.max(1.0f, gr3Var.getWidth() / 2.0f);
+                    float x = ((max - motionEvent.getX()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    float y = ((max - motionEvent.getY()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    gr3Var.a();
+                    float f = b15Var.d;
+                    float f2 = b15Var.i;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    gr3Var.d = ofFloat;
+                    ofFloat.setDuration(220L);
+                    gr3Var.d.setInterpolator(new PathInterpolator(0.23f, 1.0f, 0.32f, 1.0f));
+                    gr3Var.d.addUpdateListener(new vm(this, f, x, f2, y, (byte) 2));
+                    gr3Var.d.addListener(new bk2(this, (byte) 14));
+                    gr3Var.d.start();
+                    return true;
+                }
+                return true;
+            case 1:
+                bd7 bd7Var = ((ad7) view).e;
+                if (!bd7Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (bd7Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= bd7Var.f.getRight() || bd7Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= bd7Var.f.getBottom())) {
+                    bd7Var.e(false);
+                }
+                return super.onSingleTapUp(motionEvent);
+            default:
+                return super.onSingleTapUp(motionEvent);
+        }
     }
 }

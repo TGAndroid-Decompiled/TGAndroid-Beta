@@ -1,22 +1,24 @@
 package defpackage;
 public final class ita {
-    public static final ita a;
-    public static final ita b;
-    public static final ita[] c;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final dx5 e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public final byte i;
 
-    static {
-        ?? r0 = new Enum("GENERAL", 0);
-        a = r0;
-        ?? r1 = new Enum("FALLBACK", 1);
-        b = r1;
-        c = new ita[]{r0, r1};
-    }
-
-    public static ita valueOf(String str) {
-        return (ita) Enum.valueOf(ita.class, str);
-    }
-
-    public static ita[] values() {
-        return (ita[]) c.clone();
+    public ita(String str, String str2, String str3, String str4, dx5 dx5Var, String str5, String str6, String str7, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = dx5Var;
+        this.f = str5;
+        this.g = str6;
+        this.h = str7;
+        this.i = i;
     }
 }

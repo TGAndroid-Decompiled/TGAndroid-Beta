@@ -1,21 +1,33 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
-public final class bw2 implements iha {
-    public final AtomicReference a;
+import java.util.function.LongSupplier;
+public final class bw2 extends rv2 {
+    public long d;
+    public long e;
+    public long f;
 
-    public bw2(oha ohaVar) {
-        this.a = new AtomicReference(ohaVar);
+    public final cw2 u(fw2 fw2Var) {
+        boolean z;
+        long j = this.d;
+        if (j >= this.e && j <= this.f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        r(z, Long.valueOf(j));
+        final long j2 = this.d;
+        ?? du6Var = new du6(s(), new LongSupplier() {
+            @Override
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(fw2Var, du6Var);
+        return du6Var;
     }
 
-    @Override
-    public final Iterator iterator() {
-        iha ihaVar = (iha) this.a.getAndSet(null);
-        if (ihaVar != null) {
-            return ihaVar.iterator();
-        }
-        vrb.b("This sequence can be consumed only once.");
-        return null;
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

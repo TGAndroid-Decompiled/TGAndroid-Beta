@@ -1,63 +1,46 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.PhotoViewer;
-public final class dl8 extends Fade {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final PhotoViewer d;
+public final class dl8 implements gk9 {
+    public final xl8 a;
 
-    public dl8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                return;
-            default:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                return;
+    public dl8(xl8 xl8Var) {
+        this.a = xl8Var;
+    }
+
+    @Override
+    public final boolean A() {
+        return true;
+    }
+
+    @Override
+    public final boolean E() {
+        ((bub) this.a.u1).b(false);
+        return false;
+    }
+
+    @Override
+    public final boolean S() {
+        return false;
+    }
+
+    @Override
+    public final void z(View view, vk9 vk9Var, boolean z, boolean z2) {
+        yf8 yf8Var = new yf8(this, vk9Var, view, (byte) 5);
+        if (!z) {
+            this.a.X(yf8Var);
+        } else {
+            yf8Var.run();
         }
     }
 
     @Override
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.R1) {
-                    onAppear.addListener(new e48(this, (byte) 16));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new vf6(this, (byte) 14));
-                }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-        }
+    public final void O() {
     }
 
     @Override
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.R1) {
-                    onDisappear.addListener(new e48(this, (byte) 17));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new vf6(this, (byte) 15));
-                }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-        }
+    public final void K(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

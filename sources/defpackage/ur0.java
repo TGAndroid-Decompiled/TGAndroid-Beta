@@ -1,3 +1,3 @@
 package defpackage;
-public interface ur0 {
+public final class ur0 extends mq2 {
 }

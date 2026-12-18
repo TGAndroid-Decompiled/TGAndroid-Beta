@@ -1,56 +1,58 @@
 package defpackage;
-public final class q96 {
-    private static final q96[] $VALUES;
-    public static final o96 Companion;
-    public static final q96 ON_ANY;
-    public static final q96 ON_CREATE;
-    public static final q96 ON_DESTROY;
-    public static final q96 ON_PAUSE;
-    public static final q96 ON_RESUME;
-    public static final q96 ON_START;
-    public static final q96 ON_STOP;
 
-    static {
-        ?? r0 = new Enum("ON_CREATE", 0);
-        ON_CREATE = r0;
-        ?? r1 = new Enum("ON_START", 1);
-        ON_START = r1;
-        ?? r3 = new Enum("ON_RESUME", 2);
-        ON_RESUME = r3;
-        ?? r5 = new Enum("ON_PAUSE", 3);
-        ON_PAUSE = r5;
-        ?? r7 = new Enum("ON_STOP", 4);
-        ON_STOP = r7;
-        ?? r9 = new Enum("ON_DESTROY", 5);
-        ON_DESTROY = r9;
-        ?? r11 = new Enum("ON_ANY", 6);
-        ON_ANY = r11;
-        $VALUES = new q96[]{r0, r1, r3, r5, r7, r9, r11};
-        Companion = new Object();
+import android.view.View;
+public final class q96 implements View.OnClickListener {
+    public final byte a;
+    public final ra6 b;
+
+    public q96(ra6 ra6Var, byte b) {
+        this.a = b;
+        this.b = ra6Var;
     }
 
-    public static q96 valueOf(String str) {
-        return (q96) Enum.valueOf(q96.class, str);
-    }
-
-    public static q96[] values() {
-        return (q96[]) $VALUES.clone();
-    }
-
-    public final r96 a() {
-        switch (p96.a[ordinal()]) {
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        ra6 ra6Var = this.b;
+        switch (b) {
+            case 0:
+                if (ra6Var.x0) {
+                    ra6Var.n0(null, true);
+                    return;
+                } else {
+                    ra6Var.y0(0);
+                    return;
+                }
             case 1:
+                int i = ra6Var.K0;
+                ra6Var.y0(1);
+                ra6Var.postDelayed(new u96(ra6Var, (byte) 1), 350L);
+                ea6 ea6Var = new ea6(ra6Var, ra6Var.getContext(), ra6Var.u1);
+                ra6Var.E1 = ea6Var;
+                ea6Var.x1 = new x96(ra6Var);
+                ea6Var.E0(new f42(ra6Var, (byte) 4));
+                ea6Var.setOnDismissListener(new z96(ra6Var, ea6Var, i, (byte) 0));
+                ea6Var.show();
+                ra6Var.k0(true);
+                return;
             case 2:
-                return r96.c;
+                ra6Var.a0();
+                o8 o8Var = ra6Var.v1;
+                if (o8Var != null && o8Var.isShowing()) {
+                    ra6Var.v1.d(true);
+                    return;
+                }
+                return;
             case 3:
-            case 4:
-                return r96.d;
-            case 5:
-                return r96.e;
-            case 6:
-                return r96.a;
+                ra6Var.h0();
+                return;
             default:
-                throw new IllegalArgumentException(this + " has no target state");
+                ra6Var.y0(2);
+                if (!(ra6Var.w0 instanceof b4c)) {
+                    ra6Var.Z(true);
+                    return;
+                }
+                return;
         }
     }
 }

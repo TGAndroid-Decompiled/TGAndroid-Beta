@@ -1,58 +1,73 @@
 package defpackage;
 
-import java.util.Arrays;
-public class ml1 extends rl1 {
-    public final byte a = 0;
-    public final Object b;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
+public final class ml1 extends h3d {
+    public final Activity a;
+    public final int b;
+    public final int c;
+    public final f6c d;
+    public final ArrayList e = new ArrayList();
+    public final nl1 f;
 
-    public ml1(String str) {
-        char[] charArray = str.toString().toCharArray();
-        this.b = charArray;
-        Arrays.sort(charArray);
+    public ml1(nl1 nl1Var, Activity activity, int i, long j, int i2, f6c f6cVar) {
+        this.f = nl1Var;
+        this.a = activity;
+        this.b = i;
+        this.c = i2;
+        this.d = f6cVar;
+        i();
     }
 
     @Override
-    public final boolean b(char c) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (Arrays.binarySearch((char[]) obj, c) >= 0) {
-                    return true;
-                }
-                return false;
-            default:
-                return !((rl1) obj).b(c);
-        }
+    public final void b(View view, int i, int i2) {
+        this.f.b.L(view);
     }
 
     @Override
-    public final rl1 c() {
-        switch (this.a) {
-            case 1:
-                return (rl1) this.b;
-            default:
-                return super.c();
-        }
+    public final View d(int i) {
+        return new ll1(this.f, this.a, i, this.b, this.c, new ce(this, i, (byte) 14), this.d);
     }
 
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
-                for (char c : (char[]) obj) {
-                    sb.append(rl1.d(c));
-                }
-                sb.append("\")");
-                return sb.toString();
-            default:
-                return ((rl1) obj) + ".negate()";
-        }
+    @Override
+    public final int e() {
+        return this.e.size();
     }
 
-    public ml1(rl1 rl1Var) {
-        this.b = rl1Var;
+    @Override
+    public final CharSequence g(int i) {
+        int h = h(i);
+        if (h != 0) {
+            if (h != 1) {
+                return "";
+            }
+            return on6.M0(2131748027, null);
+        }
+        return on6.M0(2131748028, null);
+    }
+
+    @Override
+    public final int h(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                return ((zqc) arrayList.get(i)).A;
+            }
+            return 1;
+        }
+        return 1;
+    }
+
+    public final void i() {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        nl1 nl1Var = this.f;
+        if (!nl1Var.r.isEmpty()) {
+            arrayList.add(zqc.F(1));
+        }
+        if (!nl1Var.s.isEmpty()) {
+            arrayList.add(zqc.F(0));
+        }
     }
 }

@@ -1,36 +1,65 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class e5b implements Runnable {
-    public final byte a;
-    public final h5b b;
+import java.util.Iterator;
+import java.util.Map;
+public final class e5b implements Iterator {
+    public int a = -1;
+    public boolean b;
+    public Iterator c;
+    public final c5b d;
 
-    public e5b(h5b h5bVar, byte b) {
-        this.a = b;
-        this.b = h5bVar;
+    public e5b(c5b c5bVar) {
+        this.d = c5bVar;
+    }
+
+    public final Iterator a() {
+        Iterator it = this.c;
+        if (it == null) {
+            Iterator it2 = this.d.b.entrySet().iterator();
+            this.c = it2;
+            return it2;
+        }
+        return it;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        h5b h5bVar = this.b;
-        switch (b) {
-            case 0:
-                h5bVar.invalidate();
-                bm.f3(new e5b(h5bVar, (byte) 1));
-                return;
-            default:
-                g5b g5bVar = h5bVar.e;
-                if (g5bVar != null) {
-                    h5bVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((zx8) g5bVar).b;
-                    RectF rectF = ProfileActivity.s7;
-                    profileActivity.r.setTranslationX(profileActivity.q2(profileActivity.U6, profileActivity.W6));
-                    profileActivity.r.setTranslationY(profileActivity.r2(profileActivity.X6));
-                    return;
-                }
-                return;
+    public final boolean hasNext() {
+        int i = this.a + 1;
+        c5b c5bVar = this.d;
+        if (i < c5bVar.a.size() || (!c5bVar.b.isEmpty() && a().hasNext())) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        this.b = true;
+        int i = this.a + 1;
+        this.a = i;
+        c5b c5bVar = this.d;
+        if (i < c5bVar.a.size()) {
+            return (Map.Entry) c5bVar.a.get(this.a);
+        }
+        return (Map.Entry) a().next();
+    }
+
+    @Override
+    public final void remove() {
+        if (this.b) {
+            this.b = false;
+            int i = c5b.f;
+            c5b c5bVar = this.d;
+            c5bVar.c();
+            if (this.a < c5bVar.a.size()) {
+                int i2 = this.a;
+                this.a = i2 - 1;
+                c5bVar.i(i2);
+                return;
+            }
+            a().remove();
+            return;
+        }
+        wzb.b("remove() was called before next()");
     }
 }

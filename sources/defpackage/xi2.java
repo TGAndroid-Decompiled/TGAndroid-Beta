@@ -1,98 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.RemoteViews;
-import android.widget.RemoteViewsService;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class xi2 implements RemoteViewsService.RemoteViewsFactory {
-    public ArrayList a;
-    public Context b;
-    public int c;
-    public k5 d;
-    public Paint e;
-    public RectF f;
-    public wo6 g;
-    public wo6 h;
-    public boolean i;
+public final class xi2 implements xg2 {
+    public final TLObject a;
+    public final mj2 b;
+
+    public xi2(mj2 mj2Var, TLObject tLObject) {
+        this.b = mj2Var;
+        this.a = tLObject;
+    }
 
     @Override
-    public final int getCount() {
-        if (this.i) {
-            return 1;
+    public final void a(TLRPC.User user) {
+        this.b.E0(user);
+    }
+
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.M0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
         }
-        return this.a.size() + 1;
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final RemoteViews getLoadingView() {
-        return null;
-    }
-
-    @Override
-    public final android.widget.RemoteViews getViewAt(int r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xi2.getViewAt(int):android.widget.RemoteViews");
-    }
-
-    @Override
-    public final int getViewTypeCount() {
-        return 2;
-    }
-
-    @Override
-    public final boolean hasStableIds() {
-        return true;
-    }
-
-    @Override
-    public final void onCreate() {
-        a.v();
-    }
-
-    @Override
-    public final void onDataSetChanged() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        wo6 wo6Var = this.h;
-        wo6Var.b();
-        k5 k5Var = this.d;
-        if (k5Var != null) {
-            int i = k5Var.a;
-            if (ilc.h(i).o()) {
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                wo6 wo6Var2 = new wo6();
-                cm7 a0 = cm7.a0(i);
-                int i2 = this.c;
-                wo6 wo6Var3 = this.g;
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.b(new ml7(a0, i2, arrayList, 0, wo6Var3, wo6Var2, arrayList3, arrayList2, countDownLatch));
-                try {
-                    countDownLatch.await();
-                } catch (Exception e) {
-                    a0.p(e, true);
-                }
-                oj7.s1(i).k4(arrayList2, true);
-                oj7.s1(i).d4(arrayList3, true);
-                wo6Var.b();
-                int m = wo6Var2.m();
-                for (int i3 = 0; i3 < m; i3++) {
-                    wo6Var.k(wo6Var2.j(i3), new db7(k5Var.a, (TLRPC.Message) wo6Var2.n(i3), (wo6) null, (wo6) null, false, true));
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void onDestroy() {
     }
 }

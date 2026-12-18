@@ -1,20 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class z2e {
-    public static final int a = 0;
+import com.google.android.gms.common.api.Status;
+public final class z2e implements eu9 {
+    public final byte a;
+    public final Status b;
 
-    static {
-        z2e.class.getClassLoader();
+    public z2e(Status status, byte b) {
+        this.a = b;
+        this.b = status;
     }
 
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+    @Override
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

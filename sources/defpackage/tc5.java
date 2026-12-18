@@ -1,48 +1,40 @@
 package defpackage;
-
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class tc5 implements RequestDelegate {
+public final class tc5 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final int c;
-    public final Object d;
+    public final rvc b;
+    public final Exception c;
 
-    public tc5(ki6 ki6Var, boolean z, int i) {
-        this.a = (byte) 1;
-        this.d = ki6Var;
-        this.b = z;
-        this.c = i;
+    public tc5(rvc rvcVar, Exception exc, byte b) {
+        this.a = b;
+        this.b = rvcVar;
+        this.c = exc;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.d;
+        String str = "NULL_ERROR";
+        Exception exc = this.c;
+        rvc rvcVar = this.b;
         switch (b) {
             case 0:
-                bm.f3(new wt1((xf5) obj, tLObject, this.c, this.b, (byte) 5));
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
+                }
+                rvcVar.a(null, str);
                 return;
             case 1:
-                ki6 ki6Var = (ki6) obj;
-                if (tLObject instanceof Vector) {
-                    bm.f3(new wt1(ki6Var, (Vector) tLObject, this.b, this.c, (byte) 7));
-                    return;
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
                 }
+                rvcVar.a(null, str);
+                return;
+            case 2:
+                rvcVar.a(null, exc.getMessage());
                 return;
             default:
-                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                rvcVar.a(null, exc.getMessage());
                 return;
         }
-    }
-
-    public tc5(qv7 qv7Var, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = qv7Var;
-        this.c = i;
-        this.b = z;
     }
 }

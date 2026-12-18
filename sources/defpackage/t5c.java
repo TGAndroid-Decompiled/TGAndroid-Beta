@@ -1,45 +1,50 @@
 package defpackage;
-public enum t5c extends e7c {
-    public t5c() {
-        super("AttributeValue_doubleQuoted", 37);
+public final class t5c implements yvc {
+    public final byte a;
+    public final boolean b;
+    public final String c;
+
+    public t5c(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
     @Override
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        String g = ul1Var.g(e7c.G0);
-        int length = g.length();
-        i4c i4cVar = o4cVar.i;
-        if (length > 0) {
-            i4cVar.w(g);
-        } else {
-            i4cVar.j = true;
-        }
-        char d = ul1Var.d();
-        if (d != 0) {
-            if (d != '\"') {
-                if (d != '&') {
-                    if (d != 65535) {
-                        o4cVar.i.v(d);
+    public final void a(Object obj) {
+        byte b = this.a;
+        h6c h6cVar = null;
+        e6c e6cVar = null;
+        String str = this.c;
+        boolean z = this.b;
+        jgd jgdVar = (jgd) obj;
+        switch (b) {
+            case 0:
+                if (jgdVar != null && z && j6c.vm.add(str)) {
+                    i6c i6cVar = j6c.I;
+                    if (i6cVar != null) {
+                        h6cVar = i6cVar.i(false);
+                    }
+                    if (h6cVar != null && str.equals(h6cVar.o)) {
+                        j6c.s1(true);
                         return;
                     }
-                    o4cVar.l(this);
-                    o4cVar.c = e7c.a;
                     return;
                 }
-                int[] c = o4cVar.c('\"', true);
-                i4c i4cVar2 = o4cVar.i;
-                if (c != null) {
-                    i4cVar2.x(c);
-                    return;
-                } else {
-                    i4cVar2.v('&');
+                return;
+            default:
+                if (jgdVar != null && z && j6c.vm.add(str)) {
+                    i6c i6cVar2 = j6c.I;
+                    if (i6cVar2 != null) {
+                        e6cVar = i6cVar2.m0;
+                    }
+                    if (e6cVar != null && str.equals(e6cVar.c)) {
+                        j6c.s1(true);
+                        return;
+                    }
                     return;
                 }
-            }
-            o4cVar.c = e7c.e0;
-            return;
+                return;
         }
-        o4cVar.m(this);
-        o4cVar.i.v((char) 65533);
     }
 }

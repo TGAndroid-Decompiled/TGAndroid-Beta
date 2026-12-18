@@ -1,23 +1,54 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class bg0 extends c4 {
-    public static final Parcelable.Creator<bg0> CREATOR = new lee((byte) 9);
-    public int a;
-    public String b;
-    public String c;
-    public String d;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class bg0 implements Runnable {
+    public final byte a;
+    public final f6c b;
+    public final Context c;
+
+    public bg0(tp3 tp3Var, f6c f6cVar, Context context) {
+        this.a = (byte) 1;
+        this.b = f6cVar;
+        this.c = context;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        int i2 = this.a;
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        q9f.l(parcel, 3, this.b);
-        q9f.l(parcel, 4, this.c);
-        q9f.l(parcel, 5, this.d);
-        q9f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        f6c f6cVar = this.b;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                new vgb(context, f6cVar).show();
+                return;
+            case 1:
+                ee[] eeVarArr = new ee[1];
+                SpannableStringBuilder T2 = cm.T2(cm.K2(on6.M0(2131754160, null), f6cVar, new sj0(eeVarArr, (byte) 8)));
+                Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(T2);
+                while (matcher.find()) {
+                    T2.setSpan(new pl(eeVarArr, context, matcher.group(1)), matcher.start(), matcher.end(), 33);
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, f6cVar, context);
+                String M0 = on6.M0(2131754159, null);
+                ee eeVar = alertDialog$Builder.a;
+                eeVar.V = M0;
+                eeVar.X = T2;
+                alertDialog$Builder.j(on6.M0(2131754161, null), null);
+                eeVarArr[0] = alertDialog$Builder.o();
+                return;
+            default:
+                vbd.V0(context, f6cVar);
+                return;
+        }
+    }
+
+    public bg0(Context context, f6c f6cVar, byte b) {
+        this.a = b;
+        this.c = context;
+        this.b = f6cVar;
     }
 }

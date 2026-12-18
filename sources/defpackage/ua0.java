@@ -1,31 +1,35 @@
 package defpackage;
-public final class ua0 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public byte e;
 
-    public final va0 a() {
-        String str;
-        String str2;
-        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
-            return new va0(this.a, str, str2, this.d);
+import java.util.List;
+public final class ua0 extends k33 {
+    public final String a;
+    public final int b;
+    public final List c;
+
+    public ua0(String str, int i, List list) {
+        this.a = str;
+        this.b = i;
+        this.c = list;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.e & 1) == 0) {
-            sb.append(" platform");
+        if (obj instanceof k33) {
+            ua0 ua0Var = (ua0) ((k33) obj);
+            if (this.a.equals(ua0Var.a) && this.b == ua0Var.b && this.c.equals(ua0Var.c)) {
+                return true;
+            }
         }
-        if (this.b == null) {
-            sb.append(" version");
-        }
-        if (this.c == null) {
-            sb.append(" buildVersion");
-        }
-        if ((this.e & 2) == 0) {
-            sb.append(" jailbroken");
-        }
-        vrb.b(zu2.m("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        return "Thread{name=" + this.a + ", importance=" + this.b + ", frames=" + this.c + "}";
     }
 }

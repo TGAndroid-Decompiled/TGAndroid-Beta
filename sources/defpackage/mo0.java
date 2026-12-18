@@ -1,140 +1,100 @@
 package defpackage;
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.res.Configuration;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class mo0 extends vy0 {
-    public static mo0 k1;
-    public final jo0 h1;
-    public final uba i1;
-    public boolean j1;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+public final class mo0 extends View {
+    public final jo a;
+    public float b;
+    public ValueAnimator c;
+    public int d;
+    public final Paint e;
 
-    public mo0(Activity activity, jp0 jp0Var, uba ubaVar, cyb cybVar, boolean z) {
-        super(1, cybVar, (Context) activity, true);
-        boolean z2;
-        boolean z3;
-        this.i1 = ubaVar;
-        this.u0 = false;
-        this.t0 = false;
-        this.R0 = false;
-        o0(0);
-        G();
-        if (hp2.h(gyb.u0(gyb.b5, this.H0)) > 0.699999988079071d) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        bm.o3(this, z2);
-        if (getContext().getResources().getConfiguration().orientation == 2) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.j1 = z3;
-        jo0 jo0Var = new jo0(this, getContext(), ubaVar, cybVar, jp0Var);
-        this.h1 = jo0Var;
-        jo0Var.setOverScrollMode(2);
-        jo0Var.setClipToPadding(false);
-        jo0Var.setAdapter(new ko0(jp0Var, ubaVar));
-        jo0Var.setPosition(0);
-        this.N = jo0Var;
-        jp0Var.k2 = new io0(this, (byte) 0);
-        jp0Var.i2 = new x37(this, ubaVar, (byte) 8);
-        ubaVar.l2 = new lo0(this, jp0Var, cybVar);
-        ubaVar.j2 = new io0(this, (byte) 1);
-        if (!z) {
-            oj7.s1(this.a).O1().T();
-        }
-        e41.a(this.c, new zz((byte) 1));
+    public mo0(Context context) {
+        super(context);
+        this.b = 1.0f;
+        jo joVar = new jo(false, false, true);
+        this.a = joVar;
+        joVar.n(0.3f, 250L, i83.h);
+        joVar.setCallback(this);
+        joVar.w(cm.M(11.5f));
+        joVar.x(cm.o());
+        joVar.u(-1);
+        joVar.t("", true, true);
+        joVar.b = 17;
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setColor(-6915073);
+        setVisibility(8);
     }
 
-    public static void y0(e eVar, cyb cybVar, long j, TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        e eVar2;
-        if (k1 != null) {
-            return;
+    public final void a(int i, boolean z) {
+        if (!np0.k()) {
+            i = 0;
         }
-        boolean z = cybVar instanceof s83;
+        if (i > 0) {
+            setVisibility(0);
+        }
+        jo joVar = this.a;
         if (z) {
-            eVar2 = new zv0(eVar);
-        } else {
-            eVar2 = eVar;
-        }
-        mo0 mo0Var = new mo0(eVar.getParentActivity(), new jp0(eVar2, j, prepaidGiveaway), new uba(eVar2, j), eVar2.getResourceProvider(), z);
-        mo0Var.show();
-        k1 = mo0Var;
-    }
-
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final void F() {
-        super.F();
-        k1 = null;
-    }
-
-    @Override
-    public final void W(Configuration configuration) {
-        boolean z;
-        this.i1.W(configuration);
-        if (getContext().getResources().getConfiguration().orientation == 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.j1 = z;
-    }
-
-    @Override
-    public final void onBackPressed() {
-        String M0;
-        jo0 jo0Var = this.h1;
-        if (jo0Var.getCurrentPosition() > 0) {
-            uba ubaVar = this.i1;
-            HashSet hashSet = ubaVar.V1;
-            int size = hashSet.size();
-            HashSet hashSet2 = ubaVar.W1;
-            if (size == hashSet2.size() && hashSet2.containsAll(hashSet) && hashSet.containsAll(hashSet2)) {
-                if (this.d) {
-                    bm.w1(ubaVar.b);
+            joVar.a();
+            if (i != this.d && i > 0) {
+                ValueAnimator valueAnimator = this.c;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.c = null;
                 }
-                jo0Var.E(0);
-                return;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.c = ofFloat;
+                ofFloat.addUpdateListener(new f0(this, (byte) 16));
+                this.c.addListener(new g0(this, (byte) 22));
+                y40.p(2.0f, this.c);
+                this.c.setDuration(200L);
+                this.c.start();
             }
-            byte b = ubaVar.i2;
-            Context context = ubaVar.getContext();
-            cyb cybVar = ubaVar.H0;
-            pba pbaVar = new pba(ubaVar, (byte) 0);
-            pba pbaVar2 = new pba(ubaVar, (byte) 6);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, context);
-            String M02 = ki6.M0(2131743393, "UnsavedChanges");
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M02;
-            if (b != 1) {
-                if (b != 2) {
-                    if (b != 3) {
-                        M0 = "";
-                    } else {
-                        M0 = ki6.M0(2131753583, "BoostingApplyChangesCountries");
-                    }
-                } else {
-                    M0 = ki6.M0(2131753584, "BoostingApplyChangesChannels");
-                }
-            } else {
-                M0 = ki6.M0(2131753582, "BoostingApplyChangesUsers");
-            }
-            deVar.U = M0;
-            alertDialog$Builder.j(ki6.M0(2131754201, "ApplyTheme"), new mh0(pbaVar, (byte) 4));
-            alertDialog$Builder.g(ki6.M0(2131751365, "Discard"), new mh0(pbaVar2, (byte) 5));
-            alertDialog$Builder.o();
-            return;
         }
-        super.onBackPressed();
+        this.d = i;
+        int length = joVar.i.length();
+        joVar.t("x" + i, z, true);
+        int length2 = joVar.i.length();
+        invalidate();
+        if (length != length2) {
+            requestLayout();
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(cm.M(3.0f), cm.M(3.0f));
+        Rect rect = cm.Q;
+        int M = cm.M(8.0f);
+        jo joVar = this.a;
+        rect.set(0, 0, M + ((int) joVar.c()), cm.M(20.0f));
+        RectF rectF = cm.P;
+        rectF.set(rect);
+        if (this.b != 1.0f) {
+            canvas.save();
+            float f = this.b;
+            canvas.scale(f, f, rect.centerX(), rect.centerY());
+        }
+        canvas.drawRoundRect(rectF, cm.M(10.0f), cm.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), cm.M(19.0f));
+        joVar.setBounds(rect);
+        joVar.draw(canvas);
+        if (this.b != 1.0f) {
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + cm.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(26.0f), 1073741824));
     }
 }
